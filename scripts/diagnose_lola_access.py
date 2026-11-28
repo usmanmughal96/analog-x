@@ -97,7 +97,7 @@ def main():
                         "bounds": [ds.bounds.left, ds.bounds.bottom, ds.bounds.right, ds.bounds.top],
                         "transform": [ds.transform.a, ds.transform.b, ds.transform.c, ds.transform.d, ds.transform.e, ds.transform.f],
                         "dtype": ds.dtypes[0],
-                        "nodata": ds.nodata,
+                        "nodata": ("NaN" if ds.nodata is not None and not __import__("math").isfinite(ds.nodata) else ds.nodata),
                         "block_shapes": ds.block_shapes,
                         "overviews": ds.overviews(1),
                         "driver": ds.driver,
