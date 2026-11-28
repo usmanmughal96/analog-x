@@ -158,8 +158,7 @@ cd analog-x
 python -m http.server 8000</code></pre>
 
 Open [http://localhost:8000](http://localhost:8000). Live basemaps, imagery overlays and fresh remote-data requests need connectivity. The local science pack and deterministic tools are designed to work offline after the app has been cached once.
-
-**Live shared field-record backend:** [Neon PostgreSQL + Neon Functions](docs/OFFLINE_AND_BACKEND.md) · [API health](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/health) · [API catalogue](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/catalog). The public website remains static on GitHub Pages; private shared field records use a separate bearer-protected API. Optional cloud Mission Director: [Cloudflare Workers AI](docs/AGENTIC_AI_SETUP.md).
+**Live shared backend:** [FastAPI on Vercel + Neon PostgreSQL](docs/OFFLINE_AND_BACKEND.md) · [API health](https://analog-x-api.vercel.app/health) · [API documentation](https://analog-x-api.vercel.app/docs) · [Data-source status](https://analog-x-api.vercel.app/api/v1/data-sources). Public catalogue, global-discovery summary, planetary archive metadata, CMR and NASA POWER snapshots are read-only; private shared field records remain bearer-token protected. Optional cloud Mission Director: [Cloudflare Workers AI](docs/AGENTIC_AI_SETUP.md).
 
 ## Repository map
 
