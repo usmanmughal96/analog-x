@@ -34,8 +34,8 @@ jobs:
           import re
           js=Path("assets/analogx-field-passport.js").read_text(encoding="utf-8")
           html=Path("index.html").read_text(encoding="utf-8")
-          refs=set(re.findall(r'\\$\\("([^"]+)"\\)', js))
-          elements=set(re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html))
+          refs=set(re.findall(r'\$\("([^"]+)"\)', js))
+          elements=set(re.findall(r'\bid="([^"]+)"', html))
           missing=sorted(refs-elements)
           if missing:
               raise SystemExit("Missing Field Evidence Passport HTML IDs: "+", ".join(missing))
