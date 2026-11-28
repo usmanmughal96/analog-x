@@ -11,6 +11,7 @@ const terrain = JSON.parse(read("data/terrain/terrain_comparison.json"));
 const lunar = JSON.parse(read("data/moon/shackleton_lola_80m.json"));
 const diviner = JSON.parse(read("data/moon/diviner_prp_diagnostic/report.json"));
 const lunarPolar = JSON.parse(read("data/moon/shackleton_polar_evidence.json"));
+const lunarPsr = JSON.parse(read("data/moon/lola_psr_site_overlap.json"));
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -174,6 +175,8 @@ const registryStates = new Map(sourceRegistry.sources.map((s) => [s.id, s.state]
 assert.equal(registryStates.get("sentinel2_rgb"), "browse_only", "RGB Sentinel-2 quicklooks must remain browse-only");
 assert.equal(registryStates.get("nasa_cmr_modis_merra"), "metadata_only", "CMR entries must remain metadata-only until science arrays are processed");
 assert.equal(registryStates.get("nasa_pds_search"), "metadata_only", "PDS product discovery must remain metadata-only until products are independently inspected and processed");
+assert(["planned", "processed"].includes(registryStates.get("nasa_pgda_lola_psr_vectors")), "PGDA LOLA PSR vector source must be explicitly planned or processed");
+assert(sourceRegistry.sources.find((source) => source.id === "nasa_pgda_lola_psr_vectors")?.artifacts?.includes("data/moon/lola_psr_site_overlap.json"), "PGDA lunar PSR intersection artifact must be registered");
 assert(sourceRegistry.sources.find((source) => source.id === "nasa_pds_search")?.artifacts?.includes("data/planetary/pds_search.json"), "PDS search artifact must be registered in the evidence inventory");
 assert.equal(registryStates.get("pds_geosciences_ode"), "metadata_only", "ODE metadata must not be represented as processed science");
 assert.equal(registryStates.get("usgs_astrogeology_hirise_stac"), "metadata_only", "USGS HiRISE STAC records must remain metadata-only");
@@ -205,11 +208,17 @@ assert.equal(wacPolar.time_weighted?.resolution_m_per_pixel, 100, "Expected 100 
 assert.equal(wacPolar.percentage_based?.resolution_m_per_pixel, 100, "Expected 100 m percentage-based WAC illumination product");
 assert(wacPolar.time_weighted?.illumination_percent?.pixels_at_or_below_5_percent_area_fraction > 60, "WAC low-illumination proxy summary missing");
 assert(readinessHtml.includes("renderLunarPolar") && readinessHtml.includes("lunarPolarMetrics"), "Mission readiness dashboard must display the processed lunar environment evidence");
+assert(["awaiting_source_processing", "mapped_psr_intersects_study_window", "no_source_psr_intersects_study_window"].includes(lunarPsr.status), "PGDA PSR report must use an explicit processing/intersection state");
+assert(read("scripts/process_lunar_psr_vectors.py").includes("LPSR_80S_20MPP_ADJ_1km2") && read("scripts/process_lunar_psr_vectors.py").includes("def analyze_psr_features"), "NASA PGDA LOLA PSR vector processor is missing");
+assert(readinessHtml.includes("lola_psr_site_overlap.json") && readinessHtml.includes("mapped_psr_intersects_study_window") && readinessHtml.includes("not a water-ice detection"), "Mission readiness must show the PGDA PSR boundary result with the ice-evidence limitation");
+assert(read("tests/test_lunar_psr_intersection.py").includes("test_detects_psr_intersection_and_reports_clipped_geometry"), "Lunar PSR AOI-intersection regression tests are missing");
+assert(read(".github/workflows/build-transferability.yml").includes("python scripts/process_lunar_psr_vectors.py") && read(".github/workflows/build-transferability.yml").includes("tests.test_lunar_psr_intersection"), "Lunar PSR vector processing and tests must be in the science build");
+assert(read("service-worker.js").includes("./data/moon/lola_psr_site_overlap.json"), "Offline cache must include the processed lunar PSR intersection result");
 assert(readinessHtml.includes("not a formal PSR polygon"), "Dashboard must distinguish low-illumination screening from formal PSR geometry");
 assert(!readinessHtml.includes("The product does not establish illumination"), "Dashboard must not hide the separately processed historical illumination evidence");
 assert(operationalDoc.includes("**LROC WAC, 100 m:** historical") && operationalDoc.includes("103.786 K"), "Operational readiness documentation must describe the historical lunar evidence and limits");
 assert(read("README.md").includes("Evidence snapshot — 28 November 2026") && read("README.md").includes("NASA LROC WAC"), "README must use the current evidence date and disclose historical WAC evidence");
-assert(read("service-worker.js").includes('CACHE_VERSION="analogx-offline-v15"'), "Offline cache must be refreshed after the updated seven-slide evidence demo");
+assert(read("service-worker.js").includes('CACHE_VERSION="analogx-offline-v16"'), "Offline cache must be refreshed after the updated seven-slide evidence demo");
 assert(read("service-worker.js").includes('"./data/planetary/archive_discovery.json"'), "Offline cache must include planetary archive discovery evidence");
 assert(reviewHtml.includes("independent_of_analogx_score") && reviewHtml.includes("Export review JSON"), "Blind reviewer desk is missing provenance/export safeguards");
 assert(reviewHtml.includes('type="datetime-local"') && reviewHtml.includes("review_date_utc:date"), "Reviewer desk must capture an explicit UTC date-time");
