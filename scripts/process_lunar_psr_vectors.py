@@ -234,7 +234,7 @@ def analyze_psr_features(
             "centroid_latitude_planetocentric_deg": round(float(centroid_lat), 6),
             "centroid_longitude_east_deg": round(float(centroid_lon) % 360.0, 6),
             "distance_from_aoi_boundary_projected_plane_km": round(distance_m / 1000.0, 6),
-            "distance_from_site_center_to_boundary_projected_plane_km": round(distance_to_center_m / 1000.0, 6),
+            "distance_from_site_center_to_polygon_projected_plane_km": round(distance_to_center_m / 1000.0, 6),
             "intersects_study_window": intersects,
             "overlap_area_projected_map_plane_km2": round(overlap_area_km2, 6),
             "geometry_repaired_for_analysis": not original_valid,
@@ -359,7 +359,7 @@ def main() -> None:
                 "bounds_projected_m": [round(v, 3) for v in aoi.bounds],
                 "center_round_trip_latitude_deg": round(center_lat_back, 8),
                 "center_round_trip_longitude_east_deg": round(center_lon_back % 360.0, 8),
-                "area_km2": round(aoi.area / 1_000_000.0, 6),
+                "area_projected_map_plane_km2": round(aoi.area / 1_000_000.0, 6),
             },
             "source": {
                 "provider": "NASA GSFC Planetary Geodesy Data Archive / LOLA",
