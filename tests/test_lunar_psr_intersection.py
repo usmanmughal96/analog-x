@@ -54,7 +54,7 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         self.assertEqual(result["positive_area_overlap_count_within_source"], 1)
         self.assertGreater(result["overlap_area_total_projected_map_plane_km2"], 0)
         row = result["intersecting_psrs"][0]
-        self.assertEqual(row["psr_id"], "inside-psr")
+        self.assertEqual(row["psr_id"], "1266")
         self.assertEqual(row["psr_name"], "Shackleton test PSR")
         self.assertEqual(row["catalogue_area_km2"], 1.31)
         self.assertEqual(row["display_geometry_simplification_tolerance_projected_m"], 20.0)
