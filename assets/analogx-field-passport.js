@@ -389,7 +389,7 @@ function initPwa(){
 async function init(){
  if(!$("fieldPassport"))return;
  const now=new Date();$("axFpObservedAt").value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
- const defaultBackendUrl="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech";
+ const defaultBackendUrl="https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app";
  try{
   const saved=localStorage.getItem("analogx_fp_backend_url");
   $("axFpBackendUrl").value=(saved&&/^https:\/\//i.test(saved))?saved:defaultBackendUrl;
