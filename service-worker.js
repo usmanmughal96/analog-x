@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v18";
+const CACHE_VERSION="analogx-offline-v19";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
@@ -7,7 +7,7 @@ const APP_FILES=[
  "./assets/analogx-labs.js?v=20261115-offline",
  "./assets/analogx-labs.css?v=20261115-offline",
  "./assets/analogx-scout.css?v=20261114-portalfix",
- "./assets/analogx-field-passport.js?v=20261128-vercel-api",
+ "./assets/analogx-field-passport.js?v=20261128-vercel-api2",
  "./assets/analogx-analytics.js?v=20261128",
  "./assets/analogx-field-passport.css?v=20261115-offline"
 ];
