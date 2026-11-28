@@ -1,121 +1,584 @@
 {
-  "generated_at_utc": "2026-11-28T20:09:06+00:00",
-  "provider": "NASA GSFC PGDA LOLA 5 m Site04",
-  "live_source_status": "partial_or_blocked",
+  "generated_at_utc": "2026-11-28T20:20:09+00:00",
+  "provider": "NASA GSFC PGDA LRO LOLA Site04, full-file source rebuild",
+  "verification_method": "local full-raster reads and SHA-256 validation; no remote byte-range access",
+  "overall_status": "verified_full_file_sources_and_independent_recomputation",
+  "source_status": "all_five_original_source_geotiffs_present_hashed_and_read",
+  "range_request_status": "not_used_full_file_transport_is_the_verified_ingestion_method",
+  "source_grid_check": {
+    "status": "passed",
+    "all_five_rasters_aligned": true,
+    "dimensions_px": [
+      3200,
+      3200
+    ],
+    "pixel_size_m": [
+      5,
+      5
+    ],
+    "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+    "per_raster": {
+      "elevation": true,
+      "counts": true,
+      "slope": true,
+      "elevation_uncertainty": true,
+      "slope_uncertainty": true
+    }
+  },
   "files": {
     "elevation": {
-      "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_surf.tif",
-      "status": "opened",
-      "width": 3200,
-      "height": 3200,
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
-      "bounds": [
-        -9000.0,
-        -15000.0,
-        7000.0,
-        1000.0
-      ],
-      "transform": [
-        5.0,
-        0.0,
-        -9000.0,
-        0.0,
-        -5.0,
-        1000.0
-      ],
-      "dtype": "float32",
-      "nodata": "NaN",
-      "block_shapes": [
-        [
-          1,
-          3200
-        ]
-      ],
-      "overviews": [],
-      "driver": "GTiff",
-      "small_window": {
-        "status": "read",
-        "shape": [
-          128,
-          128
+      "filename": "Site04_final_adj_5mpp_surf.tif",
+      "size_bytes": 40980806,
+      "sha256": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758",
+      "sha256_matches_rebuild_and_science_manifests": true,
+      "valid_pixels_read_locally": 10240000,
+      "total_pixels": 10240000,
+      "geotiff": {
+        "width": 3200,
+        "height": 3200,
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": [
+          5.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -5.0,
+          1000.0
         ],
-        "valid_count": 16384,
-        "min": 558.8157958984375,
-        "max": 980.713134765625
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "pixel_size": [
+          5.0,
+          -5.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN"
       }
     },
     "counts": {
-      "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_ldec.tif",
-      "status": "opened",
-      "width": 3200,
-      "height": 3200,
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
-      "bounds": [
-        -9000.0,
-        -15000.0,
-        7000.0,
-        1000.0
-      ],
-      "transform": [
-        5.0,
-        0.0,
-        -9000.0,
-        0.0,
-        -5.0,
-        1000.0
-      ],
-      "dtype": "float32",
-      "nodata": "NaN",
-      "block_shapes": [
-        [
-          1,
-          3200
-        ]
-      ],
-      "overviews": [],
-      "driver": "GTiff",
-      "small_window": {
-        "status": "failed",
-        "error": "RasterioIOError('Read failed. See previous exception for details.')"
-      },
-      "full_band_retry": {
-        "status": "failed",
-        "error": "RasterioIOError('Read failed. See previous exception for details.')"
+      "filename": "Site04_final_adj_5mpp_ldec.tif",
+      "size_bytes": 40980740,
+      "sha256": "fcc8c2219ae2368d5b2a1f6aec05fcf96cf725f3035ac8d80efc312a4ff29227",
+      "sha256_matches_rebuild_and_science_manifests": true,
+      "valid_pixels_read_locally": 10240000,
+      "total_pixels": 10240000,
+      "geotiff": {
+        "width": 3200,
+        "height": 3200,
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": [
+          5.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -5.0,
+          1000.0
+        ],
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "pixel_size": [
+          5.0,
+          -5.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN"
       }
     },
     "slope": {
-      "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_slp.tif",
-      "status": "open_failed",
-      "error": "RasterioIOError('HTTP response code: 403')"
+      "filename": "Site04_final_adj_5mpp_slp.tif",
+      "size_bytes": 40980772,
+      "sha256": "ec3cfa184b114d95aff498e7452764a8569737ae829e7ff3efd38d5187182579",
+      "sha256_matches_rebuild_and_science_manifests": true,
+      "valid_pixels_read_locally": 10240000,
+      "total_pixels": 10240000,
+      "geotiff": {
+        "width": 3200,
+        "height": 3200,
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": [
+          5.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -5.0,
+          1000.0
+        ],
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "pixel_size": [
+          5.0,
+          -5.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN"
+      }
     },
-    "z_uncertainty": {
-      "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_toterr.tif",
-      "status": "open_failed",
-      "error": "RasterioIOError('HTTP response code: 403')"
+    "elevation_uncertainty": {
+      "filename": "Site04_final_adj_5mpp_toterr.tif",
+      "size_bytes": 40980808,
+      "sha256": "416c4baa3b64def0182bb3379a1a9228482efd8ce32a39309ea8de5d0330fbe6",
+      "sha256_matches_rebuild_and_science_manifests": true,
+      "valid_pixels_read_locally": 10240000,
+      "total_pixels": 10240000,
+      "geotiff": {
+        "width": 3200,
+        "height": 3200,
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": [
+          5.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -5.0,
+          1000.0
+        ],
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "pixel_size": [
+          5.0,
+          -5.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN"
+      }
     },
     "slope_uncertainty": {
-      "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_slperr.tif",
-      "status": "open_failed",
-      "error": "RasterioIOError('HTTP response code: 403')"
+      "filename": "Site04_final_adj_5mpp_slperr.tif",
+      "size_bytes": 40980806,
+      "sha256": "067cd4d8e3e8c14a9a5be1915242532f85063f1b300f248407cc8c8b68e90695",
+      "sha256_matches_rebuild_and_science_manifests": true,
+      "valid_pixels_read_locally": 10240000,
+      "total_pixels": 10240000,
+      "geotiff": {
+        "width": 3200,
+        "height": 3200,
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": [
+          5.0,
+          0.0,
+          -9000.0,
+          0.0,
+          -5.0,
+          1000.0
+        ],
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "pixel_size": [
+          5.0,
+          -5.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN"
+      }
     }
   },
-  "published_5m_artifact": {
-    "status": "verified",
-    "path": "data/moon/shackleton_rim_lola.json",
-    "generated_at_utc": "2026-11-22T21:08:58+00:00",
-    "native_pixel_scale_m": 5,
-    "checks": {
-      "elevation_m_moon_me_de421": true,
-      "slope_deg_source_lola_product": true,
-      "elevation_rms_uncertainty_m": true,
-      "slope_rms_uncertainty_deg": true,
-      "grid_coverage": true,
-      "source_products": true
+  "recomputed_terrain_metrics": {
+    "elevation_m_moon_me_de421": {
+      "count": 10240000,
+      "min": -2847.877197265625,
+      "p10": -1863.3876098632813,
+      "median": 668.1879272460938,
+      "p90": 1479.5949829101562,
+      "p95": 1582.9215209960935,
+      "max": 1805.0726318359375
     },
-    "limitations": [
-      "This verifies the committed analysis manifest and reported pixel counts, not the original raw raster bytes.",
-      "Terrain descriptors do not establish landing safety, rover traversability, illumination, or resource abundance."
-    ]
+    "slope_deg_source_lola_product": {
+      "count": 10240000,
+      "min": 0.0,
+      "p10": 7.269358158111572,
+      "median": 20.550517082214355,
+      "p90": 33.16253662109375,
+      "p95": 34.5591510772705,
+      "max": 69.64722442626953
+    },
+    "elevation_rms_uncertainty_m": {
+      "count": 10240000,
+      "min": 0.06385684758424759,
+      "p10": 0.19656045734882355,
+      "median": 0.35968247056007385,
+      "p90": 0.6853621661663055,
+      "p95": 0.8257322192192067,
+      "max": 7.635095596313477
+    },
+    "slope_rms_uncertainty_deg": {
+      "count": 10240000,
+      "min": 0.5000152587890625,
+      "p10": 1.10479816198349,
+      "median": 1.496445119380951,
+      "p90": 2.7838049888610836,
+      "p95": 3.5156527042388905,
+      "max": 28.143030166625977
+    },
+    "3x3_local_relief_m_15m_footprint": {
+      "count": 10227204,
+      "min": 0.010986328125,
+      "p10": 1.61181640625,
+      "median": 4.9034423828125,
+      "p90": 8.609893798828125,
+      "p95": 9.111572265625,
+      "max": 29.160400390625
+    }
   },
-  "overall_status": "published_artifact_verified_live_source_blocked"
+  "metric_comparisons": {
+    "elevation_m_moon_me_de421": {
+      "label": "elevation_m_moon_me_de421",
+      "status": "passed",
+      "checks": {
+        "count": {
+          "passed": true,
+          "actual": 10240000,
+          "expected": 10240000,
+          "difference": 0.0
+        },
+        "min": {
+          "passed": true,
+          "actual": -2847.877197265625,
+          "expected": -2847.877197265625,
+          "difference": 0.0
+        },
+        "p10": {
+          "passed": true,
+          "actual": -1863.3876098632813,
+          "expected": -1863.3876098632813,
+          "difference": 0.0
+        },
+        "median": {
+          "passed": true,
+          "actual": 668.1879272460938,
+          "expected": 668.1879272460938,
+          "difference": 0.0
+        },
+        "p90": {
+          "passed": true,
+          "actual": 1479.5949829101562,
+          "expected": 1479.5949829101562,
+          "difference": 0.0
+        },
+        "p95": {
+          "passed": true,
+          "actual": 1582.9215209960935,
+          "expected": 1582.9215209960935,
+          "difference": 0.0
+        },
+        "max": {
+          "passed": true,
+          "actual": 1805.0726318359375,
+          "expected": 1805.0726318359375,
+          "difference": 0.0
+        }
+      }
+    },
+    "slope_deg_source_lola_product": {
+      "label": "slope_deg_source_lola_product",
+      "status": "passed",
+      "checks": {
+        "count": {
+          "passed": true,
+          "actual": 10240000,
+          "expected": 10240000,
+          "difference": 0.0
+        },
+        "min": {
+          "passed": true,
+          "actual": 0.0,
+          "expected": 0.0,
+          "difference": 0.0
+        },
+        "p10": {
+          "passed": true,
+          "actual": 7.269358158111572,
+          "expected": 7.269358158111572,
+          "difference": 0.0
+        },
+        "median": {
+          "passed": true,
+          "actual": 20.550517082214355,
+          "expected": 20.550517082214355,
+          "difference": 0.0
+        },
+        "p90": {
+          "passed": true,
+          "actual": 33.16253662109375,
+          "expected": 33.16253662109375,
+          "difference": 0.0
+        },
+        "p95": {
+          "passed": true,
+          "actual": 34.5591510772705,
+          "expected": 34.5591510772705,
+          "difference": 0.0
+        },
+        "max": {
+          "passed": true,
+          "actual": 69.64722442626953,
+          "expected": 69.64722442626953,
+          "difference": 0.0
+        }
+      }
+    },
+    "elevation_rms_uncertainty_m": {
+      "label": "elevation_rms_uncertainty_m",
+      "status": "passed",
+      "checks": {
+        "count": {
+          "passed": true,
+          "actual": 10240000,
+          "expected": 10240000,
+          "difference": 0.0
+        },
+        "min": {
+          "passed": true,
+          "actual": 0.06385684758424759,
+          "expected": 0.06385684758424759,
+          "difference": 0.0
+        },
+        "p10": {
+          "passed": true,
+          "actual": 0.19656045734882355,
+          "expected": 0.19656045734882355,
+          "difference": 0.0
+        },
+        "median": {
+          "passed": true,
+          "actual": 0.35968247056007385,
+          "expected": 0.35968247056007385,
+          "difference": 0.0
+        },
+        "p90": {
+          "passed": true,
+          "actual": 0.6853621661663055,
+          "expected": 0.6853621661663055,
+          "difference": 0.0
+        },
+        "p95": {
+          "passed": true,
+          "actual": 0.8257322192192067,
+          "expected": 0.8257322192192067,
+          "difference": 0.0
+        },
+        "max": {
+          "passed": true,
+          "actual": 7.635095596313477,
+          "expected": 7.635095596313477,
+          "difference": 0.0
+        }
+      }
+    },
+    "slope_rms_uncertainty_deg": {
+      "label": "slope_rms_uncertainty_deg",
+      "status": "passed",
+      "checks": {
+        "count": {
+          "passed": true,
+          "actual": 10240000,
+          "expected": 10240000,
+          "difference": 0.0
+        },
+        "min": {
+          "passed": true,
+          "actual": 0.5000152587890625,
+          "expected": 0.5000152587890625,
+          "difference": 0.0
+        },
+        "p10": {
+          "passed": true,
+          "actual": 1.10479816198349,
+          "expected": 1.10479816198349,
+          "difference": 0.0
+        },
+        "median": {
+          "passed": true,
+          "actual": 1.496445119380951,
+          "expected": 1.496445119380951,
+          "difference": 0.0
+        },
+        "p90": {
+          "passed": true,
+          "actual": 2.7838049888610836,
+          "expected": 2.7838049888610836,
+          "difference": 0.0
+        },
+        "p95": {
+          "passed": true,
+          "actual": 3.5156527042388905,
+          "expected": 3.5156527042388905,
+          "difference": 0.0
+        },
+        "max": {
+          "passed": true,
+          "actual": 28.143030166625977,
+          "expected": 28.143030166625977,
+          "difference": 0.0
+        }
+      }
+    },
+    "3x3_local_relief_m_15m_footprint": {
+      "label": "3x3_local_relief_m_15m_footprint",
+      "status": "passed",
+      "checks": {
+        "count": {
+          "passed": true,
+          "actual": 10227204,
+          "expected": 10227204,
+          "difference": 0.0
+        },
+        "min": {
+          "passed": true,
+          "actual": 0.010986328125,
+          "expected": 0.010986328125,
+          "difference": 0.0
+        },
+        "p10": {
+          "passed": true,
+          "actual": 1.61181640625,
+          "expected": 1.61181640625,
+          "difference": 0.0
+        },
+        "median": {
+          "passed": true,
+          "actual": 4.9034423828125,
+          "expected": 4.9034423828125,
+          "difference": 0.0
+        },
+        "p90": {
+          "passed": true,
+          "actual": 8.609893798828125,
+          "expected": 8.609893798828125,
+          "difference": 0.0
+        },
+        "p95": {
+          "passed": true,
+          "actual": 9.111572265625,
+          "expected": 9.111572265625,
+          "difference": 0.0
+        },
+        "max": {
+          "passed": true,
+          "actual": 29.160400390625,
+          "expected": 29.160400390625,
+          "difference": 0.0
+        }
+      }
+    }
+  },
+  "count_map_support": {
+    "valid_count_pixels": 10240000,
+    "positive_direct_return_pixels": 937381,
+    "positive_direct_return_coverage_percent": 9.154111328125,
+    "mean_returns_per_valid_count_pixel": 0.09608525037765503,
+    "median_returns_per_valid_count_pixel": 0.0
+  },
+  "count_map_comparison": {
+    "label": "LOLA direct-return coverage",
+    "status": "passed",
+    "checks": {
+      "valid_count_pixels": {
+        "passed": true,
+        "actual": 10240000,
+        "expected": 10240000,
+        "difference": 0.0
+      },
+      "positive_direct_return_pixels": {
+        "passed": true,
+        "actual": 937381,
+        "expected": 937381,
+        "difference": 0.0
+      },
+      "positive_direct_return_coverage_percent": {
+        "passed": true,
+        "actual": 9.154111328125,
+        "expected": 9.154111328125,
+        "difference": 0.0
+      },
+      "mean_returns_per_valid_count_pixel": {
+        "passed": true,
+        "actual": 0.09608525037765503,
+        "expected": 0.09608525037765503,
+        "difference": 0.0
+      },
+      "median_returns_per_valid_count_pixel": {
+        "passed": true,
+        "actual": 0.0,
+        "expected": 0.0,
+        "difference": 0.0
+      }
+    }
+  },
+  "slope_crosscheck_recomputed": {
+    "valid_comparison_pixels": 10240000,
+    "median_difference_deg": 3.9067972679163177e-07,
+    "mean_difference_deg": -0.0005794583331161227,
+    "mae_deg": 0.0011549249182879538,
+    "rmse_deg": 0.06539263828891778,
+    "p95_absolute_difference_deg": 0.0005049192799884139,
+    "correlation": 0.9999790508026134
+  },
+  "slope_crosscheck_comparison": {
+    "label": "Independent DEM-gradient slope cross-check",
+    "status": "passed",
+    "checks": {
+      "median_difference_deg": {
+        "passed": true,
+        "actual": 3.9067972679163177e-07,
+        "expected": 3.9067972679163177e-07,
+        "difference": 0.0
+      },
+      "mean_difference_deg": {
+        "passed": true,
+        "actual": -0.0005794583331161227,
+        "expected": -0.0005794583331161227,
+        "difference": 0.0
+      },
+      "mae_deg": {
+        "passed": true,
+        "actual": 0.0011549249182879538,
+        "expected": 0.0011549249182879538,
+        "difference": 0.0
+      },
+      "rmse_deg": {
+        "passed": true,
+        "actual": 0.06539263828891778,
+        "expected": 0.06539263828891778,
+        "difference": 0.0
+      },
+      "p95_absolute_difference_deg": {
+        "passed": true,
+        "actual": 0.0005049192799884139,
+        "expected": 0.0005049192799884139,
+        "difference": 0.0
+      },
+      "correlation": {
+        "passed": true,
+        "actual": 0.9999790508026134,
+        "expected": 0.9999790508026134,
+        "difference": 0.0
+      }
+    }
+  },
+  "important_interpretation": [
+    "The LDEM is an interpolated surface; a zero LDEC count means no direct laser return in that map cell, not a missing elevation pixel.",
+    "100% valid interpolated elevation coverage is not 100% direct LOLA observation coverage.",
+    "The NASA uncertainty layers are RMS error products, not probabilities of failure or stand-alone engineering safety limits.",
+    "Terrain-only evidence does not establish rover traversability, landing safety, PSR status, illumination conditions or water-ice abundance."
+  ]
 }
