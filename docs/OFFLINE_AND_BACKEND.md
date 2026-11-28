@@ -47,18 +47,28 @@ PostgreSQL is the recommended shared datastore. The schema indexes record ID, si
 
 This release provides the API source, corrected Docker image (including the committed science-pack JSON files), Compose configuration and automated API smoke tests. It does not claim that a public backend host, database, write token or TLS endpoint has already been provisioned. The static application remains usable without deploying the optional backend.
 
+### Card-free preview deployment (Railway + Neon)
+
+The repository includes a [Railway configuration](../railway.json) for the FastAPI API. For a free, low-traffic preview without entering payment details, use Railway for the API and Neon for PostgreSQL:
+
+1. Create a Railway account and choose the Free plan. The current free plan requires no credit card and includes $1 of resource usage per month. Free services sleep after 5–10 minutes without outbound traffic and wake on the next request; the $1 covers CPU, RAM, egress and any Railway volume usage. If the allowance is exhausted, services stop until the next billing cycle. This is a preview tier, not an always-on production commitment.
+2. Create a Neon Free project and copy its pooled PostgreSQL connection string. The current Free plan includes 1 GB of storage, 100 compute-hours and 5 GB of public transfer per project each month. Neon suspends compute when a limit is reached; the database data is retained. Keep independent exports of important field observations.
+3. In Railway, create a project and add a service from this GitHub repository, branch `main`. Keep the repository root as the service root directory so that the science-pack `data/` files remain inside the Docker build context. The root-level `railway.json` selects `backend/Dockerfile` and the `/health` health check.
+4. Add these service variables in Railway. Treat the two secrets as private; never commit them:
+   - `APP_ENV=production`
+   - `PORT=8000`
+   - `DATABASE_URL=<Neon pooled PostgreSQL connection string>`
+   - `WRITE_API_KEY=<a strong, randomly generated bearer token>`
+   - `CORS_ORIGINS=https://usmanmughal96.github.io`
+5. Expose the container's HTTP port `8000` and allow the first deployment to build. The API container includes the committed science-pack JSON data and starts Uvicorn on port 8000.
+6. Verify `https://YOUR-RAILWAY-DOMAIN/health` returns `ok: true`, `database: connected`, and `storage: PostgreSQL`. Then verify `/api/v1/catalog` and `/api/v1/science/manifest`. An unauthenticated request to `/api/v1/field-records` must return HTTP 401.
+7. In the Field Evidence Passport, set the backend URL to the Railway HTTPS domain and enter the same bearer token in the private write-token field. Test connection, fetch shared records, then sync a test record and confirm it appears in shared records.
+
+Use Neon's pooled connection string rather than opening a direct database connection per request. Do not expose the database publicly; the API only needs its outbound TLS connection to Neon. The Railway API and Neon database are separate services, so exhausting Railway's compute allowance does not delete the database. Free-tier limits still apply, and this setup is for a working preview rather than a production field-data archive.
+
 ### Optional Render deployment
 
-The repository includes a [Render Blueprint](../render.yaml) for a low-cost preview web service. To deploy it:
-
-1. Push/merge the backend deployment branch and open [Render Blueprints](https://dashboard.render.com/blueprints).
-2. Connect this GitHub repository and select `render.yaml`.
-3. Before or during the first deploy, create a persistent PostgreSQL database with a provider of your choice and add its private connection URL as `DATABASE_URL`. The API normalizes common PostgreSQL URL formats and uses psycopg 3.
-4. Keep `APP_ENV=production`, use the generated `WRITE_API_KEY`, and retain `CORS_ORIGINS=https://usmanmughal96.github.io`.
-5. Deploy, then verify `https://YOUR-SERVICE.onrender.com/health` returns `ok: true` and `database: connected`.
-6. In the Field Evidence Passport, set the backend URL to the deployed HTTPS origin and enter the generated bearer token when syncing records.
-
-The Blueprint uses Render's free web-service tier and a free PostgreSQL database for a no-cost integration preview. Free web services can spin down and their local filesystem is ephemeral. The free PostgreSQL database is limited to 1 GB, has no backups and expires after 30 days. Do not use it as the only copy of real field observations. Upgrade to a paid PostgreSQL plan with backups before relying on it for durable field records; review current provider pricing before enabling paid resources. The API does not become public merely by committing this file: a Render workspace must be connected and the Blueprint applied by an account owner.
+The repository also retains a [Render Blueprint](../render.yaml). Render's static GitHub Pages site is already deployed, but the API Blueprint has not been applied because the connected Render workspace returned a `need_payment_info` requirement. Do not treat the API as live until a real hosted `/health` response has been verified. Render's free PostgreSQL tier also has time and backup limitations, so keep independent exports of any real field observations.
 
 ## Data and scientific boundaries
 
