@@ -229,14 +229,14 @@ def analyze_psr_features(
 
         row = {
             "psr_id": str(psr_id),
-            "area_km2": round(area_km2, 4),
-            "geometry_area_km2": round(float(geometry.area) / 1_000_000.0, 4),
+            "area_projected_map_plane_km2": round(area_km2, 4),
+            "geometry_area_projected_map_plane_km2": round(float(geometry.area) / 1_000_000.0, 4),
             "centroid_latitude_planetocentric_deg": round(float(centroid_lat), 6),
             "centroid_longitude_east_deg": round(float(centroid_lon) % 360.0, 6),
             "distance_from_aoi_boundary_projected_plane_km": round(distance_m / 1000.0, 6),
             "distance_from_site_center_to_boundary_projected_plane_km": round(distance_to_center_m / 1000.0, 6),
             "intersects_study_window": intersects,
-            "overlap_area_km2": round(overlap_area_km2, 6),
+            "overlap_area_projected_map_plane_km2": round(overlap_area_km2, 6),
             "geometry_repaired_for_analysis": not original_valid,
         }
         if intersects and clipped is not None and not clipped.is_empty:
@@ -267,7 +267,7 @@ def analyze_psr_features(
         "positive_area_overlap_count_within_source": positive_area_overlap_count,
         "overlap_area_total_projected_map_plane_km2": round(overlap_area_total_km2, 6),
         "overlap_area_sum_before_union_projected_map_plane_km2": round(overlap_area_sum_km2, 6),
-        "duplicate_overlap_area_removed_by_union_km2": round(duplicate_overlap_area_km2, 6),
+        "duplicate_overlap_area_removed_by_union_projected_map_plane_km2": round(duplicate_overlap_area_km2, 6),
         "intersecting_psrs": intersecting,
         "nearest_psrs_within_radius": rows[:20],
         "nearest_boundary_within_report_radius_projected_plane_km": (
@@ -403,7 +403,7 @@ def main() -> None:
         "source_features": analysis["feature_count_in_source"],
         "intersecting_polygons": analysis["intersecting_polygon_count_within_source"],
         "positive_area_intersections": analysis["positive_area_overlap_count_within_source"],
-        "overlap_area_projected_map_plane_km2": analysis["overlap_area_total_km2"],
+        "overlap_area_total_projected_map_plane_km2": analysis["overlap_area_total_projected_map_plane_km2"],
         "nearest_boundary_projected_map_plane_km": analysis["nearest_boundary_within_report_radius_projected_plane_km"],
         "sidecars": [{k:v for k,v in row.items() if k!="url"} for row in downloads],
     }, indent=2))
