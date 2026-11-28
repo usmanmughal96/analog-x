@@ -113,7 +113,19 @@ def parse_projection(prj_path: Path) -> CRS:
 
 def build_study_aoi(target_crs: CRS):
     """Project the site centre and construct its declared 29.6 km square."""
-    source_crs = make_lunar_geographic_crs()
+    # Use the exact geodetic CRS embedded in the source .PRJ. This keeps
+    # the longitude direction, prime meridian and lunar datum aligned with
+    # the delivered polygon coordinates rather than assuming an Earth CRS.
+    source_crs = target_crs.geodetic_crs
+    if source_crs is None or not source_crs.is_geographic:
+        raise ValueError("PGDA PSR projection does not expose a geographic lunar CRS")
+    if not math.isclose(
+        source_crs.ellipsoid.semi_major_metre,
+        LUNAR_RADIUS_M,
+        rel_tol=0,
+        abs_tol=1.0,
+    ):
+        raise ValueError("PGDA geodetic CRS uses an unexpected lunar reference radius")
     forward = Transformer.from_crs(source_crs, target_crs, always_xy=True)
     inverse = Transformer.from_crs(target_crs, source_crs, always_xy=True)
     center_x, center_y = forward.transform(
