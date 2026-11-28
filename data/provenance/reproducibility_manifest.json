@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-28T17:37:43+00:00",
-  "repository_commit_before_manifest_commit": "7607aaa782beb6237fbc915ac3d799c8e5861f74",
+  "generated_at_utc": "2026-11-28T17:39:19+00:00",
+  "repository_commit_before_manifest_commit": "148d81583302798f86dc5ee74b994d886134a5fc",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 239,
+  "file_count": 240,
   "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
   "source_registry_records": [
     {
@@ -1659,6 +1659,12 @@
       "path": ".github/workflows/global-ranking-release.yml",
       "size_bytes": 4240,
       "sha256": "15088fdc106e2932ad61548be69f3babcdb613c8a7db1dd7f6b06ad909842ba3",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/neon-api-smoke.yml",
+      "size_bytes": 3154,
+      "sha256": "61034a8db77c2dc8eaa83a0e0a9ff0dff8665161ada63e140021a1611772e68d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
