@@ -83,7 +83,7 @@ A live [GitHub Actions smoke-test workflow](../.github/workflows/neon-api-smoke.
 
 **Free-tier and operational limits**
 
-The Neon Free plan has usage quotas and can suspend compute when a quota is reached; a sleeping database/function may take time to resume. This is a low-traffic demonstration backend, not an always-on production archive or a substitute for independently backed-up research records. Export field observations regularly. The backend function is currently deployed to the Neon branch; its deployed bundle and private environment are managed in Neon. Do not commit connection strings or write tokens.
+The Neon Free plan has usage quotas and can suspend compute when a quota is reached; a sleeping database/function may take time to resume. This is a low-traffic demonstration backend, not an always-on production archive or a substitute for independently backed-up research records. Export field observations regularly. The deployed Function source is versioned at [`backend/neon-function/index.mjs`](../backend/neon-function/index.mjs); the active bundle is deployed to the Neon `main` branch. Its private environment is managed in Neon. For a code release, rebuild and deploy the Function from that source against the same branch, preserving the existing `ANALOGX_DATABASE_URL`, `WRITE_API_KEY` and `CORS_ORIGINS` environment variables. Do not commit connection strings or write tokens.
 
 ### Optional Render deployment
 
