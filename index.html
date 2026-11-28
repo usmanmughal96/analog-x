@@ -101,6 +101,7 @@
 <link rel='stylesheet' href='./assets/analogx-labs.css?v=20261115-offline'>
 <link rel='stylesheet' href='./assets/analogx-scout.css?v=20261114-portalfix'>
 <link rel='stylesheet' href='./assets/analogx-field-passport.css?v=20261115-v2'>
+<script defer src="./assets/analogx-analytics.js?v=20261128"></script>
 </head>
 <body>
 <div class="launchScreen" id="launchScreen" role="dialog" aria-modal="true" aria-label="Opening ANALOG-X planetary research portal" tabindex="0">
@@ -510,8 +511,8 @@
   <div class="axFpRecordHeader"><span>LOCAL STATION REGISTER</span><span id="axFpRecordCount">0 records</span></div><div class="axFpRecords" id="axFpRecords"><p class="axFpEmpty">No field records saved yet.</p></div>
   <div class="axFpActions"><button class="axFpButton secondary" id="axFpExportJson">EXPORT JSON</button><button class="axFpButton secondary" id="axFpExportGeoJson">EXPORT GEOJSON</button><button class="axFpButton secondary" id="axFpExportCsv">EXPORT CSV</button><label class="axFpButton secondary" for="axFpImport">IMPORT FIELD JSON</label><input id="axFpImport" type="file" accept="application/json,.json" hidden></div>
   <div class="axFpSync">
-   <div class="axFpField"><label for="axFpBackendUrl">Optional self-hosted backend URL</label><input id="axFpBackendUrl" type="url" placeholder="http://localhost:8000"></div>
-   <div class="axFpField"><label for="axFpApiKey">Backend write token (required for hosted sync)</label><input id="axFpApiKey" type="password" autocomplete="off" placeholder="Paste the private Render WRITE_API_KEY"></div>
+   <div class="axFpField"><label for="axFpBackendUrl">Optional self-hosted backend URL</label><input id="axFpBackendUrl" type="url" value="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech" placeholder="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech"></div>
+   <div class="axFpField"><label for="axFpApiKey">Backend write token (required for hosted sync)</label><input id="axFpApiKey" type="password" autocomplete="off" placeholder="Paste the private ANALOG-X backend bearer token"></div>
    <div class="axFpActions"><button class="axFpButton secondary" id="axFpTestBackend" type="button">TEST CONNECTION</button><button class="axFpButton secondary" id="axFpFetchShared" type="button" disabled>FETCH SHARED RECORDS</button><button class="axFpButton secondary" id="axFpSync" type="button" disabled>SYNC LOCAL RECORDS</button></div>
    <p class="axFpEmpty" id="axFpBackendStatus" role="status" aria-live="polite">Backend not configured. Local-only field records remain available.</p>
   </div>
