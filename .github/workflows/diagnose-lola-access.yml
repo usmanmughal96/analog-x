@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/diagnose_lola_access.py"
+      - ".github/workflows/diagnose-lola-access.yml"\n      - "scripts/diagnose_lola_access.py"
       - "scripts/rebuild_shackleton_lola_5m.py"
       - "data/moon/lola_5m_reproducibility.json"
       - "data/moon/shackleton_rim_lola.json"
