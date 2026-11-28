@@ -35,6 +35,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install and smoke-test the FastAPI backend
+        env:
+          APP_ENV: test
+          DATABASE_URL: sqlite:////tmp/analogx-backend-ci.db
+          WRITE_API_KEY: ci-only-test-token
+          CORS_ORIGINS: https://usmanmughal96.github.io
+        run: |
+          python -m pip install -r backend/requirements.txt
+          python backend/smoke_test.py
+
+      - name: Build the production backend container
+        run: docker build --file backend/Dockerfile --tag analog-x-api:ci .
+
       - name: Validate GitHub Actions workflow YAML syntax
         run: |
           python -m pip install --upgrade pyyaml requests pyshp pyproj shapely
