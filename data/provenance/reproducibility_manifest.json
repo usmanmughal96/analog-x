@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-28T20:14:05+00:00",
-  "repository_commit_before_manifest_commit": "4bdbdac5372793b2473876f57fd349c9dbe2521a",
+  "generated_at_utc": "2026-11-28T20:16:29+00:00",
+  "repository_commit_before_manifest_commit": "db2c1e77e32f10a6388af8fd02de057823993f73",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 244,
+  "file_count": 246,
   "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
   "source_registry_records": [
     {
@@ -552,6 +552,12 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/moon/lola_5m_reproducibility.json",
+      "size_bytes": 10632,
+      "sha256": "b0e9bfeb0f165f2ac9e49221348cb663c85571d6a9a4d85bc2043f4dc24a8dde",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/moon/lola_access_diagnostic.json",
       "size_bytes": 4142,
       "sha256": "930a1fde7beb762ba1034e05d73d9236bc16a10df49abda89349219a39394712",
@@ -619,8 +625,8 @@
     },
     {
       "path": "data/moon/shackleton_rim_lola.json",
-      "size_bytes": 7664,
-      "sha256": "5ea5d5949d702a69d76848a00530004bb993ac239da3212d7d92f003c385d5e6",
+      "size_bytes": 16874,
+      "sha256": "abf3da8ecf689a333d9c9ffbd0bc42a36f11a488df070d9b20ff7535ac22d2ac",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1321,8 +1327,8 @@
     },
     {
       "path": "scripts/rebuild_shackleton_lola_5m.py",
-      "size_bytes": 21669,
-      "sha256": "a053e90c69ba22f57dd3d462fc5a838fbd416327283040f0fe3cc8f0d8a15728",
+      "size_bytes": 22321,
+      "sha256": "0406101b6dd80482792a6eb2295f9853e0feabb4f8a080aab1b313a7bc1e55b4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1686,6 +1692,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/rebuild-shackleton-lola-5m.yml",
+      "size_bytes": 2027,
+      "sha256": "106fad46280d9d23ad274fd58e0c2fd2ea210cc6babe43985d1e8c10c4f40cc1",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_analog_label_validation.py",
       "size_bytes": 6092,
       "sha256": "fe859807d43341aca22c2252c928040b2d48d01ceb543b8666cf6c37a3ac4deb",
@@ -1765,8 +1777,8 @@
     },
     {
       "path": "tests/test_rebuild_shackleton_lola_5m.py",
-      "size_bytes": 3579,
-      "sha256": "f7290ae654e4c148b859991ed762d6833ee7c8f8ad650accb19a8d27d8455bd8",
+      "size_bytes": 3834,
+      "sha256": "33e5388464077199e422b7431f6c3613094c7c490a4711ad663c07c8a81a7004",
       "evidence_class_hint": "method_or_documentation"
     },
     {
