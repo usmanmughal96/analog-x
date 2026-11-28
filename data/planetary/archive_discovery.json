@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "generated_at_utc": "2026-11-28T16:52:28+00:00",
+  "generated_at_utc": "2026-11-28T19:48:22+00:00",
   "purpose": "Fallback archive discovery for planetary products when the federated PDS Search API is unavailable.",
   "coverage": "Targeted metadata discovery for Nili Patera HiRISE DTM products, regional MOLA MEGDR, lunar LOLA GDR, Diviner PRP and Nili-area HiRISE RDR observations. Every returned HiRISE DTM has an independent capped PDS-label footprint inspection.",
   "nili_patera_aoi": {
@@ -85,64 +85,6 @@
   },
   "nili_hirise_dtm_references": [
     {
-      "pdsid": "DTEED_013582_1895_020940_1895_A01",
-      "ode_id": "26731117",
-      "title": "Mound on Nili Patera floor",
-      "data_file_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG",
-      "relative_path_to_volume": "dtm\\esp\\orb_013500_013599\\esp_013582_1895_esp_020940_1895\\",
-      "reported_file_size_mb": null,
-      "label_inspection": {
-        "pdsid": "DTEED_013582_1895_020940_1895_A01",
-        "ode_id": "26731117",
-        "status": "label_verified_bounds_outside_core_aoi",
-        "source_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG",
-        "http_status": 206,
-        "content_range": "bytes 0-262143/110264504",
-        "bytes_read": 262144,
-        "max_bytes": 262144,
-        "label_terminated": true,
-        "fields": {
-          "PDS_VERSION_ID": "PDS3",
-          "PRODUCT_ID": "DTEED_013582_1895_020940_1895_A01",
-          "DATA_SET_ID": "MRO-M-HIRISE-5-DTM-V1.0",
-          "MAP_PROJECTION_TYPE": "EQUIRECTANGULAR",
-          "MAP_SCALE": 2.0227548569338,
-          "MAP_RESOLUTION": 29302.62344726,
-          "CENTER_LATITUDE": 5,
-          "CENTER_LONGITUDE": 67.35,
-          "MINIMUM_LATITUDE": 9.0039439105009,
-          "MAXIMUM_LATITUDE": 9.2814745285646,
-          "WESTERNMOST_LONGITUDE": 67.29196157,
-          "EASTERNMOST_LONGITUDE": 67.40801711,
-          "LINE_SAMPLES": 3389,
-          "LINES": 8133,
-          "SAMPLE_TYPE": "PC_REAL",
-          "SAMPLE_BITS": 32,
-          "OFFSET": 0,
-          "SCALING_FACTOR": 1,
-          "MISSING_CONSTANT": "16#FF7FFFFB#",
-          "POSITIVE_LONGITUDE_DIRECTION": "EAST",
-          "A_AXIS_RADIUS": 3396.0368126024,
-          "C_AXIS_RADIUS": 3396.0368126024
-        },
-        "bounds": {
-          "min_lat": 9.0039439105009,
-          "max_lat": 9.2814745285646,
-          "west_lon": 67.29196157,
-          "east_lon": 67.40801711
-        },
-        "core_mola_aoi_footprint_intersection": false,
-        "limitations": [
-          "Only a bounded byte-range prefix is requested; the full DTM raster is not downloaded.",
-          "Footprint intersection is computed only when the embedded label provides all four geographic bounds.",
-          "A geographic bounding-box intersection is not proof of raster co-registration, pixel-level coverage, rover safety or route suitability."
-        ],
-        "final_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG"
-      },
-      "core_mola_aoi_footprint_intersection": false,
-      "metadata_boundary": "The complete PDS-label bounding box does not intersect the original MOLA comparison AOI. Keep this DTM as a separate adjacent reference."
-    },
-    {
       "pdsid": "DTEEC_017762_1890_018039_1890_A01",
       "ode_id": "26731299",
       "title": "Topography of Moving Dunes in Nili Patera",
@@ -196,6 +138,64 @@
           "A geographic bounding-box intersection is not proof of raster co-registration, pixel-level coverage, rover safety or route suitability."
         ],
         "final_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_017700_017799/ESP_017762_1890_ESP_018039_1890/DTEEC_017762_1890_018039_1890_A01.IMG"
+      },
+      "core_mola_aoi_footprint_intersection": false,
+      "metadata_boundary": "The complete PDS-label bounding box does not intersect the original MOLA comparison AOI. Keep this DTM as a separate adjacent reference."
+    },
+    {
+      "pdsid": "DTEED_013582_1895_020940_1895_A01",
+      "ode_id": "26731117",
+      "title": "Mound on Nili Patera floor",
+      "data_file_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG",
+      "relative_path_to_volume": "dtm\\esp\\orb_013500_013599\\esp_013582_1895_esp_020940_1895\\",
+      "reported_file_size_mb": null,
+      "label_inspection": {
+        "pdsid": "DTEED_013582_1895_020940_1895_A01",
+        "ode_id": "26731117",
+        "status": "label_verified_bounds_outside_core_aoi",
+        "source_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG",
+        "http_status": 206,
+        "content_range": "bytes 0-262143/110264504",
+        "bytes_read": 262144,
+        "max_bytes": 262144,
+        "label_terminated": true,
+        "fields": {
+          "PDS_VERSION_ID": "PDS3",
+          "PRODUCT_ID": "DTEED_013582_1895_020940_1895_A01",
+          "DATA_SET_ID": "MRO-M-HIRISE-5-DTM-V1.0",
+          "MAP_PROJECTION_TYPE": "EQUIRECTANGULAR",
+          "MAP_SCALE": 2.0227548569338,
+          "MAP_RESOLUTION": 29302.62344726,
+          "CENTER_LATITUDE": 5,
+          "CENTER_LONGITUDE": 67.35,
+          "MINIMUM_LATITUDE": 9.0039439105009,
+          "MAXIMUM_LATITUDE": 9.2814745285646,
+          "WESTERNMOST_LONGITUDE": 67.29196157,
+          "EASTERNMOST_LONGITUDE": 67.40801711,
+          "LINE_SAMPLES": 3389,
+          "LINES": 8133,
+          "SAMPLE_TYPE": "PC_REAL",
+          "SAMPLE_BITS": 32,
+          "OFFSET": 0,
+          "SCALING_FACTOR": 1,
+          "MISSING_CONSTANT": "16#FF7FFFFB#",
+          "POSITIVE_LONGITUDE_DIRECTION": "EAST",
+          "A_AXIS_RADIUS": 3396.0368126024,
+          "C_AXIS_RADIUS": 3396.0368126024
+        },
+        "bounds": {
+          "min_lat": 9.0039439105009,
+          "max_lat": 9.2814745285646,
+          "west_lon": 67.29196157,
+          "east_lon": 67.40801711
+        },
+        "core_mola_aoi_footprint_intersection": false,
+        "limitations": [
+          "Only a bounded byte-range prefix is requested; the full DTM raster is not downloaded.",
+          "Footprint intersection is computed only when the embedded label provides all four geographic bounds.",
+          "A geographic bounding-box intersection is not proof of raster co-registration, pixel-level coverage, rover safety or route suitability."
+        ],
+        "final_url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG"
       },
       "core_mola_aoi_footprint_intersection": false,
       "metadata_boundary": "The complete PDS-label bounding box does not intersect the original MOLA comparison AOI. Keep this DTM as a separate adjacent reference."
@@ -324,8 +324,8 @@
     "labels_with_verified_geographic_bounds": 4,
     "bbox_intersecting_core_mola_aoi": [],
     "bbox_outside_core_mola_aoi": [
-      "DTEED_013582_1895_020940_1895_A01",
       "DTEEC_017762_1890_018039_1890_A01",
+      "DTEED_013582_1895_020940_1895_A01",
       "DTEEC_043779_1890_043423_1890_A01",
       "DTEEC_050438_1890_051071_1890_A01"
     ],
@@ -370,19 +370,6 @@
         "products_returned": 4,
         "products": [
           {
-            "ode_id": "26731117",
-            "pdsid": "DTEED_013582_1895_020940_1895_A01",
-            "ihid": "MRO",
-            "iid": "HIRISE",
-            "pt": "DTM",
-            "Data_Set_Id": "MRO-M-HIRISE-5-DTM-V1.0",
-            "PDSVolume_id": "MROHR_0001",
-            "RelativePathToVol": "dtm\\esp\\orb_013500_013599\\esp_013582_1895_esp_020940_1895\\",
-            "LabelFileName": "dteed_013582_1895_020940_1895_a01.img",
-            "Product_creation_time": "0000-00-00T00:00:00.000",
-            "Target_name": "MARS"
-          },
-          {
             "ode_id": "26731299",
             "pdsid": "DTEEC_017762_1890_018039_1890_A01",
             "ihid": "MRO",
@@ -392,6 +379,19 @@
             "PDSVolume_id": "MROHR_0001",
             "RelativePathToVol": "dtm\\esp\\orb_017700_017799\\esp_017762_1890_esp_018039_1890\\",
             "LabelFileName": "dteec_017762_1890_018039_1890_a01.img",
+            "Product_creation_time": "0000-00-00T00:00:00.000",
+            "Target_name": "MARS"
+          },
+          {
+            "ode_id": "26731117",
+            "pdsid": "DTEED_013582_1895_020940_1895_A01",
+            "ihid": "MRO",
+            "iid": "HIRISE",
+            "pt": "DTM",
+            "Data_Set_Id": "MRO-M-HIRISE-5-DTM-V1.0",
+            "PDSVolume_id": "MROHR_0001",
+            "RelativePathToVol": "dtm\\esp\\orb_013500_013599\\esp_013582_1895_esp_020940_1895\\",
+            "LabelFileName": "dteed_013582_1895_020940_1895_a01.img",
             "Product_creation_time": "0000-00-00T00:00:00.000",
             "Target_name": "MARS"
           },
