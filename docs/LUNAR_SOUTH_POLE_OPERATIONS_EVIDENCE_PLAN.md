@@ -9,6 +9,7 @@
 - The NASA PGDA Site04 product directory also publishes total elevation RMS-error and slope RMS-error GeoTIFFs and 100 elevation clones; the workflow is being extended to ingest the two uncertainty rasters.
 - NASA Diviner PRP V2.0 model-derived temperature and water-ice stability-depth context.
 - A separate 80 m LOLA polar elevation/support profile.
+- **In progress:** NASA GSFC PGDA `LPSR_80S_20MPP_ADJ_1km2` LOLA-derived south-polar PSR vector subset (>1 km², 80°S–90°S). A reproducible CI job downloads and hashes the `.SHP/.SHX/.DBF/.PRJ` sidecars, validates the lunar polar-stereographic CRS and tests polygon intersection against the existing 29.6 km Shackleton window. Until that first live build succeeds, the committed site-specific report remains `awaiting_source_processing`; no overlap or nearest-PSR distance is claimed.
 
 ## Newly adopted uncertainty products
 
@@ -17,6 +18,7 @@ NASA PGDA product 78 publishes Site04 total elevation RMS-error and slope RMS-er
 ## Formal PSR and illumination sources
 
 1. **LROC Permanently Shadowed Regions Atlas:** use the [official PSR Atlas](https://lroc.im-ldi.com/atlases/psr), its downloadable atlas and source record/map metadata, not a 5% threshold applied to WAC frequency. Each PSR geometry must be intersected with the project AOI in the correct lunar coordinate system and linked to its atlas ID, pixel-scale range and coverage/quality metadata. The registry keeps the atlas as reference_only until a verified AOI geometry is ingested.
+   - **Distinct PGDA polygon product:** `LPSR_80S_20MPP_ADJ_1km2` is a LOLA-derived vector subset of mapped PSRs larger than 1 km². It is separate from the image-atlas record. The ANALOG-X processor uses the exact projection in the downloaded `.PRJ`, reports clipped polygon intersections and nearest boundaries, and retains sidecar SHA-256 hashes. The 20 m grid spacing does not guarantee 20 m boundary accuracy. This vector product is not an ice detection.
 2. **NASA LROC WAC historical illumination:** retain current two integrated WAC products as historical screening evidence only. Do not label their 2010–2011 frequency as a 2026–2030 forecast.
 3. **Mission-date illumination:** use pinned NASA/JPL [NAIF SPICE kernels](https://naif.jpl.nasa.gov/naif/data.html) for a terrain-based Sun-vector/ephemeris simulation over the planned mission interval, with explicit time system, kernel versions, lunar frame, latitude/longitude, terrain resolution, observer height and time step. Compare modeled illumination with the LROC WAC historical product as a consistency check, not as interchangeable data.
 4. **LOLA uncertainty ensemble:** use the published Site04 clones or propagate the supplied height/slope RMS error through an appropriate ensemble method. Report the spread in slope and illumination statistics. A per-pixel RMS layer alone is not a probability of safety.
