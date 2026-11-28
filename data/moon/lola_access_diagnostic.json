@@ -1,5 +1,7 @@
 {
-  "generated_at_utc": "2026-11-28T20:01:33+00:00",
+  "generated_at_utc": "2026-11-28T20:09:06+00:00",
+  "provider": "NASA GSFC PGDA LOLA 5 m Site04",
+  "live_source_status": "partial_or_blocked",
   "files": {
     "elevation": {
       "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_surf.tif",
@@ -22,7 +24,7 @@
         1000.0
       ],
       "dtype": "float32",
-      "nodata": NaN,
+      "nodata": "NaN",
       "block_shapes": [
         [
           1,
@@ -63,7 +65,7 @@
         1000.0
       ],
       "dtype": "float32",
-      "nodata": NaN,
+      "nodata": "NaN",
       "block_shapes": [
         [
           1,
@@ -73,6 +75,10 @@
       "overviews": [],
       "driver": "GTiff",
       "small_window": {
+        "status": "failed",
+        "error": "RasterioIOError('Read failed. See previous exception for details.')"
+      },
+      "full_band_retry": {
         "status": "failed",
         "error": "RasterioIOError('Read failed. See previous exception for details.')"
       }
@@ -92,5 +98,24 @@
       "status": "open_failed",
       "error": "RasterioIOError('HTTP response code: 403')"
     }
-  }
+  },
+  "published_5m_artifact": {
+    "status": "verified",
+    "path": "data/moon/shackleton_rim_lola.json",
+    "generated_at_utc": "2026-11-22T21:08:58+00:00",
+    "native_pixel_scale_m": 5,
+    "checks": {
+      "elevation_m_moon_me_de421": true,
+      "slope_deg_source_lola_product": true,
+      "elevation_rms_uncertainty_m": true,
+      "slope_rms_uncertainty_deg": true,
+      "grid_coverage": true,
+      "source_products": true
+    },
+    "limitations": [
+      "This verifies the committed analysis manifest and reported pixel counts, not the original raw raster bytes.",
+      "Terrain descriptors do not establish landing safety, rover traversability, illumination, or resource abundance."
+    ]
+  },
+  "overall_status": "published_artifact_verified_live_source_blocked"
 }
