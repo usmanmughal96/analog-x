@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "22"
       - name: Check browser and Worker JavaScript syntax
@@ -34,7 +34,7 @@ jobs:
         run: node scripts/validate_project.mjs
 
       - name: Set up Python for field and source registry validation
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -113,6 +113,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: validate
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -126,12 +127,12 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: .
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
