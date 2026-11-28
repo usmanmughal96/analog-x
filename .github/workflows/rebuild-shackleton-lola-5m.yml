@@ -1,0 +1,67 @@
+name: Rebuild Shackleton Rim 5 m LOLA evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/rebuild_shackleton_lola_5m.py"
+      - "tests/test_rebuild_shackleton_lola_5m.py"
+      - ".github/workflows/rebuild-shackleton-lola-5m.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore verified raw LOLA source cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw/lola_site04_5m
+          key: analogx-lola-site04-5m-pgda-v1
+
+      - name: Install geospatial processing dependencies
+        run: python -m pip install --upgrade requests rasterio numpy scipy
+
+      - name: Test raster integrity and statistics helpers
+        run: python -m unittest tests.test_rebuild_shackleton_lola_5m
+
+      - name: Download, verify and independently rebuild 5 m LOLA metrics
+        id: build
+        run: python scripts/rebuild_shackleton_lola_5m.py
+
+      - name: Save successfully downloaded raw source cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw/lola_site04_5m
+          key: analogx-lola-site04-5m-pgda-v1
+
+      - name: Publish reproducibility report and rebuilt science report
+        if: always()
+        run: |
+          if [[ -f data/moon/lola_5m_reproducibility.json ]]; then
+            bash scripts/commit_generated_data.sh "Rebuild and verify Shackleton 5m LOLA evidence" data/moon/lola_5m_reproducibility.json data/moon/shackleton_rim_lola.json
+          else
+            echo "::error::No LOLA reproducibility report was produced."
+            exit 1
+          fi
