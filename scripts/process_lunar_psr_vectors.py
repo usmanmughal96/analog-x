@@ -223,9 +223,9 @@ def analyze_psr_features(
         psr_id = _first_attr(attributes, "PSR_ID", "ID", "OBJECTID", "FID")
         if psr_id is None:
             psr_id = f"feature-{index + 1}"
-        area_km2 = _number(_first_attr(attributes, "AREA", "AREA_KM2", "AREA_SQKM"))
-        if area_km2 is None:
-            area_km2 = float(geometry.area) / 1_000_000.0
+        # Compute area from the validated source-CRS polygon geometry. ODE/DBF
+        # area fields may have undocumented units and are not used as substitutes.
+        area_km2 = float(geometry.area) / 1_000_000.0
 
         row = {
             "psr_id": str(psr_id),
@@ -233,8 +233,8 @@ def analyze_psr_features(
             "geometry_area_km2": round(float(geometry.area) / 1_000_000.0, 4),
             "centroid_latitude_planetocentric_deg": round(float(centroid_lat), 6),
             "centroid_longitude_east_deg": round(float(centroid_lon) % 360.0, 6),
-            "distance_from_aoi_boundary_km": round(distance_m / 1000.0, 6),
-            "distance_from_site_center_to_boundary_km": round(distance_to_center_m / 1000.0, 6),
+            "distance_from_aoi_boundary_projected_plane_km": round(distance_m / 1000.0, 6),
+            "distance_from_site_center_to_boundary_projected_plane_km": round(distance_to_center_m / 1000.0, 6),
             "intersects_study_window": intersects,
             "overlap_area_km2": round(overlap_area_km2, 6),
             "geometry_repaired_for_analysis": not original_valid,
@@ -270,8 +270,8 @@ def analyze_psr_features(
         "duplicate_overlap_area_removed_by_union_km2": round(duplicate_overlap_area_km2, 6),
         "intersecting_psrs": intersecting,
         "nearest_psrs_within_radius": rows[:20],
-        "nearest_boundary_within_report_radius_km": (
-            rows[0]["distance_from_aoi_boundary_km"] if rows else None
+        "nearest_boundary_within_report_radius_projected_plane_km": (
+            rows[0]["distance_from_aoi_boundary_projected_plane_km"] if rows else None
         ),
         "nearby_radius_km": nearby_radius_km,
     }
@@ -381,8 +381,8 @@ def main() -> None:
             "method": {
                 "intersection": "Shapely polygon intersection in the exact south-polar stereographic CRS declared by the downloaded PGDA PRJ file.",
                 "aoi": "Square centred on the stated planetocentric Shackleton coordinate, projected from a lunar spherical lon/lat CRS and sized to the existing 29.6 km study window.",
-                "distance": "Minimum planar geometry-to-AOI distance in the shapefile's projected metre coordinates.",
-                "geometry_output": "Only clipped portions of PSRs intersecting the AOI are retained, expressed in kilometres relative to the site centre.",
+                "distance": "Minimum planar geometry-to-AOI distance in the shapefile's projected metre coordinates; this is a map-plane distance, not a separately calculated geodesic surface distance.",
+                "geometry_output": "Only clipped portions of PSRs intersecting the AOI are retained, expressed in projected map-plane kilometres relative to the site centre. Polygon areas are also projected map-plane areas.",
             },
             "analysis": analysis,
             "interpretation": [
