@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "backend"))
+sys.path.insert(0, str(ROOT))
 import app as api  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -56,8 +56,46 @@ site = check(client.get("/api/v1/transferability/sites/chagai_small_playas"))
 assert site["id"] == "chagai_small_playas"
 assert check(client.get("/api/v1/transferability/sites/not-a-site"), 404)["detail"]
 
-products = check(client.get("/api/v1/planetary-products?target=Moon&limit=5"))
+products = check(client.get("/api/v1/planetary-products?target=Moon&limit=100"))
 assert products["discovery_only"] is True
+assert products["count"] > 0
+assert any(x["source_id"] == "pds_geosciences_ode" for x in products["records"])
+assert all(x["target"].lower() == "moon" for x in products["records"])
+
+mars_products = check(client.get("/api/v1/planetary-products?target=Mars&limit=100"))
+assert mars_products["count"] > 0
+assert any(x["source_id"] == "pds_geosciences_ode" and x["product_type"] == "DTM" for x in mars_products["records"])
+assert any(x["source_id"] == "usgs_astrogeology_stac" for x in mars_products["records"])
+stac_rows = [x for x in mars_products["records"] if x["source_id"] == "usgs_astrogeology_stac"]
+assert stac_rows and all("not a DTM" in x["record_kind"] for x in stac_rows)
+assert mars_products["source_status"]["pds_geosciences_ode"] == "metadata_available"
+
+sources = check(client.get("/api/v1/data-sources"))
+assert sources["source_count"] >= 20
+assert sources["available_artifact_count"] > 0
+source_map = {x["id"]: x for x in sources["sources"]}
+assert source_map["pds_geosciences_ode"]["effective_state"] == "metadata_only"
+assert source_map["usgs_astrogeology_hirise_stac"]["imagery_is_not_dtm"] is True
+assert source_map["copernicus_glo90_global"]["effective_state"] == "processed"
+
+global_summary = check(client.get("/api/v1/global-discovery/summary?target=Mars&top_k=3"))
+assert global_summary["status"] == "complete"
+assert global_summary["completion_contract"]["complete_global_land_inventory_scan"] is True
+assert len(global_summary["targets"]["mars"]["top_candidates"]) == 3
+
+cmr = check(client.get("/api/v1/earth-observation/cmr"))
+assert len(cmr["collections"]) >= 1
+cmr_site = check(client.get("/api/v1/earth-observation/cmr?site_id=koh_i_sultan"))
+assert "koh_i_sultan" in cmr_site["site_granules"]
+check(client.get("/api/v1/earth-observation/cmr?site_id=not-a-site"), 404)
+
+power_index = check(client.get("/api/v1/earth-observation/power"))
+assert power_index["record_count"] >= 1
+power_site = check(client.get("/api/v1/earth-observation/power?site_id=chagai_small_playas"))
+assert power_site["site"]["id"] == "chagai_small_playas"
+assert power_site["metrics"]["temp"] is not None
+check(client.get("/api/v1/earth-observation/power?site_id=not-a-site"), 404)
+
 modis = check(client.get("/api/v1/earth-observation/modis-browse"))
 assert modis["browse_download_count"] == 20
 
@@ -94,4 +132,4 @@ assert deleted["deleted"] == "ci-smoke-record"
 bulk_deleted = check(client.delete("/api/v1/field-records/ci-smoke-bulk-record", headers=headers))
 assert bulk_deleted["deleted"] == "ci-smoke-bulk-record"
 
-print("ANALOG-X API smoke test passed: science reads, PDS/MODIS indexes and field-record CRUD.")
+print("ANALOG-X API smoke test passed: science reads, ODE/STAC planetary catalogue, global summary, source registry, NASA CMR/POWER/MODIS and authenticated field-record CRUD.")
