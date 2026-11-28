@@ -1,0 +1,70 @@
+name: Smoke-test live Neon API
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/neon-api-smoke.yml"
+      - "assets/analogx-analytics.js"
+      - "index.html"
+      - "demo.html"
+permissions:
+  contents: read
+concurrency:
+  group: neon-api-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  health:
+    name: Verify ANALOG-X Neon API
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public health and database connectivity
+        env:
+          API_BASE: https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error "$API_BASE/health" -o /tmp/health.json
+          python - <<'PY'
+          import json
+          d=json.load(open("/tmp/health.json"))
+          assert d.get("ok") is True, d
+          assert d.get("database") == "connected", d
+          assert d.get("storage") == "PostgreSQL", d
+          print("Health:", d)
+          PY
+      - name: Check the bundled candidate catalogue
+        env:
+          API_BASE: https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error "$API_BASE/api/v1/catalog" -o /tmp/catalog.json
+          python - <<'PY'
+          import json
+          d=json.load(open("/tmp/catalog.json"))
+          sites=d.get("candidate_sites")
+          assert isinstance(sites,list) and len(sites)==10, f"Expected 10 candidate sites; found {len(sites) if isinstance(sites,list) else type(sites)}"
+          print("Candidate catalogue:", len(sites), "sites")
+          PY
+      - name: Check the science manifest
+        env:
+          API_BASE: https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error "$API_BASE/api/v1/science/manifest" -o /tmp/manifest.json
+          python - <<'PY'
+          import json
+          d=json.load(open("/tmp/manifest.json"))
+          assert d.get("api_version")=="1.1", d
+          assert d.get("earth_site_count")==10, d
+          print("Science manifest:", d["api_version"], "with", d["earth_site_count"], "Earth sites")
+          PY
+      - name: Confirm field records stay protected and browser CORS is configured
+        env:
+          API_BASE: https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech
+        run: |
+          set -euo pipefail
+          code=$(curl --silent --show-error -o /tmp/private.json -w "%{http_code}" "$API_BASE/api/v1/field-records")
+          test "$code" = "401"
+          curl --silent --show-error -D /tmp/cors.headers -o /dev/null -X OPTIONS "$API_BASE/api/v1/field-records" -H "Origin: https://usmanmughal96.github.io" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type"
+          grep -qi "^access-control-allow-origin: https://usmanmughal96.github.io" /tmp/cors.headers
+          echo "Field records reject unauthenticated access; the published site origin is allowed."
