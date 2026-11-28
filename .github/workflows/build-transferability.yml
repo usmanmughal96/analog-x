@@ -91,6 +91,11 @@ jobs:
       - name: Validate backend Python syntax
         run: python -m py_compile backend/app.py backend/smoke_test.py science/build_transferability.py scripts/fetch_pds_search.py scripts/fetch_planetary_archive_discovery.py scripts/fetch_modis_browse.py scripts/build_terrain_comparison.py scripts/build_lunar_south_pole_lola_80m.py scripts/process_lunar_psr_vectors.py
       - name: Smoke-test FastAPI science and field-record endpoints
+        env:
+          APP_ENV: test
+          DATABASE_URL: sqlite:////tmp/analogx-transferability-smoke.db
+          WRITE_API_KEY: ci-only-test-token
+          CORS_ORIGINS: https://usmanmughal96.github.io
         run: python backend/smoke_test.py
       - name: Validate JSON science pack
         run: |
