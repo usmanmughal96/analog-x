@@ -35,7 +35,7 @@ p{color:var(--muted);margin:0;line-height:1.55}
 .controls{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid #24495b;background:#061522ee;backdrop-filter:blur(12px);z-index:5}
 .controls button{border:1px solid #31586a;background:#0c2939;color:#dff1f4;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:850;cursor:pointer}.controls button:disabled{opacity:.35;cursor:not-allowed}.count{color:#91aeba;font-size:10px;min-width:46px;text-align:center}
 a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
-@media(max-width:800px){.deck{padding:0}.slide{width:100%;height:auto;aspect-ratio:auto;min-height:100svh;max-height:none;overflow-x:clip;overflow-y:visible;border-radius:0;padding:24px 18px 90px}.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}.imagecard img{height:170px}.topline{font-size:8px}.uiGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.deck{padding:0;grid-template-columns:minmax(0,1fr)}.slide{width:100%;min-width:0;height:auto;aspect-ratio:auto;min-height:100svh;max-height:none;overflow-x:clip;overflow-y:visible;border-radius:0;padding:24px 18px 90px}.topline{flex-wrap:wrap}.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}.imagecard img{height:170px}.topline{font-size:8px}.uiGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.grid2,.grid3,.grid4,.imagepair{grid-template-columns:1fr}.metric{font-size:29px}.slide{padding:22px 16px 92px}.foot{font-size:8px}}
 /* Legacy print rules superseded by robust export rules below. */
 
@@ -307,9 +307,9 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
     <div class="cleanItem"><i class="dot"></i><span><strong>PWA offline mode:</strong> app shell and science pack are cached after the first connected install.</span></div>
     <div class="cleanItem"><i class="dot"></i><span><strong>Dedicated Field Validation Kit:</strong> offline station capture for GNSS accuracy, calibrated instruments, photos, sample chain-of-custody, permissions, safety, uncertainty and independent review; export JSON/CSV for the evidence ledger.</span></div>
     <div class="cleanItem"><i class="dot"></i><span><strong>Field School:</strong> four guided scenarios teach evidence quality and transferability limits.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>Optional shared backend:</strong> FastAPI + PostgreSQL source and Docker deployment path are included.</span></div>
+    <div class="cleanItem"><i class="dot"></i><span><strong>Optional shared backend:</strong> FastAPI + PostgreSQL are deployed on Vercel; shared field-record access is protected by a private bearer token.</span></div>
    </div>
-   <div class="limitLine">The public portal is static hosting. A live shared API/database still requires owner-provisioned hosting, credentials and TLS; it is not claimed as an already deployed public service.</div>
+   <div class="limitLine">The public portal remains an offline-capable static app. The shared FastAPI service is deployed and database-connected; shared field-record sync requires the owner-controlled bearer token. Photos remain on the device.</div>
   </div>
  </div>
  <div class="foot"><span>Offline operation uses the bundled release snapshot; fresh satellite retrieval and live map layers need connectivity.</span><span>06 / 07</span></div>
