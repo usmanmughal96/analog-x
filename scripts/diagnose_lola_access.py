@@ -40,7 +40,7 @@ METRICS = {
 }
 EXPECTED_PIXELS = 10_240_000
 MIN_BYTES = 1_000_000
-TIFF_MAGICS = (b"II*\\x00", b"MM\\x00*", b"II+\\x00", b"MM\\x00+")
+TIFF_MAGICS = (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+")
 
 
 def utc_now():
