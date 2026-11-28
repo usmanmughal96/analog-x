@@ -118,7 +118,7 @@ function renderLunarPolar(){
  $("lunarPolarMetrics").innerHTML=metrics.map(([label,value])=>metric(label,value)).join("");
  let psrCaveat="PGDA LPSR_80S_20MPP_ADJ_1km2 is a LOLA-derived vector subset of mapped PSRs larger than 1 km² from 80°S to the pole. ";
  if(psrStatus==="mapped_psr_intersects_study_window"){
-  psrCaveat+="The computed polygon intersection identifies "+fmt(psrCount)+" mapped PSR polygon(s) intersecting this 29.6 km study window, with a clipped mapped overlap of "+fmt(analysis.overlap_area_total_km2)+" projected map-plane km². ";
+  psrCaveat+="The computed polygon intersection identifies "+fmt(psrCount)+" mapped PSR polygon(s) intersecting this 29.6 km study window, with a clipped mapped overlap of "+fmt(analysis.overlap_area_total_projected_map_plane_km2)+" projected map-plane km². ";
  }else if(psrStatus==="no_source_psr_intersects_study_window"){
   psrCaveat+="No polygon in this >1 km² subset intersects the 29.6 km study window; smaller PSRs are not represented, so this is not evidence that no shadowed terrain exists. ";
  }else{
