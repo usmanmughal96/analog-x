@@ -36,10 +36,10 @@ GitHub Pages cannot execute a conventional persistent API server. For shared rec
 - GET /api/v1/catalog — the versioned candidate catalogue bundled with the backend
 - GET /api/v1/field-records?site_id=...&limit=...&offset=... — paginated station records
 - POST /api/v1/field-records — create/upsert one station record
-- POST /api/v1/field-records/bulk — validate and upsert a bounded batch of field records
+- POST /api/v1/field-records/bulk — validate and upsert a bounded batch of field records (returns accepted record IDs)
 - DELETE /api/v1/field-records/{record_id} — remove one record
 
-Write routes require Authorization: Bearer <WRITE_API_KEY> when the secret is configured. CORS_ORIGINS must contain the precise published website origin. Do not use wildcard CORS with credentials. Terminate TLS at the hosting proxy and do not expose a database port publicly.
+Field-record read and write routes require Authorization: Bearer <WRITE_API_KEY> whenever the secret is configured. This prevents precise station coordinates and observer notes from being publicly readable by default. CORS_ORIGINS must contain the precise published website origin. Do not use wildcard CORS with credentials. Terminate TLS at the hosting proxy and do not expose a database port publicly.
 
 ## Production scaling notes
 
@@ -58,7 +58,7 @@ The repository includes a [Render Blueprint](../render.yaml) for a low-cost prev
 5. Deploy, then verify `https://YOUR-SERVICE.onrender.com/health` returns `ok: true` and `database: connected`.
 6. In the Field Evidence Passport, set the backend URL to the deployed HTTPS origin and enter the generated bearer token when syncing records.
 
-The Blueprint intentionally uses Render's free web-service tier as a preview and does **not** create a paid database. Free instances can sleep and their local filesystem is ephemeral, so the API must use the external persistent PostgreSQL URL before syncing real observations. For production uptime, select an always-on web-service plan and a backed-up managed PostgreSQL plan; review current provider pricing before enabling paid resources. The API does not become public merely by committing this file: a Render workspace must be connected and the Blueprint applied by an account owner.
+The Blueprint uses Render's free web-service tier and a free PostgreSQL database for a no-cost integration preview. Free web services can spin down and their local filesystem is ephemeral. The free PostgreSQL database is limited to 1 GB, has no backups and expires after 30 days. Do not use it as the only copy of real field observations. Upgrade to a paid PostgreSQL plan with backups before relying on it for durable field records; review current provider pricing before enabling paid resources. The API does not become public merely by committing this file: a Render workspace must be connected and the Blueprint applied by an account owner.
 
 ## Data and scientific boundaries
 
