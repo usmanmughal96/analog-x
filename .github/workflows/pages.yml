@@ -29,6 +29,18 @@ jobs:
           node --check assets/analogx-field-passport.js
           node --check backend/neon-function/index.mjs
           node --check assets/analogx-analytics.js
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          js=Path("assets/analogx-field-passport.js").read_text(encoding="utf-8")
+          html=Path("index.html").read_text(encoding="utf-8")
+          refs=set(re.findall(r'\\$\\("([^"]+)"\\)', js))
+          elements=set(re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html))
+          missing=sorted(refs-elements)
+          if missing:
+              raise SystemExit("Missing Field Evidence Passport HTML IDs: "+", ".join(missing))
+          print(f"Field Evidence Passport selectors verified: {len(refs)}")
+          PY
           node --input-type=module --check < agent-worker/index.js
       - name: Validate data, UI and agent contracts
         run: node scripts/validate_project.mjs
