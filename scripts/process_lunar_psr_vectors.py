@@ -249,7 +249,7 @@ def analyze_psr_features(
     rows.sort(
         key=lambda row: (
             not row["intersects_study_window"],
-            row["distance_from_aoi_boundary_km"],
+            row["distance_from_aoi_boundary_projected_plane_km"],
             row["psr_id"],
         )
     )
@@ -265,8 +265,8 @@ def analyze_psr_features(
         "geometry_repair_count": repaired_count,
         "intersecting_polygon_count_within_source": intersecting_count,
         "positive_area_overlap_count_within_source": positive_area_overlap_count,
-        "overlap_area_total_km2": round(overlap_area_total_km2, 6),
-        "overlap_area_sum_before_union_km2": round(overlap_area_sum_km2, 6),
+        "overlap_area_total_projected_map_plane_km2": round(overlap_area_total_km2, 6),
+        "overlap_area_sum_before_union_projected_map_plane_km2": round(overlap_area_sum_km2, 6),
         "duplicate_overlap_area_removed_by_union_km2": round(duplicate_overlap_area_km2, 6),
         "intersecting_psrs": intersecting,
         "nearest_psrs_within_radius": rows[:20],
@@ -403,8 +403,8 @@ def main() -> None:
         "source_features": analysis["feature_count_in_source"],
         "intersecting_polygons": analysis["intersecting_polygon_count_within_source"],
         "positive_area_intersections": analysis["positive_area_overlap_count_within_source"],
-        "overlap_area_km2": analysis["overlap_area_total_km2"],
-        "nearest_boundary_km": analysis["nearest_boundary_distance_km"],
+        "overlap_area_projected_map_plane_km2": analysis["overlap_area_total_km2"],
+        "nearest_boundary_projected_map_plane_km": analysis["nearest_boundary_within_report_radius_projected_plane_km"],
         "sidecars": [{k:v for k,v in row.items() if k!="url"} for row in downloads],
     }, indent=2))
 
