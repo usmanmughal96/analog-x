@@ -18,9 +18,30 @@ CATALOG_PATH = ROOT / "data" / "agents" / "candidate_catalog.json"
 TRANSFERABILITY_PATH = ROOT / "data" / "transferability" / "transferability.json"
 PDS_SEARCH_PATH = ROOT / "data" / "planetary" / "pds_search.json"
 MODIS_BROWSE_PATH = ROOT / "data" / "nasa" / "modis_browse_index.json"
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./analogx_records.db")
-WRITE_API_KEY = os.getenv("WRITE_API_KEY", "")
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+_raw_database_url = os.getenv("DATABASE_URL", "sqlite:///./analogx_records.db").strip()
+# Render and some managed PostgreSQL providers expose postgres:// or postgresql://.
+# psycopg v3 is the installed driver, so normalize both to SQLAlchemy's psycopg URL.
+if _raw_database_url.startswith("postgres://"):
+    DATABASE_URL = "postgresql+psycopg://" + _raw_database_url[len("postgres://"):]
+elif _raw_database_url.startswith("postgresql://"):
+    DATABASE_URL = "postgresql+psycopg://" + _raw_database_url[len("postgresql://"):]
+else:
+    DATABASE_URL = _raw_database_url
+
+WRITE_API_KEY = os.getenv("WRITE_API_KEY", "").strip()
 ALLOWED_ORIGINS = [x.strip() for x in os.getenv("CORS_ORIGINS", "*").split(",") if x.strip()]
+
+# Fail closed instead of silently launching a publicly writable production API
+# with an ephemeral SQLite database or wildcard browser origin.
+if APP_ENV == "production":
+    if not WRITE_API_KEY:
+        raise RuntimeError("WRITE_API_KEY must be set before production startup")
+    if not ALLOWED_ORIGINS or "*" in ALLOWED_ORIGINS:
+        raise RuntimeError("CORS_ORIGINS must list explicit website origins in production")
+    if not DATABASE_URL.startswith("postgresql+psycopg://"):
+        raise RuntimeError("Production requires a persistent PostgreSQL DATABASE_URL")
+
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, pool_pre_ping=True, pool_recycle=1800, connect_args=connect_args)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
