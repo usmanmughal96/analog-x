@@ -133,3 +133,25 @@ The default development database is SQLite. For shared deployment, set `DATABASE
 - Vercel reported the production deployment as **READY**. A complete external HTTP smoke test of every route is still pending; use the health and docs links above to confirm reachability from your browser before relying on shared-record sync.
 
 The FastAPI service additionally exposes `GET /api/v1/transferability`, `GET /api/v1/transferability/sites/{site_id}`, `GET /api/v1/planetary-products`, and `GET /api/v1/earth-observation/modis-browse`. Field record list/create/bulk/delete routes remain protected by the Vercel `WRITE_API_KEY`. To retrieve the token, open Vercel project **analog-x-api → Settings → Environment Variables**, reveal `WRITE_API_KEY` for Production, and paste it into the Field Evidence Passport password field. Do not share or commit the token.
+
+## Public data integration API
+
+The deployed API is https://analog-x-api.vercel.app (interactive OpenAPI docs at /docs). Public science-data reads do not require a user API key. The static portal and API read the same committed, provenance-carrying JSON products; ingestion runs in GitHub Actions rather than on every browser request. This keeps page loads deterministic and lets the app work offline after its local science pack is cached.
+
+| Endpoint | What it returns | Data boundary |
+|---|---|---|
+| GET /api/v1/data-sources | Registered sources, local artifact availability, effective state, record counts and latest source snapshot timestamps | Distinguishes processed, browse-only, metadata-only, planned and unavailable evidence |
+| GET /api/v1/science/manifest | Combined ATFA, global data, NASA POWER, CMR and archive coverage summary | A capability/coverage manifest, not a scientific validation result |
+| GET /api/v1/global-discovery/summary?target=Moon&top_k=5 | Global GLO-90 inventory contract and compact ranked-window sample | Global terrain screening only; not rover safety, independent validation or mission certification |
+| GET /api/v1/planetary-products?target=Mars&limit=50 | PDS Search results plus fallback ODE product metadata and USGS HiRISE STAC item metadata | All records are discovery metadata. HiRISE RDR imagery is not a stereo DTM or a processed elevation product |
+| GET /api/v1/earth-observation/cmr?site_id=koh_i_sultan | NASA Earthdata CMR collection and granule catalogue metadata | Catalogue discovery only; MODIS/MERRA-2 science arrays are not decoded by this route |
+| GET /api/v1/earth-observation/power?site_id=chagai_small_playas | NASA POWER gridded climatology for a selected study coordinate | Climatology, not local station observations, current weather or surface-temperature truth |
+| GET /api/v1/earth-observation/modis-browse | MODIS browse references for study regions | Browse imagery is not calibrated LST or science-array analysis |
+
+### Ingestion and fallback behavior
+
+NASA POWER climatology, NASA CMR catalogue records, PDS Search queries, PDS Geosciences ODE products, USGS Astrogeology STAC metadata and MODIS browse references are fetched by the repository's ingestion scripts and published as versioned JSON artifacts. The API serves these snapshots and includes their generated timestamps so clients can tell how fresh each source is. Refresh the matching GitHub Actions workflow to rebuild a source; public GET endpoints do not require a paid data provider account.
+
+NASA PDS Search currently responds with HTTP 500 on product-search requests. The portal therefore reports that provider as upstream_unavailable when the latest build records errors and zero results; the planetary-products endpoint still returns available ODE and USGS STAC records as distinct provider types. A zero-result Diviner ODE query is reported as no products returned, not interpreted as evidence that Diviner data do not exist.
+
+The shared field-record write routes are separate from public science-data reads and require the deployment's bearer token. Keep WRITE_API_KEY in the deployment environment and enter it only in the Field Evidence Passport's token field when you intentionally test shared record synchronization. Do not put it in source code, a public URL, a query string or a chat message.
