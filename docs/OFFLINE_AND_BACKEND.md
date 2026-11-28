@@ -59,7 +59,7 @@ The current public preview uses **Neon PostgreSQL and a Neon Function** for the 
 - API base URL: [Neon ANALOG-X API](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/).
 - [Health check](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/health) · [Candidate catalogue](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/catalog) · [Science manifest](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/science/manifest).
 
-The existing Field Evidence Passport backend panel now defaults to this API URL. It keeps the backend bearer token in the password field in the browser; the token is not written into this repository or the page source. The production function stores the API key and pooled database connection string as private function environment variables. Its database role is limited to read/write access on the `analogx/public` database schema; it is not the Neon owner role.
+The Field Evidence Passport backend panel now defaults to the Vercel FastAPI URL documented below. The earlier Neon Function URL remains a separate legacy API endpoint. The bearer token is entered in the password field in the browser; it is not written into this repository or the page source. The production function stores the API key and pooled database connection string as private function environment variables. Its database role is limited to read/write access on the `analogx/public` database schema; it is not the Neon owner role.
 
 **API contract**
 
@@ -118,3 +118,18 @@ uvicorn app:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 The default development database is SQLite. For shared deployment, set `DATABASE_URL` to a PostgreSQL connection string and configure `WRITE_API_KEY` before exposing field-record write routes. The static dashboard continues to work from the committed JSON pack without this service. CI runs `backend/smoke_test.py` against the generated science packs and tests field-record create/list/delete behavior in a temporary test database.
+
+
+### Python FastAPI deployment (Vercel + existing Neon PostgreSQL)
+
+**Deployment provisioned 28 November 2026**
+
+- Vercel project: `analog-x-api` (FastAPI framework, Singapore function region).
+- Production deployment: [ANALOG-X FastAPI](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/).
+- [Health endpoint](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/health) · [OpenAPI docs](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/docs) · [Catalog](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/api/v1/catalog) · [Science manifest](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/api/v1/science/manifest).
+- The Vercel function uses the existing Neon `analogx` database; it does not provision a duplicate database.
+- Private Vercel environment variables: `DATABASE_URL`, `WRITE_API_KEY`, `APP_ENV`, and `CORS_ORIGINS`. Never commit their values.
+- The deployment was uploaded as a source snapshot because Vercel's Git repository-link API continued to return `repo_no_access`, despite the repository being selected in the GitHub integration. Automatic Git-triggered redeploys are therefore not configured yet; a new source deployment is required after backend code changes.
+- Vercel reported the production deployment as **READY**. A complete external HTTP smoke test of every route is still pending; use the health and docs links above to confirm reachability from your browser before relying on shared-record sync.
+
+The FastAPI service additionally exposes `GET /api/v1/transferability`, `GET /api/v1/transferability/sites/{site_id}`, `GET /api/v1/planetary-products`, and `GET /api/v1/earth-observation/modis-browse`. Field record list/create/bulk/delete routes remain protected by the Vercel `WRITE_API_KEY`. To retrieve the token, open Vercel project **analog-x-api → Settings → Environment Variables**, reveal `WRITE_API_KEY` for Production, and paste it into the Field Evidence Passport password field. Do not share or commit the token.
