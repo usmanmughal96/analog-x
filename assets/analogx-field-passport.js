@@ -40,7 +40,9 @@ async function loadData(){
  $("axFpExportGeoJson").addEventListener("click",exportGeoJson);
  $("axFpExportCsv").addEventListener("click",exportCsv);
  $("axFpImport").addEventListener("change",importJson);
- $("axFpBackendUrl").addEventListener("input",syncButtonState);
+ $("axFpBackendUrl").addEventListener("input",saveBackendUrl);
+ $("axFpApiKey").addEventListener("input",syncButtonState);
+ $("axFpTestBackend").addEventListener("click",testBackendConnection);
  $("axFpSync").addEventListener("click",syncRecords);
  $("axFpRecords").addEventListener("click",recordAction);
  renderAssessment();renderProtocol();await refreshRecords();syncButtonState();
@@ -272,21 +274,64 @@ async function importJson(event){
  }catch(e){setStatus("Import failed: "+e.message,"warning");}
  finally{event.target.value="";}
 }
+function backendUrl(){
+ return $("axFpBackendUrl").value.trim().replace(/\/+$/,"");
+}
+function backendStatus(message,tone="neutral"){
+ const node=$("axFpBackendStatus");
+ if(node){node.textContent=message;node.dataset.tone=tone;}
+}
+function saveBackendUrl(){
+ const url=backendUrl();
+ try{
+  if(url)localStorage.setItem("analogx_fp_backend_url",url);
+  else localStorage.removeItem("analogx_fp_backend_url");
+ }catch{}
+ syncButtonState();
+}
 function syncButtonState(){
- const url=$("axFpBackendUrl").value.trim();$("axFpSync").disabled=!url;
+ const url=backendUrl(),key=$("axFpApiKey").value.trim();
+ $("axFpSync").disabled=!url||!key;
+}
+async function testBackendConnection(){
+ const url=backendUrl();
+ if(!url){backendStatus("Enter the HTTPS backend URL first.","warning");return;}
+ const button=$("axFpTestBackend");button.disabled=true;backendStatus("Checking API health, candidate catalog and science manifest…");
+ try{
+  const [healthResponse,catalogResponse,manifestResponse]=await Promise.all([
+   fetch(url+"/health",{cache:"no-store"}),
+   fetch(url+"/api/v1/catalog",{cache:"no-store"}),
+   fetch(url+"/api/v1/science/manifest",{cache:"no-store"})
+  ]);
+  const [health,catalog,manifest]=await Promise.all([
+   healthResponse.json(),catalogResponse.json(),manifestResponse.json()
+  ]);
+  if(!healthResponse.ok||!catalogResponse.ok||!manifestResponse.ok)throw new Error("API check failed (health "+healthResponse.status+", catalog "+catalogResponse.status+", manifest "+manifestResponse.status+").");
+  if(health.ok!==true||health.database!=="connected")throw new Error("API responded, but its database is not ready.");
+  if(!Array.isArray(catalog.candidate_sites)||catalog.candidate_sites.length!==10)throw new Error("Candidate catalog did not return the expected 10 study records.");
+  if(manifest.api_version!=="1.1")throw new Error("Science manifest returned an unexpected API version.");
+  backendStatus("CONNECTED · API "+manifest.api_version+" · PostgreSQL ready · "+catalog.candidate_sites.length+" candidate records · ATFA "+manifest.earth_site_count+" sites","good");
+ }catch(error){
+  backendStatus("NOT CONNECTED · "+(error?.message||String(error)),"warning");
+ }finally{
+  button.disabled=false;syncButtonState();
+ }
 }
 async function syncRecords(){
- const url=$("axFpBackendUrl").value.trim().replace(/\/+$/,"");if(!url)return;
+ const url=backendUrl();if(!url)return;
+ const key=$("axFpApiKey").value.trim();
+ if(!key){backendStatus("Enter the backend write token before syncing field records.","warning");return;}
  const rows=await getAllRecords();if(!rows.length){setStatus("There are no local records to sync.","warning");return;}
- const key=$("axFpApiKey").value.trim();let accepted=0,rejected=0;const acceptedIds=[];
+ let accepted=0,rejected=0;const acceptedIds=[];
  try{
   for(let start=0;start<rows.length;start+=500){
    const batch=rows.slice(start,start+500);
-   const response=await fetch(url+"/api/v1/field-records/bulk",{method:"POST",headers:{"Content-Type":"application/json",...(key?{"Authorization":"Bearer "+key}:{})},body:JSON.stringify({records:batch.map(r=>({...r,photo:undefined}))})});
+   const response=await fetch(url+"/api/v1/field-records/bulk",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({records:batch.map(r=>({...r,photo:undefined}))})});
    const data=await response.json();if(!response.ok)throw new Error(data.detail||"Backend returned HTTP "+response.status);
    accepted+=Number(data.accepted)||0;rejected+=(data.rejected||[]).length;
    acceptedIds.push(...(Array.isArray(data.accepted_ids)?data.accepted_ids:[]));
   }
+  if(acceptedIds.length!==accepted)throw new Error("The API acknowledgement did not include every accepted record ID. Local records were not marked synced.");
   if(acceptedIds.length){
    const idSet=new Set(acceptedIds),local=await getAllRecords();
    let db=null;try{db=await openDb();}catch{}
@@ -294,8 +339,9 @@ async function syncRecords(){
    else{localFallbackWrite(local.map(row=>idSet.has(row.id)?{...row,sync_status:"synced"}:row));}
    await refreshRecords();
   }
+  backendStatus("SYNC COMPLETE · "+accepted+" accepted · "+rejected+" rejected · local originals retained","good");
   setStatus(accepted+" record(s) synced; "+rejected+" rejected. Photos remain on this device and are not uploaded. Local originals are retained.","good");
- }catch(e){setStatus("Sync incomplete. Your offline records remain on this device. "+e.message,"warning");}
+ }catch(e){backendStatus("SYNC FAILED · "+e.message,"warning");setStatus("Sync incomplete. Your offline records remain on this device. "+e.message,"warning");}
 }
 function initPwa(){
  setOfflineBadge();window.addEventListener("online",setOfflineBadge);window.addEventListener("offline",setOfflineBadge);
@@ -304,8 +350,14 @@ function initPwa(){
 async function init(){
  if(!$("fieldPassport"))return;
  const now=new Date();$("axFpObservedAt").value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ try{
+  const saved=localStorage.getItem("analogx_fp_backend_url");
+  if(saved)$("axFpBackendUrl").value=saved;
+ }catch{}
  initPwa();
  try{await loadData();}catch(e){setStatus("Bundled science data could not load: "+e.message+" · reconnect once to install the offline pack.","warning");}
+ syncButtonState();
+ if(backendUrl())testBackendConnection();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
