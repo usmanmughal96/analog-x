@@ -53,7 +53,7 @@ The terrain pipeline processes Copernicus DEM GLO-30 DSM windows at approximatel
 - EvK2CNR glacier and glacial-lake inventory work is acknowledged and linked; vector geometry is not redistributed here.
 - NDMA 2026 Atlas products are linked as institutional evidence; a redistributable geospatial layer was not fetched.
 - SUPARCO DisasterWatch, NatCat and Space4Climate remain official portal/workflow references; public bulk-data endpoints and reuse licences were not verified.
-- NASA LRO LOLA PDS GDR 80 m: integrated for Shackleton Rim using the MIT Imbrium mirror. Native 80 m DEM/count pair plus coarse ~925 m terrain profile are stored in data/moon/shackleton_lola_80m.json and data/moon/shackleton_lola_80m_elevation_preview.png. The original 5 m PGDA Site04 route remains blocked.
+- NASA LRO LOLA PDS GDR 80 m: integrated for Shackleton Rim using the MIT Imbrium mirror. Native 80 m DEM/count pair plus coarse ~925 m terrain profile are stored in `data/moon/shackleton_lola_80m.json`. The separate NASA PGDA Site04 5 m elevation, counts, slope and two RMS-error rasters are now all full-file downloaded, locally read and SHA-256 verified; reproducible reports are `data/moon/lola_5m_reproducibility.json` and `data/moon/lola_access_diagnostic.json`. The original remote byte-range transport is unreliable, but the full-file acquisition path works.
 - Diviner polar annual-temperature and water-ice-permafrost products remain referenced but unprocessed; illumination/PSR analysis is not integrated.
 - NASA CMR MODIS/MERRA-2 granules are discovery-only; protected science files are not downloaded or decoded.
 - CSA RADARSAT-1/RCM, direct ESA CDSE APIs, ESA Open Science Catalogue and JAXA G-Portal are access/reference only, not data integrations.
