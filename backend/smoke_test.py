@@ -63,7 +63,8 @@ bulk_record = {**record, "id": "ci-smoke-bulk-record"}
 bulk = check(client.post("/api/v1/field-records/bulk", json={"records": [bulk_record]}, headers=headers))
 assert bulk["accepted"] == 1
 assert bulk["accepted_ids"] == ["ci-smoke-bulk-record"]
-listed = check(client.get("/api/v1/field-records?site_id=chagai_small_playas"))
+assert client.get("/api/v1/field-records?site_id=chagai_small_playas").status_code == 401 if api.WRITE_API_KEY else True
+listed = check(client.get("/api/v1/field-records?site_id=chagai_small_playas", headers=headers))
 assert any(x["id"] == "ci-smoke-record" for x in listed["records"])
 assert any(x["id"] == "ci-smoke-bulk-record" for x in listed["records"])
 deleted = check(client.delete("/api/v1/field-records/ci-smoke-record", headers=headers))
