@@ -47,7 +47,7 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         cx, cy = self.center
         intersecting = box(cx + 1000, cy - 1000, cx + 4000, cy + 4000)
         features = [
-            ({"PSR_ID": "inside-psr", "AREA": 18.0}, intersecting)
+            ({"gid": 1266, "name": "Shackleton test PSR", "area_km2": 1.31}, intersecting)
         ]
         result = analyze_psr_features(features, self.aoi, self.center, self.inverse)
         self.assertEqual(result["intersecting_polygon_count_within_source"], 1)
@@ -55,6 +55,9 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         self.assertGreater(result["overlap_area_total_projected_map_plane_km2"], 0)
         row = result["intersecting_psrs"][0]
         self.assertEqual(row["psr_id"], "inside-psr")
+        self.assertEqual(row["psr_name"], "Shackleton test PSR")
+        self.assertEqual(row["catalogue_area_km2"], 1.31)
+        self.assertEqual(row["display_geometry_simplification_tolerance_projected_m"], 20.0)
         self.assertTrue(row["intersects_study_window"])
         self.assertIsNotNone(row["clipped_geometry_site_relative_km"])
         self.assertEqual(row["distance_from_aoi_boundary_projected_plane_km"], 0.0)
