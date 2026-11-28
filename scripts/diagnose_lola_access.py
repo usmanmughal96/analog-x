@@ -147,6 +147,8 @@ def main() -> int:
                 arr[~valid] = np.nan
                 arrays[key] = arr
                 masks[key] = valid
+                if int(valid.sum()) != EXPECTED_PIXELS:
+                    raise ValueError(f"{filename}: expected {EXPECTED_PIXELS} valid pixels, got {int(valid.sum())}")
                 geometries[key] = {
                     "width": ds.width, "height": ds.height,
                     "crs_wkt": ds.crs.to_wkt(),
