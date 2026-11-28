@@ -68,13 +68,32 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         self.assertEqual(row["psr_id"], "near")
         self.assertFalse(row["intersects_study_window"])
         self.assertAlmostEqual(row["distance_from_aoi_boundary_km"], 1.2, places=6)
-        self.assertAlmostEqual(result["nearest_boundary_distance_km"], 1.2, places=6)
+        self.assertAlmostEqual(result["nearest_boundary_within_report_radius_km"], 1.2, places=6)
+
+    def test_overlapping_psr_polygons_are_unioned_before_total_area_is_reported(self):
+        cx, cy = self.center
+        first = box(cx, cy, cx + 2000, cy + 2000)
+        second = box(cx + 1000, cy, cx + 3000, cy + 2000)
+        result = analyze_psr_features(
+            [
+                ({"PSR_ID": "one", "AREA": 4.0}, first),
+                ({"PSR_ID": "two", "AREA": 4.0}, second),
+            ],
+            self.aoi,
+            self.center,
+            self.inverse,
+        )
+        self.assertEqual(result["intersecting_polygon_count_within_source"], 2)
+        self.assertEqual(result["positive_area_overlap_count_within_source"], 2)
+        self.assertAlmostEqual(result["overlap_area_sum_before_union_km2"], 8.0)
+        self.assertAlmostEqual(result["overlap_area_total_km2"], 6.0)
+        self.assertAlmostEqual(result["duplicate_overlap_area_removed_by_union_km2"], 2.0)
 
     def test_empty_source_keeps_unknown_as_no_features_not_as_zero_distance(self):
         result = analyze_psr_features([], self.aoi, self.center, self.inverse)
         self.assertEqual(result["feature_count_in_source"], 0)
         self.assertEqual(result["intersecting_polygon_count_within_source"], 0)
-        self.assertIsNone(result["nearest_boundary_distance_km"])
+        self.assertIsNone(result["nearest_boundary_within_report_radius_km"])
         self.assertEqual(result["nearest_psrs_within_radius"], [])
 
 
