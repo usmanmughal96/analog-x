@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-28T15:57:10+00:00",
-  "repository_commit_before_manifest_commit": "a162e2b0683e90e245143a36cfcc11eaa2d8da16",
+  "generated_at_utc": "2026-11-28T16:16:21+00:00",
+  "repository_commit_before_manifest_commit": "eba347d68e13d5bf810e5bbd1409019dab9880aa",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 235,
-  "source_registry_sha256": "aef387b9c65d0c2dce556d05731a3254467d56122775751ed6954649b42d7d84",
+  "file_count": 238,
+  "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -410,13 +410,31 @@
         "The embedded label was inspected using a 256 KiB HTTP Range read; the approximately 430 MB source .IMG raster has not been downloaded, decoded or processed.",
         "The label's bounding-box test does not establish rover safety, route suitability or scientific equivalence."
       ]
+    },
+    {
+      "id": "nasa_pgda_lola_psr_vectors",
+      "state": "processed",
+      "provider": "NASA GSFC Planetary Geodesy Data Archive / LOLA",
+      "name": "NASA GSFC PGDA LOLA south-polar PSR vector product",
+      "url": "https://pgda.gsfc.nasa.gov/products/90",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/moon/lola_psr_site_overlap.json"
+      ],
+      "limitations": [
+        "This is a LOLA-topography-derived mapped permanent-shadow product, not a water-ice detection or resource-abundance measurement.",
+        "The published subset includes only mapped polygons larger than 1 km\u00b2 and covers 80\u00b0S to the south pole; smaller PSRs and regions north of 80\u00b0S are not represented.",
+        "The 20 m source grid spacing is not a guarantee of 20 m boundary accuracy.",
+        "AOI intersection does not establish current mission-date illumination, ice accessibility, rover trafficability, landing safety or mission suitability.",
+        "Raw shapefile sidecars are downloaded and SHA-256 hashed during the build; only the derived site-specific JSON summary is committed."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 18688,
-      "sha256": "ab10de049bb17f549dbb62a9e2b1cc75841043637832e9f9c4440512d5c94384",
+      "size_bytes": 18964,
+      "sha256": "b91147ed190922fc41eadd8e83a79f262239a719e9e0bf09a35b59518bbe772d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -457,8 +475,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 4962,
-      "sha256": "689a9c712b4baa998f684550552cbebade0c8890dd59f7603f6a9f4d219e7b78",
+      "size_bytes": 5003,
+      "sha256": "888fe9618791165076b796c5cde9892cc52de2381a31123c04bc1b259b6946a9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -476,7 +494,7 @@
     {
       "path": "data/analog_benchmark/regional_window_scan.json",
       "size_bytes": 1006807,
-      "sha256": "17bc34641559295e894533f0e1919cf99bbbad72cfd2a4b32e071e060a141efd",
+      "sha256": "f6c032e9491aa686a3fd631137b6610976c7a1915c38bf8c392916b8280591f4",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -537,6 +555,12 @@
       "path": "data/moon/lola_access_diagnostic.json",
       "size_bytes": 1309,
       "sha256": "4f4ae010ab7dca4eca8bbb8c9e56e9f1ad52ec1982a1c02b920c2af871930f5f",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/moon/lola_psr_site_overlap.json",
+      "size_bytes": 1270420,
+      "sha256": "a7041d0ea07dab7691590d7dc719f248ee152356a448aa627b6bbb738cfae09e",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -752,7 +776,7 @@
     {
       "path": "data/nasa/modis_browse_index.json",
       "size_bytes": 43836,
-      "sha256": "c9ca379be74cba731dee5da4a3b0d3297812814073edf5fe87bd4b93a9d27555",
+      "sha256": "f12b3cf81cd3c9c3b9d48336363baf9cdc15b128c6b0fc09f88d8cb5f0868407",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -883,14 +907,14 @@
     },
     {
       "path": "data/planetary/archive_discovery.json",
-      "size_bytes": 128707,
-      "sha256": "4134644e53c3e5444ef8e0be55ba9c0f7a9aa67732d2945ee15ce510b5d6fdbb",
+      "size_bytes": 141589,
+      "sha256": "e4ab5b7ecbabb85abe055a1bf5aa1c969432fc1be7644623ffbcef9e5d3cd096",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 8140,
-      "sha256": "fe1be3eb9bf9d5b921f65a2fadba5dba81910a1929f2467e69bc61ac9a15f3f5",
+      "sha256": "9b5fbf67686f59ce97f366a604e9bae87c4c5e6c89f24595d506427a6879baf2",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -973,8 +997,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 24769,
-      "sha256": "aef387b9c65d0c2dce556d05731a3254467d56122775751ed6954649b42d7d84",
+      "size_bytes": 26280,
+      "sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1052,13 +1076,13 @@
     {
       "path": "data/terrain/terrain_comparison.json",
       "size_bytes": 272327,
-      "sha256": "d76a063a2312d75529960a5718e2fef739b756758b8a42421c10ed3a63757a33",
+      "sha256": "cbae819c896a7164734421e3b67cc00dda7dc07ac172c0f577d9c3e06dc1d883",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
-      "sha256": "91aec0118acaefa523619d276367fdd1dcf4d2d4c47cfeccc737afed5f5cdae1",
+      "sha256": "2aefbe8c6ecb6a6cddac2ea97d831dfabb0e368f4430a2cf24dcfd8c445d7faa",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1284,6 +1308,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/process_lunar_psr_vectors.py",
+      "size_bytes": 18947,
+      "sha256": "fa766512727864c2f44d254481dce467446f9412013b217884d04b293849308c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/process_sentinel_evidence.py",
       "size_bytes": 13655,
       "sha256": "7d5ccb03b81d928661120dde795c31ff6c608fabe2a56539ac755ca67955b001",
@@ -1327,8 +1357,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 31753,
-      "sha256": "4c1944330f895baff912a00ffcb721107e6c922f8248e6a8c261e25ce9b8bf0d",
+      "size_bytes": 33578,
+      "sha256": "37ddc418d0971fef26d268568ea9ea824b441197af8c5ffada4e272a7a2ffd5f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1411,8 +1441,8 @@
     },
     {
       "path": "docs/DATA_SOURCES.md",
-      "size_bytes": 21158,
-      "sha256": "ef6f346165d67ba98b8128841d0f1800c6d53a9e1c04ce17eaccf2eb1bf36172",
+      "size_bytes": 21666,
+      "sha256": "4b4636f50c62c7a7fee06f444ffb78785bd4f7959584b80dfc77314fce3d0d54",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1453,8 +1483,8 @@
     },
     {
       "path": "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
-      "size_bytes": 4336,
-      "sha256": "d2d27cb4834b562a4dab4674047dcac6fe18ffcc20a1b4a94acff644a99a0fdb",
+      "size_bytes": 5285,
+      "sha256": "6e81d3eea4b394a8f8d72a14caebe2b38faf603af7c93955d8f94acf9b30bfce",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1477,8 +1507,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 16313,
-      "sha256": "589ac592d8dd00804e8c71c024a6cc722ff07dc79a6dafb1f472222a7e700581",
+      "size_bytes": 16703,
+      "sha256": "3cedb392e1be565d382e8fbe71d0e7e68ef54d5ccbcf4e351aaffc0fb7672096",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1567,8 +1597,8 @@
     },
     {
       "path": ".github/workflows/build-transferability.yml",
-      "size_bytes": 4624,
-      "sha256": "bac914ca6dc69382050736d438841c85a2343ba7040397099670ed6382e9d200",
+      "size_bytes": 5713,
+      "sha256": "f4beeb134b37cb758c62803940862b7b557ccb4dbbc3ef4ddb166f5c8278060f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1633,8 +1663,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 4259,
-      "sha256": "4e8294f1f0795bd8f4c7ff0aac79323c7a621933c9c71cbbcb4eab1681cf2e15",
+      "size_bytes": 4343,
+      "sha256": "ea118776c27b672cebc6187b7eef3d22e34ce14191e1166644b67493ab3b3375",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1695,6 +1725,12 @@
       "path": "tests/test_lunar_base_evidence.py",
       "size_bytes": 2448,
       "sha256": "40a528ff6b60baf03face210ead8138e7de620aa34f0a061e302d23c3cdf7447",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_lunar_psr_intersection.py",
+      "size_bytes": 5816,
+      "sha256": "5c7f6e27eabbf72d9e24a31a4ecfc95023b20e1d3404202e31ea87c6361dd122",
       "evidence_class_hint": "method_or_documentation"
     },
     {
