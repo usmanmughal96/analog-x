@@ -45,6 +45,11 @@ jobs:
       - name: Install local raster verification dependencies
         run: python -m pip install --upgrade rasterio numpy scipy
 
+      - name: Compile and unit-test the raster processing code
+        run: |
+          python -m py_compile scripts/rebuild_shackleton_lola_5m.py scripts/diagnose_lola_access.py
+          python -m unittest tests.test_rebuild_shackleton_lola_5m
+
       - name: Re-hash all five original rasters and recompute metrics
         run: python scripts/diagnose_lola_access.py
 
