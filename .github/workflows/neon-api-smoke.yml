@@ -64,7 +64,16 @@ jobs:
         run: |
           set -euo pipefail
           code=$(curl --silent --show-error -o /tmp/private.json -w "%{http_code}" "$API_BASE/api/v1/field-records")
+          echo "Unauthenticated field-records status: $code"
+          cat /tmp/private.json
           test "$code" = "401"
           curl --silent --show-error -D /tmp/cors.headers -o /dev/null -X OPTIONS "$API_BASE/api/v1/field-records" -H "Origin: https://usmanmughal96.github.io" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type"
-          grep -qi "^access-control-allow-origin: https://usmanmughal96.github.io" /tmp/cors.headers
+          cat /tmp/cors.headers
+          python - <<'PY'
+          from pathlib import Path
+          lines=[x.strip().lower() for x in Path("/tmp/cors.headers").read_text().splitlines()]
+          expected="access-control-allow-origin: https://usmanmughal96.github.io"
+          assert expected in lines, f"Expected CORS header not found: {lines}"
+          print("CORS origin verified:", expected)
+          PY
           echo "Field records reject unauthenticated access; the published site origin is allowed."
