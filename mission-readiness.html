@@ -124,7 +124,7 @@ function renderLunarPolar(){
  }else{
   psrCaveat+="The vector product has not yet completed its first build; no PSR overlap or distance is claimed. ";
  }
- $("lunarPolarCaveats").textContent=psrCaveat+"The mapped boundary is not an ice detection or resource estimate. Diviner PRP V2.0 is a model-derived product based on the first year of LRO mapping observations (2010–2011); temperatures and ice-stability depths are not real-time measurements or evidence of ice abundance/accessibility. LROC WAC 100 m illumination-frequency products summarize observations from 15 February 2010 to 5 February 2011. The ≤5% WAC threshold remains only a historical low-illumination proxy, not a mission-date forecast or a formal PSR boundary. These sources do not establish a safe landing, rover route, accessible ice resource or permanent-base suitability.";
+ $("lunarPolarCaveats").textContent=psrCaveat+"The mapped boundary is a LOLA-derived terrain-shadow classification, not a water-ice detection or resource estimate. Diviner PRP V2.0 is a model-derived product based on the first year of LRO mapping observations (2010–2011); temperatures and ice-stability depths are not real-time measurements or evidence of ice abundance/accessibility. LROC WAC 100 m illumination-frequency products summarize observations from 15 February 2010 to 5 February 2011. The ≤5% WAC threshold remains only a historical low-illumination proxy, not a mission-date forecast or a formal PSR boundary. These sources do not establish a safe landing, rover route, accessible ice resource or permanent-base suitability.";
 }
 function render(){
  const v=validationData,scan=v.global_scan||{},review=reviewData.cases||[],labels=v.independent_analog_label_validation?.targets||{},obs=fieldData.observations||[];
