@@ -389,10 +389,11 @@ function initPwa(){
 async function init(){
  if(!$("fieldPassport"))return;
  const now=new Date();$("axFpObservedAt").value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ const defaultBackendUrl="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech";
  try{
   const saved=localStorage.getItem("analogx_fp_backend_url");
-  if(saved)$("axFpBackendUrl").value=saved;
- }catch{}
+  $("axFpBackendUrl").value=(saved&&/^https:\/\//i.test(saved))?saved:defaultBackendUrl;
+ }catch{$("axFpBackendUrl").value=defaultBackendUrl;}
  initPwa();
  try{await loadData();}catch(e){setStatus("Bundled science data could not load: "+e.message+" · reconnect once to install the offline pack.","warning");}
  syncButtonState();
