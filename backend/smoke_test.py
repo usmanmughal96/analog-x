@@ -17,7 +17,8 @@ def check(response, expected=200):
 
 health = check(client.get("/health"))
 assert health["ok"] is True
-assert health["database"] in {"SQLite", "PostgreSQL"}
+assert health["database"] == "connected"
+assert health["storage"] in {"SQLite", "PostgreSQL"}
 
 api_catalog = check(client.get("/api/v1/catalog"))
 assert len(api_catalog["candidate_sites"]) == 10
