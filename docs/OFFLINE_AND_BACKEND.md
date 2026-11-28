@@ -45,7 +45,20 @@ Write routes require Authorization: Bearer <WRITE_API_KEY> when the secret is co
 
 PostgreSQL is the recommended shared datastore. The schema indexes record ID, site ID, station ID and observation time; bulk upserts are bounded to 500 records per request. The API is stateless and can run multiple app workers or replicas behind a TLS reverse proxy/load balancer. Set DATABASE_URL to a managed PostgreSQL service with connection pooling, monitor backups, and add a retention/export policy appropriate to the field programme. For larger image workflows, use an object store and retain only image metadata/object keys in PostgreSQL rather than increasing the JSON request size.
 
-This release provides the API source and container configuration; it does not claim that a public backend host, database, write token or TLS endpoint has already been provisioned. The static application remains usable without deploying the optional backend.
+This release provides the API source, corrected Docker image (including the committed science-pack JSON files), Compose configuration and automated API smoke tests. It does not claim that a public backend host, database, write token or TLS endpoint has already been provisioned. The static application remains usable without deploying the optional backend.
+
+### Optional Render deployment
+
+The repository includes a [Render Blueprint](../render.yaml) for a low-cost preview web service. To deploy it:
+
+1. Push/merge the backend deployment branch and open [Render Blueprints](https://dashboard.render.com/blueprints).
+2. Connect this GitHub repository and select `render.yaml`.
+3. Before or during the first deploy, create a persistent PostgreSQL database with a provider of your choice and add its private connection URL as `DATABASE_URL`. The API normalizes common PostgreSQL URL formats and uses psycopg 3.
+4. Keep `APP_ENV=production`, use the generated `WRITE_API_KEY`, and retain `CORS_ORIGINS=https://usmanmughal96.github.io`.
+5. Deploy, then verify `https://YOUR-SERVICE.onrender.com/health` returns `ok: true` and `database: connected`.
+6. In the Field Evidence Passport, set the backend URL to the deployed HTTPS origin and enter the generated bearer token when syncing records.
+
+The Blueprint intentionally uses Render's free web-service tier as a preview and does **not** create a paid database. Free instances can sleep and their local filesystem is ephemeral, so the API must use the external persistent PostgreSQL URL before syncing real observations. For production uptime, select an always-on web-service plan and a backed-up managed PostgreSQL plan; review current provider pricing before enabling paid resources. The API does not become public merely by committing this file: a Render workspace must be connected and the Blueprint applied by an account owner.
 
 ## Data and scientific boundaries
 
