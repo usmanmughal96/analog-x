@@ -94,7 +94,7 @@ function renderLunarPolar(){
  const psrStatus=lolaPsrData.status||"awaiting_source_processing";
  const psrCount=analysis.intersecting_polygon_count_within_source;
  const nearestLabel=nearest
-  ?fmt(nearest.distance_from_aoi_boundary_km)+" km from AOI edge"
+  ?fmt(nearest.distance_from_aoi_boundary_projected_plane_km)+" projected km from AOI edge"
   :(analysis.feature_count_in_source?"No mapped polygon within 50 km":"—");
  const psrCountLabel=psrStatus==="awaiting_source_processing"?"Pending build":fmt(psrCount);
  const metrics=[
@@ -118,7 +118,7 @@ function renderLunarPolar(){
  $("lunarPolarMetrics").innerHTML=metrics.map(([label,value])=>metric(label,value)).join("");
  let psrCaveat="PGDA LPSR_80S_20MPP_ADJ_1km2 is a LOLA-derived vector subset of mapped PSRs larger than 1 km² from 80°S to the pole. ";
  if(psrStatus==="mapped_psr_intersects_study_window"){
-  psrCaveat+="The computed polygon intersection identifies "+fmt(psrCount)+" mapped PSR polygon(s) intersecting this 29.6 km study window, with a clipped mapped overlap of "+fmt(analysis.overlap_area_total_km2)+" km². ";
+  psrCaveat+="The computed polygon intersection identifies "+fmt(psrCount)+" mapped PSR polygon(s) intersecting this 29.6 km study window, with a clipped mapped overlap of "+fmt(analysis.overlap_area_total_km2)+" projected map-plane km². ";
  }else if(psrStatus==="no_source_psr_intersects_study_window"){
   psrCaveat+="No polygon in this >1 km² subset intersects the 29.6 km study window; smaller PSRs are not represented, so this is not evidence that no shadowed terrain exists. ";
  }else{
