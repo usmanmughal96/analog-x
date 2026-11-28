@@ -256,7 +256,7 @@ def create_record(record_data: dict[str, Any], db: Session = Depends(get_db)):
 
 @app.post("/api/v1/field-records/bulk", dependencies=[Depends(require_write_access)])
 def bulk_records(body: BulkIn, db: Session = Depends(get_db)):
-    accepted = 0
+    accepted_ids: list[str] = []
     rejected: list[dict[str, Any]] = []
     for index, raw in enumerate(body.records):
         try:
@@ -271,11 +271,13 @@ def bulk_records(body: BulkIn, db: Session = Depends(get_db)):
                 payload=normalise_payload(record),
             )
             db.merge(row)
-            accepted += 1
+            accepted_ids.append(record.id)
         except ValidationError as exc:
             rejected.append({"index": index, "errors": exc.errors()})
     db.commit()
-    return {"ok": True, "accepted": accepted, "rejected": rejected}
+    # The offline-first browser uses accepted_ids to mark precisely which local
+    # records reached the shared database. Never infer success from a batch count.
+    return {"ok": True, "accepted": len(accepted_ids), "accepted_ids": accepted_ids, "rejected": rejected}
 
 
 @app.delete("/api/v1/field-records/{record_id}", dependencies=[Depends(require_write_access)])
