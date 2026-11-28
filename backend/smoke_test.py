@@ -51,11 +51,16 @@ record = {
     "method": "automated API integration test",
     "notes": "Temporary record created and deleted in the CI test database.",
 }
-created = check(client.post("/api/v1/field-records", json=record))
+# Verify bearer-token enforcement when CI supplies a write key.
+headers = {"Authorization": f"Bearer {api.WRITE_API_KEY}"} if api.WRITE_API_KEY else {}
+if api.WRITE_API_KEY:
+    assert client.post("/api/v1/field-records", json=record).status_code == 401
+
+created = check(client.post("/api/v1/field-records", json=record, headers=headers))
 assert created["record_id"] == "ci-smoke-record"
 listed = check(client.get("/api/v1/field-records?site_id=chagai_small_playas"))
 assert any(x["id"] == "ci-smoke-record" for x in listed["records"])
-deleted = check(client.delete("/api/v1/field-records/ci-smoke-record"))
+deleted = check(client.delete("/api/v1/field-records/ci-smoke-record", headers=headers))
 assert deleted["deleted"] == "ci-smoke-record"
 
 print("ANALOG-X API smoke test passed: science reads, PDS/MODIS indexes and field-record CRUD.")
