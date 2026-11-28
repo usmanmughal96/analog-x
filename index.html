@@ -477,6 +477,7 @@
   <div class="axFpField"><label for="axFpObjective">Field experiment</label><select id="axFpObjective"><option value="playa">Evaporite / playa / paleolake processes</option><option value="volcanic">Volcanic outcrop / alteration mapping</option><option value="cryosphere">Cryosphere / ice-debris field methods</option><option value="terrain">Terrain morphology / traverse documentation</option></select></div>
   <div class="axFpField"><label for="axFpStrictness">Evidence policy</label><select id="axFpStrictness"><option value="strict">Strict · require direct data layers</option><option value="exploratory">Exploratory · allow documented context</option></select></div>
  </div>
+ <p class="axFpIntro" id="axFpSiteMeta">Candidate status and study-area metadata will appear here after the science pack loads.</p>
  <div class="axFpVerdict" id="axFpVerdict"><span class="axFpVerdictLabel">Loading bundled science evidence…</span></div>
  <div class="axFpPanels">
   <div class="axFpPanel"><div class="axFpPanelHead">EVIDENCE LEDGER / WHAT IS ACTUALLY PRESENT</div><div id="axFpEvidence"></div></div>
@@ -511,8 +512,8 @@
   <div class="axFpRecordHeader"><span>LOCAL STATION REGISTER</span><span id="axFpRecordCount">0 records</span></div><div class="axFpRecords" id="axFpRecords"><p class="axFpEmpty">No field records saved yet.</p></div>
   <div class="axFpActions"><button class="axFpButton secondary" id="axFpExportJson">EXPORT JSON</button><button class="axFpButton secondary" id="axFpExportGeoJson">EXPORT GEOJSON</button><button class="axFpButton secondary" id="axFpExportCsv">EXPORT CSV</button><label class="axFpButton secondary" for="axFpImport">IMPORT FIELD JSON</label><input id="axFpImport" type="file" accept="application/json,.json" hidden></div>
   <div class="axFpSync">
-   <div class="axFpField"><label for="axFpBackendUrl">Optional self-hosted backend URL</label><input id="axFpBackendUrl" type="url" value="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech" placeholder="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech"></div>
-   <div class="axFpField"><label for="axFpApiKey">Backend write token (required for hosted sync)</label><input id="axFpApiKey" type="password" autocomplete="off" placeholder="Paste the private ANALOG-X backend bearer token"></div>
+   <div class="axFpField"><label for="axFpBackendUrl">Neon shared-record API URL</label><input id="axFpBackendUrl" type="url" value="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech" placeholder="https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech"></div>
+   <div class="axFpField"><label for="axFpApiKey">Backend write token (required for hosted sync)</label><input id="axFpApiKey" type="password" autocomplete="off" placeholder="Paste the private Neon backend bearer token"></div>
    <div class="axFpActions"><button class="axFpButton secondary" id="axFpTestBackend" type="button">TEST CONNECTION</button><button class="axFpButton secondary" id="axFpFetchShared" type="button" disabled>FETCH SHARED RECORDS</button><button class="axFpButton secondary" id="axFpSync" type="button" disabled>SYNC LOCAL RECORDS</button></div>
    <p class="axFpEmpty" id="axFpBackendStatus" role="status" aria-live="polite">Backend not configured. Local-only field records remain available.</p>
   </div>
@@ -1331,7 +1332,7 @@ boot();
 })();
 </script>
 <script src='./assets/analogx-labs.js?v=20261115-offline'></script>
-<script src='./assets/analogx-field-passport.js?v=20261115-v2'></script>
+<script src='./assets/analogx-field-passport.js?v=20261128-neon-fix'></script>
 <a class="atfa-featured" href="./transferability.html" aria-label="Open Analog Transferability science module"><span class="atfa-icon" aria-hidden="true">⇄</span><span class="atfa-copy"><small>Featured science module</small>Analog Transferability</span><span class="atfa-arrow" aria-hidden="true">↗</span></a>
 <a class="global-featured" href="./global-discovery.html" aria-label="Open Global Discovery Engine"><span class="atfa-icon" aria-hidden="true">◎</span><span class="atfa-copy"><small>Worldwide terrain intelligence</small>Global Discovery Engine</span><span class="atfa-arrow" aria-hidden="true">↗</span></a>
 <a class="discovery-featured" href="./discovery.html" aria-label="Open Regional Discovery Scan"><span class="atfa-icon" aria-hidden="true">⌖</span><span class="atfa-copy"><small>Featured new tool</small>Regional Discovery Scan</span><span class="atfa-arrow" aria-hidden="true">↗</span></a>
