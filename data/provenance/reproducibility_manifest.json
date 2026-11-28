@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-28T17:39:19+00:00",
-  "repository_commit_before_manifest_commit": "148d81583302798f86dc5ee74b994d886134a5fc",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-11-28T17:39:33+00:00",
+  "repository_commit_before_manifest_commit": "13b8bd316431b9176e96cd5082a2f5c930846235",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1088,7 +1088,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "dc05882f5f3a9fca3b8e46b81bd544c56b7593c905b24ebf39338813e2d30499",
+      "sha256": "76d461da5777bf9be0bf63748a6c19913da4df06f8556fa931adcdec15bd9b05",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1663,8 +1663,8 @@
     },
     {
       "path": ".github/workflows/neon-api-smoke.yml",
-      "size_bytes": 3154,
-      "sha256": "61034a8db77c2dc8eaa83a0e0a9ff0dff8665161ada63e140021a1611772e68d",
+      "size_bytes": 3560,
+      "sha256": "c32ca0e981c4604dd631159f71af54524e8fb2089c139a67c0ce44f30326c987",
       "evidence_class_hint": "method_or_documentation"
     },
     {
