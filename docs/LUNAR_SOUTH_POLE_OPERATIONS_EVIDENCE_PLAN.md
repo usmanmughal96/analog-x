@@ -4,9 +4,9 @@
 
 ## Already integrated
 
-- NASA GSFC PGDA LRO-LOLA product 78 Site04 at 5 m/pixel: elevation, LDEC return count and slope.
+- NASA GSFC PGDA LRO-LOLA product 78 Site04 at 5 m/pixel: elevation, LDEC return count, source slope, elevation RMS error and slope RMS error. All five original GeoTIFFs are downloaded by full-file GET, hashed and processed on one aligned 3,200 × 3,200 / 5 m grid; CI independently re-hashes and recomputes the metrics from cached raw source files.
 - NASA LRO LROC WAC 100 m time-weighted and percentage-based historical illumination layers.
-- The NASA PGDA Site04 product directory also publishes total elevation RMS-error and slope RMS-error GeoTIFFs and 100 elevation clones; the workflow is being extended to ingest the two uncertainty rasters.
+- The NASA PGDA Site04 product directory also publishes total elevation RMS-error and slope RMS-error GeoTIFFs and 100 elevation clones. Both uncertainty rasters are already integrated into the 5 m analysis and independently reprocessed; clone-based illumination intervals remain a separate future analysis.
 - NASA Diviner PRP V2.0 model-derived temperature and water-ice stability-depth context.
 - A separate 80 m LOLA polar elevation/support profile.
 - **In progress:** NASA GSFC PGDA `LPSR_80S_20MPP_ADJ_1km2` LOLA-derived south-polar PSR vector subset (>1 km², 80°S–90°S). A reproducible CI job downloads and hashes the `.SHP/.SHX/.DBF/.PRJ` sidecars, validates the lunar polar-stereographic CRS and tests polygon intersection against the existing 29.6 km Shackleton window. Until that first live build succeeds, the committed site-specific report remains `awaiting_source_processing`; no overlap or nearest-PSR distance is claimed.
