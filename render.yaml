@@ -17,8 +17,18 @@ services:
       - key: PORT
         value: "8000"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: analog-x-db
+          property: connectionString
       - key: WRITE_API_KEY
         generateValue: true
       - key: CORS_ORIGINS
         value: https://usmanmughal96.github.io
+
+databases:
+  - name: analog-x-db
+    databaseName: analogx
+    user: analogx
+    plan: free
+    region: singapore
+    postgresMajorVersion: "18"
