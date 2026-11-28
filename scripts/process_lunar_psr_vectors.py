@@ -35,6 +35,7 @@ SITE = {
 }
 LUNAR_RADIUS_M = 1_737_400.0
 AREA_THRESHOLD_KM2 = 1.0
+GEOMETRY_SIMPLIFICATION_TOLERANCE_KM = 0.02
 NEARBY_REPORT_RADIUS_KM = 50.0
 
 SESSION = requests.Session()
@@ -220,15 +221,19 @@ def analyze_psr_features(
         centroid = geometry.centroid
         centroid_lon, centroid_lat = inverse_transformer.transform(centroid.x, centroid.y)
 
-        psr_id = _first_attr(attributes, "PSR_ID", "ID", "OBJECTID", "FID")
+        psr_id = _first_attr(attributes, "gid", "PSR_ID", "ID", "OBJECTID", "FID")
         if psr_id is None:
             psr_id = f"feature-{index + 1}"
-        # Compute area from the validated source-CRS polygon geometry. ODE/DBF
-        # area fields may have undocumented units and are not used as substitutes.
+        psr_name = _first_attr(attributes, "name", "PSR_NAME", "NAME")
+        # Compute area from the validated source-CRS polygon geometry. Preserve
+        # the DBF area_km2 attribute independently as catalogue provenance.
         area_km2 = float(geometry.area) / 1_000_000.0
+        catalogue_area_km2 = _number(_first_attr(attributes, "area_km2"))
 
         row = {
             "psr_id": str(psr_id),
+            "psr_name": str(psr_name) if psr_name not in (None, "") else None,
+            "catalogue_area_km2": round(catalogue_area_km2, 4) if catalogue_area_km2 is not None else None,
             "area_projected_map_plane_km2": round(area_km2, 4),
             "geometry_area_projected_map_plane_km2": round(float(geometry.area) / 1_000_000.0, 4),
             "centroid_latitude_planetocentric_deg": round(float(centroid_lat), 6),
@@ -240,8 +245,19 @@ def analyze_psr_features(
             "geometry_repaired_for_analysis": not original_valid,
         }
         if intersects and clipped is not None and not clipped.is_empty:
+            # Simplify only the display geometry, at one source grid spacing.
+            # Intersection counts and areas above use the unsimplified source geometry.
+            display_geometry = clipped.simplify(
+                GEOMETRY_SIMPLIFICATION_TOLERANCE_KM * 1000.0,
+                preserve_topology=True,
+            )
+            if display_geometry.is_empty:
+                display_geometry = clipped
+            row["display_geometry_simplification_tolerance_projected_m"] = (
+                GEOMETRY_SIMPLIFICATION_TOLERANCE_KM * 1000.0
+            )
             row["clipped_geometry_site_relative_km"] = _relative_geometry_coordinates(
-                clipped, site_center[0], site_center[1]
+                display_geometry, site_center[0], site_center[1]
             )
         if distance_m <= nearby_radius_km * 1000.0:
             rows.append(row)
@@ -382,7 +398,7 @@ def main() -> None:
                 "intersection": "Shapely polygon intersection in the exact south-polar stereographic CRS declared by the downloaded PGDA PRJ file.",
                 "aoi": "Square centred on the stated planetocentric Shackleton coordinate, projected from a lunar spherical lon/lat CRS and sized to the existing 29.6 km study window.",
                 "distance": "Minimum planar geometry-to-AOI distance in the shapefile's projected metre coordinates; this is a map-plane distance, not a separately calculated geodesic surface distance.",
-                "geometry_output": "Only clipped portions of PSRs intersecting the AOI are retained, expressed in projected map-plane kilometres relative to the site centre. Polygon areas are also projected map-plane areas.",
+                "geometry_output": "Only clipped portions of intersecting PSRs are retained in site-relative projected map-plane kilometres. Display boundaries are simplified by 20 m (one source grid spacing) to reduce JSON size; all intersection counts and area values are calculated from the unsimplified source geometry. Polygon areas are projected map-plane areas.",
             },
             "analysis": analysis,
             "interpretation": [
