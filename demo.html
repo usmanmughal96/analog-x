@@ -143,6 +143,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:800px){.evidenceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.evidenceGrid{grid-template-columns:1fr}.spaceappsBadge img{width:100px}}
 </style>
+<script defer src="./assets/analogx-analytics.js?v=20261128"></script>
 </head>
 <body>
 <div class="deck">
@@ -341,7 +342,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 <div class="controls"><button id="prev" disabled>← PREVIOUS</button><span class="count" id="count">1 / 7</span><button id="next">NEXT →</button><button onclick="window.print()">PRINT / PDF</button></div>
 <script>
 const slides=[...document.querySelectorAll(".slide")];let current=0;
-function move(delta){slides[current].classList.remove("active");slides[current].scrollTop=0;current=Math.max(0,Math.min(slides.length-1,current+delta));slides[current].scrollTop=0;window.scrollTo(0,0);slides[current].classList.add("active");document.getElementById("count").textContent=(current+1)+" / "+slides.length;document.getElementById("prev").disabled=current===0;document.getElementById("next").disabled=current===slides.length-1;}
+function move(delta){slides[current].classList.remove("active");slides[current].scrollTop=0;current=Math.max(0,Math.min(slides.length-1,current+delta));slides[current].scrollTop=0;window.scrollTo(0,0);slides[current].classList.add("active");document.getElementById("count").textContent=(current+1)+" / "+slides.length;document.getElementById("prev").disabled=current===0;document.getElementById("next").disabled=current===slides.length-1;if(window.analogxTrackDemoSlide){const heading=slides[current]?.querySelector("h1,h2");window.analogxTrackDemoSlide(current+1,slides.length,heading?heading.textContent.trim():"");}}
 document.getElementById("prev").addEventListener("click",()=>move(-1));document.getElementById("next").addEventListener("click",()=>move(1));
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();move(1);}if(e.key==="ArrowLeft")move(-1);});
 </script>
