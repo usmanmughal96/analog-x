@@ -47,24 +47,43 @@ PostgreSQL is the recommended shared datastore. The schema indexes record ID, si
 
 This release provides the API source, corrected Docker image (including the committed science-pack JSON files), Compose configuration and automated API smoke tests. It does not claim that a public backend host, database, write token or TLS endpoint has already been provisioned. The static application remains usable without deploying the optional backend.
 
-### Card-free preview deployment (Railway + Neon)
+### Live preview deployment (Neon PostgreSQL + Neon Functions)
 
-The repository includes a [Railway configuration](../railway.json) for the FastAPI API. For a free, low-traffic preview without entering payment details, use Railway for the API and Neon for PostgreSQL:
+The current public preview uses **Neon PostgreSQL and a Neon Function** for the shared field-record API. This avoids a separate always-running app host and keeps the API in the same Singapore region as its database. The static web app remains on GitHub Pages.
 
-1. Create a Railway account and choose the Free plan. The current free plan requires no credit card and includes $1 of resource usage per month. Free services sleep after 5–10 minutes without outbound traffic and wake on the next request; the $1 covers CPU, RAM, egress and any Railway volume usage. If the allowance is exhausted, services stop until the next billing cycle. This is a preview tier, not an always-on production commitment.
-2. Create a Neon Free project and copy its pooled PostgreSQL connection string. The current Free plan includes 1 GB of storage, 100 compute-hours and 5 GB of public transfer per project each month. Neon suspends compute when a limit is reached; the database data is retained. Keep independent exports of important field observations.
-3. In Railway, create a project and add a service from this GitHub repository, branch `main`. Keep the repository root as the service root directory so that the science-pack `data/` files remain inside the Docker build context. The root-level `railway.json` selects `backend/Dockerfile` and the `/health` health check.
-4. Add these service variables in Railway. Treat the two secrets as private; never commit them:
-   - `APP_ENV=production`
-   - `PORT=8000`
-   - `DATABASE_URL=<Neon pooled PostgreSQL connection string>`
-   - `WRITE_API_KEY=<a strong, randomly generated bearer token>`
-   - `CORS_ORIGINS=https://usmanmughal96.github.io`
-5. Expose the container's HTTP port `8000` and allow the first deployment to build. The API container includes the committed science-pack JSON data and starts Uvicorn on port 8000.
-6. Verify `https://YOUR-RAILWAY-DOMAIN/health` returns `ok: true`, `database: connected`, and `storage: PostgreSQL`. Then verify `/api/v1/catalog` and `/api/v1/science/manifest`. An unauthenticated request to `/api/v1/field-records` must return HTTP 401.
-7. In the Field Evidence Passport, set the backend URL to the Railway HTTPS domain and enter the same bearer token in the private write-token field. Test connection, fetch shared records, then sync a test record and confirm it appears in shared records.
+**Live resources (28 November 2026)**
 
-Use Neon's pooled connection string rather than opening a direct database connection per request. Do not expose the database publicly; the API only needs its outbound TLS connection to Neon. The Railway API and Neon database are separate services, so exhausting Railway's compute allowance does not delete the database. Free-tier limits still apply, and this setup is for a working preview rather than a production field-data archive.
+- Neon project: `analog-x` (Free plan), region `aws-ap-southeast-1`, PostgreSQL 17.
+- Database: `analogx`; the field-record table is `public.field_records`.
+- Function: `analogxapi`, Node.js 24, deployment 1, status `completed`.
+- API base URL: [Neon ANALOG-X API](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/).
+- [Health check](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/health) · [Candidate catalogue](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/catalog) · [Science manifest](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/science/manifest).
+
+The existing Field Evidence Passport backend panel now defaults to this API URL. It keeps the backend bearer token in the password field in the browser; the token is not written into this repository or the page source. The production function stores the API key and pooled database connection string as private function environment variables. Its database role is limited to read/write access on the `analogx/public` database schema; it is not the Neon owner role.
+
+**API contract**
+
+- `GET /health` — live database connectivity.
+- `GET /api/v1/catalog` — the bundled 10-site candidate catalogue.
+- `GET /api/v1/science/manifest` — API version and science-pack counts.
+- `GET /api/v1/field-records` — authenticated, paginated shared observations.
+- `POST /api/v1/field-records` and `POST /api/v1/field-records/bulk` — authenticated, validated upserts (bulk is capped at 500 records).
+- `DELETE /api/v1/field-records/{record_id}` — authenticated removal of one shared record.
+
+Field-record routes require `Authorization: Bearer <WRITE_API_KEY>`. Photos stay on the device and are not uploaded by the current sync contract. The browser origin is restricted to `https://usmanmughal96.github.io`; preflight and bearer authorization are covered by the live smoke-test workflow.
+
+**Verify and use the backend**
+
+1. Open the [ANALOG-X portal](https://usmanmughal96.github.io/analog-x/), scroll to Field Evidence Passport, and confirm the backend URL is prefilled.
+2. Paste the private backend bearer token supplied to the project owner into the password field.
+3. Select **TEST CONNECTION**. It checks `/health`, `/api/v1/catalog` and `/api/v1/science/manifest`.
+4. To sync real observations, first record them locally, then choose **SYNC TO SHARED BACKEND**. To merge shared records on another device, use **FETCH SHARED RECORDS**.
+
+A live [GitHub Actions smoke-test workflow](../.github/workflows/neon-api-smoke.yml) checks the public health endpoint, database connectivity, 10-site catalogue, manifest version, authentication boundary and CORS origin after relevant pushes. The database currently contains **zero field observations**; deployment does not fabricate or import any measurements.
+
+**Free-tier and operational limits**
+
+The Neon Free plan has usage quotas and can suspend compute when a quota is reached; a sleeping database/function may take time to resume. This is a low-traffic demonstration backend, not an always-on production archive or a substitute for independently backed-up research records. Export field observations regularly. The backend function is currently deployed to the Neon branch; its deployed bundle and private environment are managed in Neon. Do not commit connection strings or write tokens.
 
 ### Optional Render deployment
 
