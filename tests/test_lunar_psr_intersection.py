@@ -68,7 +68,7 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         self.assertEqual(row["psr_id"], "near")
         self.assertFalse(row["intersects_study_window"])
         self.assertAlmostEqual(row["distance_from_aoi_boundary_projected_plane_km"], 1.2, places=6)
-        self.assertAlmostEqual(result["nearest_boundary_within_report_radius_km"], 1.2, places=6)
+        self.assertAlmostEqual(result["nearest_boundary_within_report_radius_projected_plane_km"], 1.2, places=6)
 
     def test_overlapping_psr_polygons_are_unioned_before_total_area_is_reported(self):
         cx, cy = self.center
@@ -93,7 +93,7 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         result = analyze_psr_features([], self.aoi, self.center, self.inverse)
         self.assertEqual(result["feature_count_in_source"], 0)
         self.assertEqual(result["intersecting_polygon_count_within_source"], 0)
-        self.assertIsNone(result["nearest_boundary_within_report_radius_km"])
+        self.assertIsNone(result["nearest_boundary_within_report_radius_projected_plane_km"])
         self.assertEqual(result["nearest_psrs_within_radius"], [])
 
 
