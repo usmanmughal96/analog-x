@@ -296,7 +296,7 @@ def main() -> int:
             ],
         })
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\\n", encoding="utf-8")
+        OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(json.dumps({
             "overall_status": result["overall_status"],
             "source_grid_check": result["source_grid_check"]["status"],
@@ -314,7 +314,7 @@ def main() -> int:
             "note": "Do not treat the committed summary as independently verified until this workflow passes.",
         })
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False, default=str) + "\\n",
+        OUTPUT.write_text(json.dumps(result, indent=2, allow_nan=False, default=str) + "\n",
                           encoding="utf-8")
         print(json.dumps(result, indent=2, allow_nan=False, default=str), flush=True)
         return 2
