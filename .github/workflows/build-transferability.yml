@@ -108,6 +108,9 @@ jobs:
           psr=json.loads(Path("data/moon/lola_psr_site_overlap.json").read_text())
           assert psr["source"]["product"] == "LPSR_80S_20MPP_ADJ_1km2"
           assert psr["analysis"]["feature_count_in_source"] > 0
+          assert all(item["psr_id"] and item["psr_name"] for item in psr["analysis"]["intersecting_psrs"])
+          assert psr["analysis"]["overlap_area_total_projected_map_plane_km2"] >= 0
+          assert all(item["display_geometry_simplification_tolerance_projected_m"] == 20.0 for item in psr["analysis"]["intersecting_psrs"])
           assert psr["status"] in {"mapped_psr_intersects_study_window", "no_source_psr_intersects_study_window"}
           registry=json.loads(Path("data/source_registry.json").read_text())
           source=next(s for s in registry["sources"] if s["id"] == "nasa_pgda_lola_psr_vectors")

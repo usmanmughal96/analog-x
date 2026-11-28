@@ -91,6 +91,7 @@ function renderLunarPolar(){
  const pb=percentage.illumination_percent||{};
  const analysis=lolaPsrData.analysis||{};
  const nearest=(analysis.nearest_psrs_within_radius||[])[0]||null;
+ const intersectingPsrLabels=(analysis.intersecting_psrs||[]).map(item=>[item.psr_id,item.psr_name].filter(Boolean).join(" — ")).join("; ");
  const psrStatus=lolaPsrData.status||"awaiting_source_processing";
  const psrCount=analysis.intersecting_polygon_count_within_source;
  const nearestLabel=nearest
@@ -118,7 +119,7 @@ function renderLunarPolar(){
  $("lunarPolarMetrics").innerHTML=metrics.map(([label,value])=>metric(label,value)).join("");
  let psrCaveat="PGDA LPSR_80S_20MPP_ADJ_1km2 is a LOLA-derived vector subset of mapped PSRs larger than 1 km² from 80°S to the pole. ";
  if(psrStatus==="mapped_psr_intersects_study_window"){
-  psrCaveat+="The computed polygon intersection identifies "+fmt(psrCount)+" mapped PSR polygon(s) intersecting this 29.6 km study window, with a clipped mapped overlap of "+fmt(analysis.overlap_area_total_projected_map_plane_km2)+" projected map-plane km². ";
+  psrCaveat+="The computed polygon intersection identifies "+fmt(psrCount)+" mapped PSR polygon(s) intersecting this 29.6 km study window, with a unioned overlap of "+fmt(analysis.overlap_area_total_projected_map_plane_km2)+" projected map-plane km². Source feature IDs/names: "+(intersectingPsrLabels||"not available")+". Display boundaries are simplified at 20 m; intersection and area calculations use the unsimplified polygons. ";
  }else if(psrStatus==="no_source_psr_intersects_study_window"){
   psrCaveat+="No polygon in this >1 km² subset intersects the 29.6 km study window; smaller PSRs are not represented, so this is not evidence that no shadowed terrain exists. ";
  }else{
