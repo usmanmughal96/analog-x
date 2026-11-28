@@ -47,6 +47,19 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+def json_safe(value):
+    """Convert NumPy scalars and non-finite metadata into strict JSON values."""
+    if isinstance(value, dict):
+        return {str(k): json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(v) for v in value]
+    if isinstance(value, np.generic):
+        return json_safe(value.item())
+    if isinstance(value, float) and not math.isfinite(value):
+        return "NaN" if math.isnan(value) else ("Infinity" if value > 0 else "-Infinity")
+    return value
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as stream:
@@ -72,6 +85,9 @@ def inspect_geotiff(path: Path) -> dict:
             raise ValueError(f"{path.name}: missing dimensions or CRS")
         if not np.all(np.isfinite(np.asarray(ds.transform)[:6])):
             raise ValueError(f"{path.name}: invalid affine transform")
+        nodata = ds.nodata
+        if nodata is not None and not math.isfinite(float(nodata)):
+            nodata = "NaN"
         return {
             "width": int(ds.width),
             "height": int(ds.height),
@@ -81,7 +97,7 @@ def inspect_geotiff(path: Path) -> dict:
             "bounds": [float(ds.bounds.left), float(ds.bounds.bottom),
                        float(ds.bounds.right), float(ds.bounds.top)],
             "dtype": ds.dtypes[0],
-            "nodata": ds.nodata,
+            "nodata": nodata,
             "driver": ds.driver,
             "block_shapes": [list(v) for v in ds.block_shapes],
         }
