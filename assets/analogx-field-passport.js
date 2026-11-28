@@ -389,10 +389,13 @@ function initPwa(){
 async function init(){
  if(!$("fieldPassport"))return;
  const now=new Date();$("axFpObservedAt").value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
- const defaultBackendUrl="https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app";
+ const defaultBackendUrl="https://analog-x-api.vercel.app";
  try{
   const saved=localStorage.getItem("analogx_fp_backend_url");
-  $("axFpBackendUrl").value=(saved&&/^https:\/\//i.test(saved))?saved:defaultBackendUrl;
+  const legacyNeonUrl=saved&&saved.includes("br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech");
+  const selectedUrl=(saved&&/^https:\/\//i.test(saved)&&!legacyNeonUrl)?saved:defaultBackendUrl;
+  $("axFpBackendUrl").value=selectedUrl;
+  if(legacyNeonUrl)localStorage.setItem("analogx_fp_backend_url",defaultBackendUrl);
  }catch{$("axFpBackendUrl").value=defaultBackendUrl;}
  initPwa();
  try{await loadData();}catch(e){setStatus("Bundled science data could not load: "+e.message+" · reconnect once to install the offline pack.","warning");}
