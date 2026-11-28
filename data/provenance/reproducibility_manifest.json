@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-28T18:45:37+00:00",
-  "repository_commit_before_manifest_commit": "6446f9e5cc6d2b119acf594e8c1b5b74a29851ec",
+  "generated_at_utc": "2026-11-28T19:51:56+00:00",
+  "repository_commit_before_manifest_commit": "e73b950baee8399e729ec461e989bf451e81e3d4",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 241,
+  "file_count": 242,
   "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
   "source_registry_records": [
     {
@@ -433,8 +433,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 19251,
-      "sha256": "5e9d8d3c9c2ab28e1a9b598f81a80e54997345bee8120ddbfb7616aa1f6352e2",
+      "size_bytes": 19264,
+      "sha256": "4562d13c3edb4a768924ce8fbee30c437de93b1554d4e9495fdf9b19d9c19161",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -445,8 +445,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 42027,
-      "sha256": "08f43c4f369da72210a4783a1bf4c0f1e0ba67265df92cdcd6df4867ae2574cb",
+      "size_bytes": 42176,
+      "sha256": "9cae1371519777947b0720de36dbe0713a08f747b90936098c676c79b75d2319",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -470,13 +470,13 @@
     {
       "path": "transferability.html",
       "size_bytes": 35985,
-      "sha256": "c28ca2b7d5325b2a70cd6fae70787177baad036a16e9c6774f53ae35bcc46d41",
+      "sha256": "28b74344d3afaa6a6472bfc0325b267c13e8e7ee5e3a973d3fe8258296decf7f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "service-worker.js",
       "size_bytes": 5052,
-      "sha256": "2706b7478e8845aaacc2bc582ba89e33578a08c23bcaffcfe5611bba3cd4408a",
+      "sha256": "1f692f6f6a83ad3a376c6c11d691b631aa885ec56c06e19d78206ab6e80b474c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -560,7 +560,7 @@
     {
       "path": "data/moon/lola_psr_site_overlap.json",
       "size_bytes": 1270420,
-      "sha256": "d302bcafcabb9eb27460251ebe0a876e116298b16736ee40a25052579d5001fa",
+      "sha256": "7ae14e724d38282bab4afe1ca7582d9f9c52ecd19764c00b18d248fe602d8325",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -776,7 +776,7 @@
     {
       "path": "data/nasa/modis_browse_index.json",
       "size_bytes": 43836,
-      "sha256": "139ff48d461bc6b296cd0d2e1e324d0a99260911d83042ec4f37dcba836b330d",
+      "sha256": "072bfc049c91c5ba5116250ff213cee6fc11f662e6ce8db9db6cb805032230b5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -908,13 +908,13 @@
     {
       "path": "data/planetary/archive_discovery.json",
       "size_bytes": 141589,
-      "sha256": "63dac7ff362b9087a013f237c724bdc68449727b7db8b858a4a1224352a2ca70",
+      "sha256": "c3ba07bee9d180ef051091a9669cf1a9022f666edfc196b4124ecb564f99aca5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 8140,
-      "sha256": "d75b529a19d98dae4986ed7ce547c7b55f47bd82febecfbd97c3dde772ffb60a",
+      "sha256": "3ac439ad0b044ad949869d0ea06cfad6d779d908b377b23534c1c7f6187f27e6",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1082,7 +1082,7 @@
     {
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
-      "sha256": "7a08d529acf58f47803f49d27fc75a1ed1f35cad6861560026744d20cbaea844",
+      "sha256": "c82bed19d9c6b31f71b8215323d783e62825fdaa24082578b5e29aeab1c54bbf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1357,8 +1357,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 33597,
-      "sha256": "30143a32e41ca9ead82ec40b843e23d7b08983f719b68221faab9e4419dfd01b",
+      "size_bytes": 34637,
+      "sha256": "b06980d273985f444a47ee4dd815596f0bf28123051b722f364ecb3a6f33b240",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1597,8 +1597,8 @@
     },
     {
       "path": ".github/workflows/build-transferability.yml",
-      "size_bytes": 5713,
-      "sha256": "f4beeb134b37cb758c62803940862b7b557ccb4dbbc3ef4ddb166f5c8278060f",
+      "size_bytes": 5922,
+      "sha256": "e28608c5aeba87738e6ee2228246151a808107a37a38c0bd1b003ee957f61be5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 6673,
-      "sha256": "1cbca1a012cd34c48e1251dc52d8ab7be4d5ce6dd497feeb7ba21f70aeb5db3b",
+      "size_bytes": 9068,
+      "sha256": "43d2f8f9654e35309fffbbe58b5886a7ed296f80d08853269113e251a78f854e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1860,6 +1860,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "backend/integrated_data_api.py",
+      "size_bytes": 19081,
+      "sha256": "792ee1f0c7311f22f340914228d89dacec0f1a152160631ca75a251fe8df0219",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "backend/neon-function/index.mjs",
       "size_bytes": 32724,
       "sha256": "4e1810e4eb3445ec8dab79819d7d07d2bb3077c30d807d8ac474650257a49aa8",
@@ -1873,8 +1879,8 @@
     },
     {
       "path": "backend/smoke_test.py",
-      "size_bytes": 4548,
-      "sha256": "1fd22d48ebd724fe12074163508db369f4ec6ae16e9d8936a3d19a4a461fbc2e",
+      "size_bytes": 6802,
+      "sha256": "82b73fd646e13cdab4a144c4ab00f305cc7d0a1857deb0cd68c62a81dd5a2cd0",
       "evidence_class_hint": "method_or_documentation"
     }
   ],
