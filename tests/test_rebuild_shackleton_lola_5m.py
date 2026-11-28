@@ -10,6 +10,7 @@ from affine import Affine
 from scripts.rebuild_shackleton_lola_5m import (
     assert_common_grid,
     compare_to_prior,
+    json_safe,
     read_values,
     summarize,
 )
@@ -76,6 +77,10 @@ class TestShackletonLola5m(unittest.TestCase):
         self.assertEqual(result["min"], 0.0)
         self.assertEqual(result["median"], 1.0)
         self.assertEqual(result["max"], 2.0)
+
+    def test_json_sanitizer_replaces_non_finite_values(self):
+        result = json_safe({"nodata": float("nan"), "nested": [np.float64(float("inf")), 2.0]})
+        self.assertEqual(result, {"nodata": "NaN", "nested": ["Infinity", 2.0]})
 
     def test_prior_report_comparison_is_explicit(self):
         old = {"slope_deg_source_lola_product": {"median": 20.0, "count": 4}}
