@@ -224,6 +224,8 @@ assert(/const CACHE_VERSION="analogx-offline-v\d+";/.test(serviceWorkerSource), 
 assert(fieldPassportAssetVersion && serviceWorkerSource.includes("./assets/analogx-field-passport.js?v=" + fieldPassportAssetVersion), "Offline cache must reference the same current Field Passport asset version as index.html");
 assert(read("service-worker.js").includes('"./data/planetary/archive_discovery.json"'), "Offline cache must include planetary archive discovery evidence");
 assert(read("transferability.html").includes("GoogleMapsCompatible_Level9") && !read("transferability.html").includes("GoogleMapsCompatible_Level8"), "NASA GIBS VIIRS overlay must use the supported Level9 tile matrix set");
+assert(read("demo.html").includes(".deck{padding:0;grid-template-columns:minmax(0,1fr)}.slide{width:100%;min-width:0") && read("demo.html").includes(".topline{flex-wrap:wrap}"), "Seven-slide demo must constrain grid slides and wrap its header on mobile");
+assert(!read("demo.html").includes("A live shared API/database still requires owner-provisioned hosting"), "Demo must not describe the already deployed shared API as undeployed");
 assert(reviewHtml.includes("independent_of_analogx_score") && reviewHtml.includes("Export review JSON"), "Blind reviewer desk is missing provenance/export safeguards");
 assert(reviewHtml.includes('type="datetime-local"') && reviewHtml.includes("review_date_utc:date"), "Reviewer desk must capture an explicit UTC date-time");
 assert(reviewHtml.includes("function toUtcIso") && reviewHtml.includes("actual review clock time in UTC"), "Reviewer desk must not infer a review time from a date-only value");
