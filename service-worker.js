@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v15";
+const CACHE_VERSION="analogx-offline-v16";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
@@ -19,7 +19,7 @@ const DATA_FILES=[
  "./data/power/chagai_small_playas.json","./data/power/hamun_i_mashkel.json",
  "./data/pakistan/imagery/index.json","./data/pakistan/quicklooks/index.json",
  "./data/terrain/terrain_comparison.json","./data/moon/shackleton_lola_80m.json","./data/moon/shackleton_polar_evidence.json",
- "./data/moon/shackleton_diviner_prp.json","./data/nasa/earthdata_cmr_catalog.json",
+ "./data/moon/shackleton_diviner_prp.json","./data/moon/lola_psr_site_overlap.json","./data/nasa/earthdata_cmr_catalog.json",
  "./data/pakistan/quicklooks/chagai_small_playas.png",
  "./data/pakistan/quicklooks/hamun_i_mashkel.png",
  "./data/pakistan/quicklooks/hispar_glacier.png",
