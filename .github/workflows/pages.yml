@@ -26,6 +26,7 @@ jobs:
       - name: Check browser and Worker JavaScript syntax
         run: |
           node --check assets/analogx-labs.js
+          node --check assets/analogx-field-passport.js
           node --input-type=module --check < agent-worker/index.js
       - name: Validate data, UI and agent contracts
         run: node scripts/validate_project.mjs
