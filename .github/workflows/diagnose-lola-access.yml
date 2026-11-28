@@ -1,10 +1,13 @@
-name: Diagnose NASA LOLA data access
+name: Verify NASA LOLA 5 m source reproducibility
 
 on:
   push:
     branches: [main]
     paths:
       - "scripts/diagnose_lola_access.py"
+      - "scripts/rebuild_shackleton_lola_5m.py"
+      - "data/moon/lola_5m_reproducibility.json"
+      - "data/moon/shackleton_rim_lola.json"
   workflow_dispatch:
 
 permissions:
@@ -14,23 +17,35 @@ concurrency:
   group: analogx-repository-data-publish
   queue: max
   cancel-in-progress: false
+
 jobs:
-  diagnose:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout current main
         uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install rasterio
-        run: python -m pip install --upgrade rasterio
-      - name: Inspect LOLA GeoTIFF metadata and small windows
+
+      - name: Restore original full-file NASA PGDA source rasters
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw/lola_site04_5m
+          key: analogx-lola-site04-5m-pgda-v1
+          fail-on-cache-miss: true
+
+      - name: Install local raster verification dependencies
+        run: python -m pip install --upgrade rasterio numpy scipy
+
+      - name: Re-hash all five original rasters and recompute metrics
         run: python scripts/diagnose_lola_access.py
-      - name: Commit diagnostic report
-        run: bash scripts/commit_generated_data.sh "Add LOLA data access diagnostic report" data/moon/lola_access_diagnostic.json
+
+      - name: Commit independent verification report
+        run: bash scripts/commit_generated_data.sh "Verify original Shackleton 5m LOLA rasters and metrics" data/moon/lola_access_diagnostic.json
