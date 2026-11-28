@@ -59,7 +59,7 @@ The current public preview uses **Neon PostgreSQL and a Neon Function** for the 
 - API base URL: [Neon ANALOG-X API](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/).
 - [Health check](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/health) · [Candidate catalogue](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/catalog) · [Science manifest](https://br-autumn-scene-bit3yvzw-analogxapi.compute.c-5.ap-southeast-1.aws.neon.tech/api/v1/science/manifest).
 
-The Field Evidence Passport backend panel now defaults to the Vercel FastAPI URL documented below. The earlier Neon Function URL remains a separate legacy API endpoint. The bearer token is entered in the password field in the browser; it is not written into this repository or the page source. The production function stores the API key and pooled database connection string as private function environment variables. Its database role is limited to read/write access on the `analogx/public` database schema; it is not the Neon owner role.
+The Field Evidence Passport defaults to the canonical Vercel FastAPI production URL documented below. Legacy saved Neon Function URLs are migrated to this endpoint when the page initializes. The earlier Neon Function URL remains a separate legacy API endpoint. The bearer token is entered in the password field in the browser; it is not written into this repository or the page source. The production function stores the API key and pooled database connection string as private function environment variables. Its database role is limited to read/write access on the `analogx/public` database schema; it is not the Neon owner role.
 
 **API contract**
 
@@ -70,7 +70,7 @@ The Field Evidence Passport backend panel now defaults to the Vercel FastAPI URL
 - `POST /api/v1/field-records` and `POST /api/v1/field-records/bulk` — authenticated, validated upserts (bulk is capped at 500 records).
 - `DELETE /api/v1/field-records/{record_id}` — authenticated removal of one shared record.
 
-Field-record routes require `Authorization: Bearer <WRITE_API_KEY>`. Photos stay on the device and are not uploaded by the current sync contract. The browser origin is restricted to `https://usmanmughal96.github.io`; preflight and bearer authorization are covered by the live smoke-test workflow.
+Field-record routes require `Authorization: Bearer <WRITE_API_KEY>`. Photos stay on the device and are not uploaded by the current sync contract. The browser origin is restricted to `https://usmanmughal96.github.io` (the origin of the GitHub Pages project URL); the frontend tests the public health, candidate catalogue and science manifest routes, while field-record reads and writes require the private bearer token.
 
 **Verify and use the backend**
 
@@ -125,11 +125,11 @@ The default development database is SQLite. For shared deployment, set `DATABASE
 **Deployment provisioned 28 November 2026**
 
 - Vercel project: `analog-x-api` (FastAPI framework, Singapore function region).
-- Production deployment: [ANALOG-X FastAPI](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/).
-- [Health endpoint](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/health) · [OpenAPI docs](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/docs) · [Catalog](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/api/v1/catalog) · [Science manifest](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/api/v1/science/manifest).
+- Production deployment: [ANALOG-X FastAPI](https://analog-x-api.vercel.app/).
+- [Health endpoint](https://analog-x-api.vercel.app/health) · [OpenAPI docs](https://analog-x-api.vercel.app/docs) · [Catalog](https://analog-x-api.vercel.app/api/v1/catalog) · [Science manifest](https://analog-x-api.vercel.app/api/v1/science/manifest).
 - The Vercel function uses the existing Neon `analogx` database; it does not provision a duplicate database.
 - Private Vercel environment variables: `DATABASE_URL`, `WRITE_API_KEY`, `APP_ENV`, and `CORS_ORIGINS`. Never commit their values.
-- The deployment was uploaded as a source snapshot because Vercel's Git repository-link API continued to return `repo_no_access`, despite the repository being selected in the GitHub integration. Automatic Git-triggered redeploys are therefore not configured yet; a new source deployment is required after backend code changes.
+- The deployment was uploaded as a source snapshot because Vercel's Git repository-link API continued to return `repo_no_access`, despite the repository being selected in the GitHub integration. Automatic Git-triggered backend redeploys are therefore not configured yet; a new source deployment is required after backend code changes.
 - Vercel reported the production deployment as **READY**. A complete external HTTP smoke test of every route is still pending; use the health and docs links above to confirm reachability from your browser before relying on shared-record sync.
 
 The FastAPI service additionally exposes `GET /api/v1/transferability`, `GET /api/v1/transferability/sites/{site_id}`, `GET /api/v1/planetary-products`, and `GET /api/v1/earth-observation/modis-browse`. Field record list/create/bulk/delete routes remain protected by the Vercel `WRITE_API_KEY`. To retrieve the token, open Vercel project **analog-x-api → Settings → Environment Variables**, reveal `WRITE_API_KEY` for Production, and paste it into the Field Evidence Passport password field. Do not share or commit the token.
