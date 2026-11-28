@@ -125,8 +125,8 @@ The default development database is SQLite. For shared deployment, set `DATABASE
 **Deployment provisioned 28 November 2026**
 
 - Vercel project: `analog-x-api` (FastAPI framework, Singapore function region).
-- Production deployment: [ANALOG-X FastAPI](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/).
-- [Health endpoint](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/health) · [OpenAPI docs](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/docs) · [Catalog](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/api/v1/catalog) · [Science manifest](https://analog-x-fbz0p1fwv-usman-mughals-projects-a55e32f4.vercel.app/api/v1/science/manifest).
+- Production deployment: [ANALOG-X FastAPI](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/).
+- [Health endpoint](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/health) · [OpenAPI docs](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/docs) · [Catalog](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/api/v1/catalog) · [Science manifest](https://analog-x-api-usman-mughals-projects-a55e32f4.vercel.app/api/v1/science/manifest).
 - The Vercel function uses the existing Neon `analogx` database; it does not provision a duplicate database.
 - Private Vercel environment variables: `DATABASE_URL`, `WRITE_API_KEY`, `APP_ENV`, and `CORS_ORIGINS`. Never commit their values.
 - The deployment was uploaded as a source snapshot because Vercel's Git repository-link API continued to return `repo_no_access`, despite the repository being selected in the GitHub integration. Automatic Git-triggered redeploys are therefore not configured yet; a new source deployment is required after backend code changes.
