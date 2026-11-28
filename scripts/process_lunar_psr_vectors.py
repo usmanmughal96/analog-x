@@ -19,7 +19,7 @@ import shapefile
 from pyproj import CRS, Transformer
 from requests.adapters import HTTPAdapter
 from shapely.geometry import Point, box, mapping, shape
-from shapely.ops import transform as transform_geometry
+from shapely.ops import transform as transform_geometry, unary_union
 from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -187,6 +187,8 @@ def analyze_psr_features(
     intersecting_count = 0
     positive_area_overlap_count = 0
     overlap_area_total_km2 = 0.0
+    overlap_area_sum_km2 = 0.0
+    clipped_geometries = []
 
     for index, (attributes, geometry) in enumerate(features):
         if geometry is None or geometry.is_empty:
@@ -213,7 +215,8 @@ def analyze_psr_features(
             intersecting_count += 1
             if overlap_area_km2 > 0:
                 positive_area_overlap_count += 1
-                overlap_area_total_km2 += overlap_area_km2
+                overlap_area_sum_km2 += overlap_area_km2
+                clipped_geometries.append(clipped)
         centroid = geometry.centroid
         centroid_lon, centroid_lat = inverse_transformer.transform(centroid.x, centroid.y)
 
@@ -231,7 +234,7 @@ def analyze_psr_features(
             "centroid_latitude_planetocentric_deg": round(float(centroid_lat), 6),
             "centroid_longitude_east_deg": round(float(centroid_lon) % 360.0, 6),
             "distance_from_aoi_boundary_km": round(distance_m / 1000.0, 6),
-            "distance_from_site_center_km": round(distance_to_center_m / 1000.0, 6),
+            "distance_from_site_center_to_boundary_km": round(distance_to_center_m / 1000.0, 6),
             "intersects_study_window": intersects,
             "overlap_area_km2": round(overlap_area_km2, 6),
             "geometry_repaired_for_analysis": not original_valid,
@@ -251,6 +254,11 @@ def analyze_psr_features(
         )
     )
     intersecting = [row for row in rows if row["intersects_study_window"]]
+    if clipped_geometries:
+        # Union intersecting pieces before reporting total AOI coverage so
+        # overlapping source polygons cannot inflate the mapped area.
+        overlap_area_total_km2 = float(unary_union(clipped_geometries).area) / 1_000_000.0
+    duplicate_overlap_area_km2 = max(0.0, overlap_area_sum_km2 - overlap_area_total_km2)
     return {
         "feature_count_in_source": len(features),
         "invalid_or_empty_geometry_count": invalid_count,
@@ -258,9 +266,11 @@ def analyze_psr_features(
         "intersecting_polygon_count_within_source": intersecting_count,
         "positive_area_overlap_count_within_source": positive_area_overlap_count,
         "overlap_area_total_km2": round(overlap_area_total_km2, 6),
+        "overlap_area_sum_before_union_km2": round(overlap_area_sum_km2, 6),
+        "duplicate_overlap_area_removed_by_union_km2": round(duplicate_overlap_area_km2, 6),
         "intersecting_psrs": intersecting,
         "nearest_psrs_within_radius": rows[:20],
-        "nearest_boundary_distance_km": (
+        "nearest_boundary_within_report_radius_km": (
             rows[0]["distance_from_aoi_boundary_km"] if rows else None
         ),
         "nearby_radius_km": nearby_radius_km,
@@ -325,6 +335,9 @@ def main() -> None:
         features = []
         for shape_record in reader.iterShapeRecords():
             record = shape_record.record.as_dict()
+            if not getattr(shape_record.shape, "points", None):
+                features.append((record, None))
+                continue
             geom = shape(shape_record.shape.__geo_interface__)
             features.append((record, geom))
         reader.close()
