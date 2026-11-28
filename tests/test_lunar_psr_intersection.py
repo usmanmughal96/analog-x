@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from shapely.geometry import box
 
@@ -22,6 +24,15 @@ class LunarPsrIntersectionTests(unittest.TestCase):
 
     def test_projection_uses_lunar_reference_radius_and_polar_stereographic(self):
         parsed = parse_projection_from_wkt(MOON_SOUTH_POLAR_WKT)
+        self.assertTrue(parsed.is_projected)
+        self.assertAlmostEqual(parsed.ellipsoid.semi_major_metre, 1737400.0, places=3)
+        self.assertIn("stereographic", parsed.coordinate_operation.method_name.lower())
+
+    def test_reads_and_validates_the_projection_embedded_in_the_prj_file(self):
+        with TemporaryDirectory() as folder:
+            prj = Path(folder) / "source.PRJ"
+            prj.write_text(MOON_SOUTH_POLAR_WKT, encoding="utf-8")
+            parsed = parse_projection(prj)
         self.assertTrue(parsed.is_projected)
         self.assertAlmostEqual(parsed.ellipsoid.semi_major_metre, 1737400.0, places=3)
         self.assertIn("stereographic", parsed.coordinate_operation.method_name.lower())
