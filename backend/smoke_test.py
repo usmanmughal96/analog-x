@@ -15,7 +15,28 @@ def check(response, expected=200):
     assert response.status_code == expected, (response.status_code, response.text[:1000])
     return response.json()
 
-assert check(client.get("/health"))["ok"] is True
+health = check(client.get("/health"))
+assert health["ok"] is True
+assert health["database"] in {"SQLite", "PostgreSQL"}
+
+api_catalog = check(client.get("/api/v1/catalog"))
+assert len(api_catalog["candidate_sites"]) == 10
+openapi = check(client.get("/openapi.json"))
+assert "paths" in openapi and "/api/v1/field-records/bulk" in openapi["paths"]
+
+# Browser preflight must allow the actual GitHub Pages origin and bearer header.
+preflight = client.options(
+    "/api/v1/field-records/bulk",
+    headers={
+        "Origin": "https://usmanmughal96.github.io",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "authorization,content-type",
+    },
+)
+assert preflight.status_code in (200, 204), (preflight.status_code, preflight.text)
+assert preflight.headers.get("access-control-allow-origin") == "https://usmanmughal96.github.io"
+assert "authorization" in preflight.headers.get("access-control-allow-headers", "").lower()
+
 manifest = check(client.get("/api/v1/science/manifest"))
 assert manifest["earth_site_count"] == 10
 assert manifest["experiment_pathway_count"] >= 30
