@@ -63,6 +63,43 @@ jobs:
       - name: Build the production backend container
         run: docker build --file backend/Dockerfile --tag analog-x-api:ci .
 
+      - name: Verify live Vercel API and GitHub Pages CORS integration
+        env:
+          API_BASE: https://analog-x-api.vercel.app
+          FRONTEND_ORIGIN: https://usmanmughal96.github.io
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          check_get() {
+            local path="$1"
+            local expected_status="$2"
+            local status
+            status="$(curl --silent --show-error --output "$tmp_dir/body.json" --dump-header "$tmp_dir/headers.txt" --write-out '%{http_code}' -H "Origin: $FRONTEND_ORIGIN" "$API_BASE$path")"
+            if [[ "$status" != "$expected_status" ]]; then
+              echo "Unexpected HTTP $status from $path (expected $expected_status)" >&2
+              cat "$tmp_dir/body.json" >&2
+              exit 1
+            fi
+            grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp_dir/headers.txt"
+            echo "CORS GET passed: $path ($status)"
+          }
+          check_get /health 200
+          check_get /api/v1/catalog 200
+          check_get /api/v1/science/manifest 200
+
+          status="$(curl --silent --show-error --output "$tmp_dir/preflight.json" --dump-header "$tmp_dir/preflight-headers.txt" --write-out '%{http_code}' -X OPTIONS "$API_BASE/api/v1/field-records/bulk" -H "Origin: $FRONTEND_ORIGIN" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,content-type')"
+          [[ "$status" == "200" || "$status" == "204" ]]
+          grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp_dir/preflight-headers.txt"
+          grep -Eiq '^access-control-allow-methods:.*POST' "$tmp_dir/preflight-headers.txt"
+          grep -Eiq '^access-control-allow-headers:.*authorization' "$tmp_dir/preflight-headers.txt"
+          grep -Eiq '^access-control-allow-headers:.*content-type' "$tmp_dir/preflight-headers.txt"
+          echo "CORS preflight passed for authenticated POST requests"
+
+          status="$(curl --silent --show-error --output "$tmp_dir/protected.json" --dump-header "$tmp_dir/protected-headers.txt" --write-out '%{http_code}' -H "Origin: $FRONTEND_ORIGIN" "$API_BASE/api/v1/field-records")"
+          [[ "$status" == "401" ]]
+          grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp_dir/protected-headers.txt"
+          echo "Field-record authentication boundary passed (401 without bearer token)"
+
       - name: Validate GitHub Actions workflow YAML syntax
         run: |
           python -m pip install --upgrade pyyaml requests pyshp pyproj shapely
