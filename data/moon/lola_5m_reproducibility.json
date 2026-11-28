@@ -1,0 +1,214 @@
+{
+  "status": "recomputed_from_original_source_geotiffs",
+  "generated_at_utc": "2026-11-28T20:16:09+00:00",
+  "raw_inputs_location": "data/raw/lola_site04_5m/ (ignored by Git; cached in Actions)",
+  "grid_check": {
+    "status": "passed",
+    "reference_raster": "elevation",
+    "width_px": 3200,
+    "height_px": 3200,
+    "pixel_size_map_units": [
+      5.0,
+      -5.0
+    ],
+    "bounds_map_units": [
+      -9000.0,
+      -15000.0,
+      7000.0,
+      1000.0
+    ],
+    "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+    "all_five_rasters_same_crs_transform_dimensions": true
+  },
+  "slope_crosscheck": {
+    "method": "numpy central finite differences from the LDEM using 5 m projected pixel spacing",
+    "valid_comparison_pixels": 10240000,
+    "derived_slope_deg": {
+      "count": 10240000,
+      "min": 0.005934702258131775,
+      "p10": 7.269084658481852,
+      "median": 20.549716751597895,
+      "p90": 33.162386850790405,
+      "p95": 34.55901122156728,
+      "max": 69.6472226014964
+    },
+    "source_slope_deg": {
+      "count": 10240000,
+      "min": 0.0,
+      "p10": 7.269358158111572,
+      "median": 20.550517082214355,
+      "p90": 33.16253662109375,
+      "p95": 34.5591510772705,
+      "max": 69.64722442626953
+    },
+    "difference_derived_minus_source_deg": {
+      "median": 3.9067972679163177e-07,
+      "mean": -0.0005794583331161227,
+      "mae": 0.0011549249182879538,
+      "rmse": 0.06539263828891778,
+      "p95_absolute": 0.0005049192799884139,
+      "correlation": 0.9999790508026134
+    },
+    "interpretation": "Independent algorithmic cross-check, not expected to match the NASA slope product pixel-for-pixel because gradient kernels and map-scale treatment may differ."
+  },
+  "source_sha256": {
+    "elevation": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758",
+    "counts": "fcc8c2219ae2368d5b2a1f6aec05fcf96cf725f3035ac8d80efc312a4ff29227",
+    "slope": "ec3cfa184b114d95aff498e7452764a8569737ae829e7ff3efd38d5187182579",
+    "elevation_uncertainty": "416c4baa3b64def0182bb3379a1a9228482efd8ce32a39309ea8de5d0330fbe6",
+    "slope_uncertainty": "067cd4d8e3e8c14a9a5be1915242532f85063f1b300f248407cc8c8b68e90695"
+  },
+  "download_attempts": [],
+  "source_assets": {
+    "elevation": {
+      "status": "reused_verified_cache",
+      "final_url": null,
+      "http_status": null,
+      "content_length": 40980806,
+      "sha256": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758",
+      "cache_used": true,
+      "metadata": {
+        "width": 3200,
+        "height": 3200,
+        "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": "| 5.00, 0.00,-9000.00|\n| 0.00,-5.00, 1000.00|\n| 0.00, 0.00, 1.00|",
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN",
+        "driver": "GTiff",
+        "block_shapes": [
+          [
+            1,
+            3200
+          ]
+        ]
+      }
+    },
+    "counts": {
+      "status": "reused_verified_cache",
+      "final_url": null,
+      "http_status": null,
+      "content_length": 40980740,
+      "sha256": "fcc8c2219ae2368d5b2a1f6aec05fcf96cf725f3035ac8d80efc312a4ff29227",
+      "cache_used": true,
+      "metadata": {
+        "width": 3200,
+        "height": 3200,
+        "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": "| 5.00, 0.00,-9000.00|\n| 0.00,-5.00, 1000.00|\n| 0.00, 0.00, 1.00|",
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN",
+        "driver": "GTiff",
+        "block_shapes": [
+          [
+            1,
+            3200
+          ]
+        ]
+      }
+    },
+    "slope": {
+      "status": "reused_verified_cache",
+      "final_url": null,
+      "http_status": null,
+      "content_length": 40980772,
+      "sha256": "ec3cfa184b114d95aff498e7452764a8569737ae829e7ff3efd38d5187182579",
+      "cache_used": true,
+      "metadata": {
+        "width": 3200,
+        "height": 3200,
+        "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": "| 5.00, 0.00,-9000.00|\n| 0.00,-5.00, 1000.00|\n| 0.00, 0.00, 1.00|",
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN",
+        "driver": "GTiff",
+        "block_shapes": [
+          [
+            1,
+            3200
+          ]
+        ]
+      }
+    },
+    "elevation_uncertainty": {
+      "status": "reused_verified_cache",
+      "final_url": null,
+      "http_status": null,
+      "content_length": 40980808,
+      "sha256": "416c4baa3b64def0182bb3379a1a9228482efd8ce32a39309ea8de5d0330fbe6",
+      "cache_used": true,
+      "metadata": {
+        "width": 3200,
+        "height": 3200,
+        "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": "| 5.00, 0.00,-9000.00|\n| 0.00,-5.00, 1000.00|\n| 0.00, 0.00, 1.00|",
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN",
+        "driver": "GTiff",
+        "block_shapes": [
+          [
+            1,
+            3200
+          ]
+        ]
+      }
+    },
+    "slope_uncertainty": {
+      "status": "reused_verified_cache",
+      "final_url": null,
+      "http_status": null,
+      "content_length": 40980806,
+      "sha256": "067cd4d8e3e8c14a9a5be1915242532f85063f1b300f248407cc8c8b68e90695",
+      "cache_used": true,
+      "metadata": {
+        "width": 3200,
+        "height": 3200,
+        "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+        "transform": "| 5.00, 0.00,-9000.00|\n| 0.00,-5.00, 1000.00|\n| 0.00, 0.00, 1.00|",
+        "bounds": [
+          -9000.0,
+          -15000.0,
+          7000.0,
+          1000.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN",
+        "driver": "GTiff",
+        "block_shapes": [
+          [
+            1,
+            3200
+          ]
+        ]
+      }
+    }
+  }
+}

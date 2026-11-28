@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-22T21:08:58+00:00",
+  "generated_at_utc": "2026-11-28T20:16:09+00:00",
   "provider": "NASA GSFC Planetary Geosciences Data Archive (PGDA), LRO LOLA",
   "product": "High-Resolution LOLA Topography for Lunar South Pole Sites (PGDA product 78)",
   "site": {
@@ -13,67 +13,212 @@
     "elevation": {
       "filename": "Site04_final_adj_5mpp_surf.tif",
       "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_surf.tif",
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "requested_url": null,
+      "final_url": null,
+      "http_status": null,
+      "file_size_bytes": 40980806,
+      "sha256": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758",
+      "driver": "GTiff",
       "width_px": 3200,
       "height_px": 3200,
+      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "bounds": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "transform": [
+        5.0,
+        0.0,
+        -9000.0,
+        0.0,
+        -5.0,
+        1000.0
+      ],
       "pixel_size_crs_units": [
         5.0,
         -5.0
       ],
-      "nodata": null,
-      "dtype": "float32"
+      "dtype": "float32",
+      "nodata": "NaN",
+      "valid_pixels": 10240000,
+      "nodata_or_invalid_pixels": 0,
+      "block_shapes": [
+        [
+          1,
+          3200
+        ]
+      ],
+      "download_status": "reused_verified_cache"
     },
     "counts": {
       "filename": "Site04_final_adj_5mpp_ldec.tif",
       "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_ldec.tif",
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "requested_url": null,
+      "final_url": null,
+      "http_status": null,
+      "file_size_bytes": 40980740,
+      "sha256": "fcc8c2219ae2368d5b2a1f6aec05fcf96cf725f3035ac8d80efc312a4ff29227",
+      "driver": "GTiff",
       "width_px": 3200,
       "height_px": 3200,
+      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "bounds": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "transform": [
+        5.0,
+        0.0,
+        -9000.0,
+        0.0,
+        -5.0,
+        1000.0
+      ],
       "pixel_size_crs_units": [
         5.0,
         -5.0
       ],
-      "nodata": null,
-      "dtype": "float32"
+      "dtype": "float32",
+      "nodata": "NaN",
+      "valid_pixels": 10240000,
+      "nodata_or_invalid_pixels": 0,
+      "block_shapes": [
+        [
+          1,
+          3200
+        ]
+      ],
+      "download_status": "reused_verified_cache"
     },
     "slope": {
       "filename": "Site04_final_adj_5mpp_slp.tif",
       "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_slp.tif",
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "requested_url": null,
+      "final_url": null,
+      "http_status": null,
+      "file_size_bytes": 40980772,
+      "sha256": "ec3cfa184b114d95aff498e7452764a8569737ae829e7ff3efd38d5187182579",
+      "driver": "GTiff",
       "width_px": 3200,
       "height_px": 3200,
+      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "bounds": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "transform": [
+        5.0,
+        0.0,
+        -9000.0,
+        0.0,
+        -5.0,
+        1000.0
+      ],
       "pixel_size_crs_units": [
         5.0,
         -5.0
       ],
-      "nodata": null,
-      "dtype": "float32"
+      "dtype": "float32",
+      "nodata": "NaN",
+      "valid_pixels": 10240000,
+      "nodata_or_invalid_pixels": 0,
+      "block_shapes": [
+        [
+          1,
+          3200
+        ]
+      ],
+      "download_status": "reused_verified_cache"
     },
     "elevation_uncertainty": {
       "filename": "Site04_final_adj_5mpp_toterr.tif",
       "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_toterr.tif",
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "requested_url": null,
+      "final_url": null,
+      "http_status": null,
+      "file_size_bytes": 40980808,
+      "sha256": "416c4baa3b64def0182bb3379a1a9228482efd8ce32a39309ea8de5d0330fbe6",
+      "driver": "GTiff",
       "width_px": 3200,
       "height_px": 3200,
+      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "bounds": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "transform": [
+        5.0,
+        0.0,
+        -9000.0,
+        0.0,
+        -5.0,
+        1000.0
+      ],
       "pixel_size_crs_units": [
         5.0,
         -5.0
       ],
-      "nodata": null,
-      "dtype": "float32"
+      "dtype": "float32",
+      "nodata": "NaN",
+      "valid_pixels": 10240000,
+      "nodata_or_invalid_pixels": 0,
+      "block_shapes": [
+        [
+          1,
+          3200
+        ]
+      ],
+      "download_status": "reused_verified_cache"
     },
     "slope_uncertainty": {
       "filename": "Site04_final_adj_5mpp_slperr.tif",
       "url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_slperr.tif",
-      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "requested_url": null,
+      "final_url": null,
+      "http_status": null,
+      "file_size_bytes": 40980806,
+      "sha256": "067cd4d8e3e8c14a9a5be1915242532f85063f1b300f248407cc8c8b68e90695",
+      "driver": "GTiff",
       "width_px": 3200,
       "height_px": 3200,
+      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "bounds": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "transform": [
+        5.0,
+        0.0,
+        -9000.0,
+        0.0,
+        -5.0,
+        1000.0
+      ],
       "pixel_size_crs_units": [
         5.0,
         -5.0
       ],
-      "nodata": null,
-      "dtype": "float32"
+      "dtype": "float32",
+      "nodata": "NaN",
+      "valid_pixels": 10240000,
+      "nodata_or_invalid_pixels": 0,
+      "block_shapes": [
+        [
+          1,
+          3200
+        ]
+      ],
+      "download_status": "reused_verified_cache"
     }
   },
   "native_pixel_scale_m": 5,
@@ -84,8 +229,8 @@
     "complete_3x3_terrain_neighborhoods": 10227204,
     "valid_count_map_pixels": 10240000,
     "positive_lola_return_pixels": 937381,
-    "positive_return_coverage_percent": 9.154,
-    "mean_lola_returns_per_valid_count_pixel": 0.09608525390625,
+    "positive_return_coverage_percent": 9.154111328125,
+    "mean_lola_returns_per_valid_count_pixel": 0.09608525037765503,
     "median_lola_returns_per_valid_count_pixel": 0.0,
     "valid_elevation_rms_uncertainty_pixels": 10240000,
     "valid_slope_rms_uncertainty_pixels": 10240000
@@ -93,47 +238,47 @@
   "terrain_metrics": {
     "elevation_m_moon_me_de421": {
       "count": 10240000,
+      "min": -2847.877197265625,
       "p10": -1863.3876098632813,
       "median": 668.1879272460938,
       "p90": 1479.5949829101562,
       "p95": 1582.9215209960935,
-      "min": -2847.877197265625,
       "max": 1805.0726318359375
     },
     "slope_deg_source_lola_product": {
       "count": 10240000,
+      "min": 0.0,
       "p10": 7.269358158111572,
       "median": 20.550517082214355,
       "p90": 33.16253662109375,
       "p95": 34.5591510772705,
-      "min": 0.0,
       "max": 69.64722442626953
     },
     "elevation_rms_uncertainty_m": {
       "count": 10240000,
+      "min": 0.06385684758424759,
       "p10": 0.19656045734882355,
       "median": 0.35968247056007385,
       "p90": 0.6853621661663055,
       "p95": 0.8257322192192067,
-      "min": 0.06385684758424759,
       "max": 7.635095596313477
     },
     "slope_rms_uncertainty_deg": {
       "count": 10240000,
+      "min": 0.5000152587890625,
       "p10": 1.10479816198349,
       "median": 1.496445119380951,
       "p90": 2.7838049888610836,
       "p95": 3.5156527042388905,
-      "min": 0.5000152587890625,
       "max": 28.143030166625977
     },
     "3x3_local_relief_m_15m_footprint": {
       "count": 10227204,
+      "min": 0.010986328125,
       "p10": 1.61181640625,
       "median": 4.9034423828125,
       "p90": 8.609893798828125,
       "p95": 9.111572265625,
-      "min": 0.010986328125,
       "max": 29.160400390625
     },
     "slope_fraction": {
@@ -143,10 +288,178 @@
     }
   },
   "preview_path": "shackleton_rim_lola_5m_hillshade.png",
-  "interpretation": "High-resolution south-polar terrain context for a named Shackleton Rim candidate site. LDEM interpolated elevations remain valid where LDEC records zero direct returns; positive-return coverage is reported separately as measurement support. The total elevation and slope RMS-error rasters are source uncertainty products; their distributions are not probabilities of failure or stand-alone safety bounds. These descriptors alone do not establish illumination, PSR status, water-ice abundance, landing suitability, rover traversability or engineering safety.",
+  "interpretation": "Recomputed 5 m south-polar terrain context for a named Shackleton Rim candidate site. LDEM elevations are interpolated surface values; LDEC zero values mean no direct LOLA spot in that pixel, not missing elevation. The NASA source uncertainty layers are RMS error products, not probabilities of failure or stand-alone safety limits. These descriptors do not establish illumination, PSR status, water-ice abundance, landing suitability, rover traversability or engineering safety.",
   "citations": [
     "Barker et al. (2023), A New View of the Lunar South Pole from LOLA, Planetary Science Journal 4, 183, DOI 10.3847/PSJ/acf3e1.",
     "Barker et al. (2021), Improved LOLA Elevation Maps for South Pole Landing Sites: Error Estimates and Their Impact on Illumination Conditions, Planetary and Space Science 203, 105119, DOI 10.1016/j.pss.2020.105119.",
     "NASA GSFC PGDA product 78: https://pgda.gsfc.nasa.gov/products/78"
-  ]
+  ],
+  "grid": {
+    "status": "passed",
+    "reference_raster": "elevation",
+    "width_px": 3200,
+    "height_px": 3200,
+    "pixel_size_map_units": [
+      5.0,
+      -5.0
+    ],
+    "bounds_map_units": [
+      -9000.0,
+      -15000.0,
+      7000.0,
+      1000.0
+    ],
+    "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+    "all_five_rasters_same_crs_transform_dimensions": true
+  },
+  "reproducibility": {
+    "status": "recomputed_from_original_source_geotiffs",
+    "generated_at_utc": "2026-11-28T20:16:09+00:00",
+    "inputs": {
+      "elevation": {
+        "filename": "Site04_final_adj_5mpp_surf.tif",
+        "size_bytes": 40980806,
+        "sha256": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758"
+      },
+      "counts": {
+        "filename": "Site04_final_adj_5mpp_ldec.tif",
+        "size_bytes": 40980740,
+        "sha256": "fcc8c2219ae2368d5b2a1f6aec05fcf96cf725f3035ac8d80efc312a4ff29227"
+      },
+      "slope": {
+        "filename": "Site04_final_adj_5mpp_slp.tif",
+        "size_bytes": 40980772,
+        "sha256": "ec3cfa184b114d95aff498e7452764a8569737ae829e7ff3efd38d5187182579"
+      },
+      "elevation_uncertainty": {
+        "filename": "Site04_final_adj_5mpp_toterr.tif",
+        "size_bytes": 40980808,
+        "sha256": "416c4baa3b64def0182bb3379a1a9228482efd8ce32a39309ea8de5d0330fbe6"
+      },
+      "slope_uncertainty": {
+        "filename": "Site04_final_adj_5mpp_slperr.tif",
+        "size_bytes": 40980806,
+        "sha256": "067cd4d8e3e8c14a9a5be1915242532f85063f1b300f248407cc8c8b68e90695"
+      }
+    },
+    "grid_integrity": {
+      "status": "passed",
+      "reference_raster": "elevation",
+      "width_px": 3200,
+      "height_px": 3200,
+      "pixel_size_map_units": [
+        5.0,
+        -5.0
+      ],
+      "bounds_map_units": [
+        -9000.0,
+        -15000.0,
+        7000.0,
+        1000.0
+      ],
+      "crs": "PROJCS[\"unnamed\",GEOGCS[\"unnamed ellipse\",DATUM[\"unknown\",SPHEROID[\"unnamed\",1737400,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH]]",
+      "all_five_rasters_same_crs_transform_dimensions": true
+    },
+    "slope_independent_crosscheck": {
+      "method": "numpy central finite differences from the LDEM using 5 m projected pixel spacing",
+      "valid_comparison_pixels": 10240000,
+      "derived_slope_deg": {
+        "count": 10240000,
+        "min": 0.005934702258131775,
+        "p10": 7.269084658481852,
+        "median": 20.549716751597895,
+        "p90": 33.162386850790405,
+        "p95": 34.55901122156728,
+        "max": 69.6472226014964
+      },
+      "source_slope_deg": {
+        "count": 10240000,
+        "min": 0.0,
+        "p10": 7.269358158111572,
+        "median": 20.550517082214355,
+        "p90": 33.16253662109375,
+        "p95": 34.5591510772705,
+        "max": 69.64722442626953
+      },
+      "difference_derived_minus_source_deg": {
+        "median": 3.9067972679163177e-07,
+        "mean": -0.0005794583331161227,
+        "mae": 0.0011549249182879538,
+        "rmse": 0.06539263828891778,
+        "p95_absolute": 0.0005049192799884139,
+        "correlation": 0.9999790508026134
+      },
+      "interpretation": "Independent algorithmic cross-check, not expected to match the NASA slope product pixel-for-pixel because gradient kernels and map-scale treatment may differ."
+    },
+    "method": [
+      "Download original PGDA GeoTIFFs using full HTTP GET without a Range header.",
+      "Reject small error pages, invalid TIFF signatures, incomplete responses and unreadable TIFFs.",
+      "Require all five rasters to share dimensions, CRS and affine transform at 5 m/pixel.",
+      "Use raster masks and finite-value checks; zero count-map values remain valid observations of no direct laser return.",
+      "Calculate percentiles from valid source pixels and 3x3 local relief only where the full neighbourhood is valid.",
+      "Compute an independent DEM-gradient slope cross-check; retain NASA source slope as the reported science product."
+    ],
+    "reference_report_comparison": {
+      "elevation_m_moon_me_de421": {
+        "status": "compared",
+        "rebuilt_minus_previous": {
+          "count": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "slope_deg_source_lola_product": {
+        "status": "compared",
+        "rebuilt_minus_previous": {
+          "count": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "elevation_rms_uncertainty_m": {
+        "status": "compared",
+        "rebuilt_minus_previous": {
+          "count": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "slope_rms_uncertainty_deg": {
+        "status": "compared",
+        "rebuilt_minus_previous": {
+          "count": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "3x3_local_relief_m_15m_footprint": {
+        "status": "compared",
+        "rebuilt_minus_previous": {
+          "count": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      }
+    }
+  }
 }
