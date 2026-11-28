@@ -220,7 +220,7 @@ def modis_browse_index():
     return read_science_json(MODIS_BROWSE_PATH, "MODIS")
 
 
-@app.get("/api/v1/field-records")
+@app.get("/api/v1/field-records", dependencies=[Depends(require_write_access)])
 def list_records(
     site_id: str | None = None,
     limit: int = Query(default=200, ge=1, le=1000),
