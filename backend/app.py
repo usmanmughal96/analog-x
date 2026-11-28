@@ -133,6 +133,21 @@ app.add_middleware(
 Base.metadata.create_all(bind=engine)
 
 
+@app.get("/")
+def service_info():
+    return {
+        "service": "ANALOG-X Field Evidence API",
+        "status": "online",
+        "version": app.version,
+        "health": "/health",
+        "documentation": "/docs",
+        "openapi": "/openapi.json",
+        "api_prefix": "/api/v1",
+        "storage": "PostgreSQL",
+        "write_access": "Bearer token required for field-record changes",
+    }
+
+
 @app.get("/health")
 def health():
     try:
