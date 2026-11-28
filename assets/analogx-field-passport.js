@@ -43,6 +43,7 @@ async function loadData(){
  $("axFpBackendUrl").addEventListener("input",saveBackendUrl);
  $("axFpApiKey").addEventListener("input",syncButtonState);
  $("axFpTestBackend").addEventListener("click",testBackendConnection);
+ $("axFpFetchShared").addEventListener("click",fetchSharedRecords);
  $("axFpSync").addEventListener("click",syncRecords);
  $("axFpRecords").addEventListener("click",recordAction);
  renderAssessment();renderProtocol();await refreshRecords();syncButtonState();
@@ -234,7 +235,7 @@ function locate(){
 function recordAction(e){
  const b=e.target.closest("[data-delete-record]");if(!b)return;
  const id=b.dataset.deleteRecord;
- if(!confirm("Delete this local field record from this device?"))return;
+ if(!confirm("Delete this local copy from this device? This does not delete a shared server record."))return;
  storeTx("readwrite",{type:"delete",id}).catch(()=>{localFallbackWrite(localFallbackRead().filter(x=>x.id!==id));}).then(refreshRecords);
 }
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});}
@@ -292,6 +293,7 @@ function saveBackendUrl(){
 function syncButtonState(){
  const url=backendUrl(),key=$("axFpApiKey").value.trim();
  $("axFpSync").disabled=!url||!key;
+ $("axFpFetchShared").disabled=!url||!key;
 }
 async function testBackendConnection(){
  const url=backendUrl();
@@ -313,6 +315,43 @@ async function testBackendConnection(){
   backendStatus("CONNECTED · API "+manifest.api_version+" · PostgreSQL ready · "+catalog.candidate_sites.length+" candidate records · ATFA "+manifest.earth_site_count+" sites","good");
  }catch(error){
   backendStatus("NOT CONNECTED · "+(error?.message||String(error)),"warning");
+ }finally{
+  button.disabled=false;syncButtonState();
+ }
+}
+async function fetchSharedRecords(){
+ const url=backendUrl();if(!url)return;
+ const key=$("axFpApiKey").value.trim();
+ if(!key){backendStatus("Enter the backend write token before fetching shared records.","warning");return;}
+ const button=$("axFpFetchShared");button.disabled=true;backendStatus("Fetching shared field records from PostgreSQL…");
+ const limit=1000;let offset=0,total=0,db=null;
+ try{
+  try{db=await openDb();}catch{}
+  while(true){
+   const response=await fetch(url+"/api/v1/field-records?limit="+limit+"&offset="+offset,{
+    method:"GET",cache:"no-store",headers:{"Authorization":"Bearer "+key}
+   });
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.detail||"Backend returned HTTP "+response.status);
+   const page=Array.isArray(data.records)?data.records:[];
+   for(const raw of page){
+    if(!raw||!siteRecord(raw.site_id)||!Number.isFinite(Number(raw.latitude))||!Number.isFinite(Number(raw.longitude)))continue;
+    const record={...raw,photo:null,sync_status:"synced"};
+    if(db)await storeTx("readwrite",{type:"put",value:record});
+    else{
+     const local=localFallbackRead(),index=local.findIndex(x=>x.id===record.id);
+     if(index>=0)local[index]=record;else local.push(record);
+     localFallbackWrite(local);
+    }
+    total++;
+   }
+   offset+=page.length;
+   if(page.length<limit)break;
+  }
+  await refreshRecords();
+  backendStatus("FETCH COMPLETE · "+total+" shared record(s) merged into this device · originals preserved","good");
+ }catch(error){
+  backendStatus("FETCH FAILED · "+(error?.message||String(error)),"warning");
  }finally{
   button.disabled=false;syncButtonState();
  }
