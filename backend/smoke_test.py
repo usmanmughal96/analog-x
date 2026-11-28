@@ -51,11 +51,25 @@ record = {
     "method": "automated API integration test",
     "notes": "Temporary record created and deleted in the CI test database.",
 }
-created = check(client.post("/api/v1/field-records", json=record))
+# Verify bearer-token enforcement when CI supplies a write key.
+headers = {"Authorization": f"Bearer {api.WRITE_API_KEY}"} if api.WRITE_API_KEY else {}
+if api.WRITE_API_KEY:
+    assert client.post("/api/v1/field-records", json=record).status_code == 401
+
+created = check(client.post("/api/v1/field-records", json=record, headers=headers))
 assert created["record_id"] == "ci-smoke-record"
-listed = check(client.get("/api/v1/field-records?site_id=chagai_small_playas"))
+
+bulk_record = {**record, "id": "ci-smoke-bulk-record"}
+bulk = check(client.post("/api/v1/field-records/bulk", json={"records": [bulk_record]}, headers=headers))
+assert bulk["accepted"] == 1
+assert bulk["accepted_ids"] == ["ci-smoke-bulk-record"]
+assert client.get("/api/v1/field-records?site_id=chagai_small_playas").status_code == 401 if api.WRITE_API_KEY else True
+listed = check(client.get("/api/v1/field-records?site_id=chagai_small_playas", headers=headers))
 assert any(x["id"] == "ci-smoke-record" for x in listed["records"])
-deleted = check(client.delete("/api/v1/field-records/ci-smoke-record"))
+assert any(x["id"] == "ci-smoke-bulk-record" for x in listed["records"])
+deleted = check(client.delete("/api/v1/field-records/ci-smoke-record", headers=headers))
 assert deleted["deleted"] == "ci-smoke-record"
+bulk_deleted = check(client.delete("/api/v1/field-records/ci-smoke-bulk-record", headers=headers))
+assert bulk_deleted["deleted"] == "ci-smoke-bulk-record"
 
 print("ANALOG-X API smoke test passed: science reads, PDS/MODIS indexes and field-record CRUD.")

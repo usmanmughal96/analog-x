@@ -1,0 +1,34 @@
+# Optional Render deployment for the ANALOG-X FastAPI service.
+# The GitHub Pages frontend remains a separate static deployment.
+# Supply a persistent external PostgreSQL DATABASE_URL in the Render dashboard.
+services:
+  - type: web
+    name: analog-x-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: analog-x-db
+          property: connectionString
+      - key: WRITE_API_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://usmanmughal96.github.io
+
+databases:
+  - name: analog-x-db
+    databaseName: analogx
+    user: analogx
+    plan: free
+    region: singapore
+    postgresMajorVersion: "18"
