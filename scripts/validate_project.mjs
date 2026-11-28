@@ -214,7 +214,7 @@ assert(readinessHtml.includes("lola_psr_site_overlap.json") && readinessHtml.inc
 assert(read("tests/test_lunar_psr_intersection.py").includes("test_detects_psr_intersection_and_reports_clipped_geometry"), "Lunar PSR AOI-intersection regression tests are missing");
 assert(read(".github/workflows/build-transferability.yml").includes("python scripts/process_lunar_psr_vectors.py") && read(".github/workflows/build-transferability.yml").includes("tests.test_lunar_psr_intersection"), "Lunar PSR vector processing and tests must be in the science build");
 assert(read("service-worker.js").includes("./data/moon/lola_psr_site_overlap.json"), "Offline cache must include the processed lunar PSR intersection result");
-assert(readinessHtml.includes("not a formal PSR polygon"), "Dashboard must distinguish low-illumination screening from formal PSR geometry");
+assert(readinessHtml.includes("low-illumination proxy is not a formal PSR boundary"), "Dashboard must distinguish low-illumination screening from formal PSR geometry");
 assert(!readinessHtml.includes("The product does not establish illumination"), "Dashboard must not hide the separately processed historical illumination evidence");
 assert(operationalDoc.includes("**LROC WAC, 100 m:** historical") && operationalDoc.includes("103.786 K"), "Operational readiness documentation must describe the historical lunar evidence and limits");
 assert(read("README.md").includes("Evidence snapshot — 28 November 2026") && read("README.md").includes("NASA LROC WAC"), "README must use the current evidence date and disclose historical WAC evidence");
