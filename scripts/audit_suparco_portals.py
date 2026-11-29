@@ -41,6 +41,7 @@ MAX_CANDIDATES = 150
 
 def clean_url(value: str, base: str) -> str:
     absolute = urljoin(base, value.strip())
+    absolute = re.sub(r"(/api/area/csv/)[^/]+(/)", r"\\1[REDACTED]\\2", absolute, flags=re.I)
     parts = urlsplit(absolute)
     # Keep public endpoint paths but avoid publishing fragments or query tokens.
     return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
