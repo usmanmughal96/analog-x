@@ -222,7 +222,7 @@ assert(read("docs/SUPARCO_RAW_FIELD_DATA_REQUEST.md").includes("Intake acceptanc
 const suparcoEvidenceHtml = read("suparco-evidence.html");
 assert(suparcoEvidenceHtml.includes("Indus embankments &amp; exposed settlements"), "SUPARCO Geo-Waterways explorer panel is missing");
 assert(suparcoEvidenceHtml.includes("Published coastal change summary"), "SUPARCO coastal summary panel is missing");
-assert(suparcoEvidenceHtml.includes("not raw field observations"), "SUPARCO portal page must distinguish mapped summaries from field data");
+assert(suparcoEvidenceHtml.toLowerCase().includes("not raw field observations"), "SUPARCO portal page must distinguish mapped summaries from field data");
 
 
 const districtBoundaryProduct = suparcoInventory.products.find((p) => p.id === "geoforestry_chagai_washuk_district_boundaries");
