@@ -228,6 +228,10 @@ assert.equal(lunarPsr.analysis.intersecting_polygon_count_within_source, 1421, "
 assert.equal(lunarPsr.analysis.geometry_repair_count, 10, "PGDA PSR geometry-repair count changed; re-audit before release");
 assert(readinessHtml.includes("506,349 source polygons") && readinessHtml.includes("The full NASA PGDA LPSR_80S_20MPP_ADJ vector inventory"), "Mission readiness must disclose the full PSR source inventory and limitations");
 assert(read("scripts/process_lunar_psr_vectors.py").includes('PRODUCT_ID = "LPSR_80S_20MPP_ADJ"') && read("scripts/process_lunar_psr_vectors.py").includes("def analyze_psr_features") && read("scripts/process_lunar_psr_vectors.py").includes("iter_features()"), "Full NASA PGDA LOLA PSR vector processor is missing");
+assert(read("scripts/process_lroc_psr_mosaic_vectors.py").includes("def polygon_comparison") && read("scripts/process_lroc_psr_mosaic_vectors.py").includes("NAC_POLE_PSR_SOUTH.ZIP"), "LROC companion PSR polygon cross-check processor is missing");
+assert(read("tests/test_lroc_psr_mosaic_crosscheck.py").includes("test_atlas_centroid_is_reported_as_a_point_not_a_polygon_intersection"), "LROC PSR Atlas centroid-versus-boundary regression test is missing");
+assert(read(".github/workflows/process-lroc-psr-mosaic-vectors.yml").includes("python scripts/process_lroc_psr_mosaic_vectors.py"), "LROC companion PSR cross-check workflow is missing");
+
 assert(readinessHtml.includes("lola_psr_site_overlap.json") && readinessHtml.includes("mapped_psr_intersects_study_window") && readinessHtml.includes("not a water-ice detection"), "Mission readiness must show the PGDA PSR boundary result with the ice-evidence limitation");
 assert(read("tests/test_lunar_psr_intersection.py").includes("test_detects_psr_intersection_and_reports_clipped_geometry"), "Lunar PSR AOI-intersection regression tests are missing");
 assert(read(".github/workflows/process-lunar-psr-vectors.yml").includes("python scripts/process_lunar_psr_vectors.py") && read(".github/workflows/process-lunar-psr-vectors.yml").includes("tests.test_lunar_psr_intersection"), "Lunar PSR vector processing and tests must be in the dedicated science workflow");
