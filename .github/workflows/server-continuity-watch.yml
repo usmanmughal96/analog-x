@@ -1,0 +1,153 @@
+name: ANALOG-X server-side continuity watch
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/server-continuity-watch.yml"
+      - "scripts/validate_project.mjs"
+      - "scripts/validate_field_observations.py"
+      - "scripts/validate_evidence_inventory.py"
+      - "data/field_validation/**"
+      - "data/source_registry.json"
+      - "data/suparco/**"
+      - "backend/**"
+      - "agent-worker/**"
+      - "assets/**"
+      - "**/*.html"
+      - "science/**"
+      - "tests/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-server-continuity-watch
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Repository, API and deployed-site health
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout latest commit
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Verify JavaScript syntax and project contracts
+        run: |
+          set -euo pipefail
+          node --check assets/analogx-labs.js
+          node --check assets/analogx-field-passport.js
+          node --check backend/neon-function/index.mjs
+          node --check assets/analogx-analytics.js
+          node --input-type=module --check < agent-worker/index.js
+          node scripts/validate_project.mjs
+          python -m py_compile scripts/*.py science/*.py
+
+      - name: Verify field ledger and evidence provenance
+        run: |
+          set -euo pipefail
+          python scripts/validate_field_observations.py
+          python scripts/validate_evidence_inventory.py
+          python -m unittest tests.test_field_observation_timestamps
+          python -m unittest tests.test_suparco_portal_audit
+
+      - name: Smoke-test the local FastAPI backend
+        env:
+          APP_ENV: test
+          DATABASE_URL: sqlite:////tmp/analogx-server-watch.db
+          WRITE_API_KEY: ci-only-server-watch-token
+          CORS_ORIGINS: https://usmanmughal96.github.io
+        run: |
+          set -euo pipefail
+          python -m pip install -r backend/requirements.txt
+          python backend/smoke_test.py
+
+      - name: Check live API health, catalogue, manifest and CORS
+        env:
+          API_BASE: https://analog-x-api.vercel.app
+          FRONTEND_ORIGIN: https://usmanmughal96.github.io
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          for path in /health /api/v1/catalog /api/v1/science/manifest; do
+            code="$(curl --silent --show-error --retry 3 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 30 --output "$tmp/body.json" --dump-header "$tmp/headers" --write-out '%{http_code}' -H "Origin: $FRONTEND_ORIGIN" "$API_BASE$path")"
+            test "$code" = "200" || { echo "API $path returned HTTP $code"; cat "$tmp/body.json"; exit 1; }
+            grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp/headers"
+            echo "PASS $path (HTTP 200 + expected CORS origin)"
+          done
+          code="$(curl --silent --show-error --retry 2 --retry-delay 2 --retry-all-errors --connect-timeout 10 --max-time 30 --output "$tmp/private.json" --write-out '%{http_code}' -H "Origin: $FRONTEND_ORIGIN" "$API_BASE/api/v1/field-records")"
+          test "$code" = "401" || { echo "Protected field endpoint returned $code, expected 401"; cat "$tmp/private.json"; exit 1; }
+          echo "PASS protected field-record endpoint rejects unauthenticated reads"
+          code="$(curl --silent --show-error --retry 2 --retry-delay 2 --retry-all-errors --connect-timeout 10 --max-time 30 --output "$tmp/preflight" --dump-header "$tmp/preflight-headers" --write-out '%{http_code}' -X OPTIONS "$API_BASE/api/v1/field-records/bulk" -H "Origin: $FRONTEND_ORIGIN" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,content-type')"
+          [[ "$code" == "200" || "$code" == "204" ]]
+          grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp/preflight-headers"
+          grep -Eiq '^access-control-allow-methods:.*POST' "$tmp/preflight-headers"
+          echo "PASS authenticated-write CORS preflight"
+
+      - name: Check the published GitHub Pages portal
+        run: |
+          set -euo pipefail
+          base="https://usmanmughal96.github.io/analog-x"
+          tmp="$(mktemp -d)"
+          for page in index.html mission-readiness.html suparco-evidence.html field-validation.html demo.html; do
+            code="$(curl --silent --show-error --location --retry 3 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 40 --output "$tmp/$page" --write-out '%{http_code}' "$base/$page")"
+            test "$code" = "200" || { echo "$page returned HTTP $code"; exit 1; }
+            echo "PASS published page: $page (HTTP 200)"
+          done
+          for asset in data/suparco/public_product_inventory.json data/field_validation/observations.json; do
+            code="$(curl --silent --show-error --location --retry 3 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 40 --output "$tmp/$(basename "$asset")" --write-out '%{http_code}' "$base/$asset")"
+            test "$code" = "200" || { echo "$asset returned HTTP $code"; exit 1; }
+          done
+          python - "$tmp" <<'PY'
+          from pathlib import Path
+          import json, re, sys
+          root=Path(sys.argv[1])
+          demo=(root/'demo.html').read_text(encoding='utf-8')
+          assert len(re.findall(r'<section class="slide(?: active)?">', demo)) == 7, 'Published walkthrough must contain exactly seven slides'
+          assert '0 project-specific site observations' in demo and '5 field-activity types' in demo, 'Published walkthrough is missing field-evidence scope labels'
+          mission=(root/'mission-readiness.html').read_text(encoding='utf-8')
+          for marker in ('statField','statSupActivities','statSupEmis'): assert marker in mission, f'Missing readiness metric: {marker}'
+          inventory=json.loads((root/'public_product_inventory.json').read_text(encoding='utf-8'))
+          ledger=json.loads((root/'observations.json').read_text(encoding='utf-8'))
+          assert len(inventory['field_activity_documentation']['activities']) == 5
+          assert len(ledger['observations']) == 0 or ledger['status'] != 'not_started'
+          print('Published portal content, seven-slide demo and live evidence counts verified')
+          PY
+
+      - name: Write continuity-watch summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo '## ANALOG-X server-side continuity watch'
+            echo "- Result: **$JOB_STATUS**"
+            echo "- Trigger: $EVENT_NAME"
+            echo "- Ref: $REF_NAME"
+            echo "- Commit: `$SHA`"
+            echo "- Run: $RUN_URL"
+            echo '- Scope: deterministic repository tests, field/source provenance, local API smoke test, live API/CORS, and deployed Pages checks.'
+            echo '- This watch does not collect physical measurements, label candidates, certify rover safety, or make scientific claims.'
+          } >> "$GITHUB_STEP_SUMMARY"
