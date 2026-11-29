@@ -44,7 +44,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
-| [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | Blinded site × experiment-track cases; project classes withheld pending domain review |
+| [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
 | [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
@@ -118,7 +118,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | NASA POWER global context | **200 / 200 points** | Top-100-per-target coordinate context; not field measurements |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
-| ATFA domain review | **41 site-track cases · 0 reviews** | Prepared from 10 environments and 9 tracks; project-assigned classes withheld |
+| ATFA domain review | **41 site-track cases · 0 reviews** | Blinded packet committed; project-assigned classes and scores withheld pending reviewers |
 | Rover mobility assessment | **Not established** | No named vehicle, route-specific engineering package or instrumented trials |
 | Physical field observations | **0** | No physical Pakistan field validation is claimed |
 
