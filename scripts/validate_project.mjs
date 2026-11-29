@@ -194,13 +194,20 @@ assert(sourceRegistry.sources.find((source) => source.id === "pds_geosciences_od
 assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUPARCO institutional links must remain reference-only");
 const suparcoInventory = JSON.parse(read("data/suparco/public_product_inventory.json"));
 assert.equal(suparcoInventory.portals.length, 5, "All five owner-supplied SUPARCO portals must be audited");
-assert.equal(suparcoInventory.products.length, 8, "SUPARCO published product summary inventory changed");
+assert.equal(suparcoInventory.products.length, 10, "SUPARCO published product summary inventory changed");
 const suparcoLakeRows = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.dated_lake_area_observations?.imagery_observation_rows || [];
 assert.equal(suparcoLakeRows.length, 12, "SUPARCO's 12 dated lake-area imagery observations must be preserved");
 assert(suparcoLakeRows.every((row) => row.observation_date && row.district && Number.isFinite(row.area_2026_km2)), "SUPARCO lake records require dated numeric satellite observations");
 assert.equal(suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.dated_lake_area_observations?.spatial_join_allowed, false, "Do not infer coordinates or spatial joins missing from the published lake table");
 assert(suparcoInventory.products.some((p) => p.id === "hunza_glacier_change_2013_2025"), "SUPARCO Hunza/Hispar glacier evidence is missing");
 assert(suparcoInventory.products.some((p) => p.id === "glof_status_snapshots_2026"), "SUPARCO glacial-lake status snapshots are missing");
+assert(suparcoInventory.products.some((p) => p.id === "geoforestry_national_forest_cover_stats_2026_11_29"), "SUPARCO GeoForestry national stats are missing");
+assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_district_forest_cover_2025"), "SUPARCO GeoForestry top-10 district table is missing");
+assert.equal(suparcoInventory.api_ingestion.geoforestry.national_forest_stats.status, "retrieved_json");
+assert.equal(suparcoInventory.api_ingestion.geoforestry.top_districts_2025.count, 10);
+assert.equal(suparcoInventory.api_ingestion.raw_project_field_observations_added, 0, "SUPARCO portal statistics must not be converted into in-situ observations");
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_geoforestry_portal_stats" && source.state === "partially_processed"), "SUPARCO GeoForestry portal statistics must be registered as partially processed");
+
 assert.equal(suparcoInventory.field_activity_documentation.raw_values_available, false, "Do not imply SUPARCO field activity photos are raw data");
 assert.equal(suparcoInventory.ingestion_decision.field_ledger_changed, false, "SUPARCO context must not fabricate project field observations");
 const suparcoMay20 = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.may_20_2026_identified_lake_time_series;
