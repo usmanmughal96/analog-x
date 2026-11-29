@@ -306,13 +306,15 @@ def spatial_block_bootstrap(
             if value is not None and math.isfinite(value):
                 sampled[key].append(float(value))
         for key in category_samples:
-            value = estimate["category_pct"][key]
+            # Surface-stable is a subset of valid numeric depths, not an
+            # exclusive category in category_pct; estimate it separately.
+            value = (
+                estimate["surface_stable_pct"]
+                if key == "surface_stable"
+                else estimate["category_pct"][key]
+            )
             if value is not None and math.isfinite(value):
                 category_samples[key].append(float(value))
-        if estimate["surface_stable_pct"] is not None:
-            category_samples.setdefault("surface_stable", []).append(
-                float(estimate["surface_stable_pct"])
-            )
 
     def interval(values: list[float]) -> dict:
         if not values:
