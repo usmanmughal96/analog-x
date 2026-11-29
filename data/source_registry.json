@@ -525,7 +525,8 @@
         "The glacier gallery documents ice-core, GPR, debris-cover survey and in-situ field activities, but raw core/GPR/GNSS values and instrument metadata were not exposed.",
         "SUPARCO's Forestry page documents an above-ground forest-carbon field-sampling study (trees, shrubs, herbs and litter), but plot measurements, plot IDs/coordinates, protocols and uncertainty were not exposed in the page.",
         "The 84-lake satellite reporting cohort and later PDGL 130/131/115 cohorts are distinct; do not merge counts without identifier reconciliation.",
-        "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json."
+        "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json.",
+        "Geo-Waterways' public app exposes a client-side vector-tile URL template, but bounded route probes returned either HTTP 404 or HTTP 200 HTML fallback pages; no usable Waterways tile or GeoTIFF was retrieved."
       ]
     },
     {
