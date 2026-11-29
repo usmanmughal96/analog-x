@@ -35,6 +35,18 @@ CAPABILITIES_ENDPOINTS = [
     ("emis_wcs_capabilities", BASE + "/emis/api/geoserver.php", {"service": "WCS", "request": "GetCapabilities"}),
 ]
 RASTER_PROBE = BASE + "/data/Lahore_1985-2015.tif"
+PUBLIC_GIS_PROBES = [
+    ("geoforestry_forest_coverage_stats", BASE + "/geoforestry/api/stats/forest-coverage"),
+    ("geoforestry_top_districts_2025", BASE + "/geoforestry/api/stats/top-districts",
+     {"metric": "cover_2025", "limit": "10"}),
+    ("geoforestry_district_boundaries", BASE + "/geoforestry/api/boundaries/district"),
+    ("geoforestry_forest_cover_2025_vector_tile",
+     BASE + "/geoforestry/api/tiles/forest_cover_choropleth_2025/0/0/0.pbf"),
+    ("geoforestry_raster_biomass_2025_tile",
+     BASE + "/geoforestry/api/raster/raster_biomass_2025/0/0/0.png"),
+    ("waterways_exposed_settlement_vector_tile",
+     BASE + "/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
+]
 SENSITIVE_PATH = re.compile(r"(/api/area/csv/)[^/]+(/)", re.I)
 
 
@@ -307,6 +319,53 @@ def main() -> None:
             except (requests.RequestException, json.JSONDecodeError, UnicodeDecodeError, ET.ParseError) as exc:
                 row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
             records.append(row)
+
+    # Probe the public GeoForestry/Waterways read-only endpoints exposed by their
+    # portal JavaScript. Only one low-zoom tile per layer is sampled; no tile crawl.
+    for probe in PUBLIC_GIS_PROBES:
+        name, url = probe[0], probe[1]
+        params = probe[2] if len(probe) > 2 else None
+        row = {"id": name, "url": safe_url(url), "request_method": "GET",
+               "retrieved_at_utc": utc_now(), "status": "not_retrieved",
+               "purpose": "bounded read-only portal endpoint probe; single tile only where applicable"}
+        try:
+            response = session.get(url, params=params, timeout=TIMEOUT, stream=True)
+            row.update(http_status=response.status_code,
+                       final_url=safe_url(response.url),
+                       content_type=response.headers.get("Content-Type", "").split(";")[0],
+                       content_length=response.headers.get("Content-Length"))
+            if not response.ok:
+                row["status"] = "http_error"
+                row["body_prefix"] = response.text[:240]
+            else:
+                body = read_bounded(response)
+                if body is None:
+                    row["status"] = "response_exceeds_5_mib_not_saved"
+                else:
+                    row["response_bytes"] = len(body)
+                    content_type = row.get("content_type", "").lower()
+                    if "json" in content_type or body.lstrip().startswith((b"{", b"[")):
+                        parsed = json.loads(body.decode("utf-8-sig"))
+                        row["status"] = "retrieved_json"
+                        row["summary"] = summarize_json(parsed)
+                        row["artifact"] = save_response(name, body, "json")
+                    elif name.endswith("_png") or name.endswith("_tile") and content_type.startswith("image/"):
+                        is_png = body.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+                        row["status"] = "retrieved_map_tile" if is_png else "non_png_tile_response"
+                        row["png_signature_valid"] = is_png
+                        if is_png and len(body) >= 24:
+                            import struct
+                            row["image_width"], row["image_height"] = struct.unpack(">II", body[16:24])
+                        row["artifact"] = save_response(name, body, "png" if is_png else "bin")
+                    else:
+                        is_gzip = body.startswith(b"\\x1f\\x8b")
+                        row["status"] = "retrieved_vector_tile_sample"
+                        row["gzip_compressed"] = is_gzip
+                        row["artifact"] = save_response(name, body, "pbf")
+        except (requests.RequestException, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            row["status"] = "request_or_parse_error"
+            row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+        records.append(row)
 
     # Retrieve the complete atmospheric_data feature collection using bounded WFS paging.
     full_row = {"id": "emis_wfs_full_atmospheric_data", "url": safe_url(wfs_url),
