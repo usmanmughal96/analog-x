@@ -1,0 +1,41 @@
+name: Audit additional Nili Patera HiRISE DTM footprints
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_nili_patera_hirise_dtms.py"
+      - "tests/test_hirise_dtm_footprint_audit.py"
+      - ".github/workflows/audit-nili-patera-dtm-footprints.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependency
+        run: python -m pip install --upgrade requests
+      - name: Compile and test footprint audit
+        run: |
+          python -m py_compile scripts/audit_nili_patera_hirise_dtms.py
+          python -m unittest tests.test_hirise_dtm_footprint_audit
+      - name: Read attached PDS labels and evaluate MOLA AOI footprint overlap
+        run: python scripts/audit_nili_patera_hirise_dtms.py
+      - name: Publish footprint audit
+        run: bash scripts/commit_generated_data.sh "Audit additional Nili Patera HiRISE DTM footprints" data/validation/nili_patera_hirise_dtm_catalog_audit.json
