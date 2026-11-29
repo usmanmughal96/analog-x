@@ -6,7 +6,10 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/server-continuity-watch.yml"
+      - ".github/workflows/**"
+      - "README.md"
+      - "docs/**"
+      - "data/**"
       - "scripts/validate_project.mjs"
       - "scripts/validate_field_observations.py"
       - "scripts/validate_evidence_inventory.py"
