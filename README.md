@@ -199,6 +199,10 @@ Open [http://localhost:8000](http://localhost:8000). Live basemaps, imagery over
 
 Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHODOLOGY.md) · [Global validation](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md) · [Independent-label protocol](docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [NASA submission brief](docs/CHALLENGE_SUBMISSION_BRIEF.md).
 
+## Server-side continuity
+
+GitHub-hosted maintenance runs no longer depend on an open laptop or browser. A read-only health/contract watch runs every two hours; deterministic provenance/readiness generation and SUPARCO portal auditing are scheduled nightly (Pakistan time). These are bounded jobs, not a continuously running AI coding agent. See [server-side automation, schedules, permissions and limits](docs/SERVER_SIDE_AUTOMATION.md) and the [continuity-watch run history](https://github.com/usmanmughal96/analog-x/actions/workflows/server-continuity-watch.yml).
+
 ## Licence and attribution
 
 Original ANALOG-X code and project text are MIT-licensed. NASA, Copernicus, Microsoft Planetary Computer, USGS, GLiM, EvK2CNR and other third-party datasets retain their own licences and attribution rules. Review [LICENSE](LICENSE) and the relevant source records before redistributing derived data.
