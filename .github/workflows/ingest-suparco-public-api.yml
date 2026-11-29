@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: analogx-suparco-api-ingest
+  group: analogx-suparco-api-ingest-v2
   queue: max
   cancel-in-progress: false
 jobs:
@@ -32,6 +32,15 @@ jobs:
           python -m py_compile scripts/ingest_suparco_public_api.py
           python -m unittest tests.test_suparco_public_api
           python scripts/ingest_suparco_public_api.py
+      - name: Preserve response bundle for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: suparco-public-api-${{ github.run_id }}
+          path: |
+            data/suparco/api_ingest_report.json
+            data/suparco/api_responses/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Commit public API responses and report
         run: |
           git config user.name "github-actions[bot]"
@@ -41,5 +50,7 @@ jobs:
             echo "No SUPARCO API response changes."
           else
             git commit -m "Ingest bounded SUPARCO public API responses"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
