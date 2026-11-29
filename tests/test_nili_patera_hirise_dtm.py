@@ -80,6 +80,8 @@ END
 
     def test_download_file_accepts_bounded_label_with_unknown_exact_size(self):
         class FakeResponse:
+            headers = {}
+
             def __enter__(self):
                 return self
             def __exit__(self, exc_type, exc, tb):
