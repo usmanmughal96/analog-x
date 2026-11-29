@@ -151,6 +151,8 @@ def mola_dtype(label: dict[str, str]) -> np.dtype:
     sample_type = label["SAMPLE_TYPE"].upper()
     if bits == 16 and sample_type in ("MSB_INTEGER", "SUN_INTEGER"):
         return np.dtype(">i2")
+    if bits == 8 and sample_type == "MSB_INTEGER":
+        return np.dtype("i1")
     if bits == 8 and sample_type in ("UNSIGNED_INTEGER", "UNSIGNED_BYTE"):
         return np.dtype("u1")
     if bits == 8 and sample_type == "MSB_UNSIGNED_INTEGER":
