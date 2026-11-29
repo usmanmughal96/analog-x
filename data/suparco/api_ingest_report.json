@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T17:57:35Z",
+  "generated_at_utc": "2026-11-29T17:59:34Z",
   "purpose": "Read-only metadata and bounded-response audit of public SUPARCO APIs. No authentication bypass, write request, cache-clear, tile crawl or bulk raster download.",
   "results": [
     {
       "id": "glacier_basins",
       "url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:56:10Z",
+      "retrieved_at_utc": "2026-11-29T17:57:47Z",
       "status": "retrieved_json",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
@@ -26,7 +26,7 @@
       "id": "lake_basins",
       "url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:56:12Z",
+      "retrieved_at_utc": "2026-11-29T17:57:49Z",
       "status": "retrieved_json",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
@@ -45,7 +45,7 @@
       "id": "district_boundaries",
       "url": "https://saccs.sgs-suparco.gov.pk/api/boundaries/district",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:56:12Z",
+      "retrieved_at_utc": "2026-11-29T17:57:49Z",
       "status": "http_error",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/boundaries/district",
@@ -56,7 +56,7 @@
       "id": "forest_coverage_stats",
       "url": "https://saccs.sgs-suparco.gov.pk/api/stats/forest-coverage",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:56:13Z",
+      "retrieved_at_utc": "2026-11-29T17:57:50Z",
       "status": "http_error",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/stats/forest-coverage",
@@ -67,9 +67,12 @@
       "id": "forest_top_districts",
       "url": "https://saccs.sgs-suparco.gov.pk/api/stats/top-districts",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:56:17Z",
-      "status": "not_retrieved",
-      "error": "ReadTimeout: HTTPSConnectionPool(host='saccs.sgs-suparco.gov.pk', port=443): Read timed out. (read timeout=20)"
+      "retrieved_at_utc": "2026-11-29T17:57:52Z",
+      "status": "http_error",
+      "http_status": 404,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/api/stats/top-districts",
+      "content_type": "text/html",
+      "content_length": null
     },
     {
       "id": "emis_wms_capabilities",
@@ -79,7 +82,7 @@
         "service": "WMS",
         "request": "GetCapabilities"
       },
-      "retrieved_at_utc": "2026-11-29T17:56:37Z",
+      "retrieved_at_utc": "2026-11-29T17:57:54Z",
       "status": "retrieved_capabilities",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -1915,7 +1918,7 @@
         "service": "WFS",
         "request": "GetCapabilities"
       },
-      "retrieved_at_utc": "2026-11-29T17:56:58Z",
+      "retrieved_at_utc": "2026-11-29T17:58:14Z",
       "status": "retrieved_capabilities",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -1945,7 +1948,7 @@
         "service": "WCS",
         "request": "GetCapabilities"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:00Z",
+      "retrieved_at_utc": "2026-11-29T17:58:17Z",
       "status": "retrieved_capabilities",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2069,7 +2072,7 @@
         "request": "DescribeFeatureType",
         "typeNames": "emis:atmospheric_data"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:04Z",
+      "retrieved_at_utc": "2026-11-29T17:58:31Z",
       "status": "retrieved_feature_schema",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2238,7 +2241,7 @@
         "outputFormat": "application/json",
         "srsName": "EPSG:4326"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:05Z",
+      "retrieved_at_utc": "2026-11-29T17:58:35Z",
       "status": "retrieved_feature_sample",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2293,7 +2296,7 @@
         "request": "DescribeFeatureType",
         "typeNames": "emis:wind_direction_2025_01_shp"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:05Z",
+      "retrieved_at_utc": "2026-11-29T17:58:36Z",
       "status": "http_error",
       "http_status": 400,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2315,7 +2318,7 @@
         "outputFormat": "application/json",
         "srsName": "EPSG:4326"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:06Z",
+      "retrieved_at_utc": "2026-11-29T17:58:38Z",
       "status": "http_error",
       "http_status": 400,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2333,7 +2336,7 @@
         "request": "DescribeFeatureType",
         "typeNames": "emis:pak_neibours"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:06Z",
+      "retrieved_at_utc": "2026-11-29T17:58:38Z",
       "status": "retrieved_feature_schema",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2383,7 +2386,7 @@
         "outputFormat": "application/json",
         "srsName": "EPSG:4326"
       },
-      "retrieved_at_utc": "2026-11-29T17:57:07Z",
+      "retrieved_at_utc": "2026-11-29T17:58:39Z",
       "status": "retrieved_feature_sample",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -2415,7 +2418,7 @@
       "id": "geoforestry_forest_coverage_stats",
       "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/forest-coverage",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:57:08Z",
+      "retrieved_at_utc": "2026-11-29T17:58:41Z",
       "status": "retrieved_json",
       "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
       "http_status": 200,
@@ -2440,10 +2443,38 @@
       "artifact": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json"
     },
     {
+      "id": "geoforestry_forest_coverage_balochistan",
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/forest-coverage",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-11-29T17:58:41Z",
+      "status": "retrieved_json",
+      "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/forest-coverage",
+      "content_type": "application/json",
+      "content_length": null,
+      "response_bytes": 586,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "afforestation_area",
+          "coverage_2019",
+          "coverage_2025",
+          "deforestation_area",
+          "district",
+          "province",
+          "species_distribution",
+          "stable_forest_area",
+          "timestamp"
+        ]
+      },
+      "artifact": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json"
+    },
+    {
       "id": "geoforestry_top_districts_2025",
       "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:57:08Z",
+      "retrieved_at_utc": "2026-11-29T17:58:42Z",
       "status": "retrieved_json",
       "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
       "http_status": 200,
@@ -2467,23 +2498,128 @@
       "artifact": "data/suparco/api_responses/geoforestry_top_districts_2025.json"
     },
     {
-      "id": "geoforestry_district_boundaries",
+      "id": "geoforestry_top_districts_balochistan_2025",
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-11-29T17:58:42Z",
+      "status": "retrieved_json",
+      "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts",
+      "content_type": "application/json",
+      "content_length": null,
+      "response_bytes": 1081,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "count",
+          "districts",
+          "label",
+          "metric",
+          "province_filter",
+          "timestamp",
+          "unit"
+        ],
+        "reported_count": 10
+      },
+      "artifact": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json"
+    },
+    {
+      "id": "geoforestry_top_districts_sindh_2025",
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-11-29T17:58:42Z",
+      "status": "retrieved_json",
+      "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts",
+      "content_type": "application/json",
+      "content_length": null,
+      "response_bytes": 1032,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "count",
+          "districts",
+          "label",
+          "metric",
+          "province_filter",
+          "timestamp",
+          "unit"
+        ],
+        "reported_count": 10
+      },
+      "artifact": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json"
+    },
+    {
+      "id": "geoforestry_district_boundaries_chagai",
       "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/boundaries/district",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:57:08Z",
-      "status": "http_error",
+      "retrieved_at_utc": "2026-11-29T17:58:43Z",
+      "status": "retrieved_json",
       "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
-      "http_status": 400,
+      "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/boundaries/district",
       "content_type": "application/json",
-      "content_length": "43",
-      "body_prefix": "{\"error\":\"District parameter is required\"}\n"
+      "content_length": null,
+      "response_bytes": 85366,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "features",
+          "type"
+        ],
+        "feature_count": 2,
+        "geometry_types": {
+          "MultiPolygon": 1,
+          "Point": 1
+        },
+        "property_names": [
+          "district",
+          "id",
+          "province",
+          "type"
+        ]
+      },
+      "artifact": "data/suparco/api_responses/geoforestry_district_boundaries_chagai.json"
+    },
+    {
+      "id": "geoforestry_district_boundaries_washuk",
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/boundaries/district",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-11-29T17:58:45Z",
+      "status": "retrieved_json",
+      "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/boundaries/district",
+      "content_type": "application/json",
+      "content_length": null,
+      "response_bytes": 69517,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "features",
+          "type"
+        ],
+        "feature_count": 2,
+        "geometry_types": {
+          "MultiPolygon": 1,
+          "Point": 1
+        },
+        "property_names": [
+          "district",
+          "id",
+          "province",
+          "type"
+        ]
+      },
+      "artifact": "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json"
     },
     {
       "id": "geoforestry_forest_cover_2025_vector_tile",
       "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/tiles/forest_cover_choropleth_2025/0/0/0.pbf",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:57:09Z",
+      "retrieved_at_utc": "2026-11-29T17:58:48Z",
       "status": "retrieved_vector_tile_sample",
       "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
       "http_status": 200,
@@ -2492,13 +2628,14 @@
       "content_length": "12896",
       "response_bytes": 12896,
       "gzip_compressed": false,
-      "artifact": "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf"
+      "artifact": "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
+      "vector_tile_decode_status": "decoder_not_installed"
     },
     {
       "id": "geoforestry_raster_biomass_2025_tile",
       "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/raster/raster_biomass_2025/0/0/0.png",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:57:09Z",
+      "retrieved_at_utc": "2026-11-29T17:58:49Z",
       "status": "retrieved_map_tile",
       "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
       "http_status": 200,
@@ -2515,7 +2652,7 @@
       "id": "waterways_exposed_settlement_vector_tile",
       "url": "https://saccs.sgs-suparco.gov.pk/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:57:14Z",
+      "retrieved_at_utc": "2026-11-29T17:58:54Z",
       "status": "http_error",
       "purpose": "bounded read-only portal endpoint probe; single tile only where applicable",
       "http_status": 404,
@@ -2530,12 +2667,12 @@
       "request_method": "GET",
       "type_name": "emis:atmospheric_data",
       "page_size": 500,
-      "retrieved_at_utc": "2026-11-29T17:57:18Z",
+      "retrieved_at_utc": "2026-11-29T17:59:04Z",
       "status": "retrieved_full_feature_collection",
       "classification": "portal atmospheric geospatial records; field-instrument provenance not present in schema",
       "http_status": 200,
       "number_matched": 2363,
-      "server_timestamp": "2026-11-29T17:57:20.763Z",
+      "server_timestamp": "2026-11-29T17:59:07.906Z",
       "crs": {
         "type": "name",
         "properties": {
@@ -2797,7 +2934,7 @@
       "id": "waterways_lahore_1985_2015_geotiff",
       "url": "https://saccs.sgs-suparco.gov.pk/data/Lahore_1985-2015.tif",
       "request_method": "HEAD_then_range_GET",
-      "retrieved_at_utc": "2026-11-29T17:57:34Z",
+      "retrieved_at_utc": "2026-11-29T17:59:34Z",
       "status": "not_retrieved",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/data/Lahore_1985-2015.tif",
@@ -2809,11 +2946,11 @@
     }
   ],
   "counts": {
-    "retrieved_json": 4,
+    "retrieved_json": 9,
     "retrieved_capabilities": 3,
     "raster_probe_passed": 0,
     "http_errors": 6,
-    "other_or_unavailable": 9
+    "other_or_unavailable": 8
   },
   "interpretation_policy": "Retrieved portal GeoJSON/statistics are SUPARCO portal products. Unless the source schema demonstrates GNSS/instrument/sample provenance and field-measurement timestamps, they are not classified as in-situ field observations. No record is spatially joined unless it includes authoritative geometry or coordinates.",
   "reuse_license_verified": false
