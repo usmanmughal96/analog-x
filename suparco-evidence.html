@@ -64,6 +64,34 @@ fetch("./data/suparco/api_ingest_report.json").then(r=>{if(!r.ok)throw Error("AP
  '<p>WFS feature types: '+esc((wfs?.summary?.named_layers_or_features||[]).join(", "))+'</p>'+
  '<p><a href="https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">WFS capabilities ↗</a> · <a href="./data/suparco/api_ingest_report.json">Full API audit report ↗</a></p>'+
  '<p class="muted">Glacier and lake basin APIs return basin names only, not per-glacier geometries or field measurements.</p></article>';
+ const tile=id=>rows.find(item=>item.id===id);
+ const featureCount=id=>tile(id)?.vector_tile_summary?.feature_count??0;
+ const names=id=>tile(id)?.vector_tile_summary?.layers?.embankments?.name_examples||[];
+ const districts=id=>tile(id)?.vector_tile_summary?.layers?.exposed_settlement?.sample_properties?.map(p=>p.district).filter(Boolean)||[];
+ const embWorld=tile("waterways_embankments_vector_tile_world_overview");
+ const embZ8=tile("waterways_embankments_indus_z8");
+ const embZ9=tile("waterways_embankments_indus_z9");
+ const settlementZ8=tile("waterways_exposed_settlement_larkana_z8");
+ const settlementZ9=tile("waterways_exposed_settlement_larkana_z9");
+ const emptyChagai=tile("waterways_exposed_settlement_chagai_washuk_z7");
+ const gudduFlood=tile("waterways_flood_2025_guddu_z8");
+ const swatFlood=tile("waterways_flood_2022_swat_z8");
+ const districtNames=[...new Set([...districts("waterways_exposed_settlement_larkana_z8"),...districts("waterways_exposed_settlement_larkana_z9")])];
+ const nameList=names("waterways_embankments_indus_z8").slice(0,8).map(esc).join(" · ");
+ const waterwaysCard='<article class="card"><span class="tag">Geo-Waterways · decoded public MVT samples</span><h3>Indus embankments &amp; exposed settlements</h3>'+
+ metrics({world_embankments:featureCount("waterways_embankments_vector_tile_world_overview"),indus_z8:featureCount("waterways_embankments_indus_z8"),indus_z9:featureCount("waterways_embankments_indus_z9"),indus_named_assets_z8:embZ8?.vector_tile_summary?.layers?.embankments?.unique_name_count??"—",larkana_z8_polygons:featureCount("waterways_exposed_settlement_larkana_z8"),larkana_z9_polygons:featureCount("waterways_exposed_settlement_larkana_z9")})+
+ '<p><b>Mapped Indus bund examples:</b> '+nameList+'</p>'+
+ '<p><b>Exposed-settlement tile labels:</b> '+districtNames.map(esc).join(", ")+'</p>'+
+ '<div class="data-table"><table><thead><tr><th>Layer sample</th><th>Decoded result</th><th>Download</th></tr></thead><tbody>'+
+ '<tr><td>World embankment overview</td><td>248 line features; 198 distinct names</td><td><a href="./'+esc(embWorld?.artifact||"data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf")+'" download>PBF ↗</a></td></tr>'+
+ '<tr><td>Indus embankments z8</td><td>161 features; 98 names</td><td><a href="./'+esc(embZ8?.artifact||"data/suparco/api_responses/waterways_embankments_indus_z8.pbf")+'" download>PBF ↗</a></td></tr>'+
+ '<tr><td>Indus embankments z9</td><td>87 features; 57 names</td><td><a href="./'+esc(embZ9?.artifact||"data/suparco/api_responses/waterways_embankments_indus_z9.pbf")+'" download>PBF ↗</a></td></tr>'+
+ '<tr><td>Larkana exposed settlements z8</td><td>5 MultiPolygon features</td><td><a href="./'+esc(settlementZ8?.artifact||"data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf")+'" download>PBF ↗</a></td></tr>'+
+ '<tr><td>Larkana exposed settlements z9</td><td>3 MultiPolygon features</td><td><a href="./'+esc(settlementZ9?.artifact||"data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf")+'" download>PBF ↗</a></td></tr>'+
+ '</tbody></table></div>'+
+ '<p class="muted">Quality warnings: the tile attribute <code>area_sqkm</code> contains implausibly large values for square kilometres and is excluded from analysis. Chagai/Washuk z7 samples contain zero features only in those tiles; that is not evidence of zero flood or settlement risk. Guddu 2025 and Swat 2022 flood MVTs exceed the current 5 MiB intake cap and have not been decoded (reported lengths: '+esc(gudduFlood?.content_length||"—")+' and '+esc(swatFlood?.content_length||"—")+' bytes).</p>'+
+ '<p class="muted">These are map-tile features, not field-gauge observations or verified current-condition inspections. No river stage/flow, flood depth, DGPS bank transect or field asset inspection has been added to the physical field ledger. See <a href="./docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md">full portal audit ↗</a>.</p></article>';
+ document.getElementById("apiGrid").insertAdjacentHTML("beforeend",waterwaysCard);
 }).catch(e=>{document.getElementById("apiGrid").innerHTML='<article class="card">Could not load the service report: '+esc(e.message)+'</article>';});
 
 const csvCellSplit=line=>{const out=[];let value="",quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){out.push(value);value="";}else value+=ch;}out.push(value);return out;};
