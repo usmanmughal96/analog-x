@@ -100,10 +100,6 @@ def safe_shapefile_members(archive: zipfile.ZipFile) -> tuple[str, dict[str, str
     same_dir = shp_name.rsplit("/", 1)[0] + "/" if "/" in shp_name else ""
     members = {}
     for extension in (".shp", ".shx", ".dbf", ".prj"):
-        matches = [
-            name for name in files
-            if name.rsplit("/", 1)[0] + "/" if "/" in name else ""
-        ]
         candidates = [
             name for name in files
             if (name.rsplit("/", 1)[0] + "/" if "/" in name else "") == same_dir
@@ -198,6 +194,19 @@ def transform_lroc_features(
     return features, repairs, invalid_after
 
 
+def json_safe(value: Any) -> Any:
+    """Convert DBF attribute values into strict JSON-safe primitives."""
+    if value is None or isinstance(value, (str, bool, int)):
+        return value
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return str(value)
+
+
 def build_feature_id(attributes: dict[str, Any], index: int) -> str:
     lowered = {str(k).lower(): v for k, v in attributes.items()}
     for field in ("psr_id", "id", "objectid", "fid", "gid", "name"):
@@ -239,7 +248,7 @@ def polygon_comparison(
         feature_rows.append({
             "source_feature_index_1_based": feature["source_feature_index_1_based"],
             "source_id": build_feature_id(attrs, feature["source_feature_index_1_based"]),
-            "source_attributes": attrs,
+            "source_attributes": {str(k): json_safe(v) for k, v in attrs.items()},
             "source_geometry_repaired": feature["repaired"],
             "source_polygon_area_projected_map_plane_km2": round(float(geom.area) / 1_000_000.0, 6),
             "clipped_overlap_area_projected_map_plane_km2": round(float(clipped.area) / 1_000_000.0, 6),
