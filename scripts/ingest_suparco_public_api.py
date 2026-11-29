@@ -53,28 +53,18 @@ PUBLIC_GIS_PROBES = [
      BASE + "/geoforestry/api/tiles/forest_cover_choropleth_2025/0/0/0.pbf"),
     ("geoforestry_raster_biomass_2025_tile",
      BASE + "/geoforestry/api/raster/raster_biomass_2025/0/0/0.png"),
-    ("waterways_exposed_settlement_vector_tile_root",
-     BASE + "/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
-    ("waterways_exposed_settlement_vector_tile_app",
-     BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
-    ("waterways_flood_2025_vector_tile_app",
-     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/0/0/0.pbf"),
-    ("waterways_embankments_vector_tile_app",
+    ("waterways_embankments_vector_tile_world_overview",
      BASE + "/vector-api/api/v1/waterways/tiles/embankments/0/0/0.pbf"),
-    ("waterways_flood_2022_vector_tile_app",
-     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/0/0/0.pbf"),
-    ("waterways_exposed_settlement_vector_tile_z8_center",
-     BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/8/177/105.pbf"),
-    ("waterways_flood_2025_vector_tile_z8_center",
-     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/8/177/105.pbf"),
-    ("waterways_flood_2022_vector_tile_z8_center",
-     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/8/177/105.pbf"),
-    ("waterways_embankments_vector_tile_z8_center",
-     BASE + "/vector-api/api/v1/waterways/tiles/embankments/8/177/105.pbf"),
-    ("waterways_flood_2022_swat_z8",
-     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/8/179/101.pbf"),
+    ("waterways_exposed_settlement_chagai_washuk_z7",
+     BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/7/86/53.pbf"),
+    ("waterways_flood_2025_chagai_washuk_z7",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/7/86/53.pbf"),
+    ("waterways_embankments_chagai_washuk_z7",
+     BASE + "/vector-api/api/v1/waterways/tiles/embankments/7/86/53.pbf"),
     ("waterways_flood_2025_guddu_z8",
      BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/8/177/106.pbf"),
+    ("waterways_flood_2022_swat_z8",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/8/179/101.pbf"),
     ("waterways_exposed_settlement_larkana_z8",
      BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/8/176/107.pbf"),
     ("waterways_embankments_indus_z8",
@@ -95,6 +85,13 @@ def safe_url(url: str) -> str:
 
 
 def summarize_vector_tile(decoded: dict) -> dict:
+    def point_count(value) -> int:
+        if isinstance(value, (list, tuple)):
+            if len(value) >= 2 and isinstance(value[0], (int, float)) and isinstance(value[1], (int, float)):
+                return 1
+            return sum(point_count(item) for item in value)
+        return 0
+
     layers = {}
     total_features = 0
     for layer_name, layer in (decoded or {}).items():
@@ -108,16 +105,39 @@ def summarize_vector_tile(decoded: dict) -> dict:
             key for feature in features if isinstance(feature, dict)
             for key in (feature.get("properties") or {})
         })
-        sample_properties = [
-            feature.get("properties", {}) for feature in features[:3]
-            if isinstance(feature, dict)
-        ]
+        names = sorted({
+            str((feature.get("properties") or {}).get("name")).strip()
+            for feature in features if isinstance(feature, dict)
+            and (feature.get("properties") or {}).get("name") not in (None, "")
+        })
+        sample_properties = []
+        for feature in features[:5]:
+            if not isinstance(feature, dict):
+                continue
+            properties = feature.get("properties") or {}
+            sample = {}
+            for key, value in properties.items():
+                key_lower = str(key).lower()
+                if key_lower in ("geom", "geometry", "geom_3857", "wkb", "the_geom"):
+                    continue
+                if isinstance(value, str) and len(value) > 240:
+                    sample[key] = {"type": "string", "length": len(value)}
+                else:
+                    sample[key] = value
+            sample_properties.append(sample)
+        coordinate_count = sum(
+            point_count((feature.get("geometry") or {}).get("coordinates"))
+            for feature in features if isinstance(feature, dict)
+        )
         layers[layer_name] = {
             "feature_count": len(features),
             "extent": layer.get("extent"),
             "version": layer.get("version"),
             "geometry_types": geometry_types,
+            "geometry_coordinate_count": coordinate_count,
             "property_names": property_names,
+            "unique_name_count": len(names),
+            "name_examples": names[:30],
             "sample_properties": sample_properties
         }
     return {"layer_count": len(layers), "feature_count": total_features, "layers": layers}
