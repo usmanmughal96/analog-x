@@ -1,0 +1,97 @@
+import unittest
+
+from scripts.validate_atfa_review_return import validate_return
+
+
+class AtfaReviewReturnValidatorTests(unittest.TestCase):
+    def setUp(self):
+        self.packet = {
+            "cases": [
+                {"case_id": "ATFA-001"},
+                {"case_id": "ATFA-002"},
+            ]
+        }
+        self.response = {
+            "schema_version": "1.0.0",
+            "packet_version": "1.0.0",
+            "reviewer": {
+                "name": "Reviewer A",
+                "affiliation": "Independent University",
+                "domain_qualification": "Planetary geomorphology and remote sensing research.",
+                "review_date_utc": "2026-11-29T10:00:00Z",
+                "has_conflict_of_interest": False,
+                "conflict_details": "",
+                "independent_reviewer_attestation": True,
+            },
+            "case_reviews": [{
+                "case_id": "ATFA-001",
+                "judgement": "accept_with_scope",
+                "recommended_class": "moderate",
+                "confidence_1_to_5": 4,
+                "rationale": "This bounded review supports the stated field rehearsal method within the listed environmental limitations.",
+                "independent_sources": [{
+                    "reference": "https://doi.org/10.0000/example",
+                    "supports": "The source supports the process-specific field method and relevant limits.",
+                }],
+                "missing_evidence": ["Field mineralogy remains absent."],
+                "recommended_rule_changes": ["Retain the explicit hydrology limitation."],
+                "reviewer_attestation": True,
+            }],
+        }
+
+    def test_valid_review_is_accepted_without_claiming_consensus(self):
+        report = validate_return(self.packet, self.response)
+        self.assertEqual(report["status"], "valid_return")
+        self.assertEqual(report["reviewed_case_count"], 1)
+        self.assertEqual(report["unreviewed_case_count"], 1)
+        self.assertEqual(report["decision_counts"], {"accept_with_scope": 1})
+        self.assertIn("not consensus", report["interpretation"])
+
+    def test_unknown_case_and_duplicate_case_are_rejected(self):
+        response = dict(self.response)
+        response["case_reviews"] = [
+            dict(self.response["case_reviews"][0]),
+            dict(self.response["case_reviews"][0]),
+            {**self.response["case_reviews"][0], "case_id": "ATFA-999"},
+        ]
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "invalid_return")
+        self.assertTrue(any("duplicated" in error for error in report["errors"]))
+        self.assertTrue(any("not present" in error for error in report["errors"]))
+
+    def test_missing_independent_sources_and_attestation_are_rejected(self):
+        response = {
+            **self.response,
+            "case_reviews": [{
+                **self.response["case_reviews"][0],
+                "independent_sources": [],
+                "reviewer_attestation": False,
+            }],
+        }
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "invalid_return")
+        self.assertTrue(any("independent_sources" in error for error in report["errors"]))
+        self.assertTrue(any("reviewer_attestation" in error for error in report["errors"]))
+
+    def test_conflict_requires_details_and_insufficient_evidence_cannot_be_high(self):
+        response = {
+            **self.response,
+            "reviewer": {
+                **self.response["reviewer"],
+                "has_conflict_of_interest": True,
+                "conflict_details": "",
+            },
+            "case_reviews": [{
+                **self.response["case_reviews"][0],
+                "judgement": "insufficient_evidence",
+                "recommended_class": "high",
+            }],
+        }
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "invalid_return")
+        self.assertTrue(any("conflict_details" in error for error in report["errors"]))
+        self.assertTrue(any("insufficient_evidence" in error for error in report["errors"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
