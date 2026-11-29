@@ -219,6 +219,13 @@ assert.equal(suparcoInventory.api_ingestion.raw_project_field_observations_added
 assert(sourceRegistry.sources.some((source) => source.id === "suparco_geoforestry_portal_stats" && source.state === "partially_processed"), "SUPARCO GeoForestry portal statistics must be registered as partially processed");
 
 assert.equal(suparcoInventory.field_activity_documentation.raw_values_available, false, "Do not imply SUPARCO field activity photos are raw data");
+const apscoFieldCorroboration = suparcoInventory.field_activity_documentation.apsco_project_corroboration;
+assert.equal(apscoFieldCorroboration.status, "institutional_field_measurement_activity_confirmed");
+assert.equal(apscoFieldCorroboration.project_field_ledger_changed, false);
+assert.equal(apscoFieldCorroboration.raw_plot_values_imported, false);
+assert(suparcoInventory.field_activity_documentation.published_sources.some((source) => source.id === "apsco_2021_forest_carbon_project_completion"), "APSCO's independent field-measurement corroboration must be cited in the inventory");
+assert(sourceRegistry.sources.some((source) => source.id === "apsco_suparco_forest_carbon_field_measurement_project" && source.state === "reference_only"), "APSCO documentary field evidence must remain reference-only without raw values");
+
 assert.equal(suparcoInventory.ingestion_decision.field_ledger_changed, false, "SUPARCO context must not fabricate project field observations");
 const suparcoMay20 = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.may_20_2026_identified_lake_time_series;
 assert.equal(suparcoMay20.reported_inventory_total, 84, "The May 2026 identified lake series belongs to the 84-lake cohort");
