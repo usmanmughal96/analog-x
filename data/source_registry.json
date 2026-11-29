@@ -186,14 +186,16 @@
       "coverage": "Selected Shackleton Rim window",
       "artifacts": [
         "data/moon/shackleton_diviner_prp.json",
-        "data/moon/shackleton_polar_evidence.json"
+        "data/moon/shackleton_polar_evidence.json",
+        "data/moon/shackleton_diviner_qa.json"
       ],
       "url": "https://pds-geosciences.wustl.edu/missions/lro/",
       "limitations": [
         "Diviner PRP V2.0 is a historical model-derived thermal product, not an in-situ ice measurement.",
         "The -999 sentinel is a censored model depth greater than 2.8738 m; it is not zero or a valid numeric depth.",
         "Negative non-sentinel and above-threshold depths are excluded from valid-depth statistics and separately counted by QA.",
-        "A surface-stability classification does not establish ice abundance, concentration, purity, thickness, accessibility, extractability or reserves."
+        "A surface-stability classification does not establish ice abundance, concentration, purity, thickness, accessibility, extractability or reserves.",
+        "The committed QA artifact checks record accounting, valid/censored/invalid value categories and threshold semantics; it does not propagate thermal-model parameter, terrain-registration or illumination uncertainty."
       ]
     },
     {
