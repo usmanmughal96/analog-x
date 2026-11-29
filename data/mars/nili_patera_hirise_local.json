@@ -1,0 +1,1805 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-29T12:52:29+00:00",
+  "status": "processed_local_dtm_with_co_located_mola_context",
+  "study_area": {
+    "name": "Nili Patera moving-dune HiRISE DTM local footprint",
+    "dtm_product_id": "DTEEC_017762_1890_018039_1890_A01",
+    "latitude_bounds_deg": [
+      8.65076518117268,
+      8.9115336207332
+    ],
+    "longitude_east_bounds_deg": [
+      67.26485862337292,
+      67.38536074921343
+    ],
+    "relationship_to_original_mola_aoi": "This HiRISE DTM's PDS-label bounding box does not intersect the original MOLA comparison AOI. The MOLA values below are extracted from the matching DTM footprint as a separate local nested study."
+  },
+  "source_artifacts": {
+    "hirise_dtm": {
+      "url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_017700_017799/ESP_017762_1890_ESP_018039_1890/DTEEC_017762_1890_018039_1890_A01.IMG",
+      "path": "data/raw/mars/nili_hirise_mola/DTEEC_017762_1890_018039_1890_A01.IMG",
+      "file_size_bytes": 430063620,
+      "sha256": "59eccfd61281e1b5ea2e96b0f075abc808d31c633410116c9fc60b33de0f75ae",
+      "size_verified": true
+    },
+    "hirise_label": {
+      "embedded_label_sha256": "bb7cb0c80feb68f2ec72b2b16aafb58fe9f35fdd44c86d2cdeb0e878611eedbe",
+      "product_id": "DTEEC_017762_1890_018039_1890_A01",
+      "map_projection_type": "EQUIRECTANGULAR",
+      "map_scale_m_per_pixel": 1.0114047695587,
+      "map_resolution_pixels_per_degree": 58603.66263124,
+      "center_latitude_deg": 5.0,
+      "center_longitude_east_deg": 67.33,
+      "minimum_latitude_deg": 8.650757405385,
+      "maximum_latitude_deg": 8.9115110029789,
+      "westernmost_longitude_deg": 67.26487883,
+      "easternmost_longitude_deg": 67.38538575,
+      "sample_bits": 32,
+      "sample_type": "PC_REAL",
+      "data_set_id": "MRO-M-HIRISE-5-DTM-V1.0"
+    },
+    "mola_topography_lbl": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.lbl",
+      "path": "data/raw/mars/nili_hirise_mola/megt90n000gb.lbl",
+      "file_size_bytes": 4824,
+      "sha256": "d10e48825bd4c93310b838a0d6493815f78656637013a1e0e8dea81e83cd376c",
+      "size_verified": true
+    },
+    "mola_topography_img": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.img",
+      "path": "data/raw/mars/nili_hirise_mola/megt90n000gb.img",
+      "file_size_bytes": 132710400,
+      "sha256": "95b492b0670e0f572736820c13c3907a5294a04aa21cbbddd30e038bbd46f1b6",
+      "size_verified": true
+    },
+    "mola_counts_lbl": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megc90n000gb.lbl",
+      "path": "data/raw/mars/nili_hirise_mola/megc90n000gb.lbl",
+      "file_size_bytes": 3090,
+      "sha256": "0f463b50b0220cedfc83ca1b18166db2d27833944dba4327182fbd12c129f0ff",
+      "size_verified": true
+    },
+    "mola_counts_img": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megc90n000gb.img",
+      "path": "data/raw/mars/nili_hirise_mola/megc90n000gb.img",
+      "file_size_bytes": 66355200,
+      "sha256": "b30bf5913d4716f1c3d89b7fe55a1885b6511ab0b90d9e67e354c3934892c49b",
+      "size_verified": true
+    }
+  },
+  "hirise_dtm": {
+    "native_raster": {
+      "width_px": 7035,
+      "height_px": 15282,
+      "native_pixel_scale_m": [
+        1.0114,
+        1.0114
+      ],
+      "bounds_source_crs": [
+        -3846.3723386317365,
+        512748.8418088757,
+        3268.8602152137187,
+        528205.1294972717
+      ],
+      "bounds_mars_east_lon_north_lat_deg": [
+        67.26485862337292,
+        8.65076518117268,
+        67.38536074921343,
+        8.9115336207332
+      ],
+      "crs_wkt": "PROJCS[\"EQUIRECTANGULAR MARS\",GEOGCS[\"GCS_MARS\",DATUM[\"D_MARS\",SPHEROID[\"MARS_localRadius\",3396040,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",5],PARAMETER[\"central_meridian\",67.33],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "nodata_value": -3.4028226550889045e+38
+    },
+    "coarse_analysis": {
+      "purpose": "regional morphology descriptors at ~10 m support, not sub-metre hazard certification",
+      "pixel_size_m": [
+        9.9933,
+        9.9976
+      ],
+      "rows": 1546,
+      "columns": 712,
+      "valid_coverage_pct": 73.3429,
+      "valid_cell_count": 807323,
+      "elevation_m": {
+        "median": 138.4482,
+        "p10": 102.6947,
+        "p90": 195.6652,
+        "minimum": 55.4936,
+        "maximum": 274.9447
+      },
+      "slope_deg": {
+        "valid_gradient_cell_count": 803312,
+        "median": 4.5036,
+        "p90": 17.4855,
+        "p95": 22.7092,
+        "maximum": 44.9066
+      },
+      "local_relief_3x3": {
+        "window_footprint_m_approx": 29.993,
+        "valid_window_count": 802801,
+        "median_m": 2.1038,
+        "p90_m": 8.0231,
+        "p95_m": 10.4402
+      }
+    }
+  },
+  "mola_64ppd_co_located_context": {
+    "mola_product": {
+      "product": "MGS MOLA MEGDR 64 pixels per degree",
+      "topography_file": "megt90n000gb.img",
+      "counts_file": "megc90n000gb.img",
+      "grid_pixels_per_degree": 64,
+      "equatorial_pixel_scale_km": 0.926,
+      "grid_window": {
+        "row_start": 5189,
+        "row_end_exclusive": 5207,
+        "column_start": 4304,
+        "column_end_exclusive": 4313,
+        "rows": 18,
+        "columns": 9,
+        "bounds_lon_lat_deg": [
+          67.25,
+          8.640625,
+          67.390625,
+          8.921875
+        ]
+      },
+      "observed_count_cells": 81,
+      "observed_count_coverage_pct": 50.0,
+      "paired_DTM_MOLA_cells": 53,
+      "paired_coverage_of_local_MOLA_window_pct": 32.716,
+      "topography_sample_type": "MSB_INTEGER",
+      "counts_sample_type": "UNSIGNED_INTEGER",
+      "topography_scaling_factor": 1.0,
+      "topography_offset": 0.0
+    },
+    "paired_elevation_comparison": {
+      "paired_cell_count": 53,
+      "bias_dtm_minus_mola_m": 2.6712,
+      "mae_m": 7.1991,
+      "rmse_m": 9.2615,
+      "pearson_r": 0.963907,
+      "spearman_rho": 0.973606,
+      "note": "Coarse-grid comparison of 1.01 m HiRISE DTM area-mean elevation against observed MOLA 64 ppd cell elevation. It is not independent truth validation and is sensitive to datum, grid support, DTM/MOLA registration and MOLA sampling."
+    },
+    "paired_cell_table": [
+      {
+        "row": 5189,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 127.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5189,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 131.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5189,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 134.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5189,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 139.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5189,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 150.0,
+        "hirise_mean_elevation_m": 142.673,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5189,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 179.0,
+        "hirise_mean_elevation_m": 169.9597,
+        "mola_observation_count": 1,
+        "paired_valid": true
+      },
+      {
+        "row": 5189,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 194.0,
+        "hirise_mean_elevation_m": 211.158,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5189,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 179.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5189,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.914062,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 162.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5190,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 129.0,
+        "hirise_mean_elevation_m": 134.8191,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5190,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 141.0,
+        "hirise_mean_elevation_m": 145.4778,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5190,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 137.0,
+        "hirise_mean_elevation_m": 147.9252,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5190,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 136.0,
+        "hirise_mean_elevation_m": 143.7766,
+        "mola_observation_count": 2,
+        "paired_valid": true
+      },
+      {
+        "row": 5190,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 133.0,
+        "hirise_mean_elevation_m": 142.7662,
+        "mola_observation_count": 1,
+        "paired_valid": true
+      },
+      {
+        "row": 5190,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 161.0,
+        "hirise_mean_elevation_m": 158.2789,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5190,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 186.0,
+        "hirise_mean_elevation_m": 196.507,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5190,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 174.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5190,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.898438,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 161.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5191,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 125.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5191,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 134.0,
+        "hirise_mean_elevation_m": 132.4356,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5191,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 130.0,
+        "hirise_mean_elevation_m": 126.6969,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5191,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 129.0,
+        "hirise_mean_elevation_m": 131.0494,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5191,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 131.0,
+        "hirise_mean_elevation_m": 141.5476,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5191,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 154.0,
+        "hirise_mean_elevation_m": 156.2682,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5191,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 161.0,
+        "hirise_mean_elevation_m": 176.1873,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5191,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 165.0,
+        "hirise_mean_elevation_m": 185.461,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5191,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.882812,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 166.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5192,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 123.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5192,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 104.0,
+        "hirise_mean_elevation_m": 104.8376,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5192,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 114.0,
+        "hirise_mean_elevation_m": 110.0651,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5192,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 124.0,
+        "hirise_mean_elevation_m": 129.1102,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5192,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 135.0,
+        "hirise_mean_elevation_m": 141.7968,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5192,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 147.0,
+        "hirise_mean_elevation_m": 151.4536,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5192,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 162.0,
+        "hirise_mean_elevation_m": 187.2506,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5192,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 168.0,
+        "hirise_mean_elevation_m": 207.236,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5192,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.867188,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 171.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 2,
+        "paired_valid": false
+      },
+      {
+        "row": 5193,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 111.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5193,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 106.0,
+        "hirise_mean_elevation_m": 114.9288,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5193,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 115.0,
+        "hirise_mean_elevation_m": 118.9935,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5193,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 125.0,
+        "hirise_mean_elevation_m": 135.7109,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5193,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 138.0,
+        "hirise_mean_elevation_m": 140.8851,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5193,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 182.0,
+        "hirise_mean_elevation_m": 168.2691,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5193,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 182.0,
+        "hirise_mean_elevation_m": 230.038,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5193,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 170.0,
+        "hirise_mean_elevation_m": 198.0807,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5193,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.851562,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 156.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5194,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 118.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 5,
+        "paired_valid": false
+      },
+      {
+        "row": 5194,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 108.0,
+        "hirise_mean_elevation_m": 111.0697,
+        "mola_observation_count": 2,
+        "paired_valid": true
+      },
+      {
+        "row": 5194,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 125.0,
+        "hirise_mean_elevation_m": 115.2873,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5194,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 142.0,
+        "hirise_mean_elevation_m": 129.8912,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5194,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 154.0,
+        "hirise_mean_elevation_m": 172.3645,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5194,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 215.0,
+        "hirise_mean_elevation_m": 209.4305,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5194,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 198.0,
+        "hirise_mean_elevation_m": 209.0551,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5194,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 171.0,
+        "hirise_mean_elevation_m": 164.2351,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5194,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.835938,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 144.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 118.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 6,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 131.0,
+        "hirise_mean_elevation_m": 116.2556,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 153.0,
+        "hirise_mean_elevation_m": 129.8012,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 185.0,
+        "hirise_mean_elevation_m": 183.4308,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 235.0,
+        "hirise_mean_elevation_m": 233.1201,
+        "mola_observation_count": 4,
+        "paired_valid": true
+      },
+      {
+        "row": 5195,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 236.0,
+        "hirise_mean_elevation_m": 231.5744,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5195,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 198.0,
+        "hirise_mean_elevation_m": 155.6138,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 164.0,
+        "hirise_mean_elevation_m": 129.6097,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5195,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.820312,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 136.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 164.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 7,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 165.0,
+        "hirise_mean_elevation_m": 156.1678,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 167.0,
+        "hirise_mean_elevation_m": 204.572,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 175.0,
+        "hirise_mean_elevation_m": 224.7313,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 181.0,
+        "hirise_mean_elevation_m": 204.0686,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5196,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 163.0,
+        "hirise_mean_elevation_m": 170.0395,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5196,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 162.0,
+        "hirise_mean_elevation_m": 129.222,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 148.0,
+        "hirise_mean_elevation_m": 115.8344,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5196,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.804688,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 129.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5197,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 161.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 4,
+        "paired_valid": false
+      },
+      {
+        "row": 5197,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 173.0,
+        "hirise_mean_elevation_m": 178.3552,
+        "mola_observation_count": 2,
+        "paired_valid": true
+      },
+      {
+        "row": 5197,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 166.0,
+        "hirise_mean_elevation_m": 185.337,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5197,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 162.0,
+        "hirise_mean_elevation_m": 167.7439,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5197,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 155.0,
+        "hirise_mean_elevation_m": 159.7355,
+        "mola_observation_count": 4,
+        "paired_valid": true
+      },
+      {
+        "row": 5197,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 151.0,
+        "hirise_mean_elevation_m": 155.3105,
+        "mola_observation_count": 5,
+        "paired_valid": true
+      },
+      {
+        "row": 5197,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 148.0,
+        "hirise_mean_elevation_m": 129.436,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5197,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 139.0,
+        "hirise_mean_elevation_m": 125.8574,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5197,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.789062,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 124.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5198,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 167.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5198,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 156.0,
+        "hirise_mean_elevation_m": 150.0802,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5198,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 151.0,
+        "hirise_mean_elevation_m": 129.1892,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5198,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 151.0,
+        "hirise_mean_elevation_m": 118.966,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5198,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 154.0,
+        "hirise_mean_elevation_m": 143.8254,
+        "mola_observation_count": 2,
+        "paired_valid": true
+      },
+      {
+        "row": 5198,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 155.0,
+        "hirise_mean_elevation_m": 157.6638,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5198,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 148.0,
+        "hirise_mean_elevation_m": 153.9905,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5198,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 137.0,
+        "hirise_mean_elevation_m": 147.7713,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5198,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.773438,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 124.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5199,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 145.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5199,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 123.0,
+        "hirise_mean_elevation_m": 110.2936,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5199,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 126.0,
+        "hirise_mean_elevation_m": 93.9873,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5199,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 138.0,
+        "hirise_mean_elevation_m": 90.7563,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5199,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 151.0,
+        "hirise_mean_elevation_m": 144.5044,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5199,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 160.0,
+        "hirise_mean_elevation_m": 162.5547,
+        "mola_observation_count": 7,
+        "paired_valid": true
+      },
+      {
+        "row": 5199,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 149.0,
+        "hirise_mean_elevation_m": 154.708,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5199,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 137.0,
+        "hirise_mean_elevation_m": 139.94,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5199,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.757812,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 126.0,
+        "hirise_mean_elevation_m": 118.9383,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 110.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 82.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 99.0,
+        "hirise_mean_elevation_m": 70.8688,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 122.0,
+        "hirise_mean_elevation_m": 80.3877,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 142.0,
+        "hirise_mean_elevation_m": 140.0643,
+        "mola_observation_count": 4,
+        "paired_valid": true
+      },
+      {
+        "row": 5200,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 149.0,
+        "hirise_mean_elevation_m": 149.3257,
+        "mola_observation_count": 5,
+        "paired_valid": true
+      },
+      {
+        "row": 5200,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 142.0,
+        "hirise_mean_elevation_m": 129.2701,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 135.0,
+        "hirise_mean_elevation_m": 121.3872,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5200,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.742188,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 128.0,
+        "hirise_mean_elevation_m": 114.3102,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 104.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 71.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 87.0,
+        "hirise_mean_elevation_m": 73.6938,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 112.0,
+        "hirise_mean_elevation_m": 93.2109,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 132.0,
+        "hirise_mean_elevation_m": 130.0813,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5201,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 127.0,
+        "hirise_mean_elevation_m": 131.5461,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5201,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 130.0,
+        "hirise_mean_elevation_m": 122.2417,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 129.0,
+        "hirise_mean_elevation_m": 115.5555,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5201,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.726562,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 128.0,
+        "hirise_mean_elevation_m": 122.4186,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 99.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 1,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 73.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 84.0,
+        "hirise_mean_elevation_m": 87.4566,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 106.0,
+        "hirise_mean_elevation_m": 108.3476,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 124.0,
+        "hirise_mean_elevation_m": 123.0374,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5202,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 126.0,
+        "hirise_mean_elevation_m": 126.0637,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5202,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 127.0,
+        "hirise_mean_elevation_m": 123.413,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 126.0,
+        "hirise_mean_elevation_m": 118.9627,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5202,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.710938,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 125.0,
+        "hirise_mean_elevation_m": 123.9798,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 96.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 79.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 84.0,
+        "hirise_mean_elevation_m": 93.851,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 102.0,
+        "hirise_mean_elevation_m": 108.7208,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 109.0,
+        "hirise_mean_elevation_m": 122.8834,
+        "mola_observation_count": 6,
+        "paired_valid": true
+      },
+      {
+        "row": 5203,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 117.0,
+        "hirise_mean_elevation_m": 121.276,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5203,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 124.0,
+        "hirise_mean_elevation_m": 130.0079,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 126.0,
+        "hirise_mean_elevation_m": 134.1091,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5203,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.695312,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 123.0,
+        "hirise_mean_elevation_m": 128.3934,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5204,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 108.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5204,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 80.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5204,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 82.0,
+        "hirise_mean_elevation_m": 87.2597,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5204,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 113.0,
+        "hirise_mean_elevation_m": 108.9106,
+        "mola_observation_count": 1,
+        "paired_valid": true
+      },
+      {
+        "row": 5204,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 127.0,
+        "hirise_mean_elevation_m": 124.4253,
+        "mola_observation_count": 5,
+        "paired_valid": true
+      },
+      {
+        "row": 5204,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 129.0,
+        "hirise_mean_elevation_m": 131.7672,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5204,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 132.0,
+        "hirise_mean_elevation_m": 139.1717,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5204,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 131.0,
+        "hirise_mean_elevation_m": 147.8815,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5204,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.679688,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 126.0,
+        "hirise_mean_elevation_m": 142.5627,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5205,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 110.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5205,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 85.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5205,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 73.0,
+        "hirise_mean_elevation_m": 81.6671,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5205,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 117.0,
+        "hirise_mean_elevation_m": 104.158,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5205,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 132.0,
+        "hirise_mean_elevation_m": 134.218,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5205,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 143.0,
+        "hirise_mean_elevation_m": 158.259,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5205,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 144.0,
+        "hirise_mean_elevation_m": 151.4029,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5205,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 140.0,
+        "hirise_mean_elevation_m": 143.5949,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5205,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.664062,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 132.0,
+        "hirise_mean_elevation_m": 148.0098,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5206,
+        "column": 4304,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.257812,
+        "mola_elevation_m": 97.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 3,
+        "paired_valid": false
+      },
+      {
+        "row": 5206,
+        "column": 4305,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.273438,
+        "mola_elevation_m": 94.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5206,
+        "column": 4306,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.289062,
+        "mola_elevation_m": 101.0,
+        "hirise_mean_elevation_m": 83.4869,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5206,
+        "column": 4307,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.304688,
+        "mola_elevation_m": 101.0,
+        "hirise_mean_elevation_m": 97.0756,
+        "mola_observation_count": 3,
+        "paired_valid": true
+      },
+      {
+        "row": 5206,
+        "column": 4308,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.320312,
+        "mola_elevation_m": 133.0,
+        "hirise_mean_elevation_m": 138.7353,
+        "mola_observation_count": 2,
+        "paired_valid": true
+      },
+      {
+        "row": 5206,
+        "column": 4309,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.335938,
+        "mola_elevation_m": 147.0,
+        "hirise_mean_elevation_m": 168.1982,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5206,
+        "column": 4310,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.351562,
+        "mola_elevation_m": 155.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 2,
+        "paired_valid": false
+      },
+      {
+        "row": 5206,
+        "column": 4311,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.367188,
+        "mola_elevation_m": 151.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      },
+      {
+        "row": 5206,
+        "column": 4312,
+        "latitude_cell_center_deg": 8.648438,
+        "longitude_cell_center_east_deg": 67.382812,
+        "mola_elevation_m": 140.0,
+        "hirise_mean_elevation_m": -9999.0,
+        "mola_observation_count": 0,
+        "paired_valid": false
+      }
+    ]
+  },
+  "interpretation": {
+    "scope": "A paired local-resolution morphology and coarse MOLA comparison for one HiRISE dune-field DTM; separate from the original MOLA core comparison AOI.",
+    "not_independent_validation": "HiRISE and MOLA are distinct instruments/products, but elevation differences remain affected by vertical datum, temporal surface change, spatial support, interpolation, georeferencing and registration.",
+    "not_rover_suitability": "The 10 m slope/relief descriptors are not a mobility assessment and do not include boulder hazards, strength, bearing, traction, wheel interaction or vehicle limits.",
+    "no_global_inference": "This local dune-field sample cannot be extrapolated to all of Nili Patera, Mars, or the global analog candidate ranking."
+  },
+  "limitations": [
+    "The DTM covers only the moving-dune footprint and is adjacent to, not inside, the original MOLA comparison AOI.",
+    "The co-located MOLA 64 ppd footprint is about 0.926 km at the equator; local east-west resolution is latitude-dependent.",
+    "The MOLA count layer is used to distinguish observed from zero-observation cells; no-observation or interpolated values are excluded from paired metrics.",
+    "DTM aggregation to MOLA cells uses area averaging; the source grid support is not identical to MOLA's binned laser-altimetry sampling.",
+    "The DTM is processed at ~10 m for slope/relief summaries to control memory; reported statistics are not native 1 m hazards.",
+    "Temporal changes in moving dunes can create real elevation differences between image acquisition epochs.",
+    "No uncertainty propagation, stereo matching QA propagation or MOLA crossover-error propagation is included.",
+    "The raster and label are checked for file size and dimensions, but no independent control-point registration has been performed."
+  ]
+}
