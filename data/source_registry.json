@@ -50,7 +50,7 @@
         "Global terrain shortlist is coarser than local GLO-30 studies.",
         "DSM is not bare-earth and does not measure geology or operational suitability."
       ],
-      "coverage_pct_processed_tiles": 100
+      "coverage_pct_processed_tiles": 100.0
     },
     {
       "id": "nasa_power",
@@ -205,7 +205,7 @@
       "state": "processed",
       "data_type": "Independent-source elevation comparison",
       "resolution": "1 arc-second (~30 m at equator); resampled to ~925 m for matched regional descriptors",
-      "coverage": "Near-global land coverage: 60°N to 56°S; selected study sites outside this extent are not cross-checked.",
+      "coverage": "Near-global land coverage: 60\u00b0N to 56\u00b0S; selected study sites outside this extent are not cross-checked.",
       "artifacts": [
         "data/validation/nasadem_crosscheck.json"
       ],
@@ -213,7 +213,7 @@
       "doi_or_identifier": "10.5067/MEASURES/NASADEM/NASADEM_HGT.001",
       "limitations": [
         "NASADEM is primarily SRTM-derived with auxiliary ASTER GDEM and ICESat GLAS control/void-filling inputs; it is not a ground survey.",
-        "Coverage is 60°N to 56°S, so some high-latitude study areas are outside coverage.",
+        "Coverage is 60\u00b0N to 56\u00b0S, so some high-latitude study areas are outside coverage.",
         "NASADEM and Copernicus GLO-30 have different acquisition sensors, processing and DSM/DEM semantics; compare descriptors only.",
         "This is independent raster-source checking, not in-situ field validation, geological validation or planetary analog validation."
       ],
@@ -280,8 +280,8 @@
         "Land-cover data are processed for the retained global terrain shortlist only; this is not global per-pixel reprocessing of every candidate window.",
         "No physical field validation is implied."
       ],
-      "coverage_pct_processed_candidates": 99.625,
-      "candidate_windows_processed": 2391
+      "coverage_pct_processed_candidates": 51.583,
+      "candidate_windows_processed": 1238
     },
     {
       "id": "nasa_power_global",
@@ -302,7 +302,7 @@
         "T2M is 2m air temperature, not surface/rock temperature; precipitation is not evidence of water/ice resources.",
         "Wind and solar values describe terrestrial atmosphere/surface context and do not reproduce Moon/Mars environment physics."
       ],
-      "coverage_pct_processed_candidates": 100,
+      "coverage_pct_processed_candidates": 100.0,
       "candidate_coordinates_processed": 200
     },
     {
@@ -328,7 +328,7 @@
       ],
       "candidate_points_attempted": 200,
       "candidate_points_with_features": 200,
-      "query_success_coverage_percent": 100
+      "query_success_coverage_percent": 100.0
     },
     {
       "id": "lroc_psr_atlas",
@@ -423,18 +423,18 @@
       "limitations": [
         "The implemented collection query is for uncontrolled HiRISE RDR observations, not stereo-derived HiRISE DTMs.",
         "Imagery metadata and browse assets are not terrain elevation data and must not be used as a substitute for a DTM.",
-        "The separate USGS HiRISE DTM archive advertises approximately 1–2 m post spacing, but availability at Nili Patera must be established by the ODE DTM query and inspected product labels.",
+        "The separate USGS HiRISE DTM archive advertises approximately 1\u20132 m post spacing, but availability at Nili Patera must be established by the ODE DTM query and inspected product labels.",
         "No STAC asset is downloaded or processed by this discovery step."
       ]
     },
     {
       "id": "uahirise_nili_patera_dtm",
-      "name": "University of Arizona HiRISE DTM — Nili Patera moving dunes",
+      "name": "University of Arizona HiRISE DTM \u2014 Nili Patera moving dunes",
       "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
       "state": "processed",
       "data_type": "Stereo-derived PDS3 HiRISE DTM with ~10 m local morphology descriptors and co-located MOLA 64 ppd observed-cell comparison",
       "resolution": "Published map scale 1.01 m/pixel for the Nili Patera DTM record",
-      "coverage": "Nili Patera moving-dune field; PDS label bounds 8.650757405385–8.9115110029789°N and 67.26487883–67.38538575°E. The footprint does not intersect ANALOG-X's original MOLA comparison AOI, which ends at 67.2561430698°E.",
+      "coverage": "Nili Patera moving-dune field; PDS label bounds 8.650757405385\u20138.9115110029789\u00b0N and 67.26487883\u201367.38538575\u00b0E. The footprint does not intersect ANALOG-X's original MOLA comparison AOI, which ends at 67.2561430698\u00b0E.",
       "artifacts": [
         "data/planetary/archive_discovery.json",
         "data/mars/nili_patera_hirise_local.json"
@@ -457,7 +457,7 @@
       "state": "processed",
       "data_type": "LOLA-derived permanently shadowed-region polygon vectors and Shackleton AOI intersection summary",
       "resolution": "LPSR_80S_20MPP_ADJ; full mapped polygon inventory; 20 m source grid spacing",
-      "coverage": "80°S to 90°S; full PGDA mapped PSR polygon inventory without the >1 km² catalogue filter; exact Shackleton 29.6 km study-window intersection computed in the source south-polar stereographic CRS",
+      "coverage": "80\u00b0S to 90\u00b0S; full PGDA mapped PSR polygon inventory without the >1 km\u00b2 catalogue filter; exact Shackleton 29.6 km study-window intersection computed in the source south-polar stereographic CRS",
       "artifacts": [
         "data/moon/lola_psr_site_overlap.json"
       ],
@@ -465,7 +465,7 @@
       "data_doi": "https://doi.org/10.60903/gsfcpgda-lola-spole",
       "limitations": [
         "This is a LOLA-topography-derived mapped permanent-shadow product, not a water-ice detection or resource-abundance measurement.",
-        "The published full vector inventory covers 80°S to the south pole; mapped regions north of 80°S are not represented.",
+        "The published full vector inventory covers 80\u00b0S to the south pole; mapped regions north of 80\u00b0S are not represented.",
         "The 20 m source grid spacing is not a guarantee of 20 m boundary accuracy.",
         "AOI intersection does not establish current mission-date illumination, ice accessibility, rover trafficability, landing safety or mission suitability.",
         "Raw shapefile sidecars are downloaded and SHA-256 hashed during the build; only the derived site-specific JSON summary is committed."
