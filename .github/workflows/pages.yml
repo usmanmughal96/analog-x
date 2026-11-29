@@ -125,6 +125,7 @@ jobs:
           python -m unittest tests.test_pds_search_api
           python -m unittest tests.test_planetary_archive_discovery
           python -m unittest tests.test_lunar_psr_intersection
+          python -m unittest tests.test_quantitative_rank_sensitivity
           python scripts/validate_evidence_inventory.py
           python - <<'PY'
           from html.parser import HTMLParser
