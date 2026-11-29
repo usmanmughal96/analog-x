@@ -1,5 +1,5 @@
 import unittest
-from scripts.ingest_suparco_public_api import safe_url, summarize_json, summarize_atmospheric_features, parse_capabilities
+from scripts.ingest_suparco_public_api import safe_url, summarize_json, summarize_atmospheric_features, summarize_vector_tile, parse_capabilities
 
 
 class SuparcoPublicApiTests(unittest.TestCase):
@@ -51,6 +51,28 @@ class SuparcoPublicApiTests(unittest.TestCase):
         self.assertEqual(result["records_per_city_max"], 2)
         self.assertEqual(result["reading_day_of_month_counts"], {"18": 2})
         self.assertIn("one record per location label per calendar month", result["record_cadence_interpretation"])
+
+    def test_vector_tile_summary_reports_layers_features_and_attributes(self):
+        decoded = {
+            "forest_cover_choropleth_2025": {
+                "extent": 4096,
+                "version": 2,
+                "features": [
+                    {"geometry": {"type": "Polygon", "coordinates": []},
+                     "properties": {"district": "Chagai", "fc_2025": 123.4}},
+                    {"geometry": {"type": "MultiPolygon", "coordinates": []},
+                     "properties": {"district": "Washuk", "fc_2025": 56.7}},
+                ]
+            }
+        }
+        result = summarize_vector_tile(decoded)
+        self.assertEqual(result["layer_count"], 1)
+        self.assertEqual(result["feature_count"], 2)
+        layer = result["layers"]["forest_cover_choropleth_2025"]
+        self.assertEqual(layer["extent"], 4096)
+        self.assertEqual(layer["geometry_types"], {"Polygon": 1, "MultiPolygon": 1})
+        self.assertEqual(layer["property_names"], ["district", "fc_2025"])
+        self.assertEqual(len(layer["sample_properties"]), 2)
 
     def test_wms_capabilities_summary(self):
         xml = b'<WMS_Capabilities><Capability><Layer><Name>test:layer</Name><Title>Example Layer</Title></Layer></Capability></WMS_Capabilities>'
