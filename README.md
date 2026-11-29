@@ -201,7 +201,7 @@ Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHOD
 
 ## Server-side continuity
 
-GitHub-hosted maintenance runs no longer depend on an open laptop or browser. A read-only health/contract watch runs every two hours; deterministic provenance/readiness generation and SUPARCO portal auditing are scheduled nightly (Pakistan time). These are bounded jobs, not a continuously running AI coding agent. See [server-side automation, schedules, permissions and limits](docs/SERVER_SIDE_AUTOMATION.md) and the [continuity-watch run history](https://github.com/usmanmughal96/analog-x/actions/workflows/server-continuity-watch.yml).
+GitHub-hosted maintenance runs no longer depend on an open laptop or browser. A read-only health/contract watch runs every two hours; deterministic provenance/readiness generation, SUPARCO portal auditing and bounded NASA/Sentinel-2 context refreshes are scheduled nightly (Pakistan time). These are bounded jobs, not a continuously running AI coding agent. See [server-side automation, schedules, permissions and limits](docs/SERVER_SIDE_AUTOMATION.md) and the [continuity-watch run history](https://github.com/usmanmughal96/analog-x/actions/workflows/server-continuity-watch.yml).
 
 ## Licence and attribution
 
