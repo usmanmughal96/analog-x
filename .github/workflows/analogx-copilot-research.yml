@@ -1,0 +1,172 @@
+name: ANALOG-X Copilot Free research agent
+
+on:
+  schedule:
+    - cron: "15 22 * * *" # 03:15 Asia/Karachi daily
+  workflow_dispatch:
+    inputs:
+      focus:
+        description: "Optional research focus; leave blank to select the highest-priority backlog task"
+        required: false
+        type: string
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "docs/AGENT_RESEARCH_BACKLOG.md"
+      - ".github/agents/analogx-overnight.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-copilot-free-research
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Check opt-in without spending Copilot credits
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report activation state
+        env:
+          ENABLED: ${{ vars.COPILOT_AGENT_ENABLED }}
+        run: |
+          if [[ "$ENABLED" != "true" ]]; then
+            echo "::notice::Copilot agent is disabled. Activate Copilot Free, set a $0 bundled AI-credit budget with a hard stop, then set repository variable COPILOT_AGENT_ENABLED=true."
+            echo "No model request was made and no AI credits were consumed."
+          else
+            echo "Copilot agent opt-in detected. The bounded agent job is eligible to run."
+          fi
+
+  research:
+    name: One bounded science/engineering task with Copilot CLI
+    if: vars.COPILOT_AGENT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      copilot-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install GitHub Copilot CLI
+        run: npm install --global @github/copilot
+
+      - name: Verify CLI availability
+        run: copilot version
+
+      - name: Run one bounded autonomous research task
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FOCUS: ${{ inputs.focus }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          prompt="$(cat .github/agents/analogx-overnight.md)"
+          if [[ -n "${FOCUS:-}" ]]; then
+            prompt+=$'\n\nOWNER-REQUESTED FOCUS FOR THIS RUN:\n'
+            prompt+="$FOCUS"
+          fi
+          copilot -p "$prompt" \
+            --autopilot \
+            --max-autopilot-continues=2 \
+            --max-ai-credits=5 \
+            --no-ask-user \
+            --allow-tool='read,write,url(https://*),shell(node:*),shell(python:*)' \
+            --deny-tool='shell(git push)' \
+            --deny-tool='shell(git commit)' \
+            --deny-tool='write(data/field_validation/observations.json)' \
+            --deny-tool='write(data/suparco/public_product_inventory.json)' \
+            --deny-tool='write(data/suparco/portal_access_audit.json)' \
+            --deny-tool='write(data/source_registry.json)' \
+            --deny-tool='write(.github/workflows)' \
+            --deny-tool='write(.github/agents)'
+
+      - name: Install deterministic validation dependencies
+        run: |
+          python -m pip install --upgrade requests pyyaml pyshp pyproj shapely numpy rasterio scipy spiceypy pillow
+          python -m pip install -r backend/requirements.txt
+
+      - name: Validate project contracts and scientific evidence
+        run: |
+          set -euo pipefail
+          node --check assets/analogx-labs.js
+          node --check assets/analogx-field-passport.js
+          node --check backend/neon-function/index.mjs
+          node --check assets/analogx-analytics.js
+          node scripts/validate_project.mjs
+          python scripts/validate_field_observations.py
+          python scripts/validate_evidence_inventory.py
+          python -m unittest tests.test_field_observation_timestamps
+          python -m unittest tests.test_suparco_portal_audit
+          python -m py_compile scripts/*.py science/*.py
+
+      - name: Create or update a draft pull request
+        id: cpr
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          commit-message: "AI proposal: ANALOG-X research improvement"
+          branch: agent/copilot-free-science-research
+          delete-branch: true
+          draft: true
+          title: "[AI proposal] ANALOG-X scientific research improvement"
+          body: |
+            ## Autonomous research proposal
+
+            This draft was prepared by GitHub Copilot CLI using the account's included Copilot allowance. It is not an independent scientific review.
+
+            - One backlog item was selected and investigated.
+            - The change is limited to reviewable repository documentation/code/tests.
+            - Deterministic validators must pass before this PR is created.
+            - No field observations, expert labels, rover results, mission inputs or external validation have been fabricated.
+
+            **Human review is required before merge.** This workflow never merges or deploys its own changes.
+          add-paths: |
+            README.md
+            docs/**
+            scripts/**
+            tests/**
+            science/**
+            backend/**
+            assets/**
+            *.html
+
+      - name: Publish run summary
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          {
+            echo "## ANALOG-X Copilot research run"
+            echo "- Status: **$JOB_STATUS**"
+            echo "- Run: $RUN_URL"
+            if [[ -n "${PR_URL:-}" ]]; then
+              echo "- Draft PR: $PR_URL (#$PR_NUMBER)"
+            else
+              echo "- Draft PR: none (no allowed, validated changes were produced)"
+            fi
+            echo "- AI inference: GitHub Copilot CLI via the repository owner's Copilot seat; no external model API key."
+            echo "- Safety: no auto-merge, no auto-deploy, no fabricated scientific evidence."
+          } >> "$GITHUB_STEP_SUMMARY"
