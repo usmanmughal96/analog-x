@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "audit_date": "2026-11-29",
+  "status": "public_satellite_context_catalogued_field_measurement_ledger_unchanged",
+  "access_audit": {
+    "legacy_urls_user_supplied": [
+      "https://saccs.sgs-suparco.gov.pk/emis/",
+      "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "https://saccs.sgs-suparco.gov.pk/glacier/",
+      "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "https://saccs.sgs-suparco.gov.pk/coastal/"
+    ],
+    "legacy_urls_retrieved_by_available_readers": false,
+    "current_public_gateway": "https://space4climate.gov.pk/",
+    "interactive_gis_export_or_api_verified": false,
+    "raw_raster_vector_or_station_files_downloaded": 0,
+    "reuse_license_verified": false,
+    "note": "The older URLs could not be retrieved by the available readers in this run. This is not evidence that the portals are private or offline. Current Space4Climate theme pages and reports are publicly readable; raw export/API endpoints were not identified in the readable content."
+  },
+  "portals": [
+    {
+      "id": "emis",
+      "user_url": "https://saccs.sgs-suparco.gov.pk/emis/",
+      "current_url": "https://space4climate.gov.pk/environment/",
+      "theme": "Environment / EMIS",
+      "verified_content": "Satellite GHG, pollutant, aerosol and meteorological monitoring; daily smog bulletins; ground validation described using Punjab EPA fixed stations and SUPARCO mobile monitoring labs.",
+      "raw_field_series_obtained": false,
+      "limitation": "27 Nov 2026 smog bulletin gives model/district summaries and cites hourly EPA station data for calibration; underlying hourly station values were not published in the bulletin."
+    },
+    {
+      "id": "geoforestry",
+      "user_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "current_url": "https://space4climate.gov.pk/forestry/",
+      "theme": "Forestry / GeoForestry",
+      "verified_content": "National/district forest mapping, deforestation and afforestation, biomass/carbon context and wildfire disturbance case studies.",
+      "raw_field_series_obtained": false,
+      "limitation": "Public cases are satellite-derived summaries; plot-level tree inventories, field sampling sheets and source raster exports were not obtained."
+    },
+    {
+      "id": "glacier",
+      "user_url": "https://saccs.sgs-suparco.gov.pk/glacier/",
+      "current_url": "https://space4climate.gov.pk/glaciers/",
+      "theme": "Glaciers",
+      "verified_content": "Glacier extent/terminus, mass-balance and surface velocity context, supraglacial/proglacial lakes, snow and debris cover; dated Hunza and GLOF reports.",
+      "raw_field_series_obtained": false,
+      "field_activity_documented": true,
+      "limitation": "Gallery captions document SUPARCO ice-core, debris survey, Biafo GPR and in-situ activity, but underlying measurements and coordinates/timestamps/calibration are not exposed."
+    },
+    {
+      "id": "geo-waterways",
+      "user_url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "current_url": "https://space4climate.gov.pk/waterways/",
+      "theme": "Waterways / Geo-Waterways",
+      "verified_content": "Multi-temporal river/channel migration, erosion/deposition, floodplain encroachment and flood-hazard case studies.",
+      "raw_field_series_obtained": false,
+      "limitation": "No gauge stage/discharge series, reach geometries or downloadable GIS layers were found in accessible page content."
+    },
+    {
+      "id": "coastal",
+      "user_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
+      "current_url": "https://space4climate.gov.pk/coastal-dynamics/",
+      "theme": "Coastal Dynamics",
+      "verified_content": "Satellite shoreline erosion/accretion, mangrove habitat, sea-level/subsidence, SST, chlorophyll-a and salinity monitoring.",
+      "raw_field_series_obtained": false,
+      "limitation": "Public multi-epoch highlights only; no tide-gauge series, water samples, transect measurements or shoreline vector exports obtained."
+    }
+  ],
+  "products": [
+    {
+      "id": "hunza_glacier_change_2013_2025",
+      "portal": "glacier",
+      "url": "https://space4climate.gov.pk/glacier-retreat-in-hunza-basin/",
+      "publication_date": "2026-06-29",
+      "period": "2013–2025",
+      "kind": "satellite_derived_glacier_inventory_and_change",
+      "sensors": [
+        "Landsat",
+        "Sentinel-2",
+        "PRSS",
+        "SPOT-6/7"
+      ],
+      "metrics": {
+        "basin_area_km2": 13535,
+        "glacier_count": 1556,
+        "total_glacier_area_km2": 3130.84,
+        "glacierized_area_percent": 23.1,
+        "hispar_glacier_area_km2": 389.11,
+        "retreat_area_km2": 2.82,
+        "surge_area_km2": 8.12,
+        "no_significant_area_change_km2": 3119.9
+      },
+      "named_glacier_changes": [
+        {
+          "name": "Khurdopin",
+          "change": "surge and retreat",
+          "terminus_displacement_m": [
+            239,
+            425
+          ]
+        },
+        {
+          "name": "Shisper",
+          "change": "surge advance",
+          "approx_m": 498
+        },
+        {
+          "name": "Passu",
+          "change": "retreat",
+          "approx_m": 815
+        },
+        {
+          "name": "Muchuhar",
+          "change": "significant surge advance"
+        }
+      ],
+      "limitations": [
+        "Satellite assessment, not GNSS field validation or in-situ mass-balance observations.",
+        "Hispar area is regional context; no field station or debris/ice measurements were provided.",
+        "Raw source rasters/vectors and glacier coordinate tables were not downloaded."
+      ]
+    },
+    {
+      "id": "glof_status_snapshots_2026",
+      "portal": "glacier",
+      "url": "https://space4climate.gov.pk/glof-monitoring-status-05-august-2026/",
+      "kind": "satellite_derived_glacial_lake_status",
+      "snapshots": [
+        {
+          "imagery_date": "2026-06-05",
+          "publication_date": "2026-06-08",
+          "reported_pdgl_locations": 130,
+          "unfrozen": 24,
+          "frozen": 106,
+          "unfrozen_percent": 18.46
+        },
+        {
+          "imagery_date": "2026-06-16",
+          "publication_date": "2026-07-02",
+          "reported_pdgl_locations": 131,
+          "unfrozen": 40,
+          "previous_unfrozen": 24
+        },
+        {
+          "imagery_date": "2026-08-05",
+          "publication_date": "2026-08-20",
+          "reported_pdgl_locations": 115,
+          "unfrozen": 105,
+          "previous_unfrozen": 40,
+          "per_lake_area_records_reported": 105
+        }
+      ],
+      "limitations": [
+        "Inventory denominator changes across bulletins (130, 131 and 115); do not treat as a consistent population trend until IDs and cloud/missing records are reconciled.",
+        "Per-lake area rows include IDs and image dates, but coordinates are not available in the readable text, so no spatial join is made.",
+        "Surface area is not water depth, volume, dam stability or discharge."
+      ]
+    },
+    {
+      "id": "kotli_sattian_forest_fire_2026_05",
+      "portal": "geoforestry",
+      "url": "https://space4climate.gov.pk/massive-forest-fire-event-in-kotli-sattian-punjab/",
+      "publication_date": "2026-06-02",
+      "image_dates": [
+        "2026-05-09",
+        "2026-05-29"
+      ],
+      "kind": "satellite_derived_burn_impact",
+      "metrics": {
+        "estimated_affected_cover_ha": 3326.4,
+        "reported_locations": 27
+      },
+      "limitations": [
+        "Satellite-derived impact estimate, not field plot inventory."
+      ]
+    },
+    {
+      "id": "central_ajk_forest_fire_2026_05",
+      "portal": "geoforestry",
+      "url": "https://space4climate.gov.pk/massive-forest-fire-event-across-central-azad-kashmir/",
+      "publication_date": "2026-06-04",
+      "image_dates": [
+        "2026-05-09",
+        "2026-05-29"
+      ],
+      "kind": "satellite_derived_burn_impact",
+      "metrics": {
+        "estimated_affected_cover_ha": 3176.7,
+        "reported_locations": 38
+      },
+      "limitations": [
+        "Satellite-derived impact estimate, not field plot inventory."
+      ]
+    },
+    {
+      "id": "forest_change_examples",
+      "portal": "geoforestry",
+      "url": "https://space4climate.gov.pk/forestry/",
+      "kind": "multi_epoch_satellite_change_examples",
+      "examples": [
+        {
+          "place": "Garhi Chandan, Peshawar",
+          "period": "2013–2025",
+          "reported_tree_increase_approx": 1725000
+        },
+        {
+          "place": "Bisala Village, Mansehra",
+          "period": "2001–2025",
+          "cover_ha_start": 8.515,
+          "cover_ha_end": 0.131,
+          "reported_loss_percent": 98.5
+        },
+        {
+          "place": "Karachi mangrove ecosystem",
+          "period": "2001–2025",
+          "cover_ha_start": 31.5,
+          "cover_ha_end": 10.5,
+          "reported_loss_percent": 66.7
+        },
+        {
+          "place": "Rahim Yar Khan riverine forest",
+          "period": "2010–2025",
+          "reported_patch_area_ha": 700
+        }
+      ],
+      "limitations": [
+        "Selected remote-sensing case summaries, not complete national field inventories or raw classification layers."
+      ]
+    },
+    {
+      "id": "indus_river_course_change_1990_2025",
+      "portal": "geo-waterways",
+      "url": "https://space4climate.gov.pk/waterways/",
+      "period": "1990–2025",
+      "kind": "satellite_derived_river_morphology",
+      "metrics": {
+        "lateral_migration_km_approx": 4.5,
+        "left_bank_erosion_ha_approx": 2000,
+        "opposite_bank_deposition_ha_approx": 1600
+      },
+      "limitations": [
+        "Summary estimate; no source polygons, cross-sections or gauge discharge series retrieved."
+      ]
+    },
+    {
+      "id": "coastal_change_highlights",
+      "portal": "coastal",
+      "url": "https://space4climate.gov.pk/highlights/",
+      "kind": "satellite_multi_epoch_coastal_change",
+      "examples": [
+        {
+          "place": "Sonmiani Bay, Balochistan",
+          "period": "since 1990",
+          "topic": "coastal erosion"
+        },
+        {
+          "place": "Arabian Sea coast",
+          "period": "2010–2025",
+          "topic": "shoreline erosion and accretion"
+        },
+        {
+          "place": "Indus Delta creek systems",
+          "period": "since 1990",
+          "topic": "coastal erosion"
+        }
+      ],
+      "limitations": [
+        "Study highlights only; no numeric transect rates or field/tide-gauge series in accessible text."
+      ]
+    },
+    {
+      "id": "smog_bulletin_2026_11_27",
+      "portal": "emis",
+      "url": "https://space4climate.gov.pk/smog-bulletin/",
+      "publication_date": "2026-11-27",
+      "kind": "satellite_derived_district_atmospheric_estimates",
+      "metrics": {
+        "districts_assessed": 41,
+        "punjab_viirs_active_fires": 85,
+        "transboundary_fires": 38,
+        "mean_aod_550nm": 0.49,
+        "mean_tropospheric_no2_umol_m2": 37,
+        "estimated_mean_pm25_ug_m3": 122,
+        "reported_pm25_rmse_ug_m3_approx": 35,
+        "mean_co_column_mmol_m2": 44.1
+      },
+      "calibration": "Hourly PM2.5 values from Punjab EPA reference-grade monitoring stations are cited as calibration/validation inputs.",
+      "limitations": [
+        "122 µg/m³ is a model estimate, not a station measurement; reported error is about 35 µg/m³.",
+        "Underlying EPA hourly values/station identifiers are not supplied in the bulletin.",
+        "AOD and tropospheric NO2 columns are not surface concentrations; this is not geological analog field validation."
+      ]
+    }
+  ],
+  "field_activity_documentation": {
+    "status": "published_activity_captions_only",
+    "source_url": "https://space4climate.gov.pk/glaciers/",
+    "activities": [
+      {
+        "activity": "Ice-core sample collection",
+        "team": "SUPARCO and Institute of Tibetan Plateau Research, Chinese Academy of Sciences",
+        "region": "Karakoram",
+        "evidence": "Captioned field photograph"
+      },
+      {
+        "activity": "Debris-cover field survey",
+        "sites": [
+          "Barpu Glacier",
+          "Hoper Glacier"
+        ],
+        "evidence": "Captioned field photographs"
+      },
+      {
+        "activity": "Ground-penetrating-radar ice-depth work",
+        "site": "Biafo Glacier",
+        "evidence": "Captioned GPR activity photograph"
+      },
+      {
+        "activity": "In-situ glacier data collection",
+        "site": "Biafo Glacier accumulation area",
+        "evidence": "Captioned field-team photograph"
+      }
+    ],
+    "raw_values_available": false,
+    "coordinates_available": false,
+    "measurement_utc_available": false,
+    "instrument_and_calibration_available": false,
+    "uncertainty_available": false,
+    "sample_ids_and_custody_available": false
+  },
+  "ingestion_decision": {
+    "source_registry_state": "reference_only",
+    "imported_as": "published satellite-derived summaries and documented field-activity references",
+    "field_ledger_changed": false,
+    "project_field_observations_added": 0,
+    "reason": "No complete geotagged, timestamped, calibrated raw observation records from the selected ANALOG-X field sites were available. Field photos/captions and modelled atmospheric estimates cannot be converted into project in-situ observations."
+  }
+}
