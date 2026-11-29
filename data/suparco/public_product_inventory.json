@@ -154,7 +154,130 @@
         "Inventory denominator changes across bulletins (130, 131 and 115); do not treat as a consistent population trend until IDs and cloud/missing records are reconciled.",
         "Per-lake area rows include IDs and image dates, but coordinates are not available in the readable text, so no spatial join is made.",
         "Surface area is not water depth, volume, dam stability or discharge."
-      ]
+      ],
+      "dated_lake_area_observations": {
+        "source_url": "https://space4climate.gov.pk/status-of-glacial-lakes-in-pakistan/",
+        "publication_date": "2026-05-11",
+        "imagery_observation_rows": [
+          {
+            "record_sequence": 1,
+            "district": "Astore",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-05-06",
+            "area_2026_km2": 0.08,
+            "max_area_2025_km2": 0.1,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 2,
+            "district": "Diamer",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-05-06",
+            "area_2026_km2": 0.11,
+            "max_area_2025_km2": 0.22,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 3,
+            "district": "Ghizer",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-04-29",
+            "area_2026_km2": 0.99,
+            "max_area_2025_km2": 1.34,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 4,
+            "district": "Ghizer",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-04-21",
+            "area_2026_km2": 0.33,
+            "max_area_2025_km2": 1.01,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 5,
+            "district": "Ghizer",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-04-21",
+            "area_2026_km2": 0.17,
+            "max_area_2025_km2": 0.22,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 6,
+            "district": "Gilgit",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-04-21",
+            "area_2026_km2": 0.03,
+            "max_area_2025_km2": 0.06,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 7,
+            "district": "Gilgit",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-05-06",
+            "area_2026_km2": 0.04,
+            "max_area_2025_km2": 0.05,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 8,
+            "district": "Kharmang",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-05-06",
+            "area_2026_km2": 0.14,
+            "max_area_2025_km2": 0.42,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 9,
+            "district": "Shigar",
+            "province": "Gilgit Baltistan",
+            "observation_date": "2026-05-06",
+            "area_2026_km2": 0.01,
+            "max_area_2025_km2": 0.01,
+            "status": "Max Extent"
+          },
+          {
+            "record_sequence": 10,
+            "district": "Chitral",
+            "province": "Khyber Pakhtunkhwa",
+            "observation_date": "2026-05-02",
+            "area_2026_km2": 0.21,
+            "max_area_2025_km2": 0.14,
+            "status": "Exceeded Max"
+          },
+          {
+            "record_sequence": 11,
+            "district": "Swat",
+            "province": "Khyber Pakhtunkhwa",
+            "observation_date": "2026-05-04",
+            "area_2026_km2": 0.31,
+            "max_area_2025_km2": 0.61,
+            "status": "Frozen / Cloudy"
+          },
+          {
+            "record_sequence": 12,
+            "district": "Upper Dir",
+            "province": "Khyber Pakhtunkhwa",
+            "observation_date": "2026-05-04",
+            "area_2026_km2": 0.05,
+            "max_area_2025_km2": 0.19,
+            "status": "Frozen / Cloudy"
+          }
+        ],
+        "measurement_type": "satellite-derived lake surface area interpreted from cloud-free optical imagery",
+        "not_field_observation": true,
+        "spatial_join_allowed": false,
+        "limitations": [
+          "Rows are transcribed from SUPARCO's public text table; the readable page does not expose per-record lake IDs or coordinates.",
+          "Observation date is the imagery date, not publication date.",
+          "Area comparison is not water depth, volume, hydrological discharge or lake-dam stability.",
+          "No field gauge, in-situ level logger or field survey values are represented."
+        ]
+      }
     },
     {
       "id": "kotli_sattian_forest_fire_2026_05",
