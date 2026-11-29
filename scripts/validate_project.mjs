@@ -192,6 +192,16 @@ assert.equal(niliHiRise.mola_64ppd_co_located_context.paired_elevation_compariso
 assert(niliHiRise.study_area.relationship_to_original_mola_aoi.includes("does not intersect"), "Local HiRISE study must remain separate from the original MOLA AOI");
 assert(sourceRegistry.sources.find((source) => source.id === "pds_geosciences_ode")?.artifacts?.includes("data/planetary/archive_discovery.json"), "ODE archive discovery artifact must be registered");
 assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUPARCO institutional links must remain reference-only");
+const suparcoInventory = JSON.parse(read("data/suparco/public_product_inventory.json"));
+assert.equal(suparcoInventory.portals.length, 5, "All five owner-supplied SUPARCO portals must be audited");
+assert.equal(suparcoInventory.products.length, 8, "SUPARCO published product summary inventory changed");
+assert(suparcoInventory.products.some((p) => p.id === "hunza_glacier_change_2013_2025"), "SUPARCO Hunza/Hispar glacier evidence is missing");
+assert(suparcoInventory.products.some((p) => p.id === "glof_status_snapshots_2026"), "SUPARCO glacial-lake status snapshots are missing");
+assert.equal(suparcoInventory.field_activity_documentation.raw_values_available, false, "Do not imply SUPARCO field activity photos are raw data");
+assert.equal(suparcoInventory.ingestion_decision.field_ledger_changed, false, "SUPARCO context must not fabricate project field observations");
+assert(read("suparco-evidence.html").includes("public_product_inventory.json"), "SUPARCO evidence workspace must load its provenance inventory");
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_space4climate_public_products" && source.state === "reference_only"), "SUPARCO public report summaries must remain reference-only until raw science files are processed");
+
 assert(["planned", "partially_processed", "processed"].includes(registryStates.get("copernicus_glo90_global")), "GLO-90 state must reflect actual global run progress");
 assert(["planned", "partially_processed", "processed", "unavailable"].includes(registryStates.get("io_lulc_global")), "Global land-cover evidence state must be explicit");
 assert(["planned", "partially_processed", "processed", "unavailable"].includes(registryStates.get("nasa_power_global")), "Global NASA POWER evidence state must be explicit");
