@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import random
 import re
 import statistics
 import sys
@@ -226,6 +227,147 @@ def summarize(values: list[float], unit: str, description: str) -> dict:
     }
 
 
+def spatial_block_bootstrap(
+    blocks: dict[tuple[int, int], dict],
+    *,
+    block_size_km: float = 5.0,
+    resamples: int = 1000,
+    seed: int = 20261129,
+) -> dict:
+    """Estimate finite-AOI spatial representativeness with a deterministic block bootstrap.
+
+    Whole 5 km spatial blocks are sampled with replacement. The intervals describe
+    variation due to the finite spatial sample in this AOI; they do not estimate
+    Diviner thermal-model parameter uncertainty or instrument measurement error.
+    """
+    ordered_blocks = [blocks[key] for key in sorted(blocks)]
+    if len(ordered_blocks) < 5:
+        return {
+            "status": "insufficient_spatial_blocks",
+            "spatial_block_count": len(ordered_blocks),
+            "block_size_km": float(block_size_km),
+            "resamples": 0,
+            "seed": int(seed),
+            "limitations": [
+                "At least five occupied spatial blocks are required for this exploratory block bootstrap.",
+                "No thermal-model parameter uncertainty or measurement covariance is estimated.",
+            ],
+        }
+    if block_size_km <= 0 or resamples < 100:
+        raise ValueError("Block size must be positive and bootstrap resamples must be at least 100")
+
+    rng = random.Random(seed)
+
+    def collect(sampled_blocks: list[dict]) -> dict:
+        avg_values = [value for block in sampled_blocks for value in block["temp_avg_K"]]
+        max_values = [value for block in sampled_blocks for value in block["temp_max_K"]]
+        depth_values = [value for block in sampled_blocks for value in block["valid_ice_depth_m"]]
+        category_totals = {
+            key: sum(int(block["ice_depth_categories"].get(key, 0)) for block in sampled_blocks)
+            for key in ("valid", "censored", "invalid", "unexpected_above_threshold", "surface_stable")
+        }
+        triangles = sum(int(block["triangle_count"]) for block in sampled_blocks)
+        return {
+            "temp_avg_mean": statistics.fmean(avg_values) if avg_values else None,
+            "temp_avg_median": statistics.median(avg_values) if avg_values else None,
+            "temp_max_mean": statistics.fmean(max_values) if max_values else None,
+            "temp_max_median": statistics.median(max_values) if max_values else None,
+            "ice_depth_median": statistics.median(depth_values) if depth_values else None,
+            "ice_depth_p90": percentile(depth_values, 0.90),
+            "category_pct": {
+                key: (value / triangles * 100.0) if triangles else None
+                for key, value in category_totals.items()
+            },
+        }
+
+    point = collect(ordered_blocks)
+    sampled: dict[str, list[float]] = {
+        key: [] for key in (
+            "temp_avg_mean", "temp_avg_median", "temp_max_mean", "temp_max_median",
+            "ice_depth_median", "ice_depth_p90",
+        )
+    }
+    category_samples: dict[str, list[float]] = {
+        key: [] for key in (
+            "valid", "censored", "invalid", "unexpected_above_threshold", "surface_stable"
+        )
+    }
+    block_count = len(ordered_blocks)
+    for _ in range(resamples):
+        draw = [rng.choice(ordered_blocks) for _ in range(block_count)]
+        estimate = collect(draw)
+        for key in sampled:
+            value = estimate[key]
+            if value is not None and math.isfinite(value):
+                sampled[key].append(float(value))
+        for key in category_samples:
+            value = estimate["category_pct"][key]
+            if value is not None and math.isfinite(value):
+                category_samples[key].append(float(value))
+
+    def interval(values: list[float]) -> dict:
+        if not values:
+            return {"lower_2_5": None, "upper_97_5": None, "successful_resamples": 0}
+        return {
+            "lower_2_5": round(float(percentile(values, 0.025)), 6),
+            "upper_97_5": round(float(percentile(values, 0.975)), 6),
+            "successful_resamples": len(values),
+        }
+
+    def stat(point_key: str) -> dict:
+        return {
+            "point_estimate": round(float(point[point_key]), 6) if point[point_key] is not None else None,
+            "spatial_block_bootstrap_95pct_interval": interval(sampled[point_key]),
+        }
+
+    return {
+        "status": "computed_spatial_representativeness_only",
+        "method": (
+            "Deterministic nonparametric bootstrap of occupied 5 km × 5 km blocks "
+            "in the local azimuthal-equidistant AOI coordinate system; sample the same "
+            "number of blocks with replacement and retain all triangle observations "
+            "inside each selected block."
+        ),
+        "spatial_block_size_km": float(block_size_km),
+        "spatial_block_count": block_count,
+        "aoi_triangle_count": int(point["category_pct"] and sum(
+            int(block["triangle_count"]) for block in ordered_blocks
+        )),
+        "bootstrap_resamples_requested": int(resamples),
+        "random_seed": int(seed),
+        "temperature_statistics_K": {
+            "annual_average_at_2cm_mean": stat("temp_avg_mean"),
+            "annual_average_at_2cm_median": stat("temp_avg_median"),
+            "annual_maximum_surface_mean": stat("temp_max_mean"),
+            "annual_maximum_surface_median": stat("temp_max_median"),
+        },
+        "valid_ice_depth_statistics_m": {
+            "median": stat("ice_depth_median"),
+            "p90": stat("ice_depth_p90"),
+        },
+        "ice_depth_category_fraction_of_aoi_pct": {
+            key: {
+                "point_estimate": round(float(point["category_pct"][key]), 6)
+                if point["category_pct"][key] is not None else None,
+                "spatial_block_bootstrap_95pct_interval": interval(values),
+            }
+            for key, values in category_samples.items()
+        },
+        "interpretation": (
+            "Intervals describe finite-AOI spatial representativeness under the chosen "
+            "5 km block size and block resampling scheme. They are not thermal-model "
+            "parameter uncertainty, sensor measurement error, resource confidence bounds, "
+            "future illumination uncertainty or independent in-situ validation."
+        ),
+        "limitations": [
+            "Results depend on the selected 5 km block size and the analyst-defined 29.6 km AOI.",
+            "Only occupied blocks are resampled; this does not extrapolate to unsampled terrain outside the AOI.",
+            "The first-year Diviner PRP product is itself model-derived; model parameter and fit uncertainty are not included.",
+            "Censored -999 and invalid depth classes remain separate; censored values are not assigned a numeric depth.",
+        ],
+    }
+
+
 def select_source_table(session: requests.Session) -> tuple[str, int | None]:
     failures = []
     for url in TAB_CANDIDATES:
@@ -268,6 +410,8 @@ def process_table(session: requests.Session, url: str, expected_bytes: int | Non
     min_x = min_y = float("inf")
     max_x = max_y = float("-inf")
     header_fields = None
+    block_size_km = 5.0
+    spatial_blocks: dict[tuple[int, int], dict] = {}
 
     def decoded_lines() -> Iterable[str]:
         for raw in response.iter_lines(chunk_size=1024 * 1024, decode_unicode=False):
@@ -297,24 +441,46 @@ def process_table(session: requests.Session, url: str, expected_bytes: int | Non
         min_x, max_x = min(min_x, east), max(max_x, east)
         min_y, max_y = min(min_y, north), max(max_y, north)
 
+        block_x = min(int(math.floor((east + half) / block_size_km)), int(math.ceil(AOI_SIDE_KM / block_size_km)) - 1)
+        block_y = min(int(math.floor((north + half) / block_size_km)), int(math.ceil(AOI_SIDE_KM / block_size_km)) - 1)
+        block = spatial_blocks.setdefault((block_x, block_y), {
+            "triangle_count": 0,
+            "temp_avg_K": [],
+            "temp_max_K": [],
+            "valid_ice_depth_m": [],
+            "ice_depth_categories": {
+                "valid": 0, "censored": 0, "invalid": 0,
+                "unexpected_above_threshold": 0, "surface_stable": 0,
+            },
+        })
+        block["triangle_count"] += 1
+
         avg = parse_number(values, "temp_avg")
         maximum = parse_number(values, "temp_max")
         depth = parse_number(values, "ice_depth")
         if avg is not None and avg > 0:
             temp_avg.append(avg)
+            block["temp_avg_K"].append(avg)
         if maximum is not None and maximum > 0:
             temp_max.append(maximum)
+            block["temp_max_K"].append(maximum)
         depth_class = classify_ice_depth(depth)
         if depth_class == "valid":
             ice_depth.append(depth)
+            block["valid_ice_depth_m"].append(depth)
+            block["ice_depth_categories"]["valid"] += 1
             if math.isclose(depth, 0.0, rel_tol=0.0, abs_tol=1e-9):
                 surface_stable += 1
+                block["ice_depth_categories"]["surface_stable"] += 1
         elif depth_class == "censored_beyond_2_8738m":
             censored_ice += 1
+            block["ice_depth_categories"]["censored"] += 1
         elif depth_class == "unexpected_above_threshold":
             unexpected_ice += 1
+            block["ice_depth_categories"]["unexpected_above_threshold"] += 1
         else:
             invalid_ice += 1
+            block["ice_depth_categories"]["invalid"] += 1
 
         if all_rows % 500_000 == 0:
             print(
@@ -330,6 +496,12 @@ def process_table(session: requests.Session, url: str, expected_bytes: int | Non
         raise RuntimeError("No usable Diviner records found in the Shackleton Rim AOI")
 
     valid_ice = len(ice_depth)
+    spatial_bootstrap = spatial_block_bootstrap(
+        spatial_blocks,
+        block_size_km=block_size_km,
+        resamples=1000,
+        seed=20261129,
+    )
     return {
         "table_url": url,
         "table_content_length_bytes": int(actual_length) if actual_length and actual_length.isdigit() else expected_bytes,
@@ -355,6 +527,7 @@ def process_table(session: requests.Session, url: str, expected_bytes: int | Non
             [x - 273.15 for x in temp_max], "°C",
             "Converted from the PDS annual maximum surface temperature field in kelvin.",
         ),
+        "spatial_block_bootstrap": spatial_bootstrap,
         "ice_depth_model": {
             **summarize(
                 ice_depth, "m", label["fields"]["ice_depth"]["description"]
