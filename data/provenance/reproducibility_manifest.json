@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:57:41+00:00",
-  "repository_commit_before_manifest_commit": "15b4c2e491b8859e01a6e1d9bc2a9809806be693",
+  "generated_at_utc": "2026-11-29T17:59:50+00:00",
+  "repository_commit_before_manifest_commit": "6eeab3da0a59fa62cd5731ac5ce89471691fe261",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 305,
-  "source_registry_sha256": "b9d12889eb3434babe038318a1df8e4632abf3d972a4accb71cde27568fc28b8",
+  "file_count": 311,
+  "source_registry_sha256": "49a3807e1e91a30c81bab969ac90dac015f025935cab8f2a557b67290a4ba7fe",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -522,6 +522,28 @@
         "The publicly accessible summary does not expose plot/sample values, plot IDs, GNSS coordinates, species/biomass observations, lab records, sampling protocol or uncertainty.",
         "The stated model accuracy greater than 80% is an institutional report statement and has not been independently reproduced.",
         "No source field values were imported into ANALOG-X's field-validation ledger."
+      ]
+    },
+    {
+      "id": "suparco_geoforestry_portal_stats",
+      "state": "partially_processed",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "name": "SUPARCO GeoForestry national statistics and district forest-cover rankings",
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
+        "data/suparco/api_responses/geoforestry_top_districts_2025.json",
+        "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
+        "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
+        "data/suparco/api_ingest_report.json"
+      ],
+      "limitations": [
+        "National 2019/2025 forest-cover totals and top-10 district ranking were retrieved from public GeoForestry JSON endpoints on 29 November 2026.",
+        "Summary statistics do not contain the underlying plot/sample records, classification algorithm version, training/validation split, error matrix or uncertainty.",
+        "One z0 vector tile and one 256x256 raster tile were sampled only; neither is a complete vector/raster dataset.",
+        "Do not treat modelled/mapped forest-cover outputs as direct field observations or as evidence of geology-site or rover terrain suitability.",
+        "The separate SUPARCO forestry field-sampling methodology reference describes actual sampling but raw plot values remain unavailable."
       ]
     }
   ],
@@ -1116,14 +1138,14 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 36150,
-      "sha256": "b9d12889eb3434babe038318a1df8e4632abf3d972a4accb71cde27568fc28b8",
+      "size_bytes": 38114,
+      "sha256": "49a3807e1e91a30c81bab969ac90dac015f025935cab8f2a557b67290a4ba7fe",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_ingest_report.json",
-      "size_bytes": 92434,
-      "sha256": "71385fadec464afd2c96bdbf4ccfc4a140671a5fe843884e515bc2f4b61635ab",
+      "size_bytes": 96956,
+      "sha256": "dd06c5c0da5bd4e82435b8f31e50eb553b9856f040c1626b5f3d8ed80c9c0785",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1135,7 +1157,7 @@
     {
       "path": "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
       "size_bytes": 1094627,
-      "sha256": "e5527f05b58862509e6f9c99a1dc2b90f5ffa25e1cb07a91e7edceebb4bfaebc",
+      "sha256": "1d375dd512d3ad52005fca8dbd34322d7953f88466976bcc49579191e2ce91fc",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1165,13 +1187,13 @@
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson",
       "size_bytes": 1800,
-      "sha256": "db58331331fde8fa6b259de1425b4a0a16ad19ae584aae8e55d67ccfb9d68c14",
+      "sha256": "96527346e4bcea902e8148b1afd607d63fe720fe9bdaf9916bb704daa635e161",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson",
       "size_bytes": 36573,
-      "sha256": "3c4ada8e254997346906e14142576c7224c5fee795f28d660fad4481dbd7d219",
+      "sha256": "06bb0d691704d0cf98977891d12f619514fc03dc2aaa74c20e8fd6ae46b46954",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1181,15 +1203,33 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/geoforestry_district_boundaries_chagai.json",
+      "size_bytes": 85366,
+      "sha256": "5855757dd3182822978c08ab59386c469c8a8650ff6db8425c461091d65a56ca",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json",
+      "size_bytes": 69517,
+      "sha256": "467c481805457074d62270b5b379e68299b13e219698a39bb71b0033671a85ff",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
       "size_bytes": 12896,
       "sha256": "971b8aac6467ac22b2fd867bde4bfc5767e6d9a5f5fec5899753faaf9eb669a1",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
+      "size_bytes": 586,
+      "sha256": "d7727793815eb697ac73af9a0463d7cf0784d648ebed19015bfe052652319570",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
       "size_bytes": 762,
-      "sha256": "c67348c70906a56870741978f2c7d5cdf3a66d62b8c5aa73afad91743a25ff3c",
+      "sha256": "dc698db83a3268e3afcc67c2b3a335a95baeca0bd38a4218d442f20110759a36",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1199,9 +1239,27 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
+      "size_bytes": 1556,
+      "sha256": "fec270ddca587f8960291e42b4149fd5fae73e3e79438c7062b0d6146febac0b",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/geoforestry_top_districts_2025.json",
       "size_bytes": 1120,
-      "sha256": "ebba9c54fdc34191ee83373b4597f98a444cb29053a8ca3089c483568b082e44",
+      "sha256": "f554a9f83fe07b1e89efc5988b5f13cc2bf6a704628fa091838737c0cd375ab7",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
+      "size_bytes": 1081,
+      "sha256": "fd4081ec0decbaa01e3cac38c26b7a8c1d8ceddd6ab47a9cd90838abab24f101",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
+      "size_bytes": 1032,
+      "sha256": "c2bbad0e9bb88e8a1eac9509dc5b0506aeb99bf61e74c513a47c87ce63d07a5b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1224,8 +1282,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 34428,
-      "sha256": "212de033e79f676827d9462b247d0bd4f28ce9720f398e744cddcf9218e08b63",
+      "size_bytes": 42315,
+      "sha256": "52ee0daa6b03d37d79dee5373af7e4ef734f7340352cbbe8364725b3c4d081e2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
