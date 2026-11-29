@@ -27,8 +27,8 @@
 <section class="panel"><h2>01 · Global discovery release</h2><p class="sub">Completeness of the enumerated terrain inventory is not evidence of analog accuracy.</p><div id="globalStatus" class="loading">Loading committed validation report…</div><div class="kpis" id="globalKpis"></div><div class="readout">“Ranking ready” means schema, deterministic ordering and rank-integrity checks pass. It does not mean the top-ranked windows have been independently confirmed as useful planetary analogs.</div></section>
 <section class="panel"><h2>02 · Independent review gate</h2><p class="sub">Anonymized terrain-morphology cases are prepared for qualified external assessment.</p><div id="reviewStatus" class="loading">Loading review packet…</div><div class="kpis" id="reviewKpis"></div><div class="actions"><a class="action primary" href="./independent-review.html">Open reviewer desk ↗</a><a class="action" href="./data/validation/independent_analog_review_packet.json">Download blind packet</a><a class="action" href="./docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md">Review protocol</a></div><div class="readout">The repository currently contains no returned expert labels. Do not report an AUC, accuracy or independent endorsement until valid responses are imported and evaluated.</div></section>
 <section class="panel wide"><h2>03 · Terrain evidence explorer</h2><p class="sub">Inspect the existing Earth and planetary terrain evidence at its actual spatial support. Numbers are descriptors, not safety thresholds.</p><label for="terrainSelect" class="sub">Select a study profile</label><select class="select" id="terrainSelect">
-<option value="chagai_small_playas">Chagai small salt playas · Pakistan</option><option value="hamun_i_mashkel">Hamun-i-Mashkel · Pakistan</option><option value="koh_i_sultan">Koh-i-Sultan · Pakistan</option><option value="hispar_glacier">Hispar Glacier · Pakistan</option><option value="shackleton5m">Shackleton Rim / Site04 · Moon · 5 m product</option><option value="nili_patera">Nili Patera · Mars · MOLA</option>
-</select><div id="terrainMetrics" class="metric-grid"><div class="loading">Loading terrain products…</div></div><div id="terrainContext" class="readout">Terrain interpretation will appear here.</div><div class="actions"><a class="action" href="./data/terrain/terrain_comparison.json">Earth / Mars terrain metrics</a><a class="action" href="./data/moon/shackleton_rim_lola.json">Shackleton 5 m terrain metrics</a><a class="action" href="./data/moon/lola_5m_reproducibility.json">5 m source hashes & method</a><a class="action" href="./data/moon/lola_access_diagnostic.json">Independent raster verification</a><a class="action" href="./docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md">Lunar operations evidence plan</a></div></section>
+<option value="chagai_small_playas">Chagai small salt playas · Pakistan</option><option value="hamun_i_mashkel">Hamun-i-Mashkel · Pakistan</option><option value="koh_i_sultan">Koh-i-Sultan · Pakistan</option><option value="hispar_glacier">Hispar Glacier · Pakistan</option><option value="shackleton5m">Shackleton Rim / Site04 · Moon · 5 m product</option><option value="nili_patera">Nili Patera core window · Mars · MOLA</option><option value="nili_patera_hirise">Nili Patera moving dunes · Mars · HiRISE + MOLA</option>
+</select><div id="terrainMetrics" class="metric-grid"><div class="loading">Loading terrain products…</div></div><div id="terrainContext" class="readout">Terrain interpretation will appear here.</div><div class="actions"><a class="action" href="./data/terrain/terrain_comparison.json">Earth / Mars terrain metrics</a><a class="action" href="./data/mars/nili_patera_hirise_local.json">HiRISE + local MOLA paired terrain report</a><a class="action" href="./data/moon/shackleton_rim_lola.json">Shackleton 5 m terrain metrics</a><a class="action" href="./data/moon/lola_5m_reproducibility.json">5 m source hashes & method</a><a class="action" href="./data/moon/lola_access_diagnostic.json">Independent raster verification</a><a class="action" href="./docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md">Lunar operations evidence plan</a></div></section>
 <section class="panel wide"><h2>04 · Lunar polar environmental evidence</h2><p class="sub">Full NASA PGDA mapped-PSR geometry is now intersected with the Shackleton window; historical LROC WAC and Diviner PRP layers provide separate context. None is a mission-date forecast or operational clearance.</p><div id="lunarPolarStatus" class="loading">Loading lunar polar evidence…</div><div id="lunarPolarMetrics" class="metric-grid"></div><div id="lunarPolarCaveats" class="readout">Historical products and their limits will appear here.</div><div class="actions"><a class="action" href="./data/moon/shackleton_polar_evidence.json">Open lunar polar evidence record</a><a class="action" href="./data/moon/diviner_prp_diagnostic/report.json">Diviner processing and QA report</a><a class="action" href="./data/moon/shackleton_diviner_qa.json">Diviner censoring / accounting QA</a><a class="action" href="https://github.com/usmanmughal96/analog-x/actions/workflows/model-shackleton-mission-illumination.yml">Run mission-window illumination model ↗</a><a class="action" href="./data/moon/lola_psr_site_overlap.json">PGDA LOLA PSR vector / AOI result</a><a class="action" href="./docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md">Lunar operations evidence plan</a></div></section>
 <section class="panel"><h2>05 · Pakistan field experiment gate</h2><p class="sub">The campaign is planned, not deployed. This panel makes the prerequisites visible.</p><div id="fieldStatus" class="loading">Loading campaign and observation ledger…</div><div class="gates" id="fieldGates"></div><h3 style="font-size:11px;margin:15px 0 6px">Proposed station designs · not scheduled field visits</h3><div id="fieldPlans" class="siteplans"></div><div class="actions"><a class="action primary" href="./field-validation.html">Open field capture kit ↗</a><a class="action" href="./docs/PAKISTAN_FIELD_CAMPAIGN_EXECUTION_PLAN.md">Campaign execution plan</a></div><div class="readout">Hispar remains a specialist glacier operation. Koh-i-Sultan requires qualified geological leadership. No field visit should proceed until local access, security, weather and site-specific safety approvals are current.</div></section>
 <section class="panel"><h2>06 · Rover / mission-suitability gate</h2><p class="sub">The repository can screen regional terrain and document missing evidence. It cannot certify safe traverse, landing or base suitability.</p><div class="gates">
@@ -51,7 +51,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error(path+": HTTP "+r.status);return r.json();}
 function metric(label,value){return '<div class="metric"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';}
 function gate(n,title,detail){return '<div class="gate"><span class="n">'+n+'</span><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div></div>';}
-let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={};
+let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={};
 function renderTerrain(){
  const id=$("terrainSelect").value;let m={},scale="",name="",context="";
  if(id==="shackleton5m"){
@@ -65,7 +65,30 @@ function renderTerrain(){
    context += sourceVerified ? " Raw-source verification passed: all five original GeoTIFFs were SHA-256 checked, locally read, aligned on the same 5 m grid and independently recomputed. DEM-derived slope cross-check correlation: "+(Number.isFinite(slopeCorrelation)?slopeCorrelation.toFixed(6):"not available")+". " : " Raw-source verification is not currently confirmed. ";
  }else{
    const p=terrainData.earth_sites?.[id];
-   if(id==="nili_patera"){
+   if(id==="nili_patera_hirise"){
+     const local=marsHiriseData.hirise_dtm||{};
+     const coarse=local.coarse_analysis||{};
+     const slope=coarse.slope_deg||{};
+     const relief=coarse.local_relief_3x3||{};
+     const mola=marsHiriseData.mola_64ppd_co_located_context||{};
+     const molaProduct=mola.mola_product||{};
+     const comparison=mola.paired_elevation_comparison||{};
+     name="Nili Patera moving-dune field / HiRISE DTM + local MOLA 64 ppd";
+     m={
+       "HiRISE native scale":fmt(local.native_raster?.native_pixel_scale_m?.[0])+" m/pixel",
+       "Terrain analysis support":fmt(coarse.pixel_size_m?.[0])+" × "+fmt(coarse.pixel_size_m?.[1])+" m",
+       "Valid DTM coverage":pct(coarse.valid_coverage_pct),
+       "Slope median":fmt(slope.median)+"°",
+       "Slope P90 / P95":fmt(slope.p90)+"° / "+fmt(slope.p95)+"°",
+       "P90 local relief (~30 m)":fmt(relief.p90_m)+" m",
+       "Local MOLA observed cells":fmt(molaProduct.observed_count_cells)+" / "+fmt((molaProduct.grid_window?.rows||0)*(molaProduct.grid_window?.columns||0)),
+       "Paired MOLA / HiRISE cells":fmt(comparison.paired_cell_count),
+       "DTM − MOLA bias / MAE":fmt(comparison.bias_dtm_minus_mola_m)+" / "+fmt(comparison.mae_m)+" m",
+       "Paired elevation RMSE":fmt(comparison.rmse_m)+" m"
+     };
+     scale="Separate local dune-field footprint; native DTM ~1.01 m/pixel, terrain descriptors resampled to ~10 m, MOLA comparison at 64 ppd (~0.926 km at the equator).";
+     context="This local nested study is not the original Nili Patera MOLA comparison AOI: the HiRISE footprint lies east of its boundary. The DTM has "+pct(molaProduct.observed_count_coverage_pct)+" observed MOLA-cell coverage and "+fmt(comparison.paired_cell_count)+" paired observed MOLA cells. The elevation bias/MAE/RMSE are descriptive cross-product differences, not independent vertical validation; vertical reference, registration, spatial support, observation geometry and moving-dune epoch differences remain unresolved. Slope/relief are not rover hazards or mobility evidence.";
+   }else if(id==="nili_patera"){
      const p=terrainData.planetary_target;
      name=p?.name||"Nili Patera / Mars";const x=p?.terrain_metrics||{};
      m={"Analysis pixel scale":"~925 m","Slope P90":fmt(x.slope_deg?.p90)+"°","Slope >20°":pct(x.slope_fraction?.over_20_deg_percent),"P90 local relief":fmt(x["3x3_local_relief_m"]?.p90)+" m","Observed-cell coverage":pct(x.coverage?.valid_percent),"Complete 3×3 neighborhoods":fmt(x.complete_3x3_neighbourhood_count),"Valid cells":fmt(x.valid_cell_count)+" / "+fmt(x.coverage?.total_cells)};
@@ -158,11 +181,11 @@ function render(){
 }
 async function init(){
  try{
-  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData]=await Promise.all([
+  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData]=await Promise.all([
    json("./data/terrain/terrain_comparison.json"),json("./data/validation/quantitative_validation.json"),
    json("./data/field_validation/observations.json"),json("./data/field_validation/campaign_plan.json"),
    json("./data/validation/independent_analog_review_packet.json"),json("./data/transferability/transferability.json"),
-   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json")
+   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json")
   ]);
   render();renderTerrain();renderLunarPolar();
  }catch(e){$("globalStatus").innerHTML='<span class="error">Could not load a committed evidence file: '+esc(e.message)+'. Connect once or open the repository source.</span>';console.error(e);}
