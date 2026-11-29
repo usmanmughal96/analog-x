@@ -1,0 +1,57 @@
+name: Build blinded ATFA external-review packet
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/transferability/transferability.json"
+      - "scripts/build_atfa_external_review_packet.py"
+      - "tests/test_atfa_external_review_packet.py"
+      - ".github/workflows/build-atfa-external-review-packet.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-atfa-review-packet
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current science dossier
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile builder and run blinding tests
+        run: |
+          python -m py_compile scripts/build_atfa_external_review_packet.py
+          python -m unittest tests.test_atfa_external_review_packet
+      - name: Build packet from committed transferability dossiers
+        run: python scripts/build_atfa_external_review_packet.py
+      - name: Validate review packet scope and withheld labels
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          dossier=json.loads(Path("data/transferability/transferability.json").read_text())
+          packet=json.loads(Path("data/validation/atfa_external_review_packet.json").read_text())
+          assert packet["status"] == "awaiting_external_domain_review"
+          assert packet["site_count"] == dossier["site_count"] >= 10
+          assert packet["experiment_track_count"] == 9
+          assert packet["case_count"] == sum(len(site["tests"]) for site in dossier["sites"])
+          assert packet["review_summary"]["reviews_received"] == 0
+          assert packet["review_summary"]["cases_with_external_decision"] == 0
+          assert packet["blinding"]["project_assigned_transferability_classes_withheld"] is True
+          assert packet["blinding"]["project_candidate_scores_and_global_ranks_withheld"] is True
+          print(f"Blinded ATFA packet verified: {packet['case_count']} cases / {packet['site_count']} environments / 9 tracks.")
+          PY
+      - name: Commit only the blinded reviewer packet
+        run: bash scripts/commit_generated_data.sh "Build blinded ATFA external-review packet" data/validation/atfa_external_review_packet.json
