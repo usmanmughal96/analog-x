@@ -240,6 +240,52 @@ def compute_metrics(reference: np.ndarray, comparison: np.ndarray) -> dict[str, 
     }
 
 
+def mola_count_threshold_sensitivity(
+    mola_elevation: np.ndarray,
+    dtm_elevation: np.ndarray,
+    observation_counts: np.ndarray,
+    paired_valid: np.ndarray,
+    thresholds: tuple[int, ...] = (1, 2, 3, 5, 10),
+) -> dict[str, Any]:
+    """Check how paired elevation differences change as MOLA count support rises."""
+    valid_counts = observation_counts[paired_valid].astype(np.int64)
+    if valid_counts.size:
+        unique, frequencies = np.unique(valid_counts, return_counts=True)
+        histogram = {str(int(count)): int(freq) for count, freq in zip(unique, frequencies)}
+        count_summary = {
+            "minimum": int(np.min(valid_counts)),
+            "median": float(np.median(valid_counts)),
+            "maximum": int(np.max(valid_counts)),
+        }
+    else:
+        histogram = {}
+        count_summary = {"minimum": None, "median": None, "maximum": None}
+
+    trials = []
+    for threshold in thresholds:
+        if threshold < 1:
+            raise ValueError("MOLA count thresholds must be positive integers")
+        selected = paired_valid & (observation_counts >= threshold)
+        result = compute_metrics(
+            np.where(selected, mola_elevation, np.nan),
+            np.where(selected, dtm_elevation, np.nan),
+        )
+        trials.append({
+            "minimum_mola_observation_count": int(threshold),
+            **result,
+        })
+    return {
+        "paired_mola_observation_count_distribution": histogram,
+        "paired_mola_observation_count_summary": count_summary,
+        "threshold_trials": trials,
+        "interpretation": (
+            "This is a support-sensitivity diagnostic, not a correction for MOLA sampling "
+            "bias or a measurement-uncertainty model. Thresholding changes the spatial "
+            "sample and can reduce coverage substantially."
+        ),
+    }
+
+
 def summarize_hirise_local(dtm_path: Path) -> tuple[dict[str, Any], np.ndarray, Affine, Any, tuple[float, float, float, float]]:
     with rasterio.open(dtm_path) as ds:
         if ds.count != 1 or ds.width != DTM_EXPECTED_COLS or ds.height != DTM_EXPECTED_ROWS:
@@ -412,6 +458,9 @@ def compare_with_mola(
         np.where(paired, mola_z, np.nan),
         np.where(paired, dst, np.nan),
     )
+    count_sensitivity = mola_count_threshold_sensitivity(
+        mola_z, dst, raw_count, paired
+    )
 
     return {
         "mola_product": {
@@ -444,6 +493,7 @@ def compare_with_mola(
             "topography_offset": topography_info["offset"],
         },
         "paired_elevation_comparison": metric,
+        "mola_observation_count_sensitivity": count_sensitivity,
         "paired_cell_table": [
             {
                 "row": int(row_start + row),
