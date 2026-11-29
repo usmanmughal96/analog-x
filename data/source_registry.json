@@ -50,7 +50,7 @@
         "Global terrain shortlist is coarser than local GLO-30 studies.",
         "DSM is not bare-earth and does not measure geology or operational suitability."
       ],
-      "coverage_pct_processed_tiles": 100.0
+      "coverage_pct_processed_tiles": 100
     },
     {
       "id": "nasa_power",
@@ -302,7 +302,7 @@
         "T2M is 2m air temperature, not surface/rock temperature; precipitation is not evidence of water/ice resources.",
         "Wind and solar values describe terrestrial atmosphere/surface context and do not reproduce Moon/Mars environment physics."
       ],
-      "coverage_pct_processed_candidates": 100.0,
+      "coverage_pct_processed_candidates": 100,
       "candidate_coordinates_processed": 200
     },
     {
@@ -328,25 +328,29 @@
       ],
       "candidate_points_attempted": 200,
       "candidate_points_with_features": 200,
-      "query_success_coverage_percent": 100.0
+      "query_success_coverage_percent": 100
     },
     {
       "id": "lroc_psr_atlas",
       "name": "LROC Permanently Shadowed Regions Atlas",
       "provider": "NASA LRO Camera / Arizona State University LROC Science Operations Center",
-      "state": "reference_only",
-      "data_type": "PSR atlas catalogue, map records and associated image evidence",
-      "resolution": "Atlas records report product-specific pixel-scale range, coverage percentage and data-quality metadata; varies by region",
-      "coverage": "Lunar polar regions; use the specific PSR record/map intersecting each project AOI",
+      "state": "processed",
+      "data_type": "LROC South Pole PSR Mosaic companion shapefile, transformed and compared against NASA PGDA LOLA PSR polygons; includes linked Atlas feature metadata",
+      "resolution": "Companion shapefile derived from LOLA polar-DTM horizon analysis (60 m/pixel at 82°S–90°S; 120 m/pixel at 81°S–82°S); polygons >5 km². Atlas feature records carry individual pixel-scale, coverage and quality metadata.",
+      "coverage": "80°S–90°S companion digitization of mapped South Pole PSRs; Shackleton 29.6 km AOI polygon cross-check completed.",
       "artifacts": [
-        "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
+        "data/moon/lroc_psr_mosaic_site_overlap.json",
+        "data/moon/lola_psr_site_overlap.json"
       ],
-      "url": "https://lroc.im-ldi.com/atlases/psr",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_POLE_PSR_SOUTH",
       "limitations": [
-        "The atlas is the authoritative PSR reference layer to consult; ANALOG-X has not yet ingested a verified vector/polygon geometry for the current Shackleton AOI.",
-        "A 5% WAC illumination-frequency threshold is not a substitute for an atlas PSR delineation.",
-        "Every used record must retain atlas ID, coverage, pixel-scale range, data quality and coordinate reference."
-      ]
+        "Companion shapefile is a digitization from LROC South Pole PSR mosaic images and includes mapped PSRs larger than 5 km²; it is distinct from the full PGDA 506,349-feature vector inventory.",
+        "The source page reports horizon support from polar DTMs at 60 m/pixel for 82°S–90°S and 120 m/pixel for 81°S–82°S; this is not a 10 m or 20 m native PSR boundary product.",
+        "LROC/PGDA union IoU 0.954261 is cross-product consistency only. Both products rely on LOLA/horizon information; they are not independent sensor ground truth.",
+        "The LROC Atlas record SP_896450_1282030 has centroid inside the project AOI, but a centroid is not a PSR polygon boundary; catalogue Data Quality code 1 is retained without interpretation pending its legend.",
+        "Neither shapefile nor Atlas metadata detects water ice or establishes resource abundance/accessibility, future illumination or rover safety."
+      ],
+      "atlas_url": "https://lroc.im-ldi.com/atlases/psr"
     },
     {
       "id": "nasa_spice_mission_illumination",
