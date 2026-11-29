@@ -2,6 +2,8 @@
 """Safely sample read-only public SUPARCO geospatial APIs and record their schemas."""
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 from collections import Counter
@@ -69,6 +71,55 @@ def summarize_json(payload) -> dict:
             if isinstance(payload.get(key), (int, float)):
                 summary["reported_" + key] = payload[key]
     return summary
+
+
+def summarize_atmospheric_features(features: list[dict]) -> dict:
+    dates = sorted({str((f.get("properties") or {}).get("reading_date")) for f in features
+                    if (f.get("properties") or {}).get("reading_date")})
+    cities = sorted({str((f.get("properties") or {}).get("city")) for f in features
+                     if (f.get("properties") or {}).get("city")})
+    property_names = sorted({k for f in features for k in (f.get("properties") or {})})
+    null_counts = {name: sum((f.get("properties") or {}).get(name) is None for f in features)
+                   for name in property_names}
+    coords = [f.get("geometry", {}).get("coordinates", []) for f in features]
+    coords = [c for c in coords if isinstance(c, list) and len(c) >= 2]
+    return {
+        "feature_count": len(features),
+        "date_min": dates[0] if dates else None,
+        "date_max": dates[-1] if dates else None,
+        "unique_city_count": len(cities),
+        "cities": cities[:200],
+        "property_names": property_names,
+        "null_counts": null_counts,
+        "coordinate_bounds_wgs84": {
+            "west": min(c[0] for c in coords), "east": max(c[0] for c in coords),
+            "south": min(c[1] for c in coords), "north": max(c[1] for c in coords)
+        } if coords else None,
+        "measurement_provenance_fields_present": sorted(
+            name for name in property_names
+            if any(term in name.lower() for term in ("station", "instrument", "sensor", "calibration", "uncertainty", "method", "source"))
+        ),
+        "classification": "dated geospatial atmospheric portal records; underlying measurement origin is not specified by this feature schema"
+    }
+
+
+def save_atmospheric_csv(features: list[dict]) -> str:
+    names = sorted({k for f in features for k in (f.get("properties") or {})})
+    output = io.StringIO(newline="")
+    fields = ["feature_id", "longitude", "latitude", *names]
+    writer = csv.DictWriter(output, fieldnames=fields)
+    writer.writeheader()
+    for feature in features:
+        coordinates = (feature.get("geometry") or {}).get("coordinates") or [None, None]
+        row = {"feature_id": feature.get("id"),
+               "longitude": coordinates[0] if len(coordinates) > 0 else None,
+               "latitude": coordinates[1] if len(coordinates) > 1 else None}
+        row.update(feature.get("properties") or {})
+        writer.writerow(row)
+    RAW.mkdir(parents=True, exist_ok=True)
+    path = RAW / "emis_atmospheric_data_2363.csv"
+    path.write_text(output.getvalue(), encoding="utf-8")
+    return str(path.relative_to(ROOT))
 
 
 def parse_capabilities(xml_bytes: bytes) -> dict:
@@ -208,6 +259,67 @@ def main() -> None:
             except (requests.RequestException, json.JSONDecodeError, UnicodeDecodeError, ET.ParseError) as exc:
                 row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
             records.append(row)
+
+    # Retrieve the complete atmospheric_data feature collection using bounded WFS paging.
+    full_row = {"id": "emis_wfs_full_atmospheric_data", "url": safe_url(wfs_url),
+                "request_method": "GET", "type_name": "emis:atmospheric_data",
+                "page_size": 500, "retrieved_at_utc": utc_now(), "status": "not_retrieved",
+                "classification": "portal atmospheric geospatial records; field-instrument provenance not present in schema"}
+    all_features = []
+    number_matched = None
+    first_geojson = None
+    try:
+        for start_index in range(0, 5000, 500):
+            params = {"service": "WFS", "version": "2.0.0", "request": "GetFeature",
+                      "typeNames": "emis:atmospheric_data", "count": "500",
+                      "startIndex": str(start_index), "outputFormat": "application/json",
+                      "srsName": "EPSG:4326"}
+            response = session.get(wfs_url, params=params, timeout=TIMEOUT, stream=True)
+            if not response.ok:
+                full_row.update(status="http_error", http_status=response.status_code,
+                                failed_start_index=start_index, body_prefix=response.text[:160])
+                break
+            body = read_bounded(response)
+            if body is None:
+                full_row.update(status="page_exceeds_5_mib_not_saved", failed_start_index=start_index)
+                break
+            page = json.loads(body.decode("utf-8-sig"))
+            if first_geojson is None:
+                first_geojson = {k: v for k, v in page.items() if k not in ("features", "links")}
+                number_matched = int(page.get("numberMatched") or page.get("totalFeatures") or 0)
+                full_row.update(http_status=response.status_code, number_matched=number_matched,
+                                server_timestamp=page.get("timeStamp"), crs=page.get("crs"))
+                if number_matched > 5000:
+                    full_row.update(status="safety_limit_exceeded", safety_limit=5000)
+                    break
+            batch = page.get("features") or []
+            if not batch:
+                break
+            all_features.extend(batch)
+            if len(all_features) >= (number_matched or 0):
+                break
+        if number_matched is not None and len(all_features) == number_matched:
+            combined = dict(first_geojson or {})
+            combined.update(type="FeatureCollection", features=all_features,
+                            numberMatched=number_matched, numberReturned=len(all_features))
+            serialized = json.dumps(combined, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            if len(serialized) > 20 * 1024 * 1024:
+                full_row.update(status="aggregate_exceeds_20_mib_not_saved",
+                                downloaded_features=len(all_features), aggregate_bytes=len(serialized))
+            else:
+                full_row["artifact"] = save_response("emis_atmospheric_data_2363", serialized, "geojson")
+                full_row["csv_artifact"] = save_atmospheric_csv(all_features)
+                full_row["aggregate_bytes"] = len(serialized)
+                full_row["summary"] = summarize_atmospheric_features(all_features)
+                full_row["status"] = "retrieved_full_feature_collection"
+        elif full_row.get("status") == "not_retrieved":
+            full_row.update(status="retrieved_partial_feature_collection",
+                            downloaded_features=len(all_features), declared_features=number_matched)
+    except (requests.RequestException, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        full_row.update(status="request_or_parse_error",
+                        downloaded_features=len(all_features),
+                        error=f"{type(exc).__name__}: {str(exc)[:500]}")
+    records.append(full_row)
 
     raster = {"id": "waterways_lahore_1985_2015_geotiff", "url": RASTER_PROBE,
               "request_method": "HEAD_then_range_GET", "retrieved_at_utc": utc_now(),
