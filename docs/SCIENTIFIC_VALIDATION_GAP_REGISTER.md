@@ -12,7 +12,7 @@
 | Analog transferability | 10 environments and 9 named experiment tracks | Experiment-level qualitative transfer rules and explicit non-transferability statements exist | External geologist/geomorphologist/planetary science review of the 41 site-track cases |
 | Lunar PSR geometry | Full inventory processed | 506,349 PGDA polygons; 506,349/506,349 source IDs present and unique; 10 geometries repaired; 1,421 positive-area intersections with the 29.6 km Shackleton comparison window; 252.119252 km² unioned overlap in projected map plane | LROC PSR Atlas ID/quality cross-reference; mission-date illumination; local horizon uncertainty; lunar science review |
 | Lunar historical illumination | Processed | 100 m WAC historical illumination-frequency products from 15 Feb 2010 to 5 Feb 2011 | Mission-window SPICE solar geometry and terrain horizon shadowing |
-| Lunar thermal context | Processed, model-derived | Diviner PRP V2.0 summaries for 6,823 Shackleton-window triangles; 2 cm annual-average temperature median 103.786 K; annual maximum surface-temperature median 238.568 K | Thermal-model uncertainty, spatial support, ice-depth censoring and interpretation review |
+| Lunar thermal context | Processed, model-derived; finite-AOI bootstrap implementation added | Diviner PRP V2.0 summaries for 6,823 Shackleton-window triangles; 2 cm annual-average median 103.786 K; annual maximum surface median 238.568 K; censoring categories accounted for | Refreshed 5 km block-bootstrap intervals are pending the full-source processing run; thermal-model parameter, instrumental and registration uncertainty remain unquantified |
 | Mars regional terrain | Regional core profile incomplete; separate local HiRISE/MOLA study processed | Original MOLA profile: 567/1,122 cells observed (50.53%); 1.01 m/pixel HiRISE dune DTM fully processed with ~10 m descriptors; separate local MOLA 64 ppd pairing has 53 observed cells (81/162 local MOLA cells observed) | Vertical reference/registration audit; propagate DTM and MOLA uncertainties; assess temporal dune change; independent geomorphology review; no rover-safety inference |
 | Pakistan field experiments | Not started | Campaign plan, station designs, protocols and an empty observation ledger | Permissions, field team, calibrated equipment, GNSS observations, samples and independent review |
 | Independent expert confirmation | Awaiting reviewers | 96-case blind terrain packet (48 Moon, 48 Mars) plus a separate ATFA packet of 41 site-track cases across 10 environments and 9 tracks; both have zero returned decisions | Qualified reviewers must return evidence-backed judgements and independent sources |
@@ -64,7 +64,9 @@ Diviner PRP V2.0 is based on thermal-model fits to the first year of LRO mapping
 
 The field accounting totals 6,823. These values do not establish ice abundance, thickness, accessibility, quality or extractable reserves. A future model must preserve censored/invalid classes and propagate model, terrain, illumination and registration uncertainty rather than replace them with zeros.
 
-Still required: pinned NAIF kernels, a declared mission time window, local-horizon modeling from registered terrain, sensitivity to DEM/LOLA uncertainty, comparison with WAC history, and independent lunar science review.
+Spatial representativeness: the Diviner source processor now assigns triangles to occupied 5 km × 5 km local-AEQD blocks and uses a deterministic 1,000-resample block bootstrap with a fixed seed. It reports intervals for temperature summaries and mutually exclusive ice-depth categories while retaining surface-stable values as a subset of valid depths. The current committed PRP source JSON has not yet been regenerated with those fields, so the QA artifact has not published interval values; the full-source workflow is queued. Even after it runs, these intervals describe only finite-AOI spatial representativeness—not thermal model parameter uncertainty, calibration error, correlated retrieval error or geolocation/terrain registration uncertainty.
+
+Still required: a declared mission time window for the pinned NAIF kernels, local-horizon modeling from registered terrain, propagation of DEM/LOLA and Diviner model uncertainty, comparison with WAC history and independent lunar science review.
 
 ## Mars terrain evidence
 
@@ -108,7 +110,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 |---:|---|---|
 | 1 | Cross-reference mapped PGDA PSR features against LROC PSR Atlas IDs/quality and independently inspect boundary geometry | Independent lunar cartography review |
 | 2 | Implement a configurable mission-date SPICE + local-horizon pipeline and uncertainty-aware output | User/mission team must provide the exact mission interval and assumptions |
-| 3 | Build explicit Diviner censoring/invalid-value QA and uncertainty propagation | Lunar thermal/resource specialist review |
+| 3 | Run the deterministic 5 km Diviner spatial-block bootstrap, then propagate model/terrain uncertainty separately | Updated PRP artifact and QA report must commit first; thermal-model specialist review remains external |
 | 4 | Audit the processed local HiRISE/MOLA pair | Vertical datum and control-point registration, source/derived uncertainty propagation, temporal dune-change sensitivity and independent specialist review |
 | 5 | Add rank-family sensitivity and pre-register spatial blocked independent-label evaluation | Qualified external labels |
 | 6 | Send the 41-case blinded ATFA packet to qualified planetary/field reviewers and collect signed evidence-backed decisions | External planetary/field domain reviewers |
