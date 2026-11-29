@@ -45,6 +45,8 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
 | [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
+| [ATFA reviewer guide](docs/ATFA_EXTERNAL_REVIEW_GUIDE.md) | Review scope, independence rules, decision categories and return instructions |
+| [ATFA return schema](docs/ATFA_REVIEW_RETURN_SCHEMA.json) | Structured response format; validate private returns with `scripts/validate_atfa_review_return.py` |
 | [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
