@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.process_nili_patera_hirise_dtm import (
+    download_file,
     DTM_EXPECTED_BYTES,
     MOLA_COLS,
     MOLA_ROWS,
