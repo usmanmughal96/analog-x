@@ -649,7 +649,40 @@
       ],
       "limitations": [
         "Study highlights only; no numeric transect rates or field/tide-gauge series in accessible text."
-      ]
+      ],
+      "source_url": "https://space4climate.gov.pk/coastal-dynamics/",
+      "portal_page_summary": {
+        "coastline_length_km": 1001,
+        "primary_analysis_period": "1999–2020",
+        "indus_delta": {
+          "high_retreat_creeks": [
+            "Kahr Creek",
+            "Mango Darya",
+            "Sir Creek"
+          ],
+          "maximum_reported_retreat_m_per_year": 100.98,
+          "average_reported_retreat_m_per_year": 25.82,
+          "central_delta_creeks_average_erosion_m_per_year": 19.17
+        },
+        "makran_coast": {
+          "highest_retreat_site": "Pasni",
+          "maximum_reported_retreat_m_per_year": 82.02,
+          "mixed_pattern_note": "The portal describes local accretion at Kalmat Khor, Gwadar and Jiwani despite mild average erosion."
+        },
+        "monitoring_capabilities_as_described": [
+          "SAR and multispectral imagery for coastal change",
+          "satellite altimetry, tide-gauge data and hydrodynamic models for sea-level-rise assessment",
+          "InSAR and high-precision GNSS for land-subsidence monitoring",
+          "satellite plus in-situ observations for SST, chlorophyll-a and salinity",
+          "satellite ocean-colour/SST/turbidity monitoring for harmful algal blooms"
+        ],
+        "limitations": [
+          "The 100.98, 25.82, 19.17 and 82.02 m/year figures are stated in the public thematic page; the page does not provide per-transect geometry, site-specific start/end points, uncertainty, shoreline extraction algorithm, positional accuracy or reproducible calculation details alongside those figures.",
+          "No underlying tide-gauge series, GNSS station time series, field sediment samples, water-quality samples or machine-readable coastal transect measurements were downloaded from the supplied coastal portal.",
+          "The page describes integration of in-situ observations for marine products, but does not publish the corresponding raw observation rows or station metadata."
+        ],
+        "evidence_class": "published_portal_summary_not_raw_field_observations"
+      }
     },
     {
       "id": "smog_bulletin_2026_11_27",
