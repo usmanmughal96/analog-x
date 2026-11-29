@@ -158,6 +158,12 @@ The [SUPARCO glacier gallery](https://space4climate.gov.pk/glaciers/) captions d
 
 These captions establish that field campaigns are documented. The public page does not expose the underlying core/GPR readings, station IDs and coordinates, UTC measurement times, instrument serials/calibration, method/units, uncertainty, original survey logs or sample custody. A photograph caption is not a numeric observation record.
 
+### APSCO's final report corroborates the SUPARCO field campaign
+
+APSCO's 2021 Highlights records the **Forest Carbon Stock Assessment Using Geospatial Technologies** project as successfully completed under SUPARCO leadership after a Final Acceptance Review and workshop held 1–4 November 2021. It states that the project used field measurements over Pakistan study areas and that the final workshop presented the project report, above-ground carbon assessment algorithms and thematic maps with accuracy assessment. The same report's deliverable-review images include a fieldwork caption describing **DBH measurement of each tree in the plot**, and a slide labelled “Estimation of Forest Carbon Stock using Field Data” with regression diagnostics.
+
+Source: [APSCO Highlights 2021, pages 26–29](https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf). This provides independent institutional corroboration that SUPARCO's programme actually collected field measurements and produced field-based modelling outputs. It still does not expose the underlying numeric plot table, plot IDs/coordinates, raw sample files, per-record calibration or machine-readable uncertainty. The screenshots and project summary are not imported as raw observations. No SUPARCO/APSCO field value has been inserted into the ANALOG-X physical field ledger.
+
 ### SUPARCO forestry field-sampling study
 
 SUPARCO's official [Forestry products page](https://suparco.gov.pk/products-services/forestry/) describes a Forest Carbon Stock Assessment using Geospatial Technologies project carried out with APSCO/member-state collaboration. It states that Gaofen optical and ALOS-2 PALSAR-2 imagery from 2019–2020 was processed and that field samples were collected for above-ground carbon estimation in **trees, shrubs, herbs and litter** in a Himalayan coniferous-forest study area. The page says a regression model was built from vegetation indices and texture features and reports overall accuracy greater than 80%.
