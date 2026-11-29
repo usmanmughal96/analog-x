@@ -90,15 +90,40 @@ jobs:
             --max-autopilot-continues=2 \
             --max-ai-credits=5 \
             --no-ask-user \
-            --allow-tool='read,write,url(https://*),shell(node:*),shell(python:*)' \
-            --deny-tool='shell(git push)' \
-            --deny-tool='shell(git commit)' \
-            --deny-tool='write(data/field_validation/observations.json)' \
-            --deny-tool='write(data/suparco/public_product_inventory.json)' \
-            --deny-tool='write(data/suparco/portal_access_audit.json)' \
-            --deny-tool='write(data/source_registry.json)' \
-            --deny-tool='write(.github/workflows)' \
-            --deny-tool='write(.github/agents)'
+            --available-tools='view,grep,glob,edit,create,apply_patch,web_fetch' \
+            --allow-tool='read,write,url(https://*)' \
+            --deny-tool='write(data)' \
+            --deny-tool='write(.github)'
+
+      - name: Enforce autonomous change allowlist
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import subprocess, sys
+          raw = subprocess.check_output(
+              ["git", "status", "--porcelain=v1", "--untracked-files=all"],
+              text=True,
+          )
+          changed = []
+          for line in raw.splitlines():
+              if not line:
+                  continue
+              path = line[3:].split(" -> ")[-1].strip()
+              allowed = (
+                  path == "README.md"
+                  or path.startswith(("docs/", "scripts/", "tests/", "science/", "backend/", "assets/"))
+                  or (path.endswith(".html") and "/" not in path)
+              )
+              if not allowed:
+                  print(f"Blocked out-of-scope autonomous change: {path}", file=sys.stderr)
+                  sys.exit(1)
+              changed.append(path)
+          if len(changed) > 30:
+              raise SystemExit(f"Too many changed files for one bounded run: {len(changed)}")
+          print(f"Autonomous change allowlist passed: {len(changed)} file(s)")
+          for path in changed:
+              print(f" - {path}")
+          PY
 
       - name: Install deterministic validation dependencies
         run: |
