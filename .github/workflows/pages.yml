@@ -219,7 +219,9 @@ jobs:
           python -m unittest tests.test_diviner_qa_report
           python -m unittest tests.test_rover_mobility_gate
           python -m unittest tests.test_nili_patera_hirise_dtm
+          python -m py_compile scripts/process_lroc_psr_mosaic_vectors.py
           python -m unittest tests.test_shackleton_mission_illumination
+          python -m unittest tests.test_lroc_psr_mosaic_crosscheck
           python scripts/validate_evidence_inventory.py
           python - <<'PY'
           from html.parser import HTMLParser
