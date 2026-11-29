@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:38:27+00:00",
-  "repository_commit_before_manifest_commit": "34942920232528bef1302c91d5b3fedf112f84cb",
+  "generated_at_utc": "2026-11-29T18:45:21+00:00",
+  "repository_commit_before_manifest_commit": "b3d27a7a7e21f69a6180493eae125f8b86e33882",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 324,
-  "source_registry_sha256": "ce21d5831f4fe09dda9d69915f00f02f8ab3e68c7e0341ab979293062db4c6ef",
+  "file_count": 331,
+  "source_registry_sha256": "89a9dce5eb813f1fbaa26428e1b27f8b9c04e4c18cb0b39efbf774e2e82eb12a",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -624,6 +624,32 @@
         "Published ground-level PM2.5 values are model estimates, not direct station measurements.",
         "The bulletin acknowledges hourly reference-grade EPA PM2.5 data for calibration/validation but does not provide the raw hourly station series in the public bulletin.",
         "AOD and NO2 are satellite-column products, not surface concentrations."
+      ]
+    },
+    {
+      "id": "suparco_geowaterways_vector_tile_samples",
+      "state": "partially_processed",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "name": "SUPARCO Geo-Waterways vector-tile samples \u2014 Indus embankments and Larkana exposed settlements",
+      "url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf",
+        "data/suparco/api_responses/waterways_embankments_indus_z8.pbf",
+        "data/suparco/api_responses/waterways_embankments_indus_z9.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_chagai_washuk_z7.pbf",
+        "data/suparco/api_ingest_report.json"
+      ],
+      "limitations": [
+        "The portal's client bundle sets its vector API base to same-origin /vector-api; tile data were retrieved and decoded from public MVT endpoints.",
+        "Embankment features are mapped lines with fid/id/name fields. The returned tiles do not provide survey dates, current condition, map scale, positional accuracy, completeness or inspection/maintenance records.",
+        "Exposed-settlement polygons contain district/province fields, but the `area_sqkm` values are implausibly high for square kilometres; unit/scale/meaning unresolved and excluded from analysis.",
+        "Only selected tiles were sampled; no complete national feature layer was downloaded.",
+        "Flood tiles for Guddu/Swat exceeded the bounded 5 MiB retrieval cap and were not decoded.",
+        "Zero-feature Chagai/Washuk tile samples are not evidence that the districts have no exposure or hazard.",
+        "No river-gauge time series, stage/flow measurements, flood-depth records, DGPS bank transects or field asset-inspection observations were imported."
       ]
     }
   ],
@@ -1218,14 +1244,14 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 44758,
-      "sha256": "ce21d5831f4fe09dda9d69915f00f02f8ab3e68c7e0341ab979293062db4c6ef",
+      "size_bytes": 47212,
+      "sha256": "89a9dce5eb813f1fbaa26428e1b27f8b9c04e4c18cb0b39efbf774e2e82eb12a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_ingest_report.json",
-      "size_bytes": 1319978,
-      "sha256": "8a914a0f130c3f510d00c5b518a2e557c89ce2a603026ad10a54570d0207a85a",
+      "size_bytes": 131846,
+      "sha256": "7864989bfb96816ba36846d2534d2a7eb113d076afcada1487454a0a045425cc",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1237,7 +1263,7 @@
     {
       "path": "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
       "size_bytes": 1094627,
-      "sha256": "7f666f901cfda63cae10ccb3cf11df422125c60e3d532870397f03f3e47b6e1a",
+      "sha256": "b08f02d20dacc7cefd5266ffbe73aa880fde2c4467e544bf1a02a75e79705b50",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1267,13 +1293,13 @@
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson",
       "size_bytes": 1800,
-      "sha256": "26f929b5c73f2c93d15ad870b8d9cf59442101fca1cb708a63423591a00cdd52",
+      "sha256": "5a487f1d9212a43a275de25cd678fa7b555b46c217bdb06febcdab11ac21da3b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson",
       "size_bytes": 36573,
-      "sha256": "01a0039047b4b673ee9f8fc31d884f316644cb0363a9af74bf5419520392ce7c",
+      "sha256": "64a4605e17780a2f21d565fe5fc8b9d7a69aff041dac72c21639cf02fed256d9",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1303,13 +1329,13 @@
     {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
       "size_bytes": 586,
-      "sha256": "9ddba467108b2a6daf646f9baa9b30e45ad78fec723197be36407df195b4cfa3",
+      "sha256": "763af2954cc7bd4d1ed253ca01b33072660e35779409902570ae235b68904a6e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
       "size_bytes": 762,
-      "sha256": "cadca654f4352414bb74b6d0e8c5d92c2e0f014adc41c12b64e665321cfe2ec8",
+      "sha256": "018130edfdcac95b22df3a0c17084ef4e66dc425e8448fcd32a85c8c90734e19",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1327,19 +1353,19 @@
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_2025.json",
       "size_bytes": 1120,
-      "sha256": "cc50acc6f804781cce7b0f73b388bc09ba33f7c5073cd9e5e2ff3b631e6d16b3",
+      "sha256": "4ce0eb2358f5652113d0df807a7fa02fbbcc366d75eba1c1e0e6bfdb5eb83873",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
       "size_bytes": 1081,
-      "sha256": "67e3b075246e0ba2daeffadaf784b09f5e836fe00f91ecaf47cb2ff7ac03599d",
+      "sha256": "850ee973d8306da3a0107edd830fd75b13ed0062e0d6fa8177372129599771c4",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
       "size_bytes": 1032,
-      "sha256": "6bd9e4d2a70668cc8b4f4459d8ed97e63421ebfada3be17b29d08f976ee0da4a",
+      "sha256": "1eff03438fab41448aaca341a7d1d31360507662468cf509278dd2234589b176",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1355,9 +1381,21 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_embankments_chagai_washuk_z7.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_embankments_indus_z8.pbf",
       "size_bytes": 152035,
       "sha256": "f6e29c9b58e7ed8ba8df4d77f32ccf81e48ea81208680ada9b6bcdb41dff213c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_embankments_indus_z9.pbf",
+      "size_bytes": 83406,
+      "sha256": "e879fcec98fec28725c536ae785729d3c8cc850fb20bcbec1d2491bc231b4a95",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1379,7 +1417,19 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf",
+      "size_bytes": 1140698,
+      "sha256": "7eca6b263bfbdda7beb911e8d53e8724203faf3d36d838db0b7ec91eaeb51e48",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_embankments_vector_tile_z8_center.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_exposed_settlement_chagai_washuk_z7.pbf",
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
@@ -1388,6 +1438,12 @@
       "path": "data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf",
       "size_bytes": 2404050,
       "sha256": "da1376935201a3aefa0e5f3c780fe8ef6304ee6bdba4066eb68851891ea4abf8",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf",
+      "size_bytes": 1601886,
+      "sha256": "af313a653c9267cb5dd101581915df96ee64a08a01baa76825dd402676f6c796",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1409,7 +1465,19 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_flood_2022_swat_z10.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_flood_2022_vector_tile_z8_center.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_flood_2025_chagai_washuk_z7.pbf",
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
@@ -1440,8 +1508,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 65774,
-      "sha256": "e59924b79dcded53d66f8cbf3d9ab0aae588a5fad27c1063f1c4d42c8338dd72",
+      "size_bytes": 77875,
+      "sha256": "d1d444dcf75f0977c1345b91b346f605c0c330fccc8d8ee68ca0721f0044497d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1776,8 +1844,8 @@
     },
     {
       "path": "scripts/ingest_suparco_public_api.py",
-      "size_bytes": 36049,
-      "sha256": "08389b4b651aaf38b31455a4cad852cda99fd9427f1d97e0fe00710588dc392a",
+      "size_bytes": 36755,
+      "sha256": "abae2b4fe5a6701474075b92b8574fa5714806bb10d1c4d67258e42dd4260a0c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2244,8 +2312,8 @@
     },
     {
       "path": ".github/workflows/ingest-suparco-public-api.yml",
-      "size_bytes": 1988,
-      "sha256": "3483ea31f9a34bd41448072209038117365afbbf845d35d7f47919432ae1686a",
+      "size_bytes": 2447,
+      "sha256": "02b6f0f21da6fc3fb97d03cc63764309273d72fa89e4dbfd6cafca118f0e23b5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
