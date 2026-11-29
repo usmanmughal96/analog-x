@@ -699,6 +699,34 @@
         "The bulletin acknowledges hourly reference-grade EPA PM2.5 data for calibration/validation but does not provide the raw hourly station series in the public bulletin.",
         "AOD and NO2 are satellite-column products, not surface concentrations."
       ]
+    },
+    {
+      "id": "suparco_geowaterways_vector_tile_samples",
+      "name": "SUPARCO Geo-Waterways vector-tile samples — Indus embankments and Larkana exposed settlements",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "state": "partially_processed",
+      "data_type": "Decoded MVT map-tile samples for flood-protection embankments and exposed-settlement polygons",
+      "resolution": "One world overview tile, two Indus-basin embankment tiles (z8/z9), two Larkana exposed-settlement tiles (z8/z9), and empty Chagai/Washuk sample tiles (z7)",
+      "coverage": "Sampled tiles around the Indus/Sukkur–Larkana corridor and Chagai/Washuk administrative area; not a complete country coverage",
+      "artifacts": [
+        "data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf",
+        "data/suparco/api_responses/waterways_embankments_indus_z8.pbf",
+        "data/suparco/api_responses/waterways_embankments_indus_z9.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_chagai_washuk_z7.pbf",
+        "data/suparco/api_ingest_report.json"
+      ],
+      "url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "limitations": [
+        "The portal's client bundle sets its vector API base to same-origin /vector-api; tile data were retrieved and decoded from public MVT endpoints.",
+        "Embankment features are mapped lines with fid/id/name fields. The returned tiles do not provide survey dates, current condition, map scale, positional accuracy, completeness or inspection/maintenance records.",
+        "Exposed-settlement polygons contain district/province fields, but the `area_sqkm` values are implausibly high for square kilometres; unit/scale/meaning unresolved and excluded from analysis.",
+        "Only selected tiles were sampled; no complete national feature layer was downloaded.",
+        "Flood tiles for Guddu/Swat exceeded the bounded 5 MiB retrieval cap and were not decoded.",
+        "Zero-feature Chagai/Washuk tile samples are not evidence that the districts have no exposure or hazard.",
+        "No river-gauge time series, stage/flow measurements, flood-depth records, DGPS bank transects or field asset-inspection observations were imported."
+      ]
     }
   ]
 }
