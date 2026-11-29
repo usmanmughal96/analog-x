@@ -36,7 +36,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) | Project story, scientific evidence and validation boundaries |
 | [ATFA Science Module](https://usmanmughal96.github.io/analog-x/transferability.html) | Experiment-level transferability and analogy-failure analysis |
 | [Planetary archive discovery](data/planetary/archive_discovery.json) | Spatially bounded PDS Geosciences ODE and USGS HiRISE metadata for MOLA, LOLA, Diviner and Nili Patera |
-| [Nili Patera HiRISE DTM reference](https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890) | Catalogued stereo DTM of the moving-dune field (1.01 m/pixel published map scale); footprint overlap with the current MOLA AOI is not yet verified |
+| [Nili Patera HiRISE DTM reference](https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890) | Catalogued stereo DTM of the moving-dune field (1.01 m/pixel); PDS-label bounds do not intersect the original MOLA AOI and the 430 MB raster remains unprocessed |
 | [Regional Discovery Scan](https://usmanmughal96.github.io/analog-x/discovery.html) | Local terrain-window comparison across ten curated Earth regions |
 | [Global Discovery Engine](https://usmanmughal96.github.io/analog-x/global-discovery.html) | Copernicus GLO-90 land-inventory screening and target-specific shortlists |
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
@@ -44,6 +44,9 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
+| [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | Blinded site × experiment-track cases; project classes withheld pending domain review |
+| [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
+| [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
 
 ## The research network
@@ -93,9 +96,9 @@ The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/indepen
 - **Rover / mission suitability:** current Earth comparison cells are about 925 m; Shackleton Site04 has a separate 5 m LOLA terrain product, historical 100 m LROC WAC illumination-frequency and Diviner PRP thermal-model context, plus a processed NASA PGDA mapped-PSR polygon intersection (five polygons intersect the 29.6 km window). The mapped polygon product is a shadow-geometry layer, not ice detection or mission-date lighting. Nili Patera has catalogued 1.01 m/pixel HiRISE DTMs, but the currently identified footprints are adjacent to, but each does **not** intersect the current MOLA comparison AOI; no co-located high-resolution DTM has yet been processed. No mission-date illumination, route-scale hazards, vehicle-specific mobility evidence, rover/UGV trial or engineering approval is claimed.
 - **Independent expert confirmation:** 96 blinded cases are prepared, but no binary labels have been returned. No independent AUC, accuracy or reviewer endorsement is claimed.
 
-See [Operational Readiness & Validation Gates](docs/OPERATIONAL_READINESS_AND_VALIDATION.md) and the [Independent Reviewer Guide](docs/INDEPENDENT_REVIEWER_GUIDE.md) for protocols, evidence requirements and next actions.
+See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md), [Operational Readiness & Validation Gates](docs/OPERATIONAL_READINESS_AND_VALIDATION.md) and [Independent Reviewer Guide](docs/INDEPENDENT_REVIEWER_GUIDE.md) for protocols, evidence requirements and next actions.
 
-## Evidence snapshot — 28 November 2026
+## Evidence snapshot — 29 November 2026
 
 <sub>Counts describe the committed research release. They are processing and evidence counts—not competition placements or independent scientific accuracy.</sub>
 
@@ -109,16 +112,19 @@ See [Operational Readiness & Validation Gates](docs/OPERATIONAL_READINESS_AND_VA
 | Global GLO-90 inventory | **26,475 / 26,475 land tiles** | Complete enumerated land inventory; zero reported tile failures; 5,852,396 windows evaluated |
 | Moon shortlist | **1,200 candidates** | Target-specific core terrain shortlist passes schema, ordering and rank-integrity checks |
 | Mars shortlist | **1,200 candidates** | Separate target-specific core terrain shortlist passes schema, ordering and rank-integrity checks |
+| Rank-family sensitivity | **11 blends / target** | Moon top-25 median overlap with core = 0; Mars = 0; this is a sensitivity warning, not external accuracy |
 | Planetary archive discovery | **4 HiRISE DTM · 12 MOLA · 20 LOLA records** | ODE metadata only; the known 1.01 m/pixel dune DTM does not intersect the core MOLA AOI; its 430 MB raster is not processed. The ODE Diviner query returned no records; the separate Diviner PRP thermal summary remains processed |
 | 2023 land-cover context | **2,391 / 2,400 windows** | Shortlist enrichment; not geology or field truth |
 | NASA POWER global context | **200 / 200 points** | Top-100-per-target coordinate context; not field measurements |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
+| ATFA domain review | **41 site-track cases · 0 reviews** | Prepared from 10 environments and 9 tracks; project-assigned classes withheld |
+| Rover mobility assessment | **Not established** | No named vehicle, route-specific engineering package or instrumented trials |
 | Physical field observations | **0** | No physical Pakistan field validation is claimed |
 
 ### What “ranking ready” means
 
-The latest quantitative-validation report records the ranking release as **ready**. Both target-specific shortlists pass the required schema, core-only ordering, sequential-rank and unique-ID checks. That is **release integrity**, not scientific accuracy. No independent reviewer labels, AUC or calibrated accuracy are available. These are terrain-screening ranks—not a NASA Space Apps competition leaderboard position.
+The latest quantitative-validation report records the ranking release as **ready**. Both target-specific shortlists pass the required schema, core-only ordering, sequential-rank and unique-ID checks. That is **release integrity**, not scientific accuracy. A new 11-weight rank-family sensitivity sweep finds median top-25 overlap with the core-only list of 0 for both Moon and Mars; the two score families are not independent sources. No independent reviewer labels, AUC or calibrated accuracy are available. These are terrain-screening ranks—not a NASA Space Apps competition leaderboard position.
 
 ### Lunar south-pole evidence
 
@@ -126,9 +132,9 @@ The Shackleton pack includes NASA LOLA 80 m terrain context and a separate NASA 
 
 **5 m LOLA source reproducibility is now verified.** All five original Site04 GeoTIFFs (elevation, LDEC counts, source slope, elevation RMS error and slope RMS error) were acquired as complete files, cached in GitHub Actions rather than committed as raw binaries, and reprocessed locally. CI verifies each file's SHA-256, size, TIFF readability, common CRS / affine transform / 3,200 × 3,200 dimensions and 5 m pixel scale, then recomputes terrain summaries and compares them with the committed report. All five source hashes and all reported metric comparisons pass. A separate DEM-gradient slope cross-check over 10.24 million pixels has correlation 0.999979 with the NASA slope layer (MAE 0.00115°; RMSE 0.06539°); this is an algorithmic cross-check, not an independent sensor validation. The remote byte-range route was unreliable, so the working acquisition pipeline uses full-file HTTP GET and a verified raw-data cache. See the [source hash and method report](data/moon/lola_5m_reproducibility.json), [independent raster verification](data/moon/lola_access_diagnostic.json), and [verification workflow](https://github.com/usmanmughal96/analog-x/actions/runs/46185918067).
 
-Historical Diviner PRP V2.0 summaries cover 6,823 Shackleton-window triangles: median annual-average temperature at 2 cm is 103.786 K and median annual-maximum surface temperature is 238.568 K. These are model-derived summaries from the first year of LRO mapping observations (2010–2011), not forecasts or in-situ measurements. Separate 100 m LROC WAC illumination-frequency products (15 February 2010–5 February 2011) report mean illumination frequency of 24.86% in the time-weighted layer and 25.97% in the percentage-based layer. At or below 5% illumination frequency, the corresponding area fractions are 60.62% and 58.65%. This threshold is only a low-illumination screening proxy, not a formal PSR polygon. Diviner ice-stability-depth values remain QA-limited and do not establish ice abundance or accessibility. The separate NASA PGDA `LPSR_80S_20MPP_ADJ_1km2` vector subset has been processed for the Shackleton AOI: five of 1,531 mapped polygons intersect the 29.6 km window, with 245.159114 km² unioned overlap in source projected map-plane area. This subset does not include PSRs at or below 1 km² or north of 80°S; 20 m source grid spacing is not boundary accuracy. The LROC PSR Atlas record/quality metadata, mission-date NAIF SPICE illumination and local-horizon modelling remain open tasks.
+Historical Diviner PRP V2.0 summaries cover 6,823 Shackleton-window triangles: median annual-average temperature at 2 cm is 103.786 K and median annual-maximum surface temperature is 238.568 K. These are model-derived summaries from the first year of LRO mapping observations (2010–2011), not forecasts or in-situ measurements. Separate 100 m LROC WAC illumination-frequency products (15 February 2010–5 February 2011) report mean illumination frequency of 24.86% in the time-weighted layer and 25.97% in the percentage-based layer. At or below 5% illumination frequency, the corresponding area fractions are 60.62% and 58.65%. This threshold is only a low-illumination screening proxy, not a formal PSR polygon. Diviner ice-stability-depth values remain QA-limited and do not establish ice abundance or accessibility. The separate [Diviner QA report](data/moon/shackleton_diviner_qa.json) checks source-row accounting, temperature coverage, censored -999 values and invalid values without turning censored depths into zero or propagating unmeasured uncertainty. The separate NASA PGDA `LPSR_80S_20MPP_ADJ_1km2` vector subset has been processed for the Shackleton AOI: five of 1,531 mapped polygons intersect the 29.6 km window, with 245.159114 km² unioned overlap in source projected map-plane area. This subset does not include PSRs at or below 1 km² or north of 80°S; 20 m source grid spacing is not boundary accuracy. The LROC PSR Atlas record/quality metadata, mission-date NAIF SPICE illumination and local-horizon modelling remain open tasks.
 
-Machine-readable status: [quantitative validation](data/validation/quantitative_validation.json) · [global rankings](data/global_discovery/top_ranked_candidates.json) · [source registry](data/source_registry.json) · [Shackleton LOLA report](data/moon/shackleton_rim_lola.json). · [planetary archive discovery](data/planetary/archive_discovery.json)
+Machine-readable status: [quantitative validation](data/validation/quantitative_validation.json) · [global rankings](data/global_discovery/top_ranked_candidates.json) · [source registry](data/source_registry.json) · [Shackleton LOLA report](data/moon/shackleton_rim_lola.json) · [Diviner QA](data/moon/shackleton_diviner_qa.json) · [ATFA blind review](data/validation/atfa_external_review_packet.json) · [Rover mobility gate](data/validation/rover_mobility_assessment.json) · [planetary archive discovery](data/planetary/archive_discovery.json)
 
 ## Evidence sources and limitations
 
