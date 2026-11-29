@@ -386,6 +386,34 @@ def main() -> None:
         features, repair_count, invalid_count = transform_lroc_features(
             lroc_records, lroc_source_crs, target_crs
         )
+        to_geographic = Transformer.from_crs(target_crs, target_crs.geodetic_crs, always_xy=True)
+        source_latitudes = []
+        source_longitudes = []
+        for feature in features:
+            attrs = {str(k).lower(): v for k, v in feature["attributes"].items()}
+            try:
+                if attrs.get("latitude") not in (None, ""):
+                    source_latitudes.append(float(attrs["latitude"]))
+                if attrs.get("longitude") not in (None, ""):
+                    source_longitudes.append(float(attrs["longitude"]) % 360.0)
+            except (TypeError, ValueError):
+                pass
+        boundary_lat_min = float("inf")
+        boundary_lat_max = float("-inf")
+        for feature in features:
+            geographic_geometry = transform_geometry(to_geographic.transform, feature["geometry"])
+            if not geographic_geometry.is_empty:
+                boundary_lat_min = min(boundary_lat_min, float(geographic_geometry.bounds[1]))
+                boundary_lat_max = max(boundary_lat_max, float(geographic_geometry.bounds[3]))
+        coordinate_extent = {
+            "feature_centroid_latitude_min_deg": round(min(source_latitudes), 6) if source_latitudes else None,
+            "feature_centroid_latitude_max_deg": round(max(source_latitudes), 6) if source_latitudes else None,
+            "feature_centroid_longitude_min_east_deg_0_360": round(min(source_longitudes), 6) if source_longitudes else None,
+            "feature_centroid_longitude_max_east_deg_0_360": round(max(source_longitudes), 6) if source_longitudes else None,
+            "transformed_polygon_boundary_latitude_min_deg": round(boundary_lat_min, 6) if math.isfinite(boundary_lat_min) else None,
+            "transformed_polygon_boundary_latitude_max_deg": round(boundary_lat_max, 6) if math.isfinite(boundary_lat_max) else None,
+            "note": "These extents are measured from the 653 downloaded vector features; they are not inferred from the mosaic image-coverage text.",
+        }
         comparison = polygon_comparison(aoi, pgda_clipped_geometries, features)
         atlas = build_atlas_centroid_reference(target_crs, aoi)
 
@@ -407,13 +435,15 @@ def main() -> None:
             "zip": zip_provenance,
             "shapefile": shapefile_metadata,
             "source_feature_count": source_count,
+            "source_feature_coordinate_extent": coordinate_extent,
             "valid_reprojected_geometry_count": len(features),
             "geometry_repair_count": repair_count,
             "invalid_or_empty_geometry_count": invalid_count,
             "published_scope": {
-                "latitude_extent": "80°S to 90°S",
                 "minimum_polygon_area_km2": 5.0,
-                "support": "LOLA-derived horizon analysis from polar DTMs; 60 m/pixel at 82°S–90°S and 120 m/pixel at 81°S–82°S",
+                "support": "LOLA-derived horizon analysis from polar DTMs; the source page describes 60 m/pixel support at 82°S–90°S and 120 m/pixel support at 81°S–82°S; full vector feature extent is measured separately above",
+                "product_filename": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.shp",
+                "mosaic_image_coverage_description": "The 10 m/pixel PSR mosaic page describes its imagery coverage as 80°S to the pole; this must not be substituted for the vector shapefile's measured geometry extent.",
                 "digitization": "Companion shapefile digitized from LROC South Pole PSR Mosaic images.",
             },
         },
