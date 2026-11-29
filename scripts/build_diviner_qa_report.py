@@ -25,6 +25,18 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
     temp_avg = result["temperature_average_at_2cm_K"]
     temp_max = result["annual_maximum_surface_temperature_K"]
     spatial_bootstrap = result.get("spatial_block_bootstrap", {})
+    spatial_categories = spatial_bootstrap.get("ice_depth_category_fraction_of_aoi_pct", {})
+    exclusive_spatial_categories = [
+        spatial_categories.get(key, {}).get("point_estimate")
+        for key in ("valid", "censored", "invalid", "unexpected_above_threshold")
+    ]
+    category_partition_valid = (
+        all(value is not None for value in exclusive_spatial_categories)
+        and math.isclose(sum(float(value) for value in exclusive_spatial_categories), 100.0, rel_tol=0, abs_tol=0.001)
+        and spatial_categories.get("surface_stable", {}).get("point_estimate") is not None
+        and float(spatial_categories["surface_stable"]["point_estimate"])
+            <= float(spatial_categories["valid"]["point_estimate"])
+    )
 
     checks = {
         "all_declared_source_rows_processed": (
@@ -56,10 +68,12 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
         "unexpected_above_threshold_values_absent": unexpected == 0,
         "spatial_block_bootstrap_present_and_reproducible": (
             spatial_bootstrap.get("status") == "computed_spatial_representativeness_only"
+            and math.isclose(float(spatial_bootstrap.get("spatial_block_size_km", 0)), 5.0, rel_tol=0, abs_tol=1e-9)
             and int(spatial_bootstrap.get("spatial_block_count", 0)) >= 5
             and int(spatial_bootstrap.get("bootstrap_resamples_requested", 0)) >= 1000
             and int(spatial_bootstrap.get("aoi_triangle_count", 0)) == aoi_count
-            and spatial_bootstrap.get("random_seed") is not None
+            and spatial_bootstrap.get("random_seed") == 20261129
+            and category_partition_valid
         ),
     }
     failed = [name for name, passed in checks.items() if not passed]
@@ -129,6 +143,9 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
             ),
         },
         "uncertainty_and_validation_status": {
+            "spatial_sampling_intervals_computed": (
+                spatial_bootstrap.get("status") == "computed_spatial_representativeness_only"
+            ),
             "spatial_sampling_uncertainty": (
                 "5 km occupied-block bootstrap intervals computed for within-AOI spatial representativeness; "
                 "they do not estimate Diviner model parameter uncertainty or instrumental measurement error."
