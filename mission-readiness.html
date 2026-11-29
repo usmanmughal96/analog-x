@@ -73,6 +73,9 @@ function renderTerrain(){
      const mola=marsHiriseData.mola_64ppd_co_located_context||{};
      const molaProduct=mola.mola_product||{};
      const comparison=mola.paired_elevation_comparison||{};
+     const countSensitivity=mola.mola_observation_count_sensitivity||{};
+     const countSummary=countSensitivity.paired_mola_observation_count_summary||{};
+     const countFive=(countSensitivity.threshold_trials||[]).find(x=>x.minimum_mola_observation_count===5)||{};
      name="Nili Patera moving-dune field / HiRISE DTM + local MOLA 64 ppd";
      m={
        "HiRISE native scale":fmt(local.native_raster?.native_pixel_scale_m?.[0])+" m/pixel",
@@ -84,10 +87,12 @@ function renderTerrain(){
        "Local MOLA observed cells":fmt(molaProduct.observed_count_cells)+" / "+fmt((molaProduct.grid_window?.rows||0)*(molaProduct.grid_window?.columns||0)),
        "Paired MOLA / HiRISE cells":fmt(comparison.paired_cell_count),
        "DTM − MOLA bias / MAE":fmt(comparison.bias_dtm_minus_mola_m)+" / "+fmt(comparison.mae_m)+" m",
-       "Paired elevation RMSE":fmt(comparison.rmse_m)+" m"
+       "Paired elevation RMSE":fmt(comparison.rmse_m)+" m",
+       "MOLA shots per paired cell (min / median / max)":fmt(countSummary.minimum)+" / "+fmt(countSummary.median)+" / "+fmt(countSummary.maximum),
+       "MOLA count ≥5: pairs / RMSE":fmt(countFive.paired_cell_count)+" / "+fmt(countFive.rmse_m)+" m"
      };
      scale="Separate local dune-field footprint; native DTM ~1.01 m/pixel, terrain descriptors resampled to ~10 m, MOLA comparison at 64 ppd (~0.926 km at the equator).";
-     context="This local nested study is not the original Nili Patera MOLA comparison AOI: the HiRISE footprint lies east of its boundary. The DTM has "+pct(molaProduct.observed_count_coverage_pct)+" observed MOLA-cell coverage and "+fmt(comparison.paired_cell_count)+" paired observed MOLA cells. The elevation bias/MAE/RMSE are descriptive cross-product differences, not independent vertical validation; vertical reference, registration, spatial support, observation geometry and moving-dune epoch differences remain unresolved. Slope/relief are not rover hazards or mobility evidence.";
+     context="This local nested study is not the original Nili Patera MOLA comparison AOI: the HiRISE footprint lies east of its boundary. The DTM has "+pct(molaProduct.observed_count_coverage_pct)+" observed MOLA-cell coverage and "+fmt(comparison.paired_cell_count)+" paired observed MOLA cells. The paired MOLA count distribution has a median of "+fmt(countSummary.median)+" returns per cell; requiring ≥5 returns leaves only "+fmt(countFive.paired_cell_count)+" pairs (RMSE "+fmt(countFive.rmse_m)+" m). This support-sensitivity screen changes the sample and is not a measurement-uncertainty estimate. Elevation bias/MAE/RMSE are descriptive cross-product differences, not independent vertical validation; vertical reference, registration, spatial support, observation geometry and moving-dune epoch differences remain unresolved. Slope/relief are not rover hazards or mobility evidence.";
    }else if(id==="nili_patera"){
      const p=terrainData.planetary_target;
      name=p?.name||"Nili Patera / Mars";const x=p?.terrain_metrics||{};
