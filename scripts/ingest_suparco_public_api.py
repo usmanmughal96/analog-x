@@ -350,7 +350,7 @@ def main() -> None:
                         row["summary"] = summarize_json(parsed)
                         row["artifact"] = save_response(name, body, "json")
                     elif name.endswith("_png") or name.endswith("_tile") and content_type.startswith("image/"):
-                        is_png = body.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+                        is_png = body.startswith(b"\x89PNG\r\n\x1a\n")
                         row["status"] = "retrieved_map_tile" if is_png else "non_png_tile_response"
                         row["png_signature_valid"] = is_png
                         if is_png and len(body) >= 24:
@@ -358,7 +358,7 @@ def main() -> None:
                             row["image_width"], row["image_height"] = struct.unpack(">II", body[16:24])
                         row["artifact"] = save_response(name, body, "png" if is_png else "bin")
                     else:
-                        is_gzip = body.startswith(b"\\x1f\\x8b")
+                        is_gzip = body.startswith(b"\x1f\x8b")
                         row["status"] = "retrieved_vector_tile_sample"
                         row["gzip_compressed"] = is_gzip
                         row["artifact"] = save_response(name, body, "pbf")
