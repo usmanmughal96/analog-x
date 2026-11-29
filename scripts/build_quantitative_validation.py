@@ -148,8 +148,8 @@ def blend_rank_sensitivity(
     core_ranks = average_rank(core)
     secondary_ranks = average_rank(secondary)
     denominator = max(n - 1, 1)
-    core_percentiles = [(n - rank) / denominator for rank in core_ranks]
-    secondary_percentiles = [(n - rank) / denominator for rank in secondary_ranks]
+    core_percentiles = [(rank - 1.0) / denominator for rank in core_ranks]
+    secondary_percentiles = [(rank - 1.0) / denominator for rank in secondary_ranks]
     core_top = {ids[i] for i in core_order[:k]}
 
     trials = []
