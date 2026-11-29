@@ -314,16 +314,20 @@ def parse_capabilities(xml_bytes: bytes) -> dict:
 
 
 def read_bounded(response: requests.Response, limit: int = MAX_BYTES) -> bytes | None:
+    """Read a bounded response and always release the underlying connection."""
     chunks = []
     total = 0
-    for chunk in response.iter_content(chunk_size=65536):
-        if not chunk:
-            continue
-        total += len(chunk)
-        if total > limit:
-            return None
-        chunks.append(chunk)
-    return b"".join(chunks)
+    try:
+        for chunk in response.iter_content(chunk_size=65536):
+            if not chunk:
+                continue
+            total += len(chunk)
+            if total > limit:
+                return None
+            chunks.append(chunk)
+        return b"".join(chunks)
+    finally:
+        response.close()
 
 
 def save_response(name: str, body: bytes, suffix: str) -> str:
