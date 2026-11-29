@@ -54,10 +54,14 @@
       "report": "data/suparco/portal_access_audit.json"
     },
     "interactive_portal_export_api_verified": true,
-    "raw_raster_or_vector_downloads_retrieved": 1,
-    "raw_geospatial_features_retrieved": 2363,
+    "raw_raster_or_vector_downloads_retrieved": 3,
+    "raw_geospatial_features_retrieved": 2367,
     "complete_raster_datasets_downloaded": 0,
-    "single_tile_samples_downloaded": 2
+    "single_tile_samples_downloaded": 2,
+    "downloaded_administrative_boundary_districts": [
+      "Chagai",
+      "Washuk"
+    ]
   },
   "portals": [
     {
@@ -803,6 +807,58 @@
         "The endpoint response contains ranks, districts, provinces and area values but no field inventory method, plot data, QA flags or uncertainty.",
         "Ranked forest-cover area is not a statement about the geological or rover-operational suitability of any district."
       ]
+    },
+    {
+      "id": "geoforestry_chagai_washuk_district_boundaries",
+      "portal": "geoforestry",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/boundaries/district",
+      "retrieval_date": "2026-11-29",
+      "observation_type": "administrative district boundary geometry",
+      "crs": "WGS84 longitude/latitude; API JSON did not declare a CRS field",
+      "districts": [
+        {
+          "district": "Chagai",
+          "province": "Balochistan",
+          "id": 395641,
+          "geometry_type": "MultiPolygon",
+          "boundary_vertices": 3740,
+          "bounds_wgs84": {
+            "west": 60.884209711,
+            "east": 65.513311997,
+            "south": 27.884491912,
+            "north": 29.855860727
+          },
+          "label_point": [
+            63.423596061,
+            28.8710735
+          ],
+          "artifact": "data/suparco/api_responses/geoforestry_district_boundaries_chagai.json"
+        },
+        {
+          "district": "Washuk",
+          "province": "Balochistan",
+          "id": 395777,
+          "geometry_type": "MultiPolygon",
+          "boundary_vertices": 2797,
+          "bounds_wgs84": {
+            "west": 62.774883,
+            "east": 66.030080996,
+            "south": 26.893329993,
+            "north": 28.711672999
+          },
+          "label_point": [
+            64.347237571,
+            27.801556
+          ],
+          "artifact": "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json"
+        }
+      ],
+      "limitations": [
+        "These are administrative district boundaries with a point label for each district, not geodetic field stations or GNSS measurements.",
+        "District boundary geometry does not identify the exact playa, Hamun-i-Mashkel survey polygon, candidate sample locations, surface material or safe access corridor.",
+        "The API response did not provide survey date, source scale, horizontal accuracy, topology QA or a licence statement.",
+        "Use only as broad administrative context; do not infer candidate-site locations from district centroids or label points."
+      ]
     }
   ],
   "field_activity_documentation": {
@@ -1105,7 +1161,49 @@
           "note": "The client JS defines a base variable for this service; app base path remains to be established. Root-level guess returned 404."
         }
       },
-      "raw_project_field_observations_added": 0
+      "raw_project_field_observations_added": 0,
+      "province_specific": {
+        "balochistan_stats": {
+          "status": "retrieved_json",
+          "http_status": 200,
+          "artifact": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
+          "fields": [
+            "coverage_2019",
+            "coverage_2025",
+            "afforestation_area",
+            "deforestation_area",
+            "stable_forest_area",
+            "species_distribution",
+            "timestamp"
+          ]
+        },
+        "balochistan_top_districts_2025": {
+          "status": "retrieved_json",
+          "http_status": 200,
+          "count": 10,
+          "artifact": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json"
+        },
+        "sindh_top_districts_2025": {
+          "status": "retrieved_json",
+          "http_status": 200,
+          "count": 10,
+          "artifact": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json"
+        },
+        "boundaries": {
+          "status": "retrieved_json",
+          "http_status": 200,
+          "districts": [
+            "Chagai",
+            "Washuk"
+          ],
+          "feature_count_per_district": 2,
+          "artifacts": [
+            "data/suparco/api_responses/geoforestry_district_boundaries_chagai.json",
+            "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json"
+          ],
+          "interpretation": "Administrative MultiPolygon boundary plus label point. Not a field survey or candidate-site outline."
+        }
+      }
     }
   }
 }
