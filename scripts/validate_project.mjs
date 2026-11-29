@@ -195,6 +195,10 @@ assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUP
 const suparcoInventory = JSON.parse(read("data/suparco/public_product_inventory.json"));
 assert.equal(suparcoInventory.portals.length, 5, "All five owner-supplied SUPARCO portals must be audited");
 assert.equal(suparcoInventory.products.length, 8, "SUPARCO published product summary inventory changed");
+const suparcoLakeRows = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.dated_lake_area_observations?.imagery_observation_rows || [];
+assert.equal(suparcoLakeRows.length, 12, "SUPARCO's 12 dated lake-area imagery observations must be preserved");
+assert(suparcoLakeRows.every((row) => row.observation_date && row.district && Number.isFinite(row.area_2026_km2)), "SUPARCO lake records require dated numeric satellite observations");
+assert.equal(suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.dated_lake_area_observations?.spatial_join_allowed, false, "Do not infer coordinates or spatial joins missing from the published lake table");
 assert(suparcoInventory.products.some((p) => p.id === "hunza_glacier_change_2013_2025"), "SUPARCO Hunza/Hispar glacier evidence is missing");
 assert(suparcoInventory.products.some((p) => p.id === "glof_status_snapshots_2026"), "SUPARCO glacial-lake status snapshots are missing");
 assert.equal(suparcoInventory.field_activity_documentation.raw_values_available, false, "Do not imply SUPARCO field activity photos are raw data");
