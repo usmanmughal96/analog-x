@@ -43,6 +43,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
 | [Field Validation Kit](https://usmanmughal96.github.io/analog-x/field-validation.html) | Offline-first stations, protocols and observation capture |
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
+| [SUPARCO public evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) | Five public climate portals, dated satellite-monitoring summaries and field-activity documentation—with limits preserved |
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
 | [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
@@ -86,7 +87,7 @@ The local Agent Bay reviews terrain morphology, climate and campaign context, su
 
 ### Field operations, not just a map
 
-The Field Evidence Passport and offline-first Field Validation Kit support station planning, GNSS observations, explicit UTC station and instrument-batch timestamps, instrument/calibration provenance, units, uncertainty, notes, optional photos and exportable records. The observation ledger remains empty until physical measurements are collected and reviewed.
+The Field Evidence Passport and offline-first Field Validation Kit support station planning, GNSS observations, explicit UTC station and instrument-batch timestamps, instrument/calibration provenance, units, uncertainty, notes, optional photos and exportable records. The observation ledger remains empty until physical measurements are collected and reviewed. SUPARCO's public portal summaries are catalogued separately as satellite-derived/context evidence; the glacier gallery documents ice-core, GPR and field-survey activity, but raw station/sample records were not available for import. See the [SUPARCO evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) and [portal audit](docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md).
 
 ## From discovery to independent validation
 
@@ -124,6 +125,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
 | ATFA domain review | **41 site-track cases · 0 reviews** | Blinded packet committed; project-assigned classes and scores withheld pending reviewers |
 | Rover mobility assessment | **Not established** | No named vehicle, route-specific engineering package or instrumented trials |
+| SUPARCO public monitoring | **5 portals · 8 summaries** | Dated satellite-derived evidence catalogued; raw geospatial exports/field measurements not ingested |
 | Physical field observations | **0** | No physical Pakistan field validation is claimed |
 
 ### What “ranking ready” means
