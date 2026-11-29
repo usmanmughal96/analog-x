@@ -125,7 +125,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
 | ATFA domain review | **41 site-track cases · 0 reviews** | Blinded packet committed; project-assigned classes and scores withheld pending reviewers |
 | Rover mobility assessment | **Not established** | No named vehicle, route-specific engineering package or instrumented trials |
-| SUPARCO public monitoring | **5 portals · 10 summaries · 2,363 EMIS points · 15 identified lake series · GeoForestry stats** | Full atmospheric WFS GeoJSON/CSV + XSD and QA ingested; sensor provenance remains unverified |
+| SUPARCO public monitoring | **5 portals · 14 summaries · 2,363 EMIS points · 15 identified lake series · GeoForestry stats & Chagai/Washuk boundaries** | Full atmospheric WFS GeoJSON/CSV + XSD and QA ingested; sensor provenance remains unverified |
 | Physical field observations | **0** | No physical Pakistan field validation is claimed |
 
 ### What “ranking ready” means
