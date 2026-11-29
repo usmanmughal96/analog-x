@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T13:02:32+00:00",
-  "repository_commit_before_manifest_commit": "3d40047e48e38602bf552cf543df2b6007ee6eac",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-11-29T13:03:19+00:00",
+  "repository_commit_before_manifest_commit": "e830397372f94a6bf0b996a626a96d6f149193e8",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 264,
-  "source_registry_sha256": "fb5709ad0ae8e36f604a3438bcd0ea5a6dcca0f81aac46b6b3a95f8a502bdd71",
+  "file_count": 271,
+  "source_registry_sha256": "647102cf88ddaf1a3cb5d2be4bcc213e0defdc0b2f110e78b7019b30ef2ea23e",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -191,13 +191,15 @@
       "doi_or_identifier": null,
       "artifacts": [
         "data/moon/shackleton_diviner_prp.json",
-        "data/moon/shackleton_polar_evidence.json"
+        "data/moon/shackleton_polar_evidence.json",
+        "data/moon/shackleton_diviner_qa.json"
       ],
       "limitations": [
         "Diviner PRP V2.0 is a historical model-derived thermal product, not an in-situ ice measurement.",
         "The -999 sentinel is a censored model depth greater than 2.8738 m; it is not zero or a valid numeric depth.",
         "Negative non-sentinel and above-threshold depths are excluded from valid-depth statistics and separately counted by QA.",
-        "A surface-stability classification does not establish ice abundance, concentration, purity, thickness, accessibility, extractability or reserves."
+        "A surface-stability classification does not establish ice abundance, concentration, purity, thickness, accessibility, extractability or reserves.",
+        "The committed QA artifact checks record accounting, valid/censored/invalid value categories and threshold semantics; it does not propagate thermal-model parameter, terrain-registration or illumination uncertainty."
       ]
     },
     {
@@ -396,7 +398,7 @@
     },
     {
       "id": "uahirise_nili_patera_dtm",
-      "state": "planned",
+      "state": "processed",
       "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
       "name": "University of Arizona HiRISE DTM \u2014 Nili Patera moving dunes",
       "url": "https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890",
@@ -406,11 +408,13 @@
         "data/mars/nili_patera_hirise_local.json"
       ],
       "limitations": [
-        "The full 430,063,620-byte raster has been identified and a reproducible processing workflow added; state remains planned until the workflow commits a verified output.",
-        "The DTM PDS-label bounding box does not intersect the original MOLA comparison AOI; the matching MOLA values are extracted over the separate DTM footprint only.",
-        "The local study is a moving-dune observation and may contain temporal surface change between HiRISE stereo and MOLA mapping epochs.",
-        "Area-averaged DTM elevation compared with MOLA 64 ppd binned elevation is sensitive to spatial support, vertical datum, image/track registration and observation counts.",
-        "The 10 m resampled slope/relief descriptors are not native-pixel hazard maps or rover safety evidence."
+        "The 1.01 m/pixel full DTM was downloaded, hash-verified and processed; derived slope/relief summaries use ~10 m analysis support, not native 1 m hazard certification.",
+        "The DTM PDS-label footprint does not intersect the original MOLA comparison AOI; matching MOLA cells were extracted over the separate DTM footprint.",
+        "MOLA count layer shows 81/162 local cells observed (50%); only 53 observed MOLA cells are paired with valid DTM means. Do not treat interpolated/no-return cells as independent measurements.",
+        "Paired elevation comparison: bias +2.6712 m, MAE 7.1991 m, RMSE 9.2615 m; correlation is descriptive, not independent validation or proof of absolute vertical accuracy.",
+        "Area-averaged DTM elevation compared with MOLA binned elevation is affected by spatial support, vertical reference, image/track registration, observation geometry and temporal dune-surface change.",
+        "No uncertainty propagation, independent control-point co-registration or rover mobility assessment has been performed.",
+        "The 10 m resampled slope/relief descriptors do not include boulder hazards, soil strength, bearing, traction, wheel interaction or vehicle limits."
       ]
     },
     {
@@ -435,8 +439,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 23102,
-      "sha256": "41936d7e303a7c73fb8d9a682eb6d56fa553e063d91ba920b6094211836bc5cd",
+      "size_bytes": 24112,
+      "sha256": "8f893580d832b1e5c95c1aee916177104355e6794d9028d9cba2b5f05564f412",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -477,8 +481,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 5052,
-      "sha256": "1f692f6f6a83ad3a376c6c11d691b631aa885ec56c06e19d78206ab6e80b474c",
+      "size_bytes": 5241,
+      "sha256": "1dc869a729a75d5c47e6174866233b93256666187a5ccab2922041a1436fd513",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -548,6 +552,12 @@
       "evidence_class_hint": "global_discovery_output"
     },
     {
+      "path": "data/mars/nili_patera_hirise_local.json",
+      "size_bytes": 61217,
+      "sha256": "a03773d19f53262118d612e09733325abaaf78c23f2088d0b57c6833ef29a765",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/moon/diviner_prp_diagnostic/report.json",
       "size_bytes": 111730,
       "sha256": "8346d1af77f147db1aca0ff0ff4afb218d831bbe391548923465e331f02151ad",
@@ -567,8 +577,8 @@
     },
     {
       "path": "data/moon/lola_psr_site_overlap.json",
-      "size_bytes": 3584292,
-      "sha256": "a3da4ea5cf9a4a036ab6db0e633ae94e2ac4b17c858b9a8bf7ab6df3a42977ef",
+      "size_bytes": 3580082,
+      "sha256": "2f1d9ac0d33defe612cd33d9e8c6560bf1134e29f21e86ba9a900a0d90a273dd",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1011,8 +1021,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 26557,
-      "sha256": "fb5709ad0ae8e36f604a3438bcd0ea5a6dcca0f81aac46b6b3a95f8a502bdd71",
+      "size_bytes": 27283,
+      "sha256": "647102cf88ddaf1a3cb5d2be4bcc213e0defdc0b2f110e78b7019b30ef2ea23e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1097,6 +1107,12 @@
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
       "sha256": "3ce19076f8babd15b53debe399157b2835b9accec6e5c8a590cb700da09f59fa",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/atfa_external_review_packet.json",
+      "size_bytes": 173246,
+      "sha256": "a412f8529024926cf5f10495c28cf7e822e0d6a5d8e46e6ba9d00fa85f3ae587",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1347,14 +1363,14 @@
     },
     {
       "path": "scripts/process_lunar_psr_vectors.py",
-      "size_bytes": 20963,
-      "sha256": "0689d778e3666deb1686500dc67ecb94732ad6c5b41255fab2670c98c02f5425",
+      "size_bytes": 20948,
+      "sha256": "10689cf890b2ff26b2746431c825f98974a9e163f304346dab455af41776eb05",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "scripts/process_nili_patera_hirise_dtm.py",
-      "size_bytes": 26236,
-      "sha256": "9d6482dd63c05ee36b680a7890a9d129e34f2c8de3814f9da1be0efb7c53ff81",
+      "size_bytes": 28481,
+      "sha256": "d342ea4af2baeb510afcc8c6a5b16a0fb17849cc0a73091c12b3c66967910df2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1388,6 +1404,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/validate_atfa_review_return.py",
+      "size_bytes": 6859,
+      "sha256": "3209ef41138463638c90480297a583616c03065a1c69b3f1d3cf68887f1aa55c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/validate_evidence_inventory.py",
       "size_bytes": 1836,
       "sha256": "0f76b77801045ec4229a924dfe455ed9a9139b70ed1fd7b093d3b7820c805fdb",
@@ -1407,8 +1429,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 35266,
-      "sha256": "48cee343d20da7f1a183bed12c445473c823c4ed94276379c5ba119e070b0f8f",
+      "size_bytes": 37258,
+      "sha256": "0b94ae635ebdae4449324b4941dd59a1a870252bc18e2b2791c7f123ee0c9912",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1463,6 +1485,18 @@
       "path": "docs/API_KEY_SETUP.md",
       "size_bytes": 1955,
       "sha256": "64f456c160ec7e9f7d88c2a5a71389f0363b8f953ae8d15a71a0ebeb7f357c99",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/ATFA_EXTERNAL_REVIEW_GUIDE.md",
+      "size_bytes": 4540,
+      "sha256": "494d1885c650bbc596b69e81a8f2eedb4654941acc180742245294fd6d96207f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/ATFA_REVIEW_RETURN_SCHEMA.json",
+      "size_bytes": 2866,
+      "sha256": "b4941f91598385b6ae67ea6a2045c610189df914f64c50cacad16a380d3b5e7e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1539,8 +1573,8 @@
     },
     {
       "path": "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
-      "size_bytes": 5839,
-      "sha256": "64e27cd520a20496aaf21d3fd313e79b0574139ac075e4cbdff7e6a6d9a7ecb0",
+      "size_bytes": 5896,
+      "sha256": "a48f25b5a23c440dc4ac5105b8de5962803a515717b04fb0fad6c6884be2636a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1563,8 +1597,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 17471,
-      "sha256": "472349efaee0775490925b34e2ebe66d90967349d747557e9535242d21cb650e",
+      "size_bytes": 18228,
+      "sha256": "7cfb08241e7784d254873c7f7d183fbb75c65a61206f6dd1b68e0033d9bf10ef",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1599,8 +1633,8 @@
     },
     {
       "path": "docs/REPOSITORY_STATUS.md",
-      "size_bytes": 6150,
-      "sha256": "17cb3074928fadf77039d2d7e0e38764305e15919f3cd7d559f8f62b85c90f28",
+      "size_bytes": 6585,
+      "sha256": "9b402e8f3f088bfc443c8715f7571ac35e72f1c9420b534833395a92e5508c6a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1617,14 +1651,20 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 15963,
-      "sha256": "b3f326d846c18df4c08392d574e2e536f2b3f9b65d81916c3e87e7fcdb77e1c3",
+      "size_bytes": 18378,
+      "sha256": "a6b55922a78bf99f1a1b6ea4a91826ca7566f6459269b8d3706a9a1e8c94d5b2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SUPARCO_REQUEST_EMAIL.md",
       "size_bytes": 1260,
       "sha256": "428b1e9f5323a3603c3d1cc87eba1bc6cdef155e17a5272e1aa7c07f2e56f8e6",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/build-atfa-external-review-packet.yml",
+      "size_bytes": 2432,
+      "sha256": "6679dc0df04192321236dfc45b14fab8c586492225396b5e960c1a34940cf0d4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1665,8 +1705,8 @@
     },
     {
       "path": ".github/workflows/build-transferability.yml",
-      "size_bytes": 5728,
-      "sha256": "0e1f7fcd8373996323573b411624bc24c69bc6d39cd1f1a5b7476354e4518f63",
+      "size_bytes": 6347,
+      "sha256": "aaddc7b84f855cf475fe1ecef57a3a07a00d21fc32983b7845367d59f4e3ebc7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1743,8 +1783,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 13961,
-      "sha256": "b166ada89652939bf3135a09e454654d8f00fe6cdde5f68172f41ac40d80ae02",
+      "size_bytes": 14030,
+      "sha256": "d59aeda96d7b4557928be43ebaece6aa10c79139f7d8dc0e76bd379e85b36152",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1755,8 +1795,8 @@
     },
     {
       "path": ".github/workflows/process-nili-patera-hirise-dtm.yml",
-      "size_bytes": 2362,
-      "sha256": "7b6f01a9ecf763fc52fcb6a241c1c5bdf2b2b4d2559d7a2c42499b01ee819795",
+      "size_bytes": 2355,
+      "sha256": "608c6a5bc39ca2af3198551bb8076da01d49dd223d6f9e0798bc6a377a9e7757",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1781,6 +1821,12 @@
       "path": "tests/test_atfa_external_review_packet.py",
       "size_bytes": 3084,
       "sha256": "9ab82cf7a4230196c62c9e43070c1c47e2137ffe65eb8341536e303b58539cf8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_atfa_review_return_validator.py",
+      "size_bytes": 5420,
+      "sha256": "60340123e3e46858f01c8ed58e347e4e0b62b9e93154bc5e5801c06f27ead088",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1851,8 +1897,8 @@
     },
     {
       "path": "tests/test_nili_patera_hirise_dtm.py",
-      "size_bytes": 2911,
-      "sha256": "62e387ed9b716e515be1404c8ebbe058eef9e51b002245eaf7aca2084504c91e",
+      "size_bytes": 5103,
+      "sha256": "335f2493eb1505d41fad2fd3087a89a91699e58f57ea235418b888ae177cb674",
       "evidence_class_hint": "method_or_documentation"
     },
     {
