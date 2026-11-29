@@ -356,9 +356,12 @@ def spatial_block_bootstrap(
         },
         "ice_depth_category_fraction_of_aoi_pct": {
             key: {
-                "point_estimate": round(float(point["category_pct"][key]), 6)
-                if point["category_pct"][key] is not None else None,
+                "point_estimate": round(float(
+                    point["surface_stable_pct"] if key == "surface_stable"
+                    else point["category_pct"][key]
+                ), 6),
                 "spatial_block_bootstrap_95pct_interval": interval(values),
+                "is_subset_of_valid_depths": key == "surface_stable",
             }
             for key, values in category_samples.items()
         },
