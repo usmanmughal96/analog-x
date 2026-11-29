@@ -30,6 +30,7 @@ JSON_ENDPOINTS = [
 CAPABILITIES_ENDPOINTS = [
     ("emis_wms_capabilities", BASE + "/emis/api/geoserver.php", {"service": "WMS", "request": "GetCapabilities"}),
     ("emis_wfs_capabilities", BASE + "/emis/api/geoserver.php", {"service": "WFS", "request": "GetCapabilities"}),
+    ("emis_wcs_capabilities", BASE + "/emis/api/geoserver.php", {"service": "WCS", "request": "GetCapabilities"}),
 ]
 RASTER_PROBE = BASE + "/data/Lahore_1985-2015.tif"
 SENSITIVE_PATH = re.compile(r"(/api/area/csv/)[^/]+(/)", re.I)
@@ -161,6 +162,52 @@ def main() -> None:
         except requests.RequestException as exc:
             row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
         records.append(row)
+
+    # Read-only WFS schema discovery and tiny GeoJSON samples. No WFS Transaction requests.
+    wfs_url = BASE + "/emis/api/geoserver.php"
+    feature_types = ["emis:atmospheric_data", "emis:wind_direction_2025_01_shp", "emis:pak_neibours"]
+    for feature_type in feature_types:
+        safe_name = feature_type.replace(":", "_")
+        for request_name, params, suffix in [
+            ("describe", {"service": "WFS", "version": "2.0.0", "request": "DescribeFeatureType", "typeNames": feature_type}, "xml"),
+            ("sample", {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": feature_type, "count": "3", "startIndex": "0", "outputFormat": "application/json", "srsName": "EPSG:4326"}, "json"),
+        ]:
+            row = {"id": f"emis_wfs_{request_name}_{safe_name}", "url": safe_url(wfs_url),
+                   "request_method": "GET", "query": params, "retrieved_at_utc": utc_now(),
+                   "status": "not_retrieved"}
+            try:
+                response = session.get(wfs_url, params=params, timeout=TIMEOUT, stream=True)
+                row.update(http_status=response.status_code, final_url=safe_url(response.url),
+                           content_type=response.headers.get("Content-Type", "").split(";")[0],
+                           content_length=response.headers.get("Content-Length"))
+                if not response.ok:
+                    row["status"] = "http_error"
+                    row["body_prefix"] = response.text[:160]
+                else:
+                    body = read_bounded(response)
+                    if body is None:
+                        row["status"] = "response_exceeds_5_mib_not_saved"
+                    elif suffix == "json":
+                        parsed = json.loads(body.decode("utf-8-sig"))
+                        row["summary"] = summarize_json(parsed)
+                        row["status"] = "retrieved_feature_sample"
+                        row["artifact"] = save_response(row["id"], body, "geojson")
+                    else:
+                        root = ET.fromstring(body)
+                        schema_elements = []
+                        for element in root.iter():
+                            local = element.tag.rsplit("}", 1)[-1]
+                            if local in ("element", "complexType", "simpleType", "sequence"):
+                                attrs = {k: v for k, v in element.attrib.items() if k in ("name", "type", "minOccurs", "maxOccurs")}
+                                if attrs:
+                                    schema_elements.append({"element": local, **attrs})
+                        row["summary"] = {"root_element": root.tag.rsplit("}", 1)[-1],
+                                          "schema_elements": schema_elements[:250]}
+                        row["status"] = "retrieved_feature_schema"
+                        row["artifact"] = save_response(row["id"], body, "xsd")
+            except (requests.RequestException, json.JSONDecodeError, UnicodeDecodeError, ET.ParseError) as exc:
+                row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
+            records.append(row)
 
     raster = {"id": "waterways_lahore_1985_2015_geotiff", "url": RASTER_PROBE,
               "request_method": "HEAD_then_range_GET", "retrieved_at_utc": utc_now(),
