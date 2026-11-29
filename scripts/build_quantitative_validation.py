@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import math
 """Build transparent global, robustness, second-source, geology and field evidence diagnostics."""
 from __future__ import annotations
 
