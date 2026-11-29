@@ -99,7 +99,7 @@ class DivinerQaReportTests(unittest.TestCase):
         self.assertTrue(stable["is_subset_of_valid_depths"])
         self.assertLessEqual(stable["point_estimate"], valid["point_estimate"])
         self.assertFalse(report["uncertainty_and_validation_status"]["thermal_model_parameter_uncertainty_propagated"])
-        self.assertIn("not Diviner model parameter uncertainty", spatial["interpretation"])
+        self.assertIn("not thermal-model parameter uncertainty", spatial["interpretation"])
 
     def test_rejects_missing_spatial_bootstrap_output(self):
         source = self.source()
