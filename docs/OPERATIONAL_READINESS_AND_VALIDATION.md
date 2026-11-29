@@ -66,6 +66,11 @@ Never commit, email to reviewers or publish the private case key. The evaluator 
 
 The [field-validation.html](../field-validation.html) kit captures observations locally in the browser. The repository ledger remains empty until real, documented observations are deliberately exported, checked and incorporated.
 
+### SUPARCO public source intake
+
+SUPARCO's public Space4Climate summaries now provide satellite-derived context for the Hunza/Hispar cryosphere, glacial-lake status, forest disturbance, river morphology and coastal change. Its glacier portal also documents ice-core, debris-cover survey and Biafo GPR field activities. The public pages reviewed do not expose the corresponding raw field measurement tables, GNSS coordinates, UTC measurement times, instrument/calibration records, uncertainty or sample custody. These references are catalogued in [the SUPARCO audit](SUPARCO_PUBLIC_PORTAL_AUDIT.md) and [structured inventory](../data/suparco/public_product_inventory.json); they are not field-ledger records. EPA calibration context in the smog bulletin is not measurement evidence from the project's geological field sites.
+
+
 ### Site-specific sequence
 
 | Priority | Candidate | First bounded experiment | Minimum independent evidence | Caution |
