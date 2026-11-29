@@ -17,7 +17,7 @@
 | Pakistan field experiments | Not started | Campaign plan, station designs, protocols and an empty observation ledger | Permissions, field team, calibrated equipment, GNSS observations, samples and independent review |
 | Independent expert confirmation | Awaiting reviewers | 96-case blind terrain packet (48 Moon, 48 Mars) plus a separate ATFA packet of 41 site-track cases across 10 environments and 9 tracks; both have zero returned decisions | Qualified reviewers must return evidence-backed judgements and independent sources |
 | Rover / mission suitability | Not established | Regional terrain products and 5 m lunar Site04 terrain/uncertainty descriptors | Vehicle definition, hazard maps, mobility/traction/bearing data, route tests and engineering approval |
-| Production API | Basic production integration verified | Live health/catalogue/manifest, CORS and unauthenticated 401 boundary checks; local API smoke tests | Authenticated production create/read/delete round-trip (enabled by Actions secret) |
+| Production API | Authenticated production API CRUD verified | Live health/catalogue/manifest, CORS, unauthenticated 401 boundary and authenticated POST/GET/DELETE/cleanup round-trip in Pages run #876 | Optional Cloudflare Worker remains a separate deployment and is not yet live-verified |
 | Optional cloud agent | Code and deployment workflow exist | Worker routes and data-source calling logic exist; Wrangler dry-run is part of CI | Cloudflare account/token and AI binding secrets; successful deploy plus live health/scout/analyze test |
 
 ## Ranking validation
@@ -108,9 +108,7 @@ Required evidence includes high-resolution co-registered terrain, boulder/crater
 
 ## Production engineering gates
 
-The Pages validation has previously verified production API health/catalogue/manifest reads, CORS and the expected 401 response for an unauthenticated protected request. These do not prove a successful write using the production secret.
-
-The updated Pages workflow has an optional authenticated production POST/GET/DELETE/cleanup round-trip. It is skipped with a warning unless the repository Actions secret `ANALOGX_API_BEARER_TOKEN` is configured. The test creates a uniquely named ephemeral CI record, reads it back, deletes it and verifies absence; it does not write a scientific observation into the field ledger.
+The Pages validation has verified production API health/catalogue/manifest reads, CORS and the expected 401 response for an unauthenticated protected request. On 29 November 2026, Pages run #876 also completed the authenticated production POST/GET/DELETE/cleanup round-trip successfully. The workflow created a uniquely named ephemeral synthetic CI record, read it back, deleted it and verified its absence. This verifies the production write path; it does not represent physical field collection or a scientific observation.
 
 The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deployment remains conditional on `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; the AI-backed analyze route additionally requires the Worker's AI binding. A successful Wrangler dry-run is not a live deployment. After secrets and binding are configured, verify live health, scout data retrieval, AI analyze response, CORS, error paths, rate limits and provider quotas.
 
@@ -118,7 +116,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 
 | Priority | Work that can be done in the repository | External/input dependency |
 |---:|---|---|
-| 1 | Review the completed PGDA/LROC PSR polygon comparison and verify Atlas feature/data-quality semantics | Independent lunar cartography review; Atlas quality-code legend interpretation remains open |
+| 1 | Preserve the completed PGDA/LROC PSR comparison and document the limits of the Atlas metadata fields | Public Atlas pages expose a Data Quality code but no numeric legend; LROC/ASU clarification and independent lunar cartography review remain open |
 | 2 | Run and review the implemented mission-date SPICE + local-horizon pipeline for the declared mission interval; add terrain-error propagation and broader spatial coverage | Operator-supplied mission interval; uncertainty propagation, full-AOI coverage and independent review |
 | 3 | Propagate Diviner model, fit, terrain-registration and illumination uncertainty separately; obtain lunar thermal specialist review | The 5 km finite-AOI spatial bootstrap and QA accounting are complete; model and instrumental uncertainty remain outstanding |
 | 4 | Audit the processed local HiRISE/MOLA pair | Vertical datum and control-point registration, source/derived uncertainty propagation, temporal dune-change sensitivity and independent specialist review |
@@ -126,7 +124,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 | 6 | Send the 41-case blinded ATFA packet to qualified planetary/field reviewers and collect signed evidence-backed decisions | External planetary/field domain reviewers |
 | 7 | Prepare field stations, forms, safety and calibration controls | Permissions, field team and real campaign |
 | 8 | Build rover constraints matrix and route-evidence schema | Identified vehicle, engineering limits, hardware/trials |
-| 9 | Add authenticated production API roundtrip and Worker deployment checks | Repository bearer token and Cloudflare credentials/AI binding |
+| 9 | Production API authenticated CRUD round-trip passed; deploy the optional Cloudflare Worker and verify live /health, /scout and /analyze routes | Cloudflare API token, account ID, AI binding and live endpoint verification |
 
 ## Current explicit conclusion
 
@@ -136,4 +134,4 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 - **Rover operational suitability:** not established.
 - **Lunar PSR geometry:** full PGDA and LROC companion sources compared for 80°S–90°S; PGDA 1,421 AOI intersections and 252.119252 km² union; LROC three AOI intersections, 241.985 km² clipped union and IoU 0.954261. Specialist cartographic review, Atlas quality-code interpretation and mission-date illumination remain open.
 - **Mars high-resolution terrain:** the original comparison AOI still lacks a HiRISE DTM. A separate local moving-dune DTM (1.01 m/pixel) + MOLA 64 ppd study is fully processed; registration, vertical-reference, uncertainty and temporal-change validation remain open.
-- **Production API:** authenticated round-trip awaiting secret-enabled CI execution; optional cloud Worker deployment awaiting credentials and live verification.
+- **Production API:** authenticated production POST/GET/DELETE/cleanup round-trip passed in GitHub Pages run #876; the optional Cloudflare Worker remains undeployed or unverified pending credentials, AI binding and live route tests.

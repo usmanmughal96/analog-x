@@ -50,6 +50,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
+| [LROC PSR Atlas metadata audit](docs/LROC_PSR_ATLAS_METADATA_AUDIT.md) | Shackleton Atlas fields, the unresolved Data Quality code, PSR product lineage and interpretation limits |
 
 ## The research network
 
