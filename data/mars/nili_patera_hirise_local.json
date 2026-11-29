@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T12:52:29+00:00",
+  "generated_at_utc": "2026-11-29T12:59:19+00:00",
   "status": "processed_local_dtm_with_co_located_mola_context",
   "study_area": {
     "name": "Nili Patera moving-dune HiRISE DTM local footprint",
@@ -162,6 +162,75 @@
       "pearson_r": 0.963907,
       "spearman_rho": 0.973606,
       "note": "Coarse-grid comparison of 1.01 m HiRISE DTM area-mean elevation against observed MOLA 64 ppd cell elevation. It is not independent truth validation and is sensitive to datum, grid support, DTM/MOLA registration and MOLA sampling."
+    },
+    "mola_observation_count_sensitivity": {
+      "paired_mola_observation_count_distribution": {
+        "1": 3,
+        "2": 5,
+        "3": 29,
+        "4": 3,
+        "5": 3,
+        "6": 9,
+        "7": 1
+      },
+      "paired_mola_observation_count_summary": {
+        "minimum": 1,
+        "median": 3.0,
+        "maximum": 7
+      },
+      "threshold_trials": [
+        {
+          "minimum_mola_observation_count": 1,
+          "paired_cell_count": 53,
+          "bias_dtm_minus_mola_m": 2.6712,
+          "mae_m": 7.1991,
+          "rmse_m": 9.2615,
+          "pearson_r": 0.963907,
+          "spearman_rho": 0.973606,
+          "note": "Coarse-grid comparison of 1.01 m HiRISE DTM area-mean elevation against observed MOLA 64 ppd cell elevation. It is not independent truth validation and is sensitive to datum, grid support, DTM/MOLA registration and MOLA sampling."
+        },
+        {
+          "minimum_mola_observation_count": 2,
+          "paired_cell_count": 50,
+          "bias_dtm_minus_mola_m": 2.8988,
+          "mae_m": 7.1731,
+          "rmse_m": 9.3298,
+          "pearson_r": 0.964833,
+          "spearman_rho": 0.974831,
+          "note": "Coarse-grid comparison of 1.01 m HiRISE DTM area-mean elevation against observed MOLA 64 ppd cell elevation. It is not independent truth validation and is sensitive to datum, grid support, DTM/MOLA registration and MOLA sampling."
+        },
+        {
+          "minimum_mola_observation_count": 3,
+          "paired_cell_count": 45,
+          "bias_dtm_minus_mola_m": 2.9595,
+          "mae_m": 7.2566,
+          "rmse_m": 9.5653,
+          "pearson_r": 0.965296,
+          "spearman_rho": 0.975059,
+          "note": "Coarse-grid comparison of 1.01 m HiRISE DTM area-mean elevation against observed MOLA 64 ppd cell elevation. It is not independent truth validation and is sensitive to datum, grid support, DTM/MOLA registration and MOLA sampling."
+        },
+        {
+          "minimum_mola_observation_count": 5,
+          "paired_cell_count": 13,
+          "bias_dtm_minus_mola_m": 1.4426,
+          "mae_m": 5.9321,
+          "rmse_m": 7.9391,
+          "pearson_r": 0.975636,
+          "spearman_rho": 0.989011,
+          "note": "Coarse-grid comparison of 1.01 m HiRISE DTM area-mean elevation against observed MOLA 64 ppd cell elevation. It is not independent truth validation and is sensitive to datum, grid support, DTM/MOLA registration and MOLA sampling."
+        },
+        {
+          "minimum_mola_observation_count": 10,
+          "paired_cell_count": 0,
+          "bias_dtm_minus_mola_m": null,
+          "mae_m": null,
+          "rmse_m": null,
+          "pearson_r": null,
+          "spearman_rho": null,
+          "note": "No valid observed MOLA / HiRISE mean-elevation pairs."
+        }
+      ],
+      "interpretation": "This is a support-sensitivity diagnostic, not a correction for MOLA sampling bias or a measurement-uncertainty model. Thresholding changes the spatial sample and can reduce coverage substantially."
     },
     "paired_cell_table": [
       {
