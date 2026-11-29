@@ -16,7 +16,7 @@
     "interactive_gis_export_or_api_verified": true,
     "raw_raster_vector_or_station_files_downloaded": 0,
     "reuse_license_verified": false,
-    "note": "All five legacy pages were successfully retrieved by the bounded portal crawler (HTTP 200), as were the five current thematic pages and the latest-updates page. Public EMIS WMS/WFS/WCS services and read-only basin lookup APIs were verified. No complete source raster/vector export for GeoForestry, Geo-Waterways or Coastal was retrieved in this run.",
+    "note": "All five legacy portals and five current Space4Climate theme pages returned HTTP 200. Full EMIS WFS atmospheric vector records and GeoForestry summary JSON APIs were retrieved. One low-zoom GeoForestry Mapbox vector tile and one 256x256 raster tile were sampled; no complete GeoForestry raster/vector layer or complete Waterways layer was downloaded. Reuse license remains unverified.",
     "legacy_portal_urls_retrieved": true,
     "legacy_portal_note": "The bounded HTTP crawler retrieved all five user-supplied legacy portal pages successfully (HTTP 200) on 29 November 2026. It also retrieved all five current Space4Climate thematic pages and the latest-updates page (11/11 total pages HTTP 200). The web search reader itself did not parse some legacy pages, but the application crawler successfully fetched their HTML.",
     "page_crawl_summary": {
@@ -54,7 +54,10 @@
       "report": "data/suparco/portal_access_audit.json"
     },
     "interactive_portal_export_api_verified": true,
-    "raw_raster_or_vector_downloads_retrieved": 0
+    "raw_raster_or_vector_downloads_retrieved": 1,
+    "raw_geospatial_features_retrieved": 2363,
+    "complete_raster_datasets_downloaded": 0,
+    "single_tile_samples_downloaded": 2
   },
   "portals": [
     {
@@ -661,6 +664,145 @@
         "Underlying EPA hourly values/station identifiers are not supplied in the bulletin.",
         "AOD and tropospheric NO2 columns are not surface concentrations; this is not geological analog field validation."
       ]
+    },
+    {
+      "id": "geoforestry_national_forest_cover_stats_2026_11_29",
+      "portal": "geoforestry",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/forest-coverage",
+      "retrieval_date": "2026-11-29",
+      "source_timestamp": "2026-11-29T17:57:08.310123Z",
+      "observation_type": "SUPARCO portal-derived national forest-cover statistics",
+      "geographic_scope": "National response (province and district filters null)",
+      "metrics": {
+        "coverage_2019_ha": 2765065.014467788,
+        "coverage_2025_ha": 2791880.2840368114,
+        "net_difference_2019_2025_ha": 26815.269569023512,
+        "net_difference_percent_of_2019": 0.9697880313380205,
+        "reported_afforestation_area_ha": 251853.8849135522,
+        "reported_deforestation_area_ha": 225038.62029765444,
+        "reported_stable_forest_area_ha": 2540026.39964721
+      },
+      "species_distribution_ha": [
+        {
+          "type": "Sub Tropical Chir Pine",
+          "hectares": 687865.519130533
+        },
+        {
+          "type": "Moist Temperate",
+          "hectares": 682340.6863463558
+        },
+        {
+          "type": "Sub Tropical Broad Leaved",
+          "hectares": 545526.2272778226
+        },
+        {
+          "type": "Dry Temperate",
+          "hectares": 543648.7036388407
+        },
+        {
+          "type": "Mangroves/Sub Tropical Broad Leaved",
+          "hectares": 152307.98635171744
+        },
+        {
+          "type": "Sub Alpine",
+          "hectares": 148889.499186557
+        },
+        {
+          "type": "Alpine Meadows",
+          "hectares": 10865.554756164747
+        },
+        {
+          "type": "Alpine Scrub",
+          "hectares": 3842.9629628039665
+        }
+      ],
+      "artifact": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
+      "limitations": [
+        "Portal JSON was retrieved directly from the app-prefixed GeoForestry stats route, with national province/district filters null.",
+        "These are mapped/derived portal metrics. The returned schema does not include underlying plot measurements, model version, classification method, validation sample design, uncertainty or a forest inventory field table.",
+        "The 2019 to 2025 difference is the arithmetic difference between returned summary fields; it is not an independent estimate of net forest change.",
+        "Species-category areas are reproduced as returned; their sum does not exactly equal the coverage_2025 field, so no reconciliation is assumed.",
+        "Not evidence of field conditions at ANALOG-X playa/volcanic candidate sites."
+      ]
+    },
+    {
+      "id": "geoforestry_top10_district_forest_cover_2025",
+      "portal": "geoforestry",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts?metric=cover_2025&limit=10",
+      "retrieval_date": "2026-11-29",
+      "source_timestamp": "2026-11-29T17:57:08.670944Z",
+      "observation_type": "SUPARCO portal-derived ranked district forest-cover areas",
+      "metric": "cover_2025",
+      "unit": "ha",
+      "count": 10,
+      "records": [
+        {
+          "rank": 1,
+          "district": "Diamer",
+          "province": "Gilgit Baltistan",
+          "area_ha": 148906.52
+        },
+        {
+          "rank": 2,
+          "district": "Kohistan",
+          "province": "Khyber Pakhtunkhwa",
+          "area_ha": 148150.11
+        },
+        {
+          "rank": 3,
+          "district": "South Waziristan",
+          "province": "Khyber Pakhtunkhwa",
+          "area_ha": 128026.56
+        },
+        {
+          "rank": 4,
+          "district": "Upper Dir",
+          "province": "Khyber Pakhtunkhwa",
+          "area_ha": 113027.27
+        },
+        {
+          "rank": 5,
+          "district": "Rawalpindi",
+          "province": "Punjab",
+          "area_ha": 107461.78
+        },
+        {
+          "rank": 6,
+          "district": "Mansehra",
+          "province": "Khyber Pakhtunkhwa",
+          "area_ha": 98252.16
+        },
+        {
+          "rank": 7,
+          "district": "Swat",
+          "province": "Khyber Pakhtunkhwa",
+          "area_ha": 91435.41
+        },
+        {
+          "rank": 8,
+          "district": "Thatta",
+          "province": "Sindh",
+          "area_ha": 80317.96
+        },
+        {
+          "rank": 9,
+          "district": "Sujawal",
+          "province": "Sindh",
+          "area_ha": 76737.93
+        },
+        {
+          "rank": 10,
+          "district": "Neelum",
+          "province": "AJK",
+          "area_ha": 76632.08
+        }
+      ],
+      "artifact": "data/suparco/api_responses/geoforestry_top_districts_2025.json",
+      "limitations": [
+        "This is the portal's top-10 result for the 2025 forest-cover metric, not a complete national district table.",
+        "The endpoint response contains ranks, districts, provinces and area values but no field inventory method, plot data, QA flags or uncertainty.",
+        "Ranked forest-cover area is not a statement about the geological or rover-operational suitability of any district."
+      ]
     }
   ],
   "field_activity_documentation": {
@@ -903,6 +1045,67 @@
       "The collection has one row per each of 17 location labels per calendar month across 139 months; no duplicate location-month pairs were found.",
       "The 15 lake IDs and their three May 2026 image-area snapshots form a subset of SUPARCO's separate 84-lake inventory. Do not merge them with the later 130/131/115 PDGL reporting universes.",
       "Raw physical observations for ANALOG-X's Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar geology/terrain sites remain zero."
-    ]
+    ],
+    "geoforestry": {
+      "national_forest_stats": {
+        "status": "retrieved_json",
+        "endpoint": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/forest-coverage",
+        "http_status": 200,
+        "artifact": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
+        "fields": [
+          "coverage_2019",
+          "coverage_2025",
+          "afforestation_area",
+          "deforestation_area",
+          "stable_forest_area",
+          "species_distribution",
+          "province",
+          "district",
+          "timestamp"
+        ],
+        "limitations": [
+          "National default response has null province and district filters.",
+          "No underlying field plot values, classifier metadata, validation error matrix or uncertainty accompany the stats."
+        ]
+      },
+      "top_districts_2025": {
+        "status": "retrieved_json",
+        "endpoint": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts?metric=cover_2025&limit=10",
+        "http_status": 200,
+        "count": 10,
+        "artifact": "data/suparco/api_responses/geoforestry_top_districts_2025.json",
+        "limitations": [
+          "Top ten only, not complete district inventory.",
+          "No source plot measurements, data lineage or uncertainty provided."
+        ]
+      },
+      "map_layer_samples": {
+        "vector_tile": {
+          "status": "retrieved",
+          "http_status": 200,
+          "content_type": "application/vnd.mapbox-vector-tile",
+          "bytes": 12896,
+          "artifact": "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
+          "interpretation": "one low-zoom world tile sample only; not a complete downloadable vector layer"
+        },
+        "biomass_raster_tile": {
+          "status": "retrieved",
+          "http_status": 200,
+          "content_type": "image/png",
+          "bytes": 1556,
+          "width": 256,
+          "height": 256,
+          "artifact": "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
+          "interpretation": "one low-zoom tile sample only; not a complete raster product or ground measurement"
+        },
+        "waterways_tile": {
+          "status": "not_retrieved",
+          "http_status": 404,
+          "attempted_endpoint": "https://saccs.sgs-suparco.gov.pk/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf",
+          "note": "The client JS defines a base variable for this service; app base path remains to be established. Root-level guess returned 404."
+        }
+      },
+      "raw_project_field_observations_added": 0
+    }
   }
 }
