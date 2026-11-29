@@ -10,7 +10,7 @@
 | Global candidate screening | Complete inventory; ranking structure passes | 26,475/26,475 enumerated global land DEM tiles; 24/24 shards; 5,852,396 terrain windows; 1,200 candidates per target | Independent scientific labels, spatially blocked evaluation, source-family robustness and domain review |
 | Ranking sensitivity | Diagnostic added and run | 11 core/secondary rank-percentile blends are now computed for each planetary target | Scores are still based on the same GLO-90 source family; no external truth labels |
 | Analog transferability | 10 environments and 9 named experiment tracks | Experiment-level qualitative transfer rules and explicit non-transferability statements exist | External geologist/geomorphologist/planetary science review of the 41 site-track cases |
-| Lunar PSR geometry | Full inventory processed | 506,349 PGDA polygons; 506,349/506,349 source IDs present and unique; 10 geometries repaired; 1,421 positive-area intersections with the 29.6 km Shackleton comparison window; 252.119252 km² unioned overlap in projected map plane | LROC PSR Atlas ID/quality cross-reference; mission-date illumination; local horizon uncertainty; lunar science review |
+| Lunar PSR geometry | Full PGDA inventory plus LROC companion cross-check processed | 506,349 PGDA polygons; 1,421 positive-area intersections; 252.119252 km² PGDA union. LROC companion: 653 source polygons, three AOI intersections, 241.985 km² clipped union; PGDA/LROC union IoU 0.954261. Shackleton Atlas record SP_896450_1282030 centroid falls inside AOI | Interpret Atlas quality-code legend; independent lunar cartography review; mission-date illumination; local-horizon uncertainty |
 | Lunar historical illumination | Processed | 100 m WAC historical illumination-frequency products from 15 Feb 2010 to 5 Feb 2011 | Mission-window SPICE solar geometry and terrain horizon shadowing |
 | Lunar thermal context | Processed, model-derived; finite-AOI bootstrap implementation added | Diviner PRP V2.0 summaries for 6,823 Shackleton-window triangles; 2 cm annual-average median 103.786 K; annual maximum surface median 238.568 K; censoring categories accounted for | Refreshed 5 km block-bootstrap intervals are pending the full-source processing run; thermal-model parameter, instrumental and registration uncertainty remain unquantified |
 | Mars regional terrain | Regional core profile incomplete; separate local HiRISE/MOLA study processed | Original MOLA profile: 567/1,122 cells observed (50.53%); 1.01 m/pixel HiRISE dune DTM fully processed with ~10 m descriptors; separate local MOLA 64 ppd pairing has 53 observed cells (81/162 local MOLA cells observed) | Vertical reference/registration audit; propagate DTM and MOLA uncertainties; assess temporal dune change; independent geomorphology review; no rover-safety inference |
@@ -68,6 +68,16 @@ Spatial representativeness: the Diviner source processor now assigns triangles t
 
 Still required: a declared mission time window for the pinned NAIF kernels, local-horizon modeling from registered terrain, propagation of DEM/LOLA and Diviner model uncertainty, comparison with WAC history and independent lunar science review.
 
+### LROC companion PSR cross-check
+
+The official LROC South Pole 10 m/pixel PSR Mosaic page publishes a companion shapefile described as a digitization of South Pole PSRs larger than 5 km². The source page states that the polygons were identified using horizon elevations from polar DTMs at 60 m/pixel (82°S–90°S) and 120 m/pixel (81°S–82°S). The CI processor downloaded the 1,121,858-byte ZIP, SHA-256 `0274cb887bc108f0bb4e3c650beede9829c1cf0be1ce21b5f3e8256a2c29d250`, validated all four shapefile sidecars and transformed 653/653 source polygons into the same PGDA lunar polar-stereographic CRS.
+
+Three LROC polygons have positive-area intersections with the 29.6 km Shackleton AOI; their union is 241.984561 km² in projected map-plane area. Compared with the PGDA union (252.119252 km²), the union intersection is 241.269717 km², union area 252.834096 km² and Jaccard IoU 0.954261. All three LROC AOI-intersecting features overlap the PGDA union; six PGDA clipped features overlap the LROC union. This shows strong geometric consistency between the two mapped products for this AOI, not independent-sensor confirmation: both products rely on LOLA topography/horizon evidence and use different scale, digitization, minimum-area and boundary procedures.
+
+The matching LROC Atlas entry is `SP_896450_1282030` (Shackleton Crater), catalogue centroid −89.645°, 128.203°E, area 233.698 km², perimeter 70.320 km, coverage 65%, pixel-scale range 20–20 m/pixel, data-quality code 1. Its centroid projects inside the AOI, and its ID appears in the companion shapefile. The centroid check is not used as a polygon intersection. The data-quality code is preserved but not interpreted because its legend has not yet been reviewed. Neither LROC nor PGDA geometry detects water ice or establishes future illumination, access, safety or resource reserves.
+
+Machine-readable comparison: `data/moon/lroc_psr_mosaic_site_overlap.json`.
+
 ## Mars terrain evidence
 
 The current Nili Patera MOLA window contains 567 observed cells of 1,122 (50.53%) and 87 complete 3×3 neighborhoods. The profile is regional terrain context, not a continuous, high-resolution or rover-scale surface.
@@ -108,7 +118,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 
 | Priority | Work that can be done in the repository | External/input dependency |
 |---:|---|---|
-| 1 | Cross-reference mapped PGDA PSR features against LROC PSR Atlas IDs/quality and independently inspect boundary geometry | Independent lunar cartography review |
+| 1 | Review the completed PGDA/LROC PSR polygon comparison and verify Atlas feature/data-quality semantics | Independent lunar cartography review; Atlas quality-code legend interpretation remains open |
 | 2 | Implement a configurable mission-date SPICE + local-horizon pipeline and uncertainty-aware output | User/mission team must provide the exact mission interval and assumptions |
 | 3 | Run the deterministic 5 km Diviner spatial-block bootstrap, then propagate model/terrain uncertainty separately | Updated PRP artifact and QA report must commit first; thermal-model specialist review remains external |
 | 4 | Audit the processed local HiRISE/MOLA pair | Vertical datum and control-point registration, source/derived uncertainty propagation, temporal dune-change sensitivity and independent specialist review |
@@ -124,6 +134,6 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 - **Field experiments:** not started; zero field observations.
 - **Independent expert confirmation:** awaiting reviewers; no returned labels.
 - **Rover operational suitability:** not established.
-- **Lunar PSR geometry:** full 506,349-feature PGDA inventory processed for 80°S–90°S; 1,421 AOI intersections and 252.119252 km² projected-map-plane union. LROC Atlas cross-reference and mission-date illumination remain open.
+- **Lunar PSR geometry:** full PGDA and LROC companion sources compared for 80°S–90°S; PGDA 1,421 AOI intersections and 252.119252 km² union; LROC three AOI intersections, 241.985 km² clipped union and IoU 0.954261. Specialist cartographic review, Atlas quality-code interpretation and mission-date illumination remain open.
 - **Mars high-resolution terrain:** the original comparison AOI still lacks a HiRISE DTM. A separate local moving-dune DTM (1.01 m/pixel) + MOLA 64 ppd study is fully processed; registration, vertical-reference, uncertainty and temporal-change validation remain open.
 - **Production API:** authenticated round-trip awaiting secret-enabled CI execution; optional cloud Worker deployment awaiting credentials and live verification.
