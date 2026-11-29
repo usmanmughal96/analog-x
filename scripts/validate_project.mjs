@@ -194,7 +194,7 @@ assert(sourceRegistry.sources.find((source) => source.id === "pds_geosciences_od
 assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUPARCO institutional links must remain reference-only");
 const suparcoInventory = JSON.parse(read("data/suparco/public_product_inventory.json"));
 assert.equal(suparcoInventory.portals.length, 5, "All five owner-supplied SUPARCO portals must be audited");
-assert.equal(suparcoInventory.products.length, 10, "SUPARCO published product summary inventory changed");
+assert.equal(suparcoInventory.products.length, 14, "SUPARCO published product summary inventory changed");
 const suparcoLakeRows = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.dated_lake_area_observations?.imagery_observation_rows || [];
 assert.equal(suparcoLakeRows.length, 12, "SUPARCO's 12 dated lake-area imagery observations must be preserved");
 assert(suparcoLakeRows.every((row) => row.observation_date && row.district && Number.isFinite(row.area_2026_km2)), "SUPARCO lake records require dated numeric satellite observations");
@@ -203,6 +203,16 @@ assert(suparcoInventory.products.some((p) => p.id === "hunza_glacier_change_2013
 assert(suparcoInventory.products.some((p) => p.id === "glof_status_snapshots_2026"), "SUPARCO glacial-lake status snapshots are missing");
 assert(suparcoInventory.products.some((p) => p.id === "geoforestry_national_forest_cover_stats_2026_11_29"), "SUPARCO GeoForestry national stats are missing");
 assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_district_forest_cover_2025"), "SUPARCO GeoForestry top-10 district table is missing");
+assert(suparcoInventory.products.some((p) => p.id === "geoforestry_balochistan_forest_cover_stats_2019_2025"), "SUPARCO Balochistan forest summary is missing");
+assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_balochistan_forest_cover_2025"), "SUPARCO Balochistan top-10 forest table is missing");
+assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_sindh_forest_cover_2025"), "SUPARCO Sindh top-10 forest table is missing");
+const districtBoundaryProduct = suparcoInventory.products.find((p) => p.id === "geoforestry_chagai_washuk_district_boundaries");
+assert.equal(districtBoundaryProduct.districts.length, 2, "SUPARCO Chagai/Washuk boundary geometries must be recorded");
+assert(districtBoundaryProduct.districts.every((d) => d.geometry_type === "MultiPolygon" && d.boundary_vertices > 1000), "District boundaries must remain administrative MultiPolygons");
+assert(read("data/suparco/api_responses/geoforestry_district_boundaries_chagai.json").includes('"district":"Chagai"'), "Chagai administrative geometry is missing");
+assert(read("data/suparco/api_responses/geoforestry_district_boundaries_washuk.json").includes('"district":"Washuk"'), "Washuk administrative geometry is missing");
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_geoforestry_portal_stats" && source.state === "partially_processed"), "GeoForestry summary data must be registered");
+
 assert.equal(suparcoInventory.api_ingestion.geoforestry.national_forest_stats.status, "retrieved_json");
 assert.equal(suparcoInventory.api_ingestion.geoforestry.top_districts_2025.count, 10);
 assert.equal(suparcoInventory.api_ingestion.raw_project_field_observations_added, 0, "SUPARCO portal statistics must not be converted into in-situ observations");
