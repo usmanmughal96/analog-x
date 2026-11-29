@@ -1,0 +1,58 @@
+name: Process co-located Nili Patera HiRISE and MOLA terrain
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/process_nili_patera_hirise_dtm.py"
+      - "tests/test_nili_patera_hirise_dtm.py"
+      - ".github/workflows/process-nili-patera-hirise-dtm.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache HiRISE and MOLA binary source products
+        uses: actions/cache@v4
+        with:
+          path: data/raw/mars/nili_hirise_mola
+          key: analogx-nili-patera-hirise-mola-64ppd-v1
+      - name: Install raster, geospatial and statistical dependencies
+        run: python -m pip install --upgrade numpy rasterio scipy requests
+      - name: Compile processing and validation scripts
+        run: |
+          python -m py_compile scripts/process_nili_patera_hirise_dtm.py
+          python -m unittest tests.test_nili_patera_hirise_dtm
+      - name: Download and process the full HiRISE DTM and co-located MOLA grid
+        run: python scripts/process_nili_patera_hirise_dtm.py
+      - name: Verify output contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("data/mars/nili_patera_hirise_local.json").read_text())
+          assert report["status"] == "processed_local_dtm_with_co_located_mola_context"
+          assert report["hirise_dtm"]["native_raster"]["width_px"] == 7035
+          assert report["hirise_dtm"]["native_raster"]["height_px"] == 15282
+          assert report["study_area"]["relationship_to_original_mola_aoi"].find("does not") >= 0
+          assert report["mola_64ppd_co_located_context"]["paired_elevation_comparison"]["paired_cell_count"] > 0
+          print("HiRISE/MOLA paired local terrain report verified.")
+          PY
+      - name: Commit compact terrain metrics and provenance
+        run: bash scripts/commit_generated_data.sh "Process Nili Patera HiRISE DTM with co-located MOLA 64ppd context" data/mars/nili_patera_hirise_local.json
