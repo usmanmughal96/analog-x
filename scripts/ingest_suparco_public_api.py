@@ -81,6 +81,25 @@ def summarize_atmospheric_features(features: list[dict]) -> dict:
     property_names = sorted({k for f in features for k in (f.get("properties") or {})})
     null_counts = {name: sum((f.get("properties") or {}).get(name) is None for f in features)
                    for name in property_names}
+    city_counts = dict(sorted(Counter(
+        str((f.get("properties") or {}).get("city"))
+        for f in features if (f.get("properties") or {}).get("city")
+    ).items()))
+    year_counts = dict(sorted(Counter(
+        str((f.get("properties") or {}).get("reading_date"))[:4]
+        for f in features if (f.get("properties") or {}).get("reading_date")
+    ).items()))
+    numeric_summary = {}
+    for name in property_names:
+        values = sorted((f.get("properties") or {}).get(name) for f in features
+                        if isinstance((f.get("properties") or {}).get(name), (int, float))
+                        and (f.get("properties") or {}).get(name) is not None)
+        if values:
+            numeric_summary[name] = {
+                "n": len(values), "missing": len(features) - len(values),
+                "min": values[0], "median": values[len(values) // 2],
+                "mean": sum(values) / len(values), "max": values[-1]
+            }
     coords = [f.get("geometry", {}).get("coordinates", []) for f in features]
     coords = [c for c in coords if isinstance(c, list) and len(c) >= 2]
     return {
@@ -89,8 +108,11 @@ def summarize_atmospheric_features(features: list[dict]) -> dict:
         "date_max": dates[-1] if dates else None,
         "unique_city_count": len(cities),
         "cities": cities[:200],
+        "city_counts": city_counts,
+        "year_counts": year_counts,
         "property_names": property_names,
         "null_counts": null_counts,
+        "numeric_summary": numeric_summary,
         "coordinate_bounds_wgs84": {
             "west": min(c[0] for c in coords), "east": max(c[0] for c in coords),
             "south": min(c[1] for c in coords), "north": max(c[1] for c in coords)
