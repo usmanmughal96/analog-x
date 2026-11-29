@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:19:32+00:00",
-  "repository_commit_before_manifest_commit": "2ad541437cbda4c287506bd7a250a6d12c0859a6",
+  "generated_at_utc": "2026-11-29T17:28:35+00:00",
+  "repository_commit_before_manifest_commit": "20337bff1677be8d99aa8af32af13dcc595aa756",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 285,
+  "file_count": 289,
   "source_registry_sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
   "source_registry_records": [
     {
@@ -1058,9 +1058,15 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/portal_access_audit.json",
+      "size_bytes": 9680,
+      "sha256": "a0a91c69046d729281ff945216277e4a0d8e412f47aae28e400b4e9c59379519",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 13379,
-      "sha256": "21cf6e3e44213d127cc8dfbd782ed6303bd4a00e4467eeb26275ef0e1d35b7f8",
+      "size_bytes": 17804,
+      "sha256": "4f0b24f57d0b0baedcafc95f527277565e4bc6f9109b533adfdafbb9799a089d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1239,8 +1245,8 @@
     },
     {
       "path": "scripts/audit_suparco_portals.py",
-      "size_bytes": 8878,
-      "sha256": "b31ba1364f52a917e774017786b396280c600a646f681ed776e30f908dc01f83",
+      "size_bytes": 8907,
+      "sha256": "ff70d8a208d4bb22a9aee24a32c6f0970e8b5ebba8f15e15ea6692a358be7f72",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1394,6 +1400,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/ingest_suparco_public_api.py",
+      "size_bytes": 10428,
+      "sha256": "5d8d9717f68ab9fe26438c4ac25d3378d9a4b760fdcff72efb500cca421b620c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/merge_global_discovery.py",
       "size_bytes": 14143,
       "sha256": "5c25c57bbb060493483245ca28d558c87066a8c23e2ed132cb3f0bd7a33fb2fa",
@@ -1491,8 +1503,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 41314,
-      "sha256": "cd7041fa4fc25003d6fd6f686a61b54c7ce679d39e1b37d19e328a954016b286",
+      "size_bytes": 42010,
+      "sha256": "4c05613afe8eac98c52cbc3e850c9126cc7274d18578a9a8e053b5d1f6d26e5f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1725,8 +1737,8 @@
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 9282,
-      "sha256": "db310906c9a873ab24b92ea1b8bd21ea7bc9d644b3f040d0177040c3946f1109",
+      "size_bytes": 10892,
+      "sha256": "7704cb9cfcd4e7732198b711c5e8b3ef09b9c2851616c12d843aaf2911a3328c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1743,8 +1755,8 @@
     },
     {
       "path": ".github/workflows/audit-suparco-public-portals.yml",
-      "size_bytes": 1510,
-      "sha256": "497adedb021850586cb39938530e77191525dce609f0ddeec8584b1485dec207",
+      "size_bytes": 1520,
+      "sha256": "4ac7101abecf89e702802d4f125401da920f4cfd7faacbc17793585e4b48491f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1853,6 +1865,12 @@
       "path": ".github/workflows/global-ranking-release.yml",
       "size_bytes": 4418,
       "sha256": "0f4504807fb7835481691be9a5741f675e184d951bb4a6a7647ff393099d0bfd",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/ingest-suparco-public-api.yml",
+      "size_bytes": 1539,
+      "sha256": "7ef8588fbf040fc6b92f9d39d66bc8b7739907589020127b26433b3d8a3cdfb7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2063,6 +2081,12 @@
       "path": "tests/test_suparco_portal_audit.py",
       "size_bytes": 1815,
       "sha256": "28dcbe9c3727b3b5fa4ec049bafc0f0c3a83203cc30720ee7a564e789b9b61f1",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_suparco_public_api.py",
+      "size_bytes": 1756,
+      "sha256": "d9a762f35119a5c563e94b5c61133adb0894f12abab60ee99b5848f865673905",
       "evidence_class_hint": "method_or_documentation"
     },
     {
