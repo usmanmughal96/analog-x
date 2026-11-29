@@ -431,8 +431,8 @@
       "id": "uahirise_nili_patera_dtm",
       "name": "University of Arizona HiRISE DTM — Nili Patera moving dunes",
       "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
-      "state": "planned",
-      "data_type": "Stereo-derived PDS3 attached-label HiRISE DTM with co-located MOLA 64 ppd observation-count context",
+      "state": "processed",
+      "data_type": "Stereo-derived PDS3 HiRISE DTM with ~10 m local morphology descriptors and co-located MOLA 64 ppd observed-cell comparison",
       "resolution": "Published map scale 1.01 m/pixel for the Nili Patera DTM record",
       "coverage": "Nili Patera moving-dune field; PDS label bounds 8.650757405385–8.9115110029789°N and 67.26487883–67.38538575°E. The footprint does not intersect ANALOG-X's original MOLA comparison AOI, which ends at 67.2561430698°E.",
       "artifacts": [
@@ -441,11 +441,13 @@
       ],
       "url": "https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890",
       "limitations": [
-        "The full 430,063,620-byte raster has been identified and a reproducible processing workflow added; state remains planned until the workflow commits a verified output.",
-        "The DTM PDS-label bounding box does not intersect the original MOLA comparison AOI; the matching MOLA values are extracted over the separate DTM footprint only.",
-        "The local study is a moving-dune observation and may contain temporal surface change between HiRISE stereo and MOLA mapping epochs.",
-        "Area-averaged DTM elevation compared with MOLA 64 ppd binned elevation is sensitive to spatial support, vertical datum, image/track registration and observation counts.",
-        "The 10 m resampled slope/relief descriptors are not native-pixel hazard maps or rover safety evidence."
+        "The 1.01 m/pixel full DTM was downloaded, hash-verified and processed; derived slope/relief summaries use ~10 m analysis support, not native 1 m hazard certification.",
+        "The DTM PDS-label footprint does not intersect the original MOLA comparison AOI; matching MOLA cells were extracted over the separate DTM footprint.",
+        "MOLA count layer shows 81/162 local cells observed (50%); only 53 observed MOLA cells are paired with valid DTM means. Do not treat interpolated/no-return cells as independent measurements.",
+        "Paired elevation comparison: bias +2.6712 m, MAE 7.1991 m, RMSE 9.2615 m; correlation is descriptive, not independent validation or proof of absolute vertical accuracy.",
+        "Area-averaged DTM elevation compared with MOLA binned elevation is affected by spatial support, vertical reference, image/track registration, observation geometry and temporal dune-surface change.",
+        "No uncertainty propagation, independent control-point co-registration or rover mobility assessment has been performed.",
+        "The 10 m resampled slope/relief descriptors do not include boulder hazards, soil strength, bearing, traction, wheel interaction or vehicle limits."
       ]
     },
     {
