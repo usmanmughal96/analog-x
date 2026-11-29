@@ -12,7 +12,6 @@ import hashlib
 import json
 import math
 import re
-import struct
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -73,9 +72,14 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download_file(url: str, path: Path, expected_bytes: int) -> dict[str, Any]:
+def download_file(url: str, path: Path, expected_bytes: int | None) -> dict[str, Any]:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists() or path.stat().st_size != expected_bytes:
+    def size_is_valid(size: int) -> bool:
+        if expected_bytes is not None:
+            return size == expected_bytes
+        return 100 <= size <= 100_000
+
+    if not path.exists() or not size_is_valid(path.stat().st_size):
         temporary = path.with_suffix(path.suffix + ".part")
         temporary.unlink(missing_ok=True)
         digest = hashlib.sha256()
@@ -92,10 +96,11 @@ def download_file(url: str, path: Path, expected_bytes: int) -> dict[str, Any]:
                         raise RuntimeError(f"Download exceeded expected size: {url}")
                     digest.update(chunk)
                     output.write(chunk)
-        if total != expected_bytes:
+        if not size_is_valid(total):
             temporary.unlink(missing_ok=True)
             raise RuntimeError(
-                f"Unexpected size for {url}: got {total}, expected {expected_bytes}"
+                f"Unexpected size for {url}: got {total}, expected "
+                f"{expected_bytes if expected_bytes is not None else '100..100000 bytes'}"
             )
         temporary.replace(path)
         digest_hex = digest.hexdigest()
@@ -393,7 +398,10 @@ def compare_with_mola(
     dtm_valid = np.isfinite(dst) & (dst != NODATA_FLOAT) & (np.abs(dst) < 100_000)
     mola_valid = observed & np.isfinite(mola_z) & (np.abs(mola_z) < 100_000)
     paired = dtm_valid & mola_valid
-    metric = compute_metrics(mola_z, dst)
+    metric = compute_metrics(
+        np.where(paired, mola_z, np.nan),
+        np.where(paired, dst, np.nan),
+    )
 
     return {
         "mola_product": {
@@ -486,7 +494,7 @@ def main() -> None:
         for extension in ("lbl", "img"):
             name = metadata[extension]
             url = f"{MOLA_BASE}/{name}"
-            expected = 4_000 if extension == "lbl" else metadata["expected_bytes"]
+            expected = None if extension == "lbl" else metadata["expected_bytes"]
             path = RAW / name
             artifacts[f"mola_{kind}_{extension}"] = download_file(url, path, expected)
             mola_paths[f"{kind}_{extension}"] = path
