@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/fetch-public-evidence.yml"
       - "scripts/fetch_public_evidence.py"
       - "scripts/build_scene_quicklooks.py"
       - "scripts/fetch_nasa_epic.py"
   workflow_dispatch:
   schedule:
-    - cron: "41 4 * * 1"
+    - cron: "05 21 * * *" # 02:05 Asia/Karachi daily
 
 permissions:
   contents: write
@@ -21,6 +22,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
