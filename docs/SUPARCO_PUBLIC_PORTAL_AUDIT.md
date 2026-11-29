@@ -98,6 +98,42 @@ The EMIS WMS capabilities advertise **1,713 layers**, and WFS lists three featur
 
 The WFS atmospheric source is registered as `partially_processed`: the full response and schema were acquired, paged and checked, but measurement provenance, scientific interpretation and reuse licensing are not complete. No values were promoted into the ANALOG-X physical field-observation ledger.
 
+## GeoForestry machine-readable statistics and map services
+
+The legacy GeoForestry application exposes app-prefixed public JSON routes. A read-only GET of `/geoforestry/api/stats/forest-coverage` returned a national summary (the response had null province and district filters) with these values:
+
+| Portal field | Returned value |
+|---|---:|
+| Forest coverage 2019 | 2,765,065.01 ha |
+| Forest coverage 2025 | 2,791,880.28 ha |
+| Arithmetic difference, 2025 minus 2019 | +26,815.27 ha (+0.97% of 2019) |
+| Reported afforestation area | 251,853.88 ha |
+| Reported deforestation area | 225,038.62 ha |
+| Reported stable forest area | 2,540,026.40 ha |
+
+The difference between the returned 2025 and 2019 coverage fields is an arithmetic comparison of those API values, not an independently validated estimate. The difference is close to the API's afforestation-minus-deforestation figures, but small rounding/definition differences remain; no reconciliation is invented. The JSON also returns eight forest-type area categories (Sub Tropical Chir Pine, Moist Temperate, Sub Tropical Broad Leaved, Dry Temperate, Mangroves/Sub Tropical Broad Leaved, Sub Alpine, Alpine Meadows, Alpine Scrub). Their returned area sum does not exactly equal the 2025 coverage total, so the two are preserved separately.
+
+The app's `/geoforestry/api/stats/top-districts?metric=cover_2025&limit=10` route returned this top-10 area table (ha):
+
+| Rank | District | Province | Reported 2025 cover |
+|---:|---|---|---:|
+| 1 | Diamer | Gilgit Baltistan | 148,906.52 |
+| 2 | Kohistan | Khyber Pakhtunkhwa | 148,150.11 |
+| 3 | South Waziristan | Khyber Pakhtunkhwa | 128,026.56 |
+| 4 | Upper Dir | Khyber Pakhtunkhwa | 113,027.27 |
+| 5 | Rawalpindi | Punjab | 107,461.78 |
+| 6 | Mansehra | Khyber Pakhtunkhwa | 98,252.16 |
+| 7 | Swat | Khyber Pakhtunkhwa | 91,435.41 |
+| 8 | Thatta | Sindh | 80,317.96 |
+| 9 | Sujawal | Sindh | 76,737.93 |
+| 10 | Neelum | AJK | 76,632.08 |
+
+These are SUPARCO's portal-derived summary values; the response does not provide forest plot measurements, per-pixel raster values, classification algorithm/version, validation split, error matrix or uncertainties. They are not field observations at the project's desert/volcanic analog sites.
+
+A single request to the GeoForestry 2025 forest-cover vector tile endpoint returned one 12,896-byte Mapbox Vector Tile (z=0/x=0/y=0); a single biomass-raster tile endpoint returned one valid 256×256 PNG. These are only low-zoom tile samples, not a complete national vector or raster download. Both are catalogued as portal map outputs, not raw field measurements. The district-boundary route requires a district parameter; Balochistan/Washuk/Chagai queries are being checked separately.
+
+Artifacts: [national forest stats JSON](../data/suparco/api_responses/geoforestry_forest_coverage_stats.json) · [top-10 district JSON](../data/suparco/api_responses/geoforestry_top_districts_2025.json) · [vector tile sample](../data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf) · [biomass raster tile sample](../data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png).
+
 ## Identified glacial-lake area time series — separate 84-lake inventory
 
 SUPARCO's [20 May 2026 status report](https://space4climate.gov.pk/glacial-lakes-status-20th-may-2026/) says it was monitoring **84 total glacial lakes**, of which **15 were unfrozen** (18%). It publishes 15 identified lake IDs, districts, statuses, up to three satellite-image area measurements (6, 13 and 18 May 2026) and each lake's July 2025 maximum extent. Those 15 IDs and available area values are now transcribed into `may_20_2026_identified_lake_time_series` in the structured inventory. Missing values represented by a dash on the original page are stored as null, not imputed.
