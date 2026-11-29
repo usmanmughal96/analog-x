@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:35:40+00:00",
-  "repository_commit_before_manifest_commit": "85fdcfed1c9efa8def3896cd1203c211201ef8e8",
+  "generated_at_utc": "2026-11-29T17:42:23+00:00",
+  "repository_commit_before_manifest_commit": "5d83626fd6d7741a548e87cc7108a0094e80757c",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 299,
+  "file_count": 301,
   "source_registry_sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
   "source_registry_records": [
     {
@@ -1059,8 +1059,20 @@
     },
     {
       "path": "data/suparco/api_ingest_report.json",
-      "size_bytes": 80093,
-      "sha256": "4c2951d28331e77b441c4ea4f88c90a5abf421f237f1dfd788621369253c5139",
+      "size_bytes": 26669,
+      "sha256": "5e0fb24e8245996dfc6dfdeec00d8dfa9de5c2665a910f51ac1501885b983979",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
+      "size_bytes": 422428,
+      "sha256": "caff6546cefa39bf013c60f71f77c76d93e17b238dbfbf321ea35d897bb10dc2",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
+      "size_bytes": 1094627,
+      "sha256": "a1bd7c85df549c732c82efa588d96539ef509e9ccc22605f9a72ce22d5168fa7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1090,13 +1102,13 @@
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson",
       "size_bytes": 1800,
-      "sha256": "e52fe5a387ae09110a64877eedb3b0c884d4fb25039acaad9b5553b3e3fb2f5f",
+      "sha256": "411c9933d27db2f58583cbafc272adf98420c4e7285ed4e6272b5a88d3cd2bce",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson",
       "size_bytes": 36573,
-      "sha256": "8c31ac4d1c0d8a194926c73f7063a139769d097fc59215e807ef03f072470e97",
+      "sha256": "53b5c740a86426791486cdba478919afa9388588de9d13f7bb2aa7acf79182fb",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1125,8 +1137,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 17804,
-      "sha256": "4f0b24f57d0b0baedcafc95f527277565e4bc6f9109b533adfdafbb9799a089d",
+      "size_bytes": 29786,
+      "sha256": "c61ef439b080ef9777c4147ae3799f53e25e1034665ab5d6ceebe66c71d89906",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1461,8 +1473,8 @@
     },
     {
       "path": "scripts/ingest_suparco_public_api.py",
-      "size_bytes": 20172,
-      "sha256": "9eefe441a504a1b261977f13425691f637ef90f73b14799bb37499c3136f0ee2",
+      "size_bytes": 23024,
+      "sha256": "f4bfba2ca476d97abd706ff2f72703773dec51130f5b63b42d98ffd3bf4b6e32",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2145,8 +2157,8 @@
     },
     {
       "path": "tests/test_suparco_public_api.py",
-      "size_bytes": 2825,
-      "sha256": "fbab1a894b60f4e6093e32f483a7cdf1327547db94575e4a3e4bd0cea8c1d53a",
+      "size_bytes": 3685,
+      "sha256": "071c722be7f759ddb1abc57706a345022d3efb7a2ed0e39799e842239fee541d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
