@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T13:03:19+00:00",
-  "repository_commit_before_manifest_commit": "e830397372f94a6bf0b996a626a96d6f149193e8",
+  "generated_at_utc": "2026-11-29T13:08:16+00:00",
+  "repository_commit_before_manifest_commit": "f495aa3fce6ab66baff71b823fb91733d35ef535",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 271,
-  "source_registry_sha256": "647102cf88ddaf1a3cb5d2be4bcc213e0defdc0b2f110e78b7019b30ef2ea23e",
+  "source_registry_sha256": "6bcb586f61608a73824c81c7b2dee04872890673d6598c6d63df356ad2a1e0d4",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -500,7 +500,7 @@
     {
       "path": "data/analog_benchmark/regional_window_scan.json",
       "size_bytes": 1006807,
-      "sha256": "f6c032e9491aa686a3fd631137b6610976c7a1915c38bf8c392916b8280591f4",
+      "sha256": "00b16cbf27f3745b621e6e6d4c5d158f893a75b546546073631849a38b084387",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -577,8 +577,8 @@
     },
     {
       "path": "data/moon/lola_psr_site_overlap.json",
-      "size_bytes": 3580082,
-      "sha256": "2f1d9ac0d33defe612cd33d9e8c6560bf1134e29f21e86ba9a900a0d90a273dd",
+      "size_bytes": 3584272,
+      "sha256": "680ba459c2839569226a4244935ca2a485aaa0e957b6101eb3fe9bc4c397740d",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -800,7 +800,7 @@
     {
       "path": "data/nasa/modis_browse_index.json",
       "size_bytes": 43836,
-      "sha256": "f0c7f58847ca476563edb55d81c81ecea9fb5f0b9100e65ee3f53764a03723ee",
+      "sha256": "7eee1ee92a1856f0fb58cfa7b4daa5b704c4b7261b04a1c2795f112ba5d29618",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -932,13 +932,13 @@
     {
       "path": "data/planetary/archive_discovery.json",
       "size_bytes": 141589,
-      "sha256": "f14d181879b0dbc0917561be54094cac76ae055ef420f80c78eaa7c8a3f91d78",
+      "sha256": "483e053d1b16945f0a93e632147ac7a40578ef7d36d57e413fa3659a0427bda2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 8140,
-      "sha256": "5df87a0c8deddba5c84bf5985ce5c08fd8833364e4de260f54cfb1a2d79af801",
+      "sha256": "16435ac53819cb02845a72db37d0b454d7064420aa2012e07ccba8460b3905f3",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1021,8 +1021,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 27283,
-      "sha256": "647102cf88ddaf1a3cb5d2be4bcc213e0defdc0b2f110e78b7019b30ef2ea23e",
+      "size_bytes": 27223,
+      "sha256": "6bcb586f61608a73824c81c7b2dee04872890673d6598c6d63df356ad2a1e0d4",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1100,19 +1100,19 @@
     {
       "path": "data/terrain/terrain_comparison.json",
       "size_bytes": 272327,
-      "sha256": "cbae819c896a7164734421e3b67cc00dda7dc07ac172c0f577d9c3e06dc1d883",
+      "sha256": "e002e49d8aae36f15810bab46a8d6fb6ae087e80438a6a27f309ab679903e27d",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
-      "sha256": "3ce19076f8babd15b53debe399157b2835b9accec6e5c8a590cb700da09f59fa",
+      "sha256": "f4d2c9e652bc41db69fe05c499224c9229e5fa79ca9cbebca3ecd3349b744d55",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/atfa_external_review_packet.json",
       "size_bytes": 173246,
-      "sha256": "a412f8529024926cf5f10495c28cf7e822e0d6a5d8e46e6ba9d00fa85f3ae587",
+      "sha256": "7eadcc2930f47eca85686eff0737ac7dc5cecaf44bfe66119585e2b815ee93f3",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1351,8 +1351,8 @@
     },
     {
       "path": "scripts/process_diviner_prp.py",
-      "size_bytes": 21569,
-      "sha256": "79c7f95e4936cbeae217ed6f9337dc43159ad3334358007a9e71b06c4223ddb5",
+      "size_bytes": 30129,
+      "sha256": "8e8ebacace05382b732e9cde5441c514ee7641e9ed408de91f07d205f1ca48fa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1831,8 +1831,8 @@
     },
     {
       "path": "tests/test_diviner_prp.py",
-      "size_bytes": 2483,
-      "sha256": "a9fc69269fbb1278f92e324648d9da37c8e06688b7ce21d8abf6f44891a08f9f",
+      "size_bytes": 4691,
+      "sha256": "6f619206d96bf64329c91e914122fa4e3a13cf63e6b35c85d7c8a6a87b085937",
       "evidence_class_hint": "method_or_documentation"
     },
     {
