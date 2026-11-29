@@ -521,11 +521,11 @@
       ],
       "url": "https://space4climate.gov.pk/latest-updates/",
       "limitations": [
-        "Catalogue of published summaries, not a downloaded/decoded source raster or vector dataset.",
-        "Do not classify satellite-derived summaries as ANALOG-X in-situ field observations.",
-        "Glacier field activities are documented but raw readings, station coordinates, UTC times, instrument/calibration and uncertainty are not exposed.",
-        "PDGL reporting denominator differs between bulletins and requires reconciliation before trend analysis.",
-        "See data/suparco/public_product_inventory.json for product-specific limitations."
+        "Published institutional reports and activity captions are catalogued; not all underlying geospatial files or field records are publicly downloadable.",
+        "The glacier gallery documents ice-core, GPR, debris-cover survey and in-situ field activities, but raw core/GPR/GNSS values and instrument metadata were not exposed.",
+        "SUPARCO's Forestry page documents an above-ground forest-carbon field-sampling study (trees, shrubs, herbs and litter), but plot measurements, plot IDs/coordinates, protocols and uncertainty were not exposed in the page.",
+        "The 84-lake satellite reporting cohort and later PDGL 130/131/115 cohorts are distinct; do not merge counts without identifier reconciliation.",
+        "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json."
       ]
     },
     {
@@ -569,6 +569,26 @@
         "Dated atmospheric portal data are not ground truth for playa geology, volcanic material, glacier debris, terrain mechanics or rover safety.",
         "Null source values are preserved; numeric summaries are descriptive only and units/processing lineage require confirmation.",
         "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution."
+      ]
+    },
+    {
+      "id": "suparco_forestry_field_sampling_methodology",
+      "name": "SUPARCO forest carbon stock field-sampling study",
+      "provider": "SUPARCO with APSCO / member-state collaboration",
+      "state": "reference_only",
+      "data_type": "Published field-sampling methodology description and remote-sensing model summary",
+      "coverage": "Coniferous forest in the Himalayan mountain range; exact plot footprint not given in the public page",
+      "resolution": "Gaofen optical and ALOS-2 PALSAR-2 imagery acquired 2019–2020; field sampling of tree, shrub, herb and litter components",
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "url": "https://suparco.gov.pk/products-services/forestry/",
+      "limitations": [
+        "SUPARCO describes field collection for above-ground forest carbon estimation in tree, shrub, herb and litter samples.",
+        "The publicly accessible summary does not expose plot/sample values, plot IDs, GNSS coordinates, species/biomass observations, lab records, sampling protocol or uncertainty.",
+        "The stated model accuracy greater than 80% is an institutional report statement and has not been independently reproduced.",
+        "No source field values were imported into ANALOG-X's field-validation ledger."
       ]
     }
   ]
