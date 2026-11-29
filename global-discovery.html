@@ -43,8 +43,8 @@ footer{padding:20px 0;color:#728f9f;font-size:9px}
  <div class="eyebrow">Worldwide terrain screening · Copernicus DEM GLO-90</div>
  <h1>From regional leads<br><span style="color:var(--cyan)">to a global terrain search.</span></h1>
  <p>ANALOG-X screens public Copernicus GLO-90 land tiles in a consistent local metric grid, evaluates 5.55 km terrain windows, and compares them with selected Shackleton Rim and Nili Patera reference profiles. A candidate is a place that deserves evidence review — not a claim of planetary equivalence.</p>
- <div class="statusline"><span id="scanStatus" class="status pending">Awaiting first global run</span><span id="scanTimestamp" class="sub">No committed global scan dataset found yet.</span></div>
- <div class="notice"><b>Release integrity:</b> worldwide coverage is only reported complete when all 24 scan shards account for the complete public GLO-90 land-tile inventory. Until that run succeeds, this page remains explicitly pending or partial. The worldwide GLO-90 scan is nominally 90 m; the existing selected-region GLO-30 analysis stays a separate, finer-resolution layer.</div>
+ <div class="statusline"><span id="scanStatus" class="status pending">Loading committed global scan…</span><span id="scanTimestamp" class="sub">Committed 24-shard dataset · waiting for browser load…</span></div>
+ <div class="notice"><b>Release integrity:</b> worldwide coverage is only reported complete when all 24 scan shards account for the complete public GLO-90 land-tile inventory. The current committed release reports 26,475/26,475 land tiles across 24/24 shards and 5,852,396 terrain windows; this is processing completeness, not scientific validation. The worldwide GLO-90 scan is nominally 90 m; the existing selected-region GLO-30 analysis stays a separate, finer-resolution layer.</div>
  <div class="kpis">
   <div class="kpi"><b id="tileTotal">—</b><span>GLO-90 land tiles in inventory</span></div>
   <div class="kpi"><b id="tileProcessed">—</b><span>Tiles processed</span></div>
@@ -176,9 +176,9 @@ function download(type){
  var blob=new Blob([value],{type:type==="json"?"application/json":"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="analogx-global-"+$("target").value+"-shortlist."+(type==="json"?"json":"csv");a.click();URL.revokeObjectURL(url);
 }
 function showStatusUnavailable(){
- $("scanStatus").className="status pending";$("scanStatus").textContent="Awaiting first global run";
+ $("scanStatus").className="status pending";$("scanStatus").textContent="Loading committed global scan…";
  $("rows").innerHTML='<tr><td colspan="5">The global GLO-90 workflow has not yet published a merged scan.</td></tr>';
- $("details").innerHTML='<div class="empty"><b>Global dataset not published yet.</b><p>Run the 24-shard Global Discovery workflow from GitHub Actions. This panel will populate automatically after all shards are merged and the resulting dataset is committed.</p><a href="https://github.com/usmanmughal96/analog-x/actions/workflows/global-discovery.yml">Open global workflow ↗</a></div>';
+ $("details").innerHTML='<div class="empty"><b>Committed global dataset could not be loaded in this browser.</b><p>The current repository already contains the completed 24-shard release. Check the GitHub Pages deployment and published data/global_discovery/global_discovery.json path; do not start a duplicate scan solely because this browser request failed.</p><a href="https://github.com/usmanmughal96/analog-x/actions/workflows/global-discovery.yml">Open global workflow ↗</a></div>';
 }
 fetch("./data/global_discovery/global_discovery.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(d){
  DATA=d;initMap();
