@@ -620,6 +620,26 @@
         "Forest-cover and biomass map layers are remote-sensing/portal products, not direct field observations at the ANALOG-X geological candidate sites.",
         "The separate SUPARCO forestry methodology reference describes field sample collection, but raw plot measurements remain unavailable."
       ]
+    },
+    {
+      "id": "apsco_suparco_forest_carbon_field_measurement_project",
+      "name": "APSCO Forest Carbon Stock Assessment Using Geospatial Technologies — SUPARCO-led project",
+      "provider": "APSCO; project led by SUPARCO",
+      "state": "reference_only",
+      "data_type": "Institutional documentation of project field measurements, field-data regression analysis and assessed thematic maps",
+      "coverage": "Forest carbon study areas in Pakistan; APSCO highlights document field measurement over Pakistan study areas",
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "url": "https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf",
+      "limitations": [
+        "APSCO's 2021 highlights state that the SUPARCO-led project collected field measurements over Pakistan study areas and completed its final acceptance review in November 2021.",
+        "The report summary records project report, algorithms, thematic maps with accuracy assessment, and a research paper as presented deliverables.",
+        "The public highlights do not include raw plot-level numeric measurements, plot IDs/coordinates, full sampling protocol, per-observation calibration or machine-readable uncertainty tables.",
+        "A DBH-measurement photograph and a field-data regression slide are documentary evidence of field activity, not reusable observation rows.",
+        "No APSCO/SUPARCO raw observations have been inserted into ANALOG-X's physical field-validation ledger."
+      ]
     }
   ]
 }
