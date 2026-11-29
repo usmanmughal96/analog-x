@@ -60,6 +60,45 @@ END
     def test_censored_sentinel_tolerance_is_explicit(self):
         self.assertEqual(diviner.classify_ice_depth(-999.0000001), "censored_beyond_2_8738m")
 
+    def test_spatial_block_bootstrap_is_deterministic_and_reports_representativeness(self):
+        blocks = {}
+        for index in range(6):
+            blocks[(index % 3, index // 3)] = {
+                "triangle_count": 4,
+                "temp_avg_K": [80.0 + index, 82.0 + index],
+                "temp_max_K": [200.0 + 2 * index, 204.0 + 2 * index],
+                "valid_ice_depth_m": [0.0, 0.1 + 0.01 * index],
+                "ice_depth_categories": {
+                    "valid": 2,
+                    "censored": 1,
+                    "invalid": 1,
+                    "unexpected_above_threshold": 0,
+                    "surface_stable": 1,
+                },
+            }
+        first = diviner.spatial_block_bootstrap(blocks, resamples=250, seed=42)
+        second = diviner.spatial_block_bootstrap(blocks, resamples=250, seed=42)
+        self.assertEqual(first, second)
+        self.assertEqual(first["status"], "computed_spatial_representativeness_only")
+        self.assertEqual(first["spatial_block_count"], 6)
+        self.assertEqual(first["aoi_triangle_count"], 24)
+        avg = first["temperature_statistics_K"]["annual_average_at_2cm_mean"]
+        interval = avg["spatial_block_bootstrap_95pct_interval"]
+        self.assertLessEqual(interval["lower_2_5"], avg["point_estimate"])
+        self.assertGreaterEqual(interval["upper_97_5"], avg["point_estimate"])
+        category_fractions = first["ice_depth_category_fraction_of_aoi_pct"]
+        self.assertAlmostEqual(
+            sum(item["point_estimate"] for item in category_fractions.values()),
+            100.0,
+            places=6,
+        )
+        self.assertIn("not thermal-model", first["interpretation"])
+
+    def test_spatial_bootstrap_requires_at_least_five_occupied_blocks(self):
+        report = diviner.spatial_block_bootstrap({}, resamples=250)
+        self.assertEqual(report["status"], "insufficient_spatial_blocks")
+        self.assertEqual(report["spatial_block_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
