@@ -138,7 +138,7 @@ Historical Diviner PRP V2.0 summaries cover 6,823 Shackleton-window triangles: m
 
 Local Mars high-resolution processing is documented in the [HiRISE + local MOLA result](data/mars/nili_patera_hirise_local.json), [workflow](.github/workflows/process-nili-patera-hirise-dtm.yml), [processor](scripts/process_nili_patera_hirise_dtm.py), and [source registry](data/source_registry.json). The raw 430 MB HiRISE raster and MOLA source tiles are cached in Actions rather than committed as large binary files.
 
-Machine-readable status: [quantitative validation](data/validation/quantitative_validation.json) · [global rankings](data/global_discovery/top_ranked_candidates.json) · [source registry](data/source_registry.json) · [Shackleton LOLA report](data/moon/shackleton_rim_lola.json) · [Diviner QA](data/moon/shackleton_diviner_qa.json) · [ATFA blind review](data/validation/atfa_external_review_packet.json) · [Rover mobility gate](data/validation/rover_mobility_assessment.json) · [planetary archive discovery](data/planetary/archive_discovery.json)
+Machine-readable status: [quantitative validation](data/validation/quantitative_validation.json) · [global rankings](data/global_discovery/top_ranked_candidates.json) · [source registry](data/source_registry.json) · [Shackleton LOLA report](data/moon/shackleton_rim_lola.json) · [Diviner QA](data/moon/shackleton_diviner_qa.json) · [LROC/PGDA PSR cross-check](data/moon/lroc_psr_mosaic_site_overlap.json) · [ATFA blind review](data/validation/atfa_external_review_packet.json) · [Rover mobility gate](data/validation/rover_mobility_assessment.json) · [planetary archive discovery](data/planetary/archive_discovery.json)
 
 ## Evidence sources and limitations
 
@@ -153,6 +153,7 @@ Machine-readable status: [quantitative validation](data/validation/quantitative_
 | NASA LRO LOLA | Shackleton Rim 80 m and separate 5 m Site04 products | Interpolated elevation and direct-return support are separate measures |
 | NASA Diviner PRP V2.0 | Historical model-derived thermal and ice-stability-depth context | Not in-situ; depth QA, accessible-ice interpretation and resource claims remain open |
 | NASA LROC WAC | Historical 100 m south-pole illumination-frequency products | 2010–2011 observation period; not a mission-date forecast or formal PSR delineation |
+| LROC PSR Mosaic companion shapefile | Image-mosaic digitization of LOLA-derived South Pole PSRs >5 km² | 653 features in source; three intersect the project AOI; union IoU against full PGDA map = 0.954261; both rely on LOLA/horizon evidence, not independent ground truth |
 | NASA Earthdata CMR | MODIS and MERRA-2 catalogue discovery | Metadata-only; science arrays have not been decoded by this integration |
 | NASA PDS Search API | Federated Moon/Mars product catalogue queries | API returned HTTP 500 during the latest build; this is a service error, not evidence that archives lack products |
 | PDS Geosciences ODE | Archive-specific MOLA, LOLA, Diviner and Nili Patera HiRISE DTM discovery | Metadata-only; uses live IIPT types and a separate east-expanded DTM search box; original MOLA comparison AOI is unchanged |
