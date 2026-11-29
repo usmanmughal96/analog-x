@@ -87,10 +87,13 @@ END
         self.assertLessEqual(interval["lower_2_5"], avg["point_estimate"])
         self.assertGreaterEqual(interval["upper_97_5"], avg["point_estimate"])
         category_fractions = first["ice_depth_category_fraction_of_aoi_pct"]
-        self.assertAlmostEqual(
-            sum(item["point_estimate"] for item in category_fractions.values()),
-            100.0,
-            places=6,
+        exclusive = [category_fractions[key]["point_estimate"] for key in (
+            "valid", "censored", "invalid", "unexpected_above_threshold"
+        )]
+        self.assertAlmostEqual(sum(exclusive), 100.0, places=6)
+        self.assertLessEqual(
+            category_fractions["surface_stable"]["point_estimate"],
+            category_fractions["valid"]["point_estimate"],
         )
         self.assertIn("not thermal-model", first["interpretation"])
 
