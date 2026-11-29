@@ -88,6 +88,19 @@ class DivinerQaReportTests(unittest.TestCase):
         report = build_report(source)
         self.assertEqual(report["status"], "qa_failed")
 
+    def test_reports_spatial_intervals_separately_from_model_uncertainty(self):
+        report = build_report(self.source())
+        spatial = report["spatial_representativeness"]
+        self.assertEqual(spatial["status"], "computed_spatial_representativeness_only")
+        self.assertEqual(spatial["spatial_block_count"], 6)
+        self.assertEqual(spatial["bootstrap_resamples_requested"], 1000)
+        stable = spatial["ice_depth_category_fraction_of_aoi_pct"]["surface_stable"]
+        valid = spatial["ice_depth_category_fraction_of_aoi_pct"]["valid"]
+        self.assertTrue(stable["is_subset_of_valid_depths"])
+        self.assertLessEqual(stable["point_estimate"], valid["point_estimate"])
+        self.assertFalse(report["uncertainty_and_validation_status"]["thermal_model_parameter_uncertainty_propagated"])
+        self.assertIn("not Diviner model parameter uncertainty", spatial["interpretation"])
+
     def test_rejects_missing_spatial_bootstrap_output(self):
         source = self.source()
         source["results"].pop("spatial_block_bootstrap")
