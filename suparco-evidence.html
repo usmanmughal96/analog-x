@@ -95,4 +95,14 @@ fetch("./data/suparco/api_responses/emis_atmospheric_data_2363.csv").then(r=>{if
  cityControl.addEventListener("change",renderAtmosphere);metricControl.addEventListener("change",renderAtmosphere);
 }).catch(e=>{stats.textContent="Could not load the atmospheric CSV: "+e.message;});
 window.addEventListener("resize",()=>{if(atmosRows.length)renderAtmosphere();});
+
+Promise.all([
+ fetch("./data/suparco/api_responses/geoforestry_forest_coverage_stats.json").then(r=>{if(!r.ok)throw Error("Forest stats JSON unavailable");return r.json();}),
+ fetch("./data/suparco/api_responses/geoforestry_top_districts_2025.json").then(r=>{if(!r.ok)throw Error("District ranking JSON unavailable");return r.json();})
+]).then(([forest,top])=>{
+ const delta=forest.coverage_2025-forest.coverage_2019;
+ const topRows=(top.districts||[]).map(x=>'<tr><td>'+esc(x.rank)+'</td><td>'+esc(x.district)+'</td><td>'+esc(x.province)+'</td><td>'+esc(Number(x.area_ha).toLocaleString())+'</td></tr>').join("");
+ const card='<article class="card"><span class="tag">GeoForestry API · mapped estimates</span><h3>Forest-cover statistics</h3>'+metrics({2019_ha:Math.round(forest.coverage_2019),2025_ha:Math.round(forest.coverage_2025),net_change_ha:Math.round(delta),afforestation_ha:Math.round(forest.afforestation_area),deforestation_ha:Math.round(forest.deforestation_area)})+'<p class="muted">National default response · server timestamp '+esc(forest.timestamp)+' · net change is arithmetic from the returned summary fields.</p><h4>Top 10 districts · forest cover 2025</h4><div class="data-table"><table><thead><tr><th>Rank</th><th>District</th><th>Province</th><th>Area ha</th></tr></thead><tbody>'+topRows+'</tbody></table></div><p class="muted">These are portal-derived map/statistics outputs. The API does not provide the underlying field plots, sampling protocol, classification validation or uncertainty. They are not physical field observations at ANALOG-X candidate sites.</p><p><a href="./data/suparco/api_responses/geoforestry_forest_coverage_stats.json" download>National stats JSON ↗</a> · <a href="./data/suparco/api_responses/geoforestry_top_districts_2025.json" download>Top districts JSON ↗</a></p></article>';
+ document.getElementById("apiGrid").insertAdjacentHTML("beforeend",card);
+}).catch(e=>{document.getElementById("apiGrid").insertAdjacentHTML("beforeend",'<article class="card">GeoForestry data unavailable: '+esc(e.message)+'</article>');});
 </script></body></html>
