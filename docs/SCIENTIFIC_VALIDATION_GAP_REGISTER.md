@@ -15,7 +15,7 @@
 | Lunar thermal context | Processed, model-derived | Diviner PRP V2.0 summaries for 6,823 Shackleton-window triangles; 2 cm annual-average temperature median 103.786 K; annual maximum surface-temperature median 238.568 K | Thermal-model uncertainty, spatial support, ice-depth censoring and interpretation review |
 | Mars regional terrain | Regional core profile incomplete; separate local HiRISE/MOLA study processed | Original MOLA profile: 567/1,122 cells observed (50.53%); 1.01 m/pixel HiRISE dune DTM fully processed with ~10 m descriptors; separate local MOLA 64 ppd pairing has 53 observed cells (81/162 local MOLA cells observed) | Vertical reference/registration audit; propagate DTM and MOLA uncertainties; assess temporal dune change; independent geomorphology review; no rover-safety inference |
 | Pakistan field experiments | Not started | Campaign plan, station designs, protocols and an empty observation ledger | Permissions, field team, calibrated equipment, GNSS observations, samples and independent review |
-| Independent expert confirmation | Awaiting reviewers | 96-case blind terrain packet (48 Moon, 48 Mars); new ATFA external-review packet is being built from the 10×9 site/track research | Qualified reviewers must return evidence-backed judgements |
+| Independent expert confirmation | Awaiting reviewers | 96-case blind terrain packet (48 Moon, 48 Mars) plus a separate ATFA packet of 41 site-track cases across 10 environments and 9 tracks; both have zero returned decisions | Qualified reviewers must return evidence-backed judgements and independent sources |
 | Rover / mission suitability | Not established | Regional terrain products and 5 m lunar Site04 terrain/uncertainty descriptors | Vehicle definition, hazard maps, mobility/traction/bearing data, route tests and engineering approval |
 | Production API | Basic production integration verified | Live health/catalogue/manifest, CORS and unauthenticated 401 boundary checks; local API smoke tests | Authenticated production create/read/delete round-trip (enabled by Actions secret) |
 | Optional cloud agent | Code and deployment workflow exist | Worker routes and data-source calling logic exist; Wrangler dry-run is part of CI | Cloudflare account/token and AI binding secrets; successful deploy plus live health/scout/analyze test |
@@ -38,7 +38,7 @@ Independent label evaluation remains gated. Current Moon and Mars targets have z
 
 The science pack has 10 environments and 9 experiment/process tracks. The classes are qualitative, not probabilities: moderate, limited and an explicitly reserved high class. The unit of assessment is a named field experiment/process, not whole-site resemblance.
 
-A new blinded ATFA packet is being generated at `data/validation/atfa_external_review_packet.json`. It enumerates site-track cases, carries the evidence and the project's proposed transfer/break statements, but withholds ANALOG-X's assigned classes. Its reviewer fields are empty by design. The new packet is a request-for-review instrument, not an expert endorsement.
+The blinded ATFA packet is committed at `data/validation/atfa_external_review_packet.json`. It enumerates 41 site-track cases across 10 Earth environments and 9 experiment tracks, carries evidence and the project's proposed transfer/break statements, but withholds ANALOG-X's assigned classes and global scores. All reviewer fields are empty; `reviews_received=0` and `cases_with_external_decision=0`. This is a request-for-review instrument, not an expert endorsement.
 
 External review should cover planetary geology, geomorphology, remote sensing/spectral methods, cryosphere where relevant, and field/robotic operations. Reviewers should state qualifications, conflicts, independent sources, criterion-specific rationale, confidence, missing evidence and proposed rule changes. Insufficient evidence is an acceptable result.
 
@@ -111,7 +111,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 | 3 | Build explicit Diviner censoring/invalid-value QA and uncertainty propagation | Lunar thermal/resource specialist review |
 | 4 | Audit the processed local HiRISE/MOLA pair | Vertical datum and control-point registration, source/derived uncertainty propagation, temporal dune-change sensitivity and independent specialist review |
 | 5 | Add rank-family sensitivity and pre-register spatial blocked independent-label evaluation | Qualified external labels |
-| 6 | Generate blinded ATFA rule-review packet | External planetary/field domain reviewers |
+| 6 | Send the 41-case blinded ATFA packet to qualified planetary/field reviewers and collect signed evidence-backed decisions | External planetary/field domain reviewers |
 | 7 | Prepare field stations, forms, safety and calibration controls | Permissions, field team and real campaign |
 | 8 | Build rover constraints matrix and route-evidence schema | Identified vehicle, engineering limits, hardware/trials |
 | 9 | Add authenticated production API roundtrip and Worker deployment checks | Repository bearer token and Cloudflare credentials/AI binding |
