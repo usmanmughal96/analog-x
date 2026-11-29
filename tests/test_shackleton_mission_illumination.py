@@ -100,13 +100,48 @@ class MissionIlluminationTests(unittest.TestCase):
             "+proj=stere +lat_0=-90 +lat_ts=-90 +lon_0=0 "
             "+R=1737400 +units=m +no_defs"
         )
-        horizon, site = calculate_horizon_profile(
+        horizon, low, high, site = calculate_horizon_profile(
             dem, transform, crs, 25, 25, step_m=10.0
         )
         self.assertEqual(horizon.shape, (360,))
         self.assertTrue(np.all(np.isfinite(horizon)))
         self.assertGreater(float(np.max(horizon)), 0.0)
         self.assertGreater(site["horizon_radius_m"], 100.0)
+        self.assertIsNone(low)
+        self.assertIsNone(high)
+
+    def test_horizon_rms_sensitivity_scenarios_enclose_nominal_profile(self):
+        dem = np.zeros((51, 51), dtype=np.float64)
+        dem[20:31, 35:38] = 50.0
+        errors = np.full_like(dem, 0.5)
+        transform = Affine(10, 0, 0, 0, -10, 510)
+        crs = CRS.from_proj4(
+            "+proj=stere +lat_0=-90 +lat_ts=-90 +lon_0=0 "
+            "+R=1737400 +units=m +no_defs"
+        )
+        nominal, low, high, _ = calculate_horizon_profile(
+            dem,
+            transform,
+            crs,
+            25,
+            25,
+            elevation_rms_error=errors,
+            step_m=10.0,
+        )
+        self.assertEqual(low.shape, (360,))
+        self.assertEqual(high.shape, (360,))
+        self.assertTrue(np.all(low <= nominal + 1e-6))
+        self.assertTrue(np.all(high >= nominal - 1e-6))
+        with self.assertRaises(ValueError):
+            calculate_horizon_profile(
+                dem,
+                transform,
+                crs,
+                25,
+                25,
+                elevation_rms_error=np.zeros((50, 50)),
+                step_m=10.0,
+            )
 
     def test_horizon_rejects_edge_observer(self):
         dem = np.zeros((51, 51), dtype=np.float64)

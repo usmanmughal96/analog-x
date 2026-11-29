@@ -175,11 +175,17 @@ def calculate_horizon_profile(
     row: int,
     col: int,
     *,
+    elevation_rms_error: np.ndarray | None = None,
     step_m: float = HORIZON_STEP_M,
-) -> tuple[np.ndarray, dict[str, float]]:
+) -> tuple[np.ndarray, np.ndarray | None, np.ndarray | None, dict[str, float]]:
     height, width = elevation.shape
     if not (0 <= row < height and 0 <= col < width):
         raise ValueError("Horizon observer pixel falls outside the DEM")
+    if elevation_rms_error is not None:
+        if elevation_rms_error.shape != elevation.shape:
+            raise ValueError("Elevation RMS-error grid must match the DEM shape")
+        if not np.isfinite(elevation_rms_error[row, col]) or elevation_rms_error[row, col] < 0:
+            raise ValueError("Observer elevation RMS error must be finite and non-negative")
 
     pixel_x = abs(float(transform.a))
     pixel_y = abs(float(transform.e))
@@ -200,6 +206,9 @@ def calculate_horizon_profile(
     geod = Geod(a=R_MOON_M, b=R_MOON_M)
     distances = np.arange(step_m, max_distance, step_m, dtype=np.float64)
     horizon = np.zeros(360, dtype=np.float32)
+    horizon_low = np.zeros(360, dtype=np.float32) if elevation_rms_error is not None else None
+    horizon_high = np.zeros(360, dtype=np.float32) if elevation_rms_error is not None else None
+    observer_error = float(elevation_rms_error[row, col]) if elevation_rms_error is not None else 0.0
 
     for azimuth in range(360):
         lons, lats, _ = geod.fwd(
@@ -219,6 +228,11 @@ def calculate_horizon_profile(
             continue
         z = elevation[rows, cols]
         finite = np.isfinite(z)
+        if elevation_rms_error is not None:
+            ray_error = elevation_rms_error[rows, cols]
+            if not np.all(np.isfinite(ray_error)) or np.any(ray_error < 0):
+                raise ValueError("RMS-error raster has invalid values along a horizon ray")
+            finite &= np.isfinite(ray_error) & (ray_error >= 0)
         if not np.any(finite):
             continue
         target_radius = R_MOON_M + z[finite]
@@ -229,13 +243,29 @@ def calculate_horizon_profile(
         angles = np.degrees(np.arctan2(vertical, horizontal))
         horizon[azimuth] = max(0.0, float(np.max(angles)))
 
+        if elevation_rms_error is not None:
+            target_error = ray_error[finite]
+            observer_radius_high = R_MOON_M + observer_z + observer_error
+            observer_radius_low = R_MOON_M + observer_z - observer_error
+            target_radius_high = R_MOON_M + z[finite] + target_error
+            target_radius_low = R_MOON_M + z[finite] - target_error
+
+            high_vertical = target_radius_high * np.cos(central_angle) - observer_radius_low
+            high_horizontal = target_radius_high * np.sin(central_angle)
+            low_vertical = target_radius_low * np.cos(central_angle) - observer_radius_high
+            low_horizontal = target_radius_low * np.sin(central_angle)
+            high_angles = np.degrees(np.arctan2(high_vertical, high_horizontal))
+            low_angles = np.degrees(np.arctan2(low_vertical, low_horizontal))
+            horizon_high[azimuth] = max(0.0, float(np.max(high_angles)))
+            horizon_low[azimuth] = max(0.0, float(np.max(low_angles)))
+
     site = {
         "latitude_planetocentric_deg": float(lat0),
         "longitude_east_360_deg": float(lon0 % 360.0),
         "observer_elevation_m": observer_z,
         "horizon_radius_m": float(max_distance),
     }
-    return horizon, site
+    return horizon, horizon_low, horizon_high, site
 
 
 def local_sun_angles(
@@ -329,6 +359,7 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             "median_rms_error_m": float(np.median(uncertainty_values[uncertainty_valid])),
             "p90_rms_error_m": float(np.percentile(uncertainty_values[uncertainty_valid], 90)),
         }
+    uncertainty_values[~uncertainty_valid] = np.nan
 
     height, width = elevation.shape
     samples = []
@@ -338,13 +369,26 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             col = min(width - 1, int(round((width - 1) * col_fraction)))
             if not np.isfinite(elevation[row, col]):
                 raise ValueError(f"Selected horizon observer has invalid elevation: row={row} col={col}")
-            horizon, site = calculate_horizon_profile(elevation, transform, crs, row, col)
+            horizon, horizon_low, horizon_high, site = calculate_horizon_profile(
+                elevation,
+                transform,
+                crs,
+                row,
+                col,
+                elevation_rms_error=uncertainty_values,
+            )
             samples.append({
                 "sample_id": f"R{row:04d}_C{col:04d}",
                 "row": row,
                 "column": col,
                 **site,
                 "horizon_angles_deg_by_azimuth_0_to_359": [round(float(x), 4) for x in horizon],
+                "horizon_low_sensitivity_deg_by_azimuth_0_to_359": [
+                    round(float(x), 4) for x in horizon_low
+                ],
+                "horizon_high_sensitivity_deg_by_azimuth_0_to_359": [
+                    round(float(x), 4) for x in horizon_high
+                ],
                 "horizon_profile_summary_deg": {
                     "minimum": float(np.min(horizon)),
                     "median": float(np.median(horizon)),
@@ -366,6 +410,8 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
         raise ValueError("Time grid exceeds 11,000 steps; increase the interval step.")
 
     visibility_by_site = [[] for _ in samples]
+    sensitivity_low_visibility_by_site = [[] for _ in samples]
+    sensitivity_high_visibility_by_site = [[] for _ in samples]
     sun_elevations_by_site = [[] for _ in samples]
     central_time_series = []
     for index, et in enumerate(et_values):
@@ -382,8 +428,24 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
                 sample["horizon_angles_deg_by_azimuth_0_to_359"],
                 azimuth,
             )
+            local_horizon_low = conservative_horizon_at_azimuth(
+                sample["horizon_low_sensitivity_deg_by_azimuth_0_to_359"],
+                azimuth,
+            )
+            local_horizon_high = conservative_horizon_at_azimuth(
+                sample["horizon_high_sensitivity_deg_by_azimuth_0_to_359"],
+                azimuth,
+            )
             illuminated = bool(sun_elevation > 0.0 and sun_elevation > local_horizon)
+            sensitivity_low_illuminated = bool(
+                sun_elevation > 0.0 and sun_elevation > local_horizon_high
+            )
+            sensitivity_high_illuminated = bool(
+                sun_elevation > 0.0 and sun_elevation > local_horizon_low
+            )
             visibility_by_site[i].append(illuminated)
+            sensitivity_low_visibility_by_site[i].append(sensitivity_low_illuminated)
+            sensitivity_high_visibility_by_site[i].append(sensitivity_high_illuminated)
             sun_elevations_by_site[i].append(sun_elevation)
             if i == 4:
                 center_record = {
@@ -391,19 +453,35 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
                     "sun_azimuth_deg": round(azimuth, 5),
                     "sun_elevation_geometric_deg": round(sun_elevation, 5),
                     "local_horizon_deg": round(float(local_horizon), 5),
+                    "local_horizon_rms_sensitivity_low_deg": round(float(local_horizon_low), 5),
+                    "local_horizon_rms_sensitivity_high_deg": round(float(local_horizon_high), 5),
                     "illuminated_after_local_horizon": illuminated,
+                    "illumination_under_rms_sensitivity_low": sensitivity_low_illuminated,
+                    "illumination_under_rms_sensitivity_high": sensitivity_high_illuminated,
                 }
         if center_record is not None:
             central_time_series.append(center_record)
 
     summaries = []
-    for sample, visible, elevations in zip(samples, visibility_by_site, sun_elevations_by_site):
+    for sample, visible, low_visible, high_visible, elevations in zip(
+        samples,
+        visibility_by_site,
+        sensitivity_low_visibility_by_site,
+        sensitivity_high_visibility_by_site,
+        sun_elevations_by_site,
+    ):
         summary = {
             "sample_id": sample["sample_id"],
             "latitude_planetocentric_deg": sample["latitude_planetocentric_deg"],
             "longitude_east_360_deg": sample["longitude_east_360_deg"],
             "illuminated_time_fraction_pct": round(sum(visible) / len(visible) * 100.0, 4),
             "shadowed_time_fraction_pct": round((1 - sum(visible) / len(visible)) * 100.0, 4),
+            "one_rms_sensitivity_low_illumination_fraction_pct": round(
+                sum(low_visible) / len(low_visible) * 100.0, 4
+            ),
+            "one_rms_sensitivity_high_illumination_fraction_pct": round(
+                sum(high_visible) / len(high_visible) * 100.0, 4
+            ),
             "mean_geometric_sun_elevation_deg": round(float(np.mean(elevations)), 5),
             "minimum_geometric_sun_elevation_deg": round(float(np.min(elevations)), 5),
             "maximum_geometric_sun_elevation_deg": round(float(np.max(elevations)), 5),
@@ -465,11 +543,28 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
                 for sample in samples
             ],
             "elevation_rms_uncertainty_summary": uncertainty_summary,
-            "uncertainty_propagated_to_horizon_or_visibility": False,
+            "uncertainty_method": (
+                "One-RMS deterministic terrain perturbation scenarios. For the low-horizon "
+                "scenario, each ray target is lowered by its source RMS error and the observer "
+                "is raised by its RMS error; the high-horizon scenario applies the opposite "
+                "perturbation. This is a sensitivity stress test, not a confidence interval, "
+                "probability distribution, or formal bound because the RMS layer's error "
+                "correlation structure is not modelled."
+            ),
+            "uncertainty_propagated_to_horizon_or_visibility": True,
+            "uncertainty_interpretation": "One-RMS perturbation scenarios only; not probabilistic bounds or safety margins.",
         },
         "results": {
             "observer_count": len(summaries),
             "mean_illuminated_time_fraction_pct_across_observers": round(float(np.mean(illumination)), 4),
+            "mean_one_rms_sensitivity_low_illumination_fraction_pct": round(
+                float(np.mean([x["one_rms_sensitivity_low_illumination_fraction_pct"] for x in summaries])),
+                4,
+            ),
+            "mean_one_rms_sensitivity_high_illumination_fraction_pct": round(
+                float(np.mean([x["one_rms_sensitivity_high_illumination_fraction_pct"] for x in summaries])),
+                4,
+            ),
             "minimum_observer_illumination_fraction_pct": round(float(np.min(illumination)), 4),
             "median_observer_illumination_fraction_pct": round(float(np.median(illumination)), 4),
             "maximum_observer_illumination_fraction_pct": round(float(np.max(illumination)), 4),
@@ -488,7 +583,7 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             "Horizon angles include spherical lunar curvature; uncertainty in the DEM, observer height and horizontal registration is not propagated into the horizon or visibility result.",
             "Shadow-run duration is the elapsed span between consecutive dark samples; brief illumination between time samples is unresolved.",
             "The calculation uses a geometric Sun vector without light-time correction and a spherical Moon radius matching the project raster CRS.",
-            "The DEM and elevation RMS-error layer are reported, but DEM uncertainty has not been propagated into horizon or illumination intervals.",
+            "The elevation RMS-error layer is propagated through deterministic opposing one-RMS target/observer perturbation scenarios. The resulting spread is not probabilistic because error correlation, bias, spatial covariance and registration uncertainty are not modeled.",
             "It does not incorporate LROC PSR polygons as a hard illumination mask, scattered light, reflected light, lander/rover obstruction, thermal inertia, power-system response or operational constraints.",
             "A sampled shadow interval does not prove permanent shadow, water ice, access, safe landing, rover traversability or mission suitability.",
             "Use of a future mission interval requires the operator to confirm the actual planned window and assumptions; this artifact is not generated for a mission unless those values are explicitly supplied.",
