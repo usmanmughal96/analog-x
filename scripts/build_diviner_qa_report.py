@@ -24,6 +24,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
     unexpected = int(depth["unexpected_above_threshold_count"])
     temp_avg = result["temperature_average_at_2cm_K"]
     temp_max = result["annual_maximum_surface_temperature_K"]
+    spatial_bootstrap = result.get("spatial_block_bootstrap", {})
 
     checks = {
         "all_declared_source_rows_processed": (
@@ -53,6 +54,13 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
             and int(depth["surface_stable_count"]) <= valid_depths
         ),
         "unexpected_above_threshold_values_absent": unexpected == 0,
+        "spatial_block_bootstrap_present_and_reproducible": (
+            spatial_bootstrap.get("status") == "computed_spatial_representativeness_only"
+            and int(spatial_bootstrap.get("spatial_block_count", 0)) >= 5
+            and int(spatial_bootstrap.get("bootstrap_resamples_requested", 0)) >= 1000
+            and int(spatial_bootstrap.get("aoi_triangle_count", 0)) == aoi_count
+            and spatial_bootstrap.get("random_seed") is not None
+        ),
     }
     failed = [name for name, passed in checks.items() if not passed]
     surface_fraction = (
@@ -98,6 +106,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
                 "maximum": float(temp_max["maximum"]),
             },
         },
+        "spatial_representativeness": spatial_bootstrap,
         "ice_depth_model_qa": {
             "valid_depth_count": valid_depths,
             "valid_depth_range_m": [
@@ -120,7 +129,11 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
             ),
         },
         "uncertainty_and_validation_status": {
-            "statistical_uncertainty_propagated": False,
+            "spatial_sampling_uncertainty": (
+                "5 km occupied-block bootstrap intervals computed for within-AOI spatial representativeness; "
+                "they do not estimate Diviner model parameter uncertainty or instrumental measurement error."
+            ),
+            "thermal_model_parameter_uncertainty_propagated": False,
             "thermal_model_parameter_uncertainty": "not quantified in this summary",
             "terrain_registration_uncertainty": "not quantified in this summary",
             "illumination_time_dependence": "not modelled for a declared future mission interval",
@@ -135,7 +148,7 @@ def build_report(source: dict[str, Any]) -> dict[str, Any]:
         },
         "limitations": list(source.get("limitations", [])) + [
             "This QA validates summary accounting and value semantics, not the underlying Diviner thermal model.",
-            "No model-parameter uncertainty or spatially correlated error propagation is included.",
+            "Spatial-block intervals summarize finite-AOI representativeness only; model-parameter, fit, calibration and spatially correlated measurement uncertainty are not included.",
             "The analyst-defined comparison AOI is not a landing ellipse, resource block or rover traverse.",
         ],
         "release_gate": {
