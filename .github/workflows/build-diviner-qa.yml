@@ -1,0 +1,40 @@
+name: Validate Shackleton Diviner thermal and ice-depth QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_diviner_qa_report.py"
+      - "tests/test_diviner_qa_report.py"
+      - "data/moon/shackleton_diviner_prp.json"
+      - ".github/workflows/build-diviner-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Diviner QA unit tests
+        run: |
+          python -m py_compile scripts/build_diviner_qa_report.py
+          python -m unittest tests.test_diviner_qa_report
+      - name: Build summary accounting and interpretation QA
+        run: python scripts/build_diviner_qa_report.py
+      - name: Validate QA output
+        run: python scripts/build_diviner_qa_report.py --check
+      - name: Commit Diviner QA report
+        run: bash scripts/commit_generated_data.sh "Add Shackleton Diviner censoring and uncertainty QA report" data/moon/shackleton_diviner_qa.json
