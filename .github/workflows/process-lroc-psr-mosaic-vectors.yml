@@ -1,0 +1,81 @@
+name: Cross-check Shackleton PSRs against LROC South Pole Mosaic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/process_lroc_psr_mosaic_vectors.py"
+      - "tests/test_lroc_psr_mosaic_crosscheck.py"
+      - ".github/workflows/process-lroc-psr-mosaic-vectors.yml"
+      - "data/moon/lola_psr_site_overlap.json"
+  pull_request:
+    paths:
+      - "scripts/process_lroc_psr_mosaic_vectors.py"
+      - "tests/test_lroc_psr_mosaic_crosscheck.py"
+      - ".github/workflows/process-lroc-psr-mosaic-vectors.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install geospatial dependencies
+        run: python -m pip install --upgrade requests pyshp pyproj shapely
+      - name: Test LROC vector extraction and spatial comparison
+        run: python -m unittest tests.test_lroc_psr_mosaic_crosscheck
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install geospatial dependencies
+        run: python -m pip install --upgrade requests pyshp pyproj shapely
+      - name: Compile and test LROC/PGDA cross-check
+        run: |
+          python -m py_compile scripts/process_lroc_psr_mosaic_vectors.py
+          python -m unittest tests.test_lroc_psr_mosaic_crosscheck
+      - name: Download LROC companion shapefile and compare it with PGDA
+        run: python scripts/process_lroc_psr_mosaic_vectors.py
+      - name: Validate output contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("data/moon/lroc_psr_mosaic_site_overlap.json").read_text())
+          assert p["status"] == "processed_lroc_companion_psr_geometry_crosscheck"
+          assert p["source"]["source_feature_count"] > 0
+          assert p["source"]["valid_reprojected_geometry_count"] > 0
+          assert p["study_window"]["area_projected_map_plane_km2"] > 0
+          assert p["lroc_vs_pgda_geometry_comparison"]["pgda_union_area_projected_map_plane_km2"] > 0
+          assert p["lroc_atlas_reference"]["psr_id"] == "SP_896450_1282030"
+          assert "not polygon intersection" in p["lroc_atlas_reference"]["geometry_warning"]
+          print(json.dumps({
+            "features": p["source"]["source_feature_count"],
+            "LROC AOI intersections": p["lroc_vs_pgda_geometry_comparison"]["lroc_positive_area_intersection_count"],
+            "PGDA/LROC union IoU": p["lroc_vs_pgda_geometry_comparison"]["pgda_lroc_union_jaccard_iou"],
+            "Atlas centroid inside AOI": p["lroc_atlas_reference"]["centroid_inside_aoi"],
+          }, indent=2))
+          PY
+      - name: Commit cross-product comparison and provenance
+        run: bash scripts/commit_generated_data.sh "Add LROC South Pole companion PSR cross-check" data/moon/lroc_psr_mosaic_site_overlap.json data/source_registry.json
