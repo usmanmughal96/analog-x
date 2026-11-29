@@ -180,7 +180,9 @@ assert(sourceRegistry.sources.find((source) => source.id === "nasa_pgda_lola_psr
 assert(sourceRegistry.sources.find((source) => source.id === "nasa_pds_search")?.artifacts?.includes("data/planetary/pds_search.json"), "PDS search artifact must be registered in the evidence inventory");
 assert.equal(registryStates.get("pds_geosciences_ode"), "metadata_only", "ODE metadata must not be represented as processed science");
 assert.equal(registryStates.get("usgs_astrogeology_hirise_stac"), "metadata_only", "USGS HiRISE STAC records must remain metadata-only");
-assert.equal(registryStates.get("uahirise_nili_patera_dtm"), "metadata_only", "Nili Patera HiRISE DTM must remain metadata-only until its label and source raster are inspected");
+assert.equal(registryStates.get("uahirise_nili_patera_dtm"), "planned", "Nili Patera HiRISE DTM processing must remain planned until the full raster and paired MOLA analysis are validated");
+assert(read("scripts/process_nili_patera_hirise_dtm.py").includes("def compare_with_mola") && read("scripts/process_nili_patera_hirise_dtm.py").includes("Resampling.average"), "Co-located HiRISE/MOLA local processing pipeline is missing");
+assert(read(".github/workflows/process-nili-patera-hirise-dtm.yml").includes("Process co-located Nili Patera HiRISE and MOLA terrain"), "Reproducible Mars DTM processing workflow is missing");
 assert(sourceRegistry.sources.find((source) => source.id === "uahirise_nili_patera_dtm")?.artifacts?.includes("data/planetary/archive_discovery.json"), "Nili Patera HiRISE DTM reference must be registered");
 assert(sourceRegistry.sources.find((source) => source.id === "pds_geosciences_ode")?.artifacts?.includes("data/planetary/archive_discovery.json"), "ODE archive discovery artifact must be registered");
 assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUPARCO institutional links must remain reference-only");
