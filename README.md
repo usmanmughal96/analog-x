@@ -203,6 +203,10 @@ Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHOD
 
 GitHub-hosted maintenance runs no longer depend on an open laptop or browser. A read-only health/contract watch runs every two hours; deterministic provenance/readiness generation, SUPARCO portal auditing and bounded NASA/Sentinel-2 context refreshes are scheduled nightly (Pakistan time). These are bounded jobs, not a continuously running AI coding agent. See [server-side automation, schedules, permissions and limits](docs/SERVER_SIDE_AUTOMATION.md) and the [continuity-watch run history](https://github.com/usmanmughal96/analog-x/actions/workflows/server-continuity-watch.yml).
 
+## Optional free-tier AI research agent
+
+An opt-in, once-daily GitHub Actions workflow can run GitHub Copilot CLI using the repository owner's included Copilot allowance (no external API key). It researches one backlog item, runs deterministic validators and opens a **draft PR only**; it cannot merge or deploy. It is disabled until the owner enables Copilot Free, sets a $0 hard-stop AI-credit budget and sets the repository variable `COPILOT_AGENT_ENABLED=true`. See [setup, billing safeguards and limitations](docs/COPILOT_FREE_AUTONOMY.md) and the [research backlog](docs/AGENT_RESEARCH_BACKLOG.md).
+
 ## Licence and attribution
 
 Original ANALOG-X code and project text are MIT-licensed. NASA, Copernicus, Microsoft Planetary Computer, USGS, GLiM, EvK2CNR and other third-party datasets retain their own licences and attribution rules. Review [LICENSE](LICENSE) and the relevant source records before redistributing derived data.
