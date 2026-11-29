@@ -39,7 +39,8 @@ MAX_SCRIPTS_PER_PAGE = 8
 MAX_CANDIDATES = 150
 ROUTE_MARKERS = ("/api/raster/", "/api/tiles/", "/api/v1/waterways/tiles/",
                  "/api/glaciers/basins", "/api/lakes/basins",
-                 "/api/geoserver.php", "FeatureServer", "GetFeature")
+                 "/api/geoserver.php", "raster-biomass", "forest-cover-",
+                 "flood_", "api/stats/", "FeatureServer", "GetFeature")
 
 
 def clean_url(value: str, base: str) -> str:
@@ -155,8 +156,12 @@ def main() -> None:
                                 candidates.setdefault(absolute, {"url": absolute, "found_on": [], "kind": "same_host_script"})
                                 candidates[absolute]["found_on"].append(source_id)
                         for route in ROUTE_MARKERS:
+                            matches_for_route = 0
                             for match in re.finditer(re.escape(route), js_response.text, re.I):
-                                start, end = max(0, match.start() - 180), min(len(js_response.text), match.end() + 240)
+                                if matches_for_route >= 6:
+                                    break
+                                matches_for_route += 1
+                                start, end = max(0, match.start() - 500), min(len(js_response.text), match.end() + 700)
                                 context = re.sub(r"\s+", " ", js_response.text[start:end])
                                 context = re.sub(
                                     r"""(?i)(api[_-]?key|token|access[_-]?token)(\s*[:=]\s*)(['"])[^'"]+\3""",
@@ -166,7 +171,7 @@ def main() -> None:
                                 page["client_route_contexts"].append({
                                     "script": js,
                                     "route": route,
-                                    "context": context[:480]
+                                    "context": context[:1200]
                                 })
                     except requests.RequestException:
                         continue
