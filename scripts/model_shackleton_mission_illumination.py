@@ -43,6 +43,8 @@ EXPECTED_KERNEL_SHA256 = {
     "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
     "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
     "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+    "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+    "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768",
 }
 
 
@@ -185,8 +187,12 @@ def local_sun_angles(
     sun_position, _ = spice.spkpos("SUN", et, FRAME, "NONE", "MOON")
     lon = math.radians(lon_deg)
     lat = math.radians(lat_deg)
+    # CSPICE SPK positions are returned in kilometres. Convert the LOLA
+    # metre-based reference radius and DEM elevation before combining vectors.
+    moon_radius_km = R_MOON_M / 1000.0
     observer = spice.georec(
-        lon, lat, R_MOON_M + elevation_m, R_MOON_M, 0.0
+        lon, lat, moon_radius_km + elevation_m / 1000.0,
+        moon_radius_km, 0.0
     )
     vector = np.asarray(sun_position, dtype=np.float64) - np.asarray(observer, dtype=np.float64)
     norm = float(np.linalg.norm(vector))
