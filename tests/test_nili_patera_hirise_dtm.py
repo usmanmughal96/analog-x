@@ -76,6 +76,25 @@ END
     def test_declared_hirise_archive_size_matches_pixel_payload(self):
         self.assertEqual(DTM_EXPECTED_BYTES, 430_063_620)
 
+    def test_download_file_accepts_bounded_label_with_unknown_exact_size(self):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, exc_type, exc, tb):
+                return False
+            def raise_for_status(self):
+                return None
+            def iter_content(self, chunk_size):
+                yield b"PDS_VERSION_ID = PDS3\\nPRODUCT_ID = TEST_LABEL\\nEND\\n" + b" " * 80
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "test.lbl"
+            with patch("scripts.process_nili_patera_hirise_dtm.requests.get", return_value=FakeResponse()):
+                result = download_file("https://example.invalid/test.lbl", path, None)
+            self.assertTrue(result["size_verified"])
+            self.assertGreaterEqual(result["file_size_bytes"], 100)
+            self.assertTrue(path.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
