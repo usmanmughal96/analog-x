@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:45:03+00:00",
-  "repository_commit_before_manifest_commit": "a6423d4ce0891e4f5670b5893dd138827eb08971",
+  "generated_at_utc": "2026-11-29T17:46:12+00:00",
+  "repository_commit_before_manifest_commit": "1604080c353d837423872bbccdfa2bcb48b40203",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 301,
-  "source_registry_sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
+  "source_registry_sha256": "064a393afdf464d93db11dfab9a2272b09574d054c1c0cf9335a7a0a7cf4d2b3",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -238,12 +238,18 @@
       "name": "SUPARCO / Space4Climate / SACCS public thematic portals",
       "url": "https://space4climate.gov.pk/",
       "doi_or_identifier": null,
-      "artifacts": [],
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "data/suparco/portal_access_audit.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
+        "suparco-evidence.html"
+      ],
       "limitations": [
-        "Five legacy saccs.sgs-suparco.gov.pk URLs supplied by the project owner could not be retrieved by available readers during the 29 November 2026 audit; current Space4Climate theme pages were readable. This is not evidence that the legacy portals are private or offline.",
-        "Public report summaries and field-activity captions are catalogued, but raw science rasters/vectors, GIS export/API endpoints and reuse licence were not verified.",
-        "Satellite-derived monitoring summaries are not in-situ measurements. Field photographs/captions do not provide station/sample metadata, calibrated values, coordinates or uncertainties.",
-        "Smog-bulletin PM2.5 is a model estimate calibrated against EPA station data; underlying hourly station observations are not included.",
+        "All five legacy pages supplied by the project owner and five current Space4Climate thematic pages returned HTTP 200 in the bounded portal crawl; see data/suparco/portal_access_audit.json.",
+        "Public reports and field-activity captions are catalogued, but complete downloadable science layers for GeoForestry, Geo-Waterways and Coastal were not retrieved in this intake.",
+        "Satellite-derived monitoring summaries are not in-situ measurements. Field photographs/captions do not provide raw station/sample values, sensor metadata, calibration or uncertainties.",
+        "SUPARCO EMIS exposes WMS/WFS/WCS services; the full atmospheric WFS dataset is separately registered as partially_processed under suparco_emis_wfs_atmospheric_points.",
+        "Reuse license for public report/layer redistribution has not been verified.",
         "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json."
       ]
     },
@@ -459,6 +465,24 @@
         "Glacier field activities are documented but raw readings, station coordinates, UTC times, instrument/calibration and uncertainty are not exposed.",
         "PDGL reporting denominator differs between bulletins and requires reconciliation before trend analysis.",
         "See data/suparco/public_product_inventory.json for product-specific limitations."
+      ]
+    },
+    {
+      "id": "suparco_glacial_lake_satellite_area_84_cohort",
+      "state": "reference_only",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "name": "SUPARCO 84-lake May 2026 satellite area monitoring subset",
+      "url": "https://space4climate.gov.pk/glacial-lakes-status-20th-may-2026/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "15 rows are a selected subset of SUPARCO's separately reported 84-lake inventory; not the full inventory.",
+        "Observations are satellite-delineated surface areas (6, 13 and 18 May 2026), not in-situ water level, depth, volume, discharge or dam condition.",
+        "No per-lake coordinates or vector polygons were exposed in the report text; no spatial join is made.",
+        "Do not merge the 84-lake reporting cohort with the later 130/131/115 PDGL bulletin cohorts without reconciling identifiers and definitions."
       ]
     }
   ],
@@ -1053,8 +1077,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 31051,
-      "sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
+      "size_bytes": 32705,
+      "sha256": "064a393afdf464d93db11dfab9a2272b09574d054c1c0cf9335a7a0a7cf4d2b3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1137,8 +1161,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 31035,
-      "sha256": "5e30dce6eb2f820b268159bc7243557c037c1e3c0724ad4c50e5b7888e7c6666",
+      "size_bytes": 32774,
+      "sha256": "6af3b27acddcf6328ed771b0c1adc60ea67f37cd46370e0d49bc8836a096e641",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
