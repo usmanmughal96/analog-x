@@ -106,7 +106,8 @@ def summarize_vector_tile(decoded: dict) -> dict:
 
 
 def extract_waterways_client_config(js_text: str) -> dict:
-    """Extract only non-secret client URL/config clues from the public Waterways bundle."""
+    """Extract only exact quoted, non-secret client URL/base literals from the public Waterways bundle."""
+
     assignments = []
     quoted_base_patterns = (
         r"""(?:const|let|var)\s+V\s*=\s*["']([^"']+)["']""",
