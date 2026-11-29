@@ -110,7 +110,7 @@ def extract_waterways_client_config(js_text: str) -> dict:
     assignments = []
     for pattern in (
         r"""(?:const|let|var)\s+V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
-        r"""(?:^|[;,])V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
+        r"""(?:^|[^A-Za-z0-9_$])V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
     ):
         for match in re.finditer(pattern, js_text):
             value = re.sub(r"\s+", " ", match.group(1)).strip()
