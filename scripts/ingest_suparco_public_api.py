@@ -37,9 +37,18 @@ CAPABILITIES_ENDPOINTS = [
 RASTER_PROBE = BASE + "/data/Lahore_1985-2015.tif"
 PUBLIC_GIS_PROBES = [
     ("geoforestry_forest_coverage_stats", BASE + "/geoforestry/api/stats/forest-coverage"),
+    ("geoforestry_forest_coverage_balochistan", BASE + "/geoforestry/api/stats/forest-coverage",
+     {"province": "Balochistan"}),
     ("geoforestry_top_districts_2025", BASE + "/geoforestry/api/stats/top-districts",
      {"metric": "cover_2025", "limit": "10"}),
-    ("geoforestry_district_boundaries", BASE + "/geoforestry/api/boundaries/district"),
+    ("geoforestry_top_districts_balochistan_2025", BASE + "/geoforestry/api/stats/top-districts",
+     {"metric": "cover_2025", "limit": "10", "province": "Balochistan"}),
+    ("geoforestry_top_districts_sindh_2025", BASE + "/geoforestry/api/stats/top-districts",
+     {"metric": "cover_2025", "limit": "10", "province": "Sindh"}),
+    ("geoforestry_district_boundaries_chagai", BASE + "/geoforestry/api/boundaries/district",
+     {"district": "Chagai"}),
+    ("geoforestry_district_boundaries_washuk", BASE + "/geoforestry/api/boundaries/district",
+     {"district": "Washuk"}),
     ("geoforestry_forest_cover_2025_vector_tile",
      BASE + "/geoforestry/api/tiles/forest_cover_choropleth_2025/0/0/0.pbf"),
     ("geoforestry_raster_biomass_2025_tile",
@@ -59,6 +68,35 @@ def safe_url(url: str) -> str:
     p = urlsplit(url)
     path = SENSITIVE_PATH.sub(r"\1[REDACTED]\2", p.path)
     return urlunsplit((p.scheme, p.netloc, path, "", ""))
+
+
+def summarize_vector_tile(decoded: dict) -> dict:
+    layers = {}
+    total_features = 0
+    for layer_name, layer in (decoded or {}).items():
+        features = layer.get("features", []) if isinstance(layer, dict) else []
+        total_features += len(features)
+        geometry_types = dict(Counter(
+            (feature.get("geometry") or {}).get("type", "null")
+            for feature in features if isinstance(feature, dict)
+        ))
+        property_names = sorted({
+            key for feature in features if isinstance(feature, dict)
+            for key in (feature.get("properties") or {})
+        })
+        sample_properties = [
+            feature.get("properties", {}) for feature in features[:3]
+            if isinstance(feature, dict)
+        ]
+        layers[layer_name] = {
+            "feature_count": len(features),
+            "extent": layer.get("extent"),
+            "version": layer.get("version"),
+            "geometry_types": geometry_types,
+            "property_names": property_names,
+            "sample_properties": sample_properties
+        }
+    return {"layer_count": len(layers), "feature_count": total_features, "layers": layers}
 
 
 def summarize_json(payload) -> dict:
@@ -357,11 +395,24 @@ def main() -> None:
                             import struct
                             row["image_width"], row["image_height"] = struct.unpack(">II", body[16:24])
                         row["artifact"] = save_response(name, body, "png" if is_png else "bin")
+                    elif name.endswith("_tile") and "application/vnd.mapbox-vector-tile" in content_type:
+                        row["status"] = "retrieved_vector_tile_sample"
+                        row["gzip_compressed"] = body.startswith(b"\x1f\x8b")
+                        row["artifact"] = save_response(name, body, "pbf")
+                        try:
+                            import mapbox_vector_tile
+                            decoded = mapbox_vector_tile.decode(body)
+                            row["vector_tile_summary"] = summarize_vector_tile(decoded)
+                        except ImportError:
+                            row["vector_tile_decode_status"] = "decoder_not_installed"
+                        except Exception as exc:
+                            row["vector_tile_decode_status"] = f"decode_error: {type(exc).__name__}: {str(exc)[:240]}"
                     else:
                         is_gzip = body.startswith(b"\x1f\x8b")
-                        row["status"] = "retrieved_vector_tile_sample"
+                        row["status"] = "retrieved_binary_response"
                         row["gzip_compressed"] = is_gzip
-                        row["artifact"] = save_response(name, body, "pbf")
+                        row["body_prefix_hex"] = body[:32].hex()
+                        row["artifact"] = save_response(name, body, "bin")
         except (requests.RequestException, json.JSONDecodeError, UnicodeDecodeError) as exc:
             row["status"] = "request_or_parse_error"
             row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
