@@ -100,6 +100,94 @@ jobs:
           grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp_dir/protected-headers.txt"
           echo "Field-record authentication boundary passed (401 without bearer token)"
 
+      - name: Verify authenticated production field-record write/read/delete round-trip
+        env:
+          API_BASE: https://analog-x-api.vercel.app
+          FRONTEND_ORIGIN: https://usmanmughal96.github.io
+          API_WRITE_BEARER_TOKEN: ${{ secrets.ANALOGX_API_BEARER_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${API_WRITE_BEARER_TOKEN:-}" ]]; then
+            echo "::warning::Authenticated production round-trip not run. Add ANALOGX_API_BEARER_TOKEN in repository Actions secrets to enable this non-destructive create/read/delete smoke test."
+            exit 0
+          fi
+          id="ci-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          site="analogx-ci-smoke"
+          body="/tmp/analogx-ci-record.json"
+          response="/tmp/analogx-ci-response.json"
+          python - "$id" "$site" "$body" <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          record = {
+              "id": sys.argv[1],
+              "site_id": sys.argv[2],
+              "station_id": "github-actions-smoke",
+              "observed_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "observation_type": "Automated API connectivity check",
+              "value_text": "Ephemeral test record; not a scientific observation.",
+              "method": "CI authenticated production API round-trip",
+              "notes": "Must be deleted by the same workflow after read-back.",
+          }
+          with open(sys.argv[3], "w", encoding="utf-8") as stream:
+              json.dump(record, stream)
+          PY
+          cleanup() {
+            curl --silent --show-error --output /dev/null --request DELETE \
+              --header "Authorization: Bearer $API_WRITE_BEARER_TOKEN" \
+              "$API_BASE/api/v1/field-records/$id" || true
+          }
+          trap cleanup EXIT
+
+          post_status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            --request POST "$API_BASE/api/v1/field-records" \
+            --header "Origin: $FRONTEND_ORIGIN" \
+            --header "Authorization: Bearer $API_WRITE_BEARER_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data-binary "@$body")"
+          [[ "$post_status" == "200" ]]
+          python - "$response" "$id" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert payload.get("ok") is True and payload.get("record_id") == sys.argv[2], payload
+          PY
+
+          get_status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            --get "$API_BASE/api/v1/field-records" \
+            --data-urlencode "site_id=$site" \
+            --data-urlencode "limit=20" \
+            --header "Origin: $FRONTEND_ORIGIN" \
+            --header "Authorization: Bearer $API_WRITE_BEARER_TOKEN")"
+          [[ "$get_status" == "200" ]]
+          python - "$response" "$id" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert any(row.get("id") == sys.argv[2] for row in payload.get("records", [])), "Created record was not returned by authenticated read"
+          PY
+
+          delete_status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            --request DELETE "$API_BASE/api/v1/field-records/$id" \
+            --header "Origin: $FRONTEND_ORIGIN" \
+            --header "Authorization: Bearer $API_WRITE_BEARER_TOKEN")"
+          [[ "$delete_status" == "200" ]]
+          trap - EXIT
+
+          get_status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            --get "$API_BASE/api/v1/field-records" \
+            --data-urlencode "site_id=$site" \
+            --data-urlencode "limit=20" \
+            --header "Origin: $FRONTEND_ORIGIN" \
+            --header "Authorization: Bearer $API_WRITE_BEARER_TOKEN")"
+          [[ "$get_status" == "200" ]]
+          python - "$response" "$id" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert all(row.get("id") != sys.argv[2] for row in payload.get("records", [])), "CI record remained after cleanup"
+          PY
+          echo "Authenticated production POST/GET/DELETE/cleanup round-trip passed"
+
       - name: Validate GitHub Actions workflow YAML syntax
         run: |
           python -m pip install --upgrade pyyaml requests pyshp pyproj shapely
