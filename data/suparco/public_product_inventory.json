@@ -457,5 +457,157 @@
     "field_ledger_changed": false,
     "project_field_observations_added": 0,
     "reason": "No complete geotagged, timestamped, calibrated raw observation records from the selected ANALOG-X field sites were available. Field photos/captions and modelled atmospheric estimates cannot be converted into project in-situ observations."
+  },
+  "api_ingestion": {
+    "status": "read_only_public_service_probe_passed",
+    "audit_report": "data/suparco/api_ingest_report.json",
+    "basin_endpoints": {
+      "glacier_basins": {
+        "url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
+        "http_status": 200,
+        "record_type": "basin-name lookup",
+        "basins": [
+          "Astore",
+          "Chitral",
+          "Gilgit",
+          "Hunza",
+          "Indus",
+          "JHELUM",
+          "Shigar",
+          "Shingo",
+          "Shyok",
+          "Swat"
+        ]
+      },
+      "lake_basins": {
+        "url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
+        "http_status": 200,
+        "record_type": "basin-name lookup",
+        "basins": [
+          "Astore",
+          "chhitral",
+          "Gilgit",
+          "Hunza",
+          "Indus",
+          "Jehlum",
+          "Sawat",
+          "Shiger",
+          "Shingo",
+          "Shyok"
+        ]
+      }
+    },
+    "emis_services": {
+      "wms": {
+        "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WMS&request=GetCapabilities",
+        "http_status": 200,
+        "advertised_layer_count": 1713
+      },
+      "wfs": {
+        "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities",
+        "http_status": 200,
+        "feature_types": [
+          "emis:atmospheric_data",
+          "emis:pak_neibours",
+          "emis:wind_direction_2025_01_shp"
+        ]
+      },
+      "wcs": {
+        "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WCS&request=GetCapabilities",
+        "http_status": 200,
+        "capabilities_retrieved": true
+      }
+    },
+    "atmospheric_feature_collection": {
+      "layer": "emis:atmospheric_data",
+      "wfs_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "status": "full_collection_retrieved",
+      "http_status": 200,
+      "feature_count": 2363,
+      "unique_city_or_location_count": 17,
+      "locations": [
+        "Bagh",
+        "Faisalabad",
+        "Gawadar",
+        "Gilgit",
+        "Gujranwala",
+        "Hyderabad",
+        "Islamabad",
+        "Karachi",
+        "Lahore",
+        "Mirpur",
+        "Multan",
+        "Muzafarabad",
+        "Pakistan",
+        "Peshawar",
+        "Quetta",
+        "Skardu",
+        "Sukkur"
+      ],
+      "reading_date_min": "2015-01-18",
+      "reading_date_max": "2026-07-25",
+      "crs": "EPSG:4326",
+      "coordinate_bounds": {
+        "west": 62.3225,
+        "east": 75.6371,
+        "south": 24.8607,
+        "north": 35.9208
+      },
+      "properties": [
+        "reading_date",
+        "city",
+        "aod",
+        "no2",
+        "ch4",
+        "co2",
+        "so2",
+        "o3",
+        "precipitation",
+        "temp",
+        "no2sc",
+        "so2sc",
+        "co",
+        "cosc",
+        "pm25",
+        "humidity",
+        "wind_speed",
+        "wind_direction"
+      ],
+      "missing_counts": {
+        "aod": 631,
+        "ch4": 1218,
+        "co": 816,
+        "co2": 714,
+        "cosc": 1173,
+        "humidity": 21,
+        "no2": 732,
+        "no2sc": 1173,
+        "o3": 760,
+        "pm25": 682,
+        "precipitation": 17,
+        "so2": 964,
+        "so2sc": 1207,
+        "temp": 21,
+        "wind_direction": 153,
+        "wind_speed": 21
+      },
+      "artifacts": {
+        "geojson": "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
+        "csv": "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
+        "schema": "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
+        "sample": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson"
+      },
+      "observation_interpretation": "Dated point features published by the SUPARCO EMIS WFS. Fields include city, coordinates, reading_date and pollutant/weather variables. The schema has no station ID, instrument, calibration, measurement method, quality flag or uncertainty fields; measurement origin is therefore unverified. Do not label these records certified EPA reference-station or in-situ geology observations.",
+      "null_handling": "Null values preserved in source; missing counts included above. Do not impute values without a documented method.",
+      "reuse_license_verified": false
+    },
+    "limits": [
+      "WFS atmospheric layer provides 2,363 dated city/location point records, but its schema does not establish field-station/instrument provenance.",
+      "Basin JSON routes provide basin-name lists only, not glacier/lake geometries or field measurements.",
+      "EMIS WMS advertises 1,713 layers; service capabilities are metadata, not extracted raster values.",
+      "The guessed district-boundary, forest-statistics and example waterways GeoTIFF paths returned HTTP 404 and are not counted as datasets.",
+      "No bulk WMS/WCS raster data, GeoForestry, Geo-Waterways or Coastal field sensor readings were downloaded in this audit.",
+      "No re-use licence was verified; source attribution is preserved."
+    ]
   }
 }
