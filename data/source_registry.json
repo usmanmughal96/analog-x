@@ -547,6 +547,29 @@
         "No per-lake coordinates or vector polygons were exposed in the report text; no spatial join is made.",
         "Do not merge the 84-lake reporting cohort with the later 130/131/115 PDGL bulletin cohorts without reconciling identifiers and definitions."
       ]
+    },
+    {
+      "id": "suparco_emis_wfs_atmospheric_points",
+      "name": "SUPARCO EMIS atmospheric_data WFS point collection",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "state": "partially_processed",
+      "data_type": "Dated WGS84 atmospheric portal points with location label, pollutant and meteorological fields; measurement origin unverified",
+      "resolution": "2,363 features; one record per each of 17 location labels per month across 139 months",
+      "coverage": "WGS84 envelope 62.3225–75.6371°E, 24.8607–35.9208°N; 17 labels include named cities and an aggregate Pakistan label",
+      "artifacts": [
+        "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
+        "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
+        "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
+        "data/suparco/api_ingest_report.json"
+      ],
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities",
+      "limitations": [
+        "Full WFS collection retrieved: 2,363 features, 17 location labels, 139 calendar months and zero duplicate location-month pairs.",
+        "Schema lacks station ID, sensor/instrument, measurement method, calibration, QA flag and uncertainty; do not classify as certified EPA reference-station data.",
+        "Dated atmospheric portal data are not ground truth for playa geology, volcanic material, glacier debris, terrain mechanics or rover safety.",
+        "Null source values are preserved; numeric summaries are descriptive only and units/processing lineage require confirmation.",
+        "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution."
+      ]
     }
   ]
 }
