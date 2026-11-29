@@ -53,8 +53,14 @@ PUBLIC_GIS_PROBES = [
      BASE + "/geoforestry/api/tiles/forest_cover_choropleth_2025/0/0/0.pbf"),
     ("geoforestry_raster_biomass_2025_tile",
      BASE + "/geoforestry/api/raster/raster_biomass_2025/0/0/0.png"),
-    ("waterways_exposed_settlement_vector_tile",
+    ("waterways_exposed_settlement_vector_tile_root",
      BASE + "/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
+    ("waterways_exposed_settlement_vector_tile_app",
+     BASE + "/geo-waterways/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
+    ("waterways_flood_2025_vector_tile_app",
+     BASE + "/geo-waterways/api/v1/waterways/tiles/flood_2025/0/0/0.pbf"),
+    ("waterways_embankments_vector_tile_app",
+     BASE + "/geo-waterways/api/v1/waterways/tiles/embankments/0/0/0.pbf"),
 ]
 SENSITIVE_PATH = re.compile(r"(/api/area/csv/)[^/]+(/)", re.I)
 
