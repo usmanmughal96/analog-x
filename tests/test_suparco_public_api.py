@@ -55,7 +55,7 @@ class SuparcoPublicApiTests(unittest.TestCase):
     def test_waterways_client_config_finds_base_and_related_urls_without_secrets(self):
         js = 'const V="https://api-aks.suparco.gov.pk/v1";fetch(V+"/api/v1/waterways/tiles/"); const x="https://saccs.sgs-suparco.gov.pk/geo-waterways";'
         result = extract_waterways_client_config(js)
-        self.assertIn('"https://api-aks.suparco.gov.pk/v1"', result["V_assignments"])
+        self.assertIn("https://api-aks.suparco.gov.pk/v1", result["V_assignments"])
         self.assertIn("https://api-aks.suparco.gov.pk/v1", result["related_https_urls"])
         self.assertEqual(result["tile_route_references"], 1)
 
