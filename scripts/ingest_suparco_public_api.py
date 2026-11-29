@@ -105,6 +105,45 @@ def summarize_vector_tile(decoded: dict) -> dict:
     return {"layer_count": len(layers), "feature_count": total_features, "layers": layers}
 
 
+def extract_waterways_client_config(js_text: str) -> dict:
+    """Extract only non-secret client URL/config clues from the public Waterways bundle."""
+    assignments = []
+    for pattern in (
+        r"""(?:const|let|var)\s+V\s*=\s*([^,;]{1,240})""",
+        r"""(?:^|[;,])V\s*=\s*([^,;]{1,240})""",
+    ):
+        for match in re.finditer(pattern, js_text):
+            value = re.sub(r"\s+", " ", match.group(1)).strip()
+            value = re.sub(
+                r"""(?i)((?:api[_-]?key|token|access[_-]?token)\s*[:=]\s*['"])[^'"]+""",
+                r"\1[REDACTED]",
+                value,
+            )
+            assignments.append(value[:240])
+            if len(assignments) >= 12:
+                break
+        if len(assignments) >= 12:
+            break
+    urls = sorted(set(re.findall(
+        r"""https?://[A-Za-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~!def summarize_json(payload) -> dict:
+'()*+,;=:@%/-]*)?""",
+        js_text
+    )))
+    safe_urls = []
+    for url in urls:
+        cleaned = safe_url(url)
+        if any(term in cleaned.lower() for term in ("suparco", "waterway", "api-aks")):
+            safe_urls.append(cleaned)
+    return {
+        "script_bytes": len(js_text.encode("utf-8", "replace")),
+        "V_assignments": assignments,
+        "related_https_urls": safe_urls[:60],
+        "tile_route_references": len(re.findall(r"/api/v1/waterways/tiles/", js_text)),
+        "uses_window_location_origin": "window.location.origin" in js_text,
+        "uses_import_meta_env": "import.meta.env" in js_text,
+    }
+
+
 def summarize_json(payload) -> dict:
     """Describe record and GeoJSON structure without changing the source payload."""
     summary = {"top_level_type": type(payload).__name__}
@@ -318,6 +357,31 @@ def main() -> None:
             row["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
         records.append(row)
 
+    # Inspect the public Geo-Waterways client bundle to resolve its tile API base.
+    waterways_js_url = BASE + "/geo-waterways/static/js/main.d26ee0e0.js"
+    waterways_js_row = {
+        "id": "waterways_client_script_config",
+        "url": safe_url(waterways_js_url),
+        "request_method": "GET",
+        "retrieved_at_utc": utc_now(),
+        "status": "not_retrieved",
+        "purpose": "extract public client-side base URL clues only; do not execute JavaScript",
+    }
+    try:
+        js_response = session.get(waterways_js_url, timeout=TIMEOUT, stream=True)
+        waterways_js_row.update(
+            http_status=js_response.status_code,
+            content_type=js_response.headers.get("Content-Type", "").split(";")[0],
+        )
+        js_body = read_bounded(js_response, 3 * 1024 * 1024)
+        if js_response.ok and js_body is not None:
+            js_text = js_body.decode("utf-8", "replace")
+            waterways_js_row["status"] = "retrieved_client_config"
+            waterways_js_row["config"] = extract_waterways_client_config(js_text)
+    except requests.RequestException as exc:
+        waterways_js_row["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    records.append(waterways_js_row)
+
     # Read-only WFS schema discovery and tiny GeoJSON samples. No WFS Transaction requests.
     wfs_url = BASE + "/emis/api/geoserver.php"
     feature_types = ["emis:atmospheric_data", "emis:wind_direction_2025_01_shp", "emis:pak_neibours"]
@@ -401,6 +465,10 @@ def main() -> None:
                             import struct
                             row["image_width"], row["image_height"] = struct.unpack(">II", body[16:24])
                         row["artifact"] = save_response(name, body, "png" if is_png else "bin")
+                    elif body.lstrip().lower().startswith((b"<!doctype html", b"<html")):
+                        row["status"] = "html_fallback_not_tile"
+                        row["body_prefix"] = body[:180].decode("utf-8", "replace")
+                        row["artifact"] = save_response(name, body, "html")
                     elif name.endswith("_tile") and "application/vnd.mapbox-vector-tile" in content_type:
                         row["status"] = "retrieved_vector_tile_sample"
                         row["gzip_compressed"] = body.startswith(b"\x1f\x8b")
