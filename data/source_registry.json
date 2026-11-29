@@ -727,6 +727,49 @@
         "Zero-feature Chagai/Washuk tile samples are not evidence that the districts have no exposure or hazard.",
         "No river-gauge time series, stage/flow measurements, flood-depth records, DGPS bank transects or field asset-inspection observations were imported."
       ]
+    },
+    {
+      "id": "space4climate_coastal_dynamics_public_page_1999_2020",
+      "name": "Space4Climate Coastal Dynamics — published shoreline-change and monitoring summary",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences",
+      "state": "reference_only",
+      "data_type": "Published thematic-page summary of shoreline erosion/accretion rates and coastal monitoring capabilities",
+      "temporal_coverage": "1999–2020 shoreline-change overview",
+      "geographic_coverage": "Pakistan coastline; Indus Delta and Makran Coast",
+      "summary_values": {
+        "coastline_length_km": 1001,
+        "indus_delta_maximum_reported_retreat_m_per_year": 100.98,
+        "indus_delta_average_reported_retreat_m_per_year": 25.82,
+        "central_delta_creeks_average_erosion_m_per_year": 19.17,
+        "pasni_maximum_reported_retreat_m_per_year": 82.02
+      },
+      "url": "https://space4climate.gov.pk/coastal-dynamics/",
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "Values are transcribed from SUPARCO's public thematic page; the page does not expose the underlying shoreline transect table, line geometries, start/end dates per transect, positional accuracy, algorithm, uncertainty or independent validation alongside the rates.",
+        "The page describes tide-gauge integration, GNSS/InSAR subsidence monitoring and satellite-plus-in-situ ocean observations, but does not publish raw tide-gauge, GNSS or water-quality observation rows.",
+        "No field observation from this page has been imported into ANALOG-X's field-validation ledger."
+      ]
+    },
+    {
+      "id": "space4climate_glacier_monitoring_capabilities",
+      "name": "Space4Climate Glacier portal monitoring scope",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences",
+      "state": "reference_only",
+      "data_type": "Published monitoring-capability description",
+      "coverage": "Pakistan glacier basins",
+      "url": "https://space4climate.gov.pk/glaciers/",
+      "artifacts": [
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
+        "data/suparco/public_product_inventory.json"
+      ],
+      "limitations": [
+        "The page describes optical/radar glacier-extent mapping, mass-balance assessment, satellite feature-tracking surface velocity, supraglacial lake/GLOF risk mapping, snow/melt and debris-cover analysis.",
+        "Capability descriptions are not raw observations; no glacier-specific mass-balance series, velocity vectors, GPR traces, ice-core values or field GNSS tracks were downloaded from the thematic page."
+      ]
     }
   ]
 }
