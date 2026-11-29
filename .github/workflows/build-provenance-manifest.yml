@@ -30,6 +30,8 @@ on:
       - "docs/LIMITATIONS.md"
       - "!data/provenance/reproducibility_manifest.json"
   workflow_dispatch:
+  schedule:
+    - cron: "17 20 * * *" # 01:17 Asia/Karachi daily
 
 permissions:
   contents: write
