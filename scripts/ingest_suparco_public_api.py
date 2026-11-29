@@ -127,7 +127,7 @@ def extract_waterways_client_config(js_text: str) -> dict:
     url_pattern = re.compile(r"""["'](https?://[^'"\s]+)["']""")
     urls = sorted(set(url_pattern.findall(js_text)))
     runtime_base_candidates = sorted(set(re.findall(
-        r"""\\bV\\s*=\\s*window\\.location\\.origin\\s*\\+\\s*["']([^"']+)["']""",
+        r"""\bV\s*=\s*window\.location\.origin\s*\+\s*["']([^"']+)["']""",
         js_text
     )))
     variable_contexts = []
