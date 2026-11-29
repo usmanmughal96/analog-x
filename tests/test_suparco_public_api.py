@@ -29,10 +29,14 @@ class SuparcoPublicApiTests(unittest.TestCase):
             {"id": "a.1", "geometry": {"type": "Point", "coordinates": [74.34, 31.55]},
              "properties": {"reading_date": "2018-01-18Z", "city": "Lahore", "pm25": 300.0}},
             {"id": "a.2", "geometry": {"type": "Point", "coordinates": [67.0, 24.86]},
-             "properties": {"reading_date": "2018-02-18Z", "city": "Karachi", "pm25": None}},
+             "properties": {"reading_date": "2018-01-18Z", "city": "Karachi", "pm25": None}},
+            {"id": "a.3", "geometry": {"type": "Point", "coordinates": [74.34, 31.55]},
+             "properties": {"reading_date": "2018-02-18Z", "city": "Lahore", "pm25": 150.0}},
+            {"id": "a.4", "geometry": {"type": "Point", "coordinates": [67.0, 24.86]},
+             "properties": {"reading_date": "2018-02-18Z", "city": "Karachi", "pm25": 80.0}},
         ]
         result = summarize_atmospheric_features(features)
-        self.assertEqual(result["feature_count"], 2)
+        self.assertEqual(result["feature_count"], 4)
         self.assertEqual(result["date_min"], "2018-01-18Z")
         self.assertEqual(result["date_max"], "2018-02-18Z")
         self.assertEqual(result["unique_city_count"], 2)
@@ -40,6 +44,13 @@ class SuparcoPublicApiTests(unittest.TestCase):
         self.assertEqual(result["coordinate_bounds_wgs84"]["west"], 67.0)
         self.assertEqual(result["measurement_provenance_fields_present"], [])
         self.assertIn("not specified", result["classification"])
+        self.assertEqual(result["unique_month_count"], 2)
+        self.assertEqual(result["city_month_pair_count"], 4)
+        self.assertEqual(result["duplicate_city_month_records"], 0)
+        self.assertEqual(result["records_per_city_min"], 2)
+        self.assertEqual(result["records_per_city_max"], 2)
+        self.assertEqual(result["reading_day_of_month_counts"], {"18": 2})
+        self.assertIn("one record per location label per calendar month", result["record_cadence_interpretation"])
 
     def test_wms_capabilities_summary(self):
         xml = b'<WMS_Capabilities><Capability><Layer><Name>test:layer</Name><Title>Example Layer</Title></Layer></Capability></WMS_Capabilities>'
