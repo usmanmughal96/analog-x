@@ -1,0 +1,127 @@
+# ANALOG-X Scientific Validation Gap Register
+
+**Last reviewed:** 2026-11-29  
+**Purpose:** separate repository-verified engineering and research outputs from claims that still require independent, physical or mission-specific evidence.
+
+## Executive state
+
+| Area | Repository state | What is actually established | Remaining evidence gate |
+|---|---|---|---|
+| Global candidate screening | Complete inventory; ranking structure passes | 26,475/26,475 enumerated global land DEM tiles; 24/24 shards; 5,852,396 terrain windows; 1,200 candidates per target | Independent scientific labels, spatially blocked evaluation, source-family robustness and domain review |
+| Ranking sensitivity | Diagnostic added and run | 11 core/secondary rank-percentile blends are now computed for each planetary target | Scores are still based on the same GLO-90 source family; no external truth labels |
+| Analog transferability | 10 environments and 9 named experiment tracks | Experiment-level qualitative transfer rules and explicit non-transferability statements exist | External geologist/geomorphologist/planetary science review of the 41 site-track cases |
+| Lunar PSR geometry | Processed | 1,531 PGDA polygons; 5 positive-area intersections with the 29.6 km Shackleton comparison window; 245.159114 km² unioned overlap in the delivered projected map plane | LROC PSR Atlas cross-reference/quality review; mission-date illumination; local terrain horizons; uncertainty |
+| Lunar historical illumination | Processed | 100 m WAC historical illumination-frequency products from 15 Feb 2010 to 5 Feb 2011 | Mission-window SPICE solar geometry and terrain horizon shadowing |
+| Lunar thermal context | Processed, model-derived | Diviner PRP V2.0 summaries for 6,823 Shackleton-window triangles; 2 cm annual-average temperature median 103.786 K; annual maximum surface-temperature median 238.568 K | Thermal-model uncertainty, spatial support, ice-depth censoring and interpretation review |
+| Mars regional terrain | Processed, incomplete support | Nili Patera MOLA profile; 567/1,122 cells observed (50.53%); 87 complete 3×3 neighborhoods | Fill/sampling sensitivity and a suitable high-resolution DTM comparison |
+| Pakistan field experiments | Not started | Campaign plan, station designs, protocols and an empty observation ledger | Permissions, field team, calibrated equipment, GNSS observations, samples and independent review |
+| Independent expert confirmation | Awaiting reviewers | 96-case blind terrain packet (48 Moon, 48 Mars); new ATFA external-review packet is being built from the 10×9 site/track research | Qualified reviewers must return evidence-backed judgements |
+| Rover / mission suitability | Not established | Regional terrain products and 5 m lunar Site04 terrain/uncertainty descriptors | Vehicle definition, hazard maps, mobility/traction/bearing data, route tests and engineering approval |
+| Production API | Basic production integration verified | Live health/catalogue/manifest, CORS and unauthenticated 401 boundary checks; local API smoke tests | Authenticated production create/read/delete round-trip (enabled by Actions secret) |
+| Optional cloud agent | Code and deployment workflow exist | Worker routes and data-source calling logic exist; Wrangler dry-run is part of CI | Cloudflare account/token and AI binding secrets; successful deploy plus live health/scout/analyze test |
+
+## Ranking validation
+
+The global rank release gate currently verifies dataset schema, complete enumerated land-tile processing, core-only ordering, sequential ranks and unique candidate IDs. That is a data-integrity release gate, not a scientific accuracy test.
+
+The new rank-family sensitivity test blends the core and secondary rank percentiles at 0.1 weight increments from 0:100 to 100:0 and measures top-25 membership against the core-only shortlist. On the current run:
+
+- Moon: top-25 overlap ranges from 0 to 1 candidates, median 0; no core top-25 candidate remains in the top 25 at every tested blend.
+- Mars: top-25 overlap is 0 for every tested blend; no core top-25 candidate remains in the top 25 at every tested blend.
+- Median Spearman correlation of blended rankings against the core rank is approximately -0.7104 for Moon and -0.6970 for Mars across the tested weights.
+
+These results expose strong ranking sensitivity. Both input score families are derived from the same Copernicus GLO-90 source, and the sweep is performed on the retained 1,200-candidate shortlist. It is not independent-source validation, raw-feature perturbation across the global inventory, accuracy, AUC, calibrated probability or proof of analog quality.
+
+Independent label evaluation remains gated. Current Moon and Mars targets have zero returned independent labels and AUC is correctly withheld. The 96-case packet requires external positive, negative, inconclusive or insufficient-evidence assessments with independent references and spatial group controls.
+
+## Transferability rules and independent review
+
+The science pack has 10 environments and 9 experiment/process tracks. The classes are qualitative, not probabilities: moderate, limited and an explicitly reserved high class. The unit of assessment is a named field experiment/process, not whole-site resemblance.
+
+A new blinded ATFA packet is being generated at `data/validation/atfa_external_review_packet.json`. It enumerates site-track cases, carries the evidence and the project's proposed transfer/break statements, but withholds ANALOG-X's assigned classes. Its reviewer fields are empty by design. The new packet is a request-for-review instrument, not an expert endorsement.
+
+External review should cover planetary geology, geomorphology, remote sensing/spectral methods, cryosphere where relevant, and field/robotic operations. Reviewers should state qualifications, conflicts, independent sources, criterion-specific rationale, confidence, missing evidence and proposed rule changes. Insufficient evidence is an acceptable result.
+
+## Lunar south-pole evidence
+
+### Formal mapped PSR polygon intersection
+
+The NASA PGDA `LPSR_80S_20MPP_ADJ_1km2` product is a LOLA-derived mapped-PSR vector subset for latitudes 80°S–90°S and polygon areas greater than 1 km². The source has 1,531 polygons. The processor validates the delivered lunar polar-stereographic CRS, retains source DBF `gid`, `name` and supplied `area_km2` separately, records source sidecar SHA-256 values, repairs invalid geometries and computes overlap with the analyst-defined 29.6 km Shackleton window.
+
+Five polygons have positive-area overlap. Their union is 245.159114 km² in the source projected map plane. The five preserved source feature identifiers are 1266, 13, 278, 65 and 921. A total of 654/1,531 source polygons were geometry-repaired before clipping/intersection; no source polygon was empty or unusable. Repair changes and source CRS must be disclosed when interpreting individual boundaries.
+
+This is evidence of intersection with a mapped shadow-region product—not evidence of water ice, the depth/quality of any ice, stable future shadow, safe access or a PSR boundary with 20 m positional accuracy. The PGDA subset excludes smaller mapped PSRs and latitudes north of 80°S.
+
+### Illumination and thermal context
+
+WAC products are historical illumination-frequency maps from 15 Feb 2010 to 5 Feb 2011. The time-weighted product has mean illumination frequency 24.855%; 60.619% of its valid AOI pixels are at or below 5%. The percentage-based WAC product has mean 25.967%; 58.649% of valid pixels are at or below 5%. The 5% threshold is only a low-illumination screening proxy; it is not a formal PSR geometry layer and does not provide mission-date lighting.
+
+Diviner PRP V2.0 is based on thermal-model fits to the first year of LRO mapping-orbit observations. All 2,880,000 table rows were processed; 6,823 triangles fall in the 29.6 km project window. The ice-stability-depth field has:
+- 2,812 numerically usable values;
+- 2,514 censored `-999` values, meaning modeled depth exceeds the product's 2.8738 m threshold;
+- 1,497 negative/unreadable/invalid values excluded from valid-depth statistics;
+- 238 valid zero-depth classifications, which mean surface stability under the product's stated sublimation criterion, not a direct ice detection.
+
+The field accounting totals 6,823. These values do not establish ice abundance, thickness, accessibility, quality or extractable reserves. A future model must preserve censored/invalid classes and propagate model, terrain, illumination and registration uncertainty rather than replace them with zeros.
+
+Still required: pinned NAIF kernels, a declared mission time window, local-horizon modeling from registered terrain, sensitivity to DEM/LOLA uncertainty, comparison with WAC history, and independent lunar science review.
+
+## Mars terrain evidence
+
+The current Nili Patera MOLA window contains 567 observed cells of 1,122 (50.53%) and 87 complete 3×3 neighborhoods. The profile is regional terrain context, not a continuous, high-resolution or rover-scale surface.
+
+The known HiRISE DTM footprints from the current archive discovery pass are adjacent to, not inside, the original MOLA comparison AOI. For example, `DTEEC_017762_1890_018039_1890_A01` is a 1.01 m/pixel moving-dune DTM east of the comparison window; its large raster is a separate dune-field study. It must not be inserted as if it were co-located with the original Nili Patera MOLA AOI.
+
+The next legitimate route is either (a) identify a DTM whose verified footprint overlaps the original AOI or (b) define a separate, explicitly nested/local comparison around a verified DTM footprint and extract a matching MOLA profile at that same location. A local paired study must not replace or be conflated with the original global-comparison reference window.
+
+## Pakistan physical field campaign
+
+The field ledger remains `status: not_started` with zero observations. The existing campaign plan identifies:
+- Chagai small playas near Nok Kundi as the first bounded campaign, subject to written access and safety clearances;
+- Hamun-i-Mashkel as a second campaign;
+- Koh-i-Sultan only with a qualified field geologist;
+- Hispar only with a professional glacier team and hazard/rescue plan.
+
+Actual validation requires timestamped GNSS stations, accuracy, calibrated instruments, original photos, measured sediment/surface observations, field spectra where spectral claims are tested, laboratory mineralogy only when material identification is made, sample chain-of-custody, repeated observations where seasonal claims are made, non-observation records and external evidence review. Nothing in the current repository is a substitute for those visits and measurements.
+
+No fieldwork should begin without permission, local security/travel review, a site-specific risk assessment, weather and emergency plan, named competent staff and equipment calibration. Do not upload sensitive travel or personal safety information to the public repository.
+
+## Rover and mission engineering
+
+Rover operational suitability is not established. The existing 5 m Site04 LOLA data and regional Earth/Mars terrain descriptors do not provide route-scale safety proof.
+
+The engineering assessment cannot be made vehicle-specific until the vehicle/platform is named and its limits are documented. Required inputs include loaded mass, wheel geometry, clearance, maximum longitudinal/cross-slope, step and obstacle limits, sinkage/traction model, soil bearing strength, allowable slip, turning radius, speed, braking/stopping performance, energy/thermal envelope, comms geometry and hazard-detection capability.
+
+Required evidence includes high-resolution co-registered terrain, boulder/crater/scarp/roughness maps, data-coverage and false-negative assessment, bearing-strength/soil testing, route continuity and escape options, time-dependent illumination/thermal context, instrumented field/rover trials, failure logs and independent mobility engineering review. A generic slope cut-off must not be converted into a "safe" label without an identified vehicle and its design limits.
+
+## Production engineering gates
+
+The Pages validation has previously verified production API health/catalogue/manifest reads, CORS and the expected 401 response for an unauthenticated protected request. These do not prove a successful write using the production secret.
+
+The updated Pages workflow has an optional authenticated production POST/GET/DELETE/cleanup round-trip. It is skipped with a warning unless the repository Actions secret `ANALOGX_API_BEARER_TOKEN` is configured. The test creates a uniquely named ephemeral CI record, reads it back, deletes it and verifies absence; it does not write a scientific observation into the field ledger.
+
+The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deployment remains conditional on `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; the AI-backed analyze route additionally requires the Worker's AI binding. A successful Wrangler dry-run is not a live deployment. After secrets and binding are configured, verify live health, scout data retrieval, AI analyze response, CORS, error paths, rate limits and provider quotas.
+
+## Priority order
+
+| Priority | Work that can be done in the repository | External/input dependency |
+|---:|---|---|
+| 1 | Verify and preserve PSR source IDs, geometry repair accounting and provenance | Independent lunar cartography review |
+| 2 | Implement a configurable mission-date SPICE + local-horizon pipeline and uncertainty-aware output | User/mission team must provide the exact mission interval and assumptions |
+| 3 | Build explicit Diviner censoring/invalid-value QA and uncertainty propagation | Lunar thermal/resource specialist review |
+| 4 | Pair a verified high-resolution Mars DTM with a MOLA profile over the same local footprint | Suitable PDS DTM availability and adequate compute/storage |
+| 5 | Add rank-family sensitivity and pre-register spatial blocked independent-label evaluation | Qualified external labels |
+| 6 | Generate blinded ATFA rule-review packet | External planetary/field domain reviewers |
+| 7 | Prepare field stations, forms, safety and calibration controls | Permissions, field team and real campaign |
+| 8 | Build rover constraints matrix and route-evidence schema | Identified vehicle, engineering limits, hardware/trials |
+| 9 | Add authenticated production API roundtrip and Worker deployment checks | Repository bearer token and Cloudflare credentials/AI binding |
+
+## Current explicit conclusion
+
+- **Scientific ranking validation:** insufficient independent evidence; severe sensitivity is now quantified.
+- **Field experiments:** not started; zero field observations.
+- **Independent expert confirmation:** awaiting reviewers; no returned labels.
+- **Rover operational suitability:** not established.
+- **Lunar PSR geometry:** processed for the PGDA >1 km², 80°S–90°S mapped subset; mission-date illumination still open.
+- **Mars high-resolution terrain:** original comparison AOI still lacks a verified co-located HiRISE DTM.
+- **Production API:** authenticated round-trip awaiting secret-enabled CI execution; optional cloud Worker deployment awaiting credentials and live verification.
