@@ -809,7 +809,19 @@
       },
       "observation_interpretation": "Dated point features published by the SUPARCO EMIS WFS. Fields include city, coordinates, reading_date and pollutant/weather variables. The schema has no station ID, instrument, calibration, measurement method, quality flag or uncertainty fields; measurement origin is therefore unverified. Do not label these records certified EPA reference-station or in-situ geology observations.",
       "null_handling": "Null values preserved in source; missing counts included above. Do not impute values without a documented method.",
-      "reuse_license_verified": false
+      "reuse_license_verified": false,
+      "monthly_structure": {
+        "unique_calendar_months": 139,
+        "location_labels": 17,
+        "rows_per_location_label": 139,
+        "unique_location_month_pairs": 2363,
+        "duplicate_location_month_rows": 0,
+        "reading_day_of_month_counts": {
+          "18": 2224,
+          "25": 139
+        },
+        "interpretation": "One row per location label per calendar month in the retrieved collection; the 17 labels include 'Pakistan' as well as named cities."
+      }
     },
     "limits": [
       "WFS atmospheric layer provides 2,363 dated city/location point records, but its schema does not establish field-station/instrument provenance.",
@@ -818,6 +830,13 @@
       "The guessed district-boundary, forest-statistics and example waterways GeoTIFF paths returned HTTP 404 and are not counted as datasets.",
       "No bulk WMS/WCS raster data, GeoForestry, Geo-Waterways or Coastal field sensor readings were downloaded in this audit.",
       "No re-use licence was verified; source attribution is preserved."
+    ],
+    "raw_project_field_observations_added": 0,
+    "notes": [
+      "The EMIS WFS collection is externally published atmospheric portal data, not independently certified field data. It has no station ID, sensor/instrument, method, calibration, QA flag or uncertainty.",
+      "The collection has one row per each of 17 location labels per calendar month across 139 months; no duplicate location-month pairs were found.",
+      "The 15 lake IDs and their three May 2026 image-area snapshots form a subset of SUPARCO's separate 84-lake inventory. Do not merge them with the later 130/131/115 PDGL reporting universes.",
+      "Raw physical observations for ANALOG-X's Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar geology/terrain sites remain zero."
     ]
   }
 }
