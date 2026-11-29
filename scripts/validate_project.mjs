@@ -218,6 +218,13 @@ assert(suparcoInventory.api_ingestion.waterways.limitations.some((x) => x.includ
 assert.equal(suparcoInventory.api_ingestion.waterways.raw_field_observations_imported, 0, "Mapped vector tiles must not be converted into field measurements");
 assert(sourceRegistry.sources.some((source) => source.id === "suparco_geowaterways_vector_tile_samples" && source.state === "partially_processed"), "Geo-Waterways tile samples must be registered");
 
+assert(read("docs/SUPARCO_RAW_FIELD_DATA_REQUEST.md").includes("Intake acceptance rule"), "SUPARCO raw field-data request and intake requirements must be present");
+const suparcoEvidenceHtml = read("suparco-evidence.html");
+assert(suparcoEvidenceHtml.includes("Indus embankments &amp; exposed settlements"), "SUPARCO Geo-Waterways explorer panel is missing");
+assert(suparcoEvidenceHtml.includes("Published coastal change summary"), "SUPARCO coastal summary panel is missing");
+assert(suparcoEvidenceHtml.includes("not raw field observations"), "SUPARCO portal page must distinguish mapped summaries from field data");
+
+
 const districtBoundaryProduct = suparcoInventory.products.find((p) => p.id === "geoforestry_chagai_washuk_district_boundaries");
 assert.equal(districtBoundaryProduct.districts.length, 2, "SUPARCO Chagai/Washuk boundary geometries must be recorded");
 
