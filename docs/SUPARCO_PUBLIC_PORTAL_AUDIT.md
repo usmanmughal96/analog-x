@@ -164,6 +164,12 @@ The [SUPARCO glacier gallery](https://space4climate.gov.pk/glaciers/) captions d
 
 These captions establish that field campaigns are documented. The public page does not expose the underlying core/GPR readings, station IDs and coordinates, UTC measurement times, instrument serials/calibration, method/units, uncertainty, original survey logs or sample custody. A photograph caption is not a numeric observation record.
 
+### Early APSCO project-scope presentation (2017)
+
+A separate APSCO presentation at the 10th GEOSS Asia-Pacific Symposium (Hanoi, 18–20 September 2017) lists the “Forest Carbon Stock Assessment using Geospatial Technologies” project as a SUPARCO-led **Feasibility Study**. It describes baseline field measurements for above-ground forest carbon stock, a statistical algorithm using spectral and structural forest properties, and multispectral, L-band SAR and hyperspectral satellite inputs. It identifies selected dry-temperate Hindu Kush–Himalayan study areas in Swat, “Manshera” (the spelling in the slide) and Rawalpindi.
+
+Source: [APSCO presentation hosted in the VNSC symposium repository](https://vnsc.org.vn/geoss-ap10/data/4%20Country%20Reports%2018.9/15.%20APSCO%20Presentation.pdf). This is early scope evidence, not a final georeferenced plot inventory. The later APSCO 2021 completion summary confirms field measurements over Pakistan study areas but does not establish that the 2017 districts correspond one-to-one to the final 2021 plot footprints. No raw field rows or coordinates are available from this presentation.
+
 ### APSCO's final report corroborates the SUPARCO field campaign
 
 APSCO's 2021 Highlights records the **Forest Carbon Stock Assessment Using Geospatial Technologies** project as successfully completed under SUPARCO leadership after a Final Acceptance Review and workshop held 1–4 November 2021. It states that the project used field measurements over Pakistan study areas and that the final workshop presented the project report, above-ground carbon assessment algorithms and thematic maps with accuracy assessment. The same report's deliverable-review images include a fieldwork caption describing **DBH measurement of each tree in the plot**, and a slide labelled “Estimation of Forest Carbon Stock using Field Data” with regression diagnostics.
