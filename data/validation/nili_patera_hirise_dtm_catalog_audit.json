@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "generated_at_utc": "2026-11-29T16:53:54+00:00",
+  "purpose": "Audit exact attached PDS3 label footprints of additional catalogue-listed Nili Patera HiRISE DTM products against the original MOLA comparison AOI.",
+  "original_mola_aoi": {
+    "west_longitude_east_deg": 66.74385693018546,
+    "east_longitude_east_deg": 67.25614306981454,
+    "south_latitude_deg": 8.646940927128272,
+    "north_latitude_deg": 9.153059072871729
+  },
+  "catalogue_inventory_note": "The HiRISE public catalogue lists these Nili Patera DTM products. The catalogue centre coordinates are rounded and are not used as footprint bounds.",
+  "products_audited": 3,
+  "products_with_positive_area_bbox_overlap": 0,
+  "products": [
+    {
+      "product_id": "DTEED_013582_1895_020940_1895_A01",
+      "title": "Mound on Nili Patera floor",
+      "catalogue_center_latitude_deg": 9.1,
+      "catalogue_center_longitude_east_deg": 67.3,
+      "catalogue_created_on": "2012-06-01",
+      "url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_013500_013599/ESP_013582_1895_ESP_020940_1895/DTEED_013582_1895_020940_1895_A01.IMG",
+      "label_product_id": "DTEED_013582_1895_020940_1895_A01",
+      "pds_label": {
+        "lines": 8133,
+        "line_samples": 3389,
+        "map_projection_type": "EQUIRECTANGULAR",
+        "map_resolution": "29302.62344726 <PIX/DEG>",
+        "map_scale": "2.0227548569338 <METERS/PIXEL>",
+        "minimum_latitude_deg": 9.0039439105009,
+        "maximum_latitude_deg": 9.2814745285646,
+        "westernmost_longitude_east_deg": 67.29196157,
+        "easternmost_longitude_east_deg": 67.40801711
+      },
+      "footprint": {
+        "west_longitude_east_deg": 67.29196157,
+        "east_longitude_east_deg": 67.40801711,
+        "south_latitude_deg": 9.0039439105009,
+        "north_latitude_deg": 9.2814745285646
+      },
+      "original_mola_aoi_intersection": {
+        "positive_area_bbox_intersection": false,
+        "intersection_bbox_deg": null,
+        "interpretation": "PDS label rectangular footprint bounds do not overlap the original MOLA AOI; no raster processing for this AOI is warranted from this product."
+      },
+      "label_transfer": {
+        "http_status": 206,
+        "content_length_header": "1048576",
+        "content_range_header": "bytes 0-1048575/110264504",
+        "label_prefix_bytes_read": 65536,
+        "label_bytes_through_end": 4267,
+        "label_sha256": "96d166096754e96bf5e13951675bb6bc1359d566780be14f4574e2986efb26b0",
+        "range_request_honoured": true
+      },
+      "raster_payload_downloaded": false,
+      "raster_pixels_processed": false
+    },
+    {
+      "product_id": "DTEEC_043779_1890_043423_1890_A01",
+      "title": "Nili Patera",
+      "catalogue_center_latitude_deg": 8.7,
+      "catalogue_center_longitude_east_deg": 67.3,
+      "catalogue_created_on": "2018-05-09",
+      "url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_043700_043799/ESP_043779_1890_ESP_043423_1890/DTEEC_043779_1890_043423_1890_A01.IMG",
+      "label_product_id": "DTEEC_043779_1890_043423_1890_A01",
+      "pds_label": {
+        "lines": 9691,
+        "line_samples": 5834,
+        "map_projection_type": "EQUIRECTANGULAR",
+        "map_resolution": "58603.66263124 <PIX/DEG>",
+        "map_scale": "1.0114047695587 <METERS/PIXEL>",
+        "minimum_latitude_deg": 8.6237106527128,
+        "maximum_latitude_deg": 8.7890633944654,
+        "westernmost_longitude_east_deg": 67.30245827,
+        "easternmost_longitude_east_deg": 67.40237419
+      },
+      "footprint": {
+        "west_longitude_east_deg": 67.30245827,
+        "east_longitude_east_deg": 67.40237419,
+        "south_latitude_deg": 8.6237106527128,
+        "north_latitude_deg": 8.7890633944654
+      },
+      "original_mola_aoi_intersection": {
+        "positive_area_bbox_intersection": false,
+        "intersection_bbox_deg": null,
+        "interpretation": "PDS label rectangular footprint bounds do not overlap the original MOLA AOI; no raster processing for this AOI is warranted from this product."
+      },
+      "label_transfer": {
+        "http_status": 206,
+        "content_length_header": "1048576",
+        "content_range_header": "bytes 0-1048575/226172512",
+        "label_prefix_bytes_read": 65536,
+        "label_bytes_through_end": 4272,
+        "label_sha256": "29160c3e64164ba43419c76f66afcd81f342946994300bb0f9f21e926217e218",
+        "range_request_honoured": true
+      },
+      "raster_payload_downloaded": false,
+      "raster_pixels_processed": false
+    },
+    {
+      "product_id": "DTEEC_050438_1890_051071_1890_A01",
+      "title": "Nili Patera monitoring",
+      "catalogue_center_latitude_deg": 8.7,
+      "catalogue_center_longitude_east_deg": 67.3,
+      "catalogue_created_on": "2018-05-09",
+      "url": "https://www.uahirise.org/PDS/DTM/ESP/ORB_050400_050499/ESP_050438_1890_ESP_051071_1890/DTEEC_050438_1890_051071_1890_A01.IMG",
+      "label_product_id": "DTEEC_050438_1890_051071_1890_A01",
+      "pds_label": {
+        "lines": 9691,
+        "line_samples": 5834,
+        "map_projection_type": "EQUIRECTANGULAR",
+        "map_resolution": "58603.66263124 <PIX/DEG>",
+        "map_scale": "1.0114047695587 <METERS/PIXEL>",
+        "minimum_latitude_deg": 8.6237106527128,
+        "maximum_latitude_deg": 8.7890633944654,
+        "westernmost_longitude_east_deg": 67.30245827,
+        "easternmost_longitude_east_deg": 67.40237419
+      },
+      "footprint": {
+        "west_longitude_east_deg": 67.30245827,
+        "east_longitude_east_deg": 67.40237419,
+        "south_latitude_deg": 8.6237106527128,
+        "north_latitude_deg": 8.7890633944654
+      },
+      "original_mola_aoi_intersection": {
+        "positive_area_bbox_intersection": false,
+        "intersection_bbox_deg": null,
+        "interpretation": "PDS label rectangular footprint bounds do not overlap the original MOLA AOI; no raster processing for this AOI is warranted from this product."
+      },
+      "label_transfer": {
+        "http_status": 206,
+        "content_length_header": "1048576",
+        "content_range_header": "bytes 0-1048575/226172512",
+        "label_prefix_bytes_read": 65536,
+        "label_bytes_through_end": 4283,
+        "label_sha256": "e220d1943bf2a89179f48ba66f945eeacba2b33a3af4b229df0b18eed8a1195e",
+        "range_request_honoured": true
+      },
+      "raster_payload_downloaded": false,
+      "raster_pixels_processed": false
+    }
+  ],
+  "limitations": [
+    "This reads only the embedded PDS3 label prefix; raster payloads are not downloaded or decoded.",
+    "A rectangular label-footprint intersection does not guarantee valid stereo correlation or complete raster coverage inside the AOI.",
+    "A product with no AOI overlap cannot validate the original MOLA comparison window, but may remain useful as a separate local study.",
+    "For an intersecting product, a separate raster-validity, nodata, co-registration and MOLA-count-support assessment is still required.",
+    "No rover suitability or safety conclusion follows from a DTM footprint match."
+  ]
+}
