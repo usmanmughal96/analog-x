@@ -85,6 +85,24 @@ def summarize_atmospheric_features(features: list[dict]) -> dict:
         str((f.get("properties") or {}).get("city"))
         for f in features if (f.get("properties") or {}).get("city")
     ).items()))
+    city_month_keys = [
+        (str((f.get("properties") or {}).get("city")),
+         str((f.get("properties") or {}).get("reading_date"))[:7])
+        for f in features
+        if (f.get("properties") or {}).get("city")
+        and (f.get("properties") or {}).get("reading_date")
+    ]
+    unique_city_month_keys = set(city_month_keys)
+    duplicate_city_month_records = len(city_month_keys) - len(unique_city_month_keys)
+    unique_months = sorted({month for _, month in unique_city_month_keys})
+    reading_dates = sorted({
+        str((f.get("properties") or {}).get("reading_date"))
+        for f in features if (f.get("properties") or {}).get("reading_date")
+    })
+    reading_day_counts = dict(sorted(Counter(
+        date[8:10] for date in reading_dates if len(date) >= 10
+    ).items()))
+    records_per_city_counts = sorted(city_counts.values())
     year_counts = dict(sorted(Counter(
         str((f.get("properties") or {}).get("reading_date"))[:4]
         for f in features if (f.get("properties") or {}).get("reading_date")
@@ -110,6 +128,14 @@ def summarize_atmospheric_features(features: list[dict]) -> dict:
         "cities": cities[:200],
         "city_counts": city_counts,
         "year_counts": year_counts,
+        "unique_month_count": len(unique_months),
+        "city_month_pair_count": len(unique_city_month_keys),
+        "duplicate_city_month_records": duplicate_city_month_records,
+        "records_per_city_min": records_per_city_counts[0] if records_per_city_counts else 0,
+        "records_per_city_max": records_per_city_counts[-1] if records_per_city_counts else 0,
+        "unique_reading_date_count": len(reading_dates),
+        "reading_day_of_month_counts": reading_day_counts,
+        "record_cadence_interpretation": "one record per location label per calendar month in this collection" if duplicate_city_month_records == 0 and len(unique_city_month_keys) == len(features) and len(records_per_city_counts) > 0 and records_per_city_counts[0] == records_per_city_counts[-1] == len(unique_months) else "non-uniform or duplicate location-month structure; inspect records before assuming monthly cadence",
         "property_names": property_names,
         "null_counts": null_counts,
         "numeric_summary": numeric_summary,
