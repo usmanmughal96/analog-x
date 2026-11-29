@@ -194,7 +194,7 @@ assert(sourceRegistry.sources.find((source) => source.id === "pds_geosciences_od
 assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUPARCO institutional links must remain reference-only");
 const suparcoInventory = JSON.parse(read("data/suparco/public_product_inventory.json"));
 assert.equal(suparcoInventory.portals.length, 5, "All five owner-supplied SUPARCO portals must be audited");
-assert.equal(suparcoInventory.products.length, 14, "SUPARCO published product summary inventory changed");
+assert.equal(suparcoInventory.products.length, 16, "SUPARCO published product summary inventory changed");
 const suparcoLakeRows = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.dated_lake_area_observations?.imagery_observation_rows || [];
 assert.equal(suparcoLakeRows.length, 12, "SUPARCO's 12 dated lake-area imagery observations must be preserved");
 assert(suparcoLakeRows.every((row) => row.observation_date && row.district && Number.isFinite(row.area_2026_km2)), "SUPARCO lake records require dated numeric satellite observations");
@@ -208,6 +208,22 @@ assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_balochi
 assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_sindh_forest_cover_2025"), "SUPARCO Sindh top-10 forest table is missing");
 const districtBoundaryProduct = suparcoInventory.products.find((p) => p.id === "geoforestry_chagai_washuk_district_boundaries");
 assert.equal(districtBoundaryProduct.districts.length, 2, "SUPARCO Chagai/Washuk boundary geometries must be recorded");
+
+const waterwaysEmbankments = suparcoInventory.products.find((p) => p.id === "geowaterways_indus_embankment_vector_tile_samples_2026_11_29");
+const waterwaysSettlements = suparcoInventory.products.find((p) => p.id === "geowaterways_larkana_exposed_settlement_vector_tile_samples_2026_11_29");
+assert(waterwaysEmbankments && waterwaysSettlements, "SUPARCO Geo-Waterways decoded vector tile products are missing");
+assert.equal(suparcoInventory.api_ingestion.waterways.status, "partially_processed_public_vector_tile_samples");
+assert.equal(suparcoInventory.api_ingestion.waterways.embankments.layers.indus_z8.features, 161);
+assert.equal(suparcoInventory.api_ingestion.waterways.embankments.layers.indus_z9.features, 87);
+assert.equal(suparcoInventory.api_ingestion.waterways.exposed_settlements.larkana_z8.features, 5);
+assert.equal(suparcoInventory.api_ingestion.waterways.exposed_settlements.larkana_z9.features, 3);
+assert(suparcoInventory.api_ingestion.waterways.limitations.some((x) => x.includes("area_sqkm")), "Do not omit the unresolved exposed-settlement area attribute warning");
+assert.equal(suparcoInventory.api_ingestion.waterways.raw_field_observations_imported, 0, "Mapped vector tiles must not become physical field observations");
+for (const artifact of [...waterwaysEmbankments.artifacts, ...waterwaysSettlements.artifacts]) {
+  assert(read(artifact).length > 0, `Geo-Waterways PBF artifact missing or empty: ${artifact}`);
+}
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_geowaterways_vector_tile_samples" && source.state === "partially_processed"), "SUPARCO Geo-Waterways vector samples must be registered");
+
 assert(districtBoundaryProduct.districts.every((d) => d.geometry_type === "MultiPolygon" && d.boundary_vertices > 1000), "District boundaries must remain administrative MultiPolygons");
 assert(read("data/suparco/api_responses/geoforestry_district_boundaries_chagai.json").includes('"district":"Chagai"'), "Chagai administrative geometry is missing");
 assert(read("data/suparco/api_responses/geoforestry_district_boundaries_washuk.json").includes('"district":"Washuk"'), "Washuk administrative geometry is missing");
