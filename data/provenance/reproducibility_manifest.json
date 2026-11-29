@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T09:24:49+00:00",
-  "repository_commit_before_manifest_commit": "16a8d9df77e210783c4cdf792f28fea967e51964",
+  "generated_at_utc": "2026-11-29T09:50:21+00:00",
+  "repository_commit_before_manifest_commit": "4765f0a5194d0ff88b5180f6be0385c8d4e77a7b",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 248,
-  "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
+  "file_count": 264,
+  "source_registry_sha256": "7b3fe7470ff7087b2c98b70229b32a377c8536fdd1cdfdf721b3fe22135190e4",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -396,19 +396,21 @@
     },
     {
       "id": "uahirise_nili_patera_dtm",
-      "state": "metadata_only",
+      "state": "planned",
       "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
       "name": "University of Arizona HiRISE DTM \u2014 Nili Patera moving dunes",
       "url": "https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890",
       "doi_or_identifier": null,
       "artifacts": [
-        "data/planetary/archive_discovery.json"
+        "data/planetary/archive_discovery.json",
+        "data/mars/nili_patera_hirise_local.json"
       ],
       "limitations": [
-        "The original MOLA comparison AOI ends at 67.2561430698\u00b0E; the DTM's PDS-label western bound is 67.26487883\u00b0E, so the two bounding boxes do not intersect.",
-        "The wider archive discovery box includes the DTM so it can be catalogued as a separate adjacent dune-field reference; it is not a new MOLA comparison AOI.",
-        "The embedded label was inspected using a 256 KiB HTTP Range read; the approximately 430 MB source .IMG raster has not been downloaded, decoded or processed.",
-        "The label's bounding-box test does not establish rover safety, route suitability or scientific equivalence."
+        "The full 430,063,620-byte raster has been identified and a reproducible processing workflow added; state remains planned until the workflow commits a verified output.",
+        "The DTM PDS-label bounding box does not intersect the original MOLA comparison AOI; the matching MOLA values are extracted over the separate DTM footprint only.",
+        "The local study is a moving-dune observation and may contain temporal surface change between HiRISE stereo and MOLA mapping epochs.",
+        "Area-averaged DTM elevation compared with MOLA 64 ppd binned elevation is sensitive to spatial support, vertical datum, image/track registration and observation counts.",
+        "The 10 m resampled slope/relief descriptors are not native-pixel hazard maps or rover safety evidence."
       ]
     },
     {
@@ -423,7 +425,7 @@
       ],
       "limitations": [
         "This is a LOLA-topography-derived mapped permanent-shadow product, not a water-ice detection or resource-abundance measurement.",
-        "The published subset includes only mapped polygons larger than 1 km\u00b2 and covers 80\u00b0S to the south pole; smaller PSRs and regions north of 80\u00b0S are not represented.",
+        "The published full vector inventory covers 80\u00b0S to the south pole; mapped regions north of 80\u00b0S are not represented.",
         "The 20 m source grid spacing is not a guarantee of 20 m boundary accuracy.",
         "AOI intersection does not establish current mission-date illumination, ice accessibility, rover trafficability, landing safety or mission suitability.",
         "Raw shapefile sidecars are downloaded and SHA-256 hashed during the build; only the derived site-specific JSON summary is committed."
@@ -433,8 +435,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 20627,
-      "sha256": "2f6be6d53fcd8f3f095dbcf0205bac09b6ccefc156a1c5697c62d44bd32694bf",
+      "size_bytes": 23102,
+      "sha256": "41936d7e303a7c73fb8d9a682eb6d56fa553e063d91ba920b6094211836bc5cd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -603,6 +605,12 @@
       "path": "data/moon/shackleton_diviner_prp.json",
       "size_bytes": 12919,
       "sha256": "c3c11a081fef7f6b32feeb20b1b8d532dfb609fed048c85d87fb7e148b28ae92",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/moon/shackleton_diviner_qa.json",
+      "size_bytes": 10008,
+      "sha256": "1d0e515957f7139287c8b1594dd789e4f1f281fc3c4157870d3393eb1dbc0b6a",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1003,8 +1011,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 26280,
-      "sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
+      "size_bytes": 26489,
+      "sha256": "7b3fe7470ff7087b2c98b70229b32a377c8536fdd1cdfdf721b3fe22135190e4",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1116,6 +1124,12 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/validation/rover_mobility_assessment.json",
+      "size_bytes": 2750,
+      "sha256": "0091710bca335cd4731678163e182c0569fc7648e8c7960d3d0caca5a46d9615",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "science/README.md",
       "size_bytes": 479,
       "sha256": "ac7b9e639af5356c02cb5fe90bc8dfdcec16db8b39a2fe883ab7cb2dea640a27",
@@ -1155,6 +1169,18 @@
       "path": "science/requirements.txt",
       "size_bytes": 37,
       "sha256": "e8aac7c4e454b7dc6419624a3ac509b15a99c86b2efadc343de400a4caa3e8d2",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/build_atfa_external_review_packet.py",
+      "size_bytes": 7208,
+      "sha256": "a6096674767da0630c48be54458003d67641e36a8782571cdcd16f7fd508d88d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/build_diviner_qa_report.py",
+      "size_bytes": 8997,
+      "sha256": "3e093372d6d23e69691503daa4920400a58ff717cc4a6d8be7419c9e117bf8b9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1302,6 +1328,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/model_shackleton_mission_illumination.py",
+      "size_bytes": 20966,
+      "sha256": "7995520abef413147882e68cf8782be65c94c947edd110c7edd815b90cc1c9a9",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/process_diviner_prp.py",
       "size_bytes": 21569,
       "sha256": "79c7f95e4936cbeae217ed6f9337dc43159ad3334358007a9e71b06c4223ddb5",
@@ -1315,8 +1347,14 @@
     },
     {
       "path": "scripts/process_lunar_psr_vectors.py",
-      "size_bytes": 20746,
-      "sha256": "52c5da8c7874386ba4c94541fe8969e9378c5e841ad5d664db9848f31756199f",
+      "size_bytes": 20963,
+      "sha256": "0689d778e3666deb1686500dc67ecb94732ad6c5b41255fab2670c98c02f5425",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/process_nili_patera_hirise_dtm.py",
+      "size_bytes": 26147,
+      "sha256": "556a683f2b9131c4776db7e9ade02fdf9ff2fa75eedf4e92426b56eb95583728",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1369,8 +1407,14 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 34637,
-      "sha256": "b06980d273985f444a47ee4dd815596f0bf28123051b722f364ecb3a6f33b240",
+      "size_bytes": 34800,
+      "sha256": "b12f02d6fe65943ab9f07a5feb562f43eca73a507ce2dd038e47600fd69ba746",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/validate_rover_mobility_assessment.py",
+      "size_bytes": 5765,
+      "sha256": "74d5808866883aed86ac54309ad56061f8ccf5732a78bf57ff554292cc1fe064",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1495,8 +1539,8 @@
     },
     {
       "path": "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
-      "size_bytes": 5805,
-      "sha256": "0e9ee793c6b15574c8faa08b56c09e96eed1f9b7b0fb344c0f3b7136576d31e5",
+      "size_bytes": 5839,
+      "sha256": "64e27cd520a20496aaf21d3fd313e79b0574139ac075e4cbdff7e6a6d9a7ecb0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1519,8 +1563,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 17308,
-      "sha256": "c6b70879d69013a09d7154b9f1b8790de56ac0d2aef8ad5fe979858a1d2208c4",
+      "size_bytes": 17471,
+      "sha256": "472349efaee0775490925b34e2ebe66d90967349d747557e9535242d21cb650e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1555,8 +1599,8 @@
     },
     {
       "path": "docs/REPOSITORY_STATUS.md",
-      "size_bytes": 5960,
-      "sha256": "185b44592459ff6ab7e80a4a5a5a2ccc8f2650c38f27f0ac3b23b320b9d0c09e",
+      "size_bytes": 6150,
+      "sha256": "17cb3074928fadf77039d2d7e0e38764305e15919f3cd7d559f8f62b85c90f28",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1572,9 +1616,21 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
+      "size_bytes": 15963,
+      "sha256": "b3f326d846c18df4c08392d574e2e536f2b3f9b65d81916c3e87e7fcdb77e1c3",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/SUPARCO_REQUEST_EMAIL.md",
       "size_bytes": 1260,
       "sha256": "428b1e9f5323a3603c3d1cc87eba1bc6cdef155e17a5272e1aa7c07f2e56f8e6",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/build-diviner-qa.yml",
+      "size_bytes": 1255,
+      "sha256": "f4d0cc01c2e9a6676078fcac5ee18c00e8bea38b665624a04023f04d03a133a3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1609,8 +1665,8 @@
     },
     {
       "path": ".github/workflows/build-transferability.yml",
-      "size_bytes": 5922,
-      "sha256": "e28608c5aeba87738e6ee2228246151a808107a37a38c0bd1b003ee957f61be5",
+      "size_bytes": 5728,
+      "sha256": "0e1f7fcd8373996323573b411624bc24c69bc6d39cd1f1a5b7476354e4518f63",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1674,6 +1730,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/model-shackleton-mission-illumination.yml",
+      "size_bytes": 2266,
+      "sha256": "d0fc9c3ef234ba15b2be96db6de74f71599f1d9f690de2390da0207ce2d49a7c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/neon-api-smoke.yml",
       "size_bytes": 3704,
       "sha256": "b287b8821370ff4d1f9867e66256ef473cdde3badc44be441d743e6a909f1f77",
@@ -1681,14 +1743,20 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 13610,
-      "sha256": "e0ebb8e48edce7e710d5c86ea02df0d16d9850251f9d48a8024ea83f78c24faa",
+      "size_bytes": 13931,
+      "sha256": "fe61c39c2bd856690bc696c791e59e7805cc1dfe39be1dd6b04b945dc5ae24a4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": ".github/workflows/process-lunar-psr-vectors.yml",
       "size_bytes": 2745,
-      "sha256": "6b0886ff189e5a2d1061fa8714fb23bd5882817f200c09399b43dcb72094537c",
+      "sha256": "994a7832ec3fa165570e2e4d54723cd93aa5023974535027a3c5bcaa29b7acd4",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/process-nili-patera-hirise-dtm.yml",
+      "size_bytes": 2362,
+      "sha256": "7b6f01a9ecf763fc52fcb6a241c1c5bdf2b2b4d2559d7a2c42499b01ee819795",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1710,9 +1778,21 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_atfa_external_review_packet.py",
+      "size_bytes": 3084,
+      "sha256": "9ab82cf7a4230196c62c9e43070c1c47e2137ffe65eb8341536e303b58539cf8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_diviner_prp.py",
       "size_bytes": 2483,
       "sha256": "a9fc69269fbb1278f92e324648d9da37c8e06688b7ce21d8abf6f44891a08f9f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_diviner_qa_report.py",
+      "size_bytes": 3299,
+      "sha256": "a89eee63fd58d26d90c82805832a6251de494fc95b79f4741485bbd1279d5787",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1759,14 +1839,20 @@
     },
     {
       "path": "tests/test_lunar_psr_intersection.py",
-      "size_bytes": 6378,
-      "sha256": "634089f539a38bfe24fa480c6559a2b1c8337e5cb2d2b9c278b4843aec2c3d3c",
+      "size_bytes": 7092,
+      "sha256": "02ea8d45da9d6aa0aa9663fc62133f1fb41e7dcf1f2b3ab2c4af56c5ac3a4945",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_lunar_reference_source.py",
       "size_bytes": 5238,
       "sha256": "b722036d86a7bc714630f12c3ed2aa850fd3822e389b86479d46d5e7c86f6a9c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_nili_patera_hirise_dtm.py",
+      "size_bytes": 2894,
+      "sha256": "f46f4568a8c68d33797e5e4aea6729946b48df9d8488ce7479ac8ff1e5a5c614",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1809,6 +1895,18 @@
       "path": "tests/test_research_phase_pack.py",
       "size_bytes": 5296,
       "sha256": "1a6eae4923b1e189832205f065aababc1610d1ecc74ca3b450e6060e828fcce3",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_rover_mobility_gate.py",
+      "size_bytes": 4485,
+      "sha256": "82186f8565862c52d66f84229136b3a183d98e110dc924a880226f566a7c1f2b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_shackleton_mission_illumination.py",
+      "size_bytes": 2676,
+      "sha256": "2d98fa457dff790ac073de1359de5eddeaa0f5d14cb9a64a4d4665ad015ac41e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
