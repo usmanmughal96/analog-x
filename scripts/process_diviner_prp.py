@@ -264,8 +264,12 @@ def spatial_block_bootstrap(
         depth_values = [value for block in sampled_blocks for value in block["valid_ice_depth_m"]]
         category_totals = {
             key: sum(int(block["ice_depth_categories"].get(key, 0)) for block in sampled_blocks)
-            for key in ("valid", "censored", "invalid", "unexpected_above_threshold", "surface_stable")
+            for key in ("valid", "censored", "invalid", "unexpected_above_threshold")
         }
+        surface_stable = sum(
+            int(block["ice_depth_categories"].get("surface_stable", 0))
+            for block in sampled_blocks
+        )
         triangles = sum(int(block["triangle_count"]) for block in sampled_blocks)
         return {
             "temp_avg_mean": statistics.fmean(avg_values) if avg_values else None,
@@ -278,6 +282,7 @@ def spatial_block_bootstrap(
                 key: (value / triangles * 100.0) if triangles else None
                 for key, value in category_totals.items()
             },
+            "surface_stable_pct": (surface_stable / triangles * 100.0) if triangles else None,
         }
 
     point = collect(ordered_blocks)
@@ -304,6 +309,10 @@ def spatial_block_bootstrap(
             value = estimate["category_pct"][key]
             if value is not None and math.isfinite(value):
                 category_samples[key].append(float(value))
+        if estimate["surface_stable_pct"] is not None:
+            category_samples.setdefault("surface_stable", []).append(
+                float(estimate["surface_stable_pct"])
+            )
 
     def interval(values: list[float]) -> dict:
         if not values:
@@ -330,7 +339,7 @@ def spatial_block_bootstrap(
         ),
         "spatial_block_size_km": float(block_size_km),
         "spatial_block_count": block_count,
-        "aoi_triangle_count": int(point["category_pct"] and sum(
+        "aoi_triangle_count": int(sum(
             int(block["triangle_count"]) for block in ordered_blocks
         )),
         "bootstrap_resamples_requested": int(resamples),
