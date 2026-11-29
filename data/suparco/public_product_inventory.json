@@ -690,6 +690,33 @@
         "activity": "In-situ glacier data collection",
         "site": "Biafo Glacier accumulation area",
         "evidence": "Captioned field-team photograph"
+      },
+      {
+        "activity": "Above-ground forest carbon field sampling",
+        "source_url": "https://suparco.gov.pk/products-services/forestry/",
+        "project": "Forest Carbon Stock Assessment using Geospatial Technologies Project",
+        "collaboration": "SUPARCO with APSCO and member-state collaboration",
+        "study_context": "Coniferous forest of the Himalayan mountain range; exact sample plot coordinates not provided in the public summary",
+        "image_acquisition_period": "2019–2020",
+        "satellite_inputs": [
+          "Gaofen optical imagery",
+          "ALOS-2 PALSAR-2 SAR imagery"
+        ],
+        "field_sampling_components": [
+          "Trees",
+          "Shrubs",
+          "Herbs",
+          "Litter"
+        ],
+        "measured_domain": "Above-ground forest carbon estimation",
+        "public_method_summary": "The published SUPARCO description states that field data were collected for above-ground forest carbon estimation and used with satellite-derived indices and texture features in a regression model.",
+        "reported_model_accuracy_percent": "greater than 80% (as stated in the SUPARCO public page; no independent re-analysis performed)",
+        "raw_plot_measurements_available": false,
+        "plot_coordinates_available": false,
+        "sample_ids_and_custody_available": false,
+        "instrument_and_calibration_available": false,
+        "field_uncertainty_tables_available": false,
+        "evidence_type": "Institutional documentation that field sampling was performed; no numeric raw observations exposed in the public summary"
       }
     ],
     "raw_values_available": false,
@@ -697,7 +724,8 @@
     "measurement_utc_available": false,
     "instrument_and_calibration_available": false,
     "uncertainty_available": false,
-    "sample_ids_and_custody_available": false
+    "sample_ids_and_custody_available": false,
+    "field_sampling_studies_documented": 1
   },
   "ingestion_decision": {
     "source_registry_state": "reference_only",
