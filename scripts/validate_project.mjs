@@ -206,6 +206,18 @@ assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_distric
 assert(suparcoInventory.products.some((p) => p.id === "geoforestry_balochistan_forest_cover_stats_2019_2025"), "SUPARCO Balochistan forest summary is missing");
 assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_balochistan_forest_cover_2025"), "SUPARCO Balochistan top-10 forest table is missing");
 assert(suparcoInventory.products.some((p) => p.id === "geoforestry_top10_sindh_forest_cover_2025"), "SUPARCO Sindh top-10 forest table is missing");
+
+assert(suparcoInventory.products.some((p) => p.id === "geowaterways_indus_embankment_vector_tile_samples_2026_11_29"), "SUPARCO Geo-Waterways embankment tile evidence is missing");
+assert(suparcoInventory.products.some((p) => p.id === "geowaterways_larkana_exposed_settlement_vector_tile_samples_2026_11_29"), "SUPARCO Geo-Waterways exposed-settlement tile evidence is missing");
+assert.equal(suparcoInventory.api_ingestion.waterways.status, "partially_processed_public_vector_tile_samples");
+assert.equal(suparcoInventory.api_ingestion.waterways.embankments.layers.indus_z8.features, 161);
+assert.equal(suparcoInventory.api_ingestion.waterways.embankments.layers.indus_z9.features, 87);
+assert.equal(suparcoInventory.api_ingestion.waterways.exposed_settlements.larkana_z8.features, 5);
+assert.equal(suparcoInventory.api_ingestion.waterways.exposed_settlements.larkana_z9.features, 3);
+assert(suparcoInventory.api_ingestion.waterways.limitations.some((x) => x.includes("area_sqkm")), "Unresolved exposed-settlement area attribute warning is required");
+assert.equal(suparcoInventory.api_ingestion.waterways.raw_field_observations_imported, 0, "Mapped vector tiles must not be converted into field measurements");
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_geowaterways_vector_tile_samples" && source.state === "partially_processed"), "Geo-Waterways tile samples must be registered");
+
 const districtBoundaryProduct = suparcoInventory.products.find((p) => p.id === "geoforestry_chagai_washuk_district_boundaries");
 assert.equal(districtBoundaryProduct.districts.length, 2, "SUPARCO Chagai/Washuk boundary geometries must be recorded");
 
