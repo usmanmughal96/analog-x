@@ -125,11 +125,11 @@ def extract_waterways_client_config(js_text: str) -> dict:
     url_pattern = re.compile(r"""["'](https?://[^'"\s]+)["']""")
     urls = sorted(set(url_pattern.findall(js_text)))
     variable_contexts = []
-    for match in list(re.finditer(r"\\bV\\s*=", js_text))[:12]:
+    for match in list(re.finditer(r"\bV\s*=", js_text))[:12]:
         start, end = max(0, match.start() - 140), min(len(js_text), match.end() + 300)
         variable_contexts.append(re.sub(r"\\s+", " ", js_text[start:end])[:440])
     origin_contexts = []
-    for match in list(re.finditer(r"window\\.location\\.origin", js_text))[:12]:
+    for match in list(re.finditer(r"window\.location\.origin", js_text))[:12]:
         start, end = max(0, match.start() - 200), min(len(js_text), match.end() + 260)
         origin_contexts.append(re.sub(r"\\s+", " ", js_text[start:end])[:440])
     safe_urls = []
