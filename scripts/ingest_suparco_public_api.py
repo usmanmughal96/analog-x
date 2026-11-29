@@ -109,11 +109,13 @@ def extract_waterways_client_config(js_text: str) -> dict:
     """Extract only non-secret client URL/config clues from the public Waterways bundle."""
     assignments = []
     for pattern in (
-        r"""(?:const|let|var)\s+V\s*=\s*([^,;]{1,240})""",
-        r"""(?:^|[;,])V\s*=\s*([^,;]{1,240})""",
+        r"""(?:const|let|var)\s+V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
+        r"""(?:^|[;,])V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
     ):
         for match in re.finditer(pattern, js_text):
             value = re.sub(r"\s+", " ", match.group(1)).strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                value = value[1:-1]
             value = re.sub(
                 r"""(?i)((?:api[_-]?key|token|access[_-]?token)\s*[:=]\s*['"])[^'"]+""",
                 r"\1[REDACTED]",
