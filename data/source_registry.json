@@ -590,6 +590,30 @@
         "The stated model accuracy greater than 80% is an institutional report statement and has not been independently reproduced.",
         "No source field values were imported into ANALOG-X's field-validation ledger."
       ]
+    },
+    {
+      "id": "suparco_geoforestry_portal_stats",
+      "name": "SUPARCO GeoForestry national statistics and district forest-cover rankings",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "state": "partially_processed",
+      "data_type": "Portal-derived forest-cover summary statistics, species-class area distribution, top-10 district rankings and single map-tile samples",
+      "resolution": "National stats JSON; top 10 districts; one 256x256 raster tile and one z0 Mapbox vector tile sample",
+      "coverage": "National response plus the top 10 reported districts, including Diamer, Kohistan, South Waziristan, Upper Dir, Rawalpindi, Mansehra, Swat, Thatta, Sujawal and Neelum",
+      "artifacts": [
+        "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
+        "data/suparco/api_responses/geoforestry_top_districts_2025.json",
+        "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
+        "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
+        "data/suparco/api_ingest_report.json"
+      ],
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "limitations": [
+        "National 2019/2025 forest-cover totals and top-10 district ranking were retrieved from public GeoForestry JSON endpoints on 29 November 2026.",
+        "Summary statistics do not contain the underlying plot/sample records, classification algorithm version, training/validation split, error matrix or uncertainty.",
+        "One z0 vector tile and one 256x256 raster tile were sampled only; neither is a complete vector/raster dataset.",
+        "Do not treat modelled/mapped forest-cover outputs as direct field observations or as evidence of geology-site or rover terrain suitability.",
+        "The separate SUPARCO forestry field-sampling methodology reference describes actual sampling but raw plot values remain unavailable."
+      ]
     }
   ]
 }
