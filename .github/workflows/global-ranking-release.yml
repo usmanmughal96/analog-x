@@ -15,6 +15,8 @@ on:
       - "scripts/build_quantitative_validation.py"
       - "tests/test_research_phase_pack.py"
       - "tests/test_reproducibility_manifest.py"
+      - "tests/test_quantitative_rank_sensitivity.py"
+      - "tests/test_quantitative_rank_sensitivity.py"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -57,6 +59,7 @@ jobs:
           python -m unittest tests.test_independent_review_importer
           python -m unittest tests.test_validation_release
           python -m unittest tests.test_reproducibility_manifest
+          python -m unittest tests.test_quantitative_rank_sensitivity
 
   release:
     if: github.event_name != 'pull_request'
