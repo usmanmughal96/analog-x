@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-22T20:55:45+00:00",
+  "source_product": {
+    "pds4_product_title": "LRO Diviner South Polar Resource Product",
+    "logical_identifier": "urn:nasa:pds:lro_diviner_derived1:data_derived_prp:dlre_prp_south",
+    "version_id": "1.0",
+    "file_name": "dlre_prp_south.tab",
+    "records": 2880000,
+    "record_length_bytes": 210,
+    "header_offset_bytes": 210,
+    "declared_file_bytes": 604800210,
+    "pds3_layout_columns": 15,
+    "source_layout_label_url": "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_prp/DLRE_PRP_SOUTH.LBL",
+    "fields": {
+      "tri1_x": {
+        "field_number": 1,
+        "start_byte": 1,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The x coordinate of triangle vertex 1 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri1_y": {
+        "field_number": 2,
+        "start_byte": 15,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The y coordinate of triangle vertex 1 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri1_z": {
+        "field_number": 3,
+        "start_byte": 29,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The z coordinate of triangle vertex 1 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri2_x": {
+        "field_number": 4,
+        "start_byte": 43,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The x coordinate of triangle vertex 2 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri2_y": {
+        "field_number": 5,
+        "start_byte": 57,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The y coordinate of triangle vertex 2 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri2_z": {
+        "field_number": 6,
+        "start_byte": 71,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The z coordinate of triangle vertex 2 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri3_x": {
+        "field_number": 7,
+        "start_byte": 85,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The x coordinate of triangle vertex 3 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri3_y": {
+        "field_number": 8,
+        "start_byte": 99,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The y coordinate of triangle vertex 3 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri3_z": {
+        "field_number": 9,
+        "start_byte": 113,
+        "field_length_bytes": 12,
+        "unit": "km",
+        "description": "The z coordinate of triangle vertex 3 in a Moon-centered frame (km)",
+        "invalid_constant": null
+      },
+      "tri_clon": {
+        "field_number": 10,
+        "start_byte": 127,
+        "field_length_bytes": 15,
+        "unit": "degree",
+        "description": "The planetocentric east longitude of the center of the triangle (degrees)",
+        "invalid_constant": null
+      },
+      "tri_clat": {
+        "field_number": 11,
+        "start_byte": 144,
+        "field_length_bytes": 15,
+        "unit": "degree",
+        "description": "The planetocentric latitude of the center of the triangle (degrees)",
+        "invalid_constant": null
+      },
+      "tri_calt": {
+        "field_number": 12,
+        "start_byte": 161,
+        "field_length_bytes": 15,
+        "unit": "km",
+        "description": "The altitude of the center of the triangle relative to a 1737.4 km radius sphere (km)",
+        "invalid_constant": null
+      },
+      "temp_avg": {
+        "field_number": 13,
+        "start_byte": 178,
+        "field_length_bytes": 8,
+        "unit": "Kelvin",
+        "description": "The annual average temperature (K), calculated at a depth of 2 cm below the surface",
+        "invalid_constant": null
+      },
+      "temp_max": {
+        "field_number": 14,
+        "start_byte": 188,
+        "field_length_bytes": 8,
+        "unit": "Kelvin",
+        "description": "The annual maximum temperature (K), calculated at the surface",
+        "invalid_constant": null
+      },
+      "ice_depth": {
+        "field_number": 15,
+        "start_byte": 198,
+        "field_length_bytes": 11,
+        "unit": "meter",
+        "description": "The calculated depth at which water ice would be sublimated at a rate of 1 kg m-2 per billion years (m). Notes: If the calculated depth at which water ice would be sublimated at a rate of 1 kg m-2 per billion years is zero, then water ice is stable to sublimation at the surface. Also, if the calculated depth at which water ice would be sublimated at a rate of 1 kg m-2 per billion years is greater than 2.8738 meters, then the exclude value of -999.0 is reported.",
+        "invalid_constant": -999.0
+      }
+    },
+    "source_label_url": "https://pds-geosciences.wustl.edu/lro/urn-nasa-pds-lro_diviner_derived1/data_derived_prp/dlre_prp_south.xml",
+    "dataset_doi": "10.17189/1520650",
+    "bundle_doi": "10.17189/wj0s-w188"
+  },
+  "source_provider": "NASA Lunar Reconnaissance Orbiter / Diviner Lunar Radiometer Experiment",
+  "source_file": "data/moon/shackleton_diviner_prp.json",
+  "source_product_context": "PRP V2.0 is derived from thermal-model fits to Diviner observations from the first year of LRO mapping orbit; it is a model-based polar resource product.",
+  "status": "qa_accounting_passed_interpretation_limited",
+  "qa_checks": {
+    "all_declared_source_rows_processed": true,
+    "temperature_fields_cover_all_aoi_triangles": true,
+    "ice_depth_categories_account_for_every_aoi_triangle": true,
+    "valid_ice_depth_range_is_within_product_threshold": true,
+    "censored_values_are_not_relabelled_as_zero": true,
+    "unexpected_above_threshold_values_absent": true
+  },
+  "record_accounting": {
+    "declared_source_rows": 2880000,
+    "processed_source_rows": 2880000,
+    "south_polar_candidate_rows": 2261956,
+    "selected_aoi_triangles": 6823,
+    "ice_depth_valid_numeric": 2812,
+    "ice_depth_censored_minus999": 2514,
+    "ice_depth_invalid_negative_or_unreadable": 1497,
+    "ice_depth_unexpected_above_threshold": 0,
+    "accounting_total": 6823
+  },
+  "thermal_model_summaries": {
+    "annual_average_temperature_at_2cm_K": {
+      "count": 6823,
+      "minimum": 43.098,
+      "p10": 54.089200000000005,
+      "median": 103.786,
+      "mean": 100.03333958669208,
+      "p90": 146.40019999999998,
+      "maximum": 186.478
+    },
+    "annual_maximum_surface_temperature_K": {
+      "count": 6823,
+      "minimum": 63.803,
+      "p10": 89.43700000000001,
+      "median": 238.568,
+      "mean": 212.02476256778544,
+      "p90": 294.334,
+      "maximum": 347.804
+    }
+  },
+  "ice_depth_model_qa": {
+    "valid_depth_count": 2812,
+    "valid_depth_range_m": [
+      0.0,
+      2.8738
+    ],
+    "valid_depth_median_m": 0.13019,
+    "valid_depth_p90_m": 0.6647390000000001,
+    "censored_minus999_count": 2514,
+    "censored_fraction_of_aoi_pct": 36.846,
+    "invalid_negative_or_unreadable_count": 1497,
+    "surface_stable_zero_count": 238,
+    "surface_stable_fraction_of_all_aoi_pct": 3.4882,
+    "censoring_threshold_m": 2.8738,
+    "semantics": "A valid numeric value is the modelled depth at which ice would sublimate at 1 kg m-2 per billion years. -999 means the depth exceeds 2.8738 m; it is censored, not a zero or missing-as-zero value. A valid zero means surface stability under the model criterion, not direct ice detection."
+  },
+  "uncertainty_and_validation_status": {
+    "statistical_uncertainty_propagated": false,
+    "thermal_model_parameter_uncertainty": "not quantified in this summary",
+    "terrain_registration_uncertainty": "not quantified in this summary",
+    "illumination_time_dependence": "not modelled for a declared future mission interval",
+    "independent_in_situ_validation": "none",
+    "required_next_work": [
+      "Retain per-triangle source values and quality flags; do not aggregate censored values into numeric depths.",
+      "Review PRP model assumptions and fit/quality flags with an independent lunar thermal specialist.",
+      "Propagate temperature, terrain, registration and illumination uncertainty through a documented ensemble.",
+      "Compare any future local horizon/mission-date model against historical LROC WAC only as a consistency check.",
+      "Do not infer exposed ice, abundance, thickness, access, extraction yield or reserves from this product alone."
+    ]
+  },
+  "limitations": [
+    "These are model-derived values from the Diviner PRP V2.0 product, not in-situ ice measurements.",
+    "The product is based on first-year mapping-orbit observations and its thermal-model assumptions; it is not a live forecast.",
+    "ice_depth -999 values mean the modeled depth exceeds 2.8738 m under the product criterion; they are censored, not zero.",
+    "A surface-stable classification is not proof of exposed, accessible, concentrated or mineable ice.",
+    "The AOI is a 29.6 km square comparison window, not a surveyed landing ellipse, habitat footprint or rover traverse plan.",
+    "Illumination, long-duration power, communications, slope hazards, local geology, radiation and access are separate site-selection dimensions.",
+    "This QA validates summary accounting and value semantics, not the underlying Diviner thermal model.",
+    "No model-parameter uncertainty or spatially correlated error propagation is included.",
+    "The analyst-defined comparison AOI is not a landing ellipse, resource block or rover traverse."
+  ],
+  "release_gate": {
+    "accounting_and_semantics": "passed",
+    "physical_resource_interpretation": "withheld_pending_independent_specialist_review",
+    "resource_accessibility_or_reserves": "not_assessed"
+  }
+}
