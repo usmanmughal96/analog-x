@@ -83,7 +83,7 @@ def download_sidecar(extension: str, destination: Path) -> dict[str, Any]:
     if extension == ".PRJ" and total > MAX_BYTES[".PRJ"]:
         raise ValueError("Projection file exceeded size guard")
     return {
-        "file": "LPSR_80S_20MPP_ADJ_1km2" + extension,
+        "file": PRODUCT_ID + extension,
         "url": url,
         "bytes": total,
         "sha256": digest.hexdigest(),
