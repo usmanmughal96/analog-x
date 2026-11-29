@@ -108,20 +108,21 @@ def summarize_vector_tile(decoded: dict) -> dict:
 def extract_waterways_client_config(js_text: str) -> dict:
     """Extract only non-secret client URL/config clues from the public Waterways bundle."""
     assignments = []
-    for pattern in (
-        r"""(?:const|let|var)\s+V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
-        r"""(?:^|[^A-Za-z0-9_$])V\s*=\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,;]{1,240})""",
-    ):
+    quoted_base_patterns = (
+        r"""(?:const|let|var)\s+V\s*=\s*["']([^"']+)["']""",
+        r"""(?:^|[;,])V\s*=\s*["']([^"']+)["']""",
+        r"""\bV\s*=\s*["']([^"']+)["']""",
+    )
+    for pattern in quoted_base_patterns:
         for match in re.finditer(pattern, js_text):
             value = re.sub(r"\s+", " ", match.group(1)).strip()
-            if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
-                value = value[1:-1]
             value = re.sub(
-                r"""(?i)((?:api[_-]?key|token|access[_-]?token)\s*[:=]\s*['"])[^'"]+""",
+                r"""(?i)((?:api[_-]?key|token|access[_-]?token)\s*[:=]\s*)[^\s,;]+""",
                 r"\1[REDACTED]",
                 value,
             )
-            assignments.append(value[:240])
+            if value and value not in assignments:
+                assignments.append(value[:240])
             if len(assignments) >= 12:
                 break
         if len(assignments) >= 12:
