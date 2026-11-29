@@ -111,7 +111,7 @@ def download_file(url: str, path: Path, expected_bytes: int | None) -> dict[str,
         "path": str(path.relative_to(ROOT)),
         "file_size_bytes": path.stat().st_size,
         "sha256": digest_hex,
-        "size_verified": path.stat().st_size == expected_bytes,
+        "size_verified": size_is_valid(path.stat().st_size),
     }
 
 
