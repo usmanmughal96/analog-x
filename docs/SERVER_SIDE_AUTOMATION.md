@@ -11,6 +11,7 @@ This is a **scheduled maintenance system**, not one uninterrupted process and no
 | Workflow | Trigger | Scope | Repository writes |
 |---|---|---|---|
 | `server-continuity-watch.yml` | Every two hours at minute 23 UTC; relevant pushes; pull requests; manual dispatch | JavaScript syntax, project/data contracts, field-ledger validation, source inventory validation, backend smoke test, live Vercel API/CORS, protected endpoint, published Pages routes and seven-slide demo | Read-only |
+| `analogx-copilot-research.yml` | Daily at 22:15 UTC (03:15 Pakistan time); relevant backlog/prompt/workflow pushes; manual dispatch | Optional GitHub Copilot CLI run: one bounded public-source research and repository improvement task, with a per-response soft credit cap, one continuation, no shell tool, path allowlist, deterministic validation and draft PR | Disabled until the owner enables Copilot Free and sets `COPILOT_AGENT_ENABLED=true`; uses short-lived `GITHUB_TOKEN` with `copilot-requests: write`; creates draft PRs only, never merges/deploys |
 | `build-provenance-manifest.yml` | Daily at 20:17 UTC (01:17 Pakistan time); relevant science/code/data pushes; manual dispatch | Deterministic science tests, field/source validation, SHA-256 reproducibility manifest and quantitative-validation readiness report | Writes only generated manifest/report files when changed |
 | `audit-suparco-public-portals.yml` | Daily at 20:37 UTC (01:37 Pakistan time); audit-code/workflow pushes; manual dispatch | Bounded SUPARCO endpoint discovery and portal-access report | Updates only `data/suparco/portal_access_audit.json` when changed |
 | `fetch-public-evidence.yml` | Daily at 21:05 UTC (02:05 Pakistan time); relevant script/workflow pushes; manual dispatch | NASA EPIC image metadata/context, public Sentinel-2 scene discovery and bounded Pakistan site quicklooks | Updates only the data paths named in that workflow |
@@ -31,7 +32,7 @@ A failing check marks that GitHub Actions run as failed and the next scheduled r
 
 ## Limits
 
-This automation does not keep a ChatGPT conversation alive, open a new conversation when context fills, or give a model continuous access to a cloud shell. It does not autonomously perform multi-hour scientific reasoning or commit unreviewed code. New code changes still require a new authorized interaction or an explicitly configured coding-agent service. The current loops are for continuity, regression detection, provenance refresh and public-portal monitoring.
+This automation does not keep a ChatGPT conversation alive, open a new conversation when context fills, or give a model continuous access to a cloud shell. The optional Copilot CLI workflow is a separate GitHub-hosted agent using the repository owner's Copilot Free allowance; it is not GPT-6 and does not reuse a ChatGPT subscription. It performs one bounded task per run and submits a draft PR for human review. It is disabled until the owner completes the Copilot Free and zero-overage-budget setup documented in [COPILOT_FREE_AUTONOMY.md](COPILOT_FREE_AUTONOMY.md).
 
 ## Operations
 
