@@ -44,7 +44,7 @@ END
             path.write_bytes(label + b"binary raster bytes")
             text, parsed = read_attached_pds3_label(path)
         self.assertIn("PRODUCT_ID", parsed)
-        self.assertTrue(text.endswith("END"))
+        self.assertEqual(text.strip().splitlines()[-1], "END")
 
     def test_mola_topography_and_count_sample_types(self):
         signed16 = mola_dtype({"SAMPLE_TYPE": "MSB_INTEGER", "SAMPLE_BITS": "16"})
