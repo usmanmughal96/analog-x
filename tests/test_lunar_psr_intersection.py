@@ -47,14 +47,23 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         cx, cy = self.center
         intersecting = box(cx + 1000, cy - 1000, cx + 4000, cy + 4000)
         features = [
-            ({"PSR_ID": "inside-psr", "AREA": 18.0}, intersecting)
+            (
+                {"gid": 1266, "ID": "wrong-fallback", "name": "Shackleton test PSR", "area_km2": 1.31},
+                intersecting,
+            )
         ]
         result = analyze_psr_features(features, self.aoi, self.center, self.inverse)
         self.assertEqual(result["intersecting_polygon_count_within_source"], 1)
         self.assertEqual(result["positive_area_overlap_count_within_source"], 1)
+        self.assertEqual(result["attribute_traceability"]["expected_source_id_field"], "gid")
+        self.assertEqual(result["attribute_traceability"]["nonempty_source_id_count"], 1)
+        self.assertEqual(result["attribute_traceability"]["duplicate_source_id_count"], 0)
         self.assertGreater(result["overlap_area_total_projected_map_plane_km2"], 0)
         row = result["intersecting_psrs"][0]
-        self.assertEqual(row["psr_id"], "inside-psr")
+        self.assertEqual(row["psr_id"], "1266")
+        self.assertEqual(row["source_name"], "Shackleton test PSR")
+        self.assertEqual(row["source_area_km2_attribute"], 1.31)
+        self.assertEqual(row["source_feature_index_1_based"], 1)
         self.assertTrue(row["intersects_study_window"])
         self.assertIsNotNone(row["clipped_geometry_site_relative_km"])
         self.assertEqual(row["distance_from_aoi_boundary_projected_plane_km"], 0.0)
