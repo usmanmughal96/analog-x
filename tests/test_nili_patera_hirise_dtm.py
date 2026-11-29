@@ -14,6 +14,7 @@ from scripts.process_nili_patera_hirise_dtm import (
     mola_dtype,
     mola_window_indices,
     parse_mola_label,
+    mola_count_threshold_sensitivity,
     parse_pds3_label_text,
     read_attached_pds3_label,
 )
@@ -77,6 +78,27 @@ END
 
     def test_declared_hirise_archive_size_matches_pixel_payload(self):
         self.assertEqual(DTM_EXPECTED_BYTES, 430_063_620)
+
+    def test_mola_count_threshold_sensitivity_excludes_low_count_cells(self):
+        mola = np.array([10.0, 20.0, 30.0, 40.0, 50.0])
+        dtm = np.array([11.0, 22.0, 33.0, 42.0, 55.0])
+        counts = np.array([1, 2, 3, 5, 7], dtype=np.int16)
+        paired = np.array([True, True, True, True, True])
+        report = mola_count_threshold_sensitivity(mola, dtm, counts, paired)
+        trials = report["threshold_trials"]
+        self.assertEqual([row["paired_cell_count"] for row in trials], [5, 4, 3, 2, 0])
+        self.assertEqual(report["paired_mola_observation_count_distribution"], {
+            "1": 1, "2": 1, "3": 1, "5": 1, "7": 1
+        })
+        self.assertEqual(report["paired_mola_observation_count_summary"]["median"], 3.0)
+        self.assertIsNone(trials[-1]["bias_dtm_minus_mola_m"])
+        self.assertIn("not a correction", report["interpretation"])
+
+    def test_mola_count_threshold_rejects_zero_or_negative_threshold(self):
+        with self.assertRaises(ValueError):
+            mola_count_threshold_sensitivity(
+                np.array([1.0]), np.array([2.0]), np.array([1]), np.array([True]), (0,)
+            )
 
     def test_download_file_accepts_bounded_label_with_unknown_exact_size(self):
         class FakeResponse:
