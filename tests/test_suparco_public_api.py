@@ -53,10 +53,10 @@ class SuparcoPublicApiTests(unittest.TestCase):
         self.assertIn("one record per location label per calendar month", result["record_cadence_interpretation"])
 
     def test_waterways_client_config_finds_base_and_related_urls_without_secrets(self):
-        js = 'const V="https://api-aks.suparco.gov.pk/v1";fetch(V+"/api/v1/waterways/tiles/"); const x="https://saccs.sgs-suparco.gov.pk/geo-waterways";'
+        js = 'const V=window.location.origin+"/vector-api"; const img="https://api-aks.suparco.gov.pk/v1/base/satellite_with_labels/{z}/{x}/{y}.png"; fetch(V+"/api/v1/waterways/tiles/");'
         result = extract_waterways_client_config(js)
-        self.assertEqual(result["V_assignments"][0], "https://api-aks.suparco.gov.pk/v1")
-        self.assertIn("https://api-aks.suparco.gov.pk/v1", result["related_https_urls"])
+        self.assertEqual(result["runtime_base_candidates"], ["/vector-api"])
+        self.assertIn("https://api-aks.suparco.gov.pk/v1/base/satellite_with_labels/{z}/{x}/{y}.png", result["related_https_urls"])
         self.assertEqual(result["tile_route_references"], 1)
 
     def test_vector_tile_summary_reports_layers_features_and_attributes(self):
