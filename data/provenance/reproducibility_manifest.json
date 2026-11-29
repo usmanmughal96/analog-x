@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:26:08+00:00",
-  "repository_commit_before_manifest_commit": "a38cd77ff204d405a40df7d991a70530b185dda5",
+  "generated_at_utc": "2026-11-29T18:36:57+00:00",
+  "repository_commit_before_manifest_commit": "6b5f8afa4ef01d9e6a63f0883d7947c61d659840",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 317,
+  "file_count": 324,
   "source_registry_sha256": "7d65e4c4796d692ce95f86407fcef05e2ab1afa286b0cdd253546bf6bd06eef2",
   "source_registry_records": [
     {
@@ -1188,8 +1188,8 @@
     },
     {
       "path": "data/suparco/api_ingest_report.json",
-      "size_bytes": 111347,
-      "sha256": "6a2234bc93a21d0900c27896dbebc63d86ddb1acb03a4abb645348422c94c36f",
+      "size_bytes": 1319978,
+      "sha256": "8a914a0f130c3f510d00c5b518a2e557c89ce2a603026ad10a54570d0207a85a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1201,7 +1201,7 @@
     {
       "path": "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
       "size_bytes": 1094627,
-      "sha256": "f5b7863dbfbdaa8fa2e14529b32f620abe48573804d4857bee86c351a3d2c94c",
+      "sha256": "7f666f901cfda63cae10ccb3cf11df422125c60e3d532870397f03f3e47b6e1a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1231,13 +1231,13 @@
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson",
       "size_bytes": 1800,
-      "sha256": "77eaf71d8d6d119d7e7f22819a43c9758446fe1a7a7da64758930bc7f1790685",
+      "sha256": "26f929b5c73f2c93d15ad870b8d9cf59442101fca1cb708a63423591a00cdd52",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson",
       "size_bytes": 36573,
-      "sha256": "94fd2ebc9b9b9e524083b3a4253eb2574f1c9f5265acf614d18e99f11650a7e7",
+      "sha256": "01a0039047b4b673ee9f8fc31d884f316644cb0363a9af74bf5419520392ce7c",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1267,13 +1267,13 @@
     {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
       "size_bytes": 586,
-      "sha256": "f52974f3d4a05ac4da4706fc4881ce1f126686933a07ae08600465f4fa62e872",
+      "sha256": "9ddba467108b2a6daf646f9baa9b30e45ad78fec723197be36407df195b4cfa3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
       "size_bytes": 762,
-      "sha256": "6b9ea26154a2967a43cbefebae8c5b6e1475e403678e5f0e0b383036f0643b4a",
+      "sha256": "cadca654f4352414bb74b6d0e8c5d92c2e0f014adc41c12b64e665321cfe2ec8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1291,19 +1291,19 @@
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_2025.json",
       "size_bytes": 1120,
-      "sha256": "dc314e64721754bc0c73733c4c11840a8d758dc69b460067ed29d59cc2f79803",
+      "sha256": "cc50acc6f804781cce7b0f73b388bc09ba33f7c5073cd9e5e2ff3b631e6d16b3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
       "size_bytes": 1081,
-      "sha256": "09bb566a770a94ae0d47a06be1f7f45d8e099647dc78efdc159a9e2f17078a2a",
+      "sha256": "67e3b075246e0ba2daeffadaf784b09f5e836fe00f91ecaf47cb2ff7ac03599d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
       "size_bytes": 1032,
-      "sha256": "8c4a8efd30d56ec11eab968324432a1f31e6600270cc37dcba5eb387d4f3574f",
+      "sha256": "6bd9e4d2a70668cc8b4f4459d8ed97e63421ebfada3be17b29d08f976ee0da4a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1319,15 +1319,39 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_embankments_indus_z8.pbf",
+      "size_bytes": 152035,
+      "sha256": "f6e29c9b58e7ed8ba8df4d77f32ccf81e48ea81208680ada9b6bcdb41dff213c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_embankments_vector_tile_app.bin",
-      "size_bytes": 1850,
-      "sha256": "3a89bebef231c4d50c4f04a58c6f246c53242cd2b25b8807fd4f2e208454171b",
+      "size_bytes": 1140698,
+      "sha256": "7eca6b263bfbdda7beb911e8d53e8724203faf3d36d838db0b7ec91eaeb51e48",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/waterways_embankments_vector_tile_app.html",
       "size_bytes": 1850,
       "sha256": "f1a1db104ead73067cf9634ba047c58716c57856cbf371ee106ee87e65abb506",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_embankments_vector_tile_app.pbf",
+      "size_bytes": 1140698,
+      "sha256": "7eca6b263bfbdda7beb911e8d53e8724203faf3d36d838db0b7ec91eaeb51e48",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_embankments_vector_tile_z8_center.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf",
+      "size_bytes": 2404050,
+      "sha256": "da1376935201a3aefa0e5f3c780fe8ef6304ee6bdba4066eb68851891ea4abf8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1343,6 +1367,18 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_exposed_settlement_vector_tile_z8_center.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_flood_2022_vector_tile_z8_center.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_flood_2025_vector_tile_app.bin",
       "size_bytes": 1850,
       "sha256": "5543cd7c605ff1f0ad01637b3048a09414ec5431b350bd9630fb6d2c24ef5fe6",
@@ -1352,6 +1388,12 @@
       "path": "data/suparco/api_responses/waterways_flood_2025_vector_tile_app.html",
       "size_bytes": 1850,
       "sha256": "538402cef5820cc2d86e72f3c98b47552f4e157a460ea55980aebecd68c5e8b9",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_flood_2025_vector_tile_z8_center.pbf",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1698,8 +1740,8 @@
     },
     {
       "path": "scripts/ingest_suparco_public_api.py",
-      "size_bytes": 34153,
-      "sha256": "a66cb5912a64b135765d2fa013c1b7e7aabb79aa8c2d72359127a0dddd3946aa",
+      "size_bytes": 36049,
+      "sha256": "08389b4b651aaf38b31455a4cad852cda99fd9427f1d97e0fe00710588dc392a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2382,8 +2424,8 @@
     },
     {
       "path": "tests/test_suparco_public_api.py",
-      "size_bytes": 5413,
-      "sha256": "881bd6ac12b3fdce6d6a195de2593276a354f76046a8e2df9319f80b6f138cfa",
+      "size_bytes": 5853,
+      "sha256": "64c25c17ce83f46ff6631f0e3e3f1ea2cdfba7e6f1c548df5e858109d9e166cc",
       "evidence_class_hint": "method_or_documentation"
     },
     {
