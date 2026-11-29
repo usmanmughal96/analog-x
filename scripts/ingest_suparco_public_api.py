@@ -69,6 +69,18 @@ PUBLIC_GIS_PROBES = [
      BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/8/176/107.pbf"),
     ("waterways_embankments_indus_z8",
      BASE + "/vector-api/api/v1/waterways/tiles/embankments/8/176/107.pbf"),
+    ("waterways_flood_2025_guddu_z9",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/9/355/213.pbf"),
+    ("waterways_flood_2025_guddu_z10",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/10/710/427.pbf"),
+    ("waterways_flood_2022_swat_z9",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/9/358/202.pbf"),
+    ("waterways_flood_2022_swat_z10",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/10/717/404.pbf"),
+    ("waterways_exposed_settlement_larkana_z9",
+     BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/9/353/215.pbf"),
+    ("waterways_embankments_indus_z9",
+     BASE + "/vector-api/api/v1/waterways/tiles/embankments/9/353/215.pbf"),
 ]
 SENSITIVE_PATH = re.compile(r"(/api/area/csv/)[^/]+(/)", re.I)
 
