@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Validate a private ATFA external reviewer return against the current blind packet."""
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKET = ROOT / "data/validation/atfa_external_review_packet.json"
+ALLOWED_DECISIONS = {
+    "accept_with_scope", "revise_rule", "reject_transfer_claim", "insufficient_evidence"
+}
+ALLOWED_CLASSES = {"high", "moderate", "limited", "not_transferable", None}
+
+
+def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any]:
+    errors: list[str] = []
+    reviewer = submission.get("reviewer") or {}
+    for field in ("name", "affiliation", "domain_qualification", "review_date_utc"):
+        if not isinstance(reviewer.get(field), str) or len(reviewer[field].strip()) < 2:
+            errors.append(f"reviewer.{field} is required")
+    if not isinstance(reviewer.get("has_conflict_of_interest"), bool):
+        errors.append("reviewer.has_conflict_of_interest must be boolean")
+    if reviewer.get("has_conflict_of_interest") is True and not str(reviewer.get("conflict_details", "")).strip():
+        errors.append("reviewer.conflict_details is required when a conflict is declared")
+    if reviewer.get("independent_reviewer_attestation") is not True:
+        errors.append("reviewer must attest to independent review")
+    try:
+        timestamp = datetime.fromisoformat(str(reviewer.get("review_date_utc", "")).replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            errors.append("reviewer.review_date_utc must include a timezone")
+    except ValueError:
+        errors.append("reviewer.review_date_utc must be valid ISO-8601 date-time")
+
+    packet_ids = {case.get("case_id") for case in packet.get("cases", [])}
+    seen: set[str] = set()
+    decisions: dict[str, int] = {}
+    reviewed_ids: list[str] = []
+    for index, case in enumerate(submission.get("case_reviews") or []):
+        prefix = f"case_reviews[{index}]"
+        case_id = case.get("case_id")
+        if case_id not in packet_ids:
+            errors.append(f"{prefix}.case_id is not present in the issued blind packet")
+            continue
+        if case_id in seen:
+            errors.append(f"{prefix}.case_id is duplicated: {case_id}")
+            continue
+        seen.add(case_id)
+        reviewed_ids.append(case_id)
+
+        judgement = case.get("judgement")
+        if judgement not in ALLOWED_DECISIONS:
+            errors.append(f"{prefix}.judgement is not an allowed decision")
+        else:
+            decisions[judgement] = decisions.get(judgement, 0) + 1
+
+        if case.get("recommended_class") not in ALLOWED_CLASSES:
+            errors.append(f"{prefix}.recommended_class is invalid")
+        if judgement == "insufficient_evidence" and case.get("recommended_class") not in (None, "limited", "not_transferable"):
+            errors.append(f"{prefix} must not recommend high/moderate for insufficient_evidence")
+        confidence = case.get("confidence_1_to_5")
+        if not isinstance(confidence, int) or isinstance(confidence, bool) or not 1 <= confidence <= 5:
+            errors.append(f"{prefix}.confidence_1_to_5 must be an integer 1..5")
+        rationale = case.get("rationale")
+        if not isinstance(rationale, str) or len(rationale.strip()) < 30:
+            errors.append(f"{prefix}.rationale must contain at least 30 characters")
+
+        sources = case.get("independent_sources")
+        if not isinstance(sources, list) or len(sources) < 1:
+            errors.append(f"{prefix}.independent_sources must contain at least one reference")
+        else:
+            for source_index, source in enumerate(sources):
+                if not isinstance(source, dict) or len(str(source.get("reference", "")).strip()) < 5:
+                    errors.append(f"{prefix}.independent_sources[{source_index}].reference is required")
+                if not isinstance(source, dict) or len(str(source.get("supports", "")).strip()) < 10:
+                    errors.append(f"{prefix}.independent_sources[{source_index}].supports must explain relevance")
+
+        if case.get("reviewer_attestation") is not True:
+            errors.append(f"{prefix}.reviewer_attestation must be true")
+
+    if not reviewed_ids:
+        errors.append("at least one reviewed case is required")
+
+    return {
+        "status": "valid_return" if not errors else "invalid_return",
+        "packet_case_count": len(packet_ids),
+        "reviewed_case_count": len(reviewed_ids),
+        "unreviewed_case_count": len(packet_ids - set(reviewed_ids)),
+        "decision_counts": decisions,
+        "reviewer_identity_present": bool(reviewer.get("name") and reviewer.get("affiliation")),
+        "conflict_declared": reviewer.get("has_conflict_of_interest"),
+        "errors": errors,
+        "interpretation": (
+            "A structurally valid response still requires source verification and maintainer review. "
+            "One review is not consensus, an accuracy estimate or operational approval."
+        ),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("response_json", type=Path)
+    args = parser.parse_args()
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    response = json.loads(args.response_json.read_text(encoding="utf-8"))
+    report = validate_return(packet, response)
+    print(json.dumps(report, indent=2))
+    if report["status"] != "valid_return":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
