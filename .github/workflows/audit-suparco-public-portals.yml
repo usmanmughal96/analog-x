@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: analogx-suparco-portal-audit-v2
+  group: analogx-suparco-portal-audit-v3
   queue: max
   cancel-in-progress: false
 jobs:
@@ -43,5 +43,7 @@ jobs:
             echo "No SUPARCO portal audit changes."
           else
             git commit -m "Refresh public SUPARCO portal endpoint audit"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
