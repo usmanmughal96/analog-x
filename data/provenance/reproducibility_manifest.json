@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:05:19+00:00",
-  "repository_commit_before_manifest_commit": "122dfb5374fe2299e654889068b490f5f6090424",
+  "generated_at_utc": "2026-11-29T18:10:09+00:00",
+  "repository_commit_before_manifest_commit": "2156e78017ed981313126134343a6121ad03914d",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 311,
-  "source_registry_sha256": "b6da89ef0f123251761b643942e7a99db55335eb297ab9c7c6d492d3a9576086",
+  "source_registry_sha256": "fe2d70b2b07b4d61a11cdbc6338012bcf34df0dfa6fc27fbd6affbb8d34e6b89",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -551,6 +551,25 @@
         "Forest-cover and biomass map layers are remote-sensing/portal products, not direct field observations at the ANALOG-X geological candidate sites.",
         "The separate SUPARCO forestry methodology reference describes field sample collection, but raw plot measurements remain unavailable."
       ]
+    },
+    {
+      "id": "apsco_suparco_forest_carbon_field_measurement_project",
+      "state": "reference_only",
+      "provider": "APSCO; project led by SUPARCO",
+      "name": "APSCO Forest Carbon Stock Assessment Using Geospatial Technologies \u2014 SUPARCO-led project",
+      "url": "https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "APSCO's 2021 highlights state that the SUPARCO-led project collected field measurements over Pakistan study areas and completed its final acceptance review in November 2021.",
+        "The report summary records project report, algorithms, thematic maps with accuracy assessment, and a research paper as presented deliverables.",
+        "The public highlights do not include raw plot-level numeric measurements, plot IDs/coordinates, full sampling protocol, per-observation calibration or machine-readable uncertainty tables.",
+        "A DBH-measurement photograph and a field-data regression slide are documentary evidence of field activity, not reusable observation rows.",
+        "No APSCO/SUPARCO raw observations have been inserted into ANALOG-X's physical field-validation ledger."
+      ]
     }
   ],
   "records": [
@@ -598,8 +617,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 5643,
-      "sha256": "1a364c73d19e929381326d419512562f2f54b40277cf0373353e5b7482c873dd",
+      "size_bytes": 6021,
+      "sha256": "926a1d146d4d3ea15c6d1f5469ebbff79f061c769dbcb6d8f460aabdbcc6dc94",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1144,8 +1163,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 38714,
-      "sha256": "b6da89ef0f123251761b643942e7a99db55335eb297ab9c7c6d492d3a9576086",
+      "size_bytes": 40301,
+      "sha256": "fe2d70b2b07b4d61a11cdbc6338012bcf34df0dfa6fc27fbd6affbb8d34e6b89",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1288,8 +1307,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 56079,
-      "sha256": "5558d761e0e856e2c92e6d86db7f14181334d2cac38242c73bd82f95f52a51d7",
+      "size_bytes": 59024,
+      "sha256": "5b60979cbc19bac1386ac67c1b66a1ded7c3ab4daa84a9ea017b197276c33bca",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1624,8 +1643,8 @@
     },
     {
       "path": "scripts/ingest_suparco_public_api.py",
-      "size_bytes": 29361,
-      "sha256": "e3f5fa5be8695fa68bfd4ea6ce25179f08ba6ba28df5d00a4ceec9821f6b4f28",
+      "size_bytes": 29744,
+      "sha256": "d3596b333307257dd1d86a3ca70418ea8bda3287bb44b885919258e853e7a45c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1726,8 +1745,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 46569,
-      "sha256": "2c55ae070194d42f27649553d70994bea44bd4f2587757f0d4a1d0c4943a1a1a",
+      "size_bytes": 47995,
+      "sha256": "6520fcb7070fa74c39cf959389cce9f4ec15e81443a306531f44d2cfee19d204",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1954,14 +1973,14 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 29480,
-      "sha256": "1985634b18526897fa9b28f69ab41d54a68391a62421aa6551df846fe53eb619",
+      "size_bytes": 29894,
+      "sha256": "473887d2733a696542b3e8e4deeccb0fa950279bedce31e8676c925a72a413aa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 22259,
-      "sha256": "631e4eb9a1ec11a316a49d9aacb7034007a7a0ecc8e3cd1170cb924b45656fa2",
+      "size_bytes": 23610,
+      "sha256": "e7112c53210889071029f358f4a9f9f131e3ebf409838d0790c9ad2dd4d9cd9b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
