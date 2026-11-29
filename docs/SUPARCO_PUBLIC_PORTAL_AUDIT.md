@@ -106,11 +106,45 @@ The EMIS WMS capabilities advertise **1,713 layers**, and WFS lists three featur
 
 The WFS atmospheric source is registered as `partially_processed`: the full response and schema were acquired, paged and checked, but measurement provenance, scientific interpretation and reuse licensing are not complete. No values were promoted into the ANALOG-X physical field-observation ledger.
 
-## Geo-Waterways tile endpoint check — no usable layer retrieved
+## Geo-Waterways tile endpoint — public vector data retrieved, field observations still absent
 
-The public client bundle for Geo-Waterways exposes a vector-tile template of the form `V + "/api/v1/waterways/tiles/{layer}/{z}/{x}/{y}.pbf"`, with visible layer names including `exposed_settlement`, `exposed_roads`, `embankments`, and dated `flood_YYYY` layers. The root-level candidate route returned HTTP 404. Three app-prefixed probes for `exposed_settlement`, `flood_2025` and `embankments` each returned HTTP 200 but with `text/html` (1,850-byte HTML fallback) rather than Mapbox Vector Tile bytes. The earlier collector classified these as generic binary responses; that classification was wrong. The current collector now detects and labels HTML fallback responses as `html_fallback_not_tile`.
+The public Geo-Waterways client bundle defines its vector API base as same-origin `/vector-api`. The working read-only tile route is:
 
-No Waterways tile data are claimed as acquired. The `V` base URL still requires resolution from the bundle's runtime configuration. The guessed Lahore 1985–2015 GeoTIFF URL returned 404. The Waterways UI's server-side “clear cache” request is not called because it would mutate server state and is unnecessary for data discovery. The current status is therefore **public interface documented; underlying Waterways feature data not yet retrieved**.
+`/vector-api/api/v1/waterways/tiles/{layer}/{z}/{x}/{y}.pbf`
+
+This is distinct from the external `api-aks.suparco.gov.pk` URL used for satellite basemap imagery. The earlier host-root and `/geo-waterways` guesses were incorrect; the actual vector API now returns Mapbox Vector Tile responses.
+
+### Decoded embankment map tiles
+
+| Sample | Tile | Features | Geometry types | Distinct feature names |
+|---|---:|---:|---|---:|
+| World overview tile | z0/x0/y0 | 248 | 214 LineString; 34 MultiLineString | 198 |
+| Indus corridor | z8/x176/y107 | 161 | 147 LineString; 14 MultiLineString | 98 |
+| Indus corridor | z9/x353/y215 | 87 | 79 LineString; 8 MultiLineString | 57 |
+
+The layer is named `embankments`, with properties `fid`, `id`, `name` and a geometry-encoded field `geom_3857`. Examples of returned map labels include Chenab Flood Bund, Pindi Bhatian Flood Protection Bund, Thatta Mahla Bund, Rohari Flood Bund, Sukkur Larkana Bund and named loop/link/defence bunds. These are mapped infrastructure features—not a current-condition inspection. The tile does not disclose the asset survey date, construction/maintenance status, positional accuracy, map scale, completeness or field verification method. A feature label must not be treated as proof that a bund is intact, maintained or operational.
+
+Artifacts: [world overview PBF](../data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf) · [Indus z8 PBF](../data/suparco/api_responses/waterways_embankments_indus_z8.pbf) · [Indus z9 PBF](../data/suparco/api_responses/waterways_embankments_indus_z9.pbf).
+
+### Exposed-settlement map samples
+
+The `exposed_settlement` layer returned **5 MultiPolygon features** from the z8 Larkana tile and **3 MultiPolygon features** from the z9 tile. District labels in the returned tile attributes include Larkana, Khairpur, Shikarpur, Sukkur and Naushahro Feroze. Available fields include `district`, `province`, `id`, `fid`, `geom_3857` and `area_sqkm`.
+
+**Important data-quality warning:** the `area_sqkm` values returned for these district-scale polygons are in the millions, which is implausible if the field is literally square kilometres. Its unit, scale or semantics are unresolved. The values are preserved only in the original PBF artifacts and are not reported as areas, used in calculations or joined to another dataset. The tile does not expose the exposure-classification method, reference date, hazard scenario, population/asset meaning or independent validation. These are mapped polygons, not surveyed households or independently measured exposure.
+
+Artifacts: [Larkana z8 PBF](../data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf) · [Larkana z9 PBF](../data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf).
+
+### Flood layers and candidate-area interpretation
+
+Single Chagai/Washuk tile requests for `exposed_settlement`, `flood_2025` and `embankments` at z7 returned valid empty vector tiles. This means **no features intersected those sampled tiles at that zoom**; it does not establish that Chagai or Washuk are hazard-free, nor does it rule out features in other tiles or layers.
+
+The Guddu `flood_2025` and Swat `flood_2022` requests returned Mapbox Vector Tile content, but each response was approximately 5.86 MB and exceeded the collector's 5 MiB bounded-download cap. Those flood features were not saved or decoded. A z10 Swat sample returned an empty tile. No flood polygon count or flood-depth estimate is claimed from these requests.
+
+The guessed `Lahore_1985-2015.tif` URL returned HTTP 404. No georeferenced Waterways GeoTIFF was acquired through that guessed path.
+
+**Interpretation boundary:** this intake has obtained a small number of useful public map-tile samples, not complete Waterways vector layers and not raw field observations. No gauge stage/flow time series, measured flood depth, current-meter discharge, GNSS riverbank transect, bank-erosion repeat survey or field asset-condition log was imported into ANALOG-X. These map tiles cannot close the physical field-validation or analog transferability gates.
+
+The Waterways application's server-side “clear cache” route is not called: it is a state-changing operation and is not needed for read-only data acquisition.
 
 ## GeoForestry machine-readable statistics and map services
 
