@@ -98,6 +98,12 @@ The EMIS WMS capabilities advertise **1,713 layers**, and WFS lists three featur
 
 The WFS atmospheric source is registered as `partially_processed`: the full response and schema were acquired, paged and checked, but measurement provenance, scientific interpretation and reuse licensing are not complete. No values were promoted into the ANALOG-X physical field-observation ledger.
 
+## Geo-Waterways tile endpoint check — no usable layer retrieved
+
+The public client bundle for Geo-Waterways exposes a vector-tile template of the form `V + "/api/v1/waterways/tiles/{layer}/{z}/{x}/{y}.pbf"`, with visible layer names including `exposed_settlement`, `exposed_roads`, `embankments`, and dated `flood_YYYY` layers. The root-level candidate route returned HTTP 404. Three app-prefixed probes for `exposed_settlement`, `flood_2025` and `embankments` each returned HTTP 200 but with `text/html` (1,850-byte HTML fallback) rather than Mapbox Vector Tile bytes. The earlier collector classified these as generic binary responses; that classification was wrong. The current collector now detects and labels HTML fallback responses as `html_fallback_not_tile`.
+
+No Waterways tile data are claimed as acquired. The `V` base URL still requires resolution from the bundle's runtime configuration. The guessed Lahore 1985–2015 GeoTIFF URL returned 404. The Waterways UI's server-side “clear cache” request is not called because it would mutate server state and is unnecessary for data discovery. The current status is therefore **public interface documented; underlying Waterways feature data not yet retrieved**.
+
 ## GeoForestry machine-readable statistics and map services
 
 The legacy GeoForestry application exposes app-prefixed public JSON routes. A read-only GET of `/geoforestry/api/stats/forest-coverage` returned a national summary (the response had null province and district filters) with these values:
