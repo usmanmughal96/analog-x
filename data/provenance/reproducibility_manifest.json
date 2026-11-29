@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:28:35+00:00",
-  "repository_commit_before_manifest_commit": "20337bff1677be8d99aa8af32af13dcc595aa756",
+  "generated_at_utc": "2026-11-29T17:35:40+00:00",
+  "repository_commit_before_manifest_commit": "85fdcfed1c9efa8def3896cd1203c211201ef8e8",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 289,
+  "file_count": 299,
   "source_registry_sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
   "source_registry_records": [
     {
@@ -1058,9 +1058,69 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_ingest_report.json",
+      "size_bytes": 80093,
+      "sha256": "4c2951d28331e77b441c4ea4f88c90a5abf421f237f1dfd788621369253c5139",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wcs_capabilities.xml",
+      "size_bytes": 1915088,
+      "sha256": "bc807d96f70df5631d0499c1eb3ecb0af805b74a7b4251b6763cb3361848bc70",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wfs_capabilities.xml",
+      "size_bytes": 95427,
+      "sha256": "58e8a5905ecbdc965ed3c59c9e3018efd1c25db8d5a4dd50f1a65000f22bfe8d",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
+      "size_bytes": 2728,
+      "sha256": "1c5d685bda6235b6f1c373267524717ae0ceb3fe9b1e03978f7d77e835721830",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wfs_describe_emis_pak_neibours.xsd",
+      "size_bytes": 982,
+      "sha256": "b33d65995ec2d3310e9a82cb6d1a620a26c2e1bc6f8b09222a783fe0ee63a702",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson",
+      "size_bytes": 1800,
+      "sha256": "e52fe5a387ae09110a64877eedb3b0c884d4fb25039acaad9b5553b3e3fb2f5f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson",
+      "size_bytes": 36573,
+      "sha256": "8c31ac4d1c0d8a194926c73f7063a139769d097fc59215e807ef03f072470e97",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/emis_wms_capabilities.xml",
+      "size_bytes": 2857209,
+      "sha256": "67eb0142223db849065f0a8c7a2eb5380dd7e9115cab472a8264d6a14f0758b9",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/glacier_basins.json",
+      "size_bytes": 108,
+      "sha256": "fe9f78c48275d58c4a39ed279a0632aaca80fed216b842e07ce6e4c37dc44d7c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/lake_basins.json",
+      "size_bytes": 110,
+      "sha256": "b58a9c120d35b4ffcdb4adb5485ac0a84ad2a36884ac3e8d626c5565c6cfaa1e",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 9680,
-      "sha256": "a0a91c69046d729281ff945216277e4a0d8e412f47aae28e400b4e9c59379519",
+      "size_bytes": 9836,
+      "sha256": "419a7f1ce2bd9bcdd43e5f78931ec6a41e8646a18432f1e1ccf20409b6d9bf2b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1245,8 +1305,8 @@
     },
     {
       "path": "scripts/audit_suparco_portals.py",
-      "size_bytes": 8907,
-      "sha256": "ff70d8a208d4bb22a9aee24a32c6f0970e8b5ebba8f15e15ea6692a358be7f72",
+      "size_bytes": 8999,
+      "sha256": "813901d379fd04e8ed8261354264c6c580550accf39eb35302ef5cfc453a6e26",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1401,8 +1461,8 @@
     },
     {
       "path": "scripts/ingest_suparco_public_api.py",
-      "size_bytes": 10428,
-      "sha256": "5d8d9717f68ab9fe26438c4ac25d3378d9a4b760fdcff72efb500cca421b620c",
+      "size_bytes": 20172,
+      "sha256": "9eefe441a504a1b261977f13425691f637ef90f73b14799bb37499c3136f0ee2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1869,8 +1929,8 @@
     },
     {
       "path": ".github/workflows/ingest-suparco-public-api.yml",
-      "size_bytes": 1539,
-      "sha256": "7ef8588fbf040fc6b92f9d39d66bc8b7739907589020127b26433b3d8a3cdfb7",
+      "size_bytes": 1961,
+      "sha256": "c3d6564f77b9c75a620e3034f9bceca1920dcab3beb42b95c7b2fa4fa0db2121",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2085,8 +2145,8 @@
     },
     {
       "path": "tests/test_suparco_public_api.py",
-      "size_bytes": 1756,
-      "sha256": "d9a762f35119a5c563e94b5c61133adb0894f12abab60ee99b5848f865673905",
+      "size_bytes": 2825,
+      "sha256": "fbab1a894b60f4e6093e32f483a7cdf1327547db94575e4a3e4bd0cea8c1d53a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
