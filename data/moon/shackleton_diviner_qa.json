@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-22T20:55:45+00:00",
+  "generated_at_utc": "2026-11-29T13:17:52+00:00",
   "source_product": {
     "pds4_product_title": "LRO Diviner South Polar Resource Product",
     "logical_identifier": "urn:nasa:pds:lro_diviner_derived1:data_derived_prp:dlre_prp_south",
@@ -148,7 +148,8 @@
     "ice_depth_categories_account_for_every_aoi_triangle": true,
     "valid_ice_depth_range_is_within_product_threshold": true,
     "censored_values_are_not_relabelled_as_zero": true,
-    "unexpected_above_threshold_values_absent": true
+    "unexpected_above_threshold_values_absent": true,
+    "spatial_block_bootstrap_present_and_reproducible": true
   },
   "record_accounting": {
     "declared_source_rows": 2880000,
@@ -181,6 +182,121 @@
       "maximum": 347.804
     }
   },
+  "spatial_representativeness": {
+    "status": "computed_spatial_representativeness_only",
+    "method": "Deterministic nonparametric bootstrap of occupied 5 km × 5 km blocks in the local azimuthal-equidistant AOI coordinate system; sample the same number of blocks with replacement and retain all triangle observations inside each selected block.",
+    "spatial_block_size_km": 5.0,
+    "spatial_block_count": 36,
+    "aoi_triangle_count": 6823,
+    "bootstrap_resamples_requested": 1000,
+    "random_seed": 20261129,
+    "temperature_statistics_K": {
+      "annual_average_at_2cm_mean": {
+        "point_estimate": 100.03334,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 90.402092,
+          "upper_97_5": 109.357618,
+          "successful_resamples": 1000
+        }
+      },
+      "annual_average_at_2cm_median": {
+        "point_estimate": 103.786,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 84.586525,
+          "upper_97_5": 115.491125,
+          "successful_resamples": 1000
+        }
+      },
+      "annual_maximum_surface_mean": {
+        "point_estimate": 212.024763,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 190.543514,
+          "upper_97_5": 231.236232,
+          "successful_resamples": 1000
+        }
+      },
+      "annual_maximum_surface_median": {
+        "point_estimate": 238.568,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 221.659912,
+          "upper_97_5": 251.0205,
+          "successful_resamples": 1000
+        }
+      }
+    },
+    "valid_ice_depth_statistics_m": {
+      "median": {
+        "point_estimate": 0.13019,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 0.075392,
+          "upper_97_5": 0.193773,
+          "successful_resamples": 1000
+        }
+      },
+      "p90": {
+        "point_estimate": 0.664739,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 0.533914,
+          "upper_97_5": 0.767997,
+          "successful_resamples": 1000
+        }
+      }
+    },
+    "ice_depth_category_fraction_of_aoi_pct": {
+      "valid": {
+        "point_estimate": 41.213542,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 31.886815,
+          "upper_97_5": 50.589103,
+          "successful_resamples": 1000
+        },
+        "is_subset_of_valid_depths": false
+      },
+      "censored": {
+        "point_estimate": 36.845962,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 25.735551,
+          "upper_97_5": 47.719513,
+          "successful_resamples": 1000
+        },
+        "is_subset_of_valid_depths": false
+      },
+      "invalid": {
+        "point_estimate": 21.940495,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 11.733813,
+          "upper_97_5": 33.161012,
+          "successful_resamples": 1000
+        },
+        "is_subset_of_valid_depths": false
+      },
+      "unexpected_above_threshold": {
+        "point_estimate": 0.0,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 0.0,
+          "upper_97_5": 0.0,
+          "successful_resamples": 1000
+        },
+        "is_subset_of_valid_depths": false
+      },
+      "surface_stable": {
+        "point_estimate": 3.488202,
+        "spatial_block_bootstrap_95pct_interval": {
+          "lower_2_5": 1.499852,
+          "upper_97_5": 5.94951,
+          "successful_resamples": 1000
+        },
+        "is_subset_of_valid_depths": true
+      }
+    },
+    "interpretation": "Intervals describe finite-AOI spatial representativeness under the chosen 5 km block size and block resampling scheme. They are not thermal-model parameter uncertainty, sensor measurement error, resource confidence bounds, future illumination uncertainty or independent in-situ validation.",
+    "limitations": [
+      "Results depend on the selected 5 km block size and the analyst-defined 29.6 km AOI.",
+      "Only occupied blocks are resampled; this does not extrapolate to unsampled terrain outside the AOI.",
+      "The first-year Diviner PRP product is itself model-derived; model parameter and fit uncertainty are not included.",
+      "Censored -999 and invalid depth classes remain separate; censored values are not assigned a numeric depth."
+    ]
+  },
   "ice_depth_model_qa": {
     "valid_depth_count": 2812,
     "valid_depth_range_m": [
@@ -198,7 +314,9 @@
     "semantics": "A valid numeric value is the modelled depth at which ice would sublimate at 1 kg m-2 per billion years. -999 means the depth exceeds 2.8738 m; it is censored, not a zero or missing-as-zero value. A valid zero means surface stability under the model criterion, not direct ice detection."
   },
   "uncertainty_and_validation_status": {
-    "statistical_uncertainty_propagated": false,
+    "spatial_sampling_intervals_computed": true,
+    "spatial_sampling_uncertainty": "5 km occupied-block bootstrap intervals computed for within-AOI spatial representativeness; they do not estimate Diviner model parameter uncertainty or instrumental measurement error.",
+    "thermal_model_parameter_uncertainty_propagated": false,
     "thermal_model_parameter_uncertainty": "not quantified in this summary",
     "terrain_registration_uncertainty": "not quantified in this summary",
     "illumination_time_dependence": "not modelled for a declared future mission interval",
@@ -219,7 +337,7 @@
     "The AOI is a 29.6 km square comparison window, not a surveyed landing ellipse, habitat footprint or rover traverse plan.",
     "Illumination, long-duration power, communications, slope hazards, local geology, radiation and access are separate site-selection dimensions.",
     "This QA validates summary accounting and value semantics, not the underlying Diviner thermal model.",
-    "No model-parameter uncertainty or spatially correlated error propagation is included.",
+    "Spatial-block intervals summarize finite-AOI representativeness only; model-parameter, fit, calibration and spatially correlated measurement uncertainty are not included.",
     "The analyst-defined comparison AOI is not a landing ellipse, resource block or rover traverse."
   ],
   "release_gate": {
