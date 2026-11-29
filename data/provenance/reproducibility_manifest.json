@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:46:12+00:00",
-  "repository_commit_before_manifest_commit": "1604080c353d837423872bbccdfa2bcb48b40203",
+  "generated_at_utc": "2026-11-29T17:46:32+00:00",
+  "repository_commit_before_manifest_commit": "ec4be38ed6c74047a1bfda8390f622d7ba73a7d6",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 301,
-  "source_registry_sha256": "064a393afdf464d93db11dfab9a2272b09574d054c1c0cf9335a7a0a7cf4d2b3",
+  "source_registry_sha256": "4cdfe511daada64777dd628462ea239199af178521e25049e9c7eb7226e6db0b",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -483,6 +483,27 @@
         "Observations are satellite-delineated surface areas (6, 13 and 18 May 2026), not in-situ water level, depth, volume, discharge or dam condition.",
         "No per-lake coordinates or vector polygons were exposed in the report text; no spatial join is made.",
         "Do not merge the 84-lake reporting cohort with the later 130/131/115 PDGL bulletin cohorts without reconciling identifiers and definitions."
+      ]
+    },
+    {
+      "id": "suparco_emis_wfs_atmospheric_points",
+      "state": "partially_processed",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "name": "SUPARCO EMIS atmospheric_data WFS point collection",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
+        "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
+        "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
+        "data/suparco/api_ingest_report.json"
+      ],
+      "limitations": [
+        "Full WFS collection retrieved: 2,363 features, 17 location labels, 139 calendar months and zero duplicate location-month pairs.",
+        "Schema lacks station ID, sensor/instrument, measurement method, calibration, QA flag and uncertainty; do not classify as certified EPA reference-station data.",
+        "Dated atmospheric portal data are not ground truth for playa geology, volcanic material, glacier debris, terrain mechanics or rover safety.",
+        "Null source values are preserved; numeric summaries are descriptive only and units/processing lineage require confirmation.",
+        "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution."
       ]
     }
   ],
@@ -1077,8 +1098,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 32705,
-      "sha256": "064a393afdf464d93db11dfab9a2272b09574d054c1c0cf9335a7a0a7cf4d2b3",
+      "size_bytes": 34514,
+      "sha256": "4cdfe511daada64777dd628462ea239199af178521e25049e9c7eb7226e6db0b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1833,8 +1854,8 @@
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 15440,
-      "sha256": "c908f63690ed3a4a2f4a11f7a9f9fe33946f61cac349abff60f75b5719f70cb7",
+      "size_bytes": 15726,
+      "sha256": "b8cbc7e75887423ad670969e5dc61c9eba48743fe5f81c4c7d4fe5280c024cd1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
