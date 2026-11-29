@@ -59,6 +59,27 @@ SUPARCO highlights satellite comparisons for Sonmiani Bay erosion since 1990, Ar
 
 The [27 November 2026 smog bulletin](https://space4climate.gov.pk/smog-bulletin/) reports 41 districts assessed, mean AOD 0.49, tropospheric NO₂ column 37 µmol/m² and a satellite/model PM₂.₅ estimate of 122 µg/m³ with reported error around 35 µg/m³. It says hourly Punjab EPA reference-grade station PM₂.₅ contributes to calibration/validation, but does not publish those raw station values. The PM₂.₅ is an **estimate, not a station measurement**, and atmospheric city monitoring cannot validate playa mineralogy or rover terrain.
 
+### Published lake-area observation rows
+
+The SUPARCO [11 May 2026 glacial-lake status page](https://space4climate.gov.pk/status-of-glacial-lakes-in-pakistan/) publishes 12 individual satellite-image observation rows. Each row records district, province, image observation date, 2026 lake area, 2025 maximum area and status (for example frozen/cloudy, max extent, or exceeded max). These are now transcribed into `dated_lake_area_observations.imagery_observation_rows` in the JSON inventory and rendered in the evidence workspace.
+
+| District | Observation date | 2026 area (km²) | 2025 maximum (km²) | Status |
+|---|---|---:|---:|---|
+| Astore | 6 May 2026 | 0.08 | 0.10 | Frozen / Cloudy |
+| Diamer | 6 May 2026 | 0.11 | 0.22 | Frozen / Cloudy |
+| Ghizer | 29 April 2026 | 0.99 | 1.34 | Frozen / Cloudy |
+| Ghizer | 21 April 2026 | 0.33 | 1.01 | Frozen / Cloudy |
+| Ghizer | 21 April 2026 | 0.17 | 0.22 | Frozen / Cloudy |
+| Gilgit | 21 April 2026 | 0.03 | 0.06 | Frozen / Cloudy |
+| Gilgit | 6 May 2026 | 0.04 | 0.05 | Frozen / Cloudy |
+| Kharmang | 6 May 2026 | 0.14 | 0.42 | Frozen / Cloudy |
+| Shigar | 6 May 2026 | 0.01 | 0.01 | Max Extent |
+| Chitral | 2 May 2026 | 0.21 | 0.14 | Exceeded Max |
+| Swat | 4 May 2026 | 0.31 | 0.61 | Frozen / Cloudy |
+| Upper Dir | 4 May 2026 | 0.05 | 0.19 | Frozen / Cloudy |
+
+The imagery dates are the observation dates, not the report publication date. The public table does not expose unique lake identifiers or per-lake coordinates, so the rows are not spatially joined to ANALOG-X sites. Lake surface area is not water depth, volume, discharge or dam stability.
+
 ## Field-work evidence found — but raw observations still missing
 
 The [SUPARCO glacier gallery](https://space4climate.gov.pk/glaciers/) captions document:
