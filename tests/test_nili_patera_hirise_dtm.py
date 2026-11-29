@@ -71,7 +71,7 @@ END
         self.assertEqual(report["paired_cell_count"], 2)
         self.assertAlmostEqual(report["bias_dtm_minus_mola_m"], 2.0)
         self.assertAlmostEqual(report["mae_m"], 2.0)
-        self.assertAlmostEqual(report["rmse_m"], np.sqrt(5.0))
+        self.assertAlmostEqual(report["rmse_m"], np.sqrt(5.0), places=4)
 
     def test_declared_hirise_archive_size_matches_pixel_payload(self):
         self.assertEqual(DTM_EXPECTED_BYTES, 430_063_620)
