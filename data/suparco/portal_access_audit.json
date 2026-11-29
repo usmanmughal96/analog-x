@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T17:51:07Z",
+  "generated_at_utc": "2026-11-29T17:52:41Z",
   "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
   "pages": [
     {
@@ -28,27 +28,27 @@
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/libs/leaflet.js",
           "route": "GetFeature",
-          "context": ".getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function"
+          "context": "r:function(t){return this.options.preferCanvas&&Ui(t)||Ki(t)}});var Yi=xi.extend({initialize:function(t,e){xi.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=g(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function(){S(this._container,\"mousedown\",this._onMouseDown,this)},removeHooks:function(){k(this._container,\"mousedown\",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){T(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "/api/geoserver.php",
-          "context": "er(atmosphericLayer) : map.removeLayer(atmosphericLayer); }); renderAtmosphericLayer(); function createWMSLayer(layerName) { return L.tileLayer.wms( '/emis/api/geoserver.php', // relative to web root { layers: layerName, format: 'image/png', transparent: true, version: '1.3.0', tiled: true, crossOrigin: true } ); } // tools End "
+          "context": " </div> `; marker.bindPopup(popupContent); marker.on('click', () => selectStationByCity?.(s.city)); marker.addTo(atmosphericLayer); }); } document.getElementById('toggle-atmospheric').addEventListener('change', e => { e.target.checked ? map.addLayer(atmosphericLayer) : map.removeLayer(atmosphericLayer); }); renderAtmosphericLayer(); function createWMSLayer(layerName) { return L.tileLayer.wms( '/emis/api/geoserver.php', // relative to web root { layers: layerName, format: 'image/png', transparent: true, version: '1.3.0', tiled: true, crossOrigin: true } ); } // tools End const overlayLayers = { \"Atmospheric Data\": atmosphericLayer, /* ================= PM2.5 ================= */ // PM2.5 - 2026 '2026-pm25-01': createWMSLayer('emis:PM25_2026_Month_1'), '2026-pm25-02': createWMSLayer('emis:PM25_2026_Month_2'), '2026-pm25-03': createWMSLayer('emis:PM25_2026_Month_3'), '2026-pm25-04': createWMSLayer('emis:PM25_2026_Month_4'), '2026-pm25-05': createWMSLayer('emis:PM25_2026_Month_5'),"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "/api/geoserver.php",
-          "context": "l.addTo(map); const legendDiv = document.querySelector('.map-legend'); function getLegendUrl(layerName) { // â Use backticks for template string return `/emis/api/geoserver.php?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=${encodeURIComponent(layerName)}`; } function updateLegend(layer) { try { // â Validate legend container if (!legendDiv) { throw new Error("
+          "context": "div.style.overflowX = 'hidden'; div.style.minWidth = '180px'; div.innerHTML = '<b>Legend</b><br>No layer selected'; // Prevent map interactions when using the legend L.DomEvent.disableScrollPropagation(div); L.DomEvent.disableClickPropagation(div); return div; }; legendControl.addTo(map); const legendDiv = document.querySelector('.map-legend'); function getLegendUrl(layerName) { // â Use backticks for template string return `/emis/api/geoserver.php?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=${encodeURIComponent(layerName)}`; } function updateLegend(layer) { try { // â Validate legend container if (!legendDiv) { throw new Error('legendDiv element not found'); } // â No layer selected â show fallback if (!layer || !layer.wmsParams || !layer.wmsParams.layers) { legendDiv.innerHTML = ` <div style=\"white-space:nowrap;\"> <b>Legend</b><br>No layer selected </div> `; return; } const layerName = layer.wmsParams.layers; if (!layerName) { throw new Error('Layer name is missing i"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "GetFeature",
-          "context": "nt('style'); // style.appendChild(document.createTextNode(css)); // document.head.appendChild(style); //Layer's pixel info start // ================= PIXEL INFO (WMS GetFeatureInfo) ================= map.on('click', function (e) { baselayerpanel.style.display = 'none'; const activeLayer = overlayStack[overlayStack.length - 1]; if (!activeLayer || !activeLayer.wmsParams) return; const la"
+          "context": "erControl = L.control.layers(baseLayers, overlayLayers, { // collapsed: true // always expanded // }).addTo(map); // // ð¹ Hide the toggle button with CSS // const css = ` // .leaflet-control-layers-toggle { // display: none !important; // } // `; // const style = document.createElement('style'); // style.appendChild(document.createTextNode(css)); // document.head.appendChild(style); //Layer's pixel info start // ================= PIXEL INFO (WMS GetFeatureInfo) ================= map.on('click', function (e) { baselayerpanel.style.display = 'none'; const activeLayer = overlayStack[overlayStack.length - 1]; if (!activeLayer || !activeLayer.wmsParams) return; const layerName = activeLayer.wmsParams.layers; const point = map.latLngToContainerPoint(e.latlng); const size = map.getSize(); const bounds = map.getBounds(); const params = { service: 'WMS', request: 'GetFeatureInfo', version: '1.1.1', layers: layerName, query_layers: layerName, bbox: [ bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth() "
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "GetFeature",
-          "context": "point = map.latLngToContainerPoint(e.latlng); const size = map.getSize(); const bounds = map.getBounds(); const params = { service: 'WMS', request: 'GetFeatureInfo', version: '1.1.1', layers: layerName, query_layers: layerName, bbox: [ bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth() ].join(','), "
+          "context": " PIXEL INFO (WMS GetFeatureInfo) ================= map.on('click', function (e) { baselayerpanel.style.display = 'none'; const activeLayer = overlayStack[overlayStack.length - 1]; if (!activeLayer || !activeLayer.wmsParams) return; const layerName = activeLayer.wmsParams.layers; const point = map.latLngToContainerPoint(e.latlng); const size = map.getSize(); const bounds = map.getBounds(); const params = { service: 'WMS', request: 'GetFeatureInfo', version: '1.1.1', layers: layerName, query_layers: layerName, bbox: [ bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth() ].join(','), width: size.x, height: size.y, srs: 'EPSG:4326', x: Math.round(point.x), y: Math.round(point.y), info_format: 'text/plain' }; // ð¹ Use the PHP proxy instead of direct GeoServer URL const url = 'api/geoserver.php?' + new URLSearchParams(params).toString(); fetch(url) .then(res => res.text()) .then(text => { if (!text || text.trim() === '') { L.popup() "
         }
       ],
       "outbound_link_count": 1
@@ -71,67 +71,127 @@
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "/api/raster/",
-          "context": "e])Be(e,pe[e]);else{const t=l[e];if(!t)return;const n=\"forest-cover-\".concat(e),i=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){const e=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(i)||r.current.addSource(i,{type:\"raster\",tiles:[e],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||r.current.addLayer({id:n,type:\"raster\",source:i,paint:{\"raster-opacity\":t"
+          "context": "_context\"))||void 0===e||e.loseContext()),r.current.remove(),r.current=null}}},[]);const X=e=>{r.current&&(A(e),z(!1),i.current={},a.current={},r.current.setStyle(Le[e].style),r.current.once(\"style.load\",()=>{r.current&&r.current.isStyleLoaded()&&(Object.keys(S).forEach(e=>{if(S[e])if(e.toString().includes(\"fire\")&&pe[e])Be(e,pe[e]);else{const t=l[e];if(!t)return;const n=\"forest-cover-\".concat(e),i=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){const e=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(i)||r.current.addSource(i,{type:\"raster\",tiles:[e],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||r.current.addLayer({id:n,type:\"raster\",source:i,paint:{\"raster-opacity\":t.opacity||.75}})}}}),(q.intact||q.decrease||q.increase)&&Oe(null,j,U),U&&\"all\"!==U&&Re(U))}))},Y={KPK:\"Khyber Pakhtunkhwa\",AJK:\"AJK\",\"Gilgit Baltistan\":\"Gilgit Baltistan\",Punjab:\"Punjab\",Sindh:\"Sindh\",Balochistan:\"Balochistan\",national:\"national\"},K=e=>Y[e]||e,[$,Q]=(0,e.useState)(!1),[J,ee]=(0,e.useState)(null),[te,ne]=(0,e.useState)([]),[re,ie]=(0,e.useState)(!1),[ae,oe]=(0,e.useState)(null),[se,le]=(0,e.useState)(!1),[ce,ue]=(0,e.useState)(!"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "/api/raster/",
-          "context": "t.removeLayer(n),r.current.getSource(m)&&r.current.removeSource(m),he===e&&de(null)}catch(g){console.error(\"Error removing raster layer: \".concat(g))}else try{const i=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(m)||r.current.addSource(m,{type:\"raster\",tiles:[i],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||(r.current.addLayer({id:n,type:\"raster\",source:m,paint:{\"raster-opacity\":"
+          "context": "2&&void 0!==arguments[2]?arguments[2]:null;const u=null!==t?t:j,h=null!==n?n:U,d=S[e],m=s(s({},S),{},{[e]:!d});if(P(m),r.current&&r.current.isStyleLoaded()){const t=l[e],n=\"forest-cover-\".concat(e),m=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){if(S[e])try{r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getSource(m)&&r.current.removeSource(m),he===e&&de(null)}catch(g){console.error(\"Error removing raster layer: \".concat(g))}else try{const i=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(m)||r.current.addSource(m,{type:\"raster\",tiles:[i],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||(r.current.addLayer({id:n,type:\"raster\",source:m,paint:{\"raster-opacity\":t.opacity||.75}}),de(e))}catch(g){P(s(s({},S),{},{[e]:!1})),console.error(\"Raster layer error: \".concat(g))}return}if(d)try{const t=\"\".concat(n,\"-outline\");if(r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getLayer(t)&&r.current.removeLayer(t),r.current.getSource(m)&&r.current.removeSource(m),(e.toString().includes(\"choropleth\")||e.toString().includes(\"density\")||e.toString().includes(\"type\"))&&de(null),e.toString().includes(\"fire\"))"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "/api/tiles/",
-          "context": "try{let s=null;if(u&&\"national\"!==u){const e=[[\"==\",[\"get\",\"province\"],K(u)]];h&&\"all\"!==h&&e.push([\"==\",[\"get\",\"district\"],h]),s=1===e.length?e[0]:[\"all\",...e]}let l=\"\".concat(o,\"/api/tiles/\").concat(t.name,\"/{z}/{x}/{y}.pbf\");if(e.toString().includes(\"fire\")&&pe[e]&&(l+=\"?daynight=\".concat(pe[e])),r.current.getSource(m)||r.current.addSource(m,{type:\"vector\",tiles:[l],minzoom:0,maxzoom:14}),!r.current.getLayer(n)){let o;const "
+          "context": "n)&&r.current.removeLayer(n),r.current.getLayer(t)&&r.current.removeLayer(t),r.current.getSource(m)&&r.current.removeSource(m),(e.toString().includes(\"choropleth\")||e.toString().includes(\"density\")||e.toString().includes(\"type\"))&&de(null),e.toString().includes(\"fire\")){const t=s({},pe);t[e]=null,fe(t)}}catch(g){}else try{let s=null;if(u&&\"national\"!==u){const e=[[\"==\",[\"get\",\"province\"],K(u)]];h&&\"all\"!==h&&e.push([\"==\",[\"get\",\"district\"],h]),s=1===e.length?e[0]:[\"all\",...e]}let l=\"\".concat(o,\"/api/tiles/\").concat(t.name,\"/{z}/{x}/{y}.pbf\");if(e.toString().includes(\"fire\")&&pe[e]&&(l+=\"?daynight=\".concat(pe[e])),r.current.getSource(m)||r.current.addSource(m,{type:\"vector\",tiles:[l],minzoom:0,maxzoom:14}),!r.current.getLayer(n)){let o;const l=e.toString().includes(\"choropleth\"),u=e.toString().includes(\"type\"),h=e.toString().includes(\"density\");if(l){const t=f[e];o={\"fill-color\":T(t),\"fill-opacity\":.8},de(e)}else if(h){const t=v[e];o={\"fill-color\":[\"step\",[\"to-number\",[\"get\",t.column]],t.colors[0],20,t.colors[1],40,t.colors[2],60,t.colors[3],80,t.colors[4]],\"fill-opacity\":.8,\"fill-outline-color\":\"rgba(0,0,0,0)\"},de(e)}else if(e.toString().includes(\"biomass\")){const t=x[e];o={\"fill-c"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "/api/tiles/",
-          "context": "u=\"forest-cover-\".concat(e),h=\"source-forest-cover-\".concat(e);r.current.getLayer(u)&&r.current.removeLayer(u),r.current.getSource(h)&&r.current.removeSource(h);let d=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");d+=\"?daynight=\".concat(t,\"&t=\").concat(Date.now()),r.current.addSource(h,{type:\"vector\",tiles:[d],minzoom:0,maxzoom:14});const p=b[e],f=[\"step\",[\"to-number\",[\"get\",p.column]],p.colors[0]];for(let e=1;e<p"
+          "context": "district boundary:\",e)})}else r.current&&(r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getLayer(t)&&r.current.removeLayer(t),r.current.getSource(i)&&r.current.removeSource(i))},Be=(e,t)=>{const n=s({},pe);if(n[e]===t?n[e]=null:n[e]=t,fe(n),null!==n[e]){if(r.current&&r.current.isStyleLoaded()){const n=l[e],u=\"forest-cover-\".concat(e),h=\"source-forest-cover-\".concat(e);r.current.getLayer(u)&&r.current.removeLayer(u),r.current.getSource(h)&&r.current.removeSource(h);let d=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");d+=\"?daynight=\".concat(t,\"&t=\").concat(Date.now()),r.current.addSource(h,{type:\"vector\",tiles:[d],minzoom:0,maxzoom:14});const p=b[e],f=[\"step\",[\"to-number\",[\"get\",p.column]],p.colors[0]];for(let e=1;e<p.colors.length;e++)f.push(p.breaks[e]),f.push(p.colors[e]);const m={id:u,type:\"circle\",source:h,\"source-layer\":n.name,paint:{\"circle-color\":f,\"circle-radius\":6,\"circle-opacity\":.85,\"circle-stroke-width\":1,\"circle-stroke-color\":\"#fff\"}};let g=null;if(j&&\"national\"!==j){const e=[[\"==\",[\"get\",\"province\"],K(j)]];U&&\"all\"!==U&&e.push([\"==\",[\"get\",\"district\"],U]),g=1===e.length?e[0]:[\"all\",...e]}g&&(m.filter=g),r.current.addLayer(m),i.current[u]&&r.cu"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "/api/tiles/",
-          "context": "y{let e=null;if(l&&\"national\"!==l){const t=[[\"==\",[\"get\",\"province\"],K(l)]];u&&\"all\"!==u&&t.push([\"==\",[\"get\",\"district\"],u]),e=1===t.length?t[0]:[\"all\",...t]}const t=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");if(r.current.getSource(d)||r.current.addSource(d,{type:\"vector\",tiles:[t],minzoom:0,maxzoom:14}),!r.current.getLayer(s)){const t={id:s,type:\"fill\",source:d,\"source-layer\":n.name,paint:{\"fill-color\":n.col"
+          "context": "eforestation & Degradation\"},intact:{name:\"stable_forest\",color:\"#a855f7\",label:\"Stable Forest\"}};Object.entries(e).forEach(e=>{let[t,n]=e;const s=\"cover-change-\".concat(n.name),d=\"source-change-\".concat(n.name);if(r.current.getLayer(s)&&r.current.removeLayer(s),r.current.getSource(d)&&r.current.removeSource(d),h[t])try{let e=null;if(l&&\"national\"!==l){const t=[[\"==\",[\"get\",\"province\"],K(l)]];u&&\"all\"!==u&&t.push([\"==\",[\"get\",\"district\"],u]),e=1===t.length?t[0]:[\"all\",...t]}const t=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");if(r.current.getSource(d)||r.current.addSource(d,{type:\"vector\",tiles:[t],minzoom:0,maxzoom:14}),!r.current.getLayer(s)){const t={id:s,type:\"fill\",source:d,\"source-layer\":n.name,paint:{\"fill-color\":n.color,\"fill-opacity\":.6}};e&&(t.filter=e),r.current.addLayer(t),i.current[s]&&r.current.off(\"click\",s,i.current[s]),a.current[s]&&(r.current.off(\"mouseenter\",s,a.current[s].enter),r.current.off(\"mouseleave\",s,a.current[s].leave));const o=e=>{if(e.features&&e.features.length){const t=e.features[0].properties;let i=\"<strong>\".concat(n.label,\"</strong><br>\");t.district&&(i+=\"<strong>District:</strong> \".concat(t.district,\"<br>\")),t.province&&(i+=\"<str"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "raster-biomass",
+          "context": "\",color:\"#818cf8\",opacity:.7,label:\"Forest Type 2025\"},\"choropleth-2019\":{name:\"forest_cover_choropleth_2019\",color:\"#ec4899\",opacity:.6,label:\"Forest Choropleth 2019\"},\"choropleth-2025\":{name:\"forest_cover_choropleth_2025\",color:\"#f472b6\",opacity:.6,label:\"Forest Choropleth 2025\"},\"biomass-2019\":{name:\"forest_biomass_density_2019\",color:\"#f59e0b\",opacity:.8,label:\"Biomass Density 2019\"},\"biomass-2025\":{name:\"forest_biomass_density_2025\",color:\"#f59e0b\",opacity:.8,label:\"Biomass Density 2025\"},\"raster-biomass-2019\":{name:\"raster_biomass_2019\",opacity:.75,label:\"Raster Biomass 2019\"},\"raster-biomass-2025\":{name:\"raster_biomass_2025\",opacity:.75,label:\"Raster Biomass 2025\"},\"fire-2024\":{name:\"forest_fire_2024\",opacity:.85,label:\"Forest Fire 2024\"},\"fire-2025\":{name:\"forest_fire_2025\",opacity:.85,label:\"Forest Fire 2025\"}},d=[1990,1995,2e3,2005,2010,2015,2020,2025],f={\"choropleth-2019\":{column:\"fc_2019\",breaks:[0,1e3,5e3,25e3,75e3,115e3,226679],colors:[\"#edf8e9\",\"#bde3d3\",\"#7ecf8f\",\"#35ae59\",\"#238b45\",\"#005a32\"],labels:[\"0-1k\",\"1k-5k\",\"5k-25k\",\"25k-75k\",\"75k-115k\",\"115k+\"],unit:\"hectares\"},\"choropleth-2025\":{column:\"fc_2025\",breaks:[0,1e3,5e3,25e3,75e3,11e4,225472],colors:[\"#edf8e9\",\""
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "raster-biomass",
+          "context": "r_choropleth_2019\",color:\"#ec4899\",opacity:.6,label:\"Forest Choropleth 2019\"},\"choropleth-2025\":{name:\"forest_cover_choropleth_2025\",color:\"#f472b6\",opacity:.6,label:\"Forest Choropleth 2025\"},\"biomass-2019\":{name:\"forest_biomass_density_2019\",color:\"#f59e0b\",opacity:.8,label:\"Biomass Density 2019\"},\"biomass-2025\":{name:\"forest_biomass_density_2025\",color:\"#f59e0b\",opacity:.8,label:\"Biomass Density 2025\"},\"raster-biomass-2019\":{name:\"raster_biomass_2019\",opacity:.75,label:\"Raster Biomass 2019\"},\"raster-biomass-2025\":{name:\"raster_biomass_2025\",opacity:.75,label:\"Raster Biomass 2025\"},\"fire-2024\":{name:\"forest_fire_2024\",opacity:.85,label:\"Forest Fire 2024\"},\"fire-2025\":{name:\"forest_fire_2025\",opacity:.85,label:\"Forest Fire 2025\"}},d=[1990,1995,2e3,2005,2010,2015,2020,2025],f={\"choropleth-2019\":{column:\"fc_2019\",breaks:[0,1e3,5e3,25e3,75e3,115e3,226679],colors:[\"#edf8e9\",\"#bde3d3\",\"#7ecf8f\",\"#35ae59\",\"#238b45\",\"#005a32\"],labels:[\"0-1k\",\"1k-5k\",\"5k-25k\",\"25k-75k\",\"75k-115k\",\"115k+\"],unit:\"hectares\"},\"choropleth-2025\":{column:\"fc_2025\",breaks:[0,1e3,5e3,25e3,75e3,11e4,225472],colors:[\"#edf8e9\",\"#bde3d3\",\"#7ecf8f\",\"#35ae59\",\"#238b45\",\"#005a32\"],labels:[\"0-1k\",\"1k-5k\",\"5k-25k\",\"25k-75k\""
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "raster-biomass",
+          "context": "ies:\"In-depth analysis and reports from specific field investigations and scientific studies conducted on forest ecosystems.\"},T=e=>{const t=[[\"get\",e.column]];for(let n=0;n<e.breaks.length-1;n++)t.push(e.colors[n]),n<e.breaks.length-1&&t.push(e.breaks[n+1]);return t.push(e.colors[e.colors.length-1]),[\"step\",...t]},[S,P]=(0,e.useState)({2019:!1,2025:!1,\"density-2019\":!1,\"density-2025\":!1,\"type-2019\":!1,\"type-2025\":!1,\"choropleth-2019\":!1,\"choropleth-2025\":!1,\"biomass-2019\":!1,\"biomass-2025\":!1,\"raster-biomass-2019\":!1,\"raster-biomass-2025\":!1,\"fire-2024\":!1,\"fire-2025\":!1}),[E,C]=(0,e.useState)(d.reduce((e,t)=>s(s({},e),{},{[t]:80}),{})),[M,k]=(0,e.useState)(null),[I,A]=(0,e.useState)(\"googleHybrid\"),[D,z]=(0,e.useState)(!1),[L,F]=(0,e.useState)(window.innerWidth<768),[R,B]=(0,e.useState)({location:!0,forestCover:!1,forestCoverChange:!1,forestDensity:!1,typeSpecie:!1,forestGHInventory:!1,lcfm:!1,earlyWarning:!1,wildlifeHabitat:!1,recentCaseStudies:!1}),[O,N]=(0,e.useState)(null),[j,V]=(0,e.useState)(\"\"),[U,G]=(0,e.useState)(\"\"),[q,Z]=(0,e.useState)({increase:!1,decrease:!1,intact:!1}),W={KPK:[\"Abbottabad\",\"Bajaur\",\"Bannu\",\"Battagram\",\"Buner\",\"Charsadda\",\"Dera Ismail Khan\",\"Hangu\",\""
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "raster-biomass",
+          "context": "d reports from specific field investigations and scientific studies conducted on forest ecosystems.\"},T=e=>{const t=[[\"get\",e.column]];for(let n=0;n<e.breaks.length-1;n++)t.push(e.colors[n]),n<e.breaks.length-1&&t.push(e.breaks[n+1]);return t.push(e.colors[e.colors.length-1]),[\"step\",...t]},[S,P]=(0,e.useState)({2019:!1,2025:!1,\"density-2019\":!1,\"density-2025\":!1,\"type-2019\":!1,\"type-2025\":!1,\"choropleth-2019\":!1,\"choropleth-2025\":!1,\"biomass-2019\":!1,\"biomass-2025\":!1,\"raster-biomass-2019\":!1,\"raster-biomass-2025\":!1,\"fire-2024\":!1,\"fire-2025\":!1}),[E,C]=(0,e.useState)(d.reduce((e,t)=>s(s({},e),{},{[t]:80}),{})),[M,k]=(0,e.useState)(null),[I,A]=(0,e.useState)(\"googleHybrid\"),[D,z]=(0,e.useState)(!1),[L,F]=(0,e.useState)(window.innerWidth<768),[R,B]=(0,e.useState)({location:!0,forestCover:!1,forestCoverChange:!1,forestDensity:!1,typeSpecie:!1,forestGHInventory:!1,lcfm:!1,earlyWarning:!1,wildlifeHabitat:!1,recentCaseStudies:!1}),[O,N]=(0,e.useState)(null),[j,V]=(0,e.useState)(\"\"),[U,G]=(0,e.useState)(\"\"),[q,Z]=(0,e.useState)({increase:!1,decrease:!1,intact:!1}),W={KPK:[\"Abbottabad\",\"Bajaur\",\"Bannu\",\"Battagram\",\"Buner\",\"Charsadda\",\"Dera Ismail Khan\",\"Hangu\",\"Haripur\",\"Karak\",\"Khyber\""
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "raster-biomass",
+          "context": "&&(null===(e=t.getExtension(\"WEBGL_lose_context\"))||void 0===e||e.loseContext()),r.current.remove(),r.current=null}}},[]);const X=e=>{r.current&&(A(e),z(!1),i.current={},a.current={},r.current.setStyle(Le[e].style),r.current.once(\"style.load\",()=>{r.current&&r.current.isStyleLoaded()&&(Object.keys(S).forEach(e=>{if(S[e])if(e.toString().includes(\"fire\")&&pe[e])Be(e,pe[e]);else{const t=l[e];if(!t)return;const n=\"forest-cover-\".concat(e),i=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){const e=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(i)||r.current.addSource(i,{type:\"raster\",tiles:[e],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||r.current.addLayer({id:n,type:\"raster\",source:i,paint:{\"raster-opacity\":t.opacity||.75}})}}}),(q.intact||q.decrease||q.increase)&&Oe(null,j,U),U&&\"all\"!==U&&Re(U))}))},Y={KPK:\"Khyber Pakhtunkhwa\",AJK:\"AJK\",\"Gilgit Baltistan\":\"Gilgit Baltistan\",Punjab:\"Punjab\",Sindh:\"Sindh\",Balochistan:\"Balochistan\",national:\"national\"},K=e=>Y[e]||e,[$,Q]=(0,e.useState)(!1),[J,ee]=(0,e.useState)(null),[te,ne]=(0,e.useState)([]),[re,ie]=(0,e.useState)(!1),[ae,oe]=(0,e.useState)(null),[se,le]=(0,e"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "raster-biomass",
+          "context": "/{x}/{y}.png\"],tileSize:256,maxzoom:18}},layers:[{id:\"suparco-imagery\",type:\"raster\",source:\"suparco-imagery\"}]},icon:\"\\ud83d\\udef0\\ufe0f\"}},Fe=function(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:null,n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:null;const u=null!==t?t:j,h=null!==n?n:U,d=S[e],m=s(s({},S),{},{[e]:!d});if(P(m),r.current&&r.current.isStyleLoaded()){const t=l[e],n=\"forest-cover-\".concat(e),m=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){if(S[e])try{r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getSource(m)&&r.current.removeSource(m),he===e&&de(null)}catch(g){console.error(\"Error removing raster layer: \".concat(g))}else try{const i=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(m)||r.current.addSource(m,{type:\"raster\",tiles:[i],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||(r.current.addLayer({id:n,type:\"raster\",source:m,paint:{\"raster-opacity\":t.opacity||.75}}),de(e))}catch(g){P(s(s({},S),{},{[e]:!1})),console.error(\"Raster layer error: \".concat(g))}return}if(d)try{const t=\"\".concat(n,\"-outline\");if(r.current.getLayer(n)&&r.current.removeLayer(n),"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "forest-cover-",
+          "context": ",zoom:6}),()=>{if(r.current){var e;const t=r.current.getCanvas().getContext(\"webgl\");t&&(null===(e=t.getExtension(\"WEBGL_lose_context\"))||void 0===e||e.loseContext()),r.current.remove(),r.current=null}}},[]);const X=e=>{r.current&&(A(e),z(!1),i.current={},a.current={},r.current.setStyle(Le[e].style),r.current.once(\"style.load\",()=>{r.current&&r.current.isStyleLoaded()&&(Object.keys(S).forEach(e=>{if(S[e])if(e.toString().includes(\"fire\")&&pe[e])Be(e,pe[e]);else{const t=l[e];if(!t)return;const n=\"forest-cover-\".concat(e),i=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){const e=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(i)||r.current.addSource(i,{type:\"raster\",tiles:[e],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||r.current.addLayer({id:n,type:\"raster\",source:i,paint:{\"raster-opacity\":t.opacity||.75}})}}}),(q.intact||q.decrease||q.increase)&&Oe(null,j,U),U&&\"all\"!==U&&Re(U))}))},Y={KPK:\"Khyber Pakhtunkhwa\",AJK:\"AJK\",\"Gilgit Baltistan\":\"Gilgit Baltistan\",Punjab:\"Punjab\",Sindh:\"Sindh\",Balochistan:\"Balochistan\",national:\"national\"},K=e=>Y[e]||e,[$,Q]=(0,e.useState)(!1),[J,ee]=(0,e.useState)(null),[te,ne]=("
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "forest-cover-",
+          "context": "const t=r.current.getCanvas().getContext(\"webgl\");t&&(null===(e=t.getExtension(\"WEBGL_lose_context\"))||void 0===e||e.loseContext()),r.current.remove(),r.current=null}}},[]);const X=e=>{r.current&&(A(e),z(!1),i.current={},a.current={},r.current.setStyle(Le[e].style),r.current.once(\"style.load\",()=>{r.current&&r.current.isStyleLoaded()&&(Object.keys(S).forEach(e=>{if(S[e])if(e.toString().includes(\"fire\")&&pe[e])Be(e,pe[e]);else{const t=l[e];if(!t)return;const n=\"forest-cover-\".concat(e),i=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){const e=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(i)||r.current.addSource(i,{type:\"raster\",tiles:[e],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||r.current.addLayer({id:n,type:\"raster\",source:i,paint:{\"raster-opacity\":t.opacity||.75}})}}}),(q.intact||q.decrease||q.increase)&&Oe(null,j,U),U&&\"all\"!==U&&Re(U))}))},Y={KPK:\"Khyber Pakhtunkhwa\",AJK:\"AJK\",\"Gilgit Baltistan\":\"Gilgit Baltistan\",Punjab:\"Punjab\",Sindh:\"Sindh\",Balochistan:\"Balochistan\",national:\"national\"},K=e=>Y[e]||e,[$,Q]=(0,e.useState)(!1),[J,ee]=(0,e.useState)(null),[te,ne]=(0,e.useState)([]),[re,ie]=(0,e.useS"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "forest-cover-",
+          "context": "type:\"raster\",tiles:[\"https://api-aks.suparco.gov.pk/v1/base/satellite_with_labels/{z}/{x}/{y}.png\"],tileSize:256,maxzoom:18}},layers:[{id:\"suparco-imagery\",type:\"raster\",source:\"suparco-imagery\"}]},icon:\"\\ud83d\\udef0\\ufe0f\"}},Fe=function(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:null,n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:null;const u=null!==t?t:j,h=null!==n?n:U,d=S[e],m=s(s({},S),{},{[e]:!d});if(P(m),r.current&&r.current.isStyleLoaded()){const t=l[e],n=\"forest-cover-\".concat(e),m=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){if(S[e])try{r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getSource(m)&&r.current.removeSource(m),he===e&&de(null)}catch(g){console.error(\"Error removing raster layer: \".concat(g))}else try{const i=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(m)||r.current.addSource(m,{type:\"raster\",tiles:[i],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||(r.current.addLayer({id:n,type:\"raster\",source:m,paint:{\"raster-opacity\":t.opacity||.75}}),de(e))}catch(g){P(s(s({},S),{},{[e]:!1})),console.error(\"Raster layer error: \".concat(g))}return}if(d)t"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "forest-cover-",
+          "context": "ks.suparco.gov.pk/v1/base/satellite_with_labels/{z}/{x}/{y}.png\"],tileSize:256,maxzoom:18}},layers:[{id:\"suparco-imagery\",type:\"raster\",source:\"suparco-imagery\"}]},icon:\"\\ud83d\\udef0\\ufe0f\"}},Fe=function(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:null,n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:null;const u=null!==t?t:j,h=null!==n?n:U,d=S[e],m=s(s({},S),{},{[e]:!d});if(P(m),r.current&&r.current.isStyleLoaded()){const t=l[e],n=\"forest-cover-\".concat(e),m=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){if(S[e])try{r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getSource(m)&&r.current.removeSource(m),he===e&&de(null)}catch(g){console.error(\"Error removing raster layer: \".concat(g))}else try{const i=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(m)||r.current.addSource(m,{type:\"raster\",tiles:[i],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||(r.current.addLayer({id:n,type:\"raster\",source:m,paint:{\"raster-opacity\":t.opacity||.75}}),de(e))}catch(g){P(s(s({},S),{},{[e]:!1})),console.error(\"Raster layer error: \".concat(g))}return}if(d)try{const t=\"\".concat(n,\"-outline\");"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "forest-cover-",
+          "context": ".type);if(o){const e=t=>{Array.isArray(t[0])?t.forEach(e):a.extend(t)};e(o.geometry.coordinates),r.current.fitBounds(a,{padding:50})}}}).catch(e=>{console.error(\"Error fetching district boundary:\",e)})}else r.current&&(r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getLayer(t)&&r.current.removeLayer(t),r.current.getSource(i)&&r.current.removeSource(i))},Be=(e,t)=>{const n=s({},pe);if(n[e]===t?n[e]=null:n[e]=t,fe(n),null!==n[e]){if(r.current&&r.current.isStyleLoaded()){const n=l[e],u=\"forest-cover-\".concat(e),h=\"source-forest-cover-\".concat(e);r.current.getLayer(u)&&r.current.removeLayer(u),r.current.getSource(h)&&r.current.removeSource(h);let d=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");d+=\"?daynight=\".concat(t,\"&t=\").concat(Date.now()),r.current.addSource(h,{type:\"vector\",tiles:[d],minzoom:0,maxzoom:14});const p=b[e],f=[\"step\",[\"to-number\",[\"get\",p.column]],p.colors[0]];for(let e=1;e<p.colors.length;e++)f.push(p.breaks[e]),f.push(p.colors[e]);const m={id:u,type:\"circle\",source:h,\"source-layer\":n.name,paint:{\"circle-color\":f,\"circle-radius\":6,\"circle-opacity\":.85,\"circle-stroke-width\":1,\"circle-stroke-color\":\"#fff\"}};let g=null;if(j&&\"national\"!==j){con"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "forest-cover-",
+          "context": "ray(t[0])?t.forEach(e):a.extend(t)};e(o.geometry.coordinates),r.current.fitBounds(a,{padding:50})}}}).catch(e=>{console.error(\"Error fetching district boundary:\",e)})}else r.current&&(r.current.getLayer(n)&&r.current.removeLayer(n),r.current.getLayer(t)&&r.current.removeLayer(t),r.current.getSource(i)&&r.current.removeSource(i))},Be=(e,t)=>{const n=s({},pe);if(n[e]===t?n[e]=null:n[e]=t,fe(n),null!==n[e]){if(r.current&&r.current.isStyleLoaded()){const n=l[e],u=\"forest-cover-\".concat(e),h=\"source-forest-cover-\".concat(e);r.current.getLayer(u)&&r.current.removeLayer(u),r.current.getSource(h)&&r.current.removeSource(h);let d=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");d+=\"?daynight=\".concat(t,\"&t=\").concat(Date.now()),r.current.addSource(h,{type:\"vector\",tiles:[d],minzoom:0,maxzoom:14});const p=b[e],f=[\"step\",[\"to-number\",[\"get\",p.column]],p.colors[0]];for(let e=1;e<p.colors.length;e++)f.push(p.breaks[e]),f.push(p.colors[e]);const m={id:u,type:\"circle\",source:h,\"source-layer\":n.name,paint:{\"circle-color\":f,\"circle-radius\":6,\"circle-opacity\":.85,\"circle-stroke-width\":1,\"circle-stroke-color\":\"#fff\"}};let g=null;if(j&&\"national\"!==j){const e=[[\"==\",[\"get\",\"province\"],K(j)"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "api/stats/",
+          "context": "afforestationArea:null,stableForestArea:null,changeData:[],speciesData:[]}),[l,c]=(0,e.useState)(!0),[u,p]=(0,e.useState)(null),[m,g]=(0,e.useState)(!1),[_,y]=(0,e.useState)(\"overview\"),[v,x]=(0,e.useState)(null),[b,w]=(0,e.useState)(!1),[T,S]=(0,e.useState)(\"cover_2025\"),P=window.location.origin+\"/geoforestry\";(0,e.useEffect)(()=>{(async()=>{c(!0),p(null),g(!1);try{let e=\"\";r&&(e=\"province=\".concat(encodeURIComponent(r)),i&&(e+=\"&district=\".concat(encodeURIComponent(i))));const t=\"\".concat(P,\"/api/stats/forest-coverage?\").concat(e),n=new AbortController,a=setTimeout(()=>n.abort(),8e3),s=await fetch(t,{signal:n.signal});if(clearTimeout(a),!s.ok)throw new Error(\"HTTP error! status: \".concat(s.status));const l=await s.json();o({forestCoverage2019:l.coverage_2019,forestCoverage2025:l.coverage_2025,deforestationArea:l.deforestation_area,afforestationArea:l.afforestation_area,stableForestArea:l.stable_forest_area,changeData:[{label:\"Stable\",value:l.stable_forest_area||0},{label:\"Loss\",value:l.deforestation_area||0},{label:\"Gain\",value:l.afforestation_area||0}],speciesData:(l.species_distribution||[]).map(e=>({label:e.type,value:e.hectares}))})}catch(e){console.error(\"Analytics Fetch Err"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "api/stats/",
+          "context": "ionArea:n,afforestationArea:r,stableForestArea:i,changeData:[{label:\"Stable\",value:i},{label:\"Loss\",value:n},{label:\"Gain\",value:r}],speciesData:[{label:\"Moist Temperate\",value:45e4*t},{label:\"Dry Temperate\",value:32e4*t},{label:\"Sub Alpine\",value:15e4*t}]}}(r,i))}finally{c(!1)}})()},[r,i]),(0,e.useEffect)(()=>{if(\"quickStats\"!==_)return;(async()=>{w(!0);try{let e=\"metric=\".concat(T,\"&limit=10\");r&&\"national\"!==r&&(e+=\"&province=\".concat(encodeURIComponent(r)));const t=await fetch(\"\".concat(P,\"/api/stats/top-districts?\").concat(e));if(t.ok){const e=await t.json();x(e)}}catch(e){console.error(\"Quick stats fetch error:\",e)}finally{w(!1)}})()},[_,T,r]);const E=e=>null===e||void 0===e||isNaN(e)?\"0\":e>=1e6?(e/1e6).toFixed(2)+\"M\":e>=1e3?(e/1e3).toFixed(1)+\"K\":e.toFixed(0),C=[{id:\"fc-2025\",title:\"Forest Cover (2025)\",value:E(a.forestCoverage2025),unit:\"ha\",icon:\"\\ud83c\\udf32\",color:\"green\",loading:l},{id:\"fc-2019\",title:\"Forest Cover (2019)\",value:E(a.forestCoverage2019),unit:\"ha\",icon:\"\\ud83d\\udcc5\",color:\"cyan\",loading:l},{id:\"stable\",title:\"Stable Forest\",value:E(a.stableForestArea),unit:\"ha\",icon:\"\\ud83d\\udee1\\ufe0f\",color:\"purple\",loading:l},{id:\"loss\",title:\"Deforestation/Degradatio"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "GetFeature",
-          "context": "st n=e.name,r=e.getValue(t);null!==r&&(i[n]=r)}t++,yield{id:n,geometry:r,properties:i}}}get numFeatures(){return this.geometryVector.numGeometries}get extent(){return this._extent}getFeatures(){const e=[],t=this.geometryVector.getGeometries();for(let n=0;n<this.numFeatures;n++){let r;this.idVector&&(r=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(n)):this.idVector.getValue(n));const i={coordina"
+          "context": "e=this.geometryVector[Symbol.iterator]();let t=0;for(;t<this.numFeatures;){let n;this.idVector&&(n=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(t)):this.idVector.getValue(t));const r=null===e||void 0===e?void 0:e.next().value,i={};for(const e of this.propertyVectors){if(!e)continue;const n=e.name,r=e.getValue(t);null!==r&&(i[n]=r)}t++,yield{id:n,geometry:r,properties:i}}}get numFeatures(){return this.geometryVector.numGeometries}get extent(){return this._extent}getFeatures(){const e=[],t=this.geometryVector.getGeometries();for(let n=0;n<this.numFeatures;n++){let r;this.idVector&&(r=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(n)):this.idVector.getValue(n));const i={coordinates:t[n],type:this.geometryVector.geometryType(n)},a={};for(const e of this.propertyVectors){if(!e)continue;const t=e.name,r=e.getValue(n);null!==r&&(a[t]=r)}e.push({id:r,geometry:i,properties:a})}return e}containsMaxSaveIntegerValues(e){return e instanceof Wh||e instanceof Kh&&e instanceof Yh||e instanceof Hh}}class Qh{constructor(e){r(this,\"value\",void 0),this.value=e}get(){return this.value}set(e){this.value=e}increment(){return this.value++}a"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "GetFeature",
-          "context": "e of t)r.push(new n(e.x,e.y));e.push(r)}return e}}class Pp{constructor(e){this.features=[],this.featureTable=e,this.name=e.name,this.extent=e.extent,this.version=2,this.features=e.getFeatures(),this.length=this.features.length}feature(e){return new Sp(this.features[e],this.extent)}}class Ep{constructor(e){this.layers={};const t=function(e,t){let n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];const r=new Qh(0),i=["
+          "context": "d.MULTIPOINT:this.type=1;break;case od.LINESTRING:case od.MULTILINESTRING:this.type=2;break;case od.POLYGON:case od.MULTIPOLYGON:this.type=3;break;default:this.type=0}this.extent=t,this.id=Number(this._featureData.id)}loadGeometry(){const e=[];for(const t of this._featureData.geometry.coordinates){const r=[];for(const e of t)r.push(new n(e.x,e.y));e.push(r)}return e}}class Pp{constructor(e){this.features=[],this.featureTable=e,this.name=e.name,this.extent=e.extent,this.version=2,this.features=e.getFeatures(),this.length=this.features.length}feature(e){return new Sp(this.features[e],this.extent)}}class Ep{constructor(e){this.layers={};const t=function(e,t){let n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];const r=new Qh(0),i=[];for(;r.get()<e.length;){const t=cd(e,r,1)[0]>>>0,a=r.get()+t;if(a>e.length)throw new Error(\"Block overruns tile: \".concat(a,\" > \").concat(e.length));if(1!=cd(e,r,1)[0]>>>0){r.set(a);continue}const o=wp(e,r),s=o[1],l=o[0].featureTables[0];let c=null,u=null;const h=[];let d=0;for(const i of l.columns){const t=i.name;if(\"id\"===t){let a=null;if(i.nullable){const t=wd(e,r),n=r.get(),i=sp(e,t.numValues,r);r.set(n+t.byteLength),a=new Td(i,t.numValues)"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "GetFeature",
-          "context": "(e,t){const n=e.tileID,r=t.tileID;return n.overscaledZ-r.overscaledZ||n.canonical.y-r.canonical.y||n.wrap-r.wrap||n.canonical.x-r.canonical.x}function Z(e,t){const n=e.feature,r=t.getFeatureState(n.layer[\"source-layer\"],n.id);n.source=n.layer.source,n.layer[\"source-layer\"]&&(n.sourceLayer=n.layer[\"source-layer\"]),n.state=r}function W(e,n,r){return t._(this,void 0,void 0,function*(){let i=e;if(e.url?i=(yield t.j(n.transformRequ"
+          "context": ",t){for(const n in e)for(const r of e[n])Z(r,t);return e}(function(e){const t={},n={};for(const r of e){const e=r.queryResults,i=r.wrappedTileID,a=n[i]=n[i]||{};for(const n in e){const r=e[n],i=a[n]=a[n]||{},o=t[n]=t[n]||[];for(const e of r)i[e.featureIndex]||(i[e.featureIndex]=!0,o.push(e))}}return t}(h),e)}function q(e,t){const n=e.tileID,r=t.tileID;return n.overscaledZ-r.overscaledZ||n.canonical.y-r.canonical.y||n.wrap-r.wrap||n.canonical.x-r.canonical.x}function Z(e,t){const n=e.feature,r=t.getFeatureState(n.layer[\"source-layer\"],n.id);n.source=n.layer.source,n.layer[\"source-layer\"]&&(n.sourceLayer=n.layer[\"source-layer\"]),n.state=r}function W(e,n,r){return t._(this,void 0,void 0,function*(){let i=e;if(e.url?i=(yield t.j(n.transformRequest(e.url,\"Source\"),r)).data:yield s.frameAsync(r),!i)return null;const a=t.U(t.e(i,e),[\"tiles\",\"minzoom\",\"maxzoom\",\"attribution\",\"bounds\",\"scheme\",\"tileSize\",\"encoding\"]);return\"vector_layers\"in i&&i.vector_layers&&(a.vectorLayerIds=i.vector_layers.map(e=>e.id)),a})}class H{constructor(e,t){e&&(t?this.setSouthWest(e).setNorthEast(t):Array.isArray(e)&&(4===e.length?this.setSouthWest([e[0],e[1]]).setNorthEast([e[2],e[3]]):this.setSouthWest(e[0]).s"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "GetFeature",
-          "context": "terFadeDuration(e){this._rasterFadeDuration=e}setFeatureState(e,n,r){this._state.updateState(e=e||t.aa,n,r)}removeFeatureState(e,n,r){this._state.removeFeatureState(e=e||t.aa,n,r)}getFeatureState(e,n){return this._state.getState(e=e||t.aa,n)}setDependencies(e,t,n){const r=this._inViewTiles.getTileById(e);r&&r.setDependencies(t,n)}reloadTilesForDependencies(e,t){for(const n of this._inViewTiles.getAllIds())this._inViewTiles.get"
+          "context": "leById(e).tileID);return this.transform&&this.transform.populateCache(t),t}hasTransition(){return!!this._source.hasTransition()||!(!Me(this._source.type)||!function(e,t){if(t<=0)return!1;const n=c();for(const r of e.getAllTiles())if(r.fadeEndTime>=n)return!0;return!1}(this._inViewTiles,this._rasterFadeDuration))}setRasterFadeDuration(e){this._rasterFadeDuration=e}setFeatureState(e,n,r){this._state.updateState(e=e||t.aa,n,r)}removeFeatureState(e,n,r){this._state.removeFeatureState(e=e||t.aa,n,r)}getFeatureState(e,n){return this._state.getState(e=e||t.aa,n)}setDependencies(e,t,n){const r=this._inViewTiles.getTileById(e);r&&r.setDependencies(t,n)}reloadTilesForDependencies(e,t){for(const n of this._inViewTiles.getAllIds())this._inViewTiles.getTileById(n).hasDependency(e,t)&&this._reloadTile(n,\"reloading\");this._outOfViewCache.filter(n=>!n.hasDependency(e,t))}areTilesLoaded(){for(const e of this._inViewTiles.getAllTiles())if(\"loaded\"!==e.state&&\"errored\"!==e.state)return!1;return!0}}Fe.maxUnderzooming=10,Fe.maxOverzooming=3;class Re{constructor(e,t){this.reset(e,t)}reset(e,t){this.points=e||[],this._distances=[0];for(let n=1;n<this.points.length;n++)this._distances[n]=this._distances[n"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "GetFeature",
-          "context": "ired to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatu"
+          "context": "i=this.tileManagers[r];if(void 0===i)return void this.fire(new t.k(new Error(\"The source '\".concat(r,\"' does not exist in the map's style.\"))));const a=i.getSource().type,o=\"vector\"===a?e.sourceLayer:void 0;\"vector\"!==a||o?n&&\"string\"!=typeof e.id&&\"number\"!=typeof e.id?this.fire(new t.k(new Error(\"A feature id is required to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t.e({duration:300,delay:0},this.stylesheet&&this.stylesheet.transition)}serialize(){if(!this._loaded)return;const e=t.bZ(this.tileManagers,e=>e.serialize()),n=this._serializeByIds(this._order,!0),r=this.map.ge"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
           "route": "GetFeature",
-          "context": "urceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t"
-        },
-        {
-          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
-          "route": "GetFeature",
-          "context": "urn this.style.getSky()}setFeatureState(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._contai"
-        },
-        {
-          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
-          "route": "GetFeature",
-          "context": "te(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._container.clientWidth||400,t=this._containe"
+          "context": " e.id&&\"number\"!=typeof e.id?this.fire(new t.k(new Error(\"A feature id is required to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t.e({duration:300,delay:0},this.stylesheet&&this.stylesheet.transition)}serialize(){if(!this._loaded)return;const e=t.bZ(this.tileManagers,e=>e.serialize()),n=this._serializeByIds(this._order,!0),r=this.map.getTerrain()||void 0,i=this.stylesheet;return t.b_({version:i.version,name:i.name,metadata:i.metadata,light:i.light,sky:i.sky,center:i.center,zoom:i.zoom,bearing:i.bearing,pitch:i.pitch,sprite:i.sprite,glyphs:i.glyphs,transition:i.transition,pr"
         }
       ],
       "outbound_link_count": 0
@@ -169,72 +229,92 @@
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "/api/v1/waterways/tiles/",
-          "context": "(Vn).forEach(e=>{let[t,r]=e;if(r){const e=\"builtup-source-\".concat(t),r=\"builtup-layer-\".concat(t);n.current.getSource(e)||n.current.addSource(e,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[t]||{};n.current.getLayer(r)||(\"fill\"===i.type?(n.current.addLayer({id:r,type:\"fill\",source:e,\"source-layer\":t,paint:{\"fill-color\":i.color||\"#ef4444\",\"fill-opacity\":(Gn[t]||8"
+          "context": "at(t)]?\"visible\":\"none\"},paint:{\"raster-opacity\":1,\"raster-resampling\":\"nearest\",\"raster-saturation\":0,\"raster-contrast\":.1}})})})},zr=e=>{n.current&&(n.current.setStyle(Z[e].style),ce(e),he(!1),n.current.once(\"styledata\",()=>{Tr(),Er(),Cr(),Ir(),kr(),Pr(),Mr(),Ar(),n.current&&n.current.isStyleLoaded()&&(Object.entries(Vn).forEach(e=>{let[t,r]=e;if(r){const e=\"builtup-source-\".concat(t),r=\"builtup-layer-\".concat(t);n.current.getSource(e)||n.current.addSource(e,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[t]||{};n.current.getLayer(r)||(\"fill\"===i.type?(n.current.addLayer({id:r,type:\"fill\",source:e,\"source-layer\":t,paint:{\"fill-color\":i.color||\"#ef4444\",\"fill-opacity\":(Gn[t]||80)/100*(i.opacity||.6),\"fill-outline-color\":i.outline||\"#b91c1c\"}}),i.outlineWidth&&n.current.addLayer({id:\"\".concat(r,\"-border\"),type:\"line\",source:e,\"source-layer\":t,paint:{\"line-color\":i.outline||\"#b91c1c\",\"line-width\":i.outlineWidth,\"line-opacity\":(Gn[t]||80)/100}})):\"line\"===i.type&&n.current.addLayer({id:r,type:\"line\",source:e,\"source-layer\":t,paint:{\"line-color\":i.color||\"#3b82f6\",\"line-width\":i.width||2,\"line-opacity\":(Gn[t]"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "/api/v1/waterways/tiles/",
-          "context": ".forEach(e=>{let[t,r]=e;if(r){const e=\"auxiliary-source-\".concat(t),r=\"auxiliary-layer-\".concat(t);n.current.getSource(e)||n.current.addSource(e,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[t]||{};n.current.getLayer(r)||(\"line\"===i.type?n.current.addLayer({id:r,type:\"line\",source:e,\"source-layer\":t,paint:{\"line-color\":i.color||\"#888\",\"line-width\":i.width||2,\"lin"
+          "context": "ce-layer\":t,paint:{\"line-color\":i.color||\"#3b82f6\",\"line-width\":i.width||2,\"line-opacity\":(Gn[t]||70)/100*(i.opacity||.7)}})),n.current.setLayoutProperty(r,\"visibility\",\"visible\"),n.current.getLayer(\"\".concat(r,\"-border\"))&&n.current.setLayoutProperty(\"\".concat(r,\"-border\"),\"visibility\",\"visible\")}}),Object.entries(Jn).forEach(e=>{let[t,r]=e;if(r){const e=\"auxiliary-source-\".concat(t),r=\"auxiliary-layer-\".concat(t);n.current.getSource(e)||n.current.addSource(e,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[t]||{};n.current.getLayer(r)||(\"line\"===i.type?n.current.addLayer({id:r,type:\"line\",source:e,\"source-layer\":t,paint:{\"line-color\":i.color||\"#888\",\"line-width\":i.width||2,\"line-opacity\":(tr[t]||90)/100*(i.opacity||.9)}}):\"fill\"===i.type&&n.current.addLayer({id:r,type:\"fill\",source:e,\"source-layer\":t,paint:{\"fill-color\":i.color||\"#888\",\"fill-opacity\":(tr[t]||80)/100*(i.opacity||.6)}})),n.current.setLayoutProperty(r,\"visibility\",\"visible\")}}),Object.entries(Hn).forEach(e=>{let[t,r]=e;if(r){const e=\"flood_\".concat(t),r=\"flood-source-\".concat(t),i=\"flood-layer-\".concat(t);n.current.getSource(r)||n.current.ad"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "/api/v1/waterways/tiles/",
-          "context": "let[t,r]=e;if(r){const e=\"flood_\".concat(t),r=\"flood-source-\".concat(t),i=\"flood-layer-\".concat(t);n.current.getSource(r)||n.current.addSource(r,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const a=b[e]||{};n.current.getLayer(i)||n.current.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":e,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[t]||45)/100*(a.opacity|"
+          "context": "th\":i.width||2,\"line-opacity\":(tr[t]||90)/100*(i.opacity||.9)}}):\"fill\"===i.type&&n.current.addLayer({id:r,type:\"fill\",source:e,\"source-layer\":t,paint:{\"fill-color\":i.color||\"#888\",\"fill-opacity\":(tr[t]||80)/100*(i.opacity||.6)}})),n.current.setLayoutProperty(r,\"visibility\",\"visible\")}}),Object.entries(Hn).forEach(e=>{let[t,r]=e;if(r){const e=\"flood_\".concat(t),r=\"flood-source-\".concat(t),i=\"flood-layer-\".concat(t);n.current.getSource(r)||n.current.addSource(r,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const a=b[e]||{};n.current.getLayer(i)||n.current.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":e,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[t]||45)/100*(a.opacity||.45),\"fill-outline-color\":a.outline||\"#2563eb\"}}),n.current.setLayoutProperty(i,\"visibility\",\"visible\")}}))}))},Dr=e=>{if(!n.current||!n.current.isStyleLoaded())return;const t=\"builtup-source-\".concat(e),r=\"builtup-layer-\".concat(e),i=!Vn[e];if(Un(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "/api/v1/waterways/tiles/",
-          "context": "uiltup-source-\".concat(e),r=\"builtup-layer-\".concat(e),i=!Vn[e];if(Un(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[e]||{};n.current.getLayer(r)||(\"fill\"===i.type?(n.current.addLayer({id:r,type:\"fill\",source:t,\"source-layer\":e,paint:{\"fill-color\":i.color||\"#ef4444\",\"fill-opacity\":(Gn[e]||8"
+          "context": "urrent.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":e,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[t]||45)/100*(a.opacity||.45),\"fill-outline-color\":a.outline||\"#2563eb\"}}),n.current.setLayoutProperty(i,\"visibility\",\"visible\")}}))}))},Dr=e=>{if(!n.current||!n.current.isStyleLoaded())return;const t=\"builtup-source-\".concat(e),r=\"builtup-layer-\".concat(e),i=!Vn[e];if(Un(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[e]||{};n.current.getLayer(r)||(\"fill\"===i.type?(n.current.addLayer({id:r,type:\"fill\",source:t,\"source-layer\":e,paint:{\"fill-color\":i.color||\"#ef4444\",\"fill-opacity\":(Gn[e]||80)/100*(i.opacity||.6),\"fill-outline-color\":i.outline||\"#b91c1c\"}}),i.outlineWidth&&n.current.addLayer({id:\"\".concat(r,\"-border\"),type:\"line\",source:t,\"source-layer\":e,paint:{\"line-color\":i.outline||\"#b91c1c\",\"line-width\":i.outlineWidth,\"line-opacity\":(Gn[e]||80)/100}})):\"line\"===i.type&&n.current.addLayer({id:r,type:\"line\",source:t,\"source-layer\":e,paint:{\"line-color\":i.color||\"#3b82f6\",\"line-width\":i.width||2,\"line-opacity\":(Gn[e]"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "/api/v1/waterways/tiles/",
-          "context": "r=\"flood-source-\".concat(e),i=\"flood-layer-\".concat(e),a=!Hn[e];if(Xn(t=>s(s({},t),{},{[e]:a})),a){n.current.getSource(r)||n.current.addSource(r,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const a=b[t]||{};n.current.getLayer(i)||n.current.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":t,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[e]||45)/100*(a.opacity|"
+          "context": "ded\":\"\"),children:\"\\u25bc\"})]}),fe.historicalFloods&&(0,h.jsx)(\"div\",{className:\"section-content\",children:(0,h.jsx)(\"div\",{className:\"layer-list\",children:x.map(e=>(0,h.jsx)(W,{itemKey:e,label:\"Flood \".concat(e),active:Hn[e],onToggle:()=>(e=>{if(!n.current||!n.current.isStyleLoaded())return;const t=\"flood_\".concat(e),r=\"flood-source-\".concat(e),i=\"flood-layer-\".concat(e),a=!Hn[e];if(Xn(t=>s(s({},t),{},{[e]:a})),a){n.current.getSource(r)||n.current.addSource(r,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const a=b[t]||{};n.current.getLayer(i)||n.current.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":t,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[e]||45)/100*(a.opacity||.45),\"fill-outline-color\":a.outline||\"#2563eb\"}}),n.current.setLayoutProperty(i,\"visibility\",\"visible\")}else n.current.getLayer(i)&&n.current.setLayoutProperty(i,\"visibility\",\"none\")})(e),onZoom:()=>Lr(e),opacity:Yn[e],onOpacityChange:Nr,showOpacityControl:Qn,setShowOpacityControl:$n,onSymbology:e=>se({type:\"flood\",year:e})},e))})})]}),(0,h.jsxs)(\"div\",{className:\"sidebar-section\",children:[(0,h.jsxs)(\"button\",{className:\"section-h"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "/api/v1/waterways/tiles/",
-          "context": "iary-source-\".concat(e),r=\"auxiliary-layer-\".concat(e),i=!Jn[e];if(er(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[e]||{};n.current.getLayer(r)||(\"line\"===i.type?n.current.addLayer({id:r,type:\"line\",source:t,\"source-layer\":e,paint:{\"line-color\":i.color||\"#888\",\"line-width\":i.width||2,\"lin"
+          "context": "iliary?\"expanded\":\"\"),children:\"\\u25bc\"})]}),fe.auxiliary&&(0,h.jsx)(\"div\",{className:\"section-content\",children:(0,h.jsx)(\"div\",{className:\"layer-list\",children:(0,h.jsx)(W,{itemKey:\"embankments\",label:\"Embankments\",active:Jn.embankments,onToggle:()=>(e=>{if(!n.current||!n.current.isStyleLoaded())return;const t=\"auxiliary-source-\".concat(e),r=\"auxiliary-layer-\".concat(e),i=!Jn[e];if(er(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[e]||{};n.current.getLayer(r)||(\"line\"===i.type?n.current.addLayer({id:r,type:\"line\",source:t,\"source-layer\":e,paint:{\"line-color\":i.color||\"#888\",\"line-width\":i.width||2,\"line-opacity\":(tr[e]||90)/100*(i.opacity||.9)}}):\"fill\"===i.type&&n.current.addLayer({id:r,type:\"fill\",source:t,\"source-layer\":e,paint:{\"fill-color\":i.color||\"#888\",\"fill-opacity\":(tr[e]||80)/100*(i.opacity||.6)}})),n.current.setLayoutProperty(r,\"visibility\",\"visible\")}else n.current.getLayer(r)&&n.current.setLayoutProperty(r,\"visibility\",\"none\")})(\"embankments\"),onZoom:()=>Lr(\"embankments\"),opacity:tr.embankments,onOpacityChange:(e,t)"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "flood_",
+          "context": ")):null},p=Array.from({length:36},(e,t)=>1990+t),f=[1990,1995,2e3,2005,2010,2015,2020,2025],m=[\"Swat_Aug_2022\",\"Swat_May_2022\",\"Swat_Aug_2010\"],g=[1990,2025],y=[\"Guddu\",\"Indus\",\"Larkana\"],_=\"1985-2015\",v=[\"Hyderabad_Sep_2025\",\"Hyderabad_Apr_2005\"],x=[2010,2014,2015,2022,2025],b={exposed_settlement:{type:\"fill\",color:\"#ef4444\",opacity:.6,outline:\"#b91c1c\",outlineWidth:2},exposed_roads:{type:\"line\",color:\"#3b82f6\",width:3.5,opacity:.85},embankments:{type:\"line\",color:\"#f97316\",width:3,opacity:.9},flood_2010:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2014:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2015:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2022:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2025:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"}},w={Guddu:[69.847642276,28.496688073,70.069384105,28.632378616],Indus:[67.968214439,27.070817069,68.348337086,27.303425632],Larkana:[68.182033432,27.501877985,68.403775261,27.637568528]},S={1990:\"ravi_1990.tif\",1995:\"ravi_1995.tif\",2e3:\"ravi_2000.tif\",2005:\"ravi_2005.tif\",2010:\"ravi_2010.tif\",2015:\"ravi_2015.tif\","
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "flood_",
+          "context": "015,2020,2025],m=[\"Swat_Aug_2022\",\"Swat_May_2022\",\"Swat_Aug_2010\"],g=[1990,2025],y=[\"Guddu\",\"Indus\",\"Larkana\"],_=\"1985-2015\",v=[\"Hyderabad_Sep_2025\",\"Hyderabad_Apr_2005\"],x=[2010,2014,2015,2022,2025],b={exposed_settlement:{type:\"fill\",color:\"#ef4444\",opacity:.6,outline:\"#b91c1c\",outlineWidth:2},exposed_roads:{type:\"line\",color:\"#3b82f6\",width:3.5,opacity:.85},embankments:{type:\"line\",color:\"#f97316\",width:3,opacity:.9},flood_2010:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2014:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2015:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2022:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2025:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"}},w={Guddu:[69.847642276,28.496688073,70.069384105,28.632378616],Indus:[67.968214439,27.070817069,68.348337086,27.303425632],Larkana:[68.182033432,27.501877985,68.403775261,27.637568528]},S={1990:\"ravi_1990.tif\",1995:\"ravi_1995.tif\",2e3:\"ravi_2000.tif\",2005:\"ravi_2005.tif\",2010:\"ravi_2010.tif\",2015:\"ravi_2015.tif\",2020:\"ravi_2020.tif\",2025:\"ravi_2025.tif\"},T={Swat_Aug_2022:\"Swat_Aug_2022.ti"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "flood_",
+          "context": "25],y=[\"Guddu\",\"Indus\",\"Larkana\"],_=\"1985-2015\",v=[\"Hyderabad_Sep_2025\",\"Hyderabad_Apr_2005\"],x=[2010,2014,2015,2022,2025],b={exposed_settlement:{type:\"fill\",color:\"#ef4444\",opacity:.6,outline:\"#b91c1c\",outlineWidth:2},exposed_roads:{type:\"line\",color:\"#3b82f6\",width:3.5,opacity:.85},embankments:{type:\"line\",color:\"#f97316\",width:3,opacity:.9},flood_2010:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2014:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2015:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2022:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2025:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"}},w={Guddu:[69.847642276,28.496688073,70.069384105,28.632378616],Indus:[67.968214439,27.070817069,68.348337086,27.303425632],Larkana:[68.182033432,27.501877985,68.403775261,27.637568528]},S={1990:\"ravi_1990.tif\",1995:\"ravi_1995.tif\",2e3:\"ravi_2000.tif\",2005:\"ravi_2005.tif\",2010:\"ravi_2010.tif\",2015:\"ravi_2015.tif\",2020:\"ravi_2020.tif\",2025:\"ravi_2025.tif\"},T={Swat_Aug_2022:\"Swat_Aug_2022.tif\",Swat_May_2022:\"Swat_May_2022.tif\",Swat_Aug_2010:\"Swat_Aug_2010.tif\"},P={Sw"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "flood_",
+          "context": "rabad_Apr_2005\"],x=[2010,2014,2015,2022,2025],b={exposed_settlement:{type:\"fill\",color:\"#ef4444\",opacity:.6,outline:\"#b91c1c\",outlineWidth:2},exposed_roads:{type:\"line\",color:\"#3b82f6\",width:3.5,opacity:.85},embankments:{type:\"line\",color:\"#f97316\",width:3,opacity:.9},flood_2010:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2014:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2015:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2022:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2025:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"}},w={Guddu:[69.847642276,28.496688073,70.069384105,28.632378616],Indus:[67.968214439,27.070817069,68.348337086,27.303425632],Larkana:[68.182033432,27.501877985,68.403775261,27.637568528]},S={1990:\"ravi_1990.tif\",1995:\"ravi_1995.tif\",2e3:\"ravi_2000.tif\",2005:\"ravi_2005.tif\",2010:\"ravi_2010.tif\",2015:\"ravi_2015.tif\",2020:\"ravi_2020.tif\",2025:\"ravi_2025.tif\"},T={Swat_Aug_2022:\"Swat_Aug_2022.tif\",Swat_May_2022:\"Swat_May_2022.tif\",Swat_Aug_2010:\"Swat_Aug_2010.tif\"},P={Swat_Aug_2022:\"bidx=1&bidx=2&bidx=3&rescale=0,4000\",Swat_May_2022:\"bidx=1&bidx="
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "flood_",
+          "context": "ll\",color:\"#ef4444\",opacity:.6,outline:\"#b91c1c\",outlineWidth:2},exposed_roads:{type:\"line\",color:\"#3b82f6\",width:3.5,opacity:.85},embankments:{type:\"line\",color:\"#f97316\",width:3,opacity:.9},flood_2010:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2014:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2015:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2022:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"},flood_2025:{type:\"fill\",color:\"#0021f6ff\",opacity:.95,outline:\"transparent\"}},w={Guddu:[69.847642276,28.496688073,70.069384105,28.632378616],Indus:[67.968214439,27.070817069,68.348337086,27.303425632],Larkana:[68.182033432,27.501877985,68.403775261,27.637568528]},S={1990:\"ravi_1990.tif\",1995:\"ravi_1995.tif\",2e3:\"ravi_2000.tif\",2005:\"ravi_2005.tif\",2010:\"ravi_2010.tif\",2015:\"ravi_2015.tif\",2020:\"ravi_2020.tif\",2025:\"ravi_2025.tif\"},T={Swat_Aug_2022:\"Swat_Aug_2022.tif\",Swat_May_2022:\"Swat_May_2022.tif\",Swat_Aug_2010:\"Swat_Aug_2010.tif\"},P={Swat_Aug_2022:\"bidx=1&bidx=2&bidx=3&rescale=0,4000\",Swat_May_2022:\"bidx=1&bidx=2&bidx=3&rescale=0,255\",Swat_Aug_2010:\"bidx=1&bidx=2&bidx=3&rescale=0,255\"},E"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "flood_",
+          "context": "xn]=(0,e.useState)({}),[bn,wn]=(0,e.useState)({[_]:100}),[Sn,Tn]=(0,e.useState)(null),[Pn,En]=(0,e.useState)({}),[Cn,Mn]=(0,e.useState)({}),[In,kn]=(0,e.useState)(null),[An,zn]=(0,e.useState)(!1),[Dn,Ln]=(0,e.useState)(\"Guddu\"),[Rn,Fn]=(0,e.useState)(1990),[On,Bn]=(0,e.useState)(2025),[Nn,jn]=(0,e.useState)(!1),[Vn,Un]=(0,e.useState)({}),[Gn,qn]=(0,e.useState)({exposed_settlement:80,exposed_roads:70,embankments:90}),[Zn,Wn]=(0,e.useState)(null),[Hn,Xn]=(0,e.useState)({}),[Yn,Kn]=(0,e.useState)({flood_2010:100,flood_2014:100,flood_2015:100,flood_2022:100,flood_2025:100}),[Qn,$n]=(0,e.useState)(null),[Jn,er]=(0,e.useState)({}),[tr,nr]=(0,e.useState)({}),[rr,ir]=(0,e.useState)(null);(0,e.useEffect)(()=>{(async()=>{if(\"suparcoImagery\"!==le)return;await new Promise(e=>{const t=new Image;let n=!1;const r=window.setTimeout(()=>{n=!0,i(),e(!1)},1500),i=()=>{window.clearTimeout(r),t.onload=null,t.onerror=null};t.crossOrigin=\"anonymous\",t.onload=()=>{n||(i(),e(!0))},t.onerror=()=>{n||(i(),e(!1))},t.src=\"https://api-aks.suparco.gov.pk/v1/base/satellite_with_labels/9/353/213.png\"})||(console.warn(\"Suparco basemap is not accessible, switching to Google Hybrid\"),n.current?zr(\"googleHybrid\"):ce(\""
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "GetFeature",
-          "context": "st n=e.name,r=e.getValue(t);null!==r&&(i[n]=r)}t++,yield{id:n,geometry:r,properties:i}}}get numFeatures(){return this.geometryVector.numGeometries}get extent(){return this._extent}getFeatures(){const e=[],t=this.geometryVector.getGeometries();for(let n=0;n<this.numFeatures;n++){let r;this.idVector&&(r=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(n)):this.idVector.getValue(n));const i={coordina"
+          "context": "e=this.geometryVector[Symbol.iterator]();let t=0;for(;t<this.numFeatures;){let n;this.idVector&&(n=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(t)):this.idVector.getValue(t));const r=null===e||void 0===e?void 0:e.next().value,i={};for(const e of this.propertyVectors){if(!e)continue;const n=e.name,r=e.getValue(t);null!==r&&(i[n]=r)}t++,yield{id:n,geometry:r,properties:i}}}get numFeatures(){return this.geometryVector.numGeometries}get extent(){return this._extent}getFeatures(){const e=[],t=this.geometryVector.getGeometries();for(let n=0;n<this.numFeatures;n++){let r;this.idVector&&(r=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(n)):this.idVector.getValue(n));const i={coordinates:t[n],type:this.geometryVector.geometryType(n)},a={};for(const e of this.propertyVectors){if(!e)continue;const t=e.name,r=e.getValue(n);null!==r&&(a[t]=r)}e.push({id:r,geometry:i,properties:a})}return e}containsMaxSaveIntegerValues(e){return e instanceof Wh||e instanceof Kh&&e instanceof Yh||e instanceof Hh}}class $h{constructor(e){r(this,\"value\",void 0),this.value=e}get(){return this.value}set(e){this.value=e}increment(){return this.value++}a"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "GetFeature",
-          "context": "e of t)r.push(new n(e.x,e.y));e.push(r)}return e}}class Pp{constructor(e){this.features=[],this.featureTable=e,this.name=e.name,this.extent=e.extent,this.version=2,this.features=e.getFeatures(),this.length=this.features.length}feature(e){return new Tp(this.features[e],this.extent)}}class Ep{constructor(e){this.layers={};const t=function(e,t){let n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];const r=new $h(0),i=["
+          "context": "d.MULTIPOINT:this.type=1;break;case od.LINESTRING:case od.MULTILINESTRING:this.type=2;break;case od.POLYGON:case od.MULTIPOLYGON:this.type=3;break;default:this.type=0}this.extent=t,this.id=Number(this._featureData.id)}loadGeometry(){const e=[];for(const t of this._featureData.geometry.coordinates){const r=[];for(const e of t)r.push(new n(e.x,e.y));e.push(r)}return e}}class Pp{constructor(e){this.features=[],this.featureTable=e,this.name=e.name,this.extent=e.extent,this.version=2,this.features=e.getFeatures(),this.length=this.features.length}feature(e){return new Tp(this.features[e],this.extent)}}class Ep{constructor(e){this.layers={};const t=function(e,t){let n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];const r=new $h(0),i=[];for(;r.get()<e.length;){const t=cd(e,r,1)[0]>>>0,a=r.get()+t;if(a>e.length)throw new Error(\"Block overruns tile: \".concat(a,\" > \").concat(e.length));if(1!=cd(e,r,1)[0]>>>0){r.set(a);continue}const o=wp(e,r),s=o[1],l=o[0].featureTables[0];let c=null,u=null;const h=[];let d=0;for(const i of l.columns){const t=i.name;if(\"id\"===t){let a=null;if(i.nullable){const t=wd(e,r),n=r.get(),i=sp(e,t.numValues,r);r.set(n+t.byteLength),a=new Sd(i,t.numValues)"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "GetFeature",
-          "context": "(e,t){const n=e.tileID,r=t.tileID;return n.overscaledZ-r.overscaledZ||n.canonical.y-r.canonical.y||n.wrap-r.wrap||n.canonical.x-r.canonical.x}function Z(e,t){const n=e.feature,r=t.getFeatureState(n.layer[\"source-layer\"],n.id);n.source=n.layer.source,n.layer[\"source-layer\"]&&(n.sourceLayer=n.layer[\"source-layer\"]),n.state=r}function W(e,n,r){return t._(this,void 0,void 0,function*(){let i=e;if(e.url?i=(yield t.j(n.transformRequ"
+          "context": ",t){for(const n in e)for(const r of e[n])Z(r,t);return e}(function(e){const t={},n={};for(const r of e){const e=r.queryResults,i=r.wrappedTileID,a=n[i]=n[i]||{};for(const n in e){const r=e[n],i=a[n]=a[n]||{},o=t[n]=t[n]||[];for(const e of r)i[e.featureIndex]||(i[e.featureIndex]=!0,o.push(e))}}return t}(h),e)}function q(e,t){const n=e.tileID,r=t.tileID;return n.overscaledZ-r.overscaledZ||n.canonical.y-r.canonical.y||n.wrap-r.wrap||n.canonical.x-r.canonical.x}function Z(e,t){const n=e.feature,r=t.getFeatureState(n.layer[\"source-layer\"],n.id);n.source=n.layer.source,n.layer[\"source-layer\"]&&(n.sourceLayer=n.layer[\"source-layer\"]),n.state=r}function W(e,n,r){return t._(this,void 0,void 0,function*(){let i=e;if(e.url?i=(yield t.j(n.transformRequest(e.url,\"Source\"),r)).data:yield s.frameAsync(r),!i)return null;const a=t.U(t.e(i,e),[\"tiles\",\"minzoom\",\"maxzoom\",\"attribution\",\"bounds\",\"scheme\",\"tileSize\",\"encoding\"]);return\"vector_layers\"in i&&i.vector_layers&&(a.vectorLayerIds=i.vector_layers.map(e=>e.id)),a})}class H{constructor(e,t){e&&(t?this.setSouthWest(e).setNorthEast(t):Array.isArray(e)&&(4===e.length?this.setSouthWest([e[0],e[1]]).setNorthEast([e[2],e[3]]):this.setSouthWest(e[0]).s"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "GetFeature",
-          "context": "terFadeDuration(e){this._rasterFadeDuration=e}setFeatureState(e,n,r){this._state.updateState(e=e||t.aa,n,r)}removeFeatureState(e,n,r){this._state.removeFeatureState(e=e||t.aa,n,r)}getFeatureState(e,n){return this._state.getState(e=e||t.aa,n)}setDependencies(e,t,n){const r=this._inViewTiles.getTileById(e);r&&r.setDependencies(t,n)}reloadTilesForDependencies(e,t){for(const n of this._inViewTiles.getAllIds())this._inViewTiles.get"
+          "context": "leById(e).tileID);return this.transform&&this.transform.populateCache(t),t}hasTransition(){return!!this._source.hasTransition()||!(!Me(this._source.type)||!function(e,t){if(t<=0)return!1;const n=c();for(const r of e.getAllTiles())if(r.fadeEndTime>=n)return!0;return!1}(this._inViewTiles,this._rasterFadeDuration))}setRasterFadeDuration(e){this._rasterFadeDuration=e}setFeatureState(e,n,r){this._state.updateState(e=e||t.aa,n,r)}removeFeatureState(e,n,r){this._state.removeFeatureState(e=e||t.aa,n,r)}getFeatureState(e,n){return this._state.getState(e=e||t.aa,n)}setDependencies(e,t,n){const r=this._inViewTiles.getTileById(e);r&&r.setDependencies(t,n)}reloadTilesForDependencies(e,t){for(const n of this._inViewTiles.getAllIds())this._inViewTiles.getTileById(n).hasDependency(e,t)&&this._reloadTile(n,\"reloading\");this._outOfViewCache.filter(n=>!n.hasDependency(e,t))}areTilesLoaded(){for(const e of this._inViewTiles.getAllTiles())if(\"loaded\"!==e.state&&\"errored\"!==e.state)return!1;return!0}}Re.maxUnderzooming=10,Re.maxOverzooming=3;class Fe{constructor(e,t){this.reset(e,t)}reset(e,t){this.points=e||[],this._distances=[0];for(let n=1;n<this.points.length;n++)this._distances[n]=this._distances[n"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "GetFeature",
-          "context": "ired to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatu"
+          "context": "i=this.tileManagers[r];if(void 0===i)return void this.fire(new t.k(new Error(\"The source '\".concat(r,\"' does not exist in the map's style.\"))));const a=i.getSource().type,o=\"vector\"===a?e.sourceLayer:void 0;\"vector\"!==a||o?n&&\"string\"!=typeof e.id&&\"number\"!=typeof e.id?this.fire(new t.k(new Error(\"A feature id is required to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t.e({duration:300,delay:0},this.stylesheet&&this.stylesheet.transition)}serialize(){if(!this._loaded)return;const e=t.bZ(this.tileManagers,e=>e.serialize()),n=this._serializeByIds(this._order,!0),r=this.map.ge"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
           "route": "GetFeature",
-          "context": "urceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t"
-        },
-        {
-          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
-          "route": "GetFeature",
-          "context": "urn this.style.getSky()}setFeatureState(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._contai"
-        },
-        {
-          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
-          "route": "GetFeature",
-          "context": "te(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._container.clientWidth||400,t=this._containe"
+          "context": " e.id&&\"number\"!=typeof e.id?this.fire(new t.k(new Error(\"A feature id is required to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t.e({duration:300,delay:0},this.stylesheet&&this.stylesheet.transition)}serialize(){if(!this._loaded)return;const e=t.bZ(this.tileManagers,e=>e.serialize()),n=this._serializeByIds(this._order,!0),r=this.map.getTerrain()||void 0,i=this.stylesheet;return t.b_({version:i.version,name:i.name,metadata:i.metadata,light:i.light,sky:i.sky,center:i.center,zoom:i.zoom,bearing:i.bearing,pitch:i.pitch,sprite:i.sprite,glyphs:i.glyphs,transition:i.transition,pr"
         }
       ],
       "outbound_link_count": 0
@@ -264,7 +344,7 @@
         {
           "script": "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
           "route": "GetFeature",
-          "context": ".getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function"
+          "context": "r:function(t){return this.options.preferCanvas&&Ui(t)||Ki(t)}});var Yi=xi.extend({initialize:function(t,e){xi.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=g(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function(){S(this._container,\"mousedown\",this._onMouseDown,this)},removeHooks:function(){k(this._container,\"mousedown\",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){T(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if"
         }
       ],
       "outbound_link_count": 1
@@ -276,22 +356,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/environment/",
       "content_type": "text/html",
-      "title": "Environment - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "same_host_script_urls": [
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
-        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
-        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
-      ],
+      "same_host_script_urls": [],
       "client_route_contexts": [],
-      "outbound_link_count": 59
+      "outbound_link_count": 0
     },
     {
       "id": "forestry",
@@ -300,22 +371,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/forestry/",
       "content_type": "text/html",
-      "title": "Forestry - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "same_host_script_urls": [
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
-        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
-        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
-      ],
+      "same_host_script_urls": [],
       "client_route_contexts": [],
-      "outbound_link_count": 59
+      "outbound_link_count": 0
     },
     {
       "id": "glaciers",
@@ -324,22 +386,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/glaciers/",
       "content_type": "text/html",
-      "title": "Glaciers - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "same_host_script_urls": [
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
-        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
-        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
-      ],
+      "same_host_script_urls": [],
       "client_route_contexts": [],
-      "outbound_link_count": 55
+      "outbound_link_count": 0
     },
     {
       "id": "waterways",
@@ -348,22 +401,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/waterways/",
       "content_type": "text/html",
-      "title": "Waterways - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "same_host_script_urls": [
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
-        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
-        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
-      ],
+      "same_host_script_urls": [],
       "client_route_contexts": [],
-      "outbound_link_count": 55
+      "outbound_link_count": 0
     },
     {
       "id": "coastal_dynamics",
@@ -372,22 +416,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/coastal-dynamics/",
       "content_type": "text/html",
-      "title": "Coastal Dynamics - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "same_host_script_urls": [
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
-        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
-        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
-      ],
+      "same_host_script_urls": [],
       "client_route_contexts": [],
-      "outbound_link_count": 72
+      "outbound_link_count": 0
     },
     {
       "id": "latest_updates",
@@ -396,22 +431,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/latest-updates/",
       "content_type": "text/html",
-      "title": "Latest Updates - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 40,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "same_host_script_urls": [
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
-        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
-        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
-        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
-        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
-      ],
+      "same_host_script_urls": [],
       "client_route_contexts": [],
-      "outbound_link_count": 70
+      "outbound_link_count": 0
     }
   ],
   "candidate_data_endpoints": [
@@ -443,18 +469,6 @@
       "found_on": [
         "legacy_geoforestry",
         "legacy_geo_waterways"
-      ],
-      "kind": "same_host_script"
-    },
-    {
-      "url": "https://player.vimeo.com/api/player.js",
-      "found_on": [
-        "environment",
-        "forestry",
-        "glaciers",
-        "waterways",
-        "coastal_dynamics",
-        "latest_updates"
       ],
       "kind": "same_host_script"
     },
@@ -570,21 +584,9 @@
         "legacy_geoforestry"
       ],
       "kind": "same_host_script"
-    },
-    {
-      "url": "https://space4climate.gov.pk/wp-json/",
-      "found_on": [
-        "environment",
-        "forestry",
-        "glaciers",
-        "waterways",
-        "coastal_dynamics",
-        "latest_updates"
-      ],
-      "kind": "inline_script"
     }
   ],
-  "candidate_count": 21,
+  "candidate_count": 19,
   "reuse_license_verified": false,
   "bulk_data_downloaded": false,
   "ingestion_policy": "Do not ingest candidates until endpoint ownership, public access, schema, coordinate reference system, timestamps, QA, licensing and data-volume constraints are reviewed."
