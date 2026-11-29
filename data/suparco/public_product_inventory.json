@@ -859,6 +859,209 @@
         "The API response did not provide survey date, source scale, horizontal accuracy, topology QA or a licence statement.",
         "Use only as broad administrative context; do not infer candidate-site locations from district centroids or label points."
       ]
+    },
+    {
+      "id": "geoforestry_balochistan_forest_cover_stats_2019_2025",
+      "portal": "geoforestry",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/forest-coverage?province=Balochistan",
+      "retrieval_date": "2026-11-29",
+      "source_timestamp": "2026-11-29T18:00:02.593566Z",
+      "observation_type": "province-filtered SUPARCO GeoForestry mapped forest-cover summary",
+      "metrics": {
+        "coverage_2019_ha": 238322.3453486395,
+        "coverage_2025_ha": 243162.138763049,
+        "net_difference_ha": 4839.793414409505,
+        "afforestation_area_ha": 5157.606560833498,
+        "deforestation_area_ha": 317.81313942679077,
+        "stable_forest_area_ha": 238004.53220318715
+      },
+      "species_distribution_ha": [
+        {
+          "hectares": 95955.29305328697,
+          "type": "Dry Temperate"
+        },
+        {
+          "hectares": 56835.6696842808,
+          "type": "Moist Temperate"
+        },
+        {
+          "hectares": 53366.03772389521,
+          "type": "Sub Tropical Chir Pine"
+        },
+        {
+          "hectares": 34929.43699850768,
+          "type": "Sub Tropical Broad Leaved"
+        },
+        {
+          "hectares": 2062.2055146401503,
+          "type": "Sub Alpine"
+        }
+      ],
+      "artifact": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
+      "limitations": [
+        "Portal statistics returned for province=Balochistan; district filter null.",
+        "Mapped/derived summary with no field plot values, classifier metadata, sample design, validation matrix or uncertainty.",
+        "Not field evidence at Chagai/Washuk candidate sites."
+      ]
+    },
+    {
+      "id": "geoforestry_top10_balochistan_forest_cover_2025",
+      "portal": "geoforestry",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts?metric=cover_2025%26limit=10%26province=Balochistan",
+      "retrieval_date": "2026-11-29",
+      "source_timestamp": "2026-11-29T18:00:03.186093Z",
+      "observation_type": "province-filtered ranked district forest-cover statistics",
+      "metric": "cover_2025",
+      "unit": "ha",
+      "count": 10,
+      "province_filter": "Balochistan",
+      "records": [
+        {
+          "rank": 1,
+          "district": "Ziarat",
+          "province": "Balochistan",
+          "area_ha": 54515.84
+        },
+        {
+          "rank": 2,
+          "district": "Musakhel",
+          "province": "Balochistan",
+          "area_ha": 28881.49
+        },
+        {
+          "rank": 3,
+          "district": "Kalat",
+          "province": "Balochistan",
+          "area_ha": 25987.9
+        },
+        {
+          "rank": 4,
+          "district": "Awaran",
+          "province": "Balochistan",
+          "area_ha": 22008.59
+        },
+        {
+          "rank": 5,
+          "district": "Quetta",
+          "province": "Balochistan",
+          "area_ha": 17809.78
+        },
+        {
+          "rank": 6,
+          "district": "Harnai",
+          "province": "Balochistan",
+          "area_ha": 13372.32
+        },
+        {
+          "rank": 7,
+          "district": "Sheerani",
+          "province": "Balochistan",
+          "area_ha": 10918.21
+        },
+        {
+          "rank": 8,
+          "district": "Pishin",
+          "province": "Balochistan",
+          "area_ha": 9400.18
+        },
+        {
+          "rank": 9,
+          "district": "Loralai",
+          "province": "Balochistan",
+          "area_ha": 9174.04
+        },
+        {
+          "rank": 10,
+          "district": "Khuzdar",
+          "province": "Balochistan",
+          "area_ha": 9004.14
+        }
+      ],
+      "artifact": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
+      "limitations": [
+        "Top ten only, not a complete Balochistan district table.",
+        "Mapped portal rankings with no underlying field plot measurements or uncertainty.",
+        "No inference about the suitability of any district for planetary surface analog experiments."
+      ]
+    },
+    {
+      "id": "geoforestry_top10_sindh_forest_cover_2025",
+      "portal": "geoforestry",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/api/stats/top-districts?metric=cover_2025%26limit=10%26province=Sindh",
+      "retrieval_date": "2026-11-29",
+      "source_timestamp": "2026-11-29T18:00:03.501333Z",
+      "observation_type": "province-filtered ranked district forest-cover statistics",
+      "metric": "cover_2025",
+      "unit": "ha",
+      "count": 10,
+      "province_filter": "Sindh",
+      "records": [
+        {
+          "rank": 1,
+          "district": "Thatta",
+          "province": "Sindh",
+          "area_ha": 80317.96
+        },
+        {
+          "rank": 2,
+          "district": "Sujawal",
+          "province": "Sindh",
+          "area_ha": 76737.93
+        },
+        {
+          "rank": 3,
+          "district": "Shaheed Benazirabad",
+          "province": "Sindh",
+          "area_ha": 3249.57
+        },
+        {
+          "rank": 4,
+          "district": "Tando Allahyar",
+          "province": "Sindh",
+          "area_ha": 2917.48
+        },
+        {
+          "rank": 5,
+          "district": "Sukkur",
+          "province": "Sindh",
+          "area_ha": 2578.64
+        },
+        {
+          "rank": 6,
+          "district": "Hyderabad",
+          "province": "Sindh",
+          "area_ha": 2550.02
+        },
+        {
+          "rank": 7,
+          "district": "Khairpur",
+          "province": "Sindh",
+          "area_ha": 2041.62
+        },
+        {
+          "rank": 8,
+          "district": "Sanghar",
+          "province": "Sindh",
+          "area_ha": 1883.86
+        },
+        {
+          "rank": 9,
+          "district": "Kashmore",
+          "province": "Sindh",
+          "area_ha": 1350.61
+        },
+        {
+          "rank": 10,
+          "district": "Ghotki",
+          "province": "Sindh",
+          "area_ha": 1223.66
+        }
+      ],
+      "artifact": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
+      "limitations": [
+        "Top ten only, not a complete Sindh district table.",
+        "Mapped portal rankings with no underlying field plot measurements or uncertainty."
+      ]
     }
   ],
   "field_activity_documentation": {
@@ -1202,6 +1405,140 @@
             "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json"
           ],
           "interpretation": "Administrative MultiPolygon boundary plus label point. Not a field survey or candidate-site outline."
+        },
+        "balochistan_stats_summary": {
+          "coverage_2019_ha": 238322.3453486395,
+          "coverage_2025_ha": 243162.138763049,
+          "arithmetic_change_ha": 4839.793414409505,
+          "afforestation_area_ha": 5157.606560833498,
+          "deforestation_area_ha": 317.81313942679077,
+          "stable_forest_area_ha": 238004.53220318715
+        },
+        "top_districts": {
+          "balochistan": [
+            {
+              "rank": 1,
+              "district": "Ziarat",
+              "province": "Balochistan",
+              "area_ha": 54515.84
+            },
+            {
+              "rank": 2,
+              "district": "Musakhel",
+              "province": "Balochistan",
+              "area_ha": 28881.49
+            },
+            {
+              "rank": 3,
+              "district": "Kalat",
+              "province": "Balochistan",
+              "area_ha": 25987.9
+            },
+            {
+              "rank": 4,
+              "district": "Awaran",
+              "province": "Balochistan",
+              "area_ha": 22008.59
+            },
+            {
+              "rank": 5,
+              "district": "Quetta",
+              "province": "Balochistan",
+              "area_ha": 17809.78
+            },
+            {
+              "rank": 6,
+              "district": "Harnai",
+              "province": "Balochistan",
+              "area_ha": 13372.32
+            },
+            {
+              "rank": 7,
+              "district": "Sheerani",
+              "province": "Balochistan",
+              "area_ha": 10918.21
+            },
+            {
+              "rank": 8,
+              "district": "Pishin",
+              "province": "Balochistan",
+              "area_ha": 9400.18
+            },
+            {
+              "rank": 9,
+              "district": "Loralai",
+              "province": "Balochistan",
+              "area_ha": 9174.04
+            },
+            {
+              "rank": 10,
+              "district": "Khuzdar",
+              "province": "Balochistan",
+              "area_ha": 9004.14
+            }
+          ],
+          "sindh": [
+            {
+              "rank": 1,
+              "district": "Thatta",
+              "province": "Sindh",
+              "area_ha": 80317.96
+            },
+            {
+              "rank": 2,
+              "district": "Sujawal",
+              "province": "Sindh",
+              "area_ha": 76737.93
+            },
+            {
+              "rank": 3,
+              "district": "Shaheed Benazirabad",
+              "province": "Sindh",
+              "area_ha": 3249.57
+            },
+            {
+              "rank": 4,
+              "district": "Tando Allahyar",
+              "province": "Sindh",
+              "area_ha": 2917.48
+            },
+            {
+              "rank": 5,
+              "district": "Sukkur",
+              "province": "Sindh",
+              "area_ha": 2578.64
+            },
+            {
+              "rank": 6,
+              "district": "Hyderabad",
+              "province": "Sindh",
+              "area_ha": 2550.02
+            },
+            {
+              "rank": 7,
+              "district": "Khairpur",
+              "province": "Sindh",
+              "area_ha": 2041.62
+            },
+            {
+              "rank": 8,
+              "district": "Sanghar",
+              "province": "Sindh",
+              "area_ha": 1883.86
+            },
+            {
+              "rank": 9,
+              "district": "Kashmore",
+              "province": "Sindh",
+              "area_ha": 1350.61
+            },
+            {
+              "rank": 10,
+              "district": "Ghotki",
+              "province": "Sindh",
+              "area_ha": 1223.66
+            }
+          ]
         }
       }
     }
