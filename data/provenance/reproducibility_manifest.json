@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T16:50:03+00:00",
-  "repository_commit_before_manifest_commit": "b933150fbf7f1ffd134d0ef43a1a85b62421801d",
+  "generated_at_utc": "2026-11-29T16:53:39+00:00",
+  "repository_commit_before_manifest_commit": "ab2cf54e316f7a8a55fb01437c856df0f20ef004",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 276,
+  "file_count": 279,
   "source_registry_sha256": "e1391ca7dce746eab98f5fc99307bfd7ebf6d1d101fc16fb00586c35465c5ed2",
   "source_registry_records": [
     {
@@ -1197,6 +1197,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/audit_nili_patera_hirise_dtms.py",
+      "size_bytes": 11590,
+      "sha256": "a078e7184d4f60cf800d67a98889b8662f45c3bc1d5e062261b5bd20c659d38f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/build_atfa_external_review_packet.py",
       "size_bytes": 7208,
       "sha256": "a6096674767da0630c48be54458003d67641e36a8782571cdcd16f7fd508d88d",
@@ -1683,6 +1689,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/audit-nili-patera-dtm-footprints.yml",
+      "size_bytes": 1319,
+      "sha256": "48cef20454e8fb908ba17e228e16688700517a8ebc804d6c3dcabf36cbdc4ced",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/build-atfa-external-review-packet.yml",
       "size_bytes": 2432,
       "sha256": "6679dc0df04192321236dfc45b14fab8c586492225396b5e960c1a34940cf0d4",
@@ -1896,6 +1908,12 @@
       "path": "tests/test_global_power.py",
       "size_bytes": 2085,
       "sha256": "6e25bed596d6c0868ba088ac4b85806bc55c818c02bbfb8b631dbc1cb2591374",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_hirise_dtm_footprint_audit.py",
+      "size_bytes": 3392,
+      "sha256": "7819192a7988deda10284560543cab092c97715ab5c24cc7f119d09033121ce9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
