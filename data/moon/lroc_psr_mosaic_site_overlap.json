@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T13:23:31+00:00",
+  "generated_at_utc": "2026-11-29T13:30:28+00:00",
   "status": "processed_lroc_companion_psr_geometry_crosscheck",
   "study_window": {
     "site": {
@@ -68,13 +68,23 @@
       }
     },
     "source_feature_count": 653,
+    "source_feature_coordinate_extent": {
+      "feature_centroid_latitude_min_deg": -89.645,
+      "feature_centroid_latitude_max_deg": -69.961,
+      "feature_centroid_longitude_min_east_deg_0_360": 0.527,
+      "feature_centroid_longitude_max_east_deg_0_360": 357.877,
+      "transformed_polygon_boundary_latitude_min_deg": -89.936482,
+      "transformed_polygon_boundary_latitude_max_deg": -69.902182,
+      "note": "These extents are measured from the 653 downloaded vector features; they are not inferred from the mosaic image-coverage text."
+    },
     "valid_reprojected_geometry_count": 653,
     "geometry_repair_count": 0,
     "invalid_or_empty_geometry_count": 0,
     "published_scope": {
-      "latitude_extent": "80°S to 90°S",
       "minimum_polygon_area_km2": 5.0,
-      "support": "LOLA-derived horizon analysis from polar DTMs; 60 m/pixel at 82°S–90°S and 120 m/pixel at 81°S–82°S",
+      "support": "LOLA-derived horizon analysis from polar DTMs; the source page describes 60 m/pixel support at 82°S–90°S and 120 m/pixel support at 81°S–82°S; full vector feature extent is measured separately above",
+      "product_filename": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.shp",
+      "mosaic_image_coverage_description": "The 10 m/pixel PSR mosaic page describes its imagery coverage as 80°S to the pole; this must not be substituted for the vector shapefile's measured geometry extent.",
       "digitization": "Companion shapefile digitized from LROC South Pole PSR Mosaic images."
     }
   },
