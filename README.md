@@ -36,7 +36,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) | Project story, scientific evidence and validation boundaries |
 | [ATFA Science Module](https://usmanmughal96.github.io/analog-x/transferability.html) | Experiment-level transferability and analogy-failure analysis |
 | [Planetary archive discovery](data/planetary/archive_discovery.json) | Spatially bounded PDS Geosciences ODE and USGS HiRISE metadata for MOLA, LOLA, Diviner and Nili Patera |
-| [Nili Patera HiRISE DTM reference](https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890) | Catalogued stereo DTM of the moving-dune field (1.01 m/pixel); PDS-label bounds do not intersect the original MOLA AOI and the 430 MB raster remains unprocessed |
+| [Nili Patera HiRISE DTM reference](https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890) | 1.01 m/pixel stereo DTM; automated full-raster processing and co-located MOLA 64 ppd pairing workflow added; first data-processing run pending |
 | [Regional Discovery Scan](https://usmanmughal96.github.io/analog-x/discovery.html) | Local terrain-window comparison across ten curated Earth regions |
 | [Global Discovery Engine](https://usmanmughal96.github.io/analog-x/global-discovery.html) | Copernicus GLO-90 land-inventory screening and target-specific shortlists |
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
