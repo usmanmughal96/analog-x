@@ -17,6 +17,7 @@ on:
       - "tests/test_pds_search_api.py"
       - "backend/**"
       - "transferability.html"
+      - ".github/workflows/build-transferability.yml"
   workflow_dispatch:
   schedule:
     - cron: "23 5 * * 1"
