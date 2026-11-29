@@ -10,7 +10,7 @@
 | Global candidate screening | Complete inventory; ranking structure passes | 26,475/26,475 enumerated global land DEM tiles; 24/24 shards; 5,852,396 terrain windows; 1,200 candidates per target | Independent scientific labels, spatially blocked evaluation, source-family robustness and domain review |
 | Ranking sensitivity | Diagnostic added and run | 11 core/secondary rank-percentile blends are now computed for each planetary target | Scores are still based on the same GLO-90 source family; no external truth labels |
 | Analog transferability | 10 environments and 9 named experiment tracks | Experiment-level qualitative transfer rules and explicit non-transferability statements exist | External geologist/geomorphologist/planetary science review of the 41 site-track cases |
-| Lunar PSR geometry | Processed | 1,531 PGDA polygons; 5 positive-area intersections with the 29.6 km Shackleton comparison window; 245.159114 km² unioned overlap in the delivered projected map plane | LROC PSR Atlas cross-reference/quality review; mission-date illumination; local terrain horizons; uncertainty |
+| Lunar PSR geometry | Full inventory processed | 506,349 PGDA polygons; 506,349/506,349 source IDs present and unique; 10 geometries repaired; 1,421 positive-area intersections with the 29.6 km Shackleton comparison window; 252.119252 km² unioned overlap in projected map plane | LROC PSR Atlas ID/quality cross-reference; mission-date illumination; local horizon uncertainty; lunar science review |
 | Lunar historical illumination | Processed | 100 m WAC historical illumination-frequency products from 15 Feb 2010 to 5 Feb 2011 | Mission-window SPICE solar geometry and terrain horizon shadowing |
 | Lunar thermal context | Processed, model-derived | Diviner PRP V2.0 summaries for 6,823 Shackleton-window triangles; 2 cm annual-average temperature median 103.786 K; annual maximum surface-temperature median 238.568 K | Thermal-model uncertainty, spatial support, ice-depth censoring and interpretation review |
 | Mars regional terrain | Processed, incomplete support; high-resolution local workflow added | Original MOLA profile: 567/1,122 cells observed (50.53%); separate 1.01 m/pixel HiRISE DTM paired with co-located 64 ppd MOLA through a reproducible workflow (first data run pending) | Verify source rasters, projection, pairing, MOLA observed counts and derived metrics; add registration and uncertainty QA |
@@ -46,11 +46,11 @@ External review should cover planetary geology, geomorphology, remote sensing/sp
 
 ### Formal mapped PSR polygon intersection
 
-The NASA PGDA `LPSR_80S_20MPP_ADJ_1km2` product is a LOLA-derived mapped-PSR vector subset for latitudes 80°S–90°S and polygon areas greater than 1 km². The source has 1,531 polygons. The processor validates the delivered lunar polar-stereographic CRS, retains source DBF `gid`, `name` and supplied `area_km2` separately, records source sidecar SHA-256 values, repairs invalid geometries and computes overlap with the analyst-defined 29.6 km Shackleton window.
+The NASA PGDA `LPSR_80S_20MPP_ADJ` product is the full LOLA-derived mapped-PSR vector inventory for latitudes 80°S–90°S; PGDA reports 506,349 mapped polygons. The processor streams the four `.SHP/.SHX/.DBF/.PRJ` sidecars, validates the delivered lunar polar-stereographic CRS, retains DBF `gid`, `name` and supplied `area_km2` separately, records all sidecar SHA-256 values, repairs invalid geometries and computes overlap with the analyst-defined 29.6 km Shackleton window.
 
-Five polygons have positive-area overlap. Their union is 245.159114 km² in the source projected map plane. The five preserved source feature identifiers are 1266, 13, 278, 65 and 921. A total of 654/1,531 source polygons were geometry-repaired before clipping/intersection; no source polygon was empty or unusable. Repair changes and source CRS must be disclosed when interpreting individual boundaries.
+1,421 polygons have positive-area overlap. Their union is 252.119252 km² in the source projected map plane (not a geodesic lunar surface-area measurement). All 506,349/506,349 source `gid` values are present and unique. Ten geometries required `.buffer(0)` repair; no source geometry remained empty or unusable after repair. The source sidecar names and SHA-256 hashes are retained in the machine-readable report. The earlier >1 km² subset result (five of 1,531 polygons; 245.159114 km²) is superseded by this full-inventory result.
 
-This is evidence of intersection with a mapped shadow-region product—not evidence of water ice, the depth/quality of any ice, stable future shadow, safe access or a PSR boundary with 20 m positional accuracy. The PGDA subset excludes smaller mapped PSRs and latitudes north of 80°S.
+This is evidence of intersection with a mapped shadow-region product—not evidence of water ice, the depth/quality of any ice, stable future shadow, safe access or a PSR boundary with 20 m positional accuracy. The full PGDA vector inventory covers only 80°S–90°S; mapped PSRs north of 80°S are outside this product.
 
 ### Illumination and thermal context
 
@@ -106,7 +106,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 
 | Priority | Work that can be done in the repository | External/input dependency |
 |---:|---|---|
-| 1 | Verify and preserve PSR source IDs, geometry repair accounting and provenance | Independent lunar cartography review |
+| 1 | Cross-reference mapped PGDA PSR features against LROC PSR Atlas IDs/quality and independently inspect boundary geometry | Independent lunar cartography review |
 | 2 | Implement a configurable mission-date SPICE + local-horizon pipeline and uncertainty-aware output | User/mission team must provide the exact mission interval and assumptions |
 | 3 | Build explicit Diviner censoring/invalid-value QA and uncertainty propagation | Lunar thermal/resource specialist review |
 | 4 | Run and QA the co-located HiRISE/MOLA 64 ppd local workflow | First full source download, raster georeferencing validation, output audit and uncertainty/registration analysis |
@@ -122,6 +122,6 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 - **Field experiments:** not started; zero field observations.
 - **Independent expert confirmation:** awaiting reviewers; no returned labels.
 - **Rover operational suitability:** not established.
-- **Lunar PSR geometry:** processed for the PGDA >1 km², 80°S–90°S mapped subset; mission-date illumination still open.
+- **Lunar PSR geometry:** full 506,349-feature PGDA inventory processed for 80°S–90°S; 1,421 AOI intersections and 252.119252 km² projected-map-plane union. LROC Atlas cross-reference and mission-date illumination remain open.
 - **Mars high-resolution terrain:** the original comparison AOI still lacks a HiRISE DTM. A separate, co-located 1.01 m/pixel DTM + MOLA 64 ppd local study has been implemented; first full data processing remains pending.
 - **Production API:** authenticated round-trip awaiting secret-enabled CI execution; optional cloud Worker deployment awaiting credentials and live verification.
