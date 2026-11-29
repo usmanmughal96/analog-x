@@ -42,7 +42,7 @@ def utc_now() -> str:
 def safe_url(url: str) -> str:
     """Remove query tokens and redact known API-key path segments."""
     p = urlsplit(url)
-    path = SENSITIVE_PATH.sub(r"\\1[REDACTED]\\2", p.path)
+    path = SENSITIVE_PATH.sub(r"\1[REDACTED]\2", p.path)
     return urlunsplit((p.scheme, p.netloc, path, "", ""))
 
 
@@ -180,7 +180,7 @@ def main() -> None:
             raster["range_content_type"] = probe.headers.get("Content-Type", "").split(";")[0]
             raster["range_content_length"] = probe.headers.get("Content-Length")
             raster["range_supported"] = probe.status_code == 206
-            raster["geotiff_signature"] = bool(prefix and prefix[:4] in (b"II*\\x00", b"MM\\x00*"))
+            raster["geotiff_signature"] = bool(prefix and prefix[:4] in (b"II*\x00", b"MM\x00*"))
             raster["status"] = "metadata_and_range_probe_passed" if probe.ok else "range_probe_failed"
     except requests.RequestException as exc:
         raster["error"] = f"{type(exc).__name__}: {str(exc)[:500]}"
@@ -202,7 +202,7 @@ def main() -> None:
         "reuse_license_verified": False
     }
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    REPORT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("SUPARCO public API intake:", json.dumps(payload["counts"], sort_keys=True))
     for record in records:
         print(record["id"], record["status"], record.get("http_status"), record.get("artifact", ""))
