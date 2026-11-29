@@ -569,7 +569,10 @@
         "Schema lacks station ID, sensor/instrument, measurement method, calibration, QA flag and uncertainty; do not classify as certified EPA reference-station data.",
         "Dated atmospheric portal data are not ground truth for playa geology, volcanic material, glacier debris, terrain mechanics or rover safety.",
         "Null source values are preserved; numeric summaries are descriptive only and units/processing lineage require confirmation.",
-        "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution."
+        "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution.",
+        "SUPARCO's Environment page documents a mobile laboratory capable of measuring CO2, CO, SOx, NOx, ground-level O3, black carbon, mercury and particulate matter; this is institutional capability evidence, not proof that individual EMIS WFS rows came from that lab.",
+        "The 27 November 2026 Space4Climate smog bulletin acknowledges hourly reference-grade Punjab EPA PM2.5 data used to calibrate/validate a modelled ground-level PM2.5 product. Its public bulletin does not expose the underlying hourly EPA station rows.",
+        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified."
       ]
     },
     {
@@ -659,6 +662,42 @@
         "It describes field-measurement baselines and a multispectral/L-band SAR/hyperspectral data approach but contains no numeric sample table or plot coordinates.",
         "Do not assume the 2017 selected areas are exact final 2021 sample-plot footprints without the project's final report or geospatial data.",
         "Not an ANALOG-X geological field observation dataset."
+      ]
+    },
+    {
+      "id": "suparco_environmental_mobile_lab_capabilities",
+      "name": "SUPARCO environmental mobile laboratory and chemistry laboratory capabilities",
+      "provider": "SUPARCO",
+      "state": "reference_only",
+      "data_type": "Institutional description of ground-monitoring and laboratory instruments",
+      "coverage": "Pakistan; the public institutional page does not specify measurement locations or dates",
+      "url": "https://www.suparco.gov.pk/products-services/environment/",
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "The page lists mobile-lab pollutants and environmental-chemistry laboratory equipment but provides no raw observations, timestamps, station IDs, coordinates, instrument-to-record mapping or calibration/uncertainty data.",
+        "A capability description must not be converted to a field observation record."
+      ]
+    },
+    {
+      "id": "space4climate_2026_11_27_smog_bulletin_ground_validation",
+      "name": "Space4Climate SMOG Bulletin — ground validation provenance",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences; Punjab EPA/EPCCD ground data acknowledged",
+      "state": "reference_only",
+      "data_type": "Satellite-plus-model estimate with documented reference-grade ground-station calibration/validation source",
+      "coverage": "Punjab districts and airports represented in bulletin; data-quality notes refer to Punjab EPA reference-grade stations",
+      "date": "2026-11-27",
+      "url": "https://space4climate.gov.pk/smog-bulletin/",
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "Published ground-level PM2.5 values are model estimates, not direct station measurements.",
+        "The bulletin acknowledges hourly reference-grade EPA PM2.5 data for calibration/validation but does not provide the raw hourly station series in the public bulletin.",
+        "AOD and NO2 are satellite-column products, not surface concentrations."
       ]
     }
   ]
