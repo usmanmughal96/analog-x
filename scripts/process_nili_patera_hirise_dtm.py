@@ -106,9 +106,13 @@ def download_file(url: str, path: Path, expected_bytes: int | None) -> dict[str,
         digest_hex = digest.hexdigest()
     else:
         digest_hex = sha256_file(path)
+    try:
+        display_path = str(path.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        display_path = str(path.resolve())
     return {
         "url": url,
-        "path": str(path.relative_to(ROOT)),
+        "path": display_path,
         "file_size_bytes": path.stat().st_size,
         "sha256": digest_hex,
         "size_verified": size_is_valid(path.stat().st_size),
