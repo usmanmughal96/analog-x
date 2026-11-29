@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-28T20:23:50+00:00",
-  "repository_commit_before_manifest_commit": "af27fd35046834f97bdfb18425faf9bb96ffb325",
+  "generated_at_utc": "2026-11-29T09:19:56+00:00",
+  "repository_commit_before_manifest_commit": "61d4187532ef148f88ba11f02d67b6295606e07f",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 246,
+  "file_count": 247,
   "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
   "source_registry_records": [
     {
@@ -565,8 +565,8 @@
     },
     {
       "path": "data/moon/lola_psr_site_overlap.json",
-      "size_bytes": 1270420,
-      "sha256": "7ae14e724d38282bab4afe1ca7582d9f9c52ecd19764c00b18d248fe602d8325",
+      "size_bytes": 1274348,
+      "sha256": "9e01e9a4341f4f69d4fe292d11a4184664a014f7294611c5af3743fcdb4bc0a3",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -782,7 +782,7 @@
     {
       "path": "data/nasa/modis_browse_index.json",
       "size_bytes": 43836,
-      "sha256": "072bfc049c91c5ba5116250ff213cee6fc11f662e6ce8db9db6cb805032230b5",
+      "sha256": "2ab06007a31cb86d46bb6e119adf23a8c4b5b778bab43673de3f3ef4e4af5286",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -914,13 +914,13 @@
     {
       "path": "data/planetary/archive_discovery.json",
       "size_bytes": 141589,
-      "sha256": "c3ba07bee9d180ef051091a9669cf1a9022f666edfc196b4124ecb564f99aca5",
+      "sha256": "7b3c0c52be59229125645daa68364d5530770123b3d6e984de1fe5f72b04f6ed",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 8140,
-      "sha256": "3ac439ad0b044ad949869d0ea06cfad6d779d908b377b23534c1c7f6187f27e6",
+      "sha256": "d7d7b02dcf499880608c7b23abde4eb7b634f061d4d210aa46ab21c5e8c88440",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1088,7 +1088,7 @@
     {
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
-      "sha256": "c82bed19d9c6b31f71b8215323d783e62825fdaa24082578b5e29aeab1c54bbf",
+      "sha256": "5659f21d16e75d50a2f32b4f5328fb41468ed3aa0223742d94dd7ed0dde4ce5f",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1315,8 +1315,8 @@
     },
     {
       "path": "scripts/process_lunar_psr_vectors.py",
-      "size_bytes": 18947,
-      "sha256": "fa766512727864c2f44d254481dce467446f9412013b217884d04b293849308c",
+      "size_bytes": 20746,
+      "sha256": "52c5da8c7874386ba4c94541fe8969e9378c5e841ad5d664db9848f31756199f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1519,8 +1519,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 16703,
-      "sha256": "3cedb392e1be565d382e8fbe71d0e7e68ef54d5ccbcf4e351aaffc0fb7672096",
+      "size_bytes": 16972,
+      "sha256": "5f9e69f225bca312d428b40b2629ee3ceec59f6a5f60dfcb4d477f7563a73779",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1686,6 +1686,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/process-lunar-psr-vectors.yml",
+      "size_bytes": 2745,
+      "sha256": "6b0886ff189e5a2d1061fa8714fb23bd5882817f200c09399b43dcb72094537c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/process-sentinel-evidence.yml",
       "size_bytes": 1157,
       "sha256": "4785c4850cfffbc76e80c85eab3380431146f61b4f600d43cdf5588f495c4411",
@@ -1753,8 +1759,8 @@
     },
     {
       "path": "tests/test_lunar_psr_intersection.py",
-      "size_bytes": 5816,
-      "sha256": "5c7f6e27eabbf72d9e24a31a4ecfc95023b20e1d3404202e31ea87c6361dd122",
+      "size_bytes": 6378,
+      "sha256": "634089f539a38bfe24fa480c6559a2b1c8337e5cb2d2b9c278b4843aec2c3d3c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
