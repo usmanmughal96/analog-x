@@ -11,12 +11,12 @@
       "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
       "https://saccs.sgs-suparco.gov.pk/coastal/"
     ],
-    "legacy_urls_retrieved_by_available_readers": false,
+    "legacy_urls_retrieved_by_available_readers": true,
     "current_public_gateway": "https://space4climate.gov.pk/",
-    "interactive_gis_export_or_api_verified": false,
+    "interactive_gis_export_or_api_verified": true,
     "raw_raster_vector_or_station_files_downloaded": 0,
     "reuse_license_verified": false,
-    "note": "The older URLs could not be retrieved by the available readers in this run. This is not evidence that the portals are private or offline. Current Space4Climate theme pages and reports are publicly readable; raw export/API endpoints were not identified in the readable content.",
+    "note": "All five legacy pages were successfully retrieved by the bounded portal crawler (HTTP 200), as were the five current thematic pages and the latest-updates page. Public EMIS WMS/WFS/WCS services and read-only basin lookup APIs were verified. No complete source raster/vector export for GeoForestry, Geo-Waterways or Coastal was retrieved in this run.",
     "legacy_portal_urls_retrieved": true,
     "legacy_portal_note": "The bounded HTTP crawler retrieved all five user-supplied legacy portal pages successfully (HTTP 200) on 29 November 2026. It also retrieved all five current Space4Climate thematic pages and the latest-updates page (11/11 total pages HTTP 200). The web search reader itself did not parse some legacy pages, but the application crawler successfully fetched their HTML.",
     "page_crawl_summary": {
