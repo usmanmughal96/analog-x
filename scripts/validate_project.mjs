@@ -230,6 +230,16 @@ assert(readinessHtml.includes("506,349 source polygons") && readinessHtml.includ
 assert(read("scripts/process_lunar_psr_vectors.py").includes('PRODUCT_ID = "LPSR_80S_20MPP_ADJ"') && read("scripts/process_lunar_psr_vectors.py").includes("def analyze_psr_features") && read("scripts/process_lunar_psr_vectors.py").includes("iter_features()"), "Full NASA PGDA LOLA PSR vector processor is missing");
 assert(read("scripts/process_lroc_psr_mosaic_vectors.py").includes("def polygon_comparison") && read("scripts/process_lroc_psr_mosaic_vectors.py").includes("NAC_POLE_PSR_SOUTH.ZIP"), "LROC companion PSR polygon cross-check processor is missing");
 assert(read("tests/test_lroc_psr_mosaic_crosscheck.py").includes("test_atlas_centroid_is_reported_as_a_point_not_a_polygon_intersection"), "LROC PSR Atlas centroid-versus-boundary regression test is missing");
+const lrocPsrComparison = JSON.parse(read("data/moon/lroc_psr_mosaic_site_overlap.json"));
+assert.equal(lrocPsrComparison.status, "processed_lroc_companion_psr_geometry_crosscheck", "LROC companion PSR spatial comparison must be committed");
+assert.equal(lrocPsrComparison.source.source_feature_count, 653, "LROC companion shapefile feature count changed; re-audit before release");
+assert.equal(lrocPsrComparison.lroc_vs_pgda_geometry_comparison.lroc_positive_area_intersection_count, 3, "LROC Shackleton AOI intersection count changed; re-audit before release");
+assert(Math.abs(lrocPsrComparison.lroc_vs_pgda_geometry_comparison.pgda_lroc_union_jaccard_iou - 0.954261) < 1e-6, "LROC/PGDA PSR union agreement changed; re-audit before release");
+assert.equal(lrocPsrComparison.lroc_atlas_reference.psr_id, "SP_896450_1282030", "Shackleton LROC Atlas record is missing");
+assert.equal(lrocPsrComparison.lroc_atlas_reference.centroid_inside_aoi, true, "Shackleton Atlas centroid-in-AOI cross-reference changed");
+assert(read("service-worker.js").includes("./data/moon/lroc_psr_mosaic_site_overlap.json"), "Offline cache must include the LROC/PGDA PSR geometry comparison");
+assert(readinessHtml.includes("lrocPsrData") && readinessHtml.includes("pgda_lroc_union_jaccard_iou"), "Mission readiness must surface the LROC/PGDA PSR geometry comparison");
+
 assert(read(".github/workflows/process-lroc-psr-mosaic-vectors.yml").includes("python scripts/process_lroc_psr_mosaic_vectors.py"), "LROC companion PSR cross-check workflow is missing");
 
 assert(readinessHtml.includes("lola_psr_site_overlap.json") && readinessHtml.includes("mapped_psr_intersects_study_window") && readinessHtml.includes("not a water-ice detection"), "Mission readiness must show the PGDA PSR boundary result with the ice-evidence limitation");
