@@ -41,6 +41,20 @@ jobs:
             echo "Copilot agent opt-in detected. The bounded agent job is eligible to run."
           fi
 
+      - name: Smoke-test Copilot CLI and guardrail flags without model usage
+        run: |
+          set -euo pipefail
+          npm install --global @github/copilot
+          copilot version
+          copilot --help > /tmp/copilot-help.txt
+          for flag in --autopilot --max-autopilot-continues --max-ai-credits --no-ask-user --available-tools --allow-tool --deny-tool; do
+            grep -F -- "$flag" /tmp/copilot-help.txt >/dev/null || {
+              echo "Installed Copilot CLI does not advertise required flag: $flag" >&2
+              exit 1
+            }
+          done
+          echo "Copilot CLI installed; required bounded-mode and tool-policy flags are present. No model request was made."
+
   research:
     name: One bounded science/engineering task with Copilot CLI
     if: vars.COPILOT_AGENT_ENABLED == 'true'
