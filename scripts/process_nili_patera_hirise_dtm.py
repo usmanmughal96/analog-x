@@ -92,7 +92,7 @@ def download_file(url: str, path: Path, expected_bytes: int | None) -> dict[str,
                     if not chunk:
                         continue
                     total += len(chunk)
-                    if total > expected_bytes:
+                    if expected_bytes is not None and total > expected_bytes:
                         raise RuntimeError(f"Download exceeded expected size: {url}")
                     digest.update(chunk)
                     output.write(chunk)
