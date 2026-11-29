@@ -61,7 +61,9 @@
     "downloaded_administrative_boundary_districts": [
       "Chagai",
       "Washuk"
-    ]
+    ],
+    "waterways_data_layers_downloaded": 0,
+    "waterways_probe_outcome": "Root-level tile path returned 404; app-prefixed layer paths returned HTML fallback responses, not vector-tile content."
   },
   "portals": [
     {
@@ -1398,10 +1400,33 @@
           "interpretation": "one low-zoom tile sample only; not a complete raster product or ground measurement"
         },
         "waterways_tile": {
-          "status": "not_retrieved",
-          "http_status": 404,
-          "attempted_endpoint": "https://saccs.sgs-suparco.gov.pk/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf",
-          "note": "The client JS defines a base variable for this service; app base path remains to be established. Root-level guess returned 404."
+          "status": "html_fallback_not_tile",
+          "root_path_attempt": {
+            "http_status": 404,
+            "url": "https://saccs.sgs-suparco.gov.pk/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"
+          },
+          "app_prefixed_attempts": [
+            {
+              "layer": "exposed_settlement",
+              "http_status": 200,
+              "content_type": "text/html",
+              "response_bytes": 1850
+            },
+            {
+              "layer": "flood_2025",
+              "http_status": 200,
+              "content_type": "text/html",
+              "response_bytes": 1850
+            },
+            {
+              "layer": "embankments",
+              "http_status": 200,
+              "content_type": "text/html",
+              "response_bytes": 1850
+            }
+          ],
+          "note": "The app JavaScript builds a V + /api/v1/waterways/tiles/{layer}/{z}/{x}/{y}.pbf URL. Requests against both the host-root and /geo-waterways-prefixed routes did not return Mapbox vector tiles. The app-prefixed HTTP 200 responses were HTML fallback pages (1,850 bytes); they are not acquired data. The actual V base still requires resolution.",
+          "usable_tile_samples": 0
         }
       },
       "raw_project_field_observations_added": 0,
@@ -1581,6 +1606,7 @@
           ]
         }
       }
-    }
+    },
+    "waterways_status": "portal interface and client-side tile template discovered; no usable vector tile or GeoTIFF acquired"
   }
 }
