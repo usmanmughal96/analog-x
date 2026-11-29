@@ -5,6 +5,13 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Build source provenance and quantitative readiness report
+      - Audit public SUPARCO portal endpoints
+      - Refresh global and Pakistan Earth-observation evidence
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -12,6 +19,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Validate app, agent and scientific data contracts
     permissions:
       contents: read
