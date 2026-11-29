@@ -201,7 +201,10 @@ def geographic_crs(radius_km: float):
 
 
 def compute_metrics(reference: np.ndarray, comparison: np.ndarray) -> dict[str, Any]:
-    mask = np.isfinite(reference) & np.isfinite(comparison)
+    mask = (
+        np.isfinite(reference) & np.isfinite(comparison)
+        & (np.abs(reference) < 100_000) & (np.abs(comparison) < 100_000)
+    )
     a = reference[mask].astype(np.float64)
     b = comparison[mask].astype(np.float64)
     if a.size == 0:
