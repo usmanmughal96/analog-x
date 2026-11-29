@@ -445,6 +445,18 @@ assert.equal(demoSlideCount, 7, "The NASA Space Apps walkthrough must remain exa
 assert(demoHtml.includes("Lunar terrain + environment") && demoHtml.includes("100 m WAC") && demoHtml.includes("103.786 K"), "Seven-slide demo must include the processed historical lunar environment evidence");
 assert(demoHtml.includes("at least five groups") && demoHtml.includes("at least two groups supporting each class"), "Seven-slide demo must disclose the independent spatial holdout gate");
 
+// Keep institutional SUPARCO fieldwork documentation distinct from ANALOG-X field observations.
+const suparcoEvidenceHtml = read("suparco-evidence.html");
+assert.equal(suparcoInventory.field_activity_documentation?.activities?.length, 5, "SUPARCO/APSCO documented field-activity types changed; re-audit before release");
+assert(readinessHtml.includes('id="statField"') && readinessHtml.includes('id="statSupActivities"') && readinessHtml.includes('id="statSupEmis"'), "Mission readiness must display separate project-ledger, institutional field-activity and EMIS counts");
+assert(readinessHtml.includes("suparcoData.field_activity_documentation?.activities") && readinessHtml.includes("./data/suparco/public_product_inventory.json"), "Mission readiness must derive institutional evidence counts from the committed SUPARCO inventory");
+assert(suparcoEvidenceHtml.includes('id="documentedActivityCount"') && suparcoEvidenceHtml.includes('id="projectFieldCount"') && suparcoEvidenceHtml.includes('./data/field_validation/observations.json'), "SUPARCO workspace must separate documented field activities from the ANALOG-X field ledger");
+assert(fieldValidationHtml.includes("five activity types") && fieldValidationHtml.includes("must not be entered here as ANALOG-X observations"), "Field kit must distinguish SUPARCO documentation from project observations");
+assert(fieldLedger.statement.includes("No project-specific, site-level physical field observations") && fieldLedger.statement.includes("five SUPARCO/APSCO field-activity types"), "Canonical empty-ledger statement must explain its project-specific scope");
+assert(read("README.md").includes("5 activity types documented") && read("README.md").includes("0 project-specific site records"), "README must distinguish institutional fieldwork from project-owned observations");
+assert(read("index.html").includes("zero project-specific physical site records") && read("index.html").includes("five institutional field-activity types"), "Main portal evidence explainer must distinguish the two field-evidence classes");
+assert(demoHtml.includes("0 project-specific site observations") && demoHtml.includes("5 field-activity types"), "Seven-slide demo must disclose both the project ledger and institutional fieldwork documentation");
+
 console.log("ANALOG-X validation passed:");
 console.log(`- ${sites.length} candidate records and ${power.record_count} NASA POWER snapshots`);
 console.log("- Four Pakistan terrain profiles plus Mars MOLA and lunar LOLA inputs");
