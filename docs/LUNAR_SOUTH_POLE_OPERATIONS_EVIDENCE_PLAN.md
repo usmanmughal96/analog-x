@@ -9,7 +9,7 @@
 - The NASA PGDA Site04 product directory also publishes total elevation RMS-error and slope RMS-error GeoTIFFs and 100 elevation clones. Both uncertainty rasters are already integrated into the 5 m analysis and independently reprocessed; clone-based illumination intervals remain a separate future analysis.
 - NASA Diviner PRP V2.0 model-derived temperature and water-ice stability-depth context.
 - A separate 80 m LOLA polar elevation/support profile.
-- **In progress:** NASA GSFC PGDA `LPSR_80S_20MPP_ADJ_1km2` LOLA-derived south-polar PSR vector subset (>1 km², 80°S–90°S). A reproducible CI job downloads and hashes the `.SHP/.SHX/.DBF/.PRJ` sidecars, validates the lunar polar-stereographic CRS and tests polygon intersection against the existing 29.6 km Shackleton window. Until that first live build succeeds, the committed site-specific report remains `awaiting_source_processing`; no overlap or nearest-PSR distance is claimed.
+- **Processed:** NASA GSFC PGDA `LPSR_80S_20MPP_ADJ_1km2` LOLA-derived PSR vector subset (>1 km², 80°S–90°S). The build hashes the `.SHP/.SHX/.DBF/.PRJ` sidecars, validates the lunar polar-stereographic CRS, reads all 1,531 features and intersects them against the 29.6 km Shackleton window. Five polygons have positive-area overlap; the union is 245.159114 km² in projected map-plane area. The current processor preserves the source DBF `gid` and `name` fields; the attribute-traceability refresh is being published by CI. The source subset omits smaller PSRs and areas north of 80°S, and polygon overlap is not an ice or illumination measurement.
 
 ## Newly adopted uncertainty products
 
