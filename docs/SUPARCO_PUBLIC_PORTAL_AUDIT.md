@@ -7,7 +7,7 @@
 
 SUPARCO's current public Space4Climate pages expose useful national satellite-monitoring reports. The strongest direct relevance to this project is its **2013–2025 Hunza Basin glacier assessment**, which includes Hispar Glacier, and its dated glacial-lake status bulletins. The glacier page also documents real field activities: ice-core collection, debris-cover surveys, Biafo ground-penetrating radar (GPR), and in-situ glacier fieldwork.
 
-The user-supplied `saccs.sgs-suparco.gov.pk` paths could not be fetched by the available readers in this run. This is a limitation of this audit, not evidence that the portals are private or offline. Current public theme pages are accessible at the links below. No raw GIS export/API endpoint, raster/vector file, hourly station series or reuse licence was verified in the page content.
+All five user-supplied `saccs.sgs-suparco.gov.pk` portal pages were successfully retrieved by a bounded HTTP crawl (HTTP 200), as were the five current Space4Climate theme pages and latest-updates page (11/11 tested pages accessible). The ordinary web reader did not parse some legacy app pages, but the automated crawler successfully fetched their HTML and discovered their public client-side API/service routes. The live EMIS WMS/WFS/WCS endpoints were then queried, and the complete atmospheric WFS collection was retrieved. No complete raw GeoForestry, Geo-Waterways or Coastal raster/vector data layer was downloaded in this intake, and no reuse licence was verified.
 
 ## Five portals
 
