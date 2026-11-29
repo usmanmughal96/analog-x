@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T17:46:32+00:00",
-  "repository_commit_before_manifest_commit": "ec4be38ed6c74047a1bfda8390f622d7ba73a7d6",
+  "generated_at_utc": "2026-11-29T17:51:48+00:00",
+  "repository_commit_before_manifest_commit": "ab05951b6f2c4fd60a8c21e64361fe9e1f1b89d6",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 301,
-  "source_registry_sha256": "4cdfe511daada64777dd628462ea239199af178521e25049e9c7eb7226e6db0b",
+  "source_registry_sha256": "b9d12889eb3434babe038318a1df8e4632abf3d972a4accb71cde27568fc28b8",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -460,11 +460,11 @@
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
       "limitations": [
-        "Catalogue of published summaries, not a downloaded/decoded source raster or vector dataset.",
-        "Do not classify satellite-derived summaries as ANALOG-X in-situ field observations.",
-        "Glacier field activities are documented but raw readings, station coordinates, UTC times, instrument/calibration and uncertainty are not exposed.",
-        "PDGL reporting denominator differs between bulletins and requires reconciliation before trend analysis.",
-        "See data/suparco/public_product_inventory.json for product-specific limitations."
+        "Published institutional reports and activity captions are catalogued; not all underlying geospatial files or field records are publicly downloadable.",
+        "The glacier gallery documents ice-core, GPR, debris-cover survey and in-situ field activities, but raw core/GPR/GNSS values and instrument metadata were not exposed.",
+        "SUPARCO's Forestry page documents an above-ground forest-carbon field-sampling study (trees, shrubs, herbs and litter), but plot measurements, plot IDs/coordinates, protocols and uncertainty were not exposed in the page.",
+        "The 84-lake satellite reporting cohort and later PDGL 130/131/115 cohorts are distinct; do not merge counts without identifier reconciliation.",
+        "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json."
       ]
     },
     {
@@ -504,6 +504,24 @@
         "Dated atmospheric portal data are not ground truth for playa geology, volcanic material, glacier debris, terrain mechanics or rover safety.",
         "Null source values are preserved; numeric summaries are descriptive only and units/processing lineage require confirmation.",
         "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution."
+      ]
+    },
+    {
+      "id": "suparco_forestry_field_sampling_methodology",
+      "state": "reference_only",
+      "provider": "SUPARCO with APSCO / member-state collaboration",
+      "name": "SUPARCO forest carbon stock field-sampling study",
+      "url": "https://suparco.gov.pk/products-services/forestry/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "SUPARCO describes field collection for above-ground forest carbon estimation in tree, shrub, herb and litter samples.",
+        "The publicly accessible summary does not expose plot/sample values, plot IDs, GNSS coordinates, species/biomass observations, lab records, sampling protocol or uncertainty.",
+        "The stated model accuracy greater than 80% is an institutional report statement and has not been independently reproduced.",
+        "No source field values were imported into ANALOG-X's field-validation ledger."
       ]
     }
   ],
@@ -552,8 +570,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 5362,
-      "sha256": "6a2e1f246c9fcbcb960d924a9491bacc95ddae837d6d9284c2316786f8dc0e6a",
+      "size_bytes": 5506,
+      "sha256": "fddc5038d189d55578a83f74cb864213b0b742aca1af2363a894cc095f421d29",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1098,8 +1116,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 34514,
-      "sha256": "4cdfe511daada64777dd628462ea239199af178521e25049e9c7eb7226e6db0b",
+      "size_bytes": 36150,
+      "sha256": "b9d12889eb3434babe038318a1df8e4632abf3d972a4accb71cde27568fc28b8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1176,14 +1194,14 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 9836,
-      "sha256": "419a7f1ce2bd9bcdd43e5f78931ec6a41e8646a18432f1e1ccf20409b6d9bf2b",
+      "size_bytes": 36253,
+      "sha256": "9db66369557b49bf1b6ea161763bf110bc42215cadf943393a30dcfab60e8219",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 32774,
-      "sha256": "6af3b27acddcf6328ed771b0c1adc60ea67f37cd46370e0d49bc8836a096e641",
+      "size_bytes": 34428,
+      "sha256": "212de033e79f676827d9462b247d0bd4f28ce9720f398e744cddcf9218e08b63",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1362,8 +1380,8 @@
     },
     {
       "path": "scripts/audit_suparco_portals.py",
-      "size_bytes": 8999,
-      "sha256": "813901d379fd04e8ed8261354264c6c580550accf39eb35302ef5cfc453a6e26",
+      "size_bytes": 10556,
+      "sha256": "a394dd95cb4838e02e643928484caf5b0bbf4a53c0f6f1f8328a9dbaf0191660",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1620,8 +1638,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 42010,
-      "sha256": "4c05613afe8eac98c52cbc3e850c9126cc7274d18578a9a8e053b5d1f6d26e5f",
+      "size_bytes": 45668,
+      "sha256": "70401817cd581febff44ec4966b75f60ac6b956221094d98708226d0b23c188c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1848,14 +1866,14 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 28250,
-      "sha256": "0a7b4f908fbf6d75051e3cd2b17945e6d15ffaeb149ce0918239301d22133649",
+      "size_bytes": 28935,
+      "sha256": "94a02ed17aaa1c3ad8100946b90a93cb7e37dc13c3e1d887347bedb24982cf0d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 15726,
-      "sha256": "b8cbc7e75887423ad670969e5dc61c9eba48743fe5f81c4c7d4fe5280c024cd1",
+      "size_bytes": 17044,
+      "sha256": "a4bee97210d1b2c8e4a013f2188d612f9cd001c3617314bd932eafdcf546a27b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1872,8 +1890,8 @@
     },
     {
       "path": ".github/workflows/audit-suparco-public-portals.yml",
-      "size_bytes": 1520,
-      "sha256": "4ac7101abecf89e702802d4f125401da920f4cfd7faacbc17793585e4b48491f",
+      "size_bytes": 1606,
+      "sha256": "c588a95ca6674f1eed7164690e12e0d749a50c2a80893656a234ab6c6b3e10d4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
