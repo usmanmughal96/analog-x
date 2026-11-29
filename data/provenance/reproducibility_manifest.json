@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T09:23:25+00:00",
-  "repository_commit_before_manifest_commit": "780ab63cbe67a831bf819e2aab9ad44d4a3b5198",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-11-29T09:23:40+00:00",
+  "repository_commit_before_manifest_commit": "f55becd881102be63fa6e316b373ed0f535bd425",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1094,7 +1094,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "b07027b602e412417a3eb56330a51b11346ed0358cfe84007b0854df0c5d11f6",
+      "sha256": "1bf32824931bad8639cd66332ef7498d2fac1392e15f1227029812e9764acdf9",
       "evidence_class_hint": "processed_or_derived"
     },
     {
