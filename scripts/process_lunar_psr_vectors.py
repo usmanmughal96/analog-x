@@ -24,9 +24,12 @@ from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "moon" / "lola_psr_site_overlap.json"
-BASE_URL = "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LPSR_80S_20MPP_ADJ_1km2"
+BASE_URL = "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LPSR_80S_20MPP_ADJ"
+PRODUCT_ID = "LPSR_80S_20MPP_ADJ"
 SIDECARS = (".SHP", ".SHX", ".DBF", ".PRJ")
-MAX_BYTES = {".SHP": 30_000_000, ".SHX": 1_000_000, ".DBF": 2_000_000, ".PRJ": 20_000}
+# Full south-polar inventory, not only the >1 km² subset. PGDA currently
+# reports 506,349 mapped polygons and large SHP/DBF sidecars.
+MAX_BYTES = {".SHP": 180_000_000, ".SHX": 5_000_000, ".DBF": 130_000_000, ".PRJ": 20_000}
 SITE = {
     "name": "Shackleton Rim / Lunar South Pole",
     "latitude_planetocentric_deg": -89.7668,
@@ -34,7 +37,6 @@ SITE = {
     "study_window_km": 29.6,
 }
 LUNAR_RADIUS_M = 1_737_400.0
-AREA_THRESHOLD_KM2 = 1.0
 NEARBY_REPORT_RADIUS_KM = 50.0
 
 SESSION = requests.Session()
@@ -182,6 +184,8 @@ def analyze_psr_features(
     """Calculate exact projected-plane bbox/polygon intersections and distances."""
     center_point = Point(*site_center)
     rows = []
+    feature_count = 0
+    nonempty_source_ids = []
     invalid_count = 0
     repaired_count = 0
     intersecting_count = 0
@@ -191,6 +195,10 @@ def analyze_psr_features(
     clipped_geometries = []
 
     for index, (attributes, geometry) in enumerate(features):
+        feature_count += 1
+        psr_id_for_trace = _first_attr(attributes, "gid", "PSR_ID", "ID", "OBJECTID", "FID")
+        if psr_id_for_trace not in (None, ""):
+            nonempty_source_ids.append(str(psr_id_for_trace).strip())
         if geometry is None or geometry.is_empty:
             invalid_count += 1
             continue
@@ -252,12 +260,6 @@ def analyze_psr_features(
         if distance_m <= nearby_radius_km * 1000.0:
             rows.append(row)
 
-    source_ids = [
-        _first_attr(attributes, "gid", "PSR_ID", "ID", "OBJECTID", "FID")
-        for attributes, geometry in features
-        if geometry is not None and not geometry.is_empty
-    ]
-    nonempty_source_ids = [str(value).strip() for value in source_ids if value not in (None, "")]
     duplicate_source_ids = len(nonempty_source_ids) - len(set(nonempty_source_ids))
     rows.sort(
         key=lambda row: (
@@ -273,7 +275,7 @@ def analyze_psr_features(
         overlap_area_total_km2 = float(unary_union(clipped_geometries).area) / 1_000_000.0
     duplicate_overlap_area_km2 = max(0.0, overlap_area_sum_km2 - overlap_area_total_km2)
     return {
-        "feature_count_in_source": len(features),
+        "feature_count_in_source": feature_count,
         "attribute_traceability": {
             "expected_source_id_field": "gid",
             "expected_source_name_field": "name",
@@ -282,7 +284,7 @@ def analyze_psr_features(
             "duplicate_source_id_count": duplicate_source_ids,
             "source_id_completeness_pct": round(
                 len(nonempty_source_ids) / len(features) * 100.0, 4
-            ) if features else None,
+            ) if feature_count else None,
             "note": "Source DBF area_km2 is retained separately; computed geometry area is measured in the delivered projected map plane.",
         },
         "invalid_or_empty_geometry_count": invalid_count,
@@ -321,14 +323,14 @@ def update_source_registry() -> None:
         "provider": "NASA GSFC Planetary Geodesy Data Archive / LOLA",
         "state": "processed",
         "data_type": "LOLA-derived permanently shadowed-region polygon vectors and Shackleton AOI intersection summary",
-        "resolution": "LPSR_80S_20MPP_ADJ_1km2; 20 m source grid spacing; polygons filtered to area >1 km²",
-        "coverage": "80°S to 90°S; mapped PSR polygons larger than 1 km²; exact Shackleton 29.6 km study-window intersection computed in the source south-polar stereographic CRS",
+        "resolution": "LPSR_80S_20MPP_ADJ; full mapped polygon inventory; 20 m source grid spacing",
+        "coverage": "80°S to 90°S; full PGDA mapped PSR polygon inventory without the >1 km² catalogue filter; exact Shackleton 29.6 km study-window intersection computed in the source south-polar stereographic CRS",
         "artifacts": ["data/moon/lola_psr_site_overlap.json"],
         "url": "https://pgda.gsfc.nasa.gov/products/90",
         "data_doi": "https://doi.org/10.60903/gsfcpgda-lola-spole",
         "limitations": [
             "This is a LOLA-topography-derived mapped permanent-shadow product, not a water-ice detection or resource-abundance measurement.",
-            "The published subset includes only mapped polygons larger than 1 km² and covers 80°S to the south pole; smaller PSRs and regions north of 80°S are not represented.",
+            "The published full vector inventory covers 80°S to the south pole; mapped regions north of 80°S are not represented.",
             "The 20 m source grid spacing is not a guarantee of 20 m boundary accuracy.",
             "AOI intersection does not establish current mission-date illumination, ice accessibility, rover trafficability, landing safety or mission suitability.",
             "Raw shapefile sidecars are downloaded and SHA-256 hashed during the build; only the derived site-specific JSON summary is committed."
@@ -357,17 +359,19 @@ def main() -> None:
             encoding="latin1",
         )
         fields = [item[0] for item in reader.fields[1:]]
-        features = []
-        for shape_record in reader.iterShapeRecords():
-            record = shape_record.record.as_dict()
-            if not getattr(shape_record.shape, "points", None):
-                features.append((record, None))
-                continue
-            geom = shape(shape_record.shape.__geo_interface__)
-            features.append((record, geom))
-        reader.close()
 
-        analysis = analyze_psr_features(features, aoi, center, inverse)
+        def iter_features():
+            # Stream the 506k-feature source inventory rather than retaining
+            # the full shapefile geometry set in memory.
+            for shape_record in reader.iterShapeRecords():
+                record = shape_record.record.as_dict()
+                if not getattr(shape_record.shape, "points", None):
+                    yield record, None
+                else:
+                    yield record, shape(shape_record.shape.__geo_interface__)
+
+        analysis = analyze_psr_features(iter_features(), aoi, center, inverse)
+        reader.close()
         center_lon_back, center_lat_back = inverse.transform(*center)
         output = {
             "schema_version": "1.0.0",
@@ -388,13 +392,13 @@ def main() -> None:
             },
             "source": {
                 "provider": "NASA GSFC Planetary Geodesy Data Archive / LOLA",
-                "product": "LPSR_80S_20MPP_ADJ_1km2",
+                "product": PRODUCT_ID,
                 "url": "https://pgda.gsfc.nasa.gov/products/90",
                 "data_doi": "https://doi.org/10.60903/gsfcpgda-lola-spole",
                 "paper_doi": "https://doi.org/10.3847/PSJ/acf3e1",
-                "catalogue_area_threshold_km2": AREA_THRESHOLD_KM2,
-                "catalogue_population_reported": 1531,
-                "coverage": "80°S to 90°S; south-polar LOLA-derived PSR polygons larger than 1 km²",
+                "catalogue_area_threshold_km2": None,
+                "catalogue_population_reported": 506349,
+                "coverage": "80°S to 90°S; full south-polar LOLA-derived mapped PSR polygon inventory without the >1 km² filter",
                 "native_grid_spacing_m": 20,
                 "limitation": "20 m is the source grid spacing, not a guarantee of 20 m boundary accuracy.",
                 "sidecars": downloads,
@@ -417,7 +421,7 @@ def main() -> None:
             "analysis": analysis,
             "interpretation": [
                 "A mapped LOLA PSR polygon is evidence of a modeled permanently shadowed terrain region at the source product's support; it is not an ice detection.",
-                "The 1 km² product omits smaller mapped PSRs and covers only 80°S to the pole.",
+                "The source covers 80°S to the pole but does not include mapped regions north of 80°S.",
                 "Intersection does not establish current mission-date illumination, ice abundance, accessibility, thickness, purity or reserves.",
                 "A bounding-box or polygon intersection does not establish rover trafficability, landing safety or operational suitability.",
                 "Historical Diviner and WAC products remain separate measurements with separate dates and methods.",
