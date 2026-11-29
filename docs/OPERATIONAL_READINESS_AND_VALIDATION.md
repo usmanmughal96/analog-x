@@ -66,6 +66,14 @@ Never commit, email to reviewers or publish the private case key. The evaluator 
 
 The [field-validation.html](../field-validation.html) kit captures observations locally in the browser. The repository ledger remains empty until real, documented observations are deliberately exported, checked and incorporated.
 
+### SUPARCO EMIS WFS data intake — completed as portal evidence
+
+A read-only intake archived the full `emis:atmospheric_data` collection as a 2,363-feature WGS84 GeoJSON and CSV, with XSD and API QA report. Records cover 17 location labels and 139 months (one record per label per calendar month; no duplicate location-month rows), 2015-01 through 2026-07. The feature fields include date, city, point geometry and atmospheric/weather attributes. The schema does not expose station ID, instrument/sensor, method, calibration, quality flag or uncertainty; data origin is not verified. Treat it as partially processed SUPARCO atmospheric portal data, not reference-grade station validation or ANALOG-X geological field evidence.
+
+The 20 May 2026 glacial-lake report adds 15 identified lake IDs with up to three satellite area snapshots (6/13/18 May) and 2025 max-area comparison from a separate 84-lake inventory. The 84-lake cohort is distinct from later PDGL 130/131/115 bulletins. These are satellite-area observations, not water-level gauges or field discharge measurements.
+
+Artifacts and limitations are described in [the SUPARCO public portal audit](SUPARCO_PUBLIC_PORTAL_AUDIT.md), [the structured inventory](../data/suparco/public_product_inventory.json) and the [SUPARCO evidence workspace](../suparco-evidence.html). The physical field ledger remains unchanged at zero observations.
+
 ### SUPARCO public source intake
 
 SUPARCO's public Space4Climate summaries now provide satellite-derived context for the Hunza/Hispar cryosphere, glacial-lake status, forest disturbance, river morphology and coastal change. Its glacier portal also documents ice-core, debris-cover survey and Biafo GPR field activities. The public pages reviewed do not expose the corresponding raw field measurement tables, GNSS coordinates, UTC measurement times, instrument/calibration records, uncertainty or sample custody. These references are catalogued in [the SUPARCO audit](SUPARCO_PUBLIC_PORTAL_AUDIT.md) and [structured inventory](../data/suparco/public_product_inventory.json); they are not field-ledger records. EPA calibration context in the smog bulletin is not measurement evidence from the project's geological field sites.
