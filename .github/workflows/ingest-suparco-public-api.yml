@@ -1,0 +1,45 @@
+name: Ingest read-only SUPARCO public API data
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ingest-suparco-public-api.yml"
+      - "scripts/ingest_suparco_public_api.py"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: analogx-suparco-api-ingest
+  queue: max
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install HTTP client
+        run: python -m pip install requests
+      - name: Run tests and bounded public API ingestion
+        run: |
+          python -m py_compile scripts/ingest_suparco_public_api.py
+          python -m unittest tests.test_suparco_public_api
+          python scripts/ingest_suparco_public_api.py
+      - name: Commit public API responses and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/suparco/api_ingest_report.json data/suparco/api_responses/
+          if git diff --cached --quiet -- data/suparco/api_ingest_report.json data/suparco/api_responses/; then
+            echo "No SUPARCO API response changes."
+          else
+            git commit -m "Ingest bounded SUPARCO public API responses"
+            git push
+          fi
