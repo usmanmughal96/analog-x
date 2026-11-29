@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v21";
+const CACHE_VERSION="analogx-offline-v22";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
@@ -12,7 +12,7 @@ const APP_FILES=[
  "./assets/analogx-field-passport.css?v=20261115-offline"
 ];
 const DATA_FILES=[
- "./data/agents/candidate_catalog.json","./data/transferability/transferability.json","./data/field_validation/campaign_plan.json","./data/analog_benchmark/regional_window_scan.json","./data/source_registry.json","./science/field_validation_protocol.json","./data/field_validation/observations.json","./data/validation/quantitative_validation.json","./data/validation/independent_analog_review_packet.json","./data/validation/independent_analog_label_validation.json",
+ "./data/agents/candidate_catalog.json","./data/transferability/transferability.json","./data/field_validation/campaign_plan.json","./data/analog_benchmark/regional_window_scan.json","./data/source_registry.json","./science/field_validation_protocol.json","./data/field_validation/observations.json","./data/validation/quantitative_validation.json","./data/validation/independent_analog_review_packet.json","./data/validation/independent_analog_label_validation.json","./data/validation/rover_mobility_assessment.json","./data/validation/atfa_external_review_packet.json",
  "./data/planetary/pds_search.json","./data/planetary/archive_discovery.json","./data/nasa/modis_browse_index.json","./data/power/index.json",
  "./data/power/koh.json","./data/power/dallol.json","./data/power/atacama.json",
  "./data/power/mcmurdo.json","./data/power/haughton.json","./data/power/iceland.json",
@@ -20,7 +20,7 @@ const DATA_FILES=[
  "./data/power/chagai_small_playas.json","./data/power/hamun_i_mashkel.json",
  "./data/pakistan/imagery/index.json","./data/pakistan/quicklooks/index.json",
  "./data/terrain/terrain_comparison.json","./data/moon/shackleton_lola_80m.json","./data/moon/shackleton_polar_evidence.json",
- "./data/moon/shackleton_diviner_prp.json","./data/moon/lola_psr_site_overlap.json","./data/nasa/earthdata_cmr_catalog.json",
+ "./data/moon/shackleton_diviner_prp.json","./data/moon/shackleton_diviner_qa.json","./data/moon/lola_psr_site_overlap.json","./data/nasa/earthdata_cmr_catalog.json",
  "./data/pakistan/quicklooks/chagai_small_playas.png",
  "./data/pakistan/quicklooks/hamun_i_mashkel.png",
  "./data/pakistan/quicklooks/hispar_glacier.png",
