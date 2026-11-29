@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:00:28+00:00",
-  "repository_commit_before_manifest_commit": "6b254e1613e61323d4ae739b862e84fe4669a4a0",
+  "generated_at_utc": "2026-11-29T18:02:46+00:00",
+  "repository_commit_before_manifest_commit": "199b8dba9045b4aec6cdf451fa844354f80da1cf",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 311,
-  "source_registry_sha256": "49a3807e1e91a30c81bab969ac90dac015f025935cab8f2a557b67290a4ba7fe",
+  "source_registry_sha256": "b6da89ef0f123251761b643942e7a99db55335eb297ab9c7c6d492d3a9576086",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -534,16 +534,22 @@
       "artifacts": [
         "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
         "data/suparco/api_responses/geoforestry_top_districts_2025.json",
+        "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
+        "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
+        "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
+        "data/suparco/api_responses/geoforestry_district_boundaries_chagai.json",
+        "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json",
         "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
         "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
         "data/suparco/api_ingest_report.json"
       ],
       "limitations": [
-        "National 2019/2025 forest-cover totals and top-10 district ranking were retrieved from public GeoForestry JSON endpoints on 29 November 2026.",
-        "Summary statistics do not contain the underlying plot/sample records, classification algorithm version, training/validation split, error matrix or uncertainty.",
-        "One z0 vector tile and one 256x256 raster tile were sampled only; neither is a complete vector/raster dataset.",
-        "Do not treat modelled/mapped forest-cover outputs as direct field observations or as evidence of geology-site or rover terrain suitability.",
-        "The separate SUPARCO forestry field-sampling methodology reference describes actual sampling but raw plot values remain unavailable."
+        "Public GeoForestry stats routes returned national summary values, province-filtered summary/ranking outputs, and Chagai/Washuk administrative boundaries.",
+        "Summary statistics do not include the underlying plot/sample records, classification method/version, training/validation split, error matrix, QA or uncertainty.",
+        "One z0 vector tile and one 256x256 raster tile were sampled; neither is a complete national vector/raster download.",
+        "Chagai and Washuk boundaries are administrative MultiPolygons with label points, not GNSS field stations, candidate playa outlines or safe access routes.",
+        "Forest-cover and biomass map layers are remote-sensing/portal products, not direct field observations at the ANALOG-X geological candidate sites.",
+        "The separate SUPARCO forestry methodology reference describes field sample collection, but raw plot measurements remain unavailable."
       ]
     }
   ],
@@ -592,8 +598,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 5506,
-      "sha256": "fddc5038d189d55578a83f74cb864213b0b742aca1af2363a894cc095f421d29",
+      "size_bytes": 5643,
+      "sha256": "1a364c73d19e929381326d419512562f2f54b40277cf0373353e5b7482c873dd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1138,8 +1144,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 38114,
-      "sha256": "49a3807e1e91a30c81bab969ac90dac015f025935cab8f2a557b67290a4ba7fe",
+      "size_bytes": 38714,
+      "sha256": "b6da89ef0f123251761b643942e7a99db55335eb297ab9c7c6d492d3a9576086",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1282,8 +1288,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 42315,
-      "sha256": "52ee0daa6b03d37d79dee5373af7e4ef734f7340352cbbe8364725b3c4d081e2",
+      "size_bytes": 46081,
+      "sha256": "bf295a0c2c93fe0d438b42ece205652af8d956213f895cd3a2debebfee6e9ad6",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1720,8 +1726,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 45668,
-      "sha256": "70401817cd581febff44ec4966b75f60ac6b956221094d98708226d0b23c188c",
+      "size_bytes": 46569,
+      "sha256": "2c55ae070194d42f27649553d70994bea44bd4f2587757f0d4a1d0c4943a1a1a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
