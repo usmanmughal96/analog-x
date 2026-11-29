@@ -203,6 +203,37 @@ assert(suparcoInventory.products.some((p) => p.id === "hunza_glacier_change_2013
 assert(suparcoInventory.products.some((p) => p.id === "glof_status_snapshots_2026"), "SUPARCO glacial-lake status snapshots are missing");
 assert.equal(suparcoInventory.field_activity_documentation.raw_values_available, false, "Do not imply SUPARCO field activity photos are raw data");
 assert.equal(suparcoInventory.ingestion_decision.field_ledger_changed, false, "SUPARCO context must not fabricate project field observations");
+const suparcoMay20 = suparcoInventory.products.find((p) => p.id === "glof_status_snapshots_2026")?.may_20_2026_identified_lake_time_series;
+assert.equal(suparcoMay20.reported_inventory_total, 84, "The May 2026 identified lake series belongs to the 84-lake cohort");
+assert.equal(suparcoMay20.lake_records.length, 15, "SUPARCO's 15 identified lake records must be preserved");
+assert(suparcoMay20.lake_records.every((lake) => lake.lake_id && lake.area_km2_by_date && Object.hasOwn(lake.area_km2_by_date, "2026-05-18")), "SUPARCO lake series require stable lake ID and dated observations");
+assert.equal(suparcoMay20.spatial_join_allowed, false, "Do not infer lake coordinates from district labels");
+assert.equal(suparcoInventory.api_ingestion.atmospheric_feature_collection.feature_count, 2363, "Full SUPARCO EMIS WFS feature count changed");
+assert.equal(suparcoInventory.api_ingestion.atmospheric_feature_collection.unique_city_or_location_count, 17);
+assert.equal(suparcoInventory.api_ingestion.atmospheric_feature_collection.monthly_structure.unique_calendar_months, 139);
+assert.equal(suparcoInventory.api_ingestion.atmospheric_feature_collection.monthly_structure.duplicate_location_month_rows, 0);
+assert.equal(suparcoInventory.api_ingestion.raw_project_field_observations_added, 0, "Portal observations must not be mislabeled as project field measurements");
+const suparcoApiReport = JSON.parse(read("data/suparco/api_ingest_report.json"));
+const suparcoAtmosphere = suparcoApiReport.results.find((entry) => entry.id === "emis_wfs_full_atmospheric_data");
+assert.equal(suparcoAtmosphere.status, "retrieved_full_feature_collection");
+assert.equal(suparcoAtmosphere.number_matched, 2363);
+assert.equal(suparcoAtmosphere.summary.unique_city_count, 17);
+assert.equal(suparcoAtmosphere.summary.unique_month_count, 139);
+assert.equal(suparcoAtmosphere.summary.city_month_pair_count, 2363);
+assert.equal(suparcoAtmosphere.summary.duplicate_city_month_records, 0);
+assert.equal(suparcoAtmosphere.summary.records_per_city_min, 139);
+assert.equal(suparcoAtmosphere.summary.records_per_city_max, 139);
+assert.equal(suparcoAtmosphere.summary.measurement_provenance_fields_present.length, 0, "The WFS schema does not expose instrument/station provenance");
+assert.equal(suparcoAtmosphere.summary.record_cadence_interpretation, "one record per location label per calendar month in this collection");
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_emis_wfs_atmospheric_points" && source.state === "partially_processed"), "Retrieved SUPARCO EMIS WFS dataset must be registered as partially processed");
+assert(sourceRegistry.sources.some((source) => source.id === "suparco_glacial_lake_satellite_area_84_cohort" && source.state === "reference_only"), "SUPARCO lake-area transcriptions must retain satellite/reference-only status");
+const suparcoPortalAudit = JSON.parse(read("data/suparco/portal_access_audit.json"));
+assert.equal(suparcoPortalAudit.pages.length, 11, "All five legacy and five current SUPARCO pages plus updates must be audited");
+assert(suparcoPortalAudit.pages.every((page) => page.status === "accessible" && page.http_status === 200), "All SUPARCO portal crawl pages must remain publicly retrievable");
+assert(read("suparco-evidence.html").includes("atmosCity"), "SUPARCO atmospheric data explorer must be present");
+assert(read("suparco-evidence.html").includes("emis_atmospheric_data_2363.csv"), "SUPARCO atmospheric explorer must load the archived CSV");
+assert(read("data/suparco/api_responses/emis_atmospheric_data_2363.csv").startsWith("feature_id,longitude,latitude"), "SUPARCO atmospheric CSV export is missing");
+
 assert(read("suparco-evidence.html").includes("public_product_inventory.json"), "SUPARCO evidence workspace must load its provenance inventory");
 assert(sourceRegistry.sources.some((source) => source.id === "suparco_space4climate_public_products" && source.state === "reference_only"), "SUPARCO public report summaries must remain reference-only until raw science files are processed");
 
