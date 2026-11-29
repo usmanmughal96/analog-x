@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:36:57+00:00",
-  "repository_commit_before_manifest_commit": "6b5f8afa4ef01d9e6a63f0883d7947c61d659840",
+  "generated_at_utc": "2026-11-29T18:38:27+00:00",
+  "repository_commit_before_manifest_commit": "34942920232528bef1302c91d5b3fedf112f84cb",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 324,
-  "source_registry_sha256": "7d65e4c4796d692ce95f86407fcef05e2ab1afa286b0cdd253546bf6bd06eef2",
+  "source_registry_sha256": "ce21d5831f4fe09dda9d69915f00f02f8ab3e68c7e0341ab979293062db4c6ef",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -504,7 +504,10 @@
         "Schema lacks station ID, sensor/instrument, measurement method, calibration, QA flag and uncertainty; do not classify as certified EPA reference-station data.",
         "Dated atmospheric portal data are not ground truth for playa geology, volcanic material, glacier debris, terrain mechanics or rover safety.",
         "Null source values are preserved; numeric summaries are descriptive only and units/processing lineage require confirmation.",
-        "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution."
+        "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution.",
+        "SUPARCO's Environment page documents a mobile laboratory capable of measuring CO2, CO, SOx, NOx, ground-level O3, black carbon, mercury and particulate matter; this is institutional capability evidence, not proof that individual EMIS WFS rows came from that lab.",
+        "The 27 November 2026 Space4Climate smog bulletin acknowledges hourly reference-grade Punjab EPA PM2.5 data used to calibrate/validate a modelled ground-level PM2.5 product. Its public bulletin does not expose the underlying hourly EPA station rows.",
+        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified."
       ]
     },
     {
@@ -588,6 +591,39 @@
         "It describes field-measurement baselines and a multispectral/L-band SAR/hyperspectral data approach but contains no numeric sample table or plot coordinates.",
         "Do not assume the 2017 selected areas are exact final 2021 sample-plot footprints without the project's final report or geospatial data.",
         "Not an ANALOG-X geological field observation dataset."
+      ]
+    },
+    {
+      "id": "suparco_environmental_mobile_lab_capabilities",
+      "state": "reference_only",
+      "provider": "SUPARCO",
+      "name": "SUPARCO environmental mobile laboratory and chemistry laboratory capabilities",
+      "url": "https://www.suparco.gov.pk/products-services/environment/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "The page lists mobile-lab pollutants and environmental-chemistry laboratory equipment but provides no raw observations, timestamps, station IDs, coordinates, instrument-to-record mapping or calibration/uncertainty data.",
+        "A capability description must not be converted to a field observation record."
+      ]
+    },
+    {
+      "id": "space4climate_2026_11_27_smog_bulletin_ground_validation",
+      "state": "reference_only",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences; Punjab EPA/EPCCD ground data acknowledged",
+      "name": "Space4Climate SMOG Bulletin \u2014 ground validation provenance",
+      "url": "https://space4climate.gov.pk/smog-bulletin/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "Published ground-level PM2.5 values are model estimates, not direct station measurements.",
+        "The bulletin acknowledges hourly reference-grade EPA PM2.5 data for calibration/validation but does not provide the raw hourly station series in the public bulletin.",
+        "AOD and NO2 are satellite-column products, not surface concentrations."
       ]
     }
   ],
@@ -1182,8 +1218,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 41870,
-      "sha256": "7d65e4c4796d692ce95f86407fcef05e2ab1afa286b0cdd253546bf6bd06eef2",
+      "size_bytes": 44758,
+      "sha256": "ce21d5831f4fe09dda9d69915f00f02f8ab3e68c7e0341ab979293062db4c6ef",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1404,8 +1440,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 62518,
-      "sha256": "6eda35feb0ca42933a884b20cb1520888c9c554e1ca72cba0598a508dd788002",
+      "size_bytes": 65774,
+      "sha256": "e59924b79dcded53d66f8cbf3d9ab0aae588a5fad27c1063f1c4d42c8338dd72",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2070,14 +2106,14 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 30185,
-      "sha256": "166db1580c4a34e7d0d077c0239cf6f624b7d11a1a387ab0298eaab1370b85c3",
+      "size_bytes": 30618,
+      "sha256": "6bf3cabcba7edab6df6866a475a5ffc87780cdd5b9a5423f77dec40b6007fde5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 25983,
-      "sha256": "af0dce50ce9a66a86557f59301dbcf262abc590e660e37b90f8e08590cf3a0de",
+      "size_bytes": 27846,
+      "sha256": "fd4393fe8c86cbcf3fedfd70d93dfe9a0a37859121662c734909fc6cb0944de3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
