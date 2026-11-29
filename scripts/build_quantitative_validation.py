@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-import math
 """Build transparent global, robustness, second-source, geology and field evidence diagnostics."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
