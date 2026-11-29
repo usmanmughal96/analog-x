@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "generated_at_utc": "2026-11-29T09:19:57+00:00",
+  "generated_at_utc": "2026-11-29T09:22:02+00:00",
   "status": "diagnostic_only",
   "ranking_release": {
     "status": "ready",
@@ -51,6 +51,654 @@
       "top_25_overlap": 1,
       "top_100_overlap": 11,
       "median_score_family_gap_points": 36.4094,
+      "rank_family_blend_sensitivity": {
+        "status": "computed_diagnostic_only",
+        "method": "Blend core and secondary rank percentiles at fixed 0.1 increments from 0:100 to 100:0; compare each blended top-K with the declared core-only top-K.",
+        "candidate_pool_size": 1200,
+        "top_k": 25,
+        "weight_trials": [
+          {
+            "core_family_weight": 0.0,
+            "secondary_family_weight": 1.0,
+            "spearman_vs_core_rank": -0.0291,
+            "top_25_overlap_with_core": 1,
+            "top_25_overlap_pct_with_core": 4.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N35_00_E066_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N27_00_E086_00_DEM_r6_c6",
+              "Copernicus_DSM_COG_30_N00_00_W066_00_DEM_r42_c30",
+              "Copernicus_DSM_COG_30_N42_00_E081_00_DEM_r78_c18",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N66_00_W065_00_DEM_r18_c18",
+              "Copernicus_DSM_COG_30_N51_00_W127_00_DEM_r24_c48",
+              "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N35_00_E077_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r30_c12",
+              "Copernicus_DSM_COG_30_N36_00_E137_00_DEM_r78_c54",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r108_c66",
+              "Copernicus_DSM_COG_30_N37_00_E071_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N26_00_E096_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N35_00_E072_00_DEM_r30_c90",
+              "Copernicus_DSM_COG_30_N37_00_E070_00_DEM_r12_c90",
+              "Copernicus_DSM_COG_30_S83_00_E161_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N47_00_E011_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N70_00_W029_00_DEM_r84_c30",
+              "Copernicus_DSM_COG_30_N69_00_W029_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_S31_00_W071_00_DEM_r54_c36",
+              "Copernicus_DSM_COG_30_N49_00_W126_00_DEM_r66_c12",
+              "Copernicus_DSM_COG_30_N42_00_E085_00_DEM_r84_c12"
+            ]
+          },
+          {
+            "core_family_weight": 0.1,
+            "secondary_family_weight": 0.9,
+            "spearman_vs_core_rank": -0.1363,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N35_00_E066_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N37_00_E070_00_DEM_r12_c90",
+              "Copernicus_DSM_COG_30_S22_00_E055_00_DEM_r0_c48",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_S31_00_W071_00_DEM_r54_c36",
+              "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N40_00_E020_00_DEM_r96_c24",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_N50_00_W119_00_DEM_r42_c60",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_N57_00_W132_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_N52_00_W121_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_N61_00_W128_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r30_c12"
+            ]
+          },
+          {
+            "core_family_weight": 0.2,
+            "secondary_family_weight": 0.8,
+            "spearman_vs_core_rank": -0.257,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N35_00_E066_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_S22_00_E055_00_DEM_r0_c48",
+              "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N37_00_E070_00_DEM_r12_c90",
+              "Copernicus_DSM_COG_30_N50_00_W119_00_DEM_r42_c60",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_N61_00_W128_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N52_00_W121_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N43_00_E086_00_DEM_r90_c54"
+            ]
+          },
+          {
+            "core_family_weight": 0.3,
+            "secondary_family_weight": 0.7,
+            "spearman_vs_core_rank": -0.3964,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_S22_00_E055_00_DEM_r0_c48",
+              "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_N35_00_E066_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N50_00_W119_00_DEM_r42_c60",
+              "Copernicus_DSM_COG_30_N43_00_E086_00_DEM_r90_c54",
+              "Copernicus_DSM_COG_30_N61_00_W128_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N52_00_W121_00_DEM_r24_c18"
+            ]
+          },
+          {
+            "core_family_weight": 0.4,
+            "secondary_family_weight": 0.6,
+            "spearman_vs_core_rank": -0.5513,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_S22_00_E055_00_DEM_r0_c48",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N43_00_E086_00_DEM_r90_c54",
+              "Copernicus_DSM_COG_30_N35_00_E066_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N61_00_W128_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N50_00_W119_00_DEM_r42_c60",
+              "Copernicus_DSM_COG_30_S43_00_W073_00_DEM_r66_c72"
+            ]
+          },
+          {
+            "core_family_weight": 0.5,
+            "secondary_family_weight": 0.5,
+            "spearman_vs_core_rank": -0.7104,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_S22_00_E055_00_DEM_r0_c48",
+              "Copernicus_DSM_COG_30_N30_00_E079_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N43_00_E086_00_DEM_r90_c54",
+              "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_S43_00_W073_00_DEM_r66_c72",
+              "Copernicus_DSM_COG_30_N27_00_E087_00_DEM_r36_c90"
+            ]
+          },
+          {
+            "core_family_weight": 0.6,
+            "secondary_family_weight": 0.4,
+            "spearman_vs_core_rank": -0.8406,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N30_00_E079_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "Copernicus_DSM_COG_30_N52_00_E100_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r66_c48",
+              "Copernicus_DSM_COG_30_N27_00_E087_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N68_00_W029_00_DEM_r6_c36",
+              "Copernicus_DSM_COG_30_N43_00_E086_00_DEM_r90_c54",
+              "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54"
+            ]
+          },
+          {
+            "core_family_weight": 0.7,
+            "secondary_family_weight": 0.3,
+            "spearman_vs_core_rank": -0.9252,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N30_00_E079_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N52_00_E100_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_N68_00_W029_00_DEM_r6_c36",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r66_c48",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_N27_00_E087_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_N40_00_E072_00_DEM_r108_c30",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c108",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_N44_00_E083_00_DEM_r108_c78",
+              "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N36_00_E050_00_DEM_r24_c48"
+            ]
+          },
+          {
+            "core_family_weight": 0.8,
+            "secondary_family_weight": 0.2,
+            "spearman_vs_core_rank": -0.9721,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N52_00_E100_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_N68_00_W029_00_DEM_r6_c36",
+              "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r66_c48",
+              "Copernicus_DSM_COG_30_N30_00_E079_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N40_00_E072_00_DEM_r108_c30",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N11_00_W086_00_DEM_r54_c42",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c108",
+              "Copernicus_DSM_COG_30_N36_00_E050_00_DEM_r24_c48",
+              "Copernicus_DSM_COG_30_N27_00_E087_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_N44_00_E083_00_DEM_r108_c78",
+              "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "Copernicus_DSM_COG_30_N29_00_E099_00_DEM_r60_c36",
+              "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0"
+            ]
+          },
+          {
+            "core_family_weight": 0.9,
+            "secondary_family_weight": 0.1,
+            "spearman_vs_core_rank": -0.9941,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N68_00_W029_00_DEM_r6_c36",
+              "Copernicus_DSM_COG_30_N52_00_E100_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r66_c48",
+              "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N30_00_E079_00_DEM_r18_c60",
+              "Copernicus_DSM_COG_30_N11_00_W086_00_DEM_r54_c42",
+              "Copernicus_DSM_COG_30_N40_00_E072_00_DEM_r108_c30",
+              "Copernicus_DSM_COG_30_N49_00_W123_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_N36_00_E050_00_DEM_r24_c48",
+              "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_S07_00_E147_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c108",
+              "Copernicus_DSM_COG_30_N30_00_E094_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N31_00_E096_00_DEM_r36_c54",
+              "Copernicus_DSM_COG_30_N26_00_W108_00_DEM_r36_c66",
+              "Copernicus_DSM_COG_30_N27_00_E087_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_S10_00_W076_00_DEM_r60_c12",
+              "Copernicus_DSM_COG_30_N51_00_W128_00_DEM_r96_c72"
+            ]
+          },
+          {
+            "core_family_weight": 1.0,
+            "secondary_family_weight": 0.0,
+            "spearman_vs_core_rank": -1.0,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N68_00_W029_00_DEM_r6_c36",
+              "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "Copernicus_DSM_COG_30_N25_00_W101_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_S70_00_W070_00_DEM_r102_c6",
+              "Copernicus_DSM_COG_30_N52_00_E100_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_N61_00_W044_00_DEM_r102_c30",
+              "Copernicus_DSM_COG_30_N49_00_W123_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_N31_00_E096_00_DEM_r36_c54",
+              "Copernicus_DSM_COG_30_N40_00_E024_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_N82_00_W077_00_DEM_r72_c12",
+              "Copernicus_DSM_COG_30_N47_00_E010_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N11_00_W086_00_DEM_r54_c42",
+              "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_S73_00_E166_00_DEM_r102_c6",
+              "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_S07_00_E147_00_DEM_r12_c0",
+              "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r66_c48",
+              "Copernicus_DSM_COG_30_S02_00_E121_00_DEM_r84_c30",
+              "Copernicus_DSM_COG_30_N56_00_E110_00_DEM_r96_c36",
+              "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N51_00_W128_00_DEM_r96_c72",
+              "Copernicus_DSM_COG_30_N28_00_E093_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_N30_00_E094_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54"
+            ]
+          }
+        ],
+        "summary": {
+          "trial_count": 11,
+          "top_k_overlap_min": 0,
+          "top_k_overlap_median": 0.0,
+          "top_k_overlap_max": 1,
+          "spearman_vs_core_min": -1.0,
+          "spearman_vs_core_median": -0.7104,
+          "candidates_in_core_top_k_at_all_weights": [],
+          "top_candidates_by_sweep_frequency": [
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+              "selected_trials": 10,
+              "selection_frequency_pct": 90.91
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S04_00_E139_00_DEM_r66_c6",
+              "selected_trials": 10,
+              "selection_frequency_pct": 90.91
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S83_00_E165_00_DEM_r6_c0",
+              "selected_trials": 10,
+              "selection_frequency_pct": 90.91
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N22_00_E098_00_DEM_r96_c66",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N42_00_E043_00_DEM_r6_c72",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N42_00_E070_00_DEM_r96_c66",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N52_00_W128_00_DEM_r18_c60",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S07_00_W079_00_DEM_r72_c60",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E102_00_DEM_r84_c54",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N51_00_W124_00_DEM_r114_c0",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N72_00_W029_00_DEM_r24_c30",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S66_00_W064_00_DEM_r48_c6",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S02_00_E133_00_DEM_r66_c108",
+              "selected_trials": 7,
+              "selection_frequency_pct": 63.64
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N24_00_W100_00_DEM_r18_c6",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N32_00_E107_00_DEM_r60_c30",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N35_00_E073_00_DEM_r108_c36",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N43_00_E018_00_DEM_r84_c54",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r78_c60",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N78_00_W079_00_DEM_r24_c6",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E087_00_DEM_r36_c90",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E079_00_DEM_r18_c60",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N35_00_E066_00_DEM_r114_c42",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N43_00_E086_00_DEM_r90_c54",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N52_00_E100_00_DEM_r12_c0",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N58_00_W134_00_DEM_r66_c48",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N68_00_W029_00_DEM_r6_c36",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S22_00_E055_00_DEM_r0_c48",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N50_00_W119_00_DEM_r42_c60",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N61_00_W128_00_DEM_r24_c36",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N11_00_W086_00_DEM_r54_c42",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N36_00_E050_00_DEM_r24_c48",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N37_00_E070_00_DEM_r12_c90",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N40_00_E072_00_DEM_r108_c30",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N52_00_W121_00_DEM_r24_c18",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c108",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r30_c12",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E094_00_DEM_r114_c30",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N31_00_E096_00_DEM_r36_c54",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N44_00_E083_00_DEM_r108_c78",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N49_00_W123_00_DEM_r0_c30",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N51_00_W128_00_DEM_r96_c72",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S07_00_E147_00_DEM_r12_c0",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S31_00_W071_00_DEM_r54_c36",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S43_00_W073_00_DEM_r66_c72",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N00_00_W066_00_DEM_r42_c30",
+              "selected_trials": 1,
+              "selection_frequency_pct": 9.09
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N25_00_W101_00_DEM_r66_c84",
+              "selected_trials": 1,
+              "selection_frequency_pct": 9.09
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N26_00_E096_00_DEM_r42_c6",
+              "selected_trials": 1,
+              "selection_frequency_pct": 9.09
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N26_00_W108_00_DEM_r36_c66",
+              "selected_trials": 1,
+              "selection_frequency_pct": 9.09
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E086_00_DEM_r6_c6",
+              "selected_trials": 1,
+              "selection_frequency_pct": 9.09
+            }
+          ]
+        },
+        "limitations": [
+          "Both score families are derived from the same Copernicus GLO-90 source; this is not independent-source validation.",
+          "The test blends rank percentiles within the retained shortlist; it does not perturb the original raw feature weights or rescan the global inventory.",
+          "Rank stability does not establish analog validity, field truth, calibrated accuracy or mission suitability."
+        ]
+      },
       "top_25_secondary_rank_range": [
         22,
         1189
@@ -71,6 +719,654 @@
       "top_25_overlap": 1,
       "top_100_overlap": 5,
       "median_score_family_gap_points": 3.1376,
+      "rank_family_blend_sensitivity": {
+        "status": "computed_diagnostic_only",
+        "method": "Blend core and secondary rank percentiles at fixed 0.1 increments from 0:100 to 100:0; compare each blended top-K with the declared core-only top-K.",
+        "candidate_pool_size": 1200,
+        "top_k": 25,
+        "weight_trials": [
+          {
+            "core_family_weight": 0.0,
+            "secondary_family_weight": 1.0,
+            "spearman_vs_core_rank": 0.0146,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_S24_00_W069_00_DEM_r48_c48",
+              "Copernicus_DSM_COG_30_S76_00_W110_00_DEM_r36_c24",
+              "Copernicus_DSM_COG_30_N63_00_E057_00_DEM_r96_c36",
+              "Copernicus_DSM_COG_30_S52_00_W070_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54",
+              "Copernicus_DSM_COG_30_S75_00_W071_00_DEM_r102_c24",
+              "Copernicus_DSM_COG_30_N36_00_E085_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_N35_00_E045_00_DEM_r30_c12",
+              "Copernicus_DSM_COG_30_N30_00_W009_00_DEM_r30_c54",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_N08_00_E038_00_DEM_r84_c78",
+              "Copernicus_DSM_COG_30_S15_00_E130_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_N38_00_W113_00_DEM_r54_c6",
+              "Copernicus_DSM_COG_30_S34_00_E138_00_DEM_r108_c54",
+              "Copernicus_DSM_COG_30_N57_00_W077_00_DEM_r48_c12",
+              "Copernicus_DSM_COG_30_N80_00_W027_00_DEM_r72_c12",
+              "Copernicus_DSM_COG_30_N41_00_E089_00_DEM_r102_c60",
+              "Copernicus_DSM_COG_30_N64_00_W050_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_N75_00_E058_00_DEM_r90_c24",
+              "Copernicus_DSM_COG_30_N36_00_E099_00_DEM_r78_c48",
+              "Copernicus_DSM_COG_30_N32_00_E047_00_DEM_r42_c36",
+              "Copernicus_DSM_COG_30_N30_00_W104_00_DEM_r36_c48",
+              "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "Copernicus_DSM_COG_30_S24_00_W067_00_DEM_r36_c24"
+            ]
+          },
+          {
+            "core_family_weight": 0.1,
+            "secondary_family_weight": 0.9,
+            "spearman_vs_core_rank": -0.0927,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54",
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_N30_00_W009_00_DEM_r30_c54",
+              "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "Copernicus_DSM_COG_30_N75_00_E058_00_DEM_r90_c24",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N63_00_E057_00_DEM_r96_c36",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N32_00_E047_00_DEM_r42_c36",
+              "Copernicus_DSM_COG_30_N30_00_W104_00_DEM_r36_c48",
+              "Copernicus_DSM_COG_30_N49_00_E043_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "Copernicus_DSM_COG_30_N36_00_E085_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_N49_00_E078_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_S15_00_E130_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N34_00_E060_00_DEM_r30_c6",
+              "Copernicus_DSM_COG_30_S33_00_E025_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N36_00_E099_00_DEM_r78_c48",
+              "Copernicus_DSM_COG_30_S52_00_W070_00_DEM_r18_c6",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N57_00_W077_00_DEM_r48_c12",
+              "Copernicus_DSM_COG_30_N37_00_E058_00_DEM_r108_c42",
+              "Copernicus_DSM_COG_30_N41_00_W004_00_DEM_r66_c84"
+            ]
+          },
+          {
+            "core_family_weight": 0.2,
+            "secondary_family_weight": 0.8,
+            "spearman_vs_core_rank": -0.2187,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "Copernicus_DSM_COG_30_N75_00_E058_00_DEM_r90_c24",
+              "Copernicus_DSM_COG_30_N30_00_W009_00_DEM_r30_c54",
+              "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "Copernicus_DSM_COG_30_N49_00_E078_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N49_00_E043_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_N30_00_W104_00_DEM_r36_c48",
+              "Copernicus_DSM_COG_30_N32_00_E047_00_DEM_r42_c36",
+              "Copernicus_DSM_COG_30_N41_00_W004_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_S33_00_E025_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N34_00_E060_00_DEM_r30_c6",
+              "Copernicus_DSM_COG_30_N37_00_E058_00_DEM_r108_c42",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N63_00_E057_00_DEM_r96_c36",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N34_00_E002_00_DEM_r102_c90"
+            ]
+          },
+          {
+            "core_family_weight": 0.3,
+            "secondary_family_weight": 0.7,
+            "spearman_vs_core_rank": -0.3616,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54",
+              "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N75_00_E058_00_DEM_r90_c24",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N49_00_E078_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_N41_00_W004_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N30_00_W009_00_DEM_r30_c54",
+              "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_N49_00_E043_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_S17_00_E144_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N30_00_W104_00_DEM_r36_c48",
+              "Copernicus_DSM_COG_30_S33_00_E025_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N32_00_E047_00_DEM_r42_c36",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_N34_00_E002_00_DEM_r102_c90"
+            ]
+          },
+          {
+            "core_family_weight": 0.4,
+            "secondary_family_weight": 0.6,
+            "spearman_vs_core_rank": -0.5249,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54",
+              "Copernicus_DSM_COG_30_N41_00_W004_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_S17_00_E144_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_N75_00_E058_00_DEM_r90_c24",
+              "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "Copernicus_DSM_COG_30_N49_00_E078_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_N41_00_E045_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_N30_00_W009_00_DEM_r30_c54"
+            ]
+          },
+          {
+            "core_family_weight": 0.5,
+            "secondary_family_weight": 0.5,
+            "spearman_vs_core_rank": -0.697,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_S17_00_E144_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N41_00_W004_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N09_00_E042_00_DEM_r42_c108",
+              "Copernicus_DSM_COG_30_N41_00_E045_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_N49_00_E078_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54"
+            ]
+          },
+          {
+            "core_family_weight": 0.6,
+            "secondary_family_weight": 0.4,
+            "spearman_vs_core_rank": -0.834,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_N09_00_E042_00_DEM_r42_c108",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "Copernicus_DSM_COG_30_S17_00_E144_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N55_00_E086_00_DEM_r48_c42",
+              "Copernicus_DSM_COG_30_N41_00_E045_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_N40_00_W111_00_DEM_r84_c78",
+              "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "Copernicus_DSM_COG_30_N55_00_E125_00_DEM_r12_c54",
+              "Copernicus_DSM_COG_30_S01_00_E011_00_DEM_r0_c60"
+            ]
+          },
+          {
+            "core_family_weight": 0.7,
+            "secondary_family_weight": 0.3,
+            "spearman_vs_core_rank": -0.9226,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N09_00_E042_00_DEM_r42_c108",
+              "Copernicus_DSM_COG_30_N55_00_E086_00_DEM_r48_c42",
+              "Copernicus_DSM_COG_30_N40_00_W111_00_DEM_r84_c78",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_S01_00_E011_00_DEM_r0_c60",
+              "Copernicus_DSM_COG_30_N48_00_E074_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N55_00_E125_00_DEM_r12_c54",
+              "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N41_00_E045_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_S17_00_E144_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N67_00_W142_00_DEM_r84_c12",
+              "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30"
+            ]
+          },
+          {
+            "core_family_weight": 0.8,
+            "secondary_family_weight": 0.2,
+            "spearman_vs_core_rank": -0.9716,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N09_00_E042_00_DEM_r42_c108",
+              "Copernicus_DSM_COG_30_N55_00_E086_00_DEM_r48_c42",
+              "Copernicus_DSM_COG_30_N48_00_E074_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N40_00_W111_00_DEM_r84_c78",
+              "Copernicus_DSM_COG_30_S01_00_E011_00_DEM_r0_c60",
+              "Copernicus_DSM_COG_30_N55_00_E125_00_DEM_r12_c54",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_N67_00_W142_00_DEM_r84_c12",
+              "Copernicus_DSM_COG_30_N64_00_E157_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N61_00_W152_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N11_00_E029_00_DEM_r0_c42",
+              "Copernicus_DSM_COG_30_N41_00_E045_00_DEM_r114_c66",
+              "Copernicus_DSM_COG_30_N48_00_E020_00_DEM_r66_c42"
+            ]
+          },
+          {
+            "core_family_weight": 0.9,
+            "secondary_family_weight": 0.1,
+            "spearman_vs_core_rank": -0.994,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_N48_00_E074_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N55_00_E086_00_DEM_r48_c42",
+              "Copernicus_DSM_COG_30_N40_00_W111_00_DEM_r84_c78",
+              "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "Copernicus_DSM_COG_30_N09_00_E042_00_DEM_r42_c108",
+              "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "Copernicus_DSM_COG_30_S01_00_E011_00_DEM_r0_c60",
+              "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_N61_00_W152_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N47_00_W072_00_DEM_r84_c0",
+              "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "Copernicus_DSM_COG_30_N64_00_E157_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "Copernicus_DSM_COG_30_S26_00_E016_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N55_00_E125_00_DEM_r12_c54",
+              "Copernicus_DSM_COG_30_N70_00_E106_00_DEM_r96_c24",
+              "Copernicus_DSM_COG_30_N49_00_E123_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N57_00_E105_00_DEM_r48_c60",
+              "Copernicus_DSM_COG_30_N40_00_E026_00_DEM_r6_c6"
+            ]
+          },
+          {
+            "core_family_weight": 1.0,
+            "secondary_family_weight": 0.0,
+            "spearman_vs_core_rank": -1.0,
+            "top_25_overlap_with_core": 0,
+            "top_25_overlap_pct_with_core": 0.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_S06_00_E034_00_DEM_r42_c108",
+              "Copernicus_DSM_COG_30_N47_00_W072_00_DEM_r84_c0",
+              "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "Copernicus_DSM_COG_30_N48_00_W055_00_DEM_r72_c60",
+              "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "Copernicus_DSM_COG_30_S26_00_E016_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N70_00_E106_00_DEM_r96_c24",
+              "Copernicus_DSM_COG_30_S29_00_W052_00_DEM_r78_c96",
+              "Copernicus_DSM_COG_30_N48_00_E074_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N61_00_W152_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N49_00_E015_00_DEM_r60_c18",
+              "Copernicus_DSM_COG_30_N57_00_E105_00_DEM_r48_c60",
+              "Copernicus_DSM_COG_30_S16_00_E129_00_DEM_r24_c60",
+              "Copernicus_DSM_COG_30_S18_00_W041_00_DEM_r12_c30",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "Copernicus_DSM_COG_30_S34_00_E025_00_DEM_r48_c60",
+              "Copernicus_DSM_COG_30_N36_00_W107_00_DEM_r54_c36",
+              "Copernicus_DSM_COG_30_N53_00_E113_00_DEM_r90_c42",
+              "Copernicus_DSM_COG_30_S20_00_W045_00_DEM_r36_c66",
+              "Copernicus_DSM_COG_30_N55_00_E086_00_DEM_r48_c42",
+              "Copernicus_DSM_COG_30_N64_00_E157_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "Copernicus_DSM_COG_30_N36_00_W085_00_DEM_r24_c90",
+              "Copernicus_DSM_COG_30_N40_00_E026_00_DEM_r6_c6"
+            ]
+          }
+        ],
+        "summary": {
+          "trial_count": 11,
+          "top_k_overlap_min": 0,
+          "top_k_overlap_median": 0.0,
+          "top_k_overlap_max": 0,
+          "spearman_vs_core_min": -1.0,
+          "spearman_vs_core_median": -0.697,
+          "candidates_in_core_top_k_at_all_weights": [],
+          "top_candidates_by_sweep_frequency": [
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_W106_00_DEM_r18_c84",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N35_00_E064_00_DEM_r42_c6",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N40_00_E070_00_DEM_r18_c84",
+              "selected_trials": 9,
+              "selection_frequency_pct": 81.82
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E055_00_DEM_r12_c24",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N38_00_E028_00_DEM_r84_c90",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N68_00_E089_00_DEM_r54_c30",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S12_00_W062_00_DEM_r114_c30",
+              "selected_trials": 8,
+              "selection_frequency_pct": 72.73
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N21_00_W104_00_DEM_r36_c78",
+              "selected_trials": 7,
+              "selection_frequency_pct": 63.64
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N61_00_W121_00_DEM_r0_c24",
+              "selected_trials": 7,
+              "selection_frequency_pct": 63.64
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r54_c84",
+              "selected_trials": 7,
+              "selection_frequency_pct": 63.64
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N32_00_E035_00_DEM_r0_c90",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N32_00_E111_00_DEM_r24_c18",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N35_00_E062_00_DEM_r48_c6",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N40_00_E055_00_DEM_r6_c12",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N47_00_W056_00_DEM_r114_c54",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S24_00_E044_00_DEM_r72_c72",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S24_00_W065_00_DEM_r114_c72",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S82_00_W037_00_DEM_r42_c24",
+              "selected_trials": 6,
+              "selection_frequency_pct": 54.55
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N09_00_E042_00_DEM_r42_c108",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_W009_00_DEM_r30_c54",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N41_00_E045_00_DEM_r114_c66",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N41_00_W004_00_DEM_r66_c84",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N49_00_E078_00_DEM_r24_c42",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N55_00_E086_00_DEM_r48_c42",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N75_00_E058_00_DEM_r90_c24",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S17_00_E144_00_DEM_r0_c24",
+              "selected_trials": 5,
+              "selection_frequency_pct": 45.45
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_W104_00_DEM_r36_c48",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N32_00_E047_00_DEM_r42_c36",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N40_00_W111_00_DEM_r84_c78",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N48_00_E074_00_DEM_r6_c12",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N55_00_E125_00_DEM_r12_c54",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S01_00_E011_00_DEM_r0_c60",
+              "selected_trials": 4,
+              "selection_frequency_pct": 36.36
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N49_00_E043_00_DEM_r114_c66",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N61_00_W152_00_DEM_r90_c48",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N63_00_E057_00_DEM_r96_c36",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N64_00_E157_00_DEM_r6_c12",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S33_00_E025_00_DEM_r90_c48",
+              "selected_trials": 3,
+              "selection_frequency_pct": 27.27
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N34_00_E002_00_DEM_r102_c90",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N34_00_E060_00_DEM_r30_c6",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N36_00_E085_00_DEM_r36_c78",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N36_00_E099_00_DEM_r78_c48",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N37_00_E058_00_DEM_r108_c42",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N40_00_E026_00_DEM_r6_c6",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N47_00_W072_00_DEM_r84_c0",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N57_00_E105_00_DEM_r48_c60",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N57_00_W077_00_DEM_r48_c12",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N67_00_W142_00_DEM_r84_c12",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N70_00_E106_00_DEM_r96_c24",
+              "selected_trials": 2,
+              "selection_frequency_pct": 18.18
+            }
+          ]
+        },
+        "limitations": [
+          "Both score families are derived from the same Copernicus GLO-90 source; this is not independent-source validation.",
+          "The test blends rank percentiles within the retained shortlist; it does not perturb the original raw feature weights or rescan the global inventory.",
+          "Rank stability does not establish analog validity, field truth, calibrated accuracy or mission suitability."
+        ]
+      },
       "top_25_secondary_rank_range": [
         21,
         1138
@@ -87,7 +1383,7 @@
   "interpretation": "Global terrain screening is complete only for the enumerated Copernicus GLO-90 land-tile inventory. The stored list is a bounded shortlist, not all evaluated windows. Primary rank uses the core terrain family only; the alternative family is diagnostic. Neither score is a probability, calibrated accuracy or analog verdict.",
   "independent_analog_label_validation": {
     "schema_version": "1.0.0",
-    "generated_at_utc": "2026-11-28T17:39:32+00:00",
+    "generated_at_utc": "2026-11-29T09:22:00+00:00",
     "status": "awaiting_spatially_blocked_labels",
     "method": {
       "score": "core_terrain_index",
@@ -267,10 +1563,10 @@
   },
   "reproducibility": {
     "manifest_state": "present",
-    "manifest_sha256": "86f153d0cc5894bd7423fe1c6e01b3d11d3fd559c56070e1813594b85c1f6c14",
-    "hashed_repository_file_count": 247,
+    "manifest_sha256": "921b16da1361b79b2c694dc43f7c10babd52f6f1f3e4d1e17640de050beef926",
+    "hashed_repository_file_count": 248,
     "source_registry_records": 24,
-    "manifest_generated_at_utc": "2026-11-29T09:19:56+00:00",
+    "manifest_generated_at_utc": "2026-11-29T09:22:01+00:00",
     "quantitative_report_excluded_from_manifest": true,
     "manifest_reference_semantics": "manifest_sha256 and hashed_repository_file_count refer to the manifest loaded when this report was generated; the report itself is excluded from the manifest to avoid a circular dependency.",
     "limitations": [

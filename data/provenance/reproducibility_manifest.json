@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T09:19:56+00:00",
-  "repository_commit_before_manifest_commit": "61d4187532ef148f88ba11f02d67b6295606e07f",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-11-29T09:22:01+00:00",
+  "repository_commit_before_manifest_commit": "3b5e34a32426763488c6940accddaf8dcf279fd2",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 247,
+  "file_count": 248,
   "source_registry_sha256": "83b7a60edbc4bc495f80236e28046b5753ed02c9c79992e38f28b14d941abc98",
   "source_registry_records": [
     {
@@ -433,8 +433,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 20447,
-      "sha256": "e498a2f1aac6078c848af60c4c59476ef8e3a597dee0b006daf9a40dc69bc402",
+      "size_bytes": 20627,
+      "sha256": "2f6be6d53fcd8f3f095dbcf0205bac09b6ccefc156a1c5697c62d44bd32694bf",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -566,7 +566,7 @@
     {
       "path": "data/moon/lola_psr_site_overlap.json",
       "size_bytes": 1274348,
-      "sha256": "9e01e9a4341f4f69d4fe292d11a4184664a014f7294611c5af3743fcdb4bc0a3",
+      "sha256": "46524ae304e8c2fe20d1f29b78e4b1c85ab3c3f71d401b1ff31c07a344dd9f9e",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -782,7 +782,7 @@
     {
       "path": "data/nasa/modis_browse_index.json",
       "size_bytes": 43836,
-      "sha256": "2ab06007a31cb86d46bb6e119adf23a8c4b5b778bab43673de3f3ef4e4af5286",
+      "sha256": "f0c7f58847ca476563edb55d81c81ecea9fb5f0b9100e65ee3f53764a03723ee",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -914,13 +914,13 @@
     {
       "path": "data/planetary/archive_discovery.json",
       "size_bytes": 141589,
-      "sha256": "7b3c0c52be59229125645daa68364d5530770123b3d6e984de1fe5f72b04f6ed",
+      "sha256": "f14d181879b0dbc0917561be54094cac76ae055ef420f80c78eaa7c8a3f91d78",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 8140,
-      "sha256": "d7d7b02dcf499880608c7b23abde4eb7b634f061d4d210aa46ab21c5e8c88440",
+      "sha256": "5df87a0c8deddba5c84bf5985ce5c08fd8833364e4de260f54cfb1a2d79af801",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1088,13 +1088,13 @@
     {
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
-      "sha256": "5659f21d16e75d50a2f32b4f5328fb41468ed3aa0223742d94dd7ed0dde4ce5f",
+      "sha256": "3ce19076f8babd15b53debe399157b2835b9accec6e5c8a590cb700da09f59fa",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "76d461da5777bf9be0bf63748a6c19913da4df06f8556fa931adcdec15bd9b05",
+      "sha256": "f506db1094b248cf6b91f7fc128485dc9d9894754847990f5a46759b252e5ebd",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1183,8 +1183,8 @@
     },
     {
       "path": "scripts/build_quantitative_validation.py",
-      "size_bytes": 17284,
-      "sha256": "6306c9dcfcba5c487b9dc7f0508a4861de4ff791f8761bf293e2a1390eb99c74",
+      "size_bytes": 21843,
+      "sha256": "150d299426c497011354570fbfa8592d89f8bff8c0613e303a1990f86cdf6499",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1495,8 +1495,8 @@
     },
     {
       "path": "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
-      "size_bytes": 5638,
-      "sha256": "add668e0415183d1b61de112d86086fde6da70716f9a051bc28b668b57c5a4f7",
+      "size_bytes": 5805,
+      "sha256": "0e9ee793c6b15574c8faa08b56c09e96eed1f9b7b0fb344c0f3b7136576d31e5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1519,8 +1519,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 16972,
-      "sha256": "5f9e69f225bca312d428b40b2629ee3ceec59f6a5f60dfcb4d477f7563a73779",
+      "size_bytes": 17308,
+      "sha256": "c6b70879d69013a09d7154b9f1b8790de56ac0d2aef8ad5fe979858a1d2208c4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1555,8 +1555,8 @@
     },
     {
       "path": "docs/REPOSITORY_STATUS.md",
-      "size_bytes": 5015,
-      "sha256": "92223130c3f22559b61cc30cf14d421cf321acb84d2fb4b5422ff8698711b9a8",
+      "size_bytes": 5960,
+      "sha256": "185b44592459ff6ab7e80a4a5a5a2ccc8f2650c38f27f0ac3b23b320b9d0c09e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1597,8 +1597,8 @@
     },
     {
       "path": ".github/workflows/build-provenance-manifest.yml",
-      "size_bytes": 2683,
-      "sha256": "1e3a9323882ece51a13ee9ac8d6ea2e01448729813a0506c09a5ade6c0bb0b61",
+      "size_bytes": 2737,
+      "sha256": "64b25f98065424278ecb2f303537d0e085d32dc9c6bcff32126b784a7b765bdd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1669,8 +1669,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 4240,
-      "sha256": "15088fdc106e2932ad61548be69f3babcdb613c8a7db1dd7f6b06ad909842ba3",
+      "size_bytes": 4418,
+      "sha256": "0f4504807fb7835481691be9a5741f675e184d951bb4a6a7647ff393099d0bfd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1681,8 +1681,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 9068,
-      "sha256": "43d2f8f9654e35309fffbbe58b5886a7ed296f80d08853269113e251a78f854e",
+      "size_bytes": 9138,
+      "sha256": "36596f961559d2cd9efef29d049453a6e0a1a61b37333f2a09ca87a999aa43af",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1779,6 +1779,12 @@
       "path": "tests/test_planetary_archive_discovery.py",
       "size_bytes": 18342,
       "sha256": "11640cfbe9302d7e7de8f9b52c13b1a30eb693bbc2e84d08dc4149824b357673",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_quantitative_rank_sensitivity.py",
+      "size_bytes": 1958,
+      "sha256": "23e345a9d8bd76375c877fd975feac924ee6e153a1791f92f61a9b8ef7c87b89",
       "evidence_class_hint": "method_or_documentation"
     },
     {
