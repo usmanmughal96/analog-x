@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T17:30:35Z",
+  "generated_at_utc": "2026-11-29T17:33:59Z",
   "purpose": "Read-only metadata and bounded-response audit of public SUPARCO APIs. No authentication bypass, write request, cache-clear, tile crawl or bulk raster download.",
   "results": [
     {
       "id": "glacier_basins",
       "url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:30:11Z",
+      "retrieved_at_utc": "2026-11-29T17:33:06Z",
       "status": "retrieved_json",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
@@ -26,7 +26,7 @@
       "id": "lake_basins",
       "url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:30:13Z",
+      "retrieved_at_utc": "2026-11-29T17:33:07Z",
       "status": "retrieved_json",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
@@ -45,7 +45,7 @@
       "id": "district_boundaries",
       "url": "https://saccs.sgs-suparco.gov.pk/api/boundaries/district",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:30:13Z",
+      "retrieved_at_utc": "2026-11-29T17:33:07Z",
       "status": "http_error",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/boundaries/district",
@@ -56,7 +56,7 @@
       "id": "forest_coverage_stats",
       "url": "https://saccs.sgs-suparco.gov.pk/api/stats/forest-coverage",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:30:13Z",
+      "retrieved_at_utc": "2026-11-29T17:33:08Z",
       "status": "http_error",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/stats/forest-coverage",
@@ -67,7 +67,7 @@
       "id": "forest_top_districts",
       "url": "https://saccs.sgs-suparco.gov.pk/api/stats/top-districts",
       "request_method": "GET",
-      "retrieved_at_utc": "2026-11-29T17:30:14Z",
+      "retrieved_at_utc": "2026-11-29T17:33:08Z",
       "status": "http_error",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/api/stats/top-districts",
@@ -82,7 +82,7 @@
         "service": "WMS",
         "request": "GetCapabilities"
       },
-      "retrieved_at_utc": "2026-11-29T17:30:15Z",
+      "retrieved_at_utc": "2026-11-29T17:33:08Z",
       "status": "retrieved_capabilities",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -1918,7 +1918,7 @@
         "service": "WFS",
         "request": "GetCapabilities"
       },
-      "retrieved_at_utc": "2026-11-29T17:30:32Z",
+      "retrieved_at_utc": "2026-11-29T17:33:26Z",
       "status": "retrieved_capabilities",
       "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
@@ -1941,10 +1941,484 @@
       "artifact": "data/suparco/api_responses/emis_wfs_capabilities.xml"
     },
     {
+      "id": "emis_wcs_capabilities",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WCS",
+        "request": "GetCapabilities"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:28Z",
+      "status": "retrieved_capabilities",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/xml",
+      "content_length": null,
+      "summary": {
+        "root_element": "Capabilities",
+        "named_layers_or_features": [],
+        "titles": [
+          "AOD_MCD19A2_ Nov 2025",
+          "AOD_MCD19A2_Apr 2019",
+          "AOD_MCD19A2_Apr 2020",
+          "AOD_MCD19A2_Apr 2021",
+          "AOD_MCD19A2_Apr 2022",
+          "AOD_MCD19A2_Apr 2023",
+          "AOD_MCD19A2_Apr 2024",
+          "AOD_MCD19A2_Apr 2025",
+          "AOD_MCD19A2_Apr 2026",
+          "AOD_MCD19A2_Aug 2019",
+          "AOD_MCD19A2_Aug 2020",
+          "AOD_MCD19A2_Aug 2021",
+          "AOD_MCD19A2_Aug 2022",
+          "AOD_MCD19A2_Aug 2023",
+          "AOD_MCD19A2_Aug 2024",
+          "AOD_MCD19A2_Aug 2025",
+          "AOD_MCD19A2_Dec 2019",
+          "AOD_MCD19A2_Dec 2020",
+          "AOD_MCD19A2_Dec 2021",
+          "AOD_MCD19A2_Dec 2022",
+          "AOD_MCD19A2_Dec 2023",
+          "AOD_MCD19A2_Dec 2024",
+          "AOD_MCD19A2_Dec 2025",
+          "AOD_MCD19A2_Feb 2019",
+          "AOD_MCD19A2_Feb 2020",
+          "AOD_MCD19A2_Feb 2021",
+          "AOD_MCD19A2_Feb 2022",
+          "AOD_MCD19A2_Feb 2023",
+          "AOD_MCD19A2_Feb 2024",
+          "AOD_MCD19A2_Feb 2025",
+          "AOD_MCD19A2_Feb 2026",
+          "AOD_MCD19A2_Jan 2019",
+          "AOD_MCD19A2_Jan 2020",
+          "AOD_MCD19A2_Jan 2021",
+          "AOD_MCD19A2_Jan 2022",
+          "AOD_MCD19A2_Jan 2023",
+          "AOD_MCD19A2_Jan 2024",
+          "AOD_MCD19A2_Jan 2025",
+          "AOD_MCD19A2_Jan 2026",
+          "AOD_MCD19A2_Jul 2019",
+          "AOD_MCD19A2_Jul 2020",
+          "AOD_MCD19A2_Jul 2021",
+          "AOD_MCD19A2_Jul 2022",
+          "AOD_MCD19A2_Jul 2023",
+          "AOD_MCD19A2_Jul 2024",
+          "AOD_MCD19A2_Jul 2025",
+          "AOD_MCD19A2_Jul 2026",
+          "AOD_MCD19A2_Jun 2019",
+          "AOD_MCD19A2_Jun 2020",
+          "AOD_MCD19A2_Jun 2021",
+          "AOD_MCD19A2_Jun 2022",
+          "AOD_MCD19A2_Jun 2023",
+          "AOD_MCD19A2_Jun 2024",
+          "AOD_MCD19A2_Jun 2025",
+          "AOD_MCD19A2_Jun 2026",
+          "AOD_MCD19A2_Mar 2019",
+          "AOD_MCD19A2_Mar 2020",
+          "AOD_MCD19A2_Mar 2021",
+          "AOD_MCD19A2_Mar 2022",
+          "AOD_MCD19A2_Mar 2023",
+          "AOD_MCD19A2_Mar 2024",
+          "AOD_MCD19A2_Mar 2025",
+          "AOD_MCD19A2_Mar 2026",
+          "AOD_MCD19A2_May 2019",
+          "AOD_MCD19A2_May 2020",
+          "AOD_MCD19A2_May 2021",
+          "AOD_MCD19A2_May 2022",
+          "AOD_MCD19A2_May 2023",
+          "AOD_MCD19A2_May 2024",
+          "AOD_MCD19A2_May 2025",
+          "AOD_MCD19A2_May 2026",
+          "AOD_MCD19A2_Nov 2019",
+          "AOD_MCD19A2_Nov 2020",
+          "AOD_MCD19A2_Nov 2021",
+          "AOD_MCD19A2_Nov 2022",
+          "AOD_MCD19A2_Nov 2023",
+          "AOD_MCD19A2_Nov 2024",
+          "AOD_MCD19A2_Oct 2019",
+          "AOD_MCD19A2_Oct 2020",
+          "AOD_MCD19A2_Oct 2021",
+          "AOD_MCD19A2_Oct 2022",
+          "AOD_MCD19A2_Oct 2023",
+          "AOD_MCD19A2_Oct 2024",
+          "AOD_MCD19A2_Oct 2025",
+          "AOD_MCD19A2_Sep 2019",
+          "AOD_MCD19A2_Sep 2020",
+          "AOD_MCD19A2_Sep 2022",
+          "AOD_MCD19A2_Sep 2023",
+          "AOD_MCD19A2_Sep 2024",
+          "AOD_MCD19A2_Sep 2025",
+          "AOD_MCD19A2_Sep2021",
+          "April_CO2",
+          "CH4_APRIL_2025_SPAS",
+          "CH4_APRIL_2026_SPAS",
+          "CH4_AUGUST_2025_SPAS",
+          "CH4_Apr 2022",
+          "CH4_Apr 2023",
+          "CH4_Apr 2024",
+          "CH4_Aug 2022",
+          "CH4_Aug 2023"
+        ]
+      },
+      "artifact": "data/suparco/api_responses/emis_wcs_capabilities.xml"
+    },
+    {
+      "id": "emis_wfs_describe_emis_atmospheric_data",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "DescribeFeatureType",
+        "typeNames": "emis:atmospheric_data"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:55Z",
+      "status": "retrieved_feature_schema",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/gml+xml",
+      "content_length": "2728",
+      "summary": {
+        "root_element": "schema",
+        "schema_elements": [
+          {
+            "element": "complexType",
+            "name": "atmospheric_dataType"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "1",
+            "name": "reading_date",
+            "type": "xsd:date"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "1",
+            "name": "city",
+            "type": "xsd:string"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "aod",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "no2",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "ch4",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "co2",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "so2",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "geom",
+            "type": "gml:PointPropertyType"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "o3",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "precipitation",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "temp",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "no2sc",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "so2sc",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "co",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "cosc",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "pm25",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "humidity",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "wind_speed",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "wind_direction",
+            "type": "xsd:decimal"
+          },
+          {
+            "element": "element",
+            "name": "atmospheric_data",
+            "type": "emis:atmospheric_dataType"
+          }
+        ]
+      },
+      "artifact": "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd"
+    },
+    {
+      "id": "emis_wfs_sample_emis_atmospheric_data",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "GetFeature",
+        "typeNames": "emis:atmospheric_data",
+        "count": "3",
+        "startIndex": "0",
+        "outputFormat": "application/json",
+        "srsName": "EPSG:4326"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:56Z",
+      "status": "retrieved_feature_sample",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/json",
+      "content_length": null,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "crs",
+          "features",
+          "links",
+          "numberMatched",
+          "numberReturned",
+          "timeStamp",
+          "totalFeatures",
+          "type"
+        ],
+        "feature_count": 3,
+        "geometry_types": {
+          "Point": 3
+        },
+        "property_names": [
+          "aod",
+          "ch4",
+          "city",
+          "co",
+          "co2",
+          "cosc",
+          "humidity",
+          "no2",
+          "no2sc",
+          "o3",
+          "pm25",
+          "precipitation",
+          "reading_date",
+          "so2",
+          "so2sc",
+          "temp",
+          "wind_direction",
+          "wind_speed"
+        ]
+      },
+      "artifact": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson"
+    },
+    {
+      "id": "emis_wfs_describe_emis_wind_direction_2025_01_shp",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "DescribeFeatureType",
+        "typeNames": "emis:wind_direction_2025_01_shp"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:56Z",
+      "status": "http_error",
+      "http_status": 400,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/xml",
+      "content_length": "579",
+      "body_prefix": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ows:ExceptionReport xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:ows=\"http://www.opengis.net/ows/1.1\" xmlns:xsi=\"htt"
+    },
+    {
+      "id": "emis_wfs_sample_emis_wind_direction_2025_01_shp",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "GetFeature",
+        "typeNames": "emis:wind_direction_2025_01_shp",
+        "count": "3",
+        "startIndex": "0",
+        "outputFormat": "application/json",
+        "srsName": "EPSG:4326"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:56Z",
+      "status": "http_error",
+      "http_status": 400,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/xml",
+      "content_length": "579",
+      "body_prefix": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ows:ExceptionReport xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:ows=\"http://www.opengis.net/ows/1.1\" xmlns:xsi=\"htt"
+    },
+    {
+      "id": "emis_wfs_describe_emis_pak_neibours",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "DescribeFeatureType",
+        "typeNames": "emis:pak_neibours"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:57Z",
+      "status": "retrieved_feature_schema",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/gml+xml",
+      "content_length": "982",
+      "summary": {
+        "root_element": "schema",
+        "schema_elements": [
+          {
+            "element": "complexType",
+            "name": "pak_neiboursType"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "placename",
+            "type": "xsd:string"
+          },
+          {
+            "element": "element",
+            "maxOccurs": "1",
+            "minOccurs": "0",
+            "name": "geom",
+            "type": "gml:MultiSurfacePropertyType"
+          },
+          {
+            "element": "element",
+            "name": "pak_neibours",
+            "type": "emis:pak_neiboursType"
+          }
+        ]
+      },
+      "artifact": "data/suparco/api_responses/emis_wfs_describe_emis_pak_neibours.xsd"
+    },
+    {
+      "id": "emis_wfs_sample_emis_pak_neibours",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "request_method": "GET",
+      "query": {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "GetFeature",
+        "typeNames": "emis:pak_neibours",
+        "count": "3",
+        "startIndex": "0",
+        "outputFormat": "application/json",
+        "srsName": "EPSG:4326"
+      },
+      "retrieved_at_utc": "2026-11-29T17:33:57Z",
+      "status": "retrieved_feature_sample",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "content_type": "application/json",
+      "content_length": null,
+      "summary": {
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "crs",
+          "features",
+          "links",
+          "numberMatched",
+          "numberReturned",
+          "timeStamp",
+          "totalFeatures",
+          "type"
+        ],
+        "feature_count": 3,
+        "geometry_types": {
+          "MultiPolygon": 3
+        },
+        "property_names": [
+          "placename"
+        ]
+      },
+      "artifact": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson"
+    },
+    {
       "id": "waterways_lahore_1985_2015_geotiff",
       "url": "https://saccs.sgs-suparco.gov.pk/data/Lahore_1985-2015.tif",
       "request_method": "HEAD_then_range_GET",
-      "retrieved_at_utc": "2026-11-29T17:30:34Z",
+      "retrieved_at_utc": "2026-11-29T17:33:58Z",
       "status": "not_retrieved",
       "http_status": 404,
       "final_url": "https://saccs.sgs-suparco.gov.pk/data/Lahore_1985-2015.tif",
@@ -1957,10 +2431,10 @@
   ],
   "counts": {
     "retrieved_json": 2,
-    "retrieved_capabilities": 2,
+    "retrieved_capabilities": 3,
     "raster_probe_passed": 0,
-    "http_errors": 3,
-    "other_or_unavailable": 1
+    "http_errors": 5,
+    "other_or_unavailable": 5
   },
   "interpretation_policy": "Retrieved portal GeoJSON/statistics are SUPARCO portal products. Unless the source schema demonstrates GNSS/instrument/sample provenance and field-measurement timestamps, they are not classified as in-situ field observations. No record is spatially joined unless it includes authoritative geometry or coordinates.",
   "reuse_license_verified": false
