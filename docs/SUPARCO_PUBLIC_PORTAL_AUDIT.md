@@ -80,6 +80,32 @@ The SUPARCO [11 May 2026 glacial-lake status page](https://space4climate.gov.pk/
 
 The imagery dates are the observation dates, not the report publication date. The public table does not expose unique lake identifiers or per-lake coordinates, so the rows are not spatially joined to ANALOG-X sites. Lake surface area is not water depth, volume, discharge or dam stability.
 
+## Machine-readable EMIS data retrieved from the live portal
+
+A bounded read-only WFS pull retrieved the complete `emis:atmospheric_data` collection: **2,363 point features**, **17 location labels**, one row per label per calendar month across **139 months**, from **2015-01-18 through 2026-07-25**. The 17 labels include the literal `Pakistan` as well as named cities. The data contain 2,363 unique location-month pairs with no duplicate location-month keys. Dates use the 18th of the month in 2,224 rows and the 25th in 139 rows.
+
+The returned CRS is EPSG:4326. The coordinate envelope is 62.3225–75.6371°E and 24.8607–35.9208°N. The published schema contains `reading_date`, `city`, point geometry and pollutant / meteorological fields: AOD, NO₂, CH₄, CO₂, SO₂, O₃, CO, PM₂.₅, precipitation, temperature, humidity, wind speed and wind direction. Source nulls are retained; per-variable missing counts and numeric range summaries are in the machine-readable report.
+
+**Retrieved artifacts**:
+- [Complete GeoJSON (2,363 features)](../data/suparco/api_responses/emis_atmospheric_data_2363.geojson)
+- [CSV export](../data/suparco/api_responses/emis_atmospheric_data_2363.csv)
+- [WFS schema](../data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd)
+- [API ingestion / QA report](../data/suparco/api_ingest_report.json)
+
+The three-record initial sample showed Lahore (74.3436°E, 31.5497°N), Karachi (67.0011°E, 24.8607°N) and Quetta (66.9750°E, 30.1798°N), all dated 18 January 2018. These are point features carrying date, location and atmospheric variables. But the schema has **no station ID, sensor/instrument, measurement method, calibration, QA flag or uncertainty**. The measurement origin therefore cannot be verified from the accessible service metadata. This collection is classified as **SUPARCO atmospheric portal data with unverified measurement origin**—not certified EPA reference-station data and not ANALOG-X geological field observations.
+
+The EMIS WMS capabilities advertise **1,713 layers**, and WFS lists three feature types. WCS capabilities were also retrieved. The WMS catalogue includes time-indexed atmospheric products (AOD, CH₄, CO₂, NO₂, O₃, PM₂.₅, SO₂, temperature, humidity, precipitation and wind). Capabilities are metadata, not processed raster values; no bulk WMS/WCS raster extraction was done. The `emis:pak_neibours` WFS layer is polygon reference geometry. The advertised wind-direction feature layer returned HTTP 400 for both schema and feature requests, so it is not counted as a usable extracted layer. The glacier/lake basin JSON routes each returned 10 basin names only, not glacier/lake geometries. Three guessed boundary/forest-statistics routes and the example Lahore GeoTIFF path returned HTTP 404.
+
+The WFS atmospheric source is registered as `partially_processed`: the full response and schema were acquired, paged and checked, but measurement provenance, scientific interpretation and reuse licensing are not complete. No values were promoted into the ANALOG-X physical field-observation ledger.
+
+## Identified glacial-lake area time series — separate 84-lake inventory
+
+SUPARCO's [20 May 2026 status report](https://space4climate.gov.pk/glacial-lakes-status-20th-may-2026/) says it was monitoring **84 total glacial lakes**, of which **15 were unfrozen** (18%). It publishes 15 identified lake IDs, districts, statuses, up to three satellite-image area measurements (6, 13 and 18 May 2026) and each lake's July 2025 maximum extent. Those 15 IDs and available area values are now transcribed into `may_20_2026_identified_lake_time_series` in the structured inventory. Missing values represented by a dash on the original page are stored as null, not imputed.
+
+The 20 May 84-lake inventory is a distinct reporting cohort from the later PDGL bulletins that report 130, 131 and 115 locations. Do not merge the counts or infer one continuous population trend without reconciling source IDs and inventory definitions. The May 20 table has district/province and lake IDs but no per-lake coordinates in the accessible text; no spatial join has been invented. Surface area is not water depth, volume, discharge or moraine-dam stability.
+
+Source: [Glacial Lakes Status 20th May 2026](https://space4climate.gov.pk/glacial-lakes-status-20th-may-2026/). The separate [11 May 2026 table](https://space4climate.gov.pk/status-of-glacial-lakes-in-pakistan/) also identifies an 84-lake monitoring programme and publishes 12 selected district-area rows.
+
 ## Field-work evidence found — but raw observations still missing
 
 The [SUPARCO glacier gallery](https://space4climate.gov.pk/glaciers/) captions document:
