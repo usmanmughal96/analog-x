@@ -1173,6 +1173,50 @@
         "raw_plot_values_available": false,
         "plot_coordinates_available": false,
         "field_method_details_available": false
+      },
+      {
+        "id": "suparco_ambient_air_monitoring_mobile_lab_capabilities",
+        "organization": "SUPARCO",
+        "source_url": "https://www.suparco.gov.pk/products-services/environment/",
+        "publication_type": "official institutional capability description",
+        "capability_description": {
+          "mobile_lab_measurements": [
+            "CO2",
+            "CO",
+            "SOx",
+            "NOx",
+            "ground-level O3",
+            "black carbon",
+            "gaseous mercury",
+            "TSP",
+            "PM10",
+            "PM5"
+          ],
+          "environmental_chemistry_laboratory": [
+            "ICP-MS",
+            "GC-MS",
+            "ion chromatography",
+            "CHNS-O analyzer",
+            "COD/BOD analyzers",
+            "UV-Vis spectrometer"
+          ]
+        },
+        "interpretation": "Confirms SUPARCO publicly documents ground-based mobile air monitoring and laboratory capability. The page is a capability description, not a downloadable observation series; it does not identify readings, dates, stations, instruments per measurement, calibration or uncertainty.",
+        "raw_observation_file_available": false,
+        "raw_mobile_lab_time_series_available": false,
+        "coordinates_and_station_ids_available": false
+      },
+      {
+        "id": "space4climate_2026_11_27_smog_bulletin_ground_validation_provenance",
+        "organization": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+        "source_url": "https://space4climate.gov.pk/smog-bulletin/",
+        "publication_date": "2026-11-27",
+        "publication_type": "official satellite-plus-ground-data smog bulletin",
+        "reported_ground_validation_provenance": "SUPARCO acknowledges Punjab EPA/EPCCD for providing hourly PM2.5 data from reference-grade air-quality stations, used to calibrate and validate the bulletin's ground-level PM2.5 estimate.",
+        "important_classification": "The bulletin's published ground-level PM2.5 product is a statistical model estimate, not a direct station measurement. It combines satellite AOD/NO2, CAMS PM2.5, meteorology and fires. The portal lists airport visibility observations separately.",
+        "raw_hourly_epa_station_data_available_in_bulletin": false,
+        "station_ids_and_hourly_observation_rows_downloadable_from_bulletin": false,
+        "interpretation": "Independent institutional acknowledgement of real ground-station data used in model calibration/validation. This corroborates a measurement source behind the product but does not provide the raw station series for reanalysis or import."
       }
     ],
     "apsco_project_corroboration": {
@@ -1203,6 +1247,14 @@
       ],
       "forest_type": "Dry temperate forests of the Hindu Kush–Himalayan region",
       "note": "Early planned/selected study area description; not verified final 2021 sample-plot coordinates."
+    },
+    "environmental_ground_monitoring_documentation": {
+      "status": "official_capability_and_validation_source_documented",
+      "mobile_lab_source": "https://www.suparco.gov.pk/products-services/environment/",
+      "smog_bulletin_source": "https://space4climate.gov.pk/smog-bulletin/",
+      "smog_bulletin_date": "2026-11-27",
+      "raw_observation_imported": false,
+      "note": "SUPARCO documents mobile laboratory capabilities; the current smog bulletin acknowledges EPA reference-grade hourly PM2.5 used to validate its model estimate. The bulletin does not release the raw hourly EPA station rows."
     }
   },
   "ingestion_decision": {
