@@ -1,0 +1,3494 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-29T12:57:13+00:00",
+  "status": "awaiting_external_domain_review",
+  "source": "data/transferability/transferability.json",
+  "source_schema_version": "1.0",
+  "source_generated_at_utc": "2026-11-29T09:20:15+00:00",
+  "site_count": 10,
+  "experiment_track_count": 9,
+  "case_count": 41,
+  "blinding": {
+    "project_assigned_transferability_classes_withheld": true,
+    "project_candidate_scores_and_global_ranks_withheld": true,
+    "site_details_visible": true,
+    "reason_site_details_are_visible": "The scientific question is site- and process-specific; the assigned class remains hidden."
+  },
+  "review_scope": {
+    "unit_of_review": "one named Earth environment × one experiment/process track",
+    "not_in_scope": [
+      "whole-site planetary equivalence",
+      "NASA endorsement or certification",
+      "ice/mineral/resource confirmation",
+      "landing-site or rover safety approval"
+    ],
+    "permitted_judgements": [
+      "accept_with_scope",
+      "revise_rule",
+      "reject_transfer_claim",
+      "insufficient_evidence"
+    ],
+    "recommended_classes": [
+      "high",
+      "moderate",
+      "limited",
+      "not_transferable"
+    ],
+    "high_class_policy": "Use only for a narrow, directly evidenced rehearsal method with an explicit criterion and independent support; do not imply environmental equivalence.",
+    "minimum_reviewer_evidence": [
+      "reviewer name, affiliation and relevant domain qualification",
+      "UTC review timestamp and conflict-of-interest statement",
+      "independent sources with DOI, official product identifier or stable URL",
+      "track-specific rationale and explicit evidence limitations",
+      "confidence from 1 to 5"
+    ]
+  },
+  "reviewer_instructions": [
+    "Assess the named process or field method, not whole-site resemblance.",
+    "Do not use ANALOG-X scores or original transferability classes; those are withheld.",
+    "Separate a useful rehearsal method from transfer of the underlying planetary environment.",
+    "Use insufficient_evidence when source coverage or site evidence is inadequate.",
+    "Require a measurable next observation and define what result would falsify the proposed transfer claim.",
+    "Do not claim high transferability from desk imagery, a single spectral index or coarse terrain descriptors."
+  ],
+  "cases": [
+    {
+      "case_id": "ATFA-001",
+      "site": {
+        "name": "Chagai small salt playas near Nok Kundi",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "salt playa",
+          "evaporite",
+          "closed-basin",
+          "volcaniclastic sediment transport",
+          "arid"
+        ],
+        "hypothesis": "A pair of small salt-surfaced playas southwest of Nok Kundi may provide a focused Pakistan field site for rehearsing evaporite/salt-crust mapping, playa sedimentology and orbital-to-ground validation relevant to selected Martian sedimentary-process questions. The currently processed Sentinel-2 ratios are only screening context; no salt mineral or brine has been identified."
+      },
+      "experiment_track": {
+        "track_id": "evaporite_processes",
+        "label": "Evaporite / playa process science",
+        "project_transfer_statement": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "known_transfer_breaks": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "proposed_next_measurement": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations.",
+        "site_specific_rationale": "Historic NASA report identifies two small salt-surfaced playas; modern site-specific facies and mineralogy remain unverified.",
+        "rehearsal_scope": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "site_specific_nontransferability": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "evidence_needed": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2025-11-02T06:30:41.025000Z; 569,772 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical report describes two small salt-surfaced playas at the stated coordinates and discusses possible evaporite/brine sources; it does not provide modern site validation or a current mineral map."
+          }
+        ],
+        "site_non_transferable": [
+          "Earth's atmosphere and hydrologic cycle differ from Mars",
+          "A surface salt signature does not establish subsurface brine or present-day liquid water",
+          "No mineral chemistry, depth profile, surface strength or dust transport data are yet available"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-002",
+      "site": {
+        "name": "Chagai small salt playas near Nok Kundi",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "salt playa",
+          "evaporite",
+          "closed-basin",
+          "volcaniclastic sediment transport",
+          "arid"
+        ],
+        "hypothesis": "A pair of small salt-surfaced playas southwest of Nok Kundi may provide a focused Pakistan field site for rehearsing evaporite/salt-crust mapping, playa sedimentology and orbital-to-ground validation relevant to selected Martian sedimentary-process questions. The currently processed Sentinel-2 ratios are only screening context; no salt mineral or brine has been identified."
+      },
+      "experiment_track": {
+        "track_id": "spectral_ground_truth",
+        "label": "Orbital-to-ground spectral validation",
+        "project_transfer_statement": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "known_transfer_breaks": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "proposed_next_measurement": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions.",
+        "site_specific_rationale": "A 20 m Sentinel-2 spectral-context profile exists; it is not mineral identification or brine detection.",
+        "rehearsal_scope": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "site_specific_nontransferability": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "evidence_needed": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2025-11-02T06:30:41.025000Z; 569,772 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical report describes two small salt-surfaced playas at the stated coordinates and discusses possible evaporite/brine sources; it does not provide modern site validation or a current mineral map."
+          }
+        ],
+        "site_non_transferable": [
+          "Earth's atmosphere and hydrologic cycle differ from Mars",
+          "A surface salt signature does not establish subsurface brine or present-day liquid water",
+          "No mineral chemistry, depth profile, surface strength or dust transport data are yet available"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-003",
+      "site": {
+        "name": "Chagai small salt playas near Nok Kundi",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "salt playa",
+          "evaporite",
+          "closed-basin",
+          "volcaniclastic sediment transport",
+          "arid"
+        ],
+        "hypothesis": "A pair of small salt-surfaced playas southwest of Nok Kundi may provide a focused Pakistan field site for rehearsing evaporite/salt-crust mapping, playa sedimentology and orbital-to-ground validation relevant to selected Martian sedimentary-process questions. The currently processed Sentinel-2 ratios are only screening context; no salt mineral or brine has been identified."
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Coarse ~925 m Copernicus DSM profile exists; it cannot resolve crust strength or rover-scale hazards.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2025-11-02T06:30:41.025000Z; 569,772 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical report describes two small salt-surfaced playas at the stated coordinates and discusses possible evaporite/brine sources; it does not provide modern site validation or a current mineral map."
+          }
+        ],
+        "site_non_transferable": [
+          "Earth's atmosphere and hydrologic cycle differ from Mars",
+          "A surface salt signature does not establish subsurface brine or present-day liquid water",
+          "No mineral chemistry, depth profile, surface strength or dust transport data are yet available"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-004",
+      "site": {
+        "name": "Chagai small salt playas near Nok Kundi",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "salt playa",
+          "evaporite",
+          "closed-basin",
+          "volcaniclastic sediment transport",
+          "arid"
+        ],
+        "hypothesis": "A pair of small salt-surfaced playas southwest of Nok Kundi may provide a focused Pakistan field site for rehearsing evaporite/salt-crust mapping, playa sedimentology and orbital-to-ground validation relevant to selected Martian sedimentary-process questions. The currently processed Sentinel-2 ratios are only screening context; no salt mineral or brine has been identified."
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Remote arid field sampling and provenance workflows are rehearsable; mission environmental conditions are not.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2025-11-02T06:30:41.025000Z; 569,772 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical report describes two small salt-surfaced playas at the stated coordinates and discusses possible evaporite/brine sources; it does not provide modern site validation or a current mineral map."
+          }
+        ],
+        "site_non_transferable": [
+          "Earth's atmosphere and hydrologic cycle differ from Mars",
+          "A surface salt signature does not establish subsurface brine or present-day liquid water",
+          "No mineral chemistry, depth profile, surface strength or dust transport data are yet available"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-005",
+      "site": {
+        "name": "Hamun-i-Mashkel playa / Kharan Basin",
+        "country": "Pakistan",
+        "region": "Kharan Basin, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "playa",
+          "intermittent lake",
+          "closed basin",
+          "evaporite",
+          "arid"
+        ],
+        "hypothesis": "Hamun-i-Mashkel is a regional closed-basin playa lead for rehearsing intermittent-lake/playa sediment mapping and wetting-drying process documentation. The current Sentinel-2 sample supports only a single-date spectral screen, not a brine, mineral or hydrologic classification."
+      },
+      "experiment_track": {
+        "track_id": "evaporite_processes",
+        "label": "Evaporite / playa process science",
+        "project_transfer_statement": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "known_transfer_breaks": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "proposed_next_measurement": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations.",
+        "site_specific_rationale": "Intermittent playa/closed-basin process lead; hydrological boundaries and modern facies need validation.",
+        "rehearsal_scope": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "site_specific_nontransferability": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "evidence_needed": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2026-08-09T06:26:31.025000Z; 109,692 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical geological and salt-transport context."
+          },
+          {
+            "title": "Hamun-i-Mashkel lake-bed reference",
+            "publisher": "Mapcarta / OpenStreetMap-derived gazetteer",
+            "url": "https://mapcarta.com/15046968",
+            "supports": "Approximate point location only; not scientific landform boundary or material classification."
+          }
+        ],
+        "site_non_transferable": [
+          "An intermittent Earth playa is not a Martian climate replica",
+          "Surface reflectance cannot prove brine chemistry",
+          "No long-term inundation sequence or subsurface profile is included yet"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-006",
+      "site": {
+        "name": "Hamun-i-Mashkel playa / Kharan Basin",
+        "country": "Pakistan",
+        "region": "Kharan Basin, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "playa",
+          "intermittent lake",
+          "closed basin",
+          "evaporite",
+          "arid"
+        ],
+        "hypothesis": "Hamun-i-Mashkel is a regional closed-basin playa lead for rehearsing intermittent-lake/playa sediment mapping and wetting-drying process documentation. The current Sentinel-2 sample supports only a single-date spectral screen, not a brine, mineral or hydrologic classification."
+      },
+      "experiment_track": {
+        "track_id": "spectral_ground_truth",
+        "label": "Orbital-to-ground spectral validation",
+        "project_transfer_statement": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "known_transfer_breaks": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "proposed_next_measurement": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions.",
+        "site_specific_rationale": "A narrow Sentinel-2 strip supplies screening context, not basin-wide mineral or water evidence.",
+        "rehearsal_scope": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "site_specific_nontransferability": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "evidence_needed": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2026-08-09T06:26:31.025000Z; 109,692 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical geological and salt-transport context."
+          },
+          {
+            "title": "Hamun-i-Mashkel lake-bed reference",
+            "publisher": "Mapcarta / OpenStreetMap-derived gazetteer",
+            "url": "https://mapcarta.com/15046968",
+            "supports": "Approximate point location only; not scientific landform boundary or material classification."
+          }
+        ],
+        "site_non_transferable": [
+          "An intermittent Earth playa is not a Martian climate replica",
+          "Surface reflectance cannot prove brine chemistry",
+          "No long-term inundation sequence or subsurface profile is included yet"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-007",
+      "site": {
+        "name": "Hamun-i-Mashkel playa / Kharan Basin",
+        "country": "Pakistan",
+        "region": "Kharan Basin, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "playa",
+          "intermittent lake",
+          "closed basin",
+          "evaporite",
+          "arid"
+        ],
+        "hypothesis": "Hamun-i-Mashkel is a regional closed-basin playa lead for rehearsing intermittent-lake/playa sediment mapping and wetting-drying process documentation. The current Sentinel-2 sample supports only a single-date spectral screen, not a brine, mineral or hydrologic classification."
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Coarse regional terrain is processed; surface bearing strength and seasonal access are unknown.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2026-08-09T06:26:31.025000Z; 109,692 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical geological and salt-transport context."
+          },
+          {
+            "title": "Hamun-i-Mashkel lake-bed reference",
+            "publisher": "Mapcarta / OpenStreetMap-derived gazetteer",
+            "url": "https://mapcarta.com/15046968",
+            "supports": "Approximate point location only; not scientific landform boundary or material classification."
+          }
+        ],
+        "site_non_transferable": [
+          "An intermittent Earth playa is not a Martian climate replica",
+          "Surface reflectance cannot prove brine chemistry",
+          "No long-term inundation sequence or subsurface profile is included yet"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-008",
+      "site": {
+        "name": "Hamun-i-Mashkel playa / Kharan Basin",
+        "country": "Pakistan",
+        "region": "Kharan Basin, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "under_characterized_candidate",
+        "environment_tags": [
+          "playa",
+          "intermittent lake",
+          "closed basin",
+          "evaporite",
+          "arid"
+        ],
+        "hypothesis": "Hamun-i-Mashkel is a regional closed-basin playa lead for rehearsing intermittent-lake/playa sediment mapping and wetting-drying process documentation. The current Sentinel-2 sample supports only a single-date spectral screen, not a brine, mineral or hydrologic classification."
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Remote basin reconnaissance and sampling logistics are useful rehearsal activities.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated: 20 m Sentinel-2 L2A spectral-context profile from 2026-08-09T06:26:31.025000Z; 109,692 valid pixels; no mineral/brine classification"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Playas and possible related saline deposits",
+            "publisher": "NASA Technical Reports Server",
+            "report_id": "19740023693",
+            "url": "https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf",
+            "supports": "Historical geological and salt-transport context."
+          },
+          {
+            "title": "Hamun-i-Mashkel lake-bed reference",
+            "publisher": "Mapcarta / OpenStreetMap-derived gazetteer",
+            "url": "https://mapcarta.com/15046968",
+            "supports": "Approximate point location only; not scientific landform boundary or material classification."
+          }
+        ],
+        "site_non_transferable": [
+          "An intermittent Earth playa is not a Martian climate replica",
+          "Surface reflectance cannot prove brine chemistry",
+          "No long-term inundation sequence or subsurface profile is included yet"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-009",
+      "site": {
+        "name": "Koh-i-Sultan / Chagai",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "volcanic field",
+          "andesitic lava",
+          "tuff",
+          "agglomerate",
+          "arid"
+        ],
+        "hypothesis": "Useful for volcanic-process field rehearsal; the mapped andesitic/tuff/agglomerate geology is not a basaltic composition match to Syrtis Major."
+      },
+      "experiment_track": {
+        "track_id": "volcanic_morphology",
+        "label": "Volcanic / lava morphology",
+        "project_transfer_statement": "Lava-flow morphology mapping, roughness characterization, tube/cave reconnaissance and orbital-to-ground geologic mapping methods.",
+        "known_transfer_breaks": "Earth weathering, vegetation, atmosphere, gravity and composition differ; andesite or altered tuff must not be called basaltic equivalence.",
+        "proposed_next_measurement": "Map flow units and clast sizes; obtain petrography, XRF/XRD and high-resolution terrain/cave surveys.",
+        "site_specific_rationale": "USGS mapping documents agglomerate, tuff and andesitic lava; this is not a basalt-composition match.",
+        "rehearsal_scope": "Lava-flow morphology mapping, roughness characterization, tube/cave reconnaissance and orbital-to-ground geologic mapping methods.",
+        "site_specific_nontransferability": "Earth weathering, vegetation, atmosphere, gravity and composition differ; andesite or altered tuff must not be called basaltic equivalence.",
+        "evidence_needed": "Map flow units and clast sizes; obtain petrography, XRF/XRD and high-resolution terrain/cave surveys."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Chagai Hills area geology, West Pakistan",
+            "publisher": "USGS",
+            "url": "https://pubs.usgs.gov/publication/ofr75550",
+            "supports": "Regional geological map context."
+          }
+        ],
+        "site_non_transferable": [
+          "No direct basaltic composition equivalence",
+          "No verified site mineral map or ground samples",
+          "Earth atmosphere, gravity and radiation differ from Mars"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-010",
+      "site": {
+        "name": "Koh-i-Sultan / Chagai",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "volcanic field",
+          "andesitic lava",
+          "tuff",
+          "agglomerate",
+          "arid"
+        ],
+        "hypothesis": "Useful for volcanic-process field rehearsal; the mapped andesitic/tuff/agglomerate geology is not a basaltic composition match to Syrtis Major."
+      },
+      "experiment_track": {
+        "track_id": "spectral_ground_truth",
+        "label": "Orbital-to-ground spectral validation",
+        "project_transfer_statement": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "known_transfer_breaks": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "proposed_next_measurement": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions.",
+        "site_specific_rationale": "Sentinel-2 scenes and terrain context support mapping workflows; no validated alteration/mineral map is integrated.",
+        "rehearsal_scope": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "site_specific_nontransferability": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "evidence_needed": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Chagai Hills area geology, West Pakistan",
+            "publisher": "USGS",
+            "url": "https://pubs.usgs.gov/publication/ofr75550",
+            "supports": "Regional geological map context."
+          }
+        ],
+        "site_non_transferable": [
+          "No direct basaltic composition equivalence",
+          "No verified site mineral map or ground samples",
+          "Earth atmosphere, gravity and radiation differ from Mars"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-011",
+      "site": {
+        "name": "Koh-i-Sultan / Chagai",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "volcanic field",
+          "andesitic lava",
+          "tuff",
+          "agglomerate",
+          "arid"
+        ],
+        "hypothesis": "Useful for volcanic-process field rehearsal; the mapped andesitic/tuff/agglomerate geology is not a basaltic composition match to Syrtis Major."
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Coarse DSM supports regional morphology only, not vehicle-scale traversability.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Chagai Hills area geology, West Pakistan",
+            "publisher": "USGS",
+            "url": "https://pubs.usgs.gov/publication/ofr75550",
+            "supports": "Regional geological map context."
+          }
+        ],
+        "site_non_transferable": [
+          "No direct basaltic composition equivalence",
+          "No verified site mineral map or ground samples",
+          "Earth atmosphere, gravity and radiation differ from Mars"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-012",
+      "site": {
+        "name": "Koh-i-Sultan / Chagai",
+        "country": "Pakistan",
+        "region": "Chagai District, Balochistan",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "volcanic field",
+          "andesitic lava",
+          "tuff",
+          "agglomerate",
+          "arid"
+        ],
+        "hypothesis": "Useful for volcanic-process field rehearsal; the mapped andesitic/tuff/agglomerate geology is not a basaltic composition match to Syrtis Major."
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Remote volcanic field mapping and instrument deployment are rehearsable.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Chagai Hills area geology, West Pakistan",
+            "publisher": "USGS",
+            "url": "https://pubs.usgs.gov/publication/ofr75550",
+            "supports": "Regional geological map context."
+          }
+        ],
+        "site_non_transferable": [
+          "No direct basaltic composition equivalence",
+          "No verified site mineral map or ground samples",
+          "Earth atmosphere, gravity and radiation differ from Mars"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-013",
+      "site": {
+        "name": "Hispar Glacier / Karakoram",
+        "country": "Pakistan",
+        "region": "Gilgit-Baltistan",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "glacier",
+          "ice",
+          "debris-covered ice",
+          "high altitude",
+          "cryosphere"
+        ],
+        "hypothesis": "Useful for cryosphere image interpretation, debris-boundary observation and cold-region instrument practice; it does not reproduce lunar permanently shadowed regions or the Martian atmosphere."
+      },
+      "experiment_track": {
+        "track_id": "cryosphere_remote_sensing",
+        "label": "Ice / cold-region remote sensing",
+        "project_transfer_statement": "Debris-versus-ice mapping, thermal/optical sensor calibration, cold equipment trials and field logistics in difficult terrain.",
+        "known_transfer_breaks": "Terrestrial glacier ice is not equivalent to lunar permanently shadowed regolith ice; pressure, sublimation, gravity and radiation differ.",
+        "proposed_next_measurement": "Pair thermal imagery with ground temperature strings, snow/ice pits, dielectric measurements and independently validated ice/debris boundaries.",
+        "site_specific_rationale": "Glacier/debris interpretation and cold-region sensor methods are relevant; the national glacier inventory is prior work, not a new ANALOG-X discovery.",
+        "rehearsal_scope": "Debris-versus-ice mapping, thermal/optical sensor calibration, cold equipment trials and field logistics in difficult terrain.",
+        "site_specific_nontransferability": "Terrestrial glacier ice is not equivalent to lunar permanently shadowed regolith ice; pressure, sublimation, gravity and radiation differ.",
+        "evidence_needed": "Pair thermal imagery with ground temperature strings, snow/ice pits, dielectric measurements and independently validated ice/debris boundaries."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Pakistan Glacier Inventory project",
+            "publisher": "EvK2CNR",
+            "url": "https://www.evk2cnr.org/en/projects/glacier-and-students",
+            "supports": "Existing regional inventory baseline; cite prior work rather than claim national glacier discovery."
+          }
+        ],
+        "site_non_transferable": [
+          "No lunar vacuum or permanently shadowed illumination regime",
+          "Glacier snow/ice does not establish lunar volatile accessibility",
+          "Field access and safety need specialist assessment"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-014",
+      "site": {
+        "name": "Hispar Glacier / Karakoram",
+        "country": "Pakistan",
+        "region": "Gilgit-Baltistan",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "glacier",
+          "ice",
+          "debris-covered ice",
+          "high altitude",
+          "cryosphere"
+        ],
+        "hypothesis": "Useful for cryosphere image interpretation, debris-boundary observation and cold-region instrument practice; it does not reproduce lunar permanently shadowed regions or the Martian atmosphere."
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Coarse terrain profile is useful for regional context only; crevasses and local hazards are unresolved.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Pakistan Glacier Inventory project",
+            "publisher": "EvK2CNR",
+            "url": "https://www.evk2cnr.org/en/projects/glacier-and-students",
+            "supports": "Existing regional inventory baseline; cite prior work rather than claim national glacier discovery."
+          }
+        ],
+        "site_non_transferable": [
+          "No lunar vacuum or permanently shadowed illumination regime",
+          "Glacier snow/ice does not establish lunar volatile accessibility",
+          "Field access and safety need specialist assessment"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-015",
+      "site": {
+        "name": "Hispar Glacier / Karakoram",
+        "country": "Pakistan",
+        "region": "Gilgit-Baltistan",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "glacier",
+          "ice",
+          "debris-covered ice",
+          "high altitude",
+          "cryosphere"
+        ],
+        "hypothesis": "Useful for cryosphere image interpretation, debris-boundary observation and cold-region instrument practice; it does not reproduce lunar permanently shadowed regions or the Martian atmosphere."
+      },
+      "experiment_track": {
+        "track_id": "spectral_ground_truth",
+        "label": "Orbital-to-ground spectral validation",
+        "project_transfer_statement": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "known_transfer_breaks": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "proposed_next_measurement": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions.",
+        "site_specific_rationale": "Sentinel-2 context can rehearse snow/ice screening but requires field validation and seasonal controls.",
+        "rehearsal_scope": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "site_specific_nontransferability": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "evidence_needed": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Pakistan Glacier Inventory project",
+            "publisher": "EvK2CNR",
+            "url": "https://www.evk2cnr.org/en/projects/glacier-and-students",
+            "supports": "Existing regional inventory baseline; cite prior work rather than claim national glacier discovery."
+          }
+        ],
+        "site_non_transferable": [
+          "No lunar vacuum or permanently shadowed illumination regime",
+          "Glacier snow/ice does not establish lunar volatile accessibility",
+          "Field access and safety need specialist assessment"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-016",
+      "site": {
+        "name": "Hispar Glacier / Karakoram",
+        "country": "Pakistan",
+        "region": "Gilgit-Baltistan",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_reference",
+        "environment_tags": [
+          "glacier",
+          "ice",
+          "debris-covered ice",
+          "high altitude",
+          "cryosphere"
+        ],
+        "hypothesis": "Useful for cryosphere image interpretation, debris-boundary observation and cold-region instrument practice; it does not reproduce lunar permanently shadowed regions or the Martian atmosphere."
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "High-altitude remote field logistics and equipment endurance are testable.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "context_available",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "Integrated"
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Pakistan Glacier Inventory project",
+            "publisher": "EvK2CNR",
+            "url": "https://www.evk2cnr.org/en/projects/glacier-and-students",
+            "supports": "Existing regional inventory baseline; cite prior work rather than claim national glacier discovery."
+          }
+        ],
+        "site_non_transferable": [
+          "No lunar vacuum or permanently shadowed illumination regime",
+          "Glacier snow/ice does not establish lunar volatile accessibility",
+          "Field access and safety need specialist assessment"
+        ]
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-017",
+      "site": {
+        "name": "Dallol / Danakil Depression",
+        "country": "Ethiopia",
+        "region": "Afar Depression",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hydrothermal",
+          "evaporite",
+          "extreme aridity",
+          "saline",
+          "volcanic"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "biosignature_contamination_control",
+        "label": "Biosignature / contamination-control rehearsal",
+        "project_transfer_statement": "Field blank design, contamination-controlled sampling, instrument cleaning, chain-of-custody, extremophile habitat mapping and laboratory assay workflows can be rehearsed in terrestrial extreme environments.",
+        "known_transfer_breaks": "Earth biology, oxygen, liquid water, organic background and terrestrial contamination differ fundamentally; finding Earth extremophiles does not demonstrate extraterrestrial life or validate a Mars biosignature.",
+        "proposed_next_measurement": "Run contamination-controlled transects with field blanks, replicate samples, metagenomic or targeted assays, mineral-organic co-location and independent laboratory validation.",
+        "site_specific_rationale": "Extreme saline/hydrothermal setting is relevant for testing contamination-control and assay workflows; no site-specific ANALOG-X biological measurements are integrated and life claims are not made.",
+        "rehearsal_scope": "Field blank design, contamination-controlled sampling, instrument cleaning, chain-of-custody, extremophile habitat mapping and laboratory assay workflows can be rehearsed in terrestrial extreme environments.",
+        "site_specific_nontransferability": "Earth biology, oxygen, liquid water, organic background and terrestrial contamination differ fundamentally; finding Earth extremophiles does not demonstrate extraterrestrial life or validate a Mars biosignature.",
+        "evidence_needed": "Run contamination-controlled transects with field blanks, replicate samples, metagenomic or targeted assays, mineral-organic co-location and independent laboratory validation."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "The Dallol Geothermal Area, Northern Afar (Ethiopia)—An Exceptional Planetary Field Analog on Earth",
+            "publisher": "Astrobiology / peer-reviewed research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/",
+            "supports": "Field-surveyed hydrothermal alteration, acidic sulfate deposits and Mars-analogue context; not a site-specific ANALOG-X data measurement."
+          },
+          {
+            "title": "A Polyextreme Hydrothermal System Controlled by Iron: The Case of Dallol at the Afar Triangle",
+            "publisher": "ACS Earth and Space Chemistry / peer-reviewed research",
+            "url": "https://pubs.acs.org/doi/10.1021/acsearthspacechem.8b00141",
+            "supports": "Geochemical description of the Dallol hydrothermal system and evaporite interaction."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-018",
+      "site": {
+        "name": "Dallol / Danakil Depression",
+        "country": "Ethiopia",
+        "region": "Afar Depression",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hydrothermal",
+          "evaporite",
+          "extreme aridity",
+          "saline",
+          "volcanic"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "evaporite_processes",
+        "label": "Evaporite / playa process science",
+        "project_transfer_statement": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "known_transfer_breaks": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "proposed_next_measurement": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations.",
+        "site_specific_rationale": "Saline hydrothermal and evaporite settings offer process/mapping methods; Earth hydrology and biology are major differences.",
+        "rehearsal_scope": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "site_specific_nontransferability": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "evidence_needed": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "The Dallol Geothermal Area, Northern Afar (Ethiopia)—An Exceptional Planetary Field Analog on Earth",
+            "publisher": "Astrobiology / peer-reviewed research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/",
+            "supports": "Field-surveyed hydrothermal alteration, acidic sulfate deposits and Mars-analogue context; not a site-specific ANALOG-X data measurement."
+          },
+          {
+            "title": "A Polyextreme Hydrothermal System Controlled by Iron: The Case of Dallol at the Afar Triangle",
+            "publisher": "ACS Earth and Space Chemistry / peer-reviewed research",
+            "url": "https://pubs.acs.org/doi/10.1021/acsearthspacechem.8b00141",
+            "supports": "Geochemical description of the Dallol hydrothermal system and evaporite interaction."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-019",
+      "site": {
+        "name": "Dallol / Danakil Depression",
+        "country": "Ethiopia",
+        "region": "Afar Depression",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hydrothermal",
+          "evaporite",
+          "extreme aridity",
+          "saline",
+          "volcanic"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "volcanic_morphology",
+        "label": "Volcanic / lava morphology",
+        "project_transfer_statement": "Lava-flow morphology mapping, roughness characterization, tube/cave reconnaissance and orbital-to-ground geologic mapping methods.",
+        "known_transfer_breaks": "Earth weathering, vegetation, atmosphere, gravity and composition differ; andesite or altered tuff must not be called basaltic equivalence.",
+        "proposed_next_measurement": "Map flow units and clast sizes; obtain petrography, XRF/XRD and high-resolution terrain/cave surveys.",
+        "site_specific_rationale": "Hydrothermal/volcanic context is relevant to mapping methods, not a direct lunar lava analogue.",
+        "rehearsal_scope": "Lava-flow morphology mapping, roughness characterization, tube/cave reconnaissance and orbital-to-ground geologic mapping methods.",
+        "site_specific_nontransferability": "Earth weathering, vegetation, atmosphere, gravity and composition differ; andesite or altered tuff must not be called basaltic equivalence.",
+        "evidence_needed": "Map flow units and clast sizes; obtain petrography, XRF/XRD and high-resolution terrain/cave surveys."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "The Dallol Geothermal Area, Northern Afar (Ethiopia)—An Exceptional Planetary Field Analog on Earth",
+            "publisher": "Astrobiology / peer-reviewed research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/",
+            "supports": "Field-surveyed hydrothermal alteration, acidic sulfate deposits and Mars-analogue context; not a site-specific ANALOG-X data measurement."
+          },
+          {
+            "title": "A Polyextreme Hydrothermal System Controlled by Iron: The Case of Dallol at the Afar Triangle",
+            "publisher": "ACS Earth and Space Chemistry / peer-reviewed research",
+            "url": "https://pubs.acs.org/doi/10.1021/acsearthspacechem.8b00141",
+            "supports": "Geochemical description of the Dallol hydrothermal system and evaporite interaction."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-020",
+      "site": {
+        "name": "Dallol / Danakil Depression",
+        "country": "Ethiopia",
+        "region": "Afar Depression",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hydrothermal",
+          "evaporite",
+          "extreme aridity",
+          "saline",
+          "volcanic"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "spectral_ground_truth",
+        "label": "Orbital-to-ground spectral validation",
+        "project_transfer_statement": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "known_transfer_breaks": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "proposed_next_measurement": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions.",
+        "site_specific_rationale": "Spectral workflows can be rehearsed, but no site-specific ANALOG-X mineral classification is integrated.",
+        "rehearsal_scope": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "site_specific_nontransferability": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "evidence_needed": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "The Dallol Geothermal Area, Northern Afar (Ethiopia)—An Exceptional Planetary Field Analog on Earth",
+            "publisher": "Astrobiology / peer-reviewed research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/",
+            "supports": "Field-surveyed hydrothermal alteration, acidic sulfate deposits and Mars-analogue context; not a site-specific ANALOG-X data measurement."
+          },
+          {
+            "title": "A Polyextreme Hydrothermal System Controlled by Iron: The Case of Dallol at the Afar Triangle",
+            "publisher": "ACS Earth and Space Chemistry / peer-reviewed research",
+            "url": "https://pubs.acs.org/doi/10.1021/acsearthspacechem.8b00141",
+            "supports": "Geochemical description of the Dallol hydrothermal system and evaporite interaction."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-021",
+      "site": {
+        "name": "Dallol / Danakil Depression",
+        "country": "Ethiopia",
+        "region": "Afar Depression",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hydrothermal",
+          "evaporite",
+          "extreme aridity",
+          "saline",
+          "volcanic"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Extreme-environment operations are relevant but access, safety and corrosive chemistry need specialist controls.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "The Dallol Geothermal Area, Northern Afar (Ethiopia)—An Exceptional Planetary Field Analog on Earth",
+            "publisher": "Astrobiology / peer-reviewed research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6459281/",
+            "supports": "Field-surveyed hydrothermal alteration, acidic sulfate deposits and Mars-analogue context; not a site-specific ANALOG-X data measurement."
+          },
+          {
+            "title": "A Polyextreme Hydrothermal System Controlled by Iron: The Case of Dallol at the Afar Triangle",
+            "publisher": "ACS Earth and Space Chemistry / peer-reviewed research",
+            "url": "https://pubs.acs.org/doi/10.1021/acsearthspacechem.8b00141",
+            "supports": "Geochemical description of the Dallol hydrothermal system and evaporite interaction."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-022",
+      "site": {
+        "name": "Atacama Desert",
+        "country": "Chile",
+        "region": "Antofagasta",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hyperarid",
+          "desert",
+          "salt",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "biosignature_contamination_control",
+        "label": "Biosignature / contamination-control rehearsal",
+        "project_transfer_statement": "Field blank design, contamination-controlled sampling, instrument cleaning, chain-of-custody, extremophile habitat mapping and laboratory assay workflows can be rehearsed in terrestrial extreme environments.",
+        "known_transfer_breaks": "Earth biology, oxygen, liquid water, organic background and terrestrial contamination differ fundamentally; finding Earth extremophiles does not demonstrate extraterrestrial life or validate a Mars biosignature.",
+        "proposed_next_measurement": "Run contamination-controlled transects with field blanks, replicate samples, metagenomic or targeted assays, mineral-organic co-location and independent laboratory validation.",
+        "site_specific_rationale": "Hyperarid field protocols can rehearse low-biomass sampling and contamination control; this is a method analogue, not evidence of Mars-like life.",
+        "rehearsal_scope": "Field blank design, contamination-controlled sampling, instrument cleaning, chain-of-custody, extremophile habitat mapping and laboratory assay workflows can be rehearsed in terrestrial extreme environments.",
+        "site_specific_nontransferability": "Earth biology, oxygen, liquid water, organic background and terrestrial contamination differ fundamentally; finding Earth extremophiles does not demonstrate extraterrestrial life or validate a Mars biosignature.",
+        "evidence_needed": "Run contamination-controlled transects with field blanks, replicate samples, metagenomic or targeted assays, mineral-organic co-location and independent laboratory validation."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Detecting Life in the Ultra-dry Atacama Desert",
+            "publisher": "NASA Jet Propulsion Laboratory",
+            "url": "https://www.jpl.nasa.gov/news/detecting-life-in-the-ultra-dry-atacama-desert/",
+            "supports": "NASA field testing of portable life-detection instrumentation in the Atacama as a Mars-relevant extreme environment."
+          },
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA's Atacama–Mars analogue example and field research context."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-023",
+      "site": {
+        "name": "Atacama Desert",
+        "country": "Chile",
+        "region": "Antofagasta",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hyperarid",
+          "desert",
+          "salt",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "dust_processes",
+        "label": "Dust / aeolian instrument testing",
+        "project_transfer_statement": "Wind-sensor deployment, particle collection, surface-change monitoring, dust-camera calibration and threshold-measurement procedures.",
+        "known_transfer_breaks": "Earth air density, humidity, grain charging, gravity and wind stress differ substantially; 10 m wind speed is not dust flux or saltation threshold.",
+        "proposed_next_measurement": "Measure particle-size distribution, threshold friction velocity, vertical dust flux, humidity and surface crust strength using a calibrated field station.",
+        "site_specific_rationale": "Arid dust/surface monitoring is relevant; wind climatology alone does not quantify dust emission.",
+        "rehearsal_scope": "Wind-sensor deployment, particle collection, surface-change monitoring, dust-camera calibration and threshold-measurement procedures.",
+        "site_specific_nontransferability": "Earth air density, humidity, grain charging, gravity and wind stress differ substantially; 10 m wind speed is not dust flux or saltation threshold.",
+        "evidence_needed": "Measure particle-size distribution, threshold friction velocity, vertical dust flux, humidity and surface crust strength using a calibrated field station."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Detecting Life in the Ultra-dry Atacama Desert",
+            "publisher": "NASA Jet Propulsion Laboratory",
+            "url": "https://www.jpl.nasa.gov/news/detecting-life-in-the-ultra-dry-atacama-desert/",
+            "supports": "NASA field testing of portable life-detection instrumentation in the Atacama as a Mars-relevant extreme environment."
+          },
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA's Atacama–Mars analogue example and field research context."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-024",
+      "site": {
+        "name": "Atacama Desert",
+        "country": "Chile",
+        "region": "Antofagasta",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hyperarid",
+          "desert",
+          "salt",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "evaporite_processes",
+        "label": "Evaporite / playa process science",
+        "project_transfer_statement": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "known_transfer_breaks": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "proposed_next_measurement": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations.",
+        "site_specific_rationale": "Salt-flat and hyperarid mapping methods can support selected Martian sedimentary questions.",
+        "rehearsal_scope": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "site_specific_nontransferability": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "evidence_needed": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Detecting Life in the Ultra-dry Atacama Desert",
+            "publisher": "NASA Jet Propulsion Laboratory",
+            "url": "https://www.jpl.nasa.gov/news/detecting-life-in-the-ultra-dry-atacama-desert/",
+            "supports": "NASA field testing of portable life-detection instrumentation in the Atacama as a Mars-relevant extreme environment."
+          },
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA's Atacama–Mars analogue example and field research context."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-025",
+      "site": {
+        "name": "Atacama Desert",
+        "country": "Chile",
+        "region": "Antofagasta",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hyperarid",
+          "desert",
+          "salt",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "spectral_ground_truth",
+        "label": "Orbital-to-ground spectral validation",
+        "project_transfer_statement": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "known_transfer_breaks": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "proposed_next_measurement": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions.",
+        "site_specific_rationale": "Useful setting for orbital-to-ground validation; no new site-specific spectral classification is asserted.",
+        "rehearsal_scope": "Scene selection, atmospheric/cloud screening, spectral-index QA, field spectroscopy and orbital-to-ground provenance workflows.",
+        "site_specific_nontransferability": "Earth vegetation, water, atmosphere and biological coatings alter spectra; Sentinel-2 bands are not a substitute for lunar/Martian instrument response or mineral identification.",
+        "evidence_needed": "Collect calibrated field spectra and XRD/XRF/FTIR samples, then compare with the relevant planetary instrument response functions."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Detecting Life in the Ultra-dry Atacama Desert",
+            "publisher": "NASA Jet Propulsion Laboratory",
+            "url": "https://www.jpl.nasa.gov/news/detecting-life-in-the-ultra-dry-atacama-desert/",
+            "supports": "NASA field testing of portable life-detection instrumentation in the Atacama as a Mars-relevant extreme environment."
+          },
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA's Atacama–Mars analogue example and field research context."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-026",
+      "site": {
+        "name": "Atacama Desert",
+        "country": "Chile",
+        "region": "Antofagasta",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "hyperarid",
+          "desert",
+          "salt",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Hyperarid remote field operations and instrument deployment are rehearsable.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Detecting Life in the Ultra-dry Atacama Desert",
+            "publisher": "NASA Jet Propulsion Laboratory",
+            "url": "https://www.jpl.nasa.gov/news/detecting-life-in-the-ultra-dry-atacama-desert/",
+            "supports": "NASA field testing of portable life-detection instrumentation in the Atacama as a Mars-relevant extreme environment."
+          },
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA's Atacama–Mars analogue example and field research context."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-027",
+      "site": {
+        "name": "McMurdo Dry Valleys",
+        "country": "Antarctica",
+        "region": "Victoria Land",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "polar desert",
+          "cold",
+          "permafrost",
+          "glacial"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "biosignature_contamination_control",
+        "label": "Biosignature / contamination-control rehearsal",
+        "project_transfer_statement": "Field blank design, contamination-controlled sampling, instrument cleaning, chain-of-custody, extremophile habitat mapping and laboratory assay workflows can be rehearsed in terrestrial extreme environments.",
+        "known_transfer_breaks": "Earth biology, oxygen, liquid water, organic background and terrestrial contamination differ fundamentally; finding Earth extremophiles does not demonstrate extraterrestrial life or validate a Mars biosignature.",
+        "proposed_next_measurement": "Run contamination-controlled transects with field blanks, replicate samples, metagenomic or targeted assays, mineral-organic co-location and independent laboratory validation.",
+        "site_specific_rationale": "Cold-desert sampling and contamination-control methods can be rehearsed; no site-specific biological measurements are integrated in this release.",
+        "rehearsal_scope": "Field blank design, contamination-controlled sampling, instrument cleaning, chain-of-custody, extremophile habitat mapping and laboratory assay workflows can be rehearsed in terrestrial extreme environments.",
+        "site_specific_nontransferability": "Earth biology, oxygen, liquid water, organic background and terrestrial contamination differ fundamentally; finding Earth extremophiles does not demonstrate extraterrestrial life or validate a Mars biosignature.",
+        "evidence_needed": "Run contamination-controlled transects with field blanks, replicate samples, metagenomic or targeted assays, mineral-organic co-location and independent laboratory validation."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Astrobiology Field Sites — McMurdo Dry Valleys",
+            "publisher": "NASA Astrobiology",
+            "url": "https://astrobiology.nasa.gov/research-locations/",
+            "supports": "Identifies the McMurdo Dry Valleys as a cold, dry terrestrial Mars-analogue research location."
+          },
+          {
+            "title": "The McMurdo Dry Valleys of Antarctica: a geological, environmental, and ecological analog to the Martian surface and near surface",
+            "publisher": "U.S. National Science Foundation / scholarly chapter",
+            "url": "https://par.nsf.gov/servlets/purl/10396201",
+            "supports": "Reviews dry-valley geology, environment, ecology, ice and wind processes relevant to Mars."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-028",
+      "site": {
+        "name": "McMurdo Dry Valleys",
+        "country": "Antarctica",
+        "region": "Victoria Land",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "polar desert",
+          "cold",
+          "permafrost",
+          "glacial"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "cryosphere_remote_sensing",
+        "label": "Ice / cold-region remote sensing",
+        "project_transfer_statement": "Debris-versus-ice mapping, thermal/optical sensor calibration, cold equipment trials and field logistics in difficult terrain.",
+        "known_transfer_breaks": "Terrestrial glacier ice is not equivalent to lunar permanently shadowed regolith ice; pressure, sublimation, gravity and radiation differ.",
+        "proposed_next_measurement": "Pair thermal imagery with ground temperature strings, snow/ice pits, dielectric measurements and independently validated ice/debris boundaries.",
+        "site_specific_rationale": "Cold-desert field methods, ice/debris mapping and sensor endurance are useful process analogues.",
+        "rehearsal_scope": "Debris-versus-ice mapping, thermal/optical sensor calibration, cold equipment trials and field logistics in difficult terrain.",
+        "site_specific_nontransferability": "Terrestrial glacier ice is not equivalent to lunar permanently shadowed regolith ice; pressure, sublimation, gravity and radiation differ.",
+        "evidence_needed": "Pair thermal imagery with ground temperature strings, snow/ice pits, dielectric measurements and independently validated ice/debris boundaries."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Astrobiology Field Sites — McMurdo Dry Valleys",
+            "publisher": "NASA Astrobiology",
+            "url": "https://astrobiology.nasa.gov/research-locations/",
+            "supports": "Identifies the McMurdo Dry Valleys as a cold, dry terrestrial Mars-analogue research location."
+          },
+          {
+            "title": "The McMurdo Dry Valleys of Antarctica: a geological, environmental, and ecological analog to the Martian surface and near surface",
+            "publisher": "U.S. National Science Foundation / scholarly chapter",
+            "url": "https://par.nsf.gov/servlets/purl/10396201",
+            "supports": "Reviews dry-valley geology, environment, ecology, ice and wind processes relevant to Mars."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-029",
+      "site": {
+        "name": "McMurdo Dry Valleys",
+        "country": "Antarctica",
+        "region": "Victoria Land",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "polar desert",
+          "cold",
+          "permafrost",
+          "glacial"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "dust_processes",
+        "label": "Dust / aeolian instrument testing",
+        "project_transfer_statement": "Wind-sensor deployment, particle collection, surface-change monitoring, dust-camera calibration and threshold-measurement procedures.",
+        "known_transfer_breaks": "Earth air density, humidity, grain charging, gravity and wind stress differ substantially; 10 m wind speed is not dust flux or saltation threshold.",
+        "proposed_next_measurement": "Measure particle-size distribution, threshold friction velocity, vertical dust flux, humidity and surface crust strength using a calibrated field station.",
+        "site_specific_rationale": "Dry-cold wind processes can be studied, but atmospheric density and particle transport differ.",
+        "rehearsal_scope": "Wind-sensor deployment, particle collection, surface-change monitoring, dust-camera calibration and threshold-measurement procedures.",
+        "site_specific_nontransferability": "Earth air density, humidity, grain charging, gravity and wind stress differ substantially; 10 m wind speed is not dust flux or saltation threshold.",
+        "evidence_needed": "Measure particle-size distribution, threshold friction velocity, vertical dust flux, humidity and surface crust strength using a calibrated field station."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Astrobiology Field Sites — McMurdo Dry Valleys",
+            "publisher": "NASA Astrobiology",
+            "url": "https://astrobiology.nasa.gov/research-locations/",
+            "supports": "Identifies the McMurdo Dry Valleys as a cold, dry terrestrial Mars-analogue research location."
+          },
+          {
+            "title": "The McMurdo Dry Valleys of Antarctica: a geological, environmental, and ecological analog to the Martian surface and near surface",
+            "publisher": "U.S. National Science Foundation / scholarly chapter",
+            "url": "https://par.nsf.gov/servlets/purl/10396201",
+            "supports": "Reviews dry-valley geology, environment, ecology, ice and wind processes relevant to Mars."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-030",
+      "site": {
+        "name": "McMurdo Dry Valleys",
+        "country": "Antarctica",
+        "region": "Victoria Land",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "polar desert",
+          "cold",
+          "permafrost",
+          "glacial"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Logistics, cold-weather equipment and remote operations are rehearsable.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Astrobiology Field Sites — McMurdo Dry Valleys",
+            "publisher": "NASA Astrobiology",
+            "url": "https://astrobiology.nasa.gov/research-locations/",
+            "supports": "Identifies the McMurdo Dry Valleys as a cold, dry terrestrial Mars-analogue research location."
+          },
+          {
+            "title": "The McMurdo Dry Valleys of Antarctica: a geological, environmental, and ecological analog to the Martian surface and near surface",
+            "publisher": "U.S. National Science Foundation / scholarly chapter",
+            "url": "https://par.nsf.gov/servlets/purl/10396201",
+            "supports": "Reviews dry-valley geology, environment, ecology, ice and wind processes relevant to Mars."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-031",
+      "site": {
+        "name": "Haughton impact structure",
+        "country": "Canada",
+        "region": "Devon Island, Nunavut",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "impact crater",
+          "polar desert",
+          "permafrost"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "impact_geology",
+        "label": "Impact-structure field geology",
+        "project_transfer_statement": "Crater morphology mapping, ejecta/fault documentation, breccia logging and impact-geology field protocols.",
+        "known_transfer_breaks": "Terrestrial erosion, water, atmosphere and gravity modify crater preservation; terrestrial target rocks differ from lunar regolith and impact melt.",
+        "proposed_next_measurement": "Map ejecta and structural relations at high resolution; sample impactites and compare petrography/geochemistry.",
+        "site_specific_rationale": "Impact-structure mapping and polar field methods are relevant; terrestrial erosion and target geology differ.",
+        "rehearsal_scope": "Crater morphology mapping, ejecta/fault documentation, breccia logging and impact-geology field protocols.",
+        "site_specific_nontransferability": "Terrestrial erosion, water, atmosphere and gravity modify crater preservation; terrestrial target rocks differ from lunar regolith and impact melt.",
+        "evidence_needed": "Map ejecta and structural relations at high resolution; sample impactites and compare petrography/geochemistry."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "10 Things to Know About Planetary Analogs — Haughton Mars Project",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/",
+            "supports": "Describes the Haughton impact crater, remote polar setting and NASA Ames-led exploration technology and EVA rehearsal."
+          },
+          {
+            "title": "Haughton Mars Project (HMP)",
+            "publisher": "NASA",
+            "url": "https://www.nasa.gov/wp-content/uploads/2015/06/563511main_nasa-analog-missions-06-2011_508.pdf",
+            "supports": "NASA analog-mission overview of crater terrain, loose rock and field operations."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-032",
+      "site": {
+        "name": "Haughton impact structure",
+        "country": "Canada",
+        "region": "Devon Island, Nunavut",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "impact crater",
+          "polar desert",
+          "permafrost"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "cryosphere_remote_sensing",
+        "label": "Ice / cold-region remote sensing",
+        "project_transfer_statement": "Debris-versus-ice mapping, thermal/optical sensor calibration, cold equipment trials and field logistics in difficult terrain.",
+        "known_transfer_breaks": "Terrestrial glacier ice is not equivalent to lunar permanently shadowed regolith ice; pressure, sublimation, gravity and radiation differ.",
+        "proposed_next_measurement": "Pair thermal imagery with ground temperature strings, snow/ice pits, dielectric measurements and independently validated ice/debris boundaries.",
+        "site_specific_rationale": "Permafrost/polar context supports cold-region methods, not direct lunar ice equivalence.",
+        "rehearsal_scope": "Debris-versus-ice mapping, thermal/optical sensor calibration, cold equipment trials and field logistics in difficult terrain.",
+        "site_specific_nontransferability": "Terrestrial glacier ice is not equivalent to lunar permanently shadowed regolith ice; pressure, sublimation, gravity and radiation differ.",
+        "evidence_needed": "Pair thermal imagery with ground temperature strings, snow/ice pits, dielectric measurements and independently validated ice/debris boundaries."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "10 Things to Know About Planetary Analogs — Haughton Mars Project",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/",
+            "supports": "Describes the Haughton impact crater, remote polar setting and NASA Ames-led exploration technology and EVA rehearsal."
+          },
+          {
+            "title": "Haughton Mars Project (HMP)",
+            "publisher": "NASA",
+            "url": "https://www.nasa.gov/wp-content/uploads/2015/06/563511main_nasa-analog-missions-06-2011_508.pdf",
+            "supports": "NASA analog-mission overview of crater terrain, loose rock and field operations."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-033",
+      "site": {
+        "name": "Haughton impact structure",
+        "country": "Canada",
+        "region": "Devon Island, Nunavut",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "impact crater",
+          "polar desert",
+          "permafrost"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Regional terrain methods are transferable only where suitable high-resolution data exist.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "10 Things to Know About Planetary Analogs — Haughton Mars Project",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/",
+            "supports": "Describes the Haughton impact crater, remote polar setting and NASA Ames-led exploration technology and EVA rehearsal."
+          },
+          {
+            "title": "Haughton Mars Project (HMP)",
+            "publisher": "NASA",
+            "url": "https://www.nasa.gov/wp-content/uploads/2015/06/563511main_nasa-analog-missions-06-2011_508.pdf",
+            "supports": "NASA analog-mission overview of crater terrain, loose rock and field operations."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-034",
+      "site": {
+        "name": "Haughton impact structure",
+        "country": "Canada",
+        "region": "Devon Island, Nunavut",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "impact crater",
+          "polar desert",
+          "permafrost"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Remote polar field logistics and sampling workflows are useful rehearsals.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "10 Things to Know About Planetary Analogs — Haughton Mars Project",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/",
+            "supports": "Describes the Haughton impact crater, remote polar setting and NASA Ames-led exploration technology and EVA rehearsal."
+          },
+          {
+            "title": "Haughton Mars Project (HMP)",
+            "publisher": "NASA",
+            "url": "https://www.nasa.gov/wp-content/uploads/2015/06/563511main_nasa-analog-missions-06-2011_508.pdf",
+            "supports": "NASA analog-mission overview of crater terrain, loose rock and field operations."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-035",
+      "site": {
+        "name": "Icelandic volcanic fields",
+        "country": "Iceland",
+        "region": "Reykjanes",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "basaltic volcanism",
+          "lava",
+          "volcanic field"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "volcanic_morphology",
+        "label": "Volcanic / lava morphology",
+        "project_transfer_statement": "Lava-flow morphology mapping, roughness characterization, tube/cave reconnaissance and orbital-to-ground geologic mapping methods.",
+        "known_transfer_breaks": "Earth weathering, vegetation, atmosphere, gravity and composition differ; andesite or altered tuff must not be called basaltic equivalence.",
+        "proposed_next_measurement": "Map flow units and clast sizes; obtain petrography, XRF/XRD and high-resolution terrain/cave surveys.",
+        "site_specific_rationale": "Basaltic lava morphology and volcanic mapping methods are useful; Earth weathering and atmosphere remain different.",
+        "rehearsal_scope": "Lava-flow morphology mapping, roughness characterization, tube/cave reconnaissance and orbital-to-ground geologic mapping methods.",
+        "site_specific_nontransferability": "Earth weathering, vegetation, atmosphere, gravity and composition differ; andesite or altered tuff must not be called basaltic equivalence.",
+        "evidence_needed": "Map flow units and clast sizes; obtain petrography, XRF/XRD and high-resolution terrain/cave surveys."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA examples of Icelandic landforms used to study Mars surface processes and lunar subsurface-ice analog contexts."
+          },
+          {
+            "title": "Geological Map of Iceland's Western Volcanic Zone",
+            "publisher": "Icelandic Institute of Natural History",
+            "url": "https://old.ni.is/en/midlun/utgafa/kort/jardfraedikort.html",
+            "supports": "Official geological mapping of bedrock, volcanic craters, tuff, fissures, lava types and unconsolidated deposits."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-036",
+      "site": {
+        "name": "Icelandic volcanic fields",
+        "country": "Iceland",
+        "region": "Reykjanes",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "basaltic volcanism",
+          "lava",
+          "volcanic field"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Lava roughness workflows can be tested, but local metre-scale data are required.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA examples of Icelandic landforms used to study Mars surface processes and lunar subsurface-ice analog contexts."
+          },
+          {
+            "title": "Geological Map of Iceland's Western Volcanic Zone",
+            "publisher": "Icelandic Institute of Natural History",
+            "url": "https://old.ni.is/en/midlun/utgafa/kort/jardfraedikort.html",
+            "supports": "Official geological mapping of bedrock, volcanic craters, tuff, fissures, lava types and unconsolidated deposits."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-037",
+      "site": {
+        "name": "Icelandic volcanic fields",
+        "country": "Iceland",
+        "region": "Reykjanes",
+        "mission_targets": [
+          "Moon",
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "basaltic volcanism",
+          "lava",
+          "volcanic field"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Instrument deployment and robotic mapping over lava fields are rehearsable.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Planetary Analog Explorer",
+            "publisher": "NASA Science",
+            "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+            "supports": "NASA examples of Icelandic landforms used to study Mars surface processes and lunar subsurface-ice analog contexts."
+          },
+          {
+            "title": "Geological Map of Iceland's Western Volcanic Zone",
+            "publisher": "Icelandic Institute of Natural History",
+            "url": "https://old.ni.is/en/midlun/utgafa/kort/jardfraedikort.html",
+            "supports": "Official geological mapping of bedrock, volcanic craters, tuff, fissures, lava types and unconsolidated deposits."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-038",
+      "site": {
+        "name": "Death Valley region",
+        "country": "United States",
+        "region": "California/Nevada",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "arid basin",
+          "alluvial fans",
+          "salt flat",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "evaporite_processes",
+        "label": "Evaporite / playa process science",
+        "project_transfer_statement": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "known_transfer_breaks": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "proposed_next_measurement": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations.",
+        "site_specific_rationale": "Salt-flat/alluvial basin mapping can test sedimentary workflows; hydrologic history differs.",
+        "rehearsal_scope": "Basin mapping, sediment facies logging, salt-crust morphology, desiccation structures and repeat-observation methods.",
+        "site_specific_nontransferability": "Earth liquid water, rainfall, groundwater, biology and atmospheric pressure create processes absent or different on the Moon and many Martian settings.",
+        "evidence_needed": "Map facies and stratigraphy; collect mineralogical samples, electrical conductivity, shallow cores and repeat wet/dry observations."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Salt Flats — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/salt-flats.htm",
+            "supports": "Explains Badwater Basin salt-flat formation, closed-basin hydrology, evaporative concentration and fragile salt crust."
+          },
+          {
+            "title": "Geologic Formations — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/geologicformations.htm",
+            "supports": "Describes playa salt deposits, lacustrine deposits and alluvial-fan geology in the park."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-039",
+      "site": {
+        "name": "Death Valley region",
+        "country": "United States",
+        "region": "California/Nevada",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "arid basin",
+          "alluvial fans",
+          "salt flat",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "dust_processes",
+        "label": "Dust / aeolian instrument testing",
+        "project_transfer_statement": "Wind-sensor deployment, particle collection, surface-change monitoring, dust-camera calibration and threshold-measurement procedures.",
+        "known_transfer_breaks": "Earth air density, humidity, grain charging, gravity and wind stress differ substantially; 10 m wind speed is not dust flux or saltation threshold.",
+        "proposed_next_measurement": "Measure particle-size distribution, threshold friction velocity, vertical dust flux, humidity and surface crust strength using a calibrated field station.",
+        "site_specific_rationale": "Arid wind and surface monitoring methods are testable, but no dust flux measurement is integrated.",
+        "rehearsal_scope": "Wind-sensor deployment, particle collection, surface-change monitoring, dust-camera calibration and threshold-measurement procedures.",
+        "site_specific_nontransferability": "Earth air density, humidity, grain charging, gravity and wind stress differ substantially; 10 m wind speed is not dust flux or saltation threshold.",
+        "evidence_needed": "Measure particle-size distribution, threshold friction velocity, vertical dust flux, humidity and surface crust strength using a calibrated field station."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Salt Flats — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/salt-flats.htm",
+            "supports": "Explains Badwater Basin salt-flat formation, closed-basin hydrology, evaporative concentration and fragile salt crust."
+          },
+          {
+            "title": "Geologic Formations — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/geologicformations.htm",
+            "supports": "Describes playa salt deposits, lacustrine deposits and alluvial-fan geology in the park."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-040",
+      "site": {
+        "name": "Death Valley region",
+        "country": "United States",
+        "region": "California/Nevada",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "arid basin",
+          "alluvial fans",
+          "salt flat",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "terrain_mobility",
+        "label": "Terrain & mobility rehearsal",
+        "project_transfer_statement": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "known_transfer_breaks": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "proposed_next_measurement": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover.",
+        "site_specific_rationale": "Regional alluvial-fan terrain is useful for mapping methods, not rover safety.",
+        "rehearsal_scope": "DEM processing, slope/relief interpretation, route-planning workflows and sensor-fusion procedures can be rehearsed on terrestrial terrain.",
+        "site_specific_nontransferability": "Earth gravity, atmosphere, soil cohesion, vegetation, hydrology and vehicle dynamics differ; 925 m terrain cells cannot resolve rover-scale hazards.",
+        "evidence_needed": "Acquire metre-to-centimetre DEM/LiDAR, grain-size and bearing-strength observations; validate traverses with an instrumented rover."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Salt Flats — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/salt-flats.htm",
+            "supports": "Explains Badwater Basin salt-flat formation, closed-basin hydrology, evaporative concentration and fragile salt crust."
+          },
+          {
+            "title": "Geologic Formations — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/geologicformations.htm",
+            "supports": "Describes playa salt deposits, lacustrine deposits and alluvial-fan geology in the park."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    },
+    {
+      "case_id": "ATFA-041",
+      "site": {
+        "name": "Death Valley region",
+        "country": "United States",
+        "region": "California/Nevada",
+        "mission_targets": [
+          "Mars"
+        ],
+        "discovery_tier": "established_global_reference",
+        "environment_tags": [
+          "arid basin",
+          "alluvial fans",
+          "salt flat",
+          "dust"
+        ],
+        "hypothesis": ""
+      },
+      "experiment_track": {
+        "track_id": "human_robotic_ops",
+        "label": "Human / robotic field operations",
+        "project_transfer_statement": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "known_transfer_breaks": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "proposed_next_measurement": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload.",
+        "site_specific_rationale": "Arid field logistics and sampling protocols can be rehearsed.",
+        "rehearsal_scope": "Remote team coordination, navigation interfaces, sampling workflows, communications procedures, logistics and human-factors evaluation.",
+        "site_specific_nontransferability": "No Earth field site reproduces EVA suits, vacuum, radiation, reduced gravity, lunar dust electrostatics or Mars atmospheric constraints.",
+        "evidence_needed": "Run a controlled mission simulation with timed tasks, comms latency, equipment failure injection and documented operator workload."
+      },
+      "evidence_context": {
+        "summary": {
+          "nasa_power": {
+            "status": "processed",
+            "source": "NASA POWER Climatology API",
+            "limitation": "Gridded climatology; not a local weather station, surface temperature, dust flux or resource measurement.",
+            "statement": null
+          },
+          "terrain": {
+            "status": "processed",
+            "source": "cop-dem-glo-30",
+            "limitation": "Where available, ~925 m regional descriptors cannot establish rover-scale trafficability or landing safety.",
+            "statement": null
+          },
+          "sentinel2": {
+            "status": "not_integrated",
+            "source": null,
+            "limitation": "Spectral indices and RGB previews are screening context, not mineral identification or ground truth.",
+            "statement": "No site-specific Sentinel-2 processing is recorded in the candidate dossier."
+          },
+          "site_dossier": {
+            "status": "documented",
+            "source": null,
+            "limitation": null,
+            "statement": null
+          }
+        },
+        "source_references": [
+          {
+            "title": "Salt Flats — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/salt-flats.htm",
+            "supports": "Explains Badwater Basin salt-flat formation, closed-basin hydrology, evaporative concentration and fragile salt crust."
+          },
+          {
+            "title": "Geologic Formations — Death Valley National Park",
+            "publisher": "U.S. National Park Service",
+            "url": "https://www.nps.gov/deva/learn/nature/geologicformations.htm",
+            "supports": "Describes playa salt deposits, lacustrine deposits and alluvial-fan geology in the park."
+          }
+        ],
+        "site_non_transferable": []
+      },
+      "review": {
+        "judgement": null,
+        "recommended_class": null,
+        "confidence_1_to_5": null,
+        "rationale": null,
+        "independent_sources": [],
+        "missing_evidence": [],
+        "recommended_rule_changes": [],
+        "reviewer_attestation": null
+      }
+    }
+  ],
+  "review_summary": {
+    "reviews_received": 0,
+    "cases_with_external_decision": 0,
+    "status": "awaiting_reviewers"
+  },
+  "interpretation": "This is a prepared review instrument, not expert confirmation. No reviewer judgement is present until a qualified external reviewer returns a documented, evidence-backed assessment."
+}
