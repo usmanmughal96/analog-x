@@ -38,8 +38,9 @@ fetch("./data/suparco/api_ingest_report.json").then(r=>{if(!r.ok)throw Error("AP
  const box=x.coordinate_bounds_wgs84||{};
  const date=(v)=>esc(String(v||"").replace(/Z$/,""));
  document.getElementById("apiGrid").innerHTML=
- '<article class="card"><span class="tag">complete WFS feature collection</span><h3>EMIS atmospheric data</h3>'+metrics({features:full?.number_matched??x.feature_count,cities:x.unique_city_count,from:date(x.date_min),to:date(x.date_max)})+
+ '<article class="card"><span class="tag">complete WFS feature collection</span><h3>EMIS atmospheric data</h3>'+metrics({features:full?.number_matched??x.feature_count,locations:x.unique_city_count,months:x.unique_month_count,rows_per_location:x.records_per_city_min,from:date(x.date_min),to:date(x.date_max)})+
  '<p class="muted">Point extent (WGS84): '+esc([box.west,box.south,box.east,box.north].join(", "))+'</p>'+
+ '<p>'+esc(x.record_cadence_interpretation||"Monthly cadence not verified")+'; zero duplicate location-month pairs. Labels include "Pakistan" as an aggregate label, not only cities.</p>'+
  '<p>Fields include AOD, NO₂, CH₄, CO₂, SO₂, O₃, PM₂.₅, precipitation, temperature, humidity and wind. Null values are retained; see missing counts in the JSON audit.</p>'+
  '<p><a href="./data/suparco/api_responses/emis_atmospheric_data_2363.csv" download>Download CSV ↗</a> · <a href="./data/suparco/api_responses/emis_atmospheric_data_2363.geojson" download>Download GeoJSON ↗</a> · <a href="./data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd">WFS schema ↗</a></p>'+
  '<p class="muted">The schema has no station ID, instrument, method, calibration, quality flag or uncertainty fields. Do not interpret these as verified ground-station measurements or geology-site field validation.</p></article>'+
