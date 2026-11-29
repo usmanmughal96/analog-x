@@ -68,6 +68,24 @@ def validate_interval(start_utc: str, end_utc: str, step_minutes: int) -> tuple[
     return start, end
 
 
+def build_sample_times(start_et: float, end_et: float, step_seconds: int) -> list[float]:
+    """Build an endpoint-inclusive ET grid without sampling beyond the interval."""
+    if not math.isfinite(start_et) or not math.isfinite(end_et):
+        raise ValueError("Ephemeris sample endpoints must be finite")
+    if end_et <= start_et:
+        raise ValueError("Ephemeris sample end must be later than its start")
+    if step_seconds <= 0:
+        raise ValueError("Ephemeris sample step must be positive")
+    full_steps = int(math.floor((end_et - start_et) / step_seconds))
+    values = [start_et + index * step_seconds for index in range(full_steps + 1)]
+    remainder = end_et - values[-1]
+    if remainder > 1.0:
+        values.append(end_et)
+    else:
+        values[-1] = end_et
+    return values
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -111,6 +129,43 @@ def lonlat_transformers(source_crs) -> tuple[Transformer, Transformer]:
     to_geographic = Transformer.from_crs(source_crs, geographic, always_xy=True)
     to_projected = Transformer.from_crs(geographic, source_crs, always_xy=True)
     return to_geographic, to_projected
+
+
+def spherical_apparent_elevation_deg(
+    observer_elevation_m: float,
+    target_elevation_m: float,
+    surface_distance_m: float,
+) -> float:
+    """Topocentric target elevation angle on a spherical lunar reference body."""
+    if not math.isfinite(surface_distance_m) or surface_distance_m <= 0:
+        raise ValueError("Surface distance must be finite and positive")
+    observer_radius = R_MOON_M + observer_elevation_m
+    target_radius = R_MOON_M + target_elevation_m
+    if observer_radius <= 0 or target_radius <= 0:
+        raise ValueError("Elevations place a point at or below the lunar centre")
+    central_angle = surface_distance_m / R_MOON_M
+    horizontal = target_radius * math.sin(central_angle)
+    vertical = target_radius * math.cos(central_angle) - observer_radius
+    return math.degrees(math.atan2(vertical, horizontal))
+
+
+def conservative_horizon_at_azimuth(
+    horizon_profile_deg: np.ndarray | list[float],
+    azimuth_deg: float,
+) -> float:
+    """Use the upper adjacent 1-degree bin to avoid under-reading a narrow ridge."""
+    profile = np.asarray(horizon_profile_deg, dtype=np.float64)
+    if profile.shape != (360,) or not np.all(np.isfinite(profile)):
+        raise ValueError("Horizon profile must contain 360 finite azimuth values")
+    if not math.isfinite(azimuth_deg):
+        raise ValueError("Sun azimuth must be finite")
+    wrapped = azimuth_deg % 360.0
+    lower = int(math.floor(wrapped)) % 360
+    fraction = wrapped - math.floor(wrapped)
+    if fraction < 1e-9:
+        return float(profile[lower])
+    upper = (lower + 1) % 360
+    return float(max(profile[lower], profile[upper]))
 
 
 def calculate_horizon_profile(
@@ -166,7 +221,12 @@ def calculate_horizon_profile(
         finite = np.isfinite(z)
         if not np.any(finite):
             continue
-        angles = np.degrees(np.arctan2(z[finite] - observer_z, d[finite]))
+        target_radius = R_MOON_M + z[finite]
+        observer_radius = R_MOON_M + observer_z
+        central_angle = d[finite] / R_MOON_M
+        horizontal = target_radius * np.sin(central_angle)
+        vertical = target_radius * np.cos(central_angle) - observer_radius
+        angles = np.degrees(np.arctan2(vertical, horizontal))
         horizon[azimuth] = max(0.0, float(np.max(angles)))
 
     site = {
@@ -212,15 +272,35 @@ def local_sun_angles(
     return azimuth, elevation
 
 
-def longest_false_run(values: list[bool], step_seconds: int) -> float:
-    longest = current = 0
-    for value in values:
-        if value:
-            current = 0
+def longest_false_run(values: list[bool], sample_times_seconds: list[float]) -> float:
+    """Return the elapsed span bracketed by consecutive shadowed samples.
+
+    This is a sampled span, not proof that no brief illumination occurred
+    between the observations.
+    """
+    if len(values) != len(sample_times_seconds):
+        raise ValueError("Visibility values and sample times must have equal lengths")
+    if any(not math.isfinite(t) for t in sample_times_seconds):
+        raise ValueError("Sample times must be finite")
+    if any(b <= a for a, b in zip(sample_times_seconds, sample_times_seconds[1:])):
+        raise ValueError("Sample times must be strictly increasing")
+    if len(values) < 2:
+        return 0.0
+
+    longest_seconds = 0.0
+    run_start: float | None = None
+    for index in range(len(values) - 1):
+        both_shadowed = not values[index] and not values[index + 1]
+        if both_shadowed:
+            if run_start is None:
+                run_start = sample_times_seconds[index]
+            longest_seconds = max(
+                longest_seconds,
+                sample_times_seconds[index + 1] - run_start,
+            )
         else:
-            current += 1
-            longest = max(longest, current)
-    return longest * step_seconds / 3600.0
+            run_start = None
+    return longest_seconds / 3600.0
 
 
 def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]:
@@ -281,9 +361,7 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
     start_et = spice.str2et(start.strftime("%Y-%m-%dT%H:%M:%S"))
     end_et = spice.str2et(end.strftime("%Y-%m-%dT%H:%M:%S"))
     step_seconds = step_minutes * 60
-    et_values = list(np.arange(start_et, end_et + step_seconds * 0.25, step_seconds))
-    if not et_values or et_values[-1] < end_et - 1:
-        et_values.append(end_et)
+    et_values = build_sample_times(start_et, end_et, step_seconds)
     if len(et_values) > 11000:
         raise ValueError("Time grid exceeds 11,000 steps; increase the interval step.")
 
@@ -300,8 +378,10 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
                 sample["latitude_planetocentric_deg"],
                 sample["observer_elevation_m"],
             )
-            horizon_bin = int(round(azimuth)) % 360
-            local_horizon = sample["horizon_angles_deg_by_azimuth_0_to_359"][horizon_bin]
+            local_horizon = conservative_horizon_at_azimuth(
+                sample["horizon_angles_deg_by_azimuth_0_to_359"],
+                azimuth,
+            )
             illuminated = bool(sun_elevation > 0.0 and sun_elevation > local_horizon)
             visibility_by_site[i].append(illuminated)
             sun_elevations_by_site[i].append(sun_elevation)
@@ -328,7 +408,11 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             "minimum_geometric_sun_elevation_deg": round(float(np.min(elevations)), 5),
             "maximum_geometric_sun_elevation_deg": round(float(np.max(elevations)), 5),
             "longest_continuous_sampled_shadow_hours": round(
-                longest_false_run(visible, step_seconds), 4
+                longest_false_run(
+                    visible,
+                    [float(et - start_et) for et in et_values],
+                ),
+                4,
             ),
         }
         summaries.append(summary)
@@ -363,7 +447,11 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             "lunar_body_fixed_frame": FRAME,
             "frame_alignment": "MOON_ME_DE440_ME421 is closely aligned with the DE421 mean-Earth frame used by the Site04 LOLA coordinate product.",
             "light_time_correction": "NONE; geometric Sun vector used",
-            "topographic_model": "Local horizon derived from the co-registered Site04 5 m DEM, 10 m radial sampling and 1-degree azimuth bins.",
+            "topographic_model": (
+                "Local horizon from the co-registered Site04 5 m DEM using spherical-"
+                "curvature-corrected topocentric line-of-sight angles, 10 m radial "
+                "sampling and a conservative maximum of adjacent 1-degree azimuth bins."
+            ),
             "kernel_manifest": kernel_manifest,
         },
         "terrain_sampling": {
@@ -396,7 +484,9 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
         },
         "limitations": [
             "This is a nine-checkpoint local-horizon calculation inside the Site04 16 km square DEM, not a continuous illumination raster for the 29.6 km Shackleton comparison AOI.",
-            "The 10 m ray step and 1-degree azimuth bins are sampling choices; narrow ridges and small obstacles can be missed.",
+            "The 10 m ray step and 1-degree azimuth bins are sampling choices; narrow ridges and small obstacles can be missed. For off-grid Sun azimuths, the higher adjacent horizon bin is used conservatively.",
+            "Horizon angles include spherical lunar curvature; uncertainty in the DEM, observer height and horizontal registration is not propagated into the horizon or visibility result.",
+            "Shadow-run duration is the elapsed span between consecutive dark samples; brief illumination between time samples is unresolved.",
             "The calculation uses a geometric Sun vector without light-time correction and a spherical Moon radius matching the project raster CRS.",
             "The DEM and elevation RMS-error layer are reported, but DEM uncertainty has not been propagated into horizon or illumination intervals.",
             "It does not incorporate LROC PSR polygons as a hard illumination mask, scattered light, reflected light, lander/rover obstruction, thermal inertia, power-system response or operational constraints.",
@@ -422,9 +512,6 @@ def main() -> None:
     args = parser.parse_args()
     validate_interval(args.start_utc, args.end_utc, args.step_minutes)
 
-    with requests.Session() as session:
-        kernel_manifest = download_kernels(session)
-    # run_model repeats this cache-aware call so direct CLI and workflow paths behave identically.
     report = run_model(args.start_utc, args.end_utc, args.step_minutes)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
