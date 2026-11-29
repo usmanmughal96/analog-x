@@ -23,6 +23,19 @@ class DivinerQaReportTests(unittest.TestCase):
                     "count": 4, "minimum": 70, "p10": 80, "median": 200,
                     "mean": 200, "p90": 250, "maximum": 270,
                 },
+                "spatial_block_bootstrap": {
+                    "status": "computed_spatial_representativeness_only",
+                    "spatial_block_size_km": 5.0,
+                    "spatial_block_count": 6,
+                    "aoi_triangle_count": 4,
+                    "bootstrap_resamples_requested": 1000,
+                    "random_seed": 20261129,
+                    "temperature_statistics_K": {},
+                    "valid_ice_depth_statistics_m": {},
+                    "ice_depth_category_fraction_of_aoi_pct": {},
+                    "interpretation": "Spatial representativeness only; not thermal-model parameter uncertainty.",
+                    "limitations": ["No model parameter uncertainty."],
+                },
                 "ice_depth_model": {
                     "valid_count": 2,
                     "censored_beyond_2_8738m_count": 1,
@@ -46,7 +59,9 @@ class DivinerQaReportTests(unittest.TestCase):
         self.assertEqual(report["record_accounting"]["accounting_total"], 4)
         self.assertEqual(report["ice_depth_model_qa"]["censored_minus999_count"], 1)
         self.assertEqual(report["ice_depth_model_qa"]["invalid_negative_or_unreadable_count"], 1)
-        self.assertEqual(report["uncertainty_and_validation_status"]["statistical_uncertainty_propagated"], False)
+        self.assertEqual(report["uncertainty_and_validation_status"]["thermal_model_parameter_uncertainty_propagated"], False)
+        self.assertEqual(report["qa_checks"]["spatial_block_bootstrap_present_and_reproducible"], True)
+        self.assertEqual(report["spatial_representativeness"]["spatial_block_count"], 6)
 
     def test_refuses_incomplete_record_accounting(self):
         source = self.source()
@@ -63,6 +78,19 @@ class DivinerQaReportTests(unittest.TestCase):
     def test_requires_all_aoi_triangles_in_temperature_summaries(self):
         source = self.source()
         source["results"]["temperature_average_at_2cm_K"]["count"] = 3
+        report = build_report(source)
+        self.assertEqual(report["status"], "qa_failed")
+
+    def test_rejects_missing_spatial_bootstrap_output(self):
+        source = self.source()
+        source["results"].pop("spatial_block_bootstrap")
+        report = build_report(source)
+        self.assertEqual(report["status"], "qa_failed")
+        self.assertIn("spatial_block_bootstrap_present_and_reproducible", report["failed_checks"])
+
+    def test_rejects_too_few_spatial_blocks_or_missing_resamples(self):
+        source = self.source()
+        source["results"]["spatial_block_bootstrap"]["spatial_block_count"] = 4
         report = build_report(source)
         self.assertEqual(report["status"], "qa_failed")
 
