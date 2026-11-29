@@ -1,5 +1,5 @@
 import unittest
-from scripts.ingest_suparco_public_api import safe_url, summarize_json, summarize_atmospheric_features, summarize_vector_tile, parse_capabilities
+from scripts.ingest_suparco_public_api import safe_url, summarize_json, summarize_atmospheric_features, summarize_vector_tile, extract_waterways_client_config, parse_capabilities
 
 
 class SuparcoPublicApiTests(unittest.TestCase):
@@ -51,6 +51,13 @@ class SuparcoPublicApiTests(unittest.TestCase):
         self.assertEqual(result["records_per_city_max"], 2)
         self.assertEqual(result["reading_day_of_month_counts"], {"18": 2})
         self.assertIn("one record per location label per calendar month", result["record_cadence_interpretation"])
+
+    def test_waterways_client_config_finds_base_and_related_urls_without_secrets(self):
+        js = 'const V="https://api-aks.suparco.gov.pk/v1";fetch(V+"/api/v1/waterways/tiles/"); const x="https://saccs.sgs-suparco.gov.pk/geo-waterways";'
+        result = extract_waterways_client_config(js)
+        self.assertIn('"https://api-aks.suparco.gov.pk/v1"', result["V_assignments"])
+        self.assertIn("https://api-aks.suparco.gov.pk/v1", result["related_https_urls"])
+        self.assertEqual(result["tile_route_references"], 1)
 
     def test_vector_tile_summary_reports_layers_features_and_attributes(self):
         decoded = {
