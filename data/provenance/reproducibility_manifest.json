@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:19:36+00:00",
-  "repository_commit_before_manifest_commit": "94f60a93325bc981e992e28ff9806d66a66df5db",
+  "generated_at_utc": "2026-11-29T18:20:48+00:00",
+  "repository_commit_before_manifest_commit": "4d2937572a70f91efe570be3dcd732a0c59610f7",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 314,
-  "source_registry_sha256": "9035dffa05091487b688e059f50058df63fcbef6b5497d9bc1f0816b7f6d23cd",
+  "file_count": 317,
+  "source_registry_sha256": "7d65e4c4796d692ce95f86407fcef05e2ab1afa286b0cdd253546bf6bd06eef2",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -570,6 +570,24 @@
         "The public highlights do not include raw plot-level numeric measurements, plot IDs/coordinates, full sampling protocol, per-observation calibration or machine-readable uncertainty tables.",
         "A DBH-measurement photograph and a field-data regression slide are documentary evidence of field activity, not reusable observation rows.",
         "No APSCO/SUPARCO raw observations have been inserted into ANALOG-X's physical field-validation ledger."
+      ]
+    },
+    {
+      "id": "apsco_2017_forest_carbon_project_scope_presentation",
+      "state": "reference_only",
+      "provider": "APSCO; hosted by Vietnam National Space Center symposium resources",
+      "name": "APSCO 2017 presentation \u2014 SUPARCO forest carbon project scope",
+      "url": "https://vnsc.org.vn/geoss-ap10/data/4%20Country%20Reports%2018.9/15.%20APSCO%20Presentation.pdf",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "The 2017 presentation labels the project status as Feasibility Study and lists selected study areas; it predates later field implementation and 2021 project completion.",
+        "It describes field-measurement baselines and a multispectral/L-band SAR/hyperspectral data approach but contains no numeric sample table or plot coordinates.",
+        "Do not assume the 2017 selected areas are exact final 2021 sample-plot footprints without the project's final report or geospatial data.",
+        "Not an ANALOG-X geological field observation dataset."
       ]
     }
   ],
@@ -1164,14 +1182,14 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 40520,
-      "sha256": "9035dffa05091487b688e059f50058df63fcbef6b5497d9bc1f0816b7f6d23cd",
+      "size_bytes": 41870,
+      "sha256": "7d65e4c4796d692ce95f86407fcef05e2ab1afa286b0cdd253546bf6bd06eef2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_ingest_report.json",
-      "size_bytes": 100681,
-      "sha256": "91b41c74b35a1f17ec35048ac84cac31e5cb2b32e823db1fff7fafe8e207f23d",
+      "size_bytes": 101819,
+      "sha256": "5ead8bb5abcb53e267dcee86088edfe75c95f7ad5bd20e650c5b20fab4c88247",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1183,7 +1201,7 @@
     {
       "path": "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
       "size_bytes": 1094627,
-      "sha256": "f391c62a17a41394f64fefc43206a75a659b6cc551ffd5738b9dc6bccf1ac70c",
+      "sha256": "dbf28697127715b9acbab0de3f4cbd5955efeba2c44ce5097523da227d95a13d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1213,13 +1231,13 @@
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_atmospheric_data.geojson",
       "size_bytes": 1800,
-      "sha256": "75f2ab5731c6b82c237a4a922c6f71c217654ebfe790b46ed18143e99969349c",
+      "sha256": "900225cc3951199cfb28ca5b73851c17031e3e86e5a7a8ac7ab01df15802cb31",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/emis_wfs_sample_emis_pak_neibours.geojson",
       "size_bytes": 36573,
-      "sha256": "d673f33d04d9e232925fe53264b809519e1cef4a0e877ad84c07362554934396",
+      "sha256": "b9a6a1c927825ecdd5a88ac0bf53b2070158af8b3c3468687ce6bced7c2cda71",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1249,13 +1267,13 @@
     {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
       "size_bytes": 586,
-      "sha256": "9ebfa9fce7fe2c2410255fa4c01fc6400d4e480545818a17f99c0e1a40667f8d",
+      "sha256": "7f6d0917d18c0159cd448e062f1c07f492979ca417bbb14220d50ba2bff92337",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
       "size_bytes": 762,
-      "sha256": "c61542a878d6ce693b0dada29dc47f60db1cd1251b7240ef31ca6301e8fdeee8",
+      "sha256": "46fa99bcb35025b5aba37843fb0cd85f9083d5b4542a32c7e285b106eca9f8e5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1273,19 +1291,19 @@
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_2025.json",
       "size_bytes": 1120,
-      "sha256": "f3ada9a89f33c7368a456bf399ca498b25888dc97a94237f8dc1d9f373440086",
+      "sha256": "8c5b663d14191004732e000bc8a2366631abcb142b678b089f630c08e19dd92f",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
       "size_bytes": 1081,
-      "sha256": "20a04586bafb2d7ba41709b472b2b16da712238a59cf59601c9418d9817723cf",
+      "sha256": "0d182dab68dba9bf4bccc29f3c12141cd52a5f1e1a718597d50ed42cb5b74c02",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
       "size_bytes": 1032,
-      "sha256": "93397daf6ec0156f94ecb30e874f72d3c5bc96c1bd2a030d3063a97f569f2dfc",
+      "sha256": "0fb7df062bffc8d309420f6c012f23275d3bbb61c08863f35b5b6a27fadab511",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1307,15 +1325,33 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_embankments_vector_tile_app.html",
+      "size_bytes": 1850,
+      "sha256": "2c4b56ad5c80784df2b87a7ba20017cb87da736e87cca9fe2f9fa13e9a40c2f1",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_exposed_settlement_vector_tile_app.bin",
       "size_bytes": 1850,
       "sha256": "8e04286aa793768207d699e48049e43eb005fe62b62d0c8569b11493ecee4e7d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/api_responses/waterways_exposed_settlement_vector_tile_app.html",
+      "size_bytes": 1850,
+      "sha256": "3e35d6e84be88bd8bb47fba5d178e18ce3f4636a95ea31c4ac79cdaebb3a19fb",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/api_responses/waterways_flood_2025_vector_tile_app.bin",
       "size_bytes": 1850,
       "sha256": "5543cd7c605ff1f0ad01637b3048a09414ec5431b350bd9630fb6d2c24ef5fe6",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/api_responses/waterways_flood_2025_vector_tile_app.html",
+      "size_bytes": 1850,
+      "sha256": "ffcb6d3fd002647f849b43aeb6ecee23083d4929bd4ccc94e7aa707b7f9276f8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1326,8 +1362,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 60238,
-      "sha256": "967c25f8085a181fe306d79b48ce5312c15e16c9d183a1725b217e28f1c63c15",
+      "size_bytes": 62518,
+      "sha256": "6eda35feb0ca42933a884b20cb1520888c9c554e1ca72cba0598a508dd788002",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1992,14 +2028,14 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 29894,
-      "sha256": "473887d2733a696542b3e8e4deeccb0fa950279bedce31e8676c925a72a413aa",
+      "size_bytes": 30185,
+      "sha256": "166db1580c4a34e7d0d077c0239cf6f624b7d11a1a387ab0298eaab1370b85c3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 24836,
-      "sha256": "f0fa89af1bc529b69ec131f499b1721e50b64ea39087a47fa7fa36043ef47876",
+      "size_bytes": 25983,
+      "sha256": "af0dce50ce9a66a86557f59301dbcf262abc590e660e37b90f8e08590cf3a0de",
       "evidence_class_hint": "method_or_documentation"
     },
     {
