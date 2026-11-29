@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X rover and surface-mobility evidence gate",
+  "status": "not_established",
+  "generated_at_utc": "2026-11-29T00:00:00Z",
+  "interpretation": "Template only. No vehicle has been selected, no route has been certified, and no traverse trial or engineering approval is claimed.",
+  "vehicle": null,
+  "mission_context": {
+    "target_body": null,
+    "site_or_aoi_id": null,
+    "operating_mode": null,
+    "loaded_configuration": null,
+    "mission_time_window_utc": null
+  },
+  "vehicle_requirements": {
+    "platform_name_model": null,
+    "source_reference": null,
+    "operating_mass_kg": null,
+    "wheel_count": null,
+    "wheel_radius_m": null,
+    "wheel_width_m": null,
+    "ground_clearance_m": null,
+    "maximum_longitudinal_slope_deg": null,
+    "maximum_cross_slope_deg": null,
+    "maximum_step_height_m": null,
+    "maximum_obstacle_height_m": null,
+    "allowable_sinkage_m": null,
+    "maximum_slip_ratio": null,
+    "minimum_traction_or_shear_limit": null,
+    "ground_pressure_kpa": null,
+    "turning_radius_m": null,
+    "maximum_speed_m_s": null,
+    "braking_distance_m": null,
+    "energy_budget_wh": null,
+    "thermal_operating_range_c": null,
+    "communication_constraints": null,
+    "hazard_detection_capability": null
+  },
+  "terrain_evidence": {
+    "dem_product_id": null,
+    "dem_resolution_m": null,
+    "vertical_uncertainty_m": null,
+    "horizontal_registration_uncertainty_m": null,
+    "valid_coverage_pct": null,
+    "boulder_inventory_source": null,
+    "crater_scarp_inventory_source": null,
+    "slope_and_local_relief_method": null,
+    "soil_bearing_strength_source": null,
+    "traction_or_shear_measurement_source": null,
+    "dust_or_surface_state_source": null,
+    "illumination_and_thermal_model_id": null
+  },
+  "routes": [],
+  "traverse_trials": [],
+  "engineering_review": {
+    "reviewer_name": null,
+    "affiliation": null,
+    "qualification": null,
+    "review_date_utc": null,
+    "evidence_reviewed": [],
+    "decision": null,
+    "limitations": null
+  },
+  "release_gate": {
+    "vehicle_specification_complete": false,
+    "terrain_evidence_complete": false,
+    "route_hazard_assessment_complete": false,
+    "instrumented_trials_complete": false,
+    "independent_engineering_review_complete": false,
+    "status": "blocked"
+  },
+  "blockers": [
+    "No named vehicle/platform or manufacturer/engineering specification has been supplied.",
+    "No route-specific high-resolution hazard map has been accepted.",
+    "No measured traction, sinkage or bearing-strength evidence has been supplied.",
+    "No instrumented traverse trials or failure logs exist.",
+    "No independent mobility engineering review has been returned."
+  ]
+}
