@@ -18,7 +18,15 @@ ALLOWED_CLASSES = {"high", "moderate", "limited", "not_transferable", None}
 
 def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
-    reviewer = submission.get("reviewer") or {}
+    reviewer_value = submission.get("reviewer")
+    if not isinstance(reviewer_value, dict):
+        reviewer_value = {}
+        errors.append("reviewer must be a JSON object")
+    reviewer = reviewer_value
+    if submission.get("schema_version") != "1.0.0":
+        errors.append("schema_version must be 1.0.0")
+    if not isinstance(submission.get("packet_version"), str) or not submission["packet_version"].strip():
+        errors.append("packet_version is required")
     for field in ("name", "affiliation", "domain_qualification", "review_date_utc"):
         if not isinstance(reviewer.get(field), str) or len(reviewer[field].strip()) < 2:
             errors.append(f"reviewer.{field} is required")
@@ -32,6 +40,8 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
         timestamp = datetime.fromisoformat(str(reviewer.get("review_date_utc", "")).replace("Z", "+00:00"))
         if timestamp.tzinfo is None:
             errors.append("reviewer.review_date_utc must include a timezone")
+        elif timestamp.utcoffset() is None or timestamp.utcoffset().total_seconds() != 0:
+            errors.append("reviewer.review_date_utc must be normalized to UTC (Z or +00:00)")
     except ValueError:
         errors.append("reviewer.review_date_utc must be valid ISO-8601 date-time")
 
@@ -39,8 +49,15 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
     seen: set[str] = set()
     decisions: dict[str, int] = {}
     reviewed_ids: list[str] = []
-    for index, case in enumerate(submission.get("case_reviews") or []):
+    cases_value = submission.get("case_reviews")
+    if not isinstance(cases_value, list):
+        cases_value = []
+        errors.append("case_reviews must be an array")
+    for index, case in enumerate(cases_value):
         prefix = f"case_reviews[{index}]"
+        if not isinstance(case, dict):
+            errors.append(f"{prefix} must be a JSON object")
+            continue
         case_id = case.get("case_id")
         if case_id not in packet_ids:
             errors.append(f"{prefix}.case_id is not present in the issued blind packet")
@@ -77,6 +94,11 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
                     errors.append(f"{prefix}.independent_sources[{source_index}].reference is required")
                 if not isinstance(source, dict) or len(str(source.get("supports", "")).strip()) < 10:
                     errors.append(f"{prefix}.independent_sources[{source_index}].supports must explain relevance")
+        if case.get("recommended_class") == "high":
+            if judgement != "accept_with_scope":
+                errors.append(f"{prefix} may recommend high only with accept_with_scope")
+            if not isinstance(sources, list) or len(sources) < 2:
+                errors.append(f"{prefix} high class requires at least two independent source references")
 
         if case.get("reviewer_attestation") is not True:
             errors.append(f"{prefix}.reviewer_attestation must be true")
