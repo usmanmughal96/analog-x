@@ -329,7 +329,7 @@ def load_pgda_clipped_geometries(pgda: dict, center: tuple[float, float]):
     return geometries
 
 
-def update_source_registry() -> None:
+def update_source_registry(coordinate_extent: dict[str, Any]) -> None:
     registry_path = ROOT / "data/source_registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     row = next((item for item in registry.get("sources", []) if item.get("id") == "lroc_psr_atlas"), None)
@@ -338,7 +338,12 @@ def update_source_registry() -> None:
     row.update({
         "state": "processed",
         "data_type": "LROC South Pole PSR Mosaic companion shapefile, transformed and compared against NASA PGDA LOLA PSR polygons",
-        "coverage": "80°S–90°S companion digitization of PSRs >5 km² from LROC mosaic imagery; underlying horizon support 60 m/pixel (82°S–90°S) and 120 m/pixel (81°S–82°S)",
+        "coverage": (
+            "LROC South Pole companion vector layer of mapped PSRs >5 km²; measured transformed polygon-boundary latitude extent "
+            f"{coordinate_extent['transformed_polygon_boundary_latitude_min_deg']} to "
+            f"{coordinate_extent['transformed_polygon_boundary_latitude_max_deg']}° planetocentric. "
+            "The mosaic page's image coverage description is tracked separately."
+        ),
         "artifacts": [
             "data/moon/lroc_psr_mosaic_site_overlap.json",
             "data/moon/lola_psr_site_overlap.json"
