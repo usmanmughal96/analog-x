@@ -124,6 +124,14 @@ def extract_waterways_client_config(js_text: str) -> dict:
             break
     url_pattern = re.compile(r"""["'](https?://[^'"\s]+)["']""")
     urls = sorted(set(url_pattern.findall(js_text)))
+    variable_contexts = []
+    for match in list(re.finditer(r"\\bV\\s*=", js_text))[:12]:
+        start, end = max(0, match.start() - 140), min(len(js_text), match.end() + 300)
+        variable_contexts.append(re.sub(r"\\s+", " ", js_text[start:end])[:440])
+    origin_contexts = []
+    for match in list(re.finditer(r"window\\.location\\.origin", js_text))[:12]:
+        start, end = max(0, match.start() - 200), min(len(js_text), match.end() + 260)
+        origin_contexts.append(re.sub(r"\\s+", " ", js_text[start:end])[:440])
     safe_urls = []
     for url in urls:
         cleaned = safe_url(url)
@@ -133,6 +141,8 @@ def extract_waterways_client_config(js_text: str) -> dict:
         "script_bytes": len(js_text.encode("utf-8", "replace")),
         "V_assignments": assignments,
         "related_https_urls": safe_urls[:60],
+        "V_assignment_contexts": variable_contexts,
+        "origin_reference_contexts": origin_contexts,
         "tile_route_references": len(re.findall(r"/api/v1/waterways/tiles/", js_text)),
         "uses_window_location_origin": "window.location.origin" in js_text,
         "uses_import_meta_env": "import.meta.env" in js_text,
