@@ -92,6 +92,32 @@ class AtfaReviewReturnValidatorTests(unittest.TestCase):
         self.assertTrue(any("conflict_details" in error for error in report["errors"]))
         self.assertTrue(any("insufficient_evidence" in error for error in report["errors"]))
 
+    def test_high_class_requires_accept_with_scope_and_two_sources(self):
+        response = {
+            **self.response,
+            "case_reviews": [{
+                **self.response["case_reviews"][0],
+                "recommended_class": "high",
+            }],
+        }
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "invalid_return")
+        self.assertTrue(any("two independent" in error for error in report["errors"]))
+        response["case_reviews"][0]["independent_sources"] = (
+            self.response["case_reviews"][0]["independent_sources"] * 2
+        )
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "valid_return")
+
+    def test_reviewer_timestamp_must_be_explicit_utc(self):
+        response = {
+            **self.response,
+            "reviewer": {**self.response["reviewer"], "review_date_utc": "2026-11-29T15:00:00+05:00"},
+        }
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "invalid_return")
+        self.assertTrue(any("normalized to UTC" in error for error in report["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()
