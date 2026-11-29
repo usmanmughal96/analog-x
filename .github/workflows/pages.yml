@@ -190,7 +190,7 @@ jobs:
 
       - name: Validate GitHub Actions workflow YAML syntax
         run: |
-          python -m pip install --upgrade pyyaml requests pyshp pyproj shapely numpy rasterio scipy
+          python -m pip install --upgrade pyyaml requests pyshp pyproj shapely numpy rasterio scipy spiceypy
           python - <<'PY'
           from pathlib import Path
           import yaml
