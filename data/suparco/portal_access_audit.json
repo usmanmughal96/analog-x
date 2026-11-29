@@ -149,18 +149,20 @@
   ],
   "candidate_data_endpoints": [
     {
-      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/f4226e3adadef954017622b66f6fc9e3/VIIRS_SNPP_NRT",
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/[REDACTED]/VIIRS_SNPP_NRT",
       "found_on": [
         "legacy_emis"
       ],
-      "kind": "same_host_script"
+      "kind": "same_host_script",
+      "redaction_note": "Embedded API-key-like path segment masked before repository publication."
     },
     {
-      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/f4226e3adadef954017622b66f6fc9e3/VIIRS_SNPP_NRT/60.87,23.55,77.84,37.09/5",
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/[REDACTED]/VIIRS_SNPP_NRT/60.87,23.55,77.84,37.09/5",
       "found_on": [
         "legacy_emis"
       ],
-      "kind": "same_host_script"
+      "kind": "same_host_script",
+      "redaction_note": "Embedded API-key-like path segment masked before repository publication."
     },
     {
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
