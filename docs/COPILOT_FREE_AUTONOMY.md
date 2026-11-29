@@ -5,7 +5,7 @@ This repository has an opt-in GitHub Actions workflow at `.github/workflows/anal
 ## Required one-time setup by the repository owner
 
 1. Activate **GitHub Copilot Free** for the same GitHub account that owns `usmanmughal96/analog-x`: [Copilot plans](https://github.com/features/copilot/plans). Copilot Free includes limited AI credits/agent usage and Copilot CLI access; the free plan uses automatic model selection, not a chosen frontier model.
-2. Prevent any overage before enabling automation. Open [GitHub Billing](https://github.com/settings/billing) → **Budgets and alerts** → create/edit a **Bundled AI credits budget** set to **$0 USD**. Enable **Stop usage when budget limit is reached**, if available. GitHub's personal-account user-level budgets enforce a hard stop. Once the included free allowance is exhausted, agent runs should stop until the next reset rather than switch to paid usage. Also review [AI usage](https://github.com/settings/billing) periodically.
+2. Prevent paid overage before enabling automation. Open [GitHub Billing](https://github.com/settings/billing) → **Budgets and alerts** → create/edit a **Bundled AI credits budget** for the personal account, scoped to your account, with a **$0 USD additional-usage budget**. Select **Stop usage when budget limit is reached** if GitHub displays that control. This budget is intended to cap paid overage after the included Free allowance; do **not** create a $0 user-level allowance cap that blocks the included credits themselves. Confirm the $0 overage budget is active before enabling the repository variable. When the included Free credits are exhausted, the Copilot job should stop/fail until the next monthly reset—do not raise the budget or enable additional usage. Review [AI usage](https://github.com/settings/billing) periodically.
 3. In this repository, open **Settings → Secrets and variables → Actions → Variables → New repository variable**. Create:
    - Name: `COPILOT_AGENT_ENABLED`
    - Value: `true`
@@ -15,7 +15,7 @@ No secret/token value needs to be pasted into GitHub Actions. GitHub mints a sho
 
 ## What it does
 
-Each run reads the research backlog, searches public HTTPS sources, studies repository methods/data/tests, chooses one achievable task, implements a focused improvement and runs validators. If checks pass, it opens or updates one **draft pull request** for human review. It does not merge or deploy. If a task needs fieldwork, external reviewer labels, an actual mission interval or rover experiments, it records the missing evidence rather than fabricating it.
+Each run reads the research backlog, searches public HTTPS sources, studies repository methods/data/tests, chooses one achievable task and edits reviewable project files. The model step is restricted to repository file tools and public-source fetches; it receives no shell tool, and the job runs validators plus a changed-path allowlist after the model step. If checks pass, it opens or updates one **draft pull request** for human review. It does not merge or deploy. If a task needs fieldwork, external reviewer labels, an actual mission interval or rover experiments, it records the missing evidence rather than fabricating it.
 
 The PR allowlist excludes `data/**`, `.github/workflows/**`, secrets and deployment settings. Existing deterministic Actions validators still run after normal merges to `main`.
 
@@ -23,6 +23,7 @@ The PR allowlist excludes `data/**`, `.github/workflows/**`, secrets and deploym
 
 - This is not ChatGPT GPT-6 and does not reuse a ChatGPT Free/Plus subscription. Copilot Free chooses an available model automatically and its quota is limited.
 - It is a scheduled, finite job (one task per run), not an always-on process, not an infinite self-prompting loop and not a persistent ChatGPT conversation.
+- `--max-ai-credits=5` is a **soft per-response limit**, not a global billing guarantee. The personal-account $0 additional-usage budget is the overage control; included Free credits can still be consumed by the agent.
 - GitHub may delay cron starts during busy periods. If Copilot Free is not activated, or its included allowance is exhausted, the model step fails/skips; no paid fallback is configured.
 - Draft PRs require human scientific review. No model output is counted as field observation, independent expert judgement or experimental proof.
 
