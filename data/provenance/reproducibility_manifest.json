@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T18:48:00+00:00",
-  "repository_commit_before_manifest_commit": "80cd123c27d6d7524e3750df75bd92c3086405d1",
+  "generated_at_utc": "2026-11-29T18:50:03+00:00",
+  "repository_commit_before_manifest_commit": "849651848d336d8dfd4920283c6e1f3d256aa1b9",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 332,
-  "source_registry_sha256": "89a9dce5eb813f1fbaa26428e1b27f8b9c04e4c18cb0b39efbf774e2e82eb12a",
+  "source_registry_sha256": "1a1ca6df711e30aef44e6c5e330e08d938d87b63dd58d6558beb6905e596257b",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -651,6 +651,39 @@
         "Zero-feature Chagai/Washuk tile samples are not evidence that the districts have no exposure or hazard.",
         "No river-gauge time series, stage/flow measurements, flood-depth records, DGPS bank transects or field asset-inspection observations were imported."
       ]
+    },
+    {
+      "id": "space4climate_coastal_dynamics_public_page_1999_2020",
+      "state": "reference_only",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences",
+      "name": "Space4Climate Coastal Dynamics \u2014 published shoreline-change and monitoring summary",
+      "url": "https://space4climate.gov.pk/coastal-dynamics/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "Values are transcribed from SUPARCO's public thematic page; the page does not expose the underlying shoreline transect table, line geometries, start/end dates per transect, positional accuracy, algorithm, uncertainty or independent validation alongside the rates.",
+        "The page describes tide-gauge integration, GNSS/InSAR subsidence monitoring and satellite-plus-in-situ ocean observations, but does not publish raw tide-gauge, GNSS or water-quality observation rows.",
+        "No field observation from this page has been imported into ANALOG-X's field-validation ledger."
+      ]
+    },
+    {
+      "id": "space4climate_glacier_monitoring_capabilities",
+      "state": "reference_only",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences",
+      "name": "Space4Climate Glacier portal monitoring scope",
+      "url": "https://space4climate.gov.pk/glaciers/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
+        "data/suparco/public_product_inventory.json"
+      ],
+      "limitations": [
+        "The page describes optical/radar glacier-extent mapping, mass-balance assessment, satellite feature-tracking surface velocity, supraglacial lake/GLOF risk mapping, snow/melt and debris-cover analysis.",
+        "Capability descriptions are not raw observations; no glacier-specific mass-balance series, velocity vectors, GPR traces, ice-core values or field GNSS tracks were downloaded from the thematic page."
+      ]
     }
   ],
   "records": [
@@ -1244,8 +1277,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 47212,
-      "sha256": "89a9dce5eb813f1fbaa26428e1b27f8b9c04e4c18cb0b39efbf774e2e82eb12a",
+      "size_bytes": 49918,
+      "sha256": "1a1ca6df711e30aef44e6c5e330e08d938d87b63dd58d6558beb6905e596257b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1508,8 +1541,8 @@
     },
     {
       "path": "data/suparco/public_product_inventory.json",
-      "size_bytes": 77875,
-      "sha256": "d1d444dcf75f0977c1345b91b346f605c0c330fccc8d8ee68ca0721f0044497d",
+      "size_bytes": 79968,
+      "sha256": "fcd569c1a9050ed00cc8e5dff23378748e87e5e2bb0ca454a8594c7ffef6d785",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2120,8 +2153,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 22197,
-      "sha256": "c16550c321d1eccf83fe539f9a57f4ce751609f2a53353767f9280388813c687",
+      "size_bytes": 22650,
+      "sha256": "089c96badb468ee8f04f0e592656800302c49b2aee638d0f98cde63b95b68559",
       "evidence_class_hint": "method_or_documentation"
     },
     {
