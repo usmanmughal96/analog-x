@@ -167,3 +167,8 @@ Use these precise states:
 - **Operationally tested:** a specified instrument/vehicle completed a documented test; this still does not confer lunar/Martian safety certification.
 
 The public workbench is an evidence ledger, not a self-certification interface.
+
+
+## Next phase — mission-operational demonstration
+
+This is a future phase, not a completed result. Once current data engineering, source QA, independent scientific review and permitted Earth field observations are completed, test whether the system changes an operational decision. Define the target rover/UGV and engineering envelope; preregister measurable route/experiment hypotheses; collect co-located high-resolution terrain and geotechnical observations; run repeatable instrumented traverse/field experiments; compare predictions with blind outcomes; and obtain independent engineering and planetary-science review. Metrics should include mapping error, route-prediction error, wheel slip, sinkage, traction, energy, task completion and repeatability. No safe-route or mission-suitability claim should be made until this evidence exists.
