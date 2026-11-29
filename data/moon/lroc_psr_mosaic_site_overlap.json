@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-29T13:23:31+00:00",
+  "status": "processed_lroc_companion_psr_geometry_crosscheck",
+  "study_window": {
+    "site": {
+      "name": "Shackleton Rim / Lunar South Pole",
+      "latitude_planetocentric_deg": -89.7668,
+      "longitude_east_deg": 188.13,
+      "study_window_km": 29.6
+    },
+    "bounds_projected_m_in_pgda_crs": [
+      -15800.037,
+      -21800.346,
+      13799.963,
+      7799.654
+    ],
+    "area_projected_map_plane_km2": 876.16,
+    "target_crs_wkt": "PROJCRS[\"Moon2000_spole\",BASEGEOGCRS[\"GCS_Moon\",DATUM[\"D_Moon_2000\",ELLIPSOID[\"Moon_2000_IAU_IAG\",1737400,0,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Reference_Meridian\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]]],CONVERSION[\"unnamed\",METHOD[\"Polar Stereographic (variant B)\",ID[\"EPSG\",9829]],PARAMETER[\"Latitude of standard parallel\",-90,ANGLEUNIT[\"Degree\",0.0174532925199433],ID[\"EPSG\",8832]],PARAMETER[\"Longitude of origin\",0,ANGLEUNIT[\"Degree\",0.0174532925199433],ID[\"EPSG\",8833]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",north,MERIDIAN[90,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,MERIDIAN[0,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+    "note": "Exact same analyst-defined AOI and target CRS as data/moon/lola_psr_site_overlap.json."
+  },
+  "source": {
+    "product": "LROC NAC_POLE_PSR_SOUTH companion LOLA South Pole PSR Shapefile",
+    "provider": "NASA LRO Camera / Arizona State University LROC Science Operations Center",
+    "source_page": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_POLE_PSR_SOUTH",
+    "zip": {
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/BROWSE/NAC_POLE/NAC_POLE_PSR_SOUTH/NAC_POLE_PSR_SOUTH.ZIP",
+      "source_page": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_POLE_PSR_SOUTH",
+      "file_size_bytes": 1121858,
+      "sha256": "0274cb887bc108f0bb4e3c650beede9829c1cf0be1ce21b5f3e8256a2c29d250"
+    },
+    "shapefile": {
+      "shapefile_name": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.shp",
+      "fields": [
+        "area",
+        "ID",
+        "latitude",
+        "longitude",
+        "PSR_ID",
+        "perimeter"
+      ],
+      "source_crs_wkt": "PROJCRS[\"Stereographic_South_Pole\",BASEGEOGCRS[\"GCS_unnamed ellipse\",DATUM[\"unknown\",ELLIPSOID[\"Unknown\",1737400,0,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]]],CONVERSION[\"unnamed\",METHOD[\"Polar Stereographic (variant B)\",ID[\"EPSG\",9829]],PARAMETER[\"Latitude of standard parallel\",-90,ANGLEUNIT[\"Degree\",0.0174532925199433],ID[\"EPSG\",8832]],PARAMETER[\"Longitude of origin\",0,ANGLEUNIT[\"Degree\",0.0174532925199433],ID[\"EPSG\",8833]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",north,MERIDIAN[90,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,MERIDIAN[0,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+      "source_crs_name": "Stereographic_South_Pole",
+      "source_crs_method": "Polar Stereographic (variant B)",
+      "source_geodetic_crs": "GCS_unnamed ellipse",
+      "source_semi_major_radius_m": 1737400.0,
+      "sidecars": {
+        ".shp": {
+          "archive_member": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.shp",
+          "file_size_bytes": 2579624,
+          "sha256": "7cb3f359fd420f7ed61d33731cf2a46b395abf84cd832761cc765f48dc948b22"
+        },
+        ".shx": {
+          "archive_member": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.shx",
+          "file_size_bytes": 5324,
+          "sha256": "ca10c2af59c320283727340912422dafa7097fec4ae9cdcdbfabda2c711a4864"
+        },
+        ".dbf": {
+          "archive_member": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.dbf",
+          "file_size_bytes": 42018,
+          "sha256": "d6378fc4ec667a0a9d40a8235b9eaef83b7660487251e417c63909983c7652c3"
+        },
+        ".prj": {
+          "archive_member": "LOLA_PSR_75S_120M_82S_060M_5KM2_FINAL.prj",
+          "file_size_bytes": 354,
+          "sha256": "a395b8f649e9371e03f70f56809469edd8092671391ae1a7a11d433c9a060911"
+        }
+      }
+    },
+    "source_feature_count": 653,
+    "valid_reprojected_geometry_count": 653,
+    "geometry_repair_count": 0,
+    "invalid_or_empty_geometry_count": 0,
+    "published_scope": {
+      "latitude_extent": "80°S to 90°S",
+      "minimum_polygon_area_km2": 5.0,
+      "support": "LOLA-derived horizon analysis from polar DTMs; 60 m/pixel at 82°S–90°S and 120 m/pixel at 81°S–82°S",
+      "digitization": "Companion shapefile digitized from LROC South Pole PSR Mosaic images."
+    }
+  },
+  "lroc_atlas_reference": {
+    "psr_id": "SP_896450_1282030",
+    "url": "https://lroc.im-ldi.com/atlases/psr/SP_896450_1282030",
+    "lunar_feature": "Shackleton Crater",
+    "centroid_latitude_planetocentric_deg": -89.645,
+    "centroid_longitude_east_deg": 128.203,
+    "catalogue_area_km2": 233.698,
+    "catalogue_perimeter_km": 70.32,
+    "pixel_scale_range_m_per_pixel": [
+      20,
+      20
+    ],
+    "coverage_pct": 65,
+    "data_quality_code": 1,
+    "feature_of_interest": "2012-258 (M1102304370R): 129.549, -89.632 (S803 L1622) - central peak on crater floor",
+    "interpretation_limit": "This is an Atlas catalogue centroid and metadata record. The Atlas record is not treated as a polygon boundary or as proof of geometric intersection.",
+    "centroid_projected_x_m": 8459.262,
+    "centroid_projected_y_m": -6657.5,
+    "centroid_distance_to_aoi_edge_projected_map_plane_km": 0.0,
+    "centroid_inside_aoi": true,
+    "geometry_warning": "Atlas record metadata provides a centroid and aggregate area/perimeter, not an ingestible boundary geometry. Centroid inclusion is not polygon intersection."
+  },
+  "lroc_vs_pgda_geometry_comparison": {
+    "lroc_intersecting_feature_count": 3,
+    "lroc_positive_area_intersection_count": 3,
+    "lroc_features_overlapping_pgda_union_count": 3,
+    "pgda_features_overlapping_lroc_union_count": 6,
+    "pgda_union_area_projected_map_plane_km2": 252.119252,
+    "lroc_union_area_projected_map_plane_km2": 241.984561,
+    "pgda_lroc_union_intersection_area_projected_map_plane_km2": 241.269717,
+    "pgda_lroc_union_union_area_projected_map_plane_km2": 252.834096,
+    "pgda_lroc_union_jaccard_iou": 0.954261,
+    "lroc_feature_details": [
+      {
+        "source_feature_index_1_based": 114,
+        "source_id": "SP_896450_1282030",
+        "source_attributes": {
+          "area": 233.698,
+          "ID": 786,
+          "latitude": -89.645,
+          "longitude": 128.203,
+          "PSR_ID": "SP_896450_1282030",
+          "perimeter": 70.32
+        },
+        "source_geometry_repaired": false,
+        "source_polygon_area_projected_map_plane_km2": 233.6976,
+        "clipped_overlap_area_projected_map_plane_km2": 202.789296,
+        "overlap_with_pgda_union_projected_map_plane_km2": 202.348051,
+        "intersects_pgda_union": true
+      },
+      {
+        "source_feature_index_1_based": 108,
+        "source_id": "SP_895060_2806850",
+        "source_attributes": {
+          "area": 53.294,
+          "ID": 752,
+          "latitude": -89.506,
+          "longitude": 280.689,
+          "PSR_ID": "SP_895060_2806850",
+          "perimeter": 43.92
+        },
+        "source_geometry_repaired": false,
+        "source_polygon_area_projected_map_plane_km2": 53.2944,
+        "clipped_overlap_area_projected_map_plane_km2": 34.372469,
+        "overlap_with_pgda_union_projected_map_plane_km2": 34.150266,
+        "intersects_pgda_union": true
+      },
+      {
+        "source_feature_index_1_based": 436,
+        "source_id": "SP_896260_3120420",
+        "source_attributes": {
+          "area": 8.269,
+          "ID": 731,
+          "latitude": -89.626,
+          "longitude": 312.042,
+          "PSR_ID": "SP_896260_3120420",
+          "perimeter": 16.2
+        },
+        "source_geometry_repaired": false,
+        "source_polygon_area_projected_map_plane_km2": 8.2692,
+        "clipped_overlap_area_projected_map_plane_km2": 4.822796,
+        "overlap_with_pgda_union_projected_map_plane_km2": 4.7714,
+        "intersects_pgda_union": true
+      }
+    ],
+    "interpretation_limit": "The LROC shapefile is a separate image-mosaic companion digitization of PSRs >5 km². Polygon agreement is cross-product consistency, not independent truth, a field observation or evidence of water ice. Both products are LOLA-derived and therefore not independent sensors."
+  },
+  "interpretation": [
+    "This is an independent product-level cross-check of two separate LOLA-derived PSR vector products, not independent sensor validation; both rely on LOLA topography/horizon information.",
+    "PGDA LPSR_80S_20MPP_ADJ is the full 506,349-feature mapped inventory; the LROC companion shapefile is a separate image-mosaic digitization of mapped PSRs larger than 5 km².",
+    "Differences can arise from source DTM resolution (LROC companion: 60–120 m), image digitization, polygon generalization, size thresholds, CRS transformations, AOI clipping and boundary definitions.",
+    "The LROC Atlas Shackleton record SP_896450_1282030 is included as catalogue metadata. Its centroid can be tested against the AOI, but its catalogue area is not used as a boundary polygon.",
+    "Neither layer detects water ice, estimates resource abundance or accessibility, or certifies future illumination, a landing site or rover route."
+  ]
+}
