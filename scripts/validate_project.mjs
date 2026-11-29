@@ -180,10 +180,16 @@ assert(sourceRegistry.sources.find((source) => source.id === "nasa_pgda_lola_psr
 assert(sourceRegistry.sources.find((source) => source.id === "nasa_pds_search")?.artifacts?.includes("data/planetary/pds_search.json"), "PDS search artifact must be registered in the evidence inventory");
 assert.equal(registryStates.get("pds_geosciences_ode"), "metadata_only", "ODE metadata must not be represented as processed science");
 assert.equal(registryStates.get("usgs_astrogeology_hirise_stac"), "metadata_only", "USGS HiRISE STAC records must remain metadata-only");
-assert.equal(registryStates.get("uahirise_nili_patera_dtm"), "planned", "Nili Patera HiRISE DTM processing must remain planned until the full raster and paired MOLA analysis are validated");
+assert.equal(registryStates.get("uahirise_nili_patera_dtm"), "processed", "HiRISE DTM source state must reflect the committed full-raster local analysis");
 assert(read("scripts/process_nili_patera_hirise_dtm.py").includes("def compare_with_mola") && read("scripts/process_nili_patera_hirise_dtm.py").includes("Resampling.average"), "Co-located HiRISE/MOLA local processing pipeline is missing");
 assert(read(".github/workflows/process-nili-patera-hirise-dtm.yml").includes("Process co-located Nili Patera HiRISE and MOLA terrain"), "Reproducible Mars DTM processing workflow is missing");
-assert(sourceRegistry.sources.find((source) => source.id === "uahirise_nili_patera_dtm")?.artifacts?.includes("data/planetary/archive_discovery.json"), "Nili Patera HiRISE DTM reference must be registered");
+assert(sourceRegistry.sources.find((source) => source.id === "uahirise_nili_patera_dtm")?.artifacts?.includes("data/mars/nili_patera_hirise_local.json"), "Processed Nili Patera HiRISE DTM output must be registered");
+const niliHiRise = JSON.parse(read("data/mars/nili_patera_hirise_local.json"));
+assert.equal(niliHiRise.status, "processed_local_dtm_with_co_located_mola_context");
+assert.equal(niliHiRise.hirise_dtm.native_raster.width_px, 7035);
+assert.equal(niliHiRise.hirise_dtm.native_raster.height_px, 15282);
+assert.equal(niliHiRise.mola_64ppd_co_located_context.paired_elevation_comparison.paired_cell_count, 53);
+assert(niliHiRise.study_area.relationship_to_original_mola_aoi.includes("does not intersect"), "Local HiRISE study must remain separate from the original MOLA AOI");
 assert(sourceRegistry.sources.find((source) => source.id === "pds_geosciences_ode")?.artifacts?.includes("data/planetary/archive_discovery.json"), "ODE archive discovery artifact must be registered");
 assert.equal(registryStates.get("suparco_space4climate"), "reference_only", "SUPARCO institutional links must remain reference-only");
 assert(["planned", "partially_processed", "processed"].includes(registryStates.get("copernicus_glo90_global")), "GLO-90 state must reflect actual global run progress");
@@ -202,6 +208,9 @@ const validationReport = JSON.parse(read("data/validation/quantitative_validatio
 const blindPacket = JSON.parse(read("data/validation/independent_analog_review_packet.json"));
 assert(readinessHtml.includes("operational suitability not established"), "Mission readiness page must state the current rover-suitability boundary");
 assert(readinessHtml.includes("50.53%") && readinessHtml.includes("9.154%"), "Mission readiness page must preserve MOLA and LOLA coverage caveats");
+assert(readinessHtml.includes("nili_patera_hirise") && readinessHtml.includes("marsHiriseData") && readinessHtml.includes("data/mars/nili_patera_hirise_local.json"), "Mission readiness terrain explorer must expose the processed HiRISE/MOLA local study");
+assert(read("service-worker.js").includes("./data/mars/nili_patera_hirise_local.json"), "Offline cache must include the processed HiRISE/MOLA local terrain report");
+
 const divinerPolar = lunarPolar.diviner_polar_resource_product || {};
 const wacPolar = lunarPolar.lroc_wac_illumination || {};
 assert.equal(divinerPolar.status, "processed", "Historical Diviner polar resource summary must remain processed");
