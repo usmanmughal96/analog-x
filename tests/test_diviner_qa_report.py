@@ -15,6 +15,25 @@ class DivinerQaReportTests(unittest.TestCase):
                 "processed_records": 100,
                 "south_polar_candidate_records": 20,
                 "aoi_triangle_records": 4,
+                "spatial_block_bootstrap": {
+                    "status": "computed_spatial_representativeness_only",
+                    "spatial_block_size_km": 5.0,
+                    "spatial_block_count": 6,
+                    "aoi_triangle_count": 4,
+                    "bootstrap_resamples_requested": 1000,
+                    "random_seed": 20261129,
+                    "temperature_statistics_K": {},
+                    "valid_ice_depth_statistics_m": {},
+                    "ice_depth_category_fraction_of_aoi_pct": {
+                        "valid": {"point_estimate": 50.0, "spatial_block_bootstrap_95pct_interval": {"lower_2_5": 30, "upper_97_5": 70, "successful_resamples": 1000}},
+                        "censored": {"point_estimate": 25.0, "spatial_block_bootstrap_95pct_interval": {"lower_2_5": 10, "upper_97_5": 40, "successful_resamples": 1000}},
+                        "invalid": {"point_estimate": 25.0, "spatial_block_bootstrap_95pct_interval": {"lower_2_5": 10, "upper_97_5": 40, "successful_resamples": 1000}},
+                        "unexpected_above_threshold": {"point_estimate": 0.0, "spatial_block_bootstrap_95pct_interval": {"lower_2_5": 0, "upper_97_5": 0, "successful_resamples": 1000}},
+                        "surface_stable": {"point_estimate": 25.0, "spatial_block_bootstrap_95pct_interval": {"lower_2_5": 10, "upper_97_5": 40, "successful_resamples": 1000}, "is_subset_of_valid_depths": True}
+                    },
+                    "interpretation": "Spatial representativeness only; not thermal-model parameter uncertainty.",
+                    "limitations": ["No model parameter uncertainty."],
+                },
                 "temperature_average_at_2cm_K": {
                     "count": 4, "minimum": 50, "p10": 60, "median": 100,
                     "mean": 100, "p90": 140, "maximum": 150,
@@ -60,6 +79,7 @@ class DivinerQaReportTests(unittest.TestCase):
         self.assertEqual(report["ice_depth_model_qa"]["censored_minus999_count"], 1)
         self.assertEqual(report["ice_depth_model_qa"]["invalid_negative_or_unreadable_count"], 1)
         self.assertEqual(report["uncertainty_and_validation_status"]["thermal_model_parameter_uncertainty_propagated"], False)
+        self.assertEqual(report["uncertainty_and_validation_status"]["spatial_sampling_intervals_computed"], True)
         self.assertEqual(report["qa_checks"]["spatial_block_bootstrap_present_and_reproducible"], True)
         self.assertEqual(report["spatial_representativeness"]["spatial_block_count"], 6)
 
