@@ -124,7 +124,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 
 ### What “ranking ready” means
 
-The latest quantitative-validation report records the ranking release as **ready**. Both target-specific shortlists pass the required schema, core-only ordering, sequential-rank and unique-ID checks. That is **release integrity**, not scientific accuracy. A new 11-weight rank-family sensitivity sweep finds median top-25 overlap with the core-only list of 0 for both Moon and Mars; the two score families are not independent sources. No independent reviewer labels, AUC or calibrated accuracy are available. These are terrain-screening ranks—not a NASA Space Apps competition leaderboard position.
+The latest quantitative-validation report records the ranking release as **ready**. Both target-specific shortlists pass the required schema, core-only ordering, sequential-rank and unique-ID checks. That is **release integrity**, not scientific accuracy. The corrected 11-weight rank-family sensitivity sweep finds median top-25 overlap with the core-only list of 7 for Moon and 4 for Mars; one candidate per target remains in the top 25 at every tested weight. The two score families are derived from the same GLO-90 source, so this is sensitivity analysis rather than independent validation. No independent reviewer labels, AUC or calibrated accuracy are available. These are terrain-screening ranks—not a NASA Space Apps competition leaderboard position.
 
 ### Lunar south-pole evidence
 
