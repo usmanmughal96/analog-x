@@ -157,10 +157,16 @@ def main() -> None:
                         for route in ROUTE_MARKERS:
                             for match in re.finditer(re.escape(route), js_response.text, re.I):
                                 start, end = max(0, match.start() - 180), min(len(js_response.text), match.end() + 240)
+                                context = re.sub(r"\s+", " ", js_response.text[start:end])
+                                context = re.sub(
+                                    r"""(?i)(api[_-]?key|token|access[_-]?token)(\s*[:=]\s*)(['"])[^'"]+\3""",
+                                    r"\1\2\3[REDACTED]\3",
+                                    context
+                                )
                                 page["client_route_contexts"].append({
                                     "script": js,
                                     "route": route,
-                                    "context": re.sub(r"\\s+", " ", js_response.text[start:end])[:480]
+                                    "context": context[:480]
                                 })
                     except requests.RequestException:
                         continue
