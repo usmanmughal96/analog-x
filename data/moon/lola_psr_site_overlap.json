@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-28T19:48:30+00:00",
+  "generated_at_utc": "2026-11-29T09:19:20+00:00",
   "status": "mapped_psr_intersects_study_window",
   "site": {
     "name": "Shackleton Rim / Lunar South Pole",
@@ -66,6 +66,11 @@
       "area_km2",
       "name"
     ],
+    "attribute_semantics": {
+      "stable_feature_id": "gid",
+      "source_name": "name",
+      "source_area_km2": "area_km2 (retained as supplied; not substituted for projected geometry area)"
+    },
     "crs_wkt": "PROJCRS[\"Moon2000_spole\",BASEGEOGCRS[\"GCS_Moon\",DATUM[\"D_Moon_2000\",ELLIPSOID[\"Moon_2000_IAU_IAG\",1737400,0,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Reference_Meridian\",0,ANGLEUNIT[\"Degree\",0.0174532925199433]]],CONVERSION[\"unnamed\",METHOD[\"Polar Stereographic (variant B)\",ID[\"EPSG\",9829]],PARAMETER[\"Latitude of standard parallel\",-90,ANGLEUNIT[\"Degree\",0.0174532925199433],ID[\"EPSG\",8832]],PARAMETER[\"Longitude of origin\",0,ANGLEUNIT[\"Degree\",0.0174532925199433],ID[\"EPSG\",8833]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",north,MERIDIAN[90,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,MERIDIAN[0,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]],ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
     "crs_name": "Moon2000_spole",
     "semi_major_radius_m": 1737400.0
@@ -78,8 +83,18 @@
   },
   "analysis": {
     "feature_count_in_source": 1531,
+    "attribute_traceability": {
+      "expected_source_id_field": "gid",
+      "expected_source_name_field": "name",
+      "expected_source_area_field": "area_km2",
+      "nonempty_source_id_count": 1531,
+      "duplicate_source_id_count": 0,
+      "source_id_completeness_pct": 100.0,
+      "note": "Source DBF area_km2 is retained separately; computed geometry area is measured in the delivered projected map plane."
+    },
     "invalid_or_empty_geometry_count": 0,
     "geometry_repair_count": 654,
+    "geometry_repair_fraction_pct": 42.7172,
     "intersecting_polygon_count_within_source": 5,
     "positive_area_overlap_count_within_source": 5,
     "overlap_area_total_projected_map_plane_km2": 245.159114,
@@ -87,7 +102,10 @@
     "duplicate_overlap_area_removed_by_union_projected_map_plane_km2": 0.0,
     "intersecting_psrs": [
       {
-        "psr_id": "feature-1266",
+        "psr_id": "1266",
+        "source_name": "\"HNP_285456_3278596\"",
+        "source_area_km2_attribute": 1.302,
+        "source_feature_index_1_based": 1266,
         "area_projected_map_plane_km2": 1.31,
         "geometry_area_projected_map_plane_km2": 1.31,
         "centroid_latitude_planetocentric_deg": -89.806051,
@@ -2288,7 +2306,10 @@
         }
       },
       {
-        "psr_id": "feature-13",
+        "psr_id": "13",
+        "source_name": "\"HNP_542325_1281363\"",
+        "source_area_km2_attribute": 233.422,
+        "source_feature_index_1_based": 13,
         "area_projected_map_plane_km2": 233.4218,
         "geometry_area_projected_map_plane_km2": 233.4218,
         "centroid_latitude_planetocentric_deg": -89.64525,
@@ -12231,7 +12252,10 @@
         }
       },
       {
-        "psr_id": "feature-278",
+        "psr_id": "278",
+        "source_name": "\"HNP_558072_3123453\"",
+        "source_area_km2_attribute": 8.356,
+        "source_feature_index_1_based": 278,
         "area_projected_map_plane_km2": 8.3608,
         "geometry_area_projected_map_plane_km2": 8.3608,
         "centroid_latitude_planetocentric_deg": -89.625365,
@@ -13726,7 +13750,10 @@
         }
       },
       {
-        "psr_id": "feature-65",
+        "psr_id": "65",
+        "source_name": "\"HNP_639529_2809359\"",
+        "source_area_km2_attribute": 53.473,
+        "source_feature_index_1_based": 65,
         "area_projected_map_plane_km2": 53.5094,
         "geometry_area_projected_map_plane_km2": 53.5094,
         "centroid_latitude_planetocentric_deg": -89.505915,
@@ -21303,7 +21330,10 @@
         }
       },
       {
-        "psr_id": "feature-921",
+        "psr_id": "921",
+        "source_name": "\"HNP_601351_1991303\"",
+        "source_area_km2_attribute": 1.958,
+        "source_feature_index_1_based": 921,
         "area_projected_map_plane_km2": 1.9574,
         "geometry_area_projected_map_plane_km2": 1.9574,
         "centroid_latitude_planetocentric_deg": -89.569942,
@@ -23394,7 +23424,10 @@
     ],
     "nearest_psrs_within_radius": [
       {
-        "psr_id": "feature-1266",
+        "psr_id": "1266",
+        "source_name": "\"HNP_285456_3278596\"",
+        "source_area_km2_attribute": 1.302,
+        "source_feature_index_1_based": 1266,
         "area_projected_map_plane_km2": 1.31,
         "geometry_area_projected_map_plane_km2": 1.31,
         "centroid_latitude_planetocentric_deg": -89.806051,
@@ -25595,7 +25628,10 @@
         }
       },
       {
-        "psr_id": "feature-13",
+        "psr_id": "13",
+        "source_name": "\"HNP_542325_1281363\"",
+        "source_area_km2_attribute": 233.422,
+        "source_feature_index_1_based": 13,
         "area_projected_map_plane_km2": 233.4218,
         "geometry_area_projected_map_plane_km2": 233.4218,
         "centroid_latitude_planetocentric_deg": -89.64525,
@@ -35538,7 +35574,10 @@
         }
       },
       {
-        "psr_id": "feature-278",
+        "psr_id": "278",
+        "source_name": "\"HNP_558072_3123453\"",
+        "source_area_km2_attribute": 8.356,
+        "source_feature_index_1_based": 278,
         "area_projected_map_plane_km2": 8.3608,
         "geometry_area_projected_map_plane_km2": 8.3608,
         "centroid_latitude_planetocentric_deg": -89.625365,
@@ -37033,7 +37072,10 @@
         }
       },
       {
-        "psr_id": "feature-65",
+        "psr_id": "65",
+        "source_name": "\"HNP_639529_2809359\"",
+        "source_area_km2_attribute": 53.473,
+        "source_feature_index_1_based": 65,
         "area_projected_map_plane_km2": 53.5094,
         "geometry_area_projected_map_plane_km2": 53.5094,
         "centroid_latitude_planetocentric_deg": -89.505915,
@@ -44610,7 +44652,10 @@
         }
       },
       {
-        "psr_id": "feature-921",
+        "psr_id": "921",
+        "source_name": "\"HNP_601351_1991303\"",
+        "source_area_km2_attribute": 1.958,
+        "source_feature_index_1_based": 921,
         "area_projected_map_plane_km2": 1.9574,
         "geometry_area_projected_map_plane_km2": 1.9574,
         "centroid_latitude_planetocentric_deg": -89.569942,
@@ -46699,7 +46744,10 @@
         }
       },
       {
-        "psr_id": "feature-1470",
+        "psr_id": "1470",
+        "source_name": "\"HNP_692552_2435024\"",
+        "source_area_km2_attribute": 1.066,
+        "source_feature_index_1_based": 1470,
         "area_projected_map_plane_km2": 1.0654,
         "geometry_area_projected_map_plane_km2": 1.0654,
         "centroid_latitude_planetocentric_deg": -89.374458,
@@ -46711,7 +46759,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-789",
+        "psr_id": "789",
+        "source_name": "\"HNP_691974_3114450\"",
+        "source_area_km2_attribute": 2.39,
+        "source_feature_index_1_based": 789,
         "area_projected_map_plane_km2": 2.3936,
         "geometry_area_projected_map_plane_km2": 2.3936,
         "centroid_latitude_planetocentric_deg": -89.375768,
@@ -46723,7 +46774,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-164",
+        "psr_id": "164",
+        "source_name": "\"HNP_779385_1505122\"",
+        "source_area_km2_attribute": 15.295,
+        "source_feature_index_1_based": 164,
         "area_projected_map_plane_km2": 15.2956,
         "geometry_area_projected_map_plane_km2": 15.2956,
         "centroid_latitude_planetocentric_deg": -88.913211,
@@ -46735,7 +46789,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-338",
+        "psr_id": "338",
+        "source_name": "\"HNP_734167_0734043\"",
+        "source_area_km2_attribute": 6.637,
+        "source_feature_index_1_based": 338,
         "area_projected_map_plane_km2": 6.6364,
         "geometry_area_projected_map_plane_km2": 6.6364,
         "centroid_latitude_planetocentric_deg": -89.215051,
@@ -46747,7 +46804,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-321",
+        "psr_id": "321",
+        "source_name": "\"HNP_744883_2740232\"",
+        "source_area_km2_attribute": 7.093,
+        "source_feature_index_1_based": 321,
         "area_projected_map_plane_km2": 7.0942,
         "geometry_area_projected_map_plane_km2": 7.0942,
         "centroid_latitude_planetocentric_deg": -89.159633,
@@ -46759,7 +46819,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-371",
+        "psr_id": "371",
+        "source_name": "\"HNP_773872_1297612\"",
+        "source_area_km2_attribute": 5.914,
+        "source_feature_index_1_based": 371,
         "area_projected_map_plane_km2": 5.9136,
         "geometry_area_projected_map_plane_km2": 5.9136,
         "centroid_latitude_planetocentric_deg": -88.962918,
@@ -46771,7 +46834,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-295",
+        "psr_id": "295",
+        "source_name": "\"HNP_708168_0191046\"",
+        "source_area_km2_attribute": 7.732,
+        "source_feature_index_1_based": 295,
         "area_projected_map_plane_km2": 7.732,
         "geometry_area_projected_map_plane_km2": 7.732,
         "centroid_latitude_planetocentric_deg": -89.326445,
@@ -46783,7 +46849,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-44",
+        "psr_id": "44",
+        "source_name": "\"HNP_797038_1689231\"",
+        "source_area_km2_attribute": 87.526,
+        "source_feature_index_1_based": 44,
         "area_projected_map_plane_km2": 87.526,
         "geometry_area_projected_map_plane_km2": 87.526,
         "centroid_latitude_planetocentric_deg": -88.728328,
@@ -46795,7 +46864,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-78",
+        "psr_id": "78",
+        "source_name": "\"HNP_769335_3171102\"",
+        "source_area_km2_attribute": 44.28,
+        "source_feature_index_1_based": 78,
         "area_projected_map_plane_km2": 44.3096,
         "geometry_area_projected_map_plane_km2": 44.3096,
         "centroid_latitude_planetocentric_deg": -88.998941,
@@ -46807,7 +46879,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-925",
+        "psr_id": "925",
+        "source_name": "\"HNP_714614_3531754\"",
+        "source_area_km2_attribute": 1.949,
+        "source_feature_index_1_based": 925,
         "area_projected_map_plane_km2": 1.9518,
         "geometry_area_projected_map_plane_km2": 1.9518,
         "centroid_latitude_planetocentric_deg": -89.29814,
@@ -46819,7 +46894,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-445",
+        "psr_id": "445",
+        "source_name": "\"HNP_738006_0283389\"",
+        "source_area_km2_attribute": 4.853,
+        "source_feature_index_1_based": 445,
         "area_projected_map_plane_km2": 4.8528,
         "geometry_area_projected_map_plane_km2": 4.8528,
         "centroid_latitude_planetocentric_deg": -89.194611,
@@ -46831,7 +46909,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-775",
+        "psr_id": "775",
+        "source_name": "\"HNP_769139_0559795\"",
+        "source_area_km2_attribute": 2.437,
+        "source_feature_index_1_based": 775,
         "area_projected_map_plane_km2": 2.4364,
         "geometry_area_projected_map_plane_km2": 2.4364,
         "centroid_latitude_planetocentric_deg": -89.000822,
@@ -46843,7 +46924,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-375",
+        "psr_id": "375",
+        "source_name": "\"HNP_735173_3422599\"",
+        "source_area_km2_attribute": 5.857,
+        "source_feature_index_1_based": 375,
         "area_projected_map_plane_km2": 5.8586,
         "geometry_area_projected_map_plane_km2": 5.8586,
         "centroid_latitude_planetocentric_deg": -89.208647,
@@ -46855,7 +46939,10 @@
         "geometry_repaired_for_analysis": true
       },
       {
-        "psr_id": "feature-382",
+        "psr_id": "382",
+        "source_name": "\"HNP_772668_0650231\"",
+        "source_area_km2_attribute": 5.763,
+        "source_feature_index_1_based": 382,
         "area_projected_map_plane_km2": 5.763,
         "geometry_area_projected_map_plane_km2": 5.763,
         "centroid_latitude_planetocentric_deg": -88.972923,
@@ -46867,7 +46954,10 @@
         "geometry_repaired_for_analysis": false
       },
       {
-        "psr_id": "feature-1189",
+        "psr_id": "1189",
+        "source_name": "\"HNP_768711_0697527\"",
+        "source_area_km2_attribute": 1.41,
+        "source_feature_index_1_based": 1189,
         "area_projected_map_plane_km2": 1.41,
         "geometry_area_projected_map_plane_km2": 1.41,
         "centroid_latitude_planetocentric_deg": -89.003883,
