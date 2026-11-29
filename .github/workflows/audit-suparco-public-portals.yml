@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: analogx-suparco-portal-audit
+  group: analogx-suparco-portal-audit-v2
   queue: max
   cancel-in-progress: false
 jobs:
