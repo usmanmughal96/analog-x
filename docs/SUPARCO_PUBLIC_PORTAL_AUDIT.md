@@ -116,6 +116,12 @@ The [SUPARCO glacier gallery](https://space4climate.gov.pk/glaciers/) captions d
 
 These captions establish that field campaigns are documented. The public page does not expose the underlying core/GPR readings, station IDs and coordinates, UTC measurement times, instrument serials/calibration, method/units, uncertainty, original survey logs or sample custody. A photograph caption is not a numeric observation record.
 
+### SUPARCO forestry field-sampling study
+
+SUPARCO's official [Forestry products page](https://suparco.gov.pk/products-services/forestry/) describes a Forest Carbon Stock Assessment using Geospatial Technologies project carried out with APSCO/member-state collaboration. It states that Gaofen optical and ALOS-2 PALSAR-2 imagery from 2019–2020 was processed and that field samples were collected for above-ground carbon estimation in **trees, shrubs, herbs and litter** in a Himalayan coniferous-forest study area. The page says a regression model was built from vegetation indices and texture features and reports overall accuracy greater than 80%.
+
+This is stronger evidence of a real SUPARCO field-sampling methodology than a field photograph alone. However, the publicly accessible page does not expose the sample/plot table, GNSS coordinates, plot IDs, species/diameter/biomass measurements, field protocol, lab values, calibration, validation split, residuals or uncertainty. Therefore the stated accuracy is recorded as a claim in the institutional summary, not independently reproduced. No forestry sample has been imported into ANALOG-X's field ledger.
+
 ## Integration and evidence gate
 
 The structured summary inventory is [`data/suparco/public_product_inventory.json`](../data/suparco/public_product_inventory.json), rendered in the [SUPARCO Evidence workspace](../suparco-evidence.html). The source registry keeps SUPARCO at `reference_only`: these are published summaries, not downloaded/decoded source raster/vector files.
