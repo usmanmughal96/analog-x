@@ -46,8 +46,8 @@ The reproducible pipeline combines:
 - Copernicus DEM GLO-30 DSM for matched-scale Earth terrain analysis.
 - MGS MOLA MEGDR 64 pixels/degree topography and observation counts around Nili Patera.
 - LRO LOLA 80 m polar elevation data, aggregated to approximately 925 m support around Shackleton Rim.
-- LRO Diviner PRP V2.0 thermal summary: 6,823 Shackleton-window triangles; median annual-average temperature at 2 cm is 103.786 K and median annual-maximum surface temperature is 238.568 K. The ice-depth field contains negative and -999 censored values and is withheld from interpretation pending QA.
-- NASA PDS Search API metadata queries for Mars, MOLA, HiRISE, Moon, LOLA and Diviner holdings.
+- LRO Diviner PRP V2.0 thermal summary: 6,823 Shackleton-window triangles; median annual-average temperature at 2 cm is 103.786 K and median annual-maximum surface temperature is 238.568 K. Seven data-accounting, censoring and spatial QA checks pass; 2,812 values are numerically usable, 2,514 are censored beyond the product's 2.8738 m threshold and 1,497 are invalid or unreadable. These are model-derived historical values, not in-situ ice observations; model, calibration and registration uncertainty remain open.
+- NASA PDS Search API metadata queries for Mars, MOLA, HiRISE, Moon, LOLA and Diviner holdings; direct HiRISE catalogue/PDS-label auditing for additional Nili Patera DTMs.
 
 ### Current reproducible outputs
 
@@ -57,7 +57,7 @@ The reproducible pipeline combines:
 - Twenty public MODIS browse JPEGs (two per Earth site), indexed with CMR granule and source URL provenance. These are tile-level visual browse assets, not calibrated, AOI-clipped LST science arrays.
 - 7,290 valid 5.55 km Earth sub-windows sampled from the ten existing 30 km DEM regions, plus 729 valid Shackleton windows and 21 valid Nili Patera windows. The Earth pipeline also calculates a separate ~30 m parent-area DSM roughness summary for all ten regions (98.36–100% valid-cell coverage in the current run); it is shown as Earth-only context and is not mixed into the ~925 m cross-planet terrain index. The scan uses median slope, P90 slope and P90 local relief at ~925 m support, with 500 deterministic weight-sensitivity draws.
 - Forty-one site-specific experiment pathways across terrain mobility, spectral ground truth, evaporite processes, cryosphere remote sensing, volcanic morphology, dust processes, impact geology, biosignature/contamination-control methods and human/robotic operations.
-- Six PDS Search API target/instrument queries, capped at 100 results each; the current index returns 500 unique observational product records across the queries, including instrument-specific MOLA, LOLA and Diviner products. The target-filtered HiRISE query returns no relevant product rows in this index, so the dashboard links the MRO HiRISE RDR dataset profile separately.
+- Six PDS Search API target/instrument queries, capped at 100 results each; the current index returns 500 unique observational product records across the queries, including instrument-specific MOLA, LOLA and Diviner products. The target-filtered HiRISE query returns no relevant product rows in this index. A separate direct HiRISE DTM catalogue audit located three additional Nili Patera DTMs and read their attached PDS labels; none of the three footprints intersects the original MOLA AOI. The previously processed moving-dune DTM also lies outside that AOI and remains a separate local nested study. See [the footprint audit](../data/validation/nili_patera_hirise_dtm_catalog_audit.json).
 
 The 3D terrain views display elevation relative to each local grid's median. They are not vertically co-registered across bodies and are not a landing-safety or rover-trafficability model.
 
@@ -94,8 +94,10 @@ They cannot reproduce lunar vacuum, one-sixth gravity, the radiation environment
 2. Ground-truth the Balochistan playa and Koh-i-Sultan hypotheses with field spectroscopy, XRD/XRF, grain-size, crust-strength and sediment-facies observations.
 3. Collect field spectra and temperature transects at selected sites.
 4. Add higher-resolution local DEM/LiDAR and metre-scale mobility trials.
-5. Complete QA of the processed Diviner ice-depth field, then add authoritative lunar illumination / permanently shadowed region analysis. Current Diviner temperature statistics are historical thermal-model summaries, not direct ice measurements.
-6. Run controlled mission-rehearsal protocols with instrument, operator, communications and equipment-failure logs.
+5. Run the implemented NAIF SPICE + 5 m local-horizon model for a declared mission UTC interval; extend beyond the nine Site04 checkpoints and propagate terrain-registration/error-correlation plus Diviner model and instrument uncertainty. The full PGDA and LROC companion mapped-PSR geometry and Diviner data-accounting QA are processed; neither establishes ice or mission safety.
+6. Obtain a co-located high-resolution terrain model for the original Nili Patera MOLA AOI. Four catalogue-listed Nili Patera HiRISE DTMs have been examined; the PDS-label audit confirms none intersects that AOI. Search CTX/HRSC alternatives or preregister an AOI revision before new comparison.
+7. Obtain qualified independent reviewer decisions and conduct the Pakistan field campaign with permissions, calibrated instruments, GNSS stations, sample provenance and documented safety controls.
+8. Run controlled mission-rehearsal protocols with instrument, operator, communications and equipment-failure logs.
 
 ## Scientific integrity statement
 
