@@ -1,0 +1,90 @@
+# SUPARCO Public Portal Audit — ANALOG-X
+
+**Audit date:** 29 November 2026  
+**Scope:** The five portal URLs supplied by the project owner, cross-checked against SUPARCO's current public Space4Climate / SACCS gateway.
+
+## Finding
+
+SUPARCO's current public Space4Climate pages expose useful national satellite-monitoring reports. The strongest direct relevance to this project is its **2013–2025 Hunza Basin glacier assessment**, which includes Hispar Glacier, and its dated glacial-lake status bulletins. The glacier page also documents real field activities: ice-core collection, debris-cover surveys, Biafo ground-penetrating radar (GPR), and in-situ glacier fieldwork.
+
+The user-supplied `saccs.sgs-suparco.gov.pk` paths could not be fetched by the available readers in this run. This is a limitation of this audit, not evidence that the portals are private or offline. Current public theme pages are accessible at the links below. No raw GIS export/API endpoint, raster/vector file, hourly station series or reuse licence was verified in the page content.
+
+## Five portals
+
+| Supplied portal | Current official public page | What is visible | Raw field data obtained? |
+|---|---|---|---|
+| [EMIS](https://saccs.sgs-suparco.gov.pk/emis/) | [Environment](https://space4climate.gov.pk/environment/) | Satellite pollutants/GHG/aerosols, meteorology, smog bulletins; ground validation using Punjab EPA stations and SUPARCO mobile monitoring labs | No. Bulletin reports modelled district values; underlying EPA hourly data not published there |
+| [GeoForestry](https://saccs.sgs-suparco.gov.pk/geoforestry/) | [Forestry](https://space4climate.gov.pk/forestry/) | National/district forest mapping, disturbance, biomass, fire and multi-epoch change cases | No. Public cases are satellite summaries, not field plot files |
+| [Glacier](https://saccs.sgs-suparco.gov.pk/glacier/) | [Glaciers](https://space4climate.gov.pk/glaciers/) | Glacier change, velocity, lake/GLOF monitoring, snow and debris mapping; dated Hunza and lake reports | Field activities are documented, but no raw field tables, GNSS, core or GPR records were exposed |
+| [Geo-Waterways](https://saccs.sgs-suparco.gov.pk/geo-waterways/) | [Waterways](https://space4climate.gov.pk/waterways/) | River migration, bank erosion, deposition, floodplain encroachment | No gauge series, reach geometries or raw layer download |
+| [Coastal](https://saccs.sgs-suparco.gov.pk/coastal/) | [Coastal Dynamics](https://space4climate.gov.pk/coastal-dynamics/) | Shoreline erosion/accretion, mangroves, SST, chlorophyll-a, salinity and subsidence | No tide-gauge series, samples, transects or raw shoreline vectors |
+
+## Satellite-derived products now catalogued
+
+### Hunza Basin / Hispar
+
+SUPARCO's [29 June 2026 report](https://space4climate.gov.pk/glacier-retreat-in-hunza-basin/) analyses Landsat, Sentinel-2, PRSS and SPOT-6/7 imagery from 2013–2025. It reports a 13,535 km² Hunza Basin with 1,556 glaciers covering 3,130.84 km² (23.1%); Hispar is reported at about 389.11 km². The report lists Khurdopin terminus displacement of 239–425 m, Shisper advance of about 498 m, Passu retreat of about 815 m and significant advance at Muchuhar. Basin area classes are reported as 2.82 km² retreat, 8.12 km² surge and 3,119.9 km² with no significant areal change.
+
+These are **satellite-derived assessments**, not a surveyed glacier inventory or field-validated mass-balance dataset.
+
+### Potentially dangerous glacial lakes
+
+SUPARCO published the following satellite monitoring snapshots:
+
+| Imagery date | Reported PDGL locations | Unfrozen | Frozen / other |
+|---|---:|---:|---:|
+| 5 June 2026 | 130 | 24 | 106 frozen |
+| 16 June 2026 | 131 | 40 | Previous report: 24 unfrozen |
+| 5 August 2026 | 115 | 105 | Previous report: 40 unfrozen; 105 per-lake area records reported |
+
+The changing denominator (130, 131, 115) must be reconciled before a lake-count trend is calculated. Per-lake areas and image dates are reported, but the text accessible during this audit does not expose coordinates for each lake ID; therefore no spatial join has been invented.
+
+Sources: [5 June report](https://space4climate.gov.pk/latest-updates/) · [16 June update](https://space4climate.gov.pk/glof-status-update/) · [5 August update](https://space4climate.gov.pk/glof-monitoring-status-05-august-2026/).
+
+### Forestry and wildfire
+
+Published satellite case summaries include 3,326.4 ha estimated affected across 27 locations at Kotli Sattian (image comparison 9–29 May 2026), and 3,176.7 ha across 38 locations in central Azad Kashmir over the same image dates. The forestry page also reports approximately 1.725 million additional trees at Garhi Chandan (2013–2025), forest tree cover at Bisala declining from 8.515 ha to 0.131 ha (2001–2025), and Karachi mangrove cover declining from 31.5 ha to 10.5 ha (2001–2025).
+
+Sources: [Forestry](https://space4climate.gov.pk/forestry/) · [Kotli Sattian fire](https://space4climate.gov.pk/massive-forest-fire-event-in-kotli-sattian-punjab/) · [Central AJK fire](https://space4climate.gov.pk/massive-forest-fire-event-across-central-azad-kashmir/).
+
+### Waterways
+
+The public [Waterways page](https://space4climate.gov.pk/waterways/) reports nearly 4.5 km lateral Indus channel migration (1990–2025), approximately 2,000 ha of left-bank erosion and 1,600 ha of opposite-bank deposition. These are summary remote-sensing estimates, not surveyed cross-sections, sediment samples or gauge discharge records.
+
+### Coastal
+
+SUPARCO highlights satellite comparisons for Sonmiani Bay erosion since 1990, Arabian Sea shoreline change during 2010–2025 and erosion in the Indus Delta creek systems since 1990. The accessible highlights do not provide reproducible shoreline vectors or field/tide-gauge series. Source: [Coastal Dynamics](https://space4climate.gov.pk/coastal-dynamics/) and [highlights](https://space4climate.gov.pk/highlights/).
+
+### Environment
+
+The [27 November 2026 smog bulletin](https://space4climate.gov.pk/smog-bulletin/) reports 41 districts assessed, mean AOD 0.49, tropospheric NO₂ column 37 µmol/m² and a satellite/model PM₂.₅ estimate of 122 µg/m³ with reported error around 35 µg/m³. It says hourly Punjab EPA reference-grade station PM₂.₅ contributes to calibration/validation, but does not publish those raw station values. The PM₂.₅ is an **estimate, not a station measurement**, and atmospheric city monitoring cannot validate playa mineralogy or rover terrain.
+
+## Field-work evidence found — but raw observations still missing
+
+The [SUPARCO glacier gallery](https://space4climate.gov.pk/glaciers/) captions document:
+- SUPARCO and the Institute of Tibetan Plateau Research collecting Karakoram ice cores;
+- debris-cover field surveys at Barpu and Hoper glaciers;
+- GPR ice-depth work at Biafo Glacier;
+- a team heading to the Biafo accumulation area for in-situ data.
+
+These captions establish that field campaigns are documented. The public page does not expose the underlying core/GPR readings, station IDs and coordinates, UTC measurement times, instrument serials/calibration, method/units, uncertainty, original survey logs or sample custody. A photograph caption is not a numeric observation record.
+
+## Integration and evidence gate
+
+The structured summary inventory is [`data/suparco/public_product_inventory.json`](../data/suparco/public_product_inventory.json), rendered in the [SUPARCO Evidence workspace](../suparco-evidence.html). The source registry keeps SUPARCO at `reference_only`: these are published summaries, not downloaded/decoded source raster/vector files.
+
+The ANALOG-X physical ledger `data/field_validation/observations.json` remains `status: not_started`, with **zero** observations. No measurement is inserted as an ANALOG-X field observation unless it has a station/sample identifier, coordinates and accuracy, UTC time, method/instrument, calibration, units, repeat measurements and uncertainty, and original evidence. This specifically prevents satellite-derived glacier change, GPR/ice-core photos without readings, and modelled PM₂.₅ from being mislabelled as project field data.
+
+## What is needed for full raw-data ingestion
+
+For a direct portal import, the portal must expose a CSV/GeoJSON/shapefile/GeoPackage, WMS/WFS/ArcGIS FeatureServer, COG/GeoTIFF, STAC or API response with:
+1. stable source IDs and schema/field definitions;
+2. coordinates/geometry and CRS;
+3. acquisition/measurement UTC time (not only article publication date);
+4. units, nodata and quality flags;
+5. sensor/instrument, processing version, calibration and uncertainty;
+6. source lineage and reuse/licensing terms.
+
+For actual field observations, retain instrument exports and sample/field sheets with GNSS positions, timestamps, calibration, repeated readings, uncertainty and chain-of-custody where applicable.
+
+**Bottom line:** SUPARCO adds meaningful, dated Earth-observation evidence—particularly for Hispar/Hunza and glacier-hazard context. The public content reviewed does not provide the raw site-level field records required to close ANALOG-X's physical field-validation gate. Independent expert review, vehicle-specific rover testing and a mission-specific lunar illumination run are separate open gates.
