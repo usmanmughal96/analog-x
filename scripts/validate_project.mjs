@@ -233,6 +233,11 @@ assert(read("tests/test_lunar_psr_intersection.py").includes("test_detects_psr_i
 assert(read(".github/workflows/process-lunar-psr-vectors.yml").includes("python scripts/process_lunar_psr_vectors.py") && read(".github/workflows/process-lunar-psr-vectors.yml").includes("tests.test_lunar_psr_intersection"), "Lunar PSR vector processing and tests must be in the dedicated science workflow");
 assert(read("service-worker.js").includes("./data/moon/lola_psr_site_overlap.json"), "Offline cache must include the processed lunar PSR intersection result");
 assert(readinessHtml.includes("low-illumination proxy is not a formal PSR boundary"), "Dashboard must distinguish low-illumination screening from formal PSR geometry");
+const divinerReadinessHtml = read("mission-readiness.html");
+assert(divinerReadinessHtml.includes("divinerQaData.spatial_representativeness") && divinerReadinessHtml.includes("spatial_block_bootstrap_95pct_interval"), "Mission readiness must surface Diviner spatial representativeness intervals when the QA artifact provides them");
+assert(divinerReadinessHtml.includes("not uncertainty bounds for the thermal model"), "Mission readiness must distinguish spatial sampling intervals from thermal-model parameter uncertainty");
+assert(read("scripts/process_diviner_prp.py").includes("def spatial_block_bootstrap") && read("scripts/process_diviner_prp.py").includes("block_size_km: float = 5.0"), "Diviner source processor must provide deterministic occupied-block spatial bootstrap diagnostics");
+
 assert(!readinessHtml.includes("The product does not establish illumination"), "Dashboard must not hide the separately processed historical illumination evidence");
 assert(operationalDoc.includes("**LROC WAC, 100 m:** historical") && operationalDoc.includes("103.786 K"), "Operational readiness documentation must describe the historical lunar evidence and limits");
 assert((read("README.md").includes("Evidence snapshot — 28 November 2026") || read("README.md").includes("Evidence snapshot — 29 November 2026")) && read("README.md").includes("NASA LROC WAC"), "README must use a current evidence date and disclose historical WAC evidence");
