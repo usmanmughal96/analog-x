@@ -63,7 +63,10 @@
       "Washuk"
     ],
     "waterways_data_layers_downloaded": 0,
-    "waterways_probe_outcome": "Root-level tile path returned 404; app-prefixed layer paths returned HTML fallback responses, not vector-tile content."
+    "waterways_probe_outcome": "Root-level tile path returned 404; app-prefixed layer paths returned HTML fallback responses, not vector-tile content.",
+    "waterways_vector_tile_samples_retrieved": 6,
+    "waterways_complete_vector_layer_downloaded": false,
+    "waterways_raw_field_observations_imported": 0
   },
   "portals": [
     {
@@ -1064,6 +1067,170 @@
         "Top ten only, not a complete Sindh district table.",
         "Mapped portal rankings with no underlying field plot measurements or uncertainty."
       ]
+    },
+    {
+      "id": "geowaterways_indus_embankment_vector_tile_samples_2026_11_29",
+      "portal": "geo-waterways",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "api_template": "/vector-api/api/v1/waterways/tiles/embankments/{z}/{x}/{y}.pbf",
+      "retrieval_date": "2026-11-29",
+      "observation_type": "SUPARCO Geo-Waterways mapped vector-tile samples of flood-protection embankment lines",
+      "scope": "One world overview tile and two z8/z9 Indus-basin tiles; these are map-tile samples, not a complete national feature collection.",
+      "summaries": {
+        "world_overview": {
+          "feature_count": 248,
+          "geometry_types": {
+            "LineString": 214,
+            "MultiLineString": 34
+          },
+          "geometry_coordinate_count": 589,
+          "unique_named_assets": 198,
+          "sample_names": [
+            "1st Mile Loop Bund. Mile 0/0 to 2/6",
+            "2nd Defence Bund. RD 0+000 - 11+700",
+            "35A- Ferozepur Flood Protection Bund at 40000/L of\nFerozepur",
+            "Abad Manguli Bund Mile 0/0 to 2/0",
+            "Abad Manguli extension Bund Mile 0/0 to 1/5",
+            "Abji Loop Bund Mile 0/0 to 7/4 Second Defence Line",
+            "Agani Loop Bund Mile 6/1 to 6/3",
+            "Ahmadpur Flood Bund along Ahmadpur Branch\nRD: 85+000 - 100+210",
+            "Ahmadpur Flood Bund along Uch Disty RD:\n145+000 - 167+000",
+            "Ahmadpur Flood Bund starts from Labana Chowk\nand connects at RD. 30 of 1R/AP branch RD:\n0+000 - 23+000",
+            "Akbar Flood Bund (1st Line of Defence), Multan",
+            "Baharo Bund Mile 31/1 to 36/0 First Defence Line"
+          ]
+        },
+        "indus_z8": {
+          "feature_count": 161,
+          "geometry_types": {
+            "LineString": 147,
+            "MultiLineString": 14
+          },
+          "geometry_coordinate_count": 929,
+          "unique_named_assets": 98,
+          "sample_names": [
+            "Abad Link Bund Mile 0/0 to 1/5",
+            "Abad Manguli Bund Mile 0/0 to 2/0",
+            "Abad Manguli extension Bund Mile 0/0 to 1/5",
+            "Abad Ring Bund Mile 0/0 to 0/5",
+            "Abad Ring Bund Mile 0/5 to 2/6",
+            "Adur Takio Loop Bund Mile 0/0 to 4/0 Second\nDefence Line",
+            "Agani Abad Loop Bund Mile 0/0 to 8/2",
+            "Agani Akil Loop Bund Mile 0/0 to 2/7",
+            "Agani Loop Bund Mile 6/1 to 6/3",
+            "Agra Link Bund Mile 0/0 to 0/3 First Defence Line",
+            "Akil Link Bund Mile 0/0 to 2/0",
+            "Akil Loop Bund Mile 0/0 to 0/7",
+            "Arain Loop Bund Mile 0/0 to 2/5 Second Defence\nLine",
+            "B.K Loop Bund Mile 1/1 to 2/6",
+            "B.K.Loop Bund Mile 0/0 to 1/1",
+            "Bagrji Loop Bund Mile 0/0 to 2/4"
+          ]
+        },
+        "indus_z9": {
+          "feature_count": 87,
+          "geometry_types": {
+            "LineString": 79,
+            "MultiLineString": 8
+          },
+          "geometry_coordinate_count": 642,
+          "unique_named_assets": 57,
+          "sample_names": [
+            "Abad Link Bund Mile 0/0 to 1/5",
+            "Abad Manguli Bund Mile 0/0 to 2/0",
+            "Abad Manguli extension Bund Mile 0/0 to 1/5",
+            "Abad Ring Bund Mile 0/0 to 0/5",
+            "Abad Ring Bund Mile 0/5 to 2/6",
+            "Agani Abad Loop Bund Mile 0/0 to 8/2",
+            "Agani Akil Loop Bund Mile 0/0 to 2/7",
+            "Agani Loop Bund Mile 6/1 to 6/3",
+            "Agra Link Bund Mile 0/0 to 0/3 First Defence Line",
+            "Akil Link Bund Mile 0/0 to 2/0",
+            "Akil Loop Bund Mile 0/0 to 0/7",
+            "Baharo Bund Mile 31/1 to 36/0 First Defence Line",
+            "Baharo Link Bund Mile 0/0 to 0/3 Second Defence\nLine",
+            "Bakhri Loop Bund Mile 0/0 to 2/5 (Acting as Front\nLine Bund)",
+            "Balreji Loop Bund Mile 0/0 to 1/1",
+            "Bhatti Pir Qasim Bund 22/0 to 28/2 Second Defence\nLine"
+          ]
+        }
+      },
+      "artifacts": [
+        "data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf",
+        "data/suparco/api_responses/waterways_embankments_indus_z8.pbf",
+        "data/suparco/api_responses/waterways_embankments_indus_z9.pbf"
+      ],
+      "limitations": [
+        "These are public Mapbox Vector Tile responses decoded from a small number of tiles, not a complete national vector download.",
+        "Feature names and geometries describe mapped embankments/flood-protection works. The tile metadata does not provide survey date, construction/current-condition status, asset verification date, positional accuracy, completeness or field inspection logs.",
+        "Presence of a named bund in a map layer is not proof that it remains intact, maintained or operational.",
+        "Tile coordinates only define the returned map tile; do not infer missing areas or hazard-free locations from zero-feature tiles.",
+        "These are mapped infrastructure features, not direct field observations of river stage, flow, flood depth, bank retreat or rover/planetary terrain."
+      ]
+    },
+    {
+      "id": "geowaterways_larkana_exposed_settlement_vector_tile_samples_2026_11_29",
+      "portal": "geo-waterways",
+      "source_url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "api_template": "/vector-api/api/v1/waterways/tiles/exposed_settlement/{z}/{x}/{y}.pbf",
+      "retrieval_date": "2026-11-29",
+      "observation_type": "SUPARCO Geo-Waterways mapped exposed-settlement polygon vector-tile samples",
+      "scope": "Larkana/upper-Sindh tile window, z8 and z9 only; not a full district dataset.",
+      "summaries": {
+        "z8": {
+          "feature_count": 5,
+          "geometry_types": {
+            "MultiPolygon": 5
+          },
+          "geometry_coordinate_count": 3857,
+          "district_labels": [
+            "Larkana",
+            "Khairpur",
+            "Shikarpur",
+            "Sukkur",
+            "Naushahro Feroze"
+          ],
+          "properties": [
+            "area_sqkm",
+            "district",
+            "fid",
+            "geom_3857",
+            "id",
+            "province"
+          ]
+        },
+        "z9": {
+          "feature_count": 3,
+          "geometry_types": {
+            "MultiPolygon": 3
+          },
+          "geometry_coordinate_count": 4272,
+          "district_labels": [
+            "Larkana",
+            "Khairpur",
+            "Sukkur"
+          ],
+          "properties": [
+            "area_sqkm",
+            "district",
+            "fid",
+            "geom_3857",
+            "id",
+            "province"
+          ]
+        }
+      },
+      "artifacts": [
+        "data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf",
+        "data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf"
+      ],
+      "attribute_quality_note": "The vector tile attribute `area_sqkm` has values in the millions for district-scale features, which are implausible as square kilometres. Preserve the raw attribute only in the source PBF; its unit, scale or meaning is unresolved. Do not use it as an area measurement or in calculations.",
+      "limitations": [
+        "The source-layer name `exposed_settlement` and district/province attributes are reproduced from the tile. The method used to define exposure, hazard scenario, reference date, population/asset meaning and validation accuracy were not available in the returned tile attributes.",
+        "Area field semantics/scale are unresolved; no settlement-area figures are reported from it.",
+        "These are derived mapped polygons, not surveyed dwellings, household observations or independent ground-truth exposure points.",
+        "Only two z8/z9 tile samples were retrieved; they do not establish complete district coverage or risk outside the mapped tile."
+      ]
     }
   ],
   "field_activity_documentation": {
@@ -1694,6 +1861,102 @@
         }
       }
     },
-    "waterways_status": "portal interface and client-side tile template discovered; no usable vector tile or GeoTIFF acquired"
+    "waterways_status": "portal interface and client-side tile template discovered; no usable vector tile or GeoTIFF acquired",
+    "waterways": {
+      "status": "partially_processed_public_vector_tile_samples",
+      "runtime_base": "same-origin /vector-api",
+      "route_template": "/vector-api/api/v1/waterways/tiles/{layer}/{z}/{x}/{y}.pbf",
+      "embankments": {
+        "status": "retrieved_and_decoded",
+        "layers": {
+          "world_overview": {
+            "features": 248,
+            "unique_names": 198,
+            "geometry_types": {
+              "LineString": 214,
+              "MultiLineString": 34
+            },
+            "artifact": "data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf"
+          },
+          "indus_z8": {
+            "features": 161,
+            "unique_names": 98,
+            "geometry_types": {
+              "LineString": 147,
+              "MultiLineString": 14
+            },
+            "artifact": "data/suparco/api_responses/waterways_embankments_indus_z8.pbf"
+          },
+          "indus_z9": {
+            "features": 87,
+            "unique_names": 57,
+            "geometry_types": {
+              "LineString": 79,
+              "MultiLineString": 8
+            },
+            "artifact": "data/suparco/api_responses/waterways_embankments_indus_z9.pbf"
+          }
+        }
+      },
+      "exposed_settlements": {
+        "status": "retrieved_and_decoded",
+        "larkana_z8": {
+          "features": 5,
+          "districts": [
+            "Larkana",
+            "Khairpur",
+            "Shikarpur",
+            "Sukkur",
+            "Naushahro Feroze"
+          ],
+          "artifact": "data/suparco/api_responses/waterways_exposed_settlement_larkana_z8.pbf"
+        },
+        "larkana_z9": {
+          "features": 3,
+          "districts": [
+            "Larkana",
+            "Khairpur",
+            "Sukkur"
+          ],
+          "artifact": "data/suparco/api_responses/waterways_exposed_settlement_larkana_z9.pbf"
+        },
+        "area_attribute": "area_sqkm values appear implausibly large for the named unit; not used as areas."
+      },
+      "candidate_area_sample": {
+        "chagai_washuk_z7": {
+          "features": 0,
+          "interpretation": "No features in the sampled map tile only; not evidence of no flood/settlement hazard in the districts."
+        }
+      },
+      "flood_layers": {
+        "guddu_2025_z8": {
+          "status": "response_exceeds_5_mib_not_saved",
+          "http_status": 200,
+          "content_length": "5877802",
+          "note": "MVT response exceeded collector 5 MiB cap; not saved/decoded."
+        },
+        "swat_2022_z8": {
+          "status": "response_exceeds_5_mib_not_saved",
+          "http_status": 200,
+          "content_length": "5866147",
+          "note": "MVT response exceeded collector 5 MiB cap; not saved/decoded."
+        },
+        "swat_2022_z10": {
+          "status": "retrieved_vector_tile_sample",
+          "features": 0,
+          "note": "Empty sampled tile only."
+        }
+      },
+      "raw_field_observations_imported": 0,
+      "limitations": [
+        "Map tiles are derived spatial products. No hydrometric gauge/stage/flow time series, flood-depth measurements, DGPS bank transects or recent field asset-inspection logs were returned by the portals.",
+        "Map feature metadata does not specify survey date, method, positional accuracy, map completeness or independent validation.",
+        "The `area_sqkm` property in exposed_settlement features has implausibly large values; unit and scale are unresolved and the field is excluded from analysis.",
+        "Flood MVT requests for Guddu/Swat exceed the collector's 5 MiB cap; no flood polygon features have been decoded or imported.",
+        "Empty tile responses only mean no feature intersects that particular sampled tile at the requested zoom; they must not be interpreted as no hazard.",
+        "The guessed Lahore 1985–2015 GeoTIFF path returns 404; no georeferenced raster was retrieved from that path.",
+        "These products are not ANALOG-X geological ground truth, rover validation or physical field experiments."
+      ]
+    }
   }
 }
