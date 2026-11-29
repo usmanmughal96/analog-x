@@ -174,7 +174,7 @@ def _relative_geometry_coordinates(geometry, center_x: float, center_y: float):
 
 
 def analyze_psr_features(
-    features: list[tuple[dict[str, Any], Any]],
+    features,
     aoi,
     site_center: tuple[float, float],
     inverse_transformer: Transformer,
@@ -283,13 +283,13 @@ def analyze_psr_features(
             "nonempty_source_id_count": len(nonempty_source_ids),
             "duplicate_source_id_count": duplicate_source_ids,
             "source_id_completeness_pct": round(
-                len(nonempty_source_ids) / len(features) * 100.0, 4
+                len(nonempty_source_ids) / feature_count * 100.0, 4
             ) if feature_count else None,
             "note": "Source DBF area_km2 is retained separately; computed geometry area is measured in the delivered projected map plane.",
         },
         "invalid_or_empty_geometry_count": invalid_count,
         "geometry_repair_count": repaired_count,
-        "geometry_repair_fraction_pct": round(repaired_count / len(features) * 100.0, 4) if features else None,
+        "geometry_repair_fraction_pct": round(repaired_count / feature_count * 100.0, 4) if feature_count else None,
         "intersecting_polygon_count_within_source": intersecting_count,
         "positive_area_overlap_count_within_source": positive_area_overlap_count,
         "overlap_area_total_projected_map_plane_km2": round(overlap_area_total_km2, 6),
