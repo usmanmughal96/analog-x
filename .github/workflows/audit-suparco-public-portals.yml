@@ -6,12 +6,12 @@ on:
       - ".github/workflows/audit-suparco-public-portals.yml"
       - "scripts/audit_suparco_portals.py"
   schedule:
-    - cron: "30 2 * * 1"
+    - cron: "37 20 * * *" # 01:37 Asia/Karachi daily
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: analogx-suparco-portal-audit-v3
+  group: analogx-repository-data-publish
   queue: max
   cancel-in-progress: false
 jobs:
