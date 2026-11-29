@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T17:26:54Z",
+  "generated_at_utc": "2026-11-29T17:50:14Z",
   "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
   "pages": [
     {
@@ -14,6 +14,43 @@
       "error": null,
       "same_host_script_count": 8,
       "candidate_count": 0,
+      "same_host_script_urls": [
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/leaflet.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/chart.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/jspdf.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/html2canvas.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/chart.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/chartjs-adapter-date-fns.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/bootstrap.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/js/map.js"
+      ],
+      "client_route_contexts": [
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/emis/libs/leaflet.js",
+          "route": "GetFeature",
+          "context": ".getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
+          "route": "/api/geoserver.php",
+          "context": "er(atmosphericLayer) : map.removeLayer(atmosphericLayer);\r\n  });\r\n\r\n  renderAtmosphericLayer();\r\n\r\n  function createWMSLayer(layerName) {\r\n    return L.tileLayer.wms(\r\n      '/emis/api/geoserver.php', // relative to web root\r\n      {\r\n        layers: layerName,\r\n        format: 'image/png',\r\n        transparent: true,\r\n        version: '1.3.0',\r\n        tiled: true,\r\n        crossOrigin: true\r\n      }\r\n    );\r\n  }\r\n\r\n  // tools End\r\n\r"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
+          "route": "/api/geoserver.php",
+          "context": "l.addTo(map);\r\n\r\n  const legendDiv = document.querySelector('.map-legend');\r\n\r\n  function getLegendUrl(layerName) {\r\n    // â Use backticks for template string\r\n    return `/emis/api/geoserver.php?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=${encodeURIComponent(layerName)}`;\r\n  }\r\n\r\n  function updateLegend(layer) {\r\n    try {\r\n      // â Validate legend container\r\n      if (!legendDiv) {\r\n        throw new Error("
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
+          "route": "GetFeature",
+          "context": "nt('style');\r\n  // style.appendChild(document.createTextNode(css));\r\n  // document.head.appendChild(style);\r\n\r\n  //Layer's pixel info start\r\n  // ================= PIXEL INFO (WMS GetFeatureInfo) =================\r\n\r\n  map.on('click', function (e) {\r\n    baselayerpanel.style.display = 'none';\r\n    const activeLayer = overlayStack[overlayStack.length - 1];\r\n    if (!activeLayer || !activeLayer.wmsParams) return;\r\n\r\n    const la"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
+          "route": "GetFeature",
+          "context": "point = map.latLngToContainerPoint(e.latlng);\r\n    const size = map.getSize();\r\n    const bounds = map.getBounds();\r\n\r\n    const params = {\r\n      service: 'WMS',\r\n      request: 'GetFeatureInfo',\r\n      version: '1.1.1',\r\n      layers: layerName,\r\n      query_layers: layerName,\r\n      bbox: [\r\n        bounds.getWest(),\r\n        bounds.getSouth(),\r\n        bounds.getEast(),\r\n        bounds.getNorth()\r\n      ].join(','),\r\n     "
+        }
+      ],
       "outbound_link_count": 1
     },
     {
@@ -27,6 +64,76 @@
       "error": null,
       "same_host_script_count": 1,
       "candidate_count": 0,
+      "same_host_script_urls": [
+        "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js"
+      ],
+      "client_route_contexts": [
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "/api/raster/",
+          "context": "e])Be(e,pe[e]);else{const t=l[e];if(!t)return;const n=\"forest-cover-\".concat(e),i=\"source-forest-cover-\".concat(e);if(e.toString().includes(\"raster-biomass\")){const e=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(i)||r.current.addSource(i,{type:\"raster\",tiles:[e],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||r.current.addLayer({id:n,type:\"raster\",source:i,paint:{\"raster-opacity\":t"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "/api/raster/",
+          "context": "t.removeLayer(n),r.current.getSource(m)&&r.current.removeSource(m),he===e&&de(null)}catch(g){console.error(\"Error removing raster layer: \".concat(g))}else try{const i=\"\".concat(o,\"/api/raster/\").concat(t.name,\"/{z}/{x}/{y}.png\");r.current.getSource(m)||r.current.addSource(m,{type:\"raster\",tiles:[i],tileSize:256,minzoom:0,maxzoom:14}),r.current.getLayer(n)||(r.current.addLayer({id:n,type:\"raster\",source:m,paint:{\"raster-opacity\":"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "/api/tiles/",
+          "context": "try{let s=null;if(u&&\"national\"!==u){const e=[[\"==\",[\"get\",\"province\"],K(u)]];h&&\"all\"!==h&&e.push([\"==\",[\"get\",\"district\"],h]),s=1===e.length?e[0]:[\"all\",...e]}let l=\"\".concat(o,\"/api/tiles/\").concat(t.name,\"/{z}/{x}/{y}.pbf\");if(e.toString().includes(\"fire\")&&pe[e]&&(l+=\"?daynight=\".concat(pe[e])),r.current.getSource(m)||r.current.addSource(m,{type:\"vector\",tiles:[l],minzoom:0,maxzoom:14}),!r.current.getLayer(n)){let o;const "
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "/api/tiles/",
+          "context": "u=\"forest-cover-\".concat(e),h=\"source-forest-cover-\".concat(e);r.current.getLayer(u)&&r.current.removeLayer(u),r.current.getSource(h)&&r.current.removeSource(h);let d=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");d+=\"?daynight=\".concat(t,\"&t=\").concat(Date.now()),r.current.addSource(h,{type:\"vector\",tiles:[d],minzoom:0,maxzoom:14});const p=b[e],f=[\"step\",[\"to-number\",[\"get\",p.column]],p.colors[0]];for(let e=1;e<p"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "/api/tiles/",
+          "context": "y{let e=null;if(l&&\"national\"!==l){const t=[[\"==\",[\"get\",\"province\"],K(l)]];u&&\"all\"!==u&&t.push([\"==\",[\"get\",\"district\"],u]),e=1===t.length?t[0]:[\"all\",...t]}const t=\"\".concat(o,\"/api/tiles/\").concat(n.name,\"/{z}/{x}/{y}.pbf\");if(r.current.getSource(d)||r.current.addSource(d,{type:\"vector\",tiles:[t],minzoom:0,maxzoom:14}),!r.current.getLayer(s)){const t={id:s,type:\"fill\",source:d,\"source-layer\":n.name,paint:{\"fill-color\":n.col"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "st n=e.name,r=e.getValue(t);null!==r&&(i[n]=r)}t++,yield{id:n,geometry:r,properties:i}}}get numFeatures(){return this.geometryVector.numGeometries}get extent(){return this._extent}getFeatures(){const e=[],t=this.geometryVector.getGeometries();for(let n=0;n<this.numFeatures;n++){let r;this.idVector&&(r=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(n)):this.idVector.getValue(n));const i={coordina"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "e of t)r.push(new n(e.x,e.y));e.push(r)}return e}}class Pp{constructor(e){this.features=[],this.featureTable=e,this.name=e.name,this.extent=e.extent,this.version=2,this.features=e.getFeatures(),this.length=this.features.length}feature(e){return new Sp(this.features[e],this.extent)}}class Ep{constructor(e){this.layers={};const t=function(e,t){let n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];const r=new Qh(0),i=["
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "(e,t){const n=e.tileID,r=t.tileID;return n.overscaledZ-r.overscaledZ||n.canonical.y-r.canonical.y||n.wrap-r.wrap||n.canonical.x-r.canonical.x}function Z(e,t){const n=e.feature,r=t.getFeatureState(n.layer[\"source-layer\"],n.id);n.source=n.layer.source,n.layer[\"source-layer\"]&&(n.sourceLayer=n.layer[\"source-layer\"]),n.state=r}function W(e,n,r){return t._(this,void 0,void 0,function*(){let i=e;if(e.url?i=(yield t.j(n.transformRequ"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "terFadeDuration(e){this._rasterFadeDuration=e}setFeatureState(e,n,r){this._state.updateState(e=e||t.aa,n,r)}removeFeatureState(e,n,r){this._state.removeFeatureState(e=e||t.aa,n,r)}getFeatureState(e,n){return this._state.getState(e=e||t.aa,n)}setDependencies(e,t,n){const r=this._inViewTiles.getTileById(e);r&&r.setDependencies(t,n)}reloadTilesForDependencies(e,t){for(const n of this._inViewTiles.getAllIds())this._inViewTiles.get"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "ired to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatu"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "urceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "urn this.style.getSky()}setFeatureState(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._contai"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geoforestry/static/js/main.dadef60c.js",
+          "route": "GetFeature",
+          "context": "te(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._container.clientWidth||400,t=this._containe"
+        }
+      ],
       "outbound_link_count": 0
     },
     {
@@ -40,6 +147,8 @@
       "error": null,
       "same_host_script_count": 0,
       "candidate_count": 0,
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
       "outbound_link_count": 1
     },
     {
@@ -53,6 +162,81 @@
       "error": null,
       "same_host_script_count": 1,
       "candidate_count": 0,
+      "same_host_script_urls": [
+        "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js"
+      ],
+      "client_route_contexts": [
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "/api/v1/waterways/tiles/",
+          "context": "(Vn).forEach(e=>{let[t,r]=e;if(r){const e=\"builtup-source-\".concat(t),r=\"builtup-layer-\".concat(t);n.current.getSource(e)||n.current.addSource(e,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[t]||{};n.current.getLayer(r)||(\"fill\"===i.type?(n.current.addLayer({id:r,type:\"fill\",source:e,\"source-layer\":t,paint:{\"fill-color\":i.color||\"#ef4444\",\"fill-opacity\":(Gn[t]||8"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "/api/v1/waterways/tiles/",
+          "context": ".forEach(e=>{let[t,r]=e;if(r){const e=\"auxiliary-source-\".concat(t),r=\"auxiliary-layer-\".concat(t);n.current.getSource(e)||n.current.addSource(e,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[t]||{};n.current.getLayer(r)||(\"line\"===i.type?n.current.addLayer({id:r,type:\"line\",source:e,\"source-layer\":t,paint:{\"line-color\":i.color||\"#888\",\"line-width\":i.width||2,\"lin"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "/api/v1/waterways/tiles/",
+          "context": "let[t,r]=e;if(r){const e=\"flood_\".concat(t),r=\"flood-source-\".concat(t),i=\"flood-layer-\".concat(t);n.current.getSource(r)||n.current.addSource(r,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const a=b[e]||{};n.current.getLayer(i)||n.current.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":e,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[t]||45)/100*(a.opacity|"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "/api/v1/waterways/tiles/",
+          "context": "uiltup-source-\".concat(e),r=\"builtup-layer-\".concat(e),i=!Vn[e];if(Un(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[e]||{};n.current.getLayer(r)||(\"fill\"===i.type?(n.current.addLayer({id:r,type:\"fill\",source:t,\"source-layer\":e,paint:{\"fill-color\":i.color||\"#ef4444\",\"fill-opacity\":(Gn[e]||8"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "/api/v1/waterways/tiles/",
+          "context": "r=\"flood-source-\".concat(e),i=\"flood-layer-\".concat(e),a=!Hn[e];if(Xn(t=>s(s({},t),{},{[e]:a})),a){n.current.getSource(r)||n.current.addSource(r,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(t,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const a=b[t]||{};n.current.getLayer(i)||n.current.addLayer({id:i,type:\"fill\",source:r,\"source-layer\":t,paint:{\"fill-color\":a.color||\"#60a5fa\",\"fill-opacity\":(Yn[e]||45)/100*(a.opacity|"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "/api/v1/waterways/tiles/",
+          "context": "iary-source-\".concat(e),r=\"auxiliary-layer-\".concat(e),i=!Jn[e];if(er(t=>s(s({},t),{},{[e]:i})),i){n.current.getSource(t)||n.current.addSource(t,{type:\"vector\",tiles:[\"\".concat(V,\"/api/v1/waterways/tiles/\").concat(e,\"/{z}/{x}/{y}.pbf\")],minzoom:0,maxzoom:14});const i=b[e]||{};n.current.getLayer(r)||(\"line\"===i.type?n.current.addLayer({id:r,type:\"line\",source:t,\"source-layer\":e,paint:{\"line-color\":i.color||\"#888\",\"line-width\":i.width||2,\"lin"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "st n=e.name,r=e.getValue(t);null!==r&&(i[n]=r)}t++,yield{id:n,geometry:r,properties:i}}}get numFeatures(){return this.geometryVector.numGeometries}get extent(){return this._extent}getFeatures(){const e=[],t=this.geometryVector.getGeometries();for(let n=0;n<this.numFeatures;n++){let r;this.idVector&&(r=this.containsMaxSaveIntegerValues(this.idVector)?Number(this.idVector.getValue(n)):this.idVector.getValue(n));const i={coordina"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "e of t)r.push(new n(e.x,e.y));e.push(r)}return e}}class Pp{constructor(e){this.features=[],this.featureTable=e,this.name=e.name,this.extent=e.extent,this.version=2,this.features=e.getFeatures(),this.length=this.features.length}feature(e){return new Tp(this.features[e],this.extent)}}class Ep{constructor(e){this.layers={};const t=function(e,t){let n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];const r=new $h(0),i=["
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "(e,t){const n=e.tileID,r=t.tileID;return n.overscaledZ-r.overscaledZ||n.canonical.y-r.canonical.y||n.wrap-r.wrap||n.canonical.x-r.canonical.x}function Z(e,t){const n=e.feature,r=t.getFeatureState(n.layer[\"source-layer\"],n.id);n.source=n.layer.source,n.layer[\"source-layer\"]&&(n.sourceLayer=n.layer[\"source-layer\"]),n.state=r}function W(e,n,r){return t._(this,void 0,void 0,function*(){let i=e;if(e.url?i=(yield t.j(n.transformRequ"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "terFadeDuration(e){this._rasterFadeDuration=e}setFeatureState(e,n,r){this._state.updateState(e=e||t.aa,n,r)}removeFeatureState(e,n,r){this._state.removeFeatureState(e=e||t.aa,n,r)}getFeatureState(e,n){return this._state.getState(e=e||t.aa,n)}setDependencies(e,t,n){const r=this._inViewTiles.getTileById(e);r&&r.setDependencies(t,n)}reloadTilesForDependencies(e,t){for(const n of this._inViewTiles.getAllIds())this._inViewTiles.get"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "ired to remove its specific state property.\"))):i.removeFeatureState(o,e.id,n):this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")))}getFeatureState(e){this._checkLoaded();const n=e.source,r=e.sourceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatu"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "urceLayer,i=this.tileManagers[n];if(void 0!==i)return\"vector\"!==i.getSource().type||r?(void 0===e.id&&this.fire(new t.k(new Error(\"The feature id parameter must be provided.\"))),i.getFeatureState(r,e.id)):void this.fire(new t.k(new Error(\"The sourceLayer parameter must be provided for vector source types.\")));this.fire(new t.k(new Error(\"The source '\".concat(n,\"' does not exist in the map's style.\"))))}getTransition(){return t"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "urn this.style.getSky()}setFeatureState(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._contai"
+        },
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/geo-waterways/static/js/main.d26ee0e0.js",
+          "route": "GetFeature",
+          "context": "te(e,t){return this.style.setFeatureState(e,t),this._update()}removeFeatureState(e,t){return this.style.removeFeatureState(e,t),this._update()}getFeatureState(e){return this.style.getFeatureState(e)}getContainer(){return this._container}getCanvasContainer(){return this._canvasContainer}getCanvas(){return this._canvas}_containerDimensions(){let e=0,t=0;return this._container&&(e=this._container.clientWidth||400,t=this._containe"
+        }
+      ],
       "outbound_link_count": 0
     },
     {
@@ -66,6 +250,23 @@
       "error": null,
       "same_host_script_count": 12,
       "candidate_count": 0,
+      "same_host_script_urls": [
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chart.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/jspdf.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/html2canvas.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chart.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chartjs-adapter-date-fns.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/bootstrap.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/georaster-1.6.0.min.js"
+      ],
+      "client_route_contexts": [
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
+          "route": "GetFeature",
+          "context": ".getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function"
+        }
+      ],
       "outbound_link_count": 1
     },
     {
@@ -75,11 +276,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/environment/",
       "content_type": "text/html",
-      "title": "Environment - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "outbound_link_count": 59
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
+      "outbound_link_count": 0
     },
     {
       "id": "forestry",
@@ -88,11 +291,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/forestry/",
       "content_type": "text/html",
-      "title": "Forestry - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "outbound_link_count": 59
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
+      "outbound_link_count": 0
     },
     {
       "id": "glaciers",
@@ -101,11 +306,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/glaciers/",
       "content_type": "text/html",
-      "title": "Glaciers - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "outbound_link_count": 55
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
+      "outbound_link_count": 0
     },
     {
       "id": "waterways",
@@ -114,11 +321,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/waterways/",
       "content_type": "text/html",
-      "title": "Waterways - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "outbound_link_count": 55
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
+      "outbound_link_count": 0
     },
     {
       "id": "coastal_dynamics",
@@ -127,11 +336,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/coastal-dynamics/",
       "content_type": "text/html",
-      "title": "Coastal Dynamics - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 39,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "outbound_link_count": 72
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
+      "outbound_link_count": 0
     },
     {
       "id": "latest_updates",
@@ -140,11 +351,13 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/latest-updates/",
       "content_type": "text/html",
-      "title": "Latest Updates - Space 4 Climate",
+      "title": "One moment, please...Loader",
       "error": null,
-      "same_host_script_count": 40,
+      "same_host_script_count": 0,
       "candidate_count": 0,
-      "outbound_link_count": 70
+      "same_host_script_urls": [],
+      "client_route_contexts": [],
+      "outbound_link_count": 0
     }
   ],
   "candidate_data_endpoints": [
@@ -153,16 +366,14 @@
       "found_on": [
         "legacy_emis"
       ],
-      "kind": "same_host_script",
-      "redaction_note": "Embedded API-key-like path segment masked before repository publication."
+      "kind": "same_host_script"
     },
     {
       "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/[REDACTED]/VIIRS_SNPP_NRT/60.87,23.55,77.84,37.09/5",
       "found_on": [
         "legacy_emis"
       ],
-      "kind": "same_host_script",
-      "redaction_note": "Embedded API-key-like path segment masked before repository publication."
+      "kind": "same_host_script"
     },
     {
       "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
@@ -178,18 +389,6 @@
       "found_on": [
         "legacy_geoforestry",
         "legacy_geo_waterways"
-      ],
-      "kind": "same_host_script"
-    },
-    {
-      "url": "https://player.vimeo.com/api/player.js",
-      "found_on": [
-        "environment",
-        "forestry",
-        "glaciers",
-        "waterways",
-        "coastal_dynamics",
-        "latest_updates"
       ],
       "kind": "same_host_script"
     },
@@ -305,21 +504,9 @@
         "legacy_geoforestry"
       ],
       "kind": "same_host_script"
-    },
-    {
-      "url": "https://space4climate.gov.pk/wp-json/",
-      "found_on": [
-        "environment",
-        "forestry",
-        "glaciers",
-        "waterways",
-        "coastal_dynamics",
-        "latest_updates"
-      ],
-      "kind": "inline_script"
     }
   ],
-  "candidate_count": 21,
+  "candidate_count": 19,
   "reuse_license_verified": false,
   "bulk_data_downloaded": false,
   "ingestion_policy": "Do not ingest candidates until endpoint ownership, public access, schema, coordinate reference system, timestamps, QA, licensing and data-volume constraints are reviewed."
