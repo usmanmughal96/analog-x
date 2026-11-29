@@ -65,10 +65,10 @@ class SuparcoPublicApiTests(unittest.TestCase):
                 "extent": 4096,
                 "version": 2,
                 "features": [
-                    {"geometry": {"type": "Polygon", "coordinates": []},
-                     "properties": {"district": "Chagai", "fc_2025": 123.4}},
-                    {"geometry": {"type": "MultiPolygon", "coordinates": []},
-                     "properties": {"district": "Washuk", "fc_2025": 56.7}},
+                    {"geometry": {"type": "Polygon", "coordinates": [[[1, 2], [3, 4], [5, 6]]]},
+                     "properties": {"district": "Chagai", "fc_2025": 123.4, "geom_3857": "A" * 5000}},
+                    {"geometry": {"type": "MultiPolygon", "coordinates": [[[[7, 8], [9, 10]]]]},
+                     "properties": {"district": "Washuk", "fc_2025": 56.7, "name": "Washuk Forest"}},
                 ]
             }
         }
@@ -78,8 +78,13 @@ class SuparcoPublicApiTests(unittest.TestCase):
         layer = result["layers"]["forest_cover_choropleth_2025"]
         self.assertEqual(layer["extent"], 4096)
         self.assertEqual(layer["geometry_types"], {"Polygon": 1, "MultiPolygon": 1})
-        self.assertEqual(layer["property_names"], ["district", "fc_2025"])
+        self.assertEqual(layer["property_names"], ["district", "fc_2025", "geom_3857", "name"])
         self.assertEqual(len(layer["sample_properties"]), 2)
+        self.assertEqual(layer["geometry_coordinate_count"], 5)
+        self.assertEqual(layer["unique_name_count"], 1)
+        self.assertEqual(layer["name_examples"], ["Washuk Forest"])
+        self.assertNotIn("geom_3857", layer["sample_properties"][0])
+        self.assertNotIn("A" * 100, str(layer["sample_properties"]))
 
     def test_wms_capabilities_summary(self):
         xml = b'<WMS_Capabilities><Capability><Layer><Name>test:layer</Name><Title>Example Layer</Title></Layer></Capability></WMS_Capabilities>'
