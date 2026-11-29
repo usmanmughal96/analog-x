@@ -24,11 +24,11 @@
 
 The global rank release gate currently verifies dataset schema, complete enumerated land-tile processing, core-only ordering, sequential ranks and unique candidate IDs. That is a data-integrity release gate, not a scientific accuracy test.
 
-The new rank-family sensitivity test blends the core and secondary rank percentiles at 0.1 weight increments from 0:100 to 100:0 and measures top-25 membership against the core-only shortlist. On the current run:
+The rank-family sensitivity test blends core and secondary rank percentiles at 0.1 weight increments from 0:100 to 100:0 and measures top-25 membership against the core-only shortlist. The first implementation exposed an inverted percentile direction; that bug was corrected and the report regenerated. On the corrected run:
 
-- Moon: top-25 overlap ranges from 0 to 1 candidates, median 0; no core top-25 candidate remains in the top 25 at every tested blend.
-- Mars: top-25 overlap is 0 for every tested blend; no core top-25 candidate remains in the top 25 at every tested blend.
-- Median Spearman correlation of blended rankings against the core rank is approximately -0.7104 for Moon and -0.6970 for Mars across the tested weights.
+- Moon: top-25 overlap ranges from 1 to 25 candidates, median 7; one core top-25 candidate remains in the top 25 at every tested blend.
+- Mars: top-25 overlap ranges from 1 to 25 candidates, median 4; one core top-25 candidate remains in the top 25 at every tested blend.
+- Median Spearman correlation of blended rankings against the core rank is 0.7104 for Moon and 0.6970 for Mars; the minimum values across tested weights are 0.0291 and -0.0146 respectively.
 
 These results expose strong ranking sensitivity. Both input score families are derived from the same Copernicus GLO-90 source, and the sweep is performed on the retained 1,200-candidate shortlist. It is not independent-source validation, raw-feature perturbation across the global inventory, accuracy, AUC, calibrated probability or proof of analog quality.
 
