@@ -90,7 +90,8 @@ def build_packet(data: dict) -> dict:
         "blinding": {
             "project_assigned_transferability_classes_withheld": True,
             "project_candidate_scores_and_global_ranks_withheld": True,
-            "site names and source evidence are visible because the scientific question is site- and process-specific": True,
+            "site_details_visible": True,
+            "reason_site_details_are_visible": "The scientific question is site- and process-specific; the assigned class remains hidden.",
         },
         "review_scope": {
             "unit_of_review": "one named Earth environment × one experiment/process track",
