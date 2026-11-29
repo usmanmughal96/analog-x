@@ -217,6 +217,8 @@ jobs:
           python -m unittest tests.test_atfa_external_review_packet
           python -m unittest tests.test_diviner_qa_report
           python -m unittest tests.test_rover_mobility_gate
+          python -m unittest tests.test_nili_patera_hirise_dtm
+          python -m unittest tests.test_shackleton_mission_illumination
           python scripts/validate_evidence_inventory.py
           python - <<'PY'
           from html.parser import HTMLParser
