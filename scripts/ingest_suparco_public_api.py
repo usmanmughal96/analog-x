@@ -106,33 +106,24 @@ def summarize_vector_tile(decoded: dict) -> dict:
 
 
 def extract_waterways_client_config(js_text: str) -> dict:
-    """Extract only exact quoted, non-secret client URL/base literals from the public Waterways bundle."""
-
+    """Extract non-secret URL literals and base-URL hints from the public Waterways bundle."""
     assignments = []
-    quoted_base_patterns = (
-        r"""(?:const|let|var)\s+V\s*=\s*["']([^"']+)["']""",
-        r"""(?:^|[;,])V\s*=\s*["']([^"']+)["']""",
-        r"""\bV\s*=\s*["']([^"']+)["']""",
+    assignment_pattern = re.compile(
+        r"""(?:const|let|var)\s+V\s*=\s*["']([^"']+)["']"""
     )
-    for pattern in quoted_base_patterns:
-        for match in re.finditer(pattern, js_text):
-            value = re.sub(r"\s+", " ", match.group(1)).strip()
-            value = re.sub(
-                r"""(?i)((?:api[_-]?key|token|access[_-]?token)\s*[:=]\s*)[^\s,;]+""",
-                r"\1[REDACTED]",
-                value,
-            )
-            if value and value not in assignments:
-                assignments.append(value[:240])
-            if len(assignments) >= 12:
-                break
+    for match in assignment_pattern.finditer(js_text):
+        value = re.sub(r"\s+", " ", match.group(1)).strip()
+        value = re.sub(
+            r"""(?i)((?:api[_-]?key|token|access[_-]?token)\s*[:=]\s*)[^\s,;]+""",
+            r"\1[REDACTED]",
+            value,
+        )
+        if value and value not in assignments:
+            assignments.append(value[:240])
         if len(assignments) >= 12:
             break
-    urls = sorted(set(re.findall(
-        r"""https?://[A-Za-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~!def summarize_json(payload) -> dict:
-'()*+,;=:@%/-]*)?""",
-        js_text
-    )))
+    url_pattern = re.compile(r"""["'](https?://[^'"\s]+)["']""")
+    urls = sorted(set(url_pattern.findall(js_text)))
     safe_urls = []
     for url in urls:
         cleaned = safe_url(url)
