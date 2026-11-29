@@ -37,6 +37,9 @@ DATA_PATTERN = re.compile(
 URL_IN_JS = re.compile(r"""['"]((?:https?:)?//[^'"]+|/[^'"]+)['"]""")
 MAX_SCRIPTS_PER_PAGE = 8
 MAX_CANDIDATES = 150
+ROUTE_MARKERS = ("/api/raster/", "/api/tiles/", "/api/v1/waterways/tiles/",
+                 "/api/glaciers/basins", "/api/lakes/basins",
+                 "/api/geoserver.php", "FeatureServer", "GetFeature")
 
 
 def clean_url(value: str, base: str) -> str:
@@ -135,7 +138,9 @@ def main() -> None:
                     if urlsplit(absolute).netloc == urlsplit(response.url).netloc:
                         same_host_scripts.append(absolute)
                 page["same_host_script_count"] = len(same_host_scripts)
+                page["same_host_script_urls"] = same_host_scripts[:MAX_SCRIPTS_PER_PAGE]
                 page["candidate_count"] = sum(1 for x in discovered if is_candidate(x))
+                page["client_route_contexts"] = []
                 for js in same_host_scripts[:MAX_SCRIPTS_PER_PAGE]:
                     if fetched_scripts >= MAX_SCRIPTS_PER_PAGE * len(SOURCES):
                         break
@@ -149,6 +154,14 @@ def main() -> None:
                             if is_candidate(absolute):
                                 candidates.setdefault(absolute, {"url": absolute, "found_on": [], "kind": "same_host_script"})
                                 candidates[absolute]["found_on"].append(source_id)
+                        for route in ROUTE_MARKERS:
+                            for match in re.finditer(re.escape(route), js_response.text, re.I):
+                                start, end = max(0, match.start() - 180), min(len(js_response.text), match.end() + 240)
+                                page["client_route_contexts"].append({
+                                    "script": js,
+                                    "route": route,
+                                    "context": re.sub(r"\\s+", " ", js_response.text[start:end])[:480]
+                                })
                     except requests.RequestException:
                         continue
                 for block in parser.inline_scripts:
