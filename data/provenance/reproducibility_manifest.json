@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T19:08:50+00:00",
-  "repository_commit_before_manifest_commit": "994e257be54c77aaeae1e4e4d1ea5ceb1b8f79d7",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-11-29T19:11:06+00:00",
+  "repository_commit_before_manifest_commit": "02cf6071e08be413c8e39224b923038ac01f508e",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -689,8 +689,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 28244,
-      "sha256": "1940a6c3ac21904a9d4027c439ccbc8069da0a3d2e7b7f2c8e6e625ec391c6af",
+      "size_bytes": 29582,
+      "sha256": "027cd3d2114e723601ab9ed9d0582c04586f14f480209e6fc81ca9313134f79f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -701,8 +701,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 42529,
-      "sha256": "e202f32f4d90d78531aedbe44615abd14a3396c2b7b20d443cbc8f893ab7c7a7",
+      "size_bytes": 43479,
+      "sha256": "d2d7caa02f15ba544a62ab64a46071b830f08a8221c15789b6df76410f0f0135",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -725,8 +725,8 @@
     },
     {
       "path": "transferability.html",
-      "size_bytes": 35985,
-      "sha256": "28b74344d3afaa6a6472bfc0325b267c13e8e7ee5e3a973d3fe8258296decf7f",
+      "size_bytes": 36520,
+      "sha256": "dfcb2cfef48ec794da040bafc7814128fe1cf33e72273cae3c782c747619f3bb",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1056,7 +1056,7 @@
     {
       "path": "data/nasa/modis_browse_index.json",
       "size_bytes": 43836,
-      "sha256": "04880a58c4fd53e3e3167b1da9f8119d648405efcfad47c8b69780791162fa6f",
+      "sha256": "e98f6f51fc7f0af5f16c7b10cb945a0c81a9f4d0d07282e46808a84c6a3481e1",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1188,13 +1188,13 @@
     {
       "path": "data/planetary/archive_discovery.json",
       "size_bytes": 141589,
-      "sha256": "6d45b9d94e4a9c21ed07c8c4dee81b5aaa21e7fc31d003e878beee564be32318",
+      "sha256": "3f4fed3e1caf03bc667ddb0a0547fa8340147f42ff6b750d93c6ead71d18ffa2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 8140,
-      "sha256": "3b01fa26a97e9e011e95d74b5eabaa0cf3836639670a2d5fb7868999b2b7b034",
+      "sha256": "309a2df2c66eb6b328ec4386f5eb9a63773b6bb3f85a227dce3300789c211e2c",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1626,13 +1626,13 @@
     {
       "path": "data/transferability/transferability.json",
       "size_bytes": 388993,
-      "sha256": "48e4d001bdffcfd854f7a8c86a0732c170139a926e9e14f1ee2538a2d3ce98ff",
+      "sha256": "424e17ed2731e8b5d7e763648fc51e7a1831b7aaf7d37cedff97bd10215d2f29",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/atfa_external_review_packet.json",
       "size_bytes": 173246,
-      "sha256": "a22c6d5dd9816edf6859fc60567863f76c37a9b1c8d761db4d7ba43ad079ca8a",
+      "sha256": "8759ee01d64c7299b652fe820e5036abb51e69291d74e52690be0e9bbf4d9041",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2153,8 +2153,8 @@
     },
     {
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
-      "size_bytes": 22650,
-      "sha256": "089c96badb468ee8f04f0e592656800302c49b2aee638d0f98cde63b95b68559",
+      "size_bytes": 23500,
+      "sha256": "9dbede1e059605fc798b0d07813715e86a74fc25cc5cdfb4f435569a5a889aa4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2207,8 +2207,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 31856,
-      "sha256": "7cf26b627c5db9ff5ad401181c7a6127ae2934e5921ceb0220d44966fc6c94ac",
+      "size_bytes": 32552,
+      "sha256": "775d98e6862a4ae7f87714ea44bd328ce78c3704e213a7b91ce403a5fff59a74",
       "evidence_class_hint": "method_or_documentation"
     },
     {
