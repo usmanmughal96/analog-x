@@ -266,3 +266,8 @@ For a direct portal import, the portal must expose a CSV/GeoJSON/shapefile/GeoPa
 For actual field observations, retain instrument exports and sample/field sheets with GNSS positions, timestamps, calibration, repeated readings, uncertainty and chain-of-custody where applicable.
 
 **Bottom line:** SUPARCO adds meaningful, dated Earth-observation evidence—particularly for Hispar/Hunza and glacier-hazard context. The public content reviewed does not provide the raw site-level field records required to close ANALOG-X's physical field-validation gate. Independent expert review, vehicle-specific rover testing and a mission-specific lunar illumination run are separate open gates.
+
+
+## Interpreting the ANALOG-X field-observation count
+
+The value `0` in the ANALOG-X field ledger is project-specific: no auditable physical observations collected at the four ANALOG-X candidate sites have been imported into `data/field_validation/observations.json`. It is not a claim that Pakistan has no field research. The inventory separately documents five SUPARCO/APSCO activity types: ice-core collection, debris-cover field survey, Biafo GPR ice-depth work, in-situ Biafo glacier data collection and above-ground forest-carbon plot sampling. Publicly reviewed pages and reports corroborate those activities, but do not expose the raw, georeferenced, timestamped and calibrated measurements needed to append them to this project's ledger. Keep institutional fieldwork documentation, remote-sensing observations and ANALOG-X site measurements as separate evidence classes.
