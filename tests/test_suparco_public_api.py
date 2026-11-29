@@ -1,5 +1,5 @@
 import unittest
-from scripts.ingest_suparco_public_api import safe_url, summarize_json, parse_capabilities
+from scripts.ingest_suparco_public_api import safe_url, summarize_json, summarize_atmospheric_features, parse_capabilities
 
 
 class SuparcoPublicApiTests(unittest.TestCase):
@@ -23,6 +23,23 @@ class SuparcoPublicApiTests(unittest.TestCase):
     def test_sanitizes_query_and_embedded_firms_key(self):
         self.assertEqual(safe_url("https://example.test/api/x?token=secret#x"), "https://example.test/api/x")
         self.assertIn("[REDACTED]", safe_url("https://firms.modaps.eosdis.nasa.gov/api/area/csv/secret-key/VIIRS"))
+
+    def test_atmospheric_summary_tracks_date_city_nulls_and_provenance(self):
+        features = [
+            {"id": "a.1", "geometry": {"type": "Point", "coordinates": [74.34, 31.55]},
+             "properties": {"reading_date": "2018-01-18Z", "city": "Lahore", "pm25": 300.0}},
+            {"id": "a.2", "geometry": {"type": "Point", "coordinates": [67.0, 24.86]},
+             "properties": {"reading_date": "2018-02-18Z", "city": "Karachi", "pm25": None}},
+        ]
+        result = summarize_atmospheric_features(features)
+        self.assertEqual(result["feature_count"], 2)
+        self.assertEqual(result["date_min"], "2018-01-18Z")
+        self.assertEqual(result["date_max"], "2018-02-18Z")
+        self.assertEqual(result["unique_city_count"], 2)
+        self.assertEqual(result["null_counts"]["pm25"], 1)
+        self.assertEqual(result["coordinate_bounds_wgs84"]["west"], 67.0)
+        self.assertEqual(result["measurement_provenance_fields_present"], [])
+        self.assertIn("not specified", result["classification"])
 
     def test_wms_capabilities_summary(self):
         xml = b'<WMS_Capabilities><Capability><Layer><Name>test:layer</Name><Title>Example Layer</Title></Layer></Capability></WMS_Capabilities>'
