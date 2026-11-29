@@ -115,6 +115,13 @@ jobs:
           assert sum(len(s["tests"]) for s in d["sites"]) >= 20
           assert d["planetary_targets"]["moon"]["terrain"]
           assert d["planetary_targets"]["mars"]["terrain"]
+          psr=json.loads(Path("data/moon/lola_psr_site_overlap.json").read_text())
+          assert psr["source"]["product"] == "LPSR_80S_20MPP_ADJ"
+          assert psr["analysis"]["feature_count_in_source"] == 506349
+          assert psr["analysis"]["attribute_traceability"]["nonempty_source_id_count"] == 506349
+          assert psr["analysis"]["attribute_traceability"]["duplicate_source_id_count"] == 0
+          assert psr["analysis"]["intersecting_polygon_count_within_source"] == 1421
+          assert psr["status"] == "mapped_psr_intersects_study_window"
           PY
       - name: Commit refreshed public science pack
         run: bash scripts/commit_generated_data.sh "Build planetary analog transferability science pack" data/transferability/transferability.json data/planetary/pds_search.json data/planetary/archive_discovery.json data/nasa/modis_browse_index.json data/nasa/modis_browse/ data/validation/atfa_external_review_packet.json
