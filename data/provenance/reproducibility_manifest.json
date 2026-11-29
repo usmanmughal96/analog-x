@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T13:22:30+00:00",
-  "repository_commit_before_manifest_commit": "ef79b66f1d9482ff63b37b42735aea4f1ab69777",
+  "generated_at_utc": "2026-11-29T13:26:00+00:00",
+  "repository_commit_before_manifest_commit": "c37a1ab36ef3342ca4eb1dd8181f1499723ef13c",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 273,
-  "source_registry_sha256": "6bcb586f61608a73824c81c7b2dee04872890673d6598c6d63df356ad2a1e0d4",
+  "file_count": 275,
+  "source_registry_sha256": "e1391ca7dce746eab98f5fc99307bfd7ebf6d1d101fc16fb00586c35465c5ed2",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -312,18 +312,21 @@
     },
     {
       "id": "lroc_psr_atlas",
-      "state": "reference_only",
+      "state": "processed",
       "provider": "NASA LRO Camera / Arizona State University LROC Science Operations Center",
       "name": "LROC Permanently Shadowed Regions Atlas",
-      "url": "https://lroc.im-ldi.com/atlases/psr",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_POLE_PSR_SOUTH",
       "doi_or_identifier": null,
       "artifacts": [
-        "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
+        "data/moon/lroc_psr_mosaic_site_overlap.json",
+        "data/moon/lola_psr_site_overlap.json"
       ],
       "limitations": [
-        "The atlas is the authoritative PSR reference layer to consult; ANALOG-X has not yet ingested a verified vector/polygon geometry for the current Shackleton AOI.",
-        "A 5% WAC illumination-frequency threshold is not a substitute for an atlas PSR delineation.",
-        "Every used record must retain atlas ID, coverage, pixel-scale range, data quality and coordinate reference."
+        "Companion shapefile is a digitization from LROC South Pole PSR mosaic images and includes mapped PSRs larger than 5 km\u00b2; it is distinct from the full PGDA 506,349-feature vector inventory.",
+        "The source page reports horizon support from polar DTMs at 60 m/pixel for 82\u00b0S\u201390\u00b0S and 120 m/pixel for 81\u00b0S\u201382\u00b0S; this is not a 10 m or 20 m native PSR boundary product.",
+        "LROC/PGDA union IoU 0.954261 is cross-product consistency only. Both products rely on LOLA/horizon information; they are not independent sensor ground truth.",
+        "The LROC Atlas record SP_896450_1282030 has centroid inside the project AOI, but a centroid is not a PSR polygon boundary; catalogue Data Quality code 1 is retained without interpretation pending its legend.",
+        "Neither shapefile nor Atlas metadata detects water ice or establishes resource abundance/accessibility, future illumination or rover safety."
       ]
     },
     {
@@ -579,6 +582,12 @@
       "path": "data/moon/lola_psr_site_overlap.json",
       "size_bytes": 3584272,
       "sha256": "680ba459c2839569226a4244935ca2a485aaa0e957b6101eb3fe9bc4c397740d",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/moon/lroc_psr_mosaic_site_overlap.json",
+      "size_bytes": 9906,
+      "sha256": "a62d2fedf3b9b9417531437f896979a24b8159bb5a4abb85de571ba14eb46c78",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1021,8 +1030,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 27223,
-      "sha256": "6bcb586f61608a73824c81c7b2dee04872890673d6598c6d63df356ad2a1e0d4",
+      "size_bytes": 28103,
+      "sha256": "e1391ca7dce746eab98f5fc99307bfd7ebf6d1d101fc16fb00586c35465c5ed2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1357,8 +1366,8 @@
     },
     {
       "path": "scripts/process_lroc_psr_mosaic_vectors.py",
-      "size_bytes": 18187,
-      "sha256": "1505f13d0c8788b1eedc39c4e40e9aa595de25e6ac87e47dbdb50f779b692ba0",
+      "size_bytes": 20406,
+      "sha256": "f9744ab2eada76fc33fa8581b0bc67d1d1cd34117dd0f6bc00099a476871bf01",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1435,8 +1444,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 38054,
-      "sha256": "c9aa7438bb3d50598b77da7d921b0143649c77c122119fae016bc40fc2a7b94e",
+      "size_bytes": 38699,
+      "sha256": "fbf5124a82675232691892887e7fa83bb1d0b5a7001ded8b4a57fd239b413a98",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1789,8 +1798,14 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 14030,
-      "sha256": "d59aeda96d7b4557928be43ebaece6aa10c79139f7d8dc0e76bd379e85b36152",
+      "size_bytes": 14171,
+      "sha256": "85883460b66fe7ff67eafb493557ab14f58d37b6b7e08fe845b01541a4572116",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/process-lroc-psr-mosaic-vectors.yml",
+      "size_bytes": 3360,
+      "sha256": "82895ec836b4482e363aa0f98cc1ccaed5b60b4dad5128858f47481d35da64d3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1843,8 +1858,8 @@
     },
     {
       "path": "tests/test_diviner_qa_report.py",
-      "size_bytes": 5911,
-      "sha256": "a81b5b1235335cb4b1e21cc565448d82222788d64787a04a3ef8384bb471fe96",
+      "size_bytes": 6826,
+      "sha256": "8936447784fb445c0cf9853184443734c863f6632cbb480d3236caf918a9cd1b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
