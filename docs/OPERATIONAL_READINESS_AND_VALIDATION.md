@@ -64,7 +64,7 @@ Never commit, email to reviewers or publish the private case key. The evaluator 
 
 ## Gate B — Pakistan field experiments
 
-The [field-validation.html](../field-validation.html) kit captures observations locally in the browser. The repository ledger remains empty until real, documented observations are deliberately exported, checked and incorporated.
+The [field-validation.html](../field-validation.html) kit captures observations locally in the browser. The repository ledger remains empty until real, documented observations from ANALOG-X candidate sites are deliberately exported, checked and incorporated. This project-specific zero is distinct from five SUPARCO/APSCO activity types documented by public institutional sources; their raw georeferenced measurement records are not available for import.
 
 ### SUPARCO EMIS WFS data intake — completed as portal evidence
 
