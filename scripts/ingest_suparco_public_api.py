@@ -63,6 +63,14 @@ PUBLIC_GIS_PROBES = [
      BASE + "/vector-api/api/v1/waterways/tiles/embankments/0/0/0.pbf"),
     ("waterways_flood_2022_vector_tile_app",
      BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/0/0/0.pbf"),
+    ("waterways_exposed_settlement_vector_tile_z8_center",
+     BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/8/177/105.pbf"),
+    ("waterways_flood_2025_vector_tile_z8_center",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/8/177/105.pbf"),
+    ("waterways_flood_2022_vector_tile_z8_center",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/8/177/105.pbf"),
+    ("waterways_embankments_vector_tile_z8_center",
+     BASE + "/vector-api/api/v1/waterways/tiles/embankments/8/177/105.pbf"),
 ]
 SENSITIVE_PATH = re.compile(r"(/api/area/csv/)[^/]+(/)", re.I)
 
@@ -494,7 +502,7 @@ def main() -> None:
                         row["status"] = "html_fallback_not_tile"
                         row["body_prefix"] = body[:180].decode("utf-8", "replace")
                         row["artifact"] = save_response(name, body, "html")
-                    elif name.endswith("_tile") and "application/vnd.mapbox-vector-tile" in content_type:
+                    elif "application/vnd.mapbox-vector-tile" in content_type:
                         row["status"] = "retrieved_vector_tile_sample"
                         row["gzip_compressed"] = body.startswith(b"\x1f\x8b")
                         row["artifact"] = save_response(name, body, "pbf")
