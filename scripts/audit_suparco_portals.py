@@ -125,6 +125,8 @@ def main() -> None:
             if "html" in response.headers.get("Content-Type", "").lower() or response.text.lstrip().lower().startswith("<!doctype html"):
                 parser.feed(response.text)
                 page["title"] = "".join(parser.title_parts).strip() or None
+                page["frame_urls"] = [clean_url(x, response.url) for x in parser.frames]
+                page["form_actions"] = [clean_url(x, response.url) for x in parser.forms]
                 discovered = []
                 for item in parser.links + parser.frames + parser.forms:
                     absolute = clean_url(item, response.url)
