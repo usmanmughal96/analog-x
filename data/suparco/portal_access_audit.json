@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T17:50:14Z",
+  "generated_at_utc": "2026-11-29T17:51:07Z",
   "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
   "pages": [
     {
@@ -33,22 +33,22 @@
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "/api/geoserver.php",
-          "context": "er(atmosphericLayer) : map.removeLayer(atmosphericLayer);\r\n  });\r\n\r\n  renderAtmosphericLayer();\r\n\r\n  function createWMSLayer(layerName) {\r\n    return L.tileLayer.wms(\r\n      '/emis/api/geoserver.php', // relative to web root\r\n      {\r\n        layers: layerName,\r\n        format: 'image/png',\r\n        transparent: true,\r\n        version: '1.3.0',\r\n        tiled: true,\r\n        crossOrigin: true\r\n      }\r\n    );\r\n  }\r\n\r\n  // tools End\r\n\r"
+          "context": "er(atmosphericLayer) : map.removeLayer(atmosphericLayer); }); renderAtmosphericLayer(); function createWMSLayer(layerName) { return L.tileLayer.wms( '/emis/api/geoserver.php', // relative to web root { layers: layerName, format: 'image/png', transparent: true, version: '1.3.0', tiled: true, crossOrigin: true } ); } // tools End "
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "/api/geoserver.php",
-          "context": "l.addTo(map);\r\n\r\n  const legendDiv = document.querySelector('.map-legend');\r\n\r\n  function getLegendUrl(layerName) {\r\n    // â Use backticks for template string\r\n    return `/emis/api/geoserver.php?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=${encodeURIComponent(layerName)}`;\r\n  }\r\n\r\n  function updateLegend(layer) {\r\n    try {\r\n      // â Validate legend container\r\n      if (!legendDiv) {\r\n        throw new Error("
+          "context": "l.addTo(map); const legendDiv = document.querySelector('.map-legend'); function getLegendUrl(layerName) { // â Use backticks for template string return `/emis/api/geoserver.php?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=${encodeURIComponent(layerName)}`; } function updateLegend(layer) { try { // â Validate legend container if (!legendDiv) { throw new Error("
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "GetFeature",
-          "context": "nt('style');\r\n  // style.appendChild(document.createTextNode(css));\r\n  // document.head.appendChild(style);\r\n\r\n  //Layer's pixel info start\r\n  // ================= PIXEL INFO (WMS GetFeatureInfo) =================\r\n\r\n  map.on('click', function (e) {\r\n    baselayerpanel.style.display = 'none';\r\n    const activeLayer = overlayStack[overlayStack.length - 1];\r\n    if (!activeLayer || !activeLayer.wmsParams) return;\r\n\r\n    const la"
+          "context": "nt('style'); // style.appendChild(document.createTextNode(css)); // document.head.appendChild(style); //Layer's pixel info start // ================= PIXEL INFO (WMS GetFeatureInfo) ================= map.on('click', function (e) { baselayerpanel.style.display = 'none'; const activeLayer = overlayStack[overlayStack.length - 1]; if (!activeLayer || !activeLayer.wmsParams) return; const la"
         },
         {
           "script": "https://saccs.sgs-suparco.gov.pk/emis/js/map.js",
           "route": "GetFeature",
-          "context": "point = map.latLngToContainerPoint(e.latlng);\r\n    const size = map.getSize();\r\n    const bounds = map.getBounds();\r\n\r\n    const params = {\r\n      service: 'WMS',\r\n      request: 'GetFeatureInfo',\r\n      version: '1.1.1',\r\n      layers: layerName,\r\n      query_layers: layerName,\r\n      bbox: [\r\n        bounds.getWest(),\r\n        bounds.getSouth(),\r\n        bounds.getEast(),\r\n        bounds.getNorth()\r\n      ].join(','),\r\n     "
+          "context": "point = map.latLngToContainerPoint(e.latlng); const size = map.getSize(); const bounds = map.getBounds(); const params = { service: 'WMS', request: 'GetFeatureInfo', version: '1.1.1', layers: layerName, query_layers: layerName, bbox: [ bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth() ].join(','), "
         }
       ],
       "outbound_link_count": 1
@@ -276,13 +276,22 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/environment/",
       "content_type": "text/html",
-      "title": "One moment, please...Loader",
+      "title": "Environment - Space 4 Climate",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 39,
       "candidate_count": 0,
-      "same_host_script_urls": [],
+      "same_host_script_urls": [
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
+        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
+        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
+      ],
       "client_route_contexts": [],
-      "outbound_link_count": 0
+      "outbound_link_count": 59
     },
     {
       "id": "forestry",
@@ -291,13 +300,22 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/forestry/",
       "content_type": "text/html",
-      "title": "One moment, please...Loader",
+      "title": "Forestry - Space 4 Climate",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 39,
       "candidate_count": 0,
-      "same_host_script_urls": [],
+      "same_host_script_urls": [
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
+        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
+        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
+      ],
       "client_route_contexts": [],
-      "outbound_link_count": 0
+      "outbound_link_count": 59
     },
     {
       "id": "glaciers",
@@ -306,13 +324,22 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/glaciers/",
       "content_type": "text/html",
-      "title": "One moment, please...Loader",
+      "title": "Glaciers - Space 4 Climate",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 39,
       "candidate_count": 0,
-      "same_host_script_urls": [],
+      "same_host_script_urls": [
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
+        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
+        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
+      ],
       "client_route_contexts": [],
-      "outbound_link_count": 0
+      "outbound_link_count": 55
     },
     {
       "id": "waterways",
@@ -321,13 +348,22 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/waterways/",
       "content_type": "text/html",
-      "title": "One moment, please...Loader",
+      "title": "Waterways - Space 4 Climate",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 39,
       "candidate_count": 0,
-      "same_host_script_urls": [],
+      "same_host_script_urls": [
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
+        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
+        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
+      ],
       "client_route_contexts": [],
-      "outbound_link_count": 0
+      "outbound_link_count": 55
     },
     {
       "id": "coastal_dynamics",
@@ -336,13 +372,22 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/coastal-dynamics/",
       "content_type": "text/html",
-      "title": "One moment, please...Loader",
+      "title": "Coastal Dynamics - Space 4 Climate",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 39,
       "candidate_count": 0,
-      "same_host_script_urls": [],
+      "same_host_script_urls": [
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
+        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
+        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
+      ],
       "client_route_contexts": [],
-      "outbound_link_count": 0
+      "outbound_link_count": 72
     },
     {
       "id": "latest_updates",
@@ -351,13 +396,22 @@
       "http_status": 200,
       "final_url": "https://space4climate.gov.pk/latest-updates/",
       "content_type": "text/html",
-      "title": "One moment, please...Loader",
+      "title": "Latest Updates - Space 4 Climate",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 40,
       "candidate_count": 0,
-      "same_host_script_urls": [],
+      "same_host_script_urls": [
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery.min.js",
+        "https://space4climate.gov.pk/wp-includes/js/jquery/jquery-migrate.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/libs/waypoints.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/libs/tptools.js",
+        "https://space4climate.gov.pk/wp-content/plugins/revslider/public/js/sr7.js",
+        "https://space4climate.gov.pk/wp-content/themes/stotage/assets/js/libs/jarallax.min.js",
+        "https://space4climate.gov.pk/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+        "https://space4climate.gov.pk/wp-content/plugins/case-addons/assets/js/main.js"
+      ],
       "client_route_contexts": [],
-      "outbound_link_count": 0
+      "outbound_link_count": 70
     }
   ],
   "candidate_data_endpoints": [
@@ -389,6 +443,18 @@
       "found_on": [
         "legacy_geoforestry",
         "legacy_geo_waterways"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://player.vimeo.com/api/player.js",
+      "found_on": [
+        "environment",
+        "forestry",
+        "glaciers",
+        "waterways",
+        "coastal_dynamics",
+        "latest_updates"
       ],
       "kind": "same_host_script"
     },
@@ -504,9 +570,21 @@
         "legacy_geoforestry"
       ],
       "kind": "same_host_script"
+    },
+    {
+      "url": "https://space4climate.gov.pk/wp-json/",
+      "found_on": [
+        "environment",
+        "forestry",
+        "glaciers",
+        "waterways",
+        "coastal_dynamics",
+        "latest_updates"
+      ],
+      "kind": "inline_script"
     }
   ],
-  "candidate_count": 19,
+  "candidate_count": 21,
   "reuse_license_verified": false,
   "bulk_data_downloaded": false,
   "ingestion_policy": "Do not ingest candidates until endpoint ownership, public access, schema, coordinate reference system, timestamps, QA, licensing and data-volume constraints are reviewed."
