@@ -87,8 +87,8 @@ jobs:
           fi
           copilot -p "$prompt" \
             --autopilot \
-            --max-autopilot-continues=2 \
-            --max-ai-credits=5 \
+            --max-autopilot-continues=1 \
+            --max-ai-credits=3 \
             --no-ask-user \
             --available-tools='view,grep,glob,edit,create,apply_patch,web_fetch' \
             --allow-tool='read,write,url(https://*)' \
