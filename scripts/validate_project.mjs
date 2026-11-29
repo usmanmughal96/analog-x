@@ -446,7 +446,6 @@ assert(demoHtml.includes("Lunar terrain + environment") && demoHtml.includes("10
 assert(demoHtml.includes("at least five groups") && demoHtml.includes("at least two groups supporting each class"), "Seven-slide demo must disclose the independent spatial holdout gate");
 
 // Keep institutional SUPARCO fieldwork documentation distinct from ANALOG-X field observations.
-const suparcoEvidenceHtml = read("suparco-evidence.html");
 assert.equal(suparcoInventory.field_activity_documentation?.activities?.length, 5, "SUPARCO/APSCO documented field-activity types changed; re-audit before release");
 assert(readinessHtml.includes('id="statField"') && readinessHtml.includes('id="statSupActivities"') && readinessHtml.includes('id="statSupEmis"'), "Mission readiness must display separate project-ledger, institutional field-activity and EMIS counts");
 assert(readinessHtml.includes("suparcoData.field_activity_documentation?.activities") && readinessHtml.includes("./data/suparco/public_product_inventory.json"), "Mission readiness must derive institutional evidence counts from the committed SUPARCO inventory");
