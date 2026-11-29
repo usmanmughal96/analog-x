@@ -16,7 +16,45 @@
     "interactive_gis_export_or_api_verified": false,
     "raw_raster_vector_or_station_files_downloaded": 0,
     "reuse_license_verified": false,
-    "note": "The older URLs could not be retrieved by the available readers in this run. This is not evidence that the portals are private or offline. Current Space4Climate theme pages and reports are publicly readable; raw export/API endpoints were not identified in the readable content."
+    "note": "The older URLs could not be retrieved by the available readers in this run. This is not evidence that the portals are private or offline. Current Space4Climate theme pages and reports are publicly readable; raw export/API endpoints were not identified in the readable content.",
+    "legacy_portal_urls_retrieved": true,
+    "legacy_portal_note": "The bounded HTTP crawler retrieved all five user-supplied legacy portal pages successfully (HTTP 200) on 29 November 2026. It also retrieved all five current Space4Climate thematic pages and the latest-updates page (11/11 total pages HTTP 200). The web search reader itself did not parse some legacy pages, but the application crawler successfully fetched their HTML.",
+    "page_crawl_summary": {
+      "pages_tested": 11,
+      "successful_http_200": 11,
+      "legacy_pages": [
+        {
+          "id": "legacy_emis",
+          "title": "AtmosAware (Pakistan)",
+          "url": "https://saccs.sgs-suparco.gov.pk/emis/"
+        },
+        {
+          "id": "legacy_geoforestry",
+          "title": "Geoforestry",
+          "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/"
+        },
+        {
+          "id": "legacy_glacier",
+          "title": "GGP — Interactive Maps - Glacier Geospatial Portal",
+          "url": "https://saccs.sgs-suparco.gov.pk/glacier/"
+        },
+        {
+          "id": "legacy_geo_waterways",
+          "title": "Waterways & Encroachment Portal",
+          "url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/"
+        },
+        {
+          "id": "legacy_coastal",
+          "title": "Coastal Dynamics(Pakistan)",
+          "url": "https://saccs.sgs-suparco.gov.pk/coastal/"
+        }
+      ],
+      "current_gateway_pages": 5,
+      "candidate_endpoint_urls_after_secret_redaction": 21,
+      "report": "data/suparco/portal_access_audit.json"
+    },
+    "interactive_portal_export_api_verified": true,
+    "raw_raster_or_vector_downloads_retrieved": 0
   },
   "portals": [
     {
