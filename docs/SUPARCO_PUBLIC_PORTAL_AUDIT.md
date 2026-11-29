@@ -9,6 +9,14 @@ SUPARCO's current public Space4Climate pages expose useful national satellite-mo
 
 All five user-supplied `saccs.sgs-suparco.gov.pk` portal pages were successfully retrieved by a bounded HTTP crawl (HTTP 200), as were the five current Space4Climate theme pages and latest-updates page (11/11 tested pages accessible). The ordinary web reader did not parse some legacy app pages, but the automated crawler successfully fetched their HTML and discovered their public client-side API/service routes. The live EMIS WMS/WFS/WCS endpoints were then queried, and the complete atmospheric WFS collection was retrieved. No complete raw GeoForestry, Geo-Waterways or Coastal raster/vector data layer was downloaded in this intake, and no reuse licence was verified.
 
+## Ground monitoring capability and the SMOG bulletin's validation data
+
+SUPARCO's [Environment programme page](https://www.suparco.gov.pk/products-services/environment/) documents an Ambient Air Monitoring Mobile Laboratory capable of measuring CO2, CO, SOx, NOx, ground-level O3, black carbon, gaseous mercury, TSP, PM10 and PM5. It also lists an Environmental Chemistry Laboratory with ICP-MS, GC-MS, ion chromatography, CHNS-O and other analytical instruments. This confirms institutional capability for ground-based environmental measurements. It does **not** make the 2,363 EMIS WFS records field readings: their schema still lacks a station/instrument ID, method, calibration, QA and uncertainty to prove that provenance.
+
+The latest [27 November 2026 SMOG bulletin](https://space4climate.gov.pk/smog-bulletin/) gives an even clearer example of the distinction. SUPARCO acknowledges the Punjab EPA/EPCCD for providing hourly PM2.5 values from reference-grade air-quality stations, which were used to calibrate and validate the bulletin's ground-level PM2.5 estimate. But the published PM2.5 layer is explicitly a **statistical model estimate**, not a direct station reading. Its data-quality section also identifies satellite AOD, satellite NO2 and meteorological/model inputs; AOD and NO2 are column observations, not surface concentration measurements. The bulletin does not publish the underlying hourly EPA station rows, station identifiers or a download of the reference series.
+
+Therefore the public sources now support these separate statuses: (1) SUPARCO ground-monitoring capability documented; (2) reference-grade EPA hourly PM2.5 data acknowledged as validation input; (3) the 2,363 EMIS portal rows remain measurement-origin-unverified; and (4) no raw EPA/SUPARCO hourly station series has been imported into ANALOG-X's physical field ledger.
+
 ## Five portals
 
 | Supplied portal | Current official public page | What is visible | Raw field data obtained? |
