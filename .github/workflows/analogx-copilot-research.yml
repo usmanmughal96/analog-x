@@ -35,7 +35,7 @@ jobs:
           ENABLED: ${{ vars.COPILOT_AGENT_ENABLED }}
         run: |
           if [[ "$ENABLED" != "true" ]]; then
-            echo "::notice::Copilot agent is disabled. Activate Copilot Free, set a $0 bundled AI-credit budget with a hard stop, then set repository variable COPILOT_AGENT_ENABLED=true."
+            echo '::notice::Copilot agent is disabled. Activate Copilot Free, set a zero-dollar bundled AI-credit budget with a hard stop, then set repository variable COPILOT_AGENT_ENABLED=true.'
             echo "No model request was made and no AI credits were consumed."
           else
             echo "Copilot agent opt-in detected. The bounded agent job is eligible to run."
