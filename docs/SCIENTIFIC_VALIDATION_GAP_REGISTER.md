@@ -149,7 +149,7 @@ The Cloudflare Worker code has `/health`, `/scout` and `/analyze` routes. Deploy
 ## Current explicit conclusion
 
 - **Scientific ranking validation:** insufficient independent evidence; severe sensitivity is now quantified.
-- **Field experiments:** not started; zero field observations.
+- **ANALOG-X field experiments:** not started; zero project-specific candidate-site observations are in the ledger. Five SUPARCO/APSCO institutional activity types are documented separately; raw candidate-site measurements are not available for import.
 - **Independent expert confirmation:** awaiting reviewers; no returned labels.
 - **Rover operational suitability:** not established.
 - **Lunar PSR geometry:** full PGDA and LROC companion sources compared for 80°S–90°S; PGDA 1,421 AOI intersections and 252.119252 km² union; LROC three AOI intersections, 241.985 km² clipped union and IoU 0.954261. Specialist cartographic review, Atlas quality-code interpretation and mission-date illumination remain open.
