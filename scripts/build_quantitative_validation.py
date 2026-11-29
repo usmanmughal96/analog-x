@@ -118,6 +118,102 @@ def ranking_integrity(global_data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def blend_rank_sensitivity(
+    rows: list[dict[str, Any]],
+    *,
+    top_k: int = 25,
+    weights: tuple[float, ...] = tuple(round(i / 10, 1) for i in range(11)),
+) -> dict[str, Any]:
+    """Stress-test shortlist membership across core/secondary rank-family weights.
+
+    The rank-percentile blend avoids mixing raw score distributions. It remains
+    a sensitivity diagnostic because both families derive from the same GLO-90
+    source and the candidate pool is already a bounded shortlist.
+    """
+    if not rows:
+        return {"status": "no_global_candidates"}
+    ids = [str(row["id"]) for row in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Rank sensitivity requires unique candidate IDs")
+    core = [float(row["core_terrain_index"]) for row in rows]
+    secondary = [float(row["secondary_diagnostic_index"]) for row in rows]
+    if not all(math.isfinite(value) for value in core + secondary):
+        raise ValueError("Rank sensitivity scores must be finite")
+
+    n = len(rows)
+    k = min(max(int(top_k), 1), n)
+    core_order = sorted(range(n), key=lambda i: (-core[i], ids[i]))
+    secondary_order = sorted(range(n), key=lambda i: (-secondary[i], ids[i]))
+    core_ranks = average_rank(core)
+    secondary_ranks = average_rank(secondary)
+    denominator = max(n - 1, 1)
+    core_percentiles = [(n - rank) / denominator for rank in core_ranks]
+    secondary_percentiles = [(n - rank) / denominator for rank in secondary_ranks]
+    core_top = {ids[i] for i in core_order[:k]}
+
+    trials = []
+    inclusion: Counter[str] = Counter()
+    for weight in weights:
+        if not 0.0 <= weight <= 1.0:
+            raise ValueError("Rank-family weights must be in [0, 1]")
+        blend = [
+            weight * core_percentiles[i] + (1.0 - weight) * secondary_percentiles[i]
+            for i in range(n)
+        ]
+        order = sorted(range(n), key=lambda i: (-blend[i], ids[i]))
+        selected = {ids[i] for i in order[:k]}
+        inclusion.update(selected)
+        overlap = len(core_top & selected)
+        trials.append({
+            "core_family_weight": round(float(weight), 2),
+            "secondary_family_weight": round(1.0 - float(weight), 2),
+            "spearman_vs_core_rank": spearman(core, blend),
+            f"top_{k}_overlap_with_core": overlap,
+            f"top_{k}_overlap_pct_with_core": round(overlap / k * 100.0, 2),
+            "top_candidates": [ids[i] for i in order[:k]],
+        })
+
+    ordered_inclusion = sorted(
+        inclusion.items(),
+        key=lambda item: (-item[1], item[0]),
+    )
+    overlap_values = [trial[f"top_{k}_overlap_with_core"] for trial in trials]
+    rho_values = [
+        trial["spearman_vs_core_rank"]
+        for trial in trials
+        if trial["spearman_vs_core_rank"] is not None
+    ]
+    return {
+        "status": "computed_diagnostic_only",
+        "method": "Blend core and secondary rank percentiles at fixed 0.1 increments from 0:100 to 100:0; compare each blended top-K with the declared core-only top-K.",
+        "candidate_pool_size": n,
+        "top_k": k,
+        "weight_trials": trials,
+        "summary": {
+            "trial_count": len(trials),
+            "top_k_overlap_min": min(overlap_values),
+            "top_k_overlap_median": float(np.median(overlap_values)),
+            "top_k_overlap_max": max(overlap_values),
+            "spearman_vs_core_min": min(rho_values) if rho_values else None,
+            "spearman_vs_core_median": float(np.median(rho_values)) if rho_values else None,
+            "candidates_in_core_top_k_at_all_weights": [
+                candidate_id for candidate_id in sorted(core_top)
+                if inclusion[candidate_id] == len(trials)
+            ],
+            "top_candidates_by_sweep_frequency": [
+                {"candidate_id": candidate_id, "selected_trials": count,
+                 "selection_frequency_pct": round(count / len(trials) * 100.0, 2)}
+                for candidate_id, count in ordered_inclusion[:min(50, n)]
+            ],
+        },
+        "limitations": [
+            "Both score families are derived from the same Copernicus GLO-90 source; this is not independent-source validation.",
+            "The test blends rank percentiles within the retained shortlist; it does not perturb the original raw feature weights or rescan the global inventory.",
+            "Rank stability does not establish analog validity, field truth, calibrated accuracy or mission suitability.",
+        ],
+    }
+
+
 def target_report(rows: list[dict[str, Any]]) -> dict[str, Any]:
     if not rows:
         return {"status": "no_global_candidates"}
@@ -138,6 +234,7 @@ def target_report(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "median_score_family_gap_points": round(float(np.median([
             abs(a - b) for a, b in zip(core, secondary)
         ])), 4),
+        "rank_family_blend_sensitivity": blend_rank_sensitivity(rows),
         "top_25_secondary_rank_range": [
             int(min(id_to_secondary_rank[rows[idx]["id"]] for idx in core_order[:min(25, len(rows))])),
             int(max(id_to_secondary_rank[rows[idx]["id"]] for idx in core_order[:min(25, len(rows))])),
