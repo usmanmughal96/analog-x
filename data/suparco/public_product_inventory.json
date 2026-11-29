@@ -628,7 +628,7 @@
     {
       "id": "coastal_change_highlights",
       "portal": "coastal",
-      "url": "https://space4climate.gov.pk/highlights/",
+      "url": "https://space4climate.gov.pk/coastal-dynamics/",
       "kind": "satellite_multi_epoch_coastal_change",
       "examples": [
         {
@@ -648,7 +648,9 @@
         }
       ],
       "limitations": [
-        "Study highlights only; no numeric transect rates or field/tide-gauge series in accessible text."
+        "The public page reports summary erosion/accretion rates, but it does not provide the underlying shoreline transect geometries, per-transect time intervals, extraction method, positional accuracy, uncertainty or independent validation.",
+        "The page describes tide-gauge, GNSS and in-situ ocean monitoring but does not publish the raw gauge/station/sample rows or their instrument/calibration metadata.",
+        "The published coastal rates are not imported as field observations and are not treated as validated shoreline ground truth."
       ],
       "source_url": "https://space4climate.gov.pk/coastal-dynamics/",
       "portal_page_summary": {
