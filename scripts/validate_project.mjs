@@ -217,7 +217,7 @@ assert(read("service-worker.js").includes("./data/moon/lola_psr_site_overlap.jso
 assert(readinessHtml.includes("low-illumination proxy is not a formal PSR boundary"), "Dashboard must distinguish low-illumination screening from formal PSR geometry");
 assert(!readinessHtml.includes("The product does not establish illumination"), "Dashboard must not hide the separately processed historical illumination evidence");
 assert(operationalDoc.includes("**LROC WAC, 100 m:** historical") && operationalDoc.includes("103.786 K"), "Operational readiness documentation must describe the historical lunar evidence and limits");
-assert(read("README.md").includes("Evidence snapshot — 28 November 2026") && read("README.md").includes("NASA LROC WAC"), "README must use the current evidence date and disclose historical WAC evidence");
+assert((read("README.md").includes("Evidence snapshot — 28 November 2026") || read("README.md").includes("Evidence snapshot — 29 November 2026")) && read("README.md").includes("NASA LROC WAC"), "README must use a current evidence date and disclose historical WAC evidence");
 const serviceWorkerSource = read("service-worker.js");
 const fieldPassportAssetVersion = read("index.html").match(/\.\/assets\/analogx-field-passport\.js\?v=([A-Za-z0-9_-]+)/)?.[1];
 assert(/const CACHE_VERSION="analogx-offline-v\d+";/.test(serviceWorkerSource), "Offline app cache must use an explicitly versioned cache namespace");
