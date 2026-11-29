@@ -204,6 +204,7 @@ def compute_metrics(reference: np.ndarray, comparison: np.ndarray) -> dict[str, 
     mask = (
         np.isfinite(reference) & np.isfinite(comparison)
         & (np.abs(reference) < 100_000) & (np.abs(comparison) < 100_000)
+        & (reference != NODATA_FLOAT) & (comparison != NODATA_FLOAT)
     )
     a = reference[mask].astype(np.float64)
     b = comparison[mask].astype(np.float64)
