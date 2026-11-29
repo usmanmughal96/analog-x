@@ -51,7 +51,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error(path+": HTTP "+r.status);return r.json();}
 function metric(label,value){return '<div class="metric"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';}
 function gate(n,title,detail){return '<div class="gate"><span class="n">'+n+'</span><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div></div>';}
-let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={};
+let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={},divinerQaData={};
 function renderTerrain(){
  const id=$("terrainSelect").value;let m={},scale="",name="",context="";
  if(id==="shackleton5m"){
@@ -116,6 +116,9 @@ function renderLunarPolar(){
  const maximum=diviner.annual_maximum_surface_temperature?.kelvin||{};
  const ice=diviner.water_ice_permafrost_stability_depth||{};
  const depth=ice.valid_depth_distribution||{};
+ const spatial=divinerQaData.spatial_representativeness||{};
+ const spatialCategories=spatial.ice_depth_category_fraction_of_aoi_pct||{};
+ const spatialInterval=key=>{const x=spatialCategories[key]||{},ci=x.spatial_block_bootstrap_95pct_interval||{};return Number.isFinite(Number(x.point_estimate))&&Number.isFinite(Number(ci.lower_2_5))&&Number.isFinite(Number(ci.upper_97_5))?pct(x.point_estimate)+" (95% block interval "+pct(ci.lower_2_5)+"–"+pct(ci.upper_97_5)+")":"Pending";};
  const illumination=lunarData.lroc_wac_illumination||{};
  const weighted=illumination.time_weighted||{};
  const percentage=illumination.percentage_based||{};
@@ -138,6 +141,10 @@ function renderLunarPolar(){
   ["WAC pixels at or below 5% · percentage-based",pct(pb.pixels_at_or_below_5_percent_area_fraction)],
   ["Diviner valid ice-stability-depth values",fmt(depth.count)+" / "+fmt(ice.selected_triangle_count)],
   ["Diviner values censored beyond 2.8738 m",fmt(ice.beyond_2_8738m_censored_count)],
+  ["Valid depth category · 5 km spatial interval",spatialInterval("valid")],
+  ["Censored category · 5 km spatial interval",spatialInterval("censored")],
+  ["Invalid category · 5 km spatial interval",spatialInterval("invalid")],
+  ["Occupied spatial blocks / bootstrap resamples",spatial.spatial_block_count?fmt(spatial.spatial_block_count)+" / "+fmt(spatial.bootstrap_resamples_requested):"Pending"],
   ["PGDA source polygons processed",fmt(analysis.feature_count_in_source)],
   ["PGDA polygons intersecting AOI",psrCountLabel],
   ["Unioned mapped-PSR overlap area",Number.isFinite(Number(analysis.overlap_area_total_projected_map_plane_km2))?fmt(analysis.overlap_area_total_projected_map_plane_km2)+" projected km²":"—"],
@@ -149,7 +156,8 @@ function renderLunarPolar(){
   :psrStatus==="no_source_psr_intersects_study_window"
    ?'<span class="tag warn">No intersection in the 80°S–90°S mapped inventory</span>'
    :'<span class="tag warn">PGDA PSR vector build pending</span>';
- $("lunarPolarStatus").innerHTML='<span class="tag good">Historical products processed</span> '+psrBadge+' <span class="tag warn">Not mission-date operational analysis</span> <span class="tag warn">'+fmt(diviner.aoi?.selected_triangle_count)+' Diviner AOI triangles</span>';
+ const spatialBadge=divinerQaData.status==="qa_accounting_passed_interpretation_limited"&&spatial.status==="computed_spatial_representativeness_only"?'<span class="tag good">5 km spatial intervals computed</span>':'<span class="tag warn">Diviner spatial intervals pending</span>';
+ $("lunarPolarStatus").innerHTML='<span class="tag good">Historical products processed</span> '+psrBadge+' '+spatialBadge+' <span class="tag warn">Not mission-date operational analysis</span> <span class="tag warn">'+fmt(diviner.aoi?.selected_triangle_count)+' Diviner AOI triangles</span>';
  $("lunarPolarMetrics").innerHTML=metrics.map(([label,value])=>metric(label,value)).join("");
  let psrCaveat="The full NASA PGDA LPSR_80S_20MPP_ADJ vector inventory (506,349 source polygons; 80°S–90°S) is processed. Ten invalid source geometries were repaired; all source IDs are present and unique. The 20 m source grid spacing is not guaranteed boundary accuracy. ";
  if(psrStatus==="mapped_psr_intersects_study_window"){
@@ -159,7 +167,8 @@ function renderLunarPolar(){
  }else{
   psrCaveat+="The vector product has not yet completed its first build; no PSR overlap or distance is claimed. ";
  }
- $("lunarPolarCaveats").textContent=psrCaveat+"The mapped boundary is a LOLA-derived terrain-shadow classification, not a water-ice detection or resource estimate. Diviner PRP V2.0 is a model-derived product based on the first year of LRO mapping observations (2010–2011); temperatures and ice-stability depths are not real-time measurements or evidence of ice abundance/accessibility. LROC WAC 100 m illumination-frequency products summarize observations from 15 February 2010 to 5 February 2011. The ≤5% WAC threshold remains only a historical low-illumination proxy, not a mission-date forecast or a formal PSR boundary. These sources do not establish a safe landing, rover route, accessible ice resource or permanent-base suitability.";
+ const spatialNote=spatial.status==="computed_spatial_representativeness_only"?" Diviner intervals use a deterministic 5 km occupied-block bootstrap and describe spatial representativeness within this finite AOI only; they are not uncertainty bounds for the thermal model, instrument calibration, terrain registration or future illumination.":" The QA report currently does not expose committed 5 km spatial-block intervals; no interval is inferred from the raw triangle count.";
+ $("lunarPolarCaveats").textContent=psrCaveat+"The mapped boundary is a LOLA-derived terrain-shadow classification, not a water-ice detection or resource estimate. Diviner PRP V2.0 is a model-derived product based on the first year of LRO mapping observations (2010–2011); temperatures and ice-stability depths are not real-time measurements or evidence of ice abundance/accessibility."+spatialNote+" LROC WAC 100 m illumination-frequency products summarize observations from 15 February 2010 to 5 February 2011. The ≤5% WAC threshold remains only a historical low-illumination proxy, not a mission-date forecast or a formal PSR boundary. These sources do not establish a safe landing, rover route, accessible ice resource or permanent-base suitability.";
 }
 function render(){
  const v=validationData,scan=v.global_scan||{},review=reviewData.cases||[],labels=v.independent_analog_label_validation?.targets||{},obs=fieldData.observations||[];
@@ -186,11 +195,11 @@ function render(){
 }
 async function init(){
  try{
-  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData]=await Promise.all([
+  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData,divinerQaData]=await Promise.all([
    json("./data/terrain/terrain_comparison.json"),json("./data/validation/quantitative_validation.json"),
    json("./data/field_validation/observations.json"),json("./data/field_validation/campaign_plan.json"),
    json("./data/validation/independent_analog_review_packet.json"),json("./data/transferability/transferability.json"),
-   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json")
+   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json"),json("./data/moon/shackleton_diviner_qa.json")
   ]);
   render();renderTerrain();renderLunarPolar();
  }catch(e){$("globalStatus").innerHTML='<span class="error">Could not load a committed evidence file: '+esc(e.message)+'. Connect once or open the repository source.</span>';console.error(e);}
