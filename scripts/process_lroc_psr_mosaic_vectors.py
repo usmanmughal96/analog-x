@@ -351,7 +351,7 @@ def update_source_registry() -> None:
             "The shapefile geometry is not evidence of water ice, resource abundance or accessibility, nor a mission-date illumination forecast or rover-safety clearance."
         ]
     })
-    registry_path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    registry_path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> None:
