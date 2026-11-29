@@ -220,15 +220,21 @@ def analyze_psr_features(
         centroid = geometry.centroid
         centroid_lon, centroid_lat = inverse_transformer.transform(centroid.x, centroid.y)
 
-        psr_id = _first_attr(attributes, "PSR_ID", "ID", "OBJECTID", "FID")
+        # The delivered PGDA DBF schema is [gid, area_km2, name]. Prefer
+        # its stable primary key; preserve the catalogue name and reported area
+        # as source attributes, separately from our projected-geometry area.
+        psr_id = _first_attr(attributes, "gid", "PSR_ID", "ID", "OBJECTID", "FID")
         if psr_id is None:
             psr_id = f"feature-{index + 1}"
-        # Compute area from the validated source-CRS polygon geometry. ODE/DBF
-        # area fields may have undocumented units and are not used as substitutes.
+        psr_name = _first_attr(attributes, "name", "PSR_NAME")
+        source_area_km2 = _number(_first_attr(attributes, "area_km2"))
         area_km2 = float(geometry.area) / 1_000_000.0
 
         row = {
             "psr_id": str(psr_id),
+            "source_name": str(psr_name).strip() if psr_name not in (None, "") else None,
+            "source_area_km2_attribute": source_area_km2,
+            "source_feature_index_1_based": index + 1,
             "area_projected_map_plane_km2": round(area_km2, 4),
             "geometry_area_projected_map_plane_km2": round(float(geometry.area) / 1_000_000.0, 4),
             "centroid_latitude_planetocentric_deg": round(float(centroid_lat), 6),
@@ -246,6 +252,13 @@ def analyze_psr_features(
         if distance_m <= nearby_radius_km * 1000.0:
             rows.append(row)
 
+    source_ids = [
+        _first_attr(attributes, "gid", "PSR_ID", "ID", "OBJECTID", "FID")
+        for attributes, geometry in features
+        if geometry is not None and not geometry.is_empty
+    ]
+    nonempty_source_ids = [str(value).strip() for value in source_ids if value not in (None, "")]
+    duplicate_source_ids = len(nonempty_source_ids) - len(set(nonempty_source_ids))
     rows.sort(
         key=lambda row: (
             not row["intersects_study_window"],
@@ -261,8 +274,20 @@ def analyze_psr_features(
     duplicate_overlap_area_km2 = max(0.0, overlap_area_sum_km2 - overlap_area_total_km2)
     return {
         "feature_count_in_source": len(features),
+        "attribute_traceability": {
+            "expected_source_id_field": "gid",
+            "expected_source_name_field": "name",
+            "expected_source_area_field": "area_km2",
+            "nonempty_source_id_count": len(nonempty_source_ids),
+            "duplicate_source_id_count": duplicate_source_ids,
+            "source_id_completeness_pct": round(
+                len(nonempty_source_ids) / len(features) * 100.0, 4
+            ) if features else None,
+            "note": "Source DBF area_km2 is retained separately; computed geometry area is measured in the delivered projected map plane.",
+        },
         "invalid_or_empty_geometry_count": invalid_count,
         "geometry_repair_count": repaired_count,
+        "geometry_repair_fraction_pct": round(repaired_count / len(features) * 100.0, 4) if features else None,
         "intersecting_polygon_count_within_source": intersecting_count,
         "positive_area_overlap_count_within_source": positive_area_overlap_count,
         "overlap_area_total_projected_map_plane_km2": round(overlap_area_total_km2, 6),
@@ -374,6 +399,11 @@ def main() -> None:
                 "limitation": "20 m is the source grid spacing, not a guarantee of 20 m boundary accuracy.",
                 "sidecars": downloads,
                 "attribute_fields": fields,
+                "attribute_semantics": {
+                    "stable_feature_id": "gid",
+                    "source_name": "name",
+                    "source_area_km2": "area_km2 (retained as supplied; not substituted for projected geometry area)",
+                },
                 "crs_wkt": target_crs.to_wkt(),
                 "crs_name": target_crs.name,
                 "semi_major_radius_m": target_crs.ellipsoid.semi_major_metre,
