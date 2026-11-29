@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/build-provenance-manifest.yml"
       - "scripts/build_reproducibility_manifest.py"
       - "scripts/build_quantitative_validation.py"
       - "tests/test_quantitative_rank_sensitivity.py"
