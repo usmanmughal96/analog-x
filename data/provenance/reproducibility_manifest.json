@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-29T16:58:35+00:00",
-  "repository_commit_before_manifest_commit": "6c2e3ef8b052678e5e7519d5bc85bcf60f268c00",
+  "generated_at_utc": "2026-11-29T17:17:29+00:00",
+  "repository_commit_before_manifest_commit": "efd2551081db815c55d8dc5080acb343c3bbd1ca",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 280,
-  "source_registry_sha256": "e1391ca7dce746eab98f5fc99307bfd7ebf6d1d101fc16fb00586c35465c5ed2",
+  "file_count": 282,
+  "source_registry_sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -235,12 +235,16 @@
       "id": "suparco_space4climate",
       "state": "reference_only",
       "provider": "SUPARCO / Government of Pakistan",
-      "name": "SUPARCO / Space4Climate / DisasterWatch institutional context",
-      "url": "https://suparco.gov.pk/",
+      "name": "SUPARCO / Space4Climate / SACCS public thematic portals",
+      "url": "https://space4climate.gov.pk/",
       "doi_or_identifier": null,
       "artifacts": [],
       "limitations": [
-        "No verified public machine-readable bulk ingestion endpoint or reuse licence claimed."
+        "Five legacy saccs.sgs-suparco.gov.pk URLs supplied by the project owner could not be retrieved by available readers during the 29 November 2026 audit; current Space4Climate theme pages were readable. This is not evidence that the legacy portals are private or offline.",
+        "Public report summaries and field-activity captions are catalogued, but raw science rasters/vectors, GIS export/API endpoints and reuse licence were not verified.",
+        "Satellite-derived monitoring summaries are not in-situ measurements. Field photographs/captions do not provide station/sample metadata, calibrated values, coordinates or uncertainties.",
+        "Smog-bulletin PM2.5 is a model estimate calibrated against EPA station data; underlying hourly station observations are not included.",
+        "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json."
       ]
     },
     {
@@ -437,13 +441,32 @@
         "AOI intersection does not establish current mission-date illumination, ice accessibility, rover trafficability, landing safety or mission suitability.",
         "Raw shapefile sidecars are downloaded and SHA-256 hashed during the build; only the derived site-specific JSON summary is committed."
       ]
+    },
+    {
+      "id": "suparco_space4climate_public_products",
+      "state": "reference_only",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "name": "SUPARCO Space4Climate published monitoring reports and field-activity documentation",
+      "url": "https://space4climate.gov.pk/latest-updates/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "data/suparco/public_product_inventory.json",
+        "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
+      ],
+      "limitations": [
+        "Catalogue of published summaries, not a downloaded/decoded source raster or vector dataset.",
+        "Do not classify satellite-derived summaries as ANALOG-X in-situ field observations.",
+        "Glacier field activities are documented but raw readings, station coordinates, UTC times, instrument/calibration and uncertainty are not exposed.",
+        "PDGL reporting denominator differs between bulletins and requires reconciliation before trend analysis.",
+        "See data/suparco/public_product_inventory.json for product-specific limitations."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 25985,
-      "sha256": "98e51676f6e70977fea30a5e49a8343cce9f7d17f36e0056d9b41d4f4b8b4ad6",
+      "size_bytes": 26767,
+      "sha256": "b44ad500790e1136e4605c2d2bf59d647ee0dfc0b41b122848cb2e47fbe765b6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1030,8 +1053,14 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 28103,
-      "sha256": "e1391ca7dce746eab98f5fc99307bfd7ebf6d1d101fc16fb00586c35465c5ed2",
+      "size_bytes": 31051,
+      "sha256": "26c8ba4b6c3f29fe428902268d793833f61afb0c45eaa3374754419e1ad031f4",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/suparco/public_product_inventory.json",
+      "size_bytes": 13379,
+      "sha256": "21cf6e3e44213d127cc8dfbd782ed6303bd4a00e4467eeb26275ef0e1d35b7f8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1686,6 +1715,12 @@
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
       "size_bytes": 23740,
       "sha256": "835fc88b47e4c10c5b516ee9dcb3c7352ba0aa586fe4e82f99a656f94751e469",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
+      "size_bytes": 9282,
+      "sha256": "db310906c9a873ab24b92ea1b8bd21ea7bc9d644b3f040d0177040c3946f1109",
       "evidence_class_hint": "method_or_documentation"
     },
     {
