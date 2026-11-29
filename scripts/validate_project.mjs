@@ -211,6 +211,13 @@ assert.equal(wacPolar.percentage_based?.resolution_m_per_pixel, 100, "Expected 1
 assert(wacPolar.time_weighted?.illumination_percent?.pixels_at_or_below_5_percent_area_fraction > 60, "WAC low-illumination proxy summary missing");
 assert(readinessHtml.includes("renderLunarPolar") && readinessHtml.includes("lunarPolarMetrics"), "Mission readiness dashboard must display the processed lunar environment evidence");
 assert(["awaiting_source_processing", "mapped_psr_intersects_study_window", "no_source_psr_intersects_study_window"].includes(lunarPsr.status), "PGDA PSR report must use an explicit processing/intersection state");
+assert.equal(lunarPsr.source.product, "LPSR_80S_20MPP_ADJ", "PSR report must use the full mapped south-polar inventory");
+assert.equal(lunarPsr.analysis.feature_count_in_source, 506349, "Full PGDA PSR inventory feature count changed; re-audit before release");
+assert.equal(lunarPsr.analysis.attribute_traceability.nonempty_source_id_count, 506349, "Every PGDA PSR source ID must be traceable");
+assert.equal(lunarPsr.analysis.attribute_traceability.duplicate_source_id_count, 0, "PGDA PSR source IDs must be unique");
+assert.equal(lunarPsr.analysis.intersecting_polygon_count_within_source, 1421, "Shackleton PGDA PSR intersection count changed; re-audit before release");
+assert.equal(lunarPsr.analysis.geometry_repair_count, 10, "PGDA PSR geometry-repair count changed; re-audit before release");
+assert(readinessHtml.includes("506,349 source polygons") && readinessHtml.includes("The full NASA PGDA LPSR_80S_20MPP_ADJ vector inventory"), "Mission readiness must disclose the full PSR source inventory and limitations");
 assert(read("scripts/process_lunar_psr_vectors.py").includes('PRODUCT_ID = "LPSR_80S_20MPP_ADJ"') && read("scripts/process_lunar_psr_vectors.py").includes("def analyze_psr_features") && read("scripts/process_lunar_psr_vectors.py").includes("iter_features()"), "Full NASA PGDA LOLA PSR vector processor is missing");
 assert(readinessHtml.includes("lola_psr_site_overlap.json") && readinessHtml.includes("mapped_psr_intersects_study_window") && readinessHtml.includes("not a water-ice detection"), "Mission readiness must show the PGDA PSR boundary result with the ice-evidence limitation");
 assert(read("tests/test_lunar_psr_intersection.py").includes("test_detects_psr_intersection_and_reports_clipped_geometry"), "Lunar PSR AOI-intersection regression tests are missing");
