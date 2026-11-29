@@ -24,8 +24,31 @@ Therefore the public sources now support these separate statuses: (1) SUPARCO gr
 | [EMIS](https://saccs.sgs-suparco.gov.pk/emis/) | [Environment](https://space4climate.gov.pk/environment/) | Satellite pollutants/GHG/aerosols, meteorology, smog bulletins; live WMS/WFS/WCS services and a 2,363-feature atmospheric point series | Portal atmospheric records retrieved; station/instrument provenance is unverified, so not certified in-situ field data |
 | [GeoForestry](https://saccs.sgs-suparco.gov.pk/geoforestry/) | [Forestry](https://space4climate.gov.pk/forestry/) | National/district forest mapping, disturbance, biomass, fire and multi-epoch change; separate SUPARCO forestry study documents field carbon sampling | Field sampling is documented (trees/shrubs/herbs/litter), but no raw plot measurements or coordinates were retrieved from the public portal |
 | [Glacier](https://saccs.sgs-suparco.gov.pk/glacier/) | [Glaciers](https://space4climate.gov.pk/glaciers/) | Glacier change, velocity, lake/GLOF monitoring, snow and debris mapping; dated Hunza and lake reports | Field activities are documented, but no raw field tables, GNSS, core or GPR records were exposed |
-| [Geo-Waterways](https://saccs.sgs-suparco.gov.pk/geo-waterways/) | [Waterways](https://space4climate.gov.pk/waterways/) | River migration, bank erosion, deposition, floodplain encroachment | No gauge series, reach geometries or raw layer download |
-| [Coastal](https://saccs.sgs-suparco.gov.pk/coastal/) | [Coastal Dynamics](https://space4climate.gov.pk/coastal-dynamics/) | Shoreline erosion/accretion, mangroves, SST, chlorophyll-a, salinity and subsidence | No tide-gauge series, samples, transects or raw shoreline vectors |
+| [Geo-Waterways](https://saccs.sgs-suparco.gov.pk/geo-waterways/) | [Waterways](https://space4climate.gov.pk/waterways/) | River migration, bank erosion, deposition, floodplain encroachment, embankment and exposed-settlement map layers | Decoded small MVT samples for embankments and Larkana exposed-settlement polygons; no complete national layer, gauge series, flood-depth measurements or field bank transects |
+| [Coastal](https://saccs.sgs-suparco.gov.pk/coastal/) | [Coastal Dynamics](https://space4climate.gov.pk/coastal-dynamics/) | Shoreline erosion/accretion, mangroves, SST, chlorophyll-a, salinity, subsidence and coastal hazard summaries | Public page states shoreline rates, but no underlying tide-gauge series, GNSS benchmarks, field samples, transect geometries or machine-readable shoreline change records were retrieved |
+
+## Coastal Dynamics public summary — rates are published, raw transects not available
+
+SUPARCO's [Coastal Dynamics page](https://space4climate.gov.pk/coastal-dynamics/) describes a 1,001 km coastline and a coastal-change overview for **1999–2020**. The page reports the following summary values:
+
+| Area | Public-page statement |
+|---|---:|
+| Kahr Creek, Mango Darya and Sir Creek (Indus Delta) | Retreat up to 100.98 m/year; average 25.82 m/year |
+| Central Indus Delta creeks | Average erosion about 19.17 m/year |
+| Pasni (Makran Coast) | Retreat up to 82.02 m/year |
+| Kalmat Khor, Gwadar and Jiwani | Local accretion despite mild average erosion |
+
+These values are transcribed from the public thematic page. It does not expose the underlying per-transect start/end points, line geometries, shoreline extraction algorithm, positional accuracy, interval per transect, uncertainty or independent validation. They are published portal summary values, not raw field observations.
+
+The same page describes:
+- satellite altimetry, tide-gauge data and hydrodynamic models for sea-level-rise assessment;
+- InSAR and high-precision GNSS for land-subsidence monitoring;
+- satellite plus in-situ observations for SST, chlorophyll-a and salinity;
+- satellite ocean-colour/SST/turbidity products for harmful algal bloom monitoring.
+
+This describes a monitoring approach and claimed measurement capability. The supplied public page does not provide the underlying tide-gauge rows, GNSS station time series, water samples, instrument logs or field transects. [The coastal product summary is registered in the structured inventory](../data/suparco/public_product_inventory.json); no numeric field observation was created from the published rates.
+
+The official [Glaciers thematic page](https://space4climate.gov.pk/glaciers/) similarly describes optical/radar extent mapping, mass-balance assessment, satellite feature-tracking velocity, supraglacial lake/GLOF mapping, snow/melt and debris-cover analysis. It is evidence of monitoring scope, not a public download of glacier-specific mass-balance series, velocity vectors, GPR traces or ice-core records.
 
 ## Satellite-derived products now catalogued
 
