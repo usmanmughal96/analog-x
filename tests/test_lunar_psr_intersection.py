@@ -116,6 +116,19 @@ class LunarPsrIntersectionTests(unittest.TestCase):
         self.assertIsNone(result["nearest_boundary_within_report_radius_projected_plane_km"])
         self.assertEqual(result["nearest_psrs_within_radius"], [])
 
+    def test_full_inventory_processor_accepts_single_pass_iterables(self):
+        cx, cy = self.center
+        inside = box(cx + 100, cy + 100, cx + 200, cy + 200)
+        features = (
+            ({"gid": str(i), "name": f"test-{i}", "area_km2": 0.01}, inside)
+            for i in range(3)
+        )
+        result = analyze_psr_features(features, self.aoi, self.center, self.inverse)
+        self.assertEqual(result["feature_count_in_source"], 3)
+        self.assertEqual(result["attribute_traceability"]["nonempty_source_id_count"], 3)
+        self.assertEqual(result["attribute_traceability"]["duplicate_source_id_count"], 0)
+        self.assertEqual(result["positive_area_overlap_count_within_source"], 3)
+
 
 def parse_projection_from_wkt(wkt):
     from pyproj import CRS
