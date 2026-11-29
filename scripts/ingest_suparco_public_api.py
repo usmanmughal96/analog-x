@@ -56,11 +56,13 @@ PUBLIC_GIS_PROBES = [
     ("waterways_exposed_settlement_vector_tile_root",
      BASE + "/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
     ("waterways_exposed_settlement_vector_tile_app",
-     BASE + "/geo-waterways/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
+     BASE + "/vector-api/api/v1/waterways/tiles/exposed_settlement/0/0/0.pbf"),
     ("waterways_flood_2025_vector_tile_app",
-     BASE + "/geo-waterways/api/v1/waterways/tiles/flood_2025/0/0/0.pbf"),
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2025/0/0/0.pbf"),
     ("waterways_embankments_vector_tile_app",
-     BASE + "/geo-waterways/api/v1/waterways/tiles/embankments/0/0/0.pbf"),
+     BASE + "/vector-api/api/v1/waterways/tiles/embankments/0/0/0.pbf"),
+    ("waterways_flood_2022_vector_tile_app",
+     BASE + "/vector-api/api/v1/waterways/tiles/flood_2022/0/0/0.pbf"),
 ]
 SENSITIVE_PATH = re.compile(r"(/api/area/csv/)[^/]+(/)", re.I)
 
@@ -124,6 +126,10 @@ def extract_waterways_client_config(js_text: str) -> dict:
             break
     url_pattern = re.compile(r"""["'](https?://[^'"\s]+)["']""")
     urls = sorted(set(url_pattern.findall(js_text)))
+    runtime_base_candidates = sorted(set(re.findall(
+        r"""\\bV\\s*=\\s*window\\.location\\.origin\\s*\\+\\s*["']([^"']+)["']""",
+        js_text
+    )))
     variable_contexts = []
     for match in list(re.finditer(r"\bV\b", js_text))[:18]:
         start, end = max(0, match.start() - 170), min(len(js_text), match.end() + 280)
@@ -152,6 +158,7 @@ def extract_waterways_client_config(js_text: str) -> dict:
     return {
         "script_bytes": len(js_text.encode("utf-8", "replace")),
         "V_assignments": assignments,
+        "runtime_base_candidates": runtime_base_candidates,
         "related_https_urls": safe_urls[:60],
         "V_token_contexts": variable_contexts,
         "V_parameter_contexts": parameter_contexts,
