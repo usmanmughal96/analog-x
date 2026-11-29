@@ -1126,7 +1126,47 @@
     "instrument_and_calibration_available": false,
     "uncertainty_available": false,
     "sample_ids_and_custody_available": false,
-    "field_sampling_studies_documented": 1
+    "field_sampling_studies_documented": 1,
+    "published_sources": [
+      {
+        "id": "apsco_2021_forest_carbon_project_completion",
+        "organization": "Asia-Pacific Space Cooperation Organization (APSCO)",
+        "source_url": "https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf",
+        "source_page": 26,
+        "publication_year": 2021,
+        "project_name": "Forest Carbon Stock Assessment Using Geospatial Technologies",
+        "role": "SUPARCO-led APSCO project",
+        "reported_facts": [
+          "Project final acceptance review and final workshop held 1–4 November 2021; APSCO describes successful conclusion under SUPARCO leadership.",
+          "Project objectives explicitly included field measurements as baseline information for above-ground carbon stock estimation and forest type mapping.",
+          "Geospatial data acquisition included multi-satellite and UAV remote sensing, along with field measurement over Pakistan study areas.",
+          "Final outputs described by APSCO included the project report, algorithms for above-ground carbon assessment, and thematic maps with accuracy assessment; a research paper was presented."
+        ],
+        "additional_documentary_detail": "The APSCO report's pages 26–29 show the deliverable review and a DBH-measurement fieldwork image captioned 'DBH measurement of each tree in the plot', plus a final-workshop slide titled 'Estimation of Forest Carbon Stock using Field Data' with regression diagnostics and a thematic map.",
+        "raw_field_measurement_file_available_in_source": false,
+        "plot_coordinate_table_available_in_source": false,
+        "data_sheet_or_sample_identifiers_available_in_source": false,
+        "calibration_and_uncertainty_available_in_source": false,
+        "interpretation": "Independent institutional corroboration that a SUPARCO-led programme collected field measurements and produced field-calibrated modelling outputs. It does not expose the underlying plot-level numeric records in the public summary."
+      }
+    ],
+    "apsco_project_corroboration": {
+      "status": "institutional_field_measurement_activity_confirmed",
+      "source_url": "https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf",
+      "source_page": 26,
+      "report_year": 2021,
+      "final_workshop_dates": "2021-11-01 to 2021-11-04",
+      "project_led_by": "SUPARCO",
+      "evidence": [
+        "Field measurement over Pakistan study areas",
+        "DBH measurement per tree in plot (captioned deliverable-review image)",
+        "Field-data regression presentation with residual diagnostics",
+        "Project report, algorithms and thematic maps with accuracy assessment presented"
+      ],
+      "raw_plot_values_imported": false,
+      "project_field_ledger_changed": false,
+      "note": "A public institutional report corroborates fieldwork and outputs but does not itself expose the raw plot measurement table and coordinates."
+    }
   },
   "ingestion_decision": {
     "source_registry_state": "reference_only",
