@@ -598,21 +598,27 @@
       "state": "partially_processed",
       "data_type": "Portal-derived forest-cover summary statistics, species-class area distribution, top-10 district rankings and single map-tile samples",
       "resolution": "National stats JSON; top 10 districts; one 256x256 raster tile and one z0 Mapbox vector tile sample",
-      "coverage": "National response plus the top 10 reported districts, including Diamer, Kohistan, South Waziristan, Upper Dir, Rawalpindi, Mansehra, Swat, Thatta, Sujawal and Neelum",
+      "coverage": "National GeoForestry summaries, Balochistan and Sindh filtered district rankings, Chagai and Washuk administrative boundaries, and single low-zoom map-tile samples",
       "artifacts": [
         "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
         "data/suparco/api_responses/geoforestry_top_districts_2025.json",
+        "data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json",
+        "data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json",
+        "data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json",
+        "data/suparco/api_responses/geoforestry_district_boundaries_chagai.json",
+        "data/suparco/api_responses/geoforestry_district_boundaries_washuk.json",
         "data/suparco/api_responses/geoforestry_forest_cover_2025_vector_tile.pbf",
         "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
         "data/suparco/api_ingest_report.json"
       ],
       "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
       "limitations": [
-        "National 2019/2025 forest-cover totals and top-10 district ranking were retrieved from public GeoForestry JSON endpoints on 29 November 2026.",
-        "Summary statistics do not contain the underlying plot/sample records, classification algorithm version, training/validation split, error matrix or uncertainty.",
-        "One z0 vector tile and one 256x256 raster tile were sampled only; neither is a complete vector/raster dataset.",
-        "Do not treat modelled/mapped forest-cover outputs as direct field observations or as evidence of geology-site or rover terrain suitability.",
-        "The separate SUPARCO forestry field-sampling methodology reference describes actual sampling but raw plot values remain unavailable."
+        "Public GeoForestry stats routes returned national summary values, province-filtered summary/ranking outputs, and Chagai/Washuk administrative boundaries.",
+        "Summary statistics do not include the underlying plot/sample records, classification method/version, training/validation split, error matrix, QA or uncertainty.",
+        "One z0 vector tile and one 256x256 raster tile were sampled; neither is a complete national vector/raster download.",
+        "Chagai and Washuk boundaries are administrative MultiPolygons with label points, not GNSS field stations, candidate playa outlines or safe access routes.",
+        "Forest-cover and biomass map layers are remote-sensing/portal products, not direct field observations at the ANALOG-X geological candidate sites.",
+        "The separate SUPARCO forestry methodology reference describes field sample collection, but raw plot measurements remain unavailable."
       ]
     }
   ]
