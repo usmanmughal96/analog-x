@@ -1,0 +1,75 @@
+name: Build NASA PGDA Shackleton PSR intersection
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/process_lunar_psr_vectors.py"
+      - "tests/test_lunar_psr_intersection.py"
+      - ".github/workflows/process-lunar-psr-vectors.yml"
+  pull_request:
+    paths:
+      - "scripts/process_lunar_psr_vectors.py"
+      - "tests/test_lunar_psr_intersection.py"
+      - ".github/workflows/process-lunar-psr-vectors.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install geospatial dependencies
+        run: python -m pip install --upgrade requests pyshp pyproj shapely
+      - name: Run PSR geometry and metadata tests
+        run: python -m unittest tests.test_lunar_psr_intersection
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install geospatial dependencies
+        run: python -m pip install --upgrade requests pyshp pyproj shapely
+      - name: Run PSR geometry and metadata tests
+        run: python -m unittest tests.test_lunar_psr_intersection
+      - name: Download and process NASA PGDA source polygons
+        run: python scripts/process_lunar_psr_vectors.py
+      - name: Publish regenerated report and source registry
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Refresh NASA PGDA Shackleton PSR provenance and intersection" \
+            data/moon/lola_psr_site_overlap.json data/source_registry.json
+      - name: Summarise result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/moon/lola_psr_site_overlap.json").read_text())
+          a = report["analysis"]
+          print("PSR report:", report["status"])
+          print("Source polygons:", a["feature_count_in_source"])
+          print("Invalid/empty:", a["invalid_or_empty_geometry_count"])
+          print("Geometry repairs:", a["geometry_repair_count"])
+          print("Intersecting polygons:", a["intersecting_polygon_count_within_source"])
+          print("Union overlap (projected map-plane km2):", a["overlap_area_total_projected_map_plane_km2"])
+          print("DBF traceability:", a["attribute_traceability"])
+          PY
