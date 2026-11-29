@@ -12,7 +12,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/suparco/portal_access_audit.json"
-TIMEOUT = (10, 25)
+TIMEOUT = (8, 15)
+SCRIPT_TIMEOUT = (4, 8)
 HEADERS = {"User-Agent": "ANALOG-X public portal metadata audit/1.0 (+https://github.com/usmanmughal96/analog-x)"}
 SOURCES = [
     ("legacy_emis", "https://saccs.sgs-suparco.gov.pk/emis/"),
@@ -34,7 +35,7 @@ DATA_PATTERN = re.compile(
     r"\.nc(?:4)?(?:\?|$)|\.parquet(?:\?|$))", re.I
 )
 URL_IN_JS = re.compile(r"""['"]((?:https?:)?//[^'"]+|/[^'"]+)['"]""")
-MAX_SCRIPTS_PER_PAGE = 30
+MAX_SCRIPTS_PER_PAGE = 8
 MAX_CANDIDATES = 150
 
 
@@ -139,7 +140,7 @@ def main() -> None:
                         break
                     fetched_scripts += 1
                     try:
-                        js_response = session.get(js, timeout=TIMEOUT)
+                        js_response = session.get(js, timeout=SCRIPT_TIMEOUT)
                         if not js_response.ok:
                             continue
                         for raw in URL_IN_JS.findall(js_response.text):
