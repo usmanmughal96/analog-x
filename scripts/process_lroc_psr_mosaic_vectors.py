@@ -262,6 +262,12 @@ def polygon_comparison(
         float(pgda_union.intersection(lroc_union).area)
         if pgda_union is not None and lroc_union is not None else 0.0
     )
+    pgda_features_overlapping_lroc = 0
+    if lroc_union is not None:
+        pgda_features_overlapping_lroc = sum(
+            1 for geometry in pgda_clipped_geometries
+            if not geometry.is_empty and geometry.intersection(lroc_union).area > 0
+        )
     union_area = (
         float(pgda_union.union(lroc_union).area)
         if pgda_union is not None and lroc_union is not None
@@ -271,6 +277,7 @@ def polygon_comparison(
         "lroc_intersecting_feature_count": intersecting_count,
         "lroc_positive_area_intersection_count": positive_overlap_count,
         "lroc_features_overlapping_pgda_union_count": lroc_pgda_matches,
+        "pgda_features_overlapping_lroc_union_count": pgda_features_overlapping_lroc,
         "pgda_union_area_projected_map_plane_km2": round(pgda_area / 1_000_000.0, 6),
         "lroc_union_area_projected_map_plane_km2": round(lroc_area / 1_000_000.0, 6),
         "pgda_lroc_union_intersection_area_projected_map_plane_km2": round(intersection_area / 1_000_000.0, 6),
@@ -306,7 +313,7 @@ def build_atlas_centroid_reference(target_crs: CRS, aoi) -> dict[str, Any]:
     }
 
 
-def load_pgda_clipped_union(pgda: dict, center: tuple[float, float]):
+def load_pgda_clipped_geometries(pgda: dict, center: tuple[float, float]):
     from shapely.geometry import shape
     geometries = []
     for row in pgda["analysis"]["intersecting_psrs"]:
@@ -318,8 +325,33 @@ def load_pgda_clipped_union(pgda: dict, center: tuple[float, float]):
             if not geom.is_empty:
                 geometries.append(geom)
     if not geometries:
-        return None
-    return unary_union(geometries)
+        return []
+    return geometries
+
+
+def update_source_registry() -> None:
+    registry_path = ROOT / "data/source_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    row = next((item for item in registry.get("sources", []) if item.get("id") == "lroc_psr_atlas"), None)
+    if row is None:
+        raise ValueError("LROC PSR Atlas source row is missing from source registry")
+    row.update({
+        "state": "processed",
+        "data_type": "LROC South Pole PSR Mosaic companion shapefile, transformed and compared against NASA PGDA LOLA PSR polygons",
+        "coverage": "80°S–90°S companion digitization of PSRs >5 km² from LROC mosaic imagery; underlying horizon support 60 m/pixel (82°S–90°S) and 120 m/pixel (81°S–82°S)",
+        "artifacts": [
+            "data/moon/lroc_psr_mosaic_site_overlap.json",
+            "data/moon/lola_psr_site_overlap.json"
+        ],
+        "url": SOURCE_PAGE,
+        "limitations": [
+            "Companion shapefile is digitized from LROC PSR mosaic imagery and includes polygons larger than 5 km²; it is a distinct product from the full PGDA 506,349-feature vector inventory.",
+            "The page reports horizon support from polar DTMs at 60–120 m/pixel; it is not a 10 m or 20 m native PSR boundary product.",
+            "Both the LROC companion and PGDA source are LOLA/horizon-derived, so their comparison is cross-product consistency, not independent sensor ground truth.",
+            "The shapefile geometry is not evidence of water ice, resource abundance or accessibility, nor a mission-date illumination forecast or rover-safety clearance."
+        ]
+    })
+    registry_path.write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -328,8 +360,8 @@ def main() -> None:
     bounds = pgda["study_window"]["bounds_projected_m"]
     aoi = box(*bounds)
     center = tuple(pgda["study_window"]["center_projected_m"])
-    pgda_union = load_pgda_clipped_union(pgda, center)
-    if pgda_union is None:
+    pgda_clipped_geometries = load_pgda_clipped_geometries(pgda, center)
+    if not pgda_clipped_geometries:
         raise ValueError("PGDA report does not contain clipped Shackleton polygon geometry")
 
     session = requests.Session()
@@ -354,7 +386,7 @@ def main() -> None:
         features, repair_count, invalid_count = transform_lroc_features(
             lroc_records, lroc_source_crs, target_crs
         )
-        comparison = polygon_comparison(aoi, [pgda_union], features)
+        comparison = polygon_comparison(aoi, pgda_clipped_geometries, features)
         atlas = build_atlas_centroid_reference(target_crs, aoi)
 
     output = {
@@ -403,6 +435,7 @@ def main() -> None:
         "source_features": source_count,
         "valid_reprojected_features": len(features),
         "lroc_aoi_intersections": comparison["lroc_positive_area_intersection_count"],
+        "pgda_polygons_overlapping_lroc": comparison["pgda_features_overlapping_lroc_union_count"],
         "pgda_lroc_iou": comparison["pgda_lroc_union_jaccard_iou"],
         "atlas_centroid_inside_aoi": atlas["centroid_inside_aoi"],
     }, indent=2))
