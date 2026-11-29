@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-29T17:26:54Z",
+  "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
+  "pages": [
+    {
+      "id": "legacy_emis",
+      "requested_url": "https://saccs.sgs-suparco.gov.pk/emis/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/emis/",
+      "content_type": "text/html",
+      "title": "AtmosAware (Pakistan)",
+      "error": null,
+      "same_host_script_count": 8,
+      "candidate_count": 0,
+      "outbound_link_count": 1
+    },
+    {
+      "id": "legacy_geoforestry",
+      "requested_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "content_type": "text/html",
+      "title": "Geoforestry",
+      "error": null,
+      "same_host_script_count": 1,
+      "candidate_count": 0,
+      "outbound_link_count": 0
+    },
+    {
+      "id": "legacy_glacier",
+      "requested_url": "https://saccs.sgs-suparco.gov.pk/glacier/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/glacier/",
+      "content_type": "text/html",
+      "title": "GGP — Interactive Maps - Glacier Geospatial Portal",
+      "error": null,
+      "same_host_script_count": 0,
+      "candidate_count": 0,
+      "outbound_link_count": 1
+    },
+    {
+      "id": "legacy_geo_waterways",
+      "requested_url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "content_type": "text/html",
+      "title": "Waterways & Encroachment Portal",
+      "error": null,
+      "same_host_script_count": 1,
+      "candidate_count": 0,
+      "outbound_link_count": 0
+    },
+    {
+      "id": "legacy_coastal",
+      "requested_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
+      "content_type": "text/html",
+      "title": "Coastal Dynamics(Pakistan)",
+      "error": null,
+      "same_host_script_count": 12,
+      "candidate_count": 0,
+      "outbound_link_count": 1
+    },
+    {
+      "id": "environment",
+      "requested_url": "https://space4climate.gov.pk/environment/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://space4climate.gov.pk/environment/",
+      "content_type": "text/html",
+      "title": "Environment - Space 4 Climate",
+      "error": null,
+      "same_host_script_count": 39,
+      "candidate_count": 0,
+      "outbound_link_count": 59
+    },
+    {
+      "id": "forestry",
+      "requested_url": "https://space4climate.gov.pk/forestry/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://space4climate.gov.pk/forestry/",
+      "content_type": "text/html",
+      "title": "Forestry - Space 4 Climate",
+      "error": null,
+      "same_host_script_count": 39,
+      "candidate_count": 0,
+      "outbound_link_count": 59
+    },
+    {
+      "id": "glaciers",
+      "requested_url": "https://space4climate.gov.pk/glaciers/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://space4climate.gov.pk/glaciers/",
+      "content_type": "text/html",
+      "title": "Glaciers - Space 4 Climate",
+      "error": null,
+      "same_host_script_count": 39,
+      "candidate_count": 0,
+      "outbound_link_count": 55
+    },
+    {
+      "id": "waterways",
+      "requested_url": "https://space4climate.gov.pk/waterways/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://space4climate.gov.pk/waterways/",
+      "content_type": "text/html",
+      "title": "Waterways - Space 4 Climate",
+      "error": null,
+      "same_host_script_count": 39,
+      "candidate_count": 0,
+      "outbound_link_count": 55
+    },
+    {
+      "id": "coastal_dynamics",
+      "requested_url": "https://space4climate.gov.pk/coastal-dynamics/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://space4climate.gov.pk/coastal-dynamics/",
+      "content_type": "text/html",
+      "title": "Coastal Dynamics - Space 4 Climate",
+      "error": null,
+      "same_host_script_count": 39,
+      "candidate_count": 0,
+      "outbound_link_count": 72
+    },
+    {
+      "id": "latest_updates",
+      "requested_url": "https://space4climate.gov.pk/latest-updates/",
+      "status": "accessible",
+      "http_status": 200,
+      "final_url": "https://space4climate.gov.pk/latest-updates/",
+      "content_type": "text/html",
+      "title": "Latest Updates - Space 4 Climate",
+      "error": null,
+      "same_host_script_count": 40,
+      "candidate_count": 0,
+      "outbound_link_count": 70
+    }
+  ],
+  "candidate_data_endpoints": [
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/f4226e3adadef954017622b66f6fc9e3/VIIRS_SNPP_NRT",
+      "found_on": [
+        "legacy_emis"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/f4226e3adadef954017622b66f6fc9e3/VIIRS_SNPP_NRT/60.87,23.55,77.84,37.09/5",
+      "found_on": [
+        "legacy_emis"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+      "found_on": [
+        "legacy_emis",
+        "legacy_emis",
+        "legacy_emis"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://photon.komoot.io/api/",
+      "found_on": [
+        "legacy_geoforestry",
+        "legacy_geo_waterways"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://player.vimeo.com/api/player.js",
+      "found_on": [
+        "environment",
+        "forestry",
+        "glaciers",
+        "waterways",
+        "coastal_dynamics",
+        "latest_updates"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/boundaries/district",
+      "found_on": [
+        "legacy_geoforestry"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
+      "found_on": [
+        "legacy_glacier"
+      ],
+      "kind": "inline_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
+      "found_on": [
+        "legacy_glacier"
+      ],
+      "kind": "inline_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/raster/",
+      "found_on": [
+        "legacy_geoforestry",
+        "legacy_geoforestry"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/stats/forest-coverage",
+      "found_on": [
+        "legacy_geoforestry"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/stats/top-districts",
+      "found_on": [
+        "legacy_geoforestry"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/tiles/",
+      "found_on": [
+        "legacy_geoforestry",
+        "legacy_geoforestry",
+        "legacy_geoforestry"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/v1/waterways/cache/clear",
+      "found_on": [
+        "legacy_geo_waterways"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/api/v1/waterways/tiles/",
+      "found_on": [
+        "legacy_geo_waterways",
+        "legacy_geo_waterways",
+        "legacy_geo_waterways",
+        "legacy_geo_waterways",
+        "legacy_geo_waterways",
+        "legacy_geo_waterways"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/data/Lahore_1985-2015.tif",
+      "found_on": [
+        "legacy_geo_waterways"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php",
+      "found_on": [
+        "legacy_emis"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "found_on": [
+        "legacy_geo_waterways"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      "found_on": [
+        "legacy_emis"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "found_on": [
+        "legacy_emis"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+      "found_on": [
+        "legacy_geoforestry"
+      ],
+      "kind": "same_host_script"
+    },
+    {
+      "url": "https://space4climate.gov.pk/wp-json/",
+      "found_on": [
+        "environment",
+        "forestry",
+        "glaciers",
+        "waterways",
+        "coastal_dynamics",
+        "latest_updates"
+      ],
+      "kind": "inline_script"
+    }
+  ],
+  "candidate_count": 21,
+  "reuse_license_verified": false,
+  "bulk_data_downloaded": false,
+  "ingestion_policy": "Do not ingest candidates until endpoint ownership, public access, schema, coordinate reference system, timestamps, QA, licensing and data-volume constraints are reviewed."
+}
