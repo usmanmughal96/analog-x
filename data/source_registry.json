@@ -429,19 +429,21 @@
       "id": "uahirise_nili_patera_dtm",
       "name": "University of Arizona HiRISE DTM — Nili Patera moving dunes",
       "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
-      "state": "metadata_only",
-      "data_type": "Stereo-derived areoid-elevation DTM with associated orthorectified HiRISE images",
+      "state": "processing_pipeline_added",
+      "data_type": "Stereo-derived PDS3 attached-label HiRISE DTM with co-located MOLA 64 ppd observation-count context",
       "resolution": "Published map scale 1.01 m/pixel for the Nili Patera DTM record",
       "coverage": "Nili Patera moving-dune field; PDS label bounds 8.650757405385–8.9115110029789°N and 67.26487883–67.38538575°E. The footprint does not intersect ANALOG-X's original MOLA comparison AOI, which ends at 67.2561430698°E.",
       "artifacts": [
-        "data/planetary/archive_discovery.json"
+        "data/planetary/archive_discovery.json",
+        "data/mars/nili_patera_hirise_local.json"
       ],
       "url": "https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890",
       "limitations": [
-        "The original MOLA comparison AOI ends at 67.2561430698°E; the DTM's PDS-label western bound is 67.26487883°E, so the two bounding boxes do not intersect.",
-        "The wider archive discovery box includes the DTM so it can be catalogued as a separate adjacent dune-field reference; it is not a new MOLA comparison AOI.",
-        "The embedded label was inspected using a 256 KiB HTTP Range read; the approximately 430 MB source .IMG raster has not been downloaded, decoded or processed.",
-        "The label's bounding-box test does not establish rover safety, route suitability or scientific equivalence."
+        "The full 430,063,620-byte raster has been identified and a reproducible processing workflow added; state remains processing_pipeline_added until the workflow commits a verified output.",
+        "The DTM PDS-label bounding box does not intersect the original MOLA comparison AOI; the matching MOLA values are extracted over the separate DTM footprint only.",
+        "The local study is a moving-dune observation and may contain temporal surface change between HiRISE stereo and MOLA mapping epochs.",
+        "Area-averaged DTM elevation compared with MOLA 64 ppd binned elevation is sensitive to spatial support, vertical datum, image/track registration and observation counts.",
+        "The 10 m resampled slope/relief descriptors are not native-pixel hazard maps or rover safety evidence."
       ]
     },
     {
