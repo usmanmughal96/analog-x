@@ -112,7 +112,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | Global GLO-90 inventory | **26,475 / 26,475 land tiles** | Complete enumerated land inventory; zero reported tile failures; 5,852,396 windows evaluated |
 | Moon shortlist | **1,200 candidates** | Target-specific core terrain shortlist passes schema, ordering and rank-integrity checks |
 | Mars shortlist | **1,200 candidates** | Separate target-specific core terrain shortlist passes schema, ordering and rank-integrity checks |
-| Rank-family sensitivity | **11 blends / target** | Moon top-25 median overlap with core = 0; Mars = 0; this is a sensitivity warning, not external accuracy |
+| Rank-family sensitivity | **11 blends / target** | Median top-25 overlap: Moon 7, Mars 4; one candidate per target persists through all blends; diagnostic only |
 | Planetary archive discovery | **4 HiRISE DTM · 12 MOLA · 20 LOLA records** | ODE discovery remains metadata-only; a separate workflow now processes the adjacent 1.01 m/pixel DTM and co-located MOLA 64 ppd window; first full raster run pending. The separate Diviner PRP thermal summary is processed |
 | 2023 land-cover context | **2,391 / 2,400 windows** | Shortlist enrichment; not geology or field truth |
 | NASA POWER global context | **200 / 200 points** | Top-100-per-target coordinate context; not field measurements |
