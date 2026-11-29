@@ -1,9 +1,9 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v24";
+const CACHE_VERSION="analogx-offline-v25";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
- "./","./index.html","./demo.html","./transferability.html","./discovery.html","./global-discovery.html","./field-validation.html","./mission-readiness.html","./independent-review.html","./manifest.webmanifest",
+ "./","./index.html","./demo.html","./transferability.html","./discovery.html","./global-discovery.html","./field-validation.html","./mission-readiness.html","./independent-review.html","./suparco-evidence.html","./manifest.webmanifest",
  "./assets/analogx-labs.js?v=20261115-offline",
  "./assets/analogx-labs.css?v=20261115-offline",
  "./assets/analogx-scout.css?v=20261114-portalfix",
@@ -12,7 +12,7 @@ const APP_FILES=[
  "./assets/analogx-field-passport.css?v=20261115-offline"
 ];
 const DATA_FILES=[
- "./data/agents/candidate_catalog.json","./data/transferability/transferability.json","./data/field_validation/campaign_plan.json","./data/analog_benchmark/regional_window_scan.json","./data/source_registry.json","./science/field_validation_protocol.json","./data/field_validation/observations.json","./data/validation/quantitative_validation.json","./data/validation/independent_analog_review_packet.json","./data/validation/independent_analog_label_validation.json","./data/validation/rover_mobility_assessment.json","./data/validation/atfa_external_review_packet.json",
+ "./data/suparco/public_product_inventory.json","./data/agents/candidate_catalog.json","./data/transferability/transferability.json","./data/field_validation/campaign_plan.json","./data/analog_benchmark/regional_window_scan.json","./data/source_registry.json","./science/field_validation_protocol.json","./data/field_validation/observations.json","./data/validation/quantitative_validation.json","./data/validation/independent_analog_review_packet.json","./data/validation/independent_analog_label_validation.json","./data/validation/rover_mobility_assessment.json","./data/validation/atfa_external_review_packet.json",
  "./data/planetary/pds_search.json","./data/planetary/archive_discovery.json","./data/nasa/modis_browse_index.json","./data/power/index.json",
  "./data/power/koh.json","./data/power/dallol.json","./data/power/atacama.json",
  "./data/power/mcmurdo.json","./data/power/haughton.json","./data/power/iceland.json",
