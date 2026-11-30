@@ -11,6 +11,8 @@ from scripts.process_nili_patera_ctx_dtms import (
     select_core_products,
     select_products_by_qa,
     trusted_asset_href,
+    classify_published_qa,
+    summarize_bias_removed_residuals,
 )
 
 
@@ -155,6 +157,60 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         self.assertEqual(mola_aoi_window(), (5174, 5207, 4271, 4305))
         rows = mola_aoi_window()
         self.assertEqual((rows[1] - rows[0], rows[3] - rows[2]), (33, 34))
+
+    def test_project_qa_screen_flags_large_mean_median_and_spread(self):
+        result = classify_published_qa({
+            "mean_difference_m": 122.5,
+            "median_difference_m": 123.4,
+            "standard_deviation_difference_m": 9.5,
+        })
+        self.assertEqual(result["status"], "large_difference_review_required")
+        self.assertGreaterEqual(result["absolute_mean_difference_m"], 50.0)
+        self.assertIsNone(result["official_usgs_numeric_acceptance_threshold"])
+        self.assertIn("absolute_mean_difference_at_or_above_50m", result["reasons"])
+        self.assertIn("absolute_median_difference_at_or_above_50m", result["reasons"])
+
+    def test_project_qa_screen_is_not_a_hidden_acceptance_gate(self):
+        result = classify_published_qa({
+            "mean_difference_m": 2.1,
+            "median_difference_m": -1.4,
+            "standard_deviation_difference_m": 4.0,
+        })
+        self.assertEqual(result["status"], "no_project_triage_flag_not_a_quality_pass")
+        self.assertIsNone(result["official_usgs_numeric_acceptance_threshold"])
+        self.assertIn("not a USGS pass/fail threshold", result["note"])
+
+    def test_project_qa_screen_withholds_interpretation_when_metrics_missing(self):
+        result = classify_published_qa({
+            "mean_difference_m": None,
+            "median_difference_m": 2.0,
+            "standard_deviation_difference_m": 3.0,
+        })
+        self.assertEqual(result["status"], "not_assessable_missing_provider_qa_metrics")
+        self.assertEqual(result["missing_metrics"], ["mean_difference_m"])
+
+    def test_bias_removed_residual_is_diagnostic_and_does_not_mutate_arrays(self):
+        reference = np.asarray([100.0, 110.0, 120.0, 130.0])
+        candidate = reference + np.asarray([120.0, 121.0, 122.0, 123.0])
+        reference_before = reference.copy()
+        candidate_before = candidate.copy()
+        result = summarize_bias_removed_residuals(reference, candidate)
+        self.assertEqual(result["status"], "descriptive_constant_bias_decomposition_only")
+        self.assertAlmostEqual(result["mean_bias_m"], 121.5, places=6)
+        self.assertAlmostEqual(result["rmse_after_mean_bias_removal_m"], np.sqrt(1.25), places=6)
+        self.assertEqual(result["paired_count"], 4)
+        np.testing.assert_array_equal(reference, reference_before)
+        np.testing.assert_array_equal(candidate, candidate_before)
+        self.assertIn("not a corrected DTM", result["interpretation"])
+
+    def test_bias_removed_residual_handles_no_valid_pairs_and_shape_mismatch(self):
+        empty = summarize_bias_removed_residuals(
+            np.asarray([np.nan, np.nan]), np.asarray([1.0, 2.0])
+        )
+        self.assertEqual(empty["status"], "no_paired_finite_values")
+        self.assertEqual(empty["paired_count"], 0)
+        with self.assertRaisesRegex(ValueError, "identical shapes"):
+            summarize_bias_removed_residuals(np.zeros((2,)), np.zeros((3,)))
 
 
 if __name__ == "__main__":
