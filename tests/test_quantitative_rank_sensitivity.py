@@ -96,6 +96,8 @@ class FeatureWeightSensitivityTests(unittest.TestCase):
         self.assertEqual(report["baseline_reproduction"]["max_absolute_score_difference"], 0.0)
         self.assertEqual(report["scenario_count"], 10)
         self.assertEqual(report["top_k"], 3)
+        self.assertIsNotNone(report["summary"]["spearman_vs_published_core_max"])
+        self.assertGreaterEqual(report["summary"]["spearman_vs_published_core_max"], report["summary"]["spearman_vs_published_core_median"])
         names = {trial["scenario"] for trial in report["weight_scenarios"]}
         self.assertIn("exclude_median_slope_deg", names)
         self.assertIn("upweight_p90_slope_deg_2x", names)
