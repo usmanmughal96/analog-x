@@ -165,6 +165,61 @@ def fetch_text_asset(
         response.close()
 
 
+def qa_numeric_summary(report: dict[str, Any]) -> dict[str, float | None]:
+    """Extract published QA summary values while retaining their original text."""
+    values = report.get("key_values", {})
+    aliases = {
+        "maximum_difference_m": ("Max difference", "Maximum difference"),
+        "minimum_difference_m": ("Min difference", "Minimum difference"),
+        "mean_difference_m": ("Mean difference",),
+        "median_difference_m": ("Median difference",),
+        "standard_deviation_difference_m": ("StdDev of difference", "Standard deviation of difference"),
+    }
+    output: dict[str, float | None] = {}
+    for output_key, keys in aliases.items():
+        raw = next((values.get(key) for key in keys if values.get(key) is not None), None)
+        match = re.search(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?", str(raw)) if raw is not None else None
+        output[output_key] = float(match.group(0)) if match else None
+    return output
+
+
+def build_catalogue_qa_inventory(
+    session: requests.Session,
+    discovery: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Retrieve each original-AOI CTX item's published MOLA comparison statistics."""
+    rows: list[dict[str, Any]] = []
+    for item in discovery.get("items", []):
+        if not isinstance(item, dict) or item.get("original_mola_aoi_stac_intersection") is not True:
+            continue
+        row = {
+            "product_id": item.get("id"),
+            "catalogue_bbox_overlap_fraction": overlap_fraction(item.get("bbox", [])),
+        }
+        try:
+            href = trusted_asset_href(item, "qa_metrics")
+            asset = fetch_text_asset(session, href)
+            parsed = parse_qa_metrics(asset["text"])
+            row.update({
+                "status": "retrieved",
+                "qa_metrics_asset": {key: value for key, value in asset.items() if key != "text"},
+                "published_qa_numeric_summary": qa_numeric_summary(parsed),
+                "qa_metrics": parsed,
+            })
+        except Exception as exc:
+            row.update({"status": "retrieval_error", "error": str(exc)[:1000]})
+        rows.append(row)
+    return sorted(
+        rows,
+        key=lambda row: (
+            row.get("published_qa_numeric_summary", {}).get("absolute_mean_difference_m") is None
+            if False else row.get("status") != "retrieved",
+            abs(row.get("published_qa_numeric_summary", {}).get("mean_difference_m") or float("inf")),
+            -float(row.get("catalogue_bbox_overlap_fraction", 0)),
+        ),
+    )
+
+
 def parse_qa_metrics(text: str) -> dict[str, Any]:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     key_values: dict[str, str] = {}
@@ -500,6 +555,7 @@ def _product_metrics(
     session: requests.Session,
     item: dict[str, Any],
     *,
+    qa_asset: dict[str, Any] | None = None,
     mola_elevation: np.ndarray,
     mola_counts: np.ndarray,
     mola_observed: np.ndarray,
@@ -510,7 +566,7 @@ def _product_metrics(
     product_id = str(item.get("id"))
     assets = item.get("assets", {})
     hrefs = {name: trusted_asset_href(item, name) for name in ("dtm", "qa_metrics", "mola_csv", "intersection_error")}
-    qa = fetch_text_asset(session, hrefs["qa_metrics"])
+    qa = qa_asset if isinstance(qa_asset, dict) else fetch_text_asset(session, hrefs["qa_metrics"])
     mola_csv = fetch_text_asset(session, hrefs["mola_csv"])
     QA_INFO = parse_qa_metrics(qa["text"])
     MOLA_CSV_INFO = parse_mola_csv(mola_csv["text"])
@@ -606,9 +662,17 @@ def _product_metrics(
         np.where(paired, mola_elevation, np.nan),
         np.where(paired, destination, np.nan),
     )
+    comparison["note"] = (
+        "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid "
+        "cells, compared only where MOLA counts are positive and CTX data are valid. "
+        "This is a controlled cross-product consistency check, not independent validation; "
+        "the USGS QA file also documents CTX–MOLA differences for the product."
+    )
     count_sensitivity = mola_count_threshold_sensitivity(
         mola_elevation, destination, mola_counts, paired
     )
+    for trial in count_sensitivity.get("threshold_trials", []):
+        trial["note"] = comparison["note"]
     result["original_mola_aoi_comparison"] = {
         "mola_grid": mola_coverage,
         "ctx_valid_cells_on_mola_grid": int(dtm_valid.sum()),
@@ -656,12 +720,29 @@ def main() -> None:
         "User-Agent": "ANALOG-X/1.0 (USGS CTX DTM processing; research prototype)",
         "Accept": "*/*",
     })
+    catalogue_qa_inventory = build_catalogue_qa_inventory(session, discovery)
+    qa_by_id = {
+        row["product_id"]: row
+        for row in catalogue_qa_inventory
+        if row.get("status") == "retrieved"
+    }
+    # The published QA comparison is a selection aid, not a validation score.
+    # Preserve the two greatest-overlap products for the spatial comparison, while
+    # retaining the full ten-product QA inventory for alternatives review.
     products = []
     product_errors = []
     for item in selected:
+        qa_asset = None
+        qa_row = qa_by_id.get(item.get("id"))
+        if qa_row:
+            qa_asset = {
+                **qa_row["qa_metrics_asset"],
+                "text": qa_row["qa_metrics"]["text_excerpt"],
+            }
         try:
             products.append(_product_metrics(
                 session, item,
+                qa_asset=qa_asset,
                 mola_elevation=mola_z,
                 mola_counts=mola_counts,
                 mola_observed=mola_observed,
@@ -755,6 +836,7 @@ def main() -> None:
             "selected_product_ids": [product["product_id"] for product in products],
         },
         "mola_source_artifacts": mola_artifacts,
+        "catalogue_qa_inventory": catalogue_qa_inventory,
         "products": products,
         "product_processing_errors": product_errors,
         "cross_product_consistency": cross_product,
