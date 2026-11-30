@@ -8,6 +8,7 @@ for the ANALOG-X score or as field observations.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from datetime import datetime, timezone
@@ -155,6 +156,81 @@ def build_feature_collection(
     }
 
 
+def audit_coordinate_attributes(
+    features: list[dict[str, Any]],
+    *,
+    geometry_attribute_tolerance_km: float = 0.1,
+) -> dict[str, Any]:
+    """Compare geometry coordinates with the layer's separate Lat/Lon attributes."""
+    if geometry_attribute_tolerance_km < 0:
+        raise ValueError("coordinate tolerance must be non-negative")
+    rows = []
+    for feature in features:
+        props = feature["properties"]
+        coords = feature["geometry"]["coordinates"]
+        attr_lat, attr_lon = props.get("Lat"), props.get("Lon")
+        item = {
+            "object_id": feature["id"],
+            "name": props.get("Name"),
+            "geometry_lon_lat": coords,
+            "attribute_lat_lon": [attr_lat, attr_lon],
+        }
+        if not _valid_number(attr_lat) or not _valid_number(attr_lon):
+            item.update({
+                "status": "missing_or_invalid_attribute_coordinates",
+                "geometry_attribute_distance_km": None,
+            })
+        else:
+            lat1, lon1 = float(coords[1]), float(coords[0])
+            lat2, lon2 = float(attr_lat), float(attr_lon)
+            if not -90 <= lat2 <= 90 or not -180 <= lon2 <= 180:
+                raise ValueError(
+                    f"Feature {feature['id']} attribute Lat/Lon are outside WGS84"
+                )
+            radians = math.radians
+            dlat = radians(lat2 - lat1)
+            dlon = radians(lon2 - lon1)
+            a = (
+                math.sin(dlat / 2) ** 2
+                + math.cos(radians(lat1)) * math.cos(radians(lat2))
+                * math.sin(dlon / 2) ** 2
+            )
+            distance = 6371.0088 * 2 * math.asin(min(1.0, math.sqrt(a)))
+            item["geometry_attribute_distance_km"] = round(distance, 4)
+            item["status"] = (
+                "consistent_within_tolerance"
+                if distance <= geometry_attribute_tolerance_km
+                else "coordinate_discrepancy_review_required"
+            )
+        rows.append(item)
+
+    distances = [
+        row["geometry_attribute_distance_km"]
+        for row in rows
+        if row["geometry_attribute_distance_km"] is not None
+    ]
+    discrepancies = [
+        row for row in rows
+        if row["status"] == "coordinate_discrepancy_review_required"
+    ]
+    return {
+        "method": (
+            "Great-circle distance between each WGS84 feature geometry and the "
+            "source Lat/Lon attributes; 0.1 km is a QA flag threshold, not a "
+            "positional-accuracy guarantee."
+        ),
+        "tolerance_km": geometry_attribute_tolerance_km,
+        "features_checked": len(rows),
+        "features_with_coordinate_discrepancy": len(discrepancies),
+        "maximum_geometry_attribute_distance_km": round(max(distances), 4) if distances else None,
+        "features": rows,
+        "interpretation": (
+            "Discrepancies must be resolved against source metadata or original field "
+            "footprints before spatial matching. Do not silently choose one coordinate."
+        ),
+    }
+
+
 def fetch_dataset(
     session: requests.Session | None = None,
     *,
@@ -272,6 +348,26 @@ def fetch_dataset(
                     "north": max(point[1] for point in geometry_coords),
                 },
                 "complete_object_id_coverage": True,
+                "source_coordinate_field_crosscheck": audit_coordinate_attributes(
+                    collection["features"]
+                ),
+                "feature_summary": {
+                    "analog_type_counts": {
+                        str(value): sum(
+                            1 for attrs in properties
+                            if attrs.get("AnalogType") == value
+                        )
+                        for value in sorted({
+                            attrs.get("AnalogType") for attrs in properties
+                            if attrs.get("AnalogType") not in (None, "", " ")
+                        })
+                    },
+                    "analog_body_populated_count": sum(
+                        1 for attrs in properties
+                        if attrs.get("AnalogBody") not in (None, "", " ")
+                    ),
+                    "feature_names": [attrs.get("Name") for attrs in properties],
+                },
             },
             "interpretation": {
                 "role": "External spatial reference inventory for task-specific analog benchmark design",
@@ -302,10 +398,11 @@ def main() -> None:
     collection, metadata = fetch_dataset(page_size=args.page_size)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.metadata_output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(collection, ensure_ascii=False, allow_nan=False) + "\n",
-        encoding="utf-8",
-    )
+    geojson_text = json.dumps(collection, ensure_ascii=False, allow_nan=False) + "\n"
+    args.output.write_text(geojson_text, encoding="utf-8")
+    metadata["download"]["geojson_sha256"] = hashlib.sha256(
+        geojson_text.encode("utf-8")
+    ).hexdigest()
     args.metadata_output.write_text(
         json.dumps(metadata, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",
