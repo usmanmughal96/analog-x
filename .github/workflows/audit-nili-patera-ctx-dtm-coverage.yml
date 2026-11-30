@@ -103,14 +103,39 @@ jobs:
                   "Could not retrieve provider QA metrics for every original-AOI product: "
                   + ", ".join(row.get("product_id", "unknown") for row in qa_failures)
               )
+          flagged = []
           for row in qa_inventory:
               metrics = row["published_qa_numeric_summary"]
+              screen = row.get("project_quality_screen")
+              if not isinstance(screen, dict) or not screen.get("status"):
+                  raise SystemExit(f"Missing project QA triage for {row['product_id']}")
+              if screen.get("official_usgs_numeric_acceptance_threshold") is not None:
+                  raise SystemExit("Do not describe the project triage threshold as an official USGS criterion")
+              if screen["status"] == "large_difference_review_required":
+                  flagged.append(row["product_id"])
               print(
                   f"provider QA {row['product_id']}: mean={metrics['mean_difference_m']} m; "
                   f"median={metrics['median_difference_m']} m; "
                   f"stddev={metrics['standard_deviation_difference_m']} m; "
-                  f"bbox overlap={row['catalogue_bbox_overlap_fraction']:.1%}"
+                  f"bbox overlap={row['catalogue_bbox_overlap_fraction']:.1%}; "
+                  f"ANALOG-X screen={screen['status']}"
               )
+          quality = report.get("quality_review", {})
+          if quality.get("products_with_large_difference_flag") != len(flagged):
+              raise SystemExit("Root CTX quality summary does not match its catalogue QA inventory")
+          selected_flagged = [
+              product["product_id"] for product in products
+              if product.get("project_quality_screen", {}).get("status") == "large_difference_review_required"
+          ]
+          if quality.get("selected_products_with_large_difference_flag") != len(selected_flagged):
+              raise SystemExit("Selected CTX quality summary is inconsistent")
+          print(json.dumps({
+              "provider_qa_products_flagged_for_review": len(flagged),
+              "selected_products_flagged_for_review": selected_flagged,
+              "project_triage_threshold_m": quality.get("project_triage_flag_m"),
+              "official_usgs_threshold": quality.get("official_usgs_numeric_acceptance_threshold"),
+              "interpretation": quality.get("status"),
+          }, indent=2))
           if report.get("cross_product_consistency", {}).get("status") != "computed_on_common_observed_mola_cells":
               raise SystemExit("Two-product co-located CTX consistency check did not complete")
           for product in products:
