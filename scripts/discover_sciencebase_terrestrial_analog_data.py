@@ -22,22 +22,27 @@ SEARCH_URL = "https://www.sciencebase.gov/catalog/items"
 PAGE_SIZE = 20
 MAX_PAGES_PER_QUERY = 2
 QUERY_TERMS = [
-    "Terrestrial Analogs Data Portal",
-    "planetary analog Atacama",
-    "Death Valley Mars rover",
-    "Pilot Valley Utah salts",
-    "Lake Salda Jezero",
-    "Verde Valley biosignature",
-    "Vikursundar Askja ripple",
-    "Medicine Lake lava caves",
-    "Kilauea lunar geology",
-    "McMurdo Dry Valleys Mars",
-    "University Valley Mars analog",
-    "Svalbard AMASE Mars",
-    "Chagai Nok Kundi playa",
-    "Hamun-i-Mashkel playa",
-    "Koh-i-Sultan volcanic",
-    "Hispar Glacier field data",
+    # Broad single-token probes test catalog indexing independently of place-name phrase matching.
+    "PAAD",
+    "10.5066/P9IFVZEX",
+    "Aeolian",
+    "dune",
+    "Mars",
+    "Atacama",
+    "Death Valley",
+    "Pilot Valley",
+    "Lake Salda",
+    "Verde Valley",
+    "Vikursundar",
+    "Medicine Lake",
+    "Kilauea",
+    "McMurdo",
+    "University Valley",
+    "Svalbard",
+    "Chagai",
+    "Hamun-i-Mashkel",
+    "Koh-i-Sultan",
+    "Hispar",
 ]
 
 
