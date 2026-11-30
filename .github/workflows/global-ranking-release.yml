@@ -37,6 +37,7 @@ on:
       - "scripts/fetch_usgs_analog_reference.py"
       - "tests/test_usgs_analog_reference.py"
       - "data/validation/known_analog_reference_cases.json"
+      - "tests/test_usgs_point_proximity.py"
       - ".github/workflows/global-ranking-release.yml"
   workflow_dispatch:
 permissions:
