@@ -713,7 +713,7 @@ def main() -> None:
             ) if False else {
                 "bias_m": round(float(np.mean(grids[1][common] - grids[0][common])), 4) if common.any() else None,
                 "mae_m": round(float(np.mean(np.abs(grids[1][common] - grids[0][common]))), 4) if common.any() else None,
-                "rmse_m": round(float(np.sqrt(np.mean((grids[1][common] - grids[0][common]) ** 2)), 4) if common.any() else None,
+                "rmse_m": round(float(np.sqrt(np.mean((grids[1][common] - grids[0][common]) ** 2))), 4) if common.any() else None,
             },
             "independence_limit": "Both CTX DTMs are MOLA-controlled products; their mutual consistency is not an independent validation set.",
         }
