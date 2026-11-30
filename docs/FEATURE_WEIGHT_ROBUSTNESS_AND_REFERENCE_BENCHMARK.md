@@ -58,7 +58,7 @@ Each research-context case currently has:
 - an `awaiting_independent_adjudication` review state;
 - an unverified spatial-footprint state and explicit limitations.
 
-The NASA gallery adds task-specific examples such as Death Valley rover hazard-avoidance rehearsal, Pilot Valley perchlorate/salt context, Lake Salda/ J ezero sediment context, Verde Valley biosignature-preservation research and Vikursundar repeat drone-DEM monitoring. Exact field polygons and station coordinates are not published in the gallery record used here, so these cases remain footprint-unverified. These cases are **not** positive examples, negative examples, ANALOG-X field observations or classifier ground truth. The registry builder enforces null labels and reports zero AUC-eligible labels. A named site cannot be geocoded to a 5.55 km candidate window by guessing a centroid.
+The NASA gallery adds task-specific examples such as Death Valley rover hazard-avoidance rehearsal, Pilot Valley perchlorate/salt context, Lake Salda/Jezero sediment context, Verde Valley biosignature-preservation research and Vikursundar repeat drone-DEM monitoring. Exact field polygons and station coordinates are not published in the gallery record used here, so these cases remain footprint-unverified. These cases are **not** positive examples, negative examples, ANALOG-X field observations or classifier ground truth. The registry builder enforces null labels and reports zero AUC-eligible labels. A named site cannot be geocoded to a 5.55 km candidate window by guessing a centroid.
 
 ## Retrieved spatial snapshot
 
@@ -112,4 +112,5 @@ The existing blind review packet deliberately samples across six rank strata. An
 - NASA Astrobiology, [Astrobiology Field Sites / Research Locations](https://astrobiology.nasa.gov/research-locations/): Atacama, Kīlauea, McMurdo Dry Valleys, University Valley and Svalbard entries describe different processes and experimental uses; they are not blanket analog labels.
 - NASA, [Artemis II crew geology training in Iceland](https://science.nasa.gov/missions/artemis/nasas-artemis-ii-crew-uses-iceland-terrain-for-lunar-training/): a crew-training context, not a claim of environmental equivalence.
 - NASA, [Apollo XIV geology training in Hawaii](https://science.nasa.gov/resource/apollo-xiv-geology-training-hawaii/): a historical lunar-geology field-training context, not independent validation of ANALOG-X scores.
+- NASA Science, [Planetary Analog Explorer](https://science.nasa.gov/solar-system/analog-explorer/): gallery descriptions of task-specific field-research contexts at Medicine Lake, Death Valley, Pilot Valley, Lake Salda, Verde Valley, Vikursundar/Askja, Kīlauea and Atacama. The gallery does not supply exact field-study polygons for this register.
 - USGS, [Known Terrestrial Analog Sites data catalog record](https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee).
