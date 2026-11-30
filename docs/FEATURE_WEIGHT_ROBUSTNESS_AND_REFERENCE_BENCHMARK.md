@@ -27,6 +27,20 @@ For each core feature independently, the diagnostic creates three alternatives w
 
 The equal-weight baseline plus nine perturbations produce ten scenarios per target. Each scenario records Spearman rank correlation against the published core ordering, top-25 overlap, selected candidate IDs and how often candidates remain selected.
 
+### Full-shortlist CI result (30 November 2026)
+
+The draft-PR CI step executed the new audit against all **1,200 Moon and 1,200 Mars candidate rows** in the committed release, and both targets reproduced the existing equal-weight scores successfully. Each target completed ten scenarios.
+
+| Target | Top-25 overlap min / median / max | Spearman vs published core min / median / max | Candidates remaining in top 25 in every scenario |
+|---|---:|---:|---:|
+| Moon | 1 / 20 / 25 | 0.4546 / 0.81505 / 1.0000 | 1 |
+| Mars | 3 / 17.5 / 25 | 0.4683 / 0.7884 / 1.0000 | 0 |
+
+This illustrates why reporting only full-list correlation would be misleading: broad ordering is moderately to strongly correlated in the tested scenarios, while membership at the very top of the shortlist is more sensitive. The minimum top-25 overlap was 1/25 for Moon and 3/25 for Mars. The result supports reporting score/rank uncertainty and avoiding a single definitive winner. It does **not** say the current top-ranked sites are wrong; it says the top-25 shortlist is not robust to the tested feature-weight choices.
+
+CI workflow: [Verify and release completed global ranking](https://github.com/usmanmughal96/analog-x/actions/runs/46423187102). The run's scientific-tests job passed, and release was correctly skipped for this draft PR; no main-branch release or deployment was performed by that workflow.
+
+
 **Interpretation:** this is a local sensitivity audit over the retained 1,200-candidate shortlist. It does not rescan the 26,475-tile inventory under each altered weighting. All inputs still come from the same Copernicus GLO-90 DSM; it is not independent-source validation, model accuracy, geologic equivalence or a probability. The published ranking remains unchanged.
 
 ## External analog reference register
