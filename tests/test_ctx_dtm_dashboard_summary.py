@@ -30,7 +30,7 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
             },
             "products": [{
                 "product_id": "CTX-A",
-                "catalogue_bbox_overlap_fraction": 0.73,
+                "catalogue_bbox_overlap_fraction_of_original_aoi": 0.73,
                 "remote_cog_access": {"source_pixel_size": [20.03, 20.03]},
                 "project_quality_screen": {
                     "status": "large_difference_review_required",
