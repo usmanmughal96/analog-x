@@ -21,7 +21,7 @@ Official references:
 - Committed report path: `data/validation/sciencebase_terrestrial_analog_discovery.json`
 - Source registry record: `sciencebase_terrestrial_analog_metadata_discovery`
 
-The harvester executes 16 bounded, task- and candidate-area search phrases. Each query requests a maximum of two 20-record pages and uses ScienceBase `loadInstances=true` to request fuller item metadata, including distribution information when available. The query terms cover NASA gallery contexts and the Chagai/Nok Kundi, Hamun-i-Mashkel, Koh-i-Sultan and Hispar research leads.
+The harvester executes 16 bounded, task- and candidate-area search phrases. Each query requests a maximum of two 20-record pages and uses ScienceBase `loadInstances=true` to request fuller item metadata, including distribution information when available. The 20 query terms cover short canonical words for NASA gallery contexts, the USGS PAAD title/DOI, and the Chagai/Nok Kundi, Hamun-i-Mashkel, Koh-i-Sultan and Hispar research leads. A separate pending PAAD record is maintained at `data/validation/paad_reference_inventory.json` because the DOI landing page confirms its release metadata but the downloadable file/WFS endpoint has not yet been resolved.
 
 For each result the script preserves stable item ID, title, summary, dates, parent, browse categories/types, tags, spatial metadata/extents, rights/citation, contacts, file names/types/sizes/URLs and distribution/service links. It merges duplicate item IDs across search phrases and retains the query terms that found each item.
 
