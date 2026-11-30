@@ -1,0 +1,131 @@
+import unittest
+
+from scripts.build_ctx_dtm_dashboard_summary import build_summary
+
+
+class CtxDtmDashboardSummaryTests(unittest.TestCase):
+    def setUp(self):
+        self.report = {
+            "generated_at_utc": "2026-11-30T17:00:00Z",
+            "status": "processed_ctx_dtms_over_original_mola_aoi",
+            "source": {
+                "publisher": "USGS Astrogeology",
+                "collection": "mro_ctx_controlled_usgs_dtms",
+                "collection_documentation": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+            },
+            "original_mola_aoi": {"name": "Test AOI", "bbox_wsen": [1, 2, 3, 4]},
+            "catalogue_inventory": {
+                "items_returned_for_original_aoi": 10,
+                "items_in_wider_context": 3,
+                "selected_product_count": 1,
+                "selected_product_ids": ["CTX-A"],
+            },
+            "quality_review": {
+                "status": "selected_products_require_provider_qa_review",
+                "products_with_large_difference_flag": 10,
+                "catalogue_products_with_retrieved_qa": 10,
+                "selected_products_with_large_difference_flag": 1,
+                "project_triage_flag_m": 50.0,
+                "official_usgs_numeric_acceptance_threshold": None,
+            },
+            "products": [{
+                "product_id": "CTX-A",
+                "remote_cog_access": {"source_pixel_size": [20.03, 20.03]},
+                "project_quality_screen": {
+                    "status": "large_difference_review_required",
+                    "absolute_mean_difference_m": 122.5,
+                    "absolute_median_difference_m": 123.4,
+                    "standard_deviation_difference_m": 9.5,
+                    "official_usgs_numeric_acceptance_threshold": None,
+                },
+                "qa_metrics": {"key_values": {
+                    "Mean difference": "122.5 meters",
+                    "Median difference": "123.4 meters",
+                    "StdDev of difference": "9.5 meters",
+                }},
+                "original_mola_aoi_comparison": {
+                    "mola_grid": {
+                        "total_cells": 1122,
+                        "observed_cells": 567,
+                        "observed_cell_coverage_pct": 50.5348,
+                    },
+                    "ctx_valid_cells_on_mola_grid": 398,
+                    "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 35.4724,
+                    "paired_observed_ctx_mola_cells": 255,
+                    "paired_coverage_pct_of_original_mola_aoi_grid": 22.7273,
+                    "paired_coverage_pct_of_observed_mola_cells": 44.9735,
+                    "paired_elevation_comparison_m": {
+                        "paired_cell_count": 255,
+                        "bias_dtm_minus_mola_m": 122.3774,
+                        "mae_m": 122.3774,
+                        "rmse_m": 122.8888,
+                        "pearson_r": 0.995345,
+                        "spearman_rho": 0.99396,
+                        "constant_bias_decomposition": {
+                            "status": "descriptive_constant_bias_decomposition_only",
+                            "mean_bias_m": 122.3774,
+                            "rmse_after_mean_bias_removal_m": 11.1997,
+                            "paired_count": 255,
+                        },
+                    },
+                },
+                "mola_control_csv": {
+                    "row_count": 7372,
+                    "coordinate_rows_inside_original_aoi": 1070,
+                },
+                "intersection_error_raster": {
+                    "status": "summarized_over_original_mola_aoi",
+                    "distribution": {
+                        "minimum": 0.69,
+                        "median": 1.80,
+                        "p90": 2.74,
+                        "maximum": 3.62,
+                    },
+                },
+            }],
+            "cross_product_consistency": {
+                "status": "computed_on_common_observed_mola_cells",
+                "common_cells": 255,
+                "common_coverage_pct_of_original_aoi_grid": 22.7273,
+                "difference_product_2_minus_product_1_m": {
+                    "bias_m": 1.8894,
+                    "mae_m": 6.9147,
+                    "rmse_m": 9.2956,
+                },
+                "independence_limit": "Both products are MOLA-controlled.",
+            },
+            "interpretation": {"not_rover_safety": "Not a safety result."},
+            "limitations": ["No independent validation."],
+        }
+
+    def test_summary_projects_provider_qa_and_mola_coverage(self):
+        summary = build_summary(self.report)
+        self.assertEqual(summary["quality_review"]["products_with_large_difference_flag"], 10)
+        self.assertIsNone(summary["quality_review"]["official_usgs_numeric_acceptance_threshold"])
+        self.assertEqual(summary["mola_coverage"]["observed_cells"], 567)
+        product = summary["products"][0]
+        self.assertEqual(product["qa_metrics"]["mean_difference_m"], 122.5)
+        self.assertEqual(product["qa_metrics"]["median_difference_m"], 123.4)
+        self.assertEqual(
+            product["original_mola_aoi_comparison"]["paired_elevation_comparison_m"]["rmse_m"],
+            122.8888,
+        )
+        self.assertEqual(
+            product["original_mola_aoi_comparison"]["paired_elevation_comparison_m"]["constant_bias_decomposition"]["rmse_after_mean_bias_removal_m"],
+            11.1997,
+        )
+
+    def test_summary_refuses_incomplete_or_unflagged_product_report(self):
+        bad = dict(self.report, status="awaiting_data")
+        with self.assertRaisesRegex(ValueError, "does not contain a completed"):
+            build_summary(bad)
+        bad = dict(self.report, quality_review=None)
+        with self.assertRaisesRegex(ValueError, "missing its provider-QA review summary"):
+            build_summary(bad)
+        bad = dict(self.report, products=[dict(self.report["products"][0], project_quality_screen=None)])
+        with self.assertRaisesRegex(ValueError, "missing project QA triage"):
+            build_summary(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
