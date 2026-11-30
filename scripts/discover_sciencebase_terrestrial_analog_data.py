@@ -61,13 +61,36 @@ def make_session() -> requests.Session:
 
 
 def _strings(value: Any) -> list[str]:
+    """Normalize ScienceBase facets that may be strings or labelled objects."""
     if value is None:
         return []
     if isinstance(value, str):
-        return [value] if value.strip() else []
+        return [value.strip()] if value.strip() else []
+    if isinstance(value, dict):
+        for key in ("name", "label", "title", "value"):
+            candidate = value.get(key)
+            if isinstance(candidate, str) and candidate.strip():
+                return [candidate.strip()]
+        return []
     if isinstance(value, list):
-        return [item.strip() for item in value if isinstance(item, str) and item.strip()]
+        normalized = []
+        for item in value:
+            normalized.extend(_strings(item))
+        return list(dict.fromkeys(normalized))
     return []
+
+
+def _is_service_link(link: dict[str, Any]) -> bool:
+    link_type = str(link.get("type", "")).strip().lower()
+    type_label = str(link.get("typeLabel", link.get("type_label", ""))).strip().lower()
+    uri = str(link.get("uri", link.get("url", ""))).strip().lower()
+    service_tokens = ("wms", "wfs", "wcs", "wmts", "csw", "ogc")
+    return (
+        link_type in {"servicecapabilitiesurl", "service"}
+        or any(token in link_type for token in service_tokens)
+        or any(token in type_label for token in service_tokens)
+        or ("service" in type_label and bool(uri))
+    )
 
 
 def extract_items(payload: dict[str, Any]) -> list[dict[str, Any]]:
@@ -116,6 +139,19 @@ def summarize_item(item: dict[str, Any], query_term: str) -> dict[str, Any]:
             "type_label": link.get("typeLabel"),
             "rel": link.get("rel"),
         })
+    web_links = item.get("webLinks", [])
+    if not isinstance(web_links, list):
+        web_links = []
+    summarized_web_links = [
+        {
+            "title": link.get("title"),
+            "uri": link.get("uri") or link.get("url"),
+            "type": link.get("type"),
+            "type_label": link.get("typeLabel") or link.get("type_label"),
+            "rel": link.get("rel"),
+        }
+        for link in web_links if isinstance(link, dict)
+    ]
 
     contacts = item.get("contacts", [])
     if not isinstance(contacts, list):
@@ -138,7 +174,7 @@ def summarize_item(item: dict[str, Any], query_term: str) -> dict[str, Any]:
         "title": item.get("title"),
         "summary": item.get("summary"),
         "query_terms": [query_term],
-        "item_url": item.get("link", {}).get("url") if isinstance(item.get("link"), dict) else None,
+        "item_url": (item.get("link", {}).get("url") if isinstance(item.get("link"), dict) else None) or f"https://www.sciencebase.gov/catalog/item/{item_id}",
         "parent_id": item.get("parentId"),
         "system_types": _strings(item.get("systemTypes")),
         "browse_categories": _strings(item.get("browseCategories")),
@@ -153,6 +189,7 @@ def summarize_item(item: dict[str, Any], query_term: str) -> dict[str, Any]:
         "file_count": len(file_summaries),
         "files": file_summaries,
         "distribution_links": distribution_links,
+        "web_links": summarized_web_links,
         "metadata_only": True,
         "source_dataset_downloaded": False,
         "field_footprint_verified": False,
@@ -214,13 +251,26 @@ def query_sciencebase(
             break
         offset += page_size
 
+    last_page_full = bool(
+        page_results and page_results[-1]["result_count"] >= page_size
+    )
+    if total_reported is not None:
+        truncated_by_bound: bool | None = total_reported > len(items_by_id)
+    elif len(page_results) >= max_pages and last_page_full:
+        truncated_by_bound = None
+    else:
+        truncated_by_bound = False
+
     return {
         "query": query_term,
         "reported_total": total_reported,
         "records_observed": len(items_by_id),
         "pages": page_results,
-        "truncated_by_bound": (
-            total_reported is not None and total_reported > len(items_by_id)
+        "truncated_by_bound": truncated_by_bound,
+        "truncation_status": (
+            "truncated" if truncated_by_bound is True
+            else "not_truncated" if truncated_by_bound is False
+            else "unknown_total_or_bound_reached"
         ),
         "items": list(items_by_id.values()),
     }
@@ -252,13 +302,16 @@ def build_inventory(
                     for value in item.get(key, []):
                         if value not in merged[item_id].get(key, []):
                             merged[item_id].setdefault(key, []).append(value)
-                merged[item_id]["file_count"] = max(
-                    merged[item_id].get("file_count", 0),
-                    item.get("file_count", 0),
-                )
+                merged[item_id]["file_count"] = len(merged[item_id].get("files", []))
+                for key in ("distribution_links", "web_links"):
+                    merged[item_id][key] = list({
+                        json.dumps(value, sort_keys=True): value
+                        for value in merged[item_id].get(key, []) + item.get(key, [])
+                    }.values())
 
     complete_queries = sum(1 for result in results if not result.get("error"))
-    truncated_queries = sum(1 for result in results if result.get("truncated_by_bound"))
+    truncated_queries = sum(1 for result in results if result.get("truncated_by_bound") is True)
+    truncation_unknown_queries = sum(1 for result in results if result.get("truncated_by_bound") is None)
     return {
         "schema_version": "1.0.0",
         "project": "ANALOG-X",
@@ -266,7 +319,7 @@ def build_inventory(
             "bounded_metadata_discovery_completed_with_errors"
             if errors else
             "bounded_metadata_discovery_completed_truncated"
-            if truncated_queries else
+            if truncated_queries or truncation_unknown_queries else
             "bounded_metadata_discovery_completed"
         ),
         "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -288,6 +341,7 @@ def build_inventory(
             "queries_completed": complete_queries,
             "query_errors": len(errors),
             "truncated_queries": truncated_queries,
+            "truncation_unknown_queries": truncation_unknown_queries,
             "bounded_search": True,
         },
         "summary": {
@@ -299,13 +353,10 @@ def build_inventory(
             ),
             "items_with_distribution_services": sum(
                 1 for item in merged.values()
-                if any(
-                    link.get("type") in {"wms", "wfs", "wcs", "serviceCapabilitiesUrl"}
-                    or "service" in str(link.get("type_label", "")).lower()
-                    for link in item.get("distribution_links", [])
-                )
+                if any(_is_service_link(link) for link in item.get("distribution_links", []) + item.get("web_links", []))
             ),
             "truncated_queries": truncated_queries,
+            "truncation_unknown_queries": truncation_unknown_queries,
             "downloaded_source_datasets": 0,
             "verified_field_study_footprints": 0,
             "benchmark_labels_created": 0,
