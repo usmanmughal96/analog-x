@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-30T13:14:23Z",
+  "source_run": {
+    "id": 46426335738,
+    "url": "https://github.com/usmanmughal96/analog-x/actions/runs/46426335738",
+    "artifact_name": "quantitative-validation-report-46426335738",
+    "artifact_sha256": "df75680618337c991e4fbbed0fba6671920d5652f016a02a3fbf86124fcb9539"
+  },
+  "global_inventory": {
+    "land_tiles_processed": 26475,
+    "land_tile_inventory_total": 26475,
+    "terrain_windows_evaluated": 5852396,
+    "shortlist_per_target": 1200
+  },
+  "ranking_sensitivity": {
+    "method": "For each of three core terrain descriptors, test 0.5x, 2x and exclusion weights, plus equal-weight baseline. The baseline must exactly reproduce the published core score.",
+    "moon": {
+      "candidate_pool_size": 1200,
+      "top_k": 25,
+      "scenario_count": 10,
+      "baseline_reproduction": {
+        "passed": true,
+        "max_absolute_score_difference": 0
+      },
+      "top_25_overlap": {
+        "min": 1,
+        "median": 20,
+        "max": 25
+      },
+      "spearman_vs_published_core": {
+        "min": 0.4546,
+        "median": 0.81505,
+        "max": 1
+      },
+      "stable_top_25_count": 1,
+      "stable_candidate_ids": [
+        "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24"
+      ],
+      "scenarios": [
+        {
+          "name": "equal_weight_baseline",
+          "spearman": 1,
+          "top_25_overlap": 25
+        },
+        {
+          "name": "downweight_median_slope_deg_0_5x",
+          "spearman": 0.852,
+          "top_25_overlap": 20
+        },
+        {
+          "name": "upweight_median_slope_deg_2x",
+          "spearman": 0.8166,
+          "top_25_overlap": 20
+        },
+        {
+          "name": "exclude_median_slope_deg",
+          "spearman": 0.5723,
+          "top_25_overlap": 8
+        },
+        {
+          "name": "downweight_p90_slope_deg_0_5x",
+          "spearman": 0.8821,
+          "top_25_overlap": 20
+        },
+        {
+          "name": "upweight_p90_slope_deg_2x",
+          "spearman": 0.8192,
+          "top_25_overlap": 21
+        },
+        {
+          "name": "exclude_p90_slope_deg",
+          "spearman": 0.6658,
+          "top_25_overlap": 8
+        },
+        {
+          "name": "downweight_p90_local_relief_m_0_5x",
+          "spearman": 0.8135,
+          "top_25_overlap": 20
+        },
+        {
+          "name": "upweight_p90_local_relief_m_2x",
+          "spearman": 0.8015,
+          "top_25_overlap": 20
+        },
+        {
+          "name": "exclude_p90_local_relief_m",
+          "spearman": 0.4546,
+          "top_25_overlap": 1
+        }
+      ]
+    },
+    "mars": {
+      "candidate_pool_size": 1200,
+      "top_k": 25,
+      "scenario_count": 10,
+      "baseline_reproduction": {
+        "passed": true,
+        "max_absolute_score_difference": 0
+      },
+      "top_25_overlap": {
+        "min": 3,
+        "median": 17.5,
+        "max": 25
+      },
+      "spearman_vs_published_core": {
+        "min": 0.4683,
+        "median": 0.7884,
+        "max": 1
+      },
+      "stable_top_25_count": 0,
+      "stable_candidate_ids": [],
+      "scenarios": [
+        {
+          "name": "equal_weight_baseline",
+          "spearman": 1,
+          "top_25_overlap": 25
+        },
+        {
+          "name": "downweight_median_slope_deg_0_5x",
+          "spearman": 0.8278,
+          "top_25_overlap": 17
+        },
+        {
+          "name": "upweight_median_slope_deg_2x",
+          "spearman": 0.7917,
+          "top_25_overlap": 18
+        },
+        {
+          "name": "exclude_median_slope_deg",
+          "spearman": 0.5601,
+          "top_25_overlap": 5
+        },
+        {
+          "name": "downweight_p90_slope_deg_0_5x",
+          "spearman": 0.8427,
+          "top_25_overlap": 17
+        },
+        {
+          "name": "upweight_p90_slope_deg_2x",
+          "spearman": 0.7851,
+          "top_25_overlap": 19
+        },
+        {
+          "name": "exclude_p90_slope_deg",
+          "spearman": 0.5774,
+          "top_25_overlap": 3
+        },
+        {
+          "name": "downweight_p90_local_relief_m_0_5x",
+          "spearman": 0.8001,
+          "top_25_overlap": 20
+        },
+        {
+          "name": "upweight_p90_local_relief_m_2x",
+          "spearman": 0.7787,
+          "top_25_overlap": 19
+        },
+        {
+          "name": "exclude_p90_local_relief_m",
+          "spearman": 0.4683,
+          "top_25_overlap": 4
+        }
+      ]
+    }
+  },
+  "documented_analog_reference_registry": {
+    "status": "reference_context_registry_prepared",
+    "case_count": 7,
+    "targets": {
+      "moon": 2,
+      "mars": 5
+    },
+    "awaiting_independent_review": 7,
+    "awaiting_verified_geospatial_footprint": 7,
+    "independently_adjudicated_reference_cases": 0,
+    "negative_control_count": 0,
+    "external_spatial_reference_dataset_count": 1,
+    "auc_eligible_labels": 0
+  },
+  "usgs_point_proximity": {
+    "status": "nearest_candidate_centres_computed",
+    "auc_eligible_labels": 0,
+    "method": "Great-circle distance to nearest centre among retained 1,200 candidate windows per target; separate geometry and source Lat/Lon coordinates retained.",
+    "sites": [
+      {
+        "id": 191,
+        "name": "Pisgah Lava Flow",
+        "type": "Volcanic",
+        "coordinate_offset_km": 0.023,
+        "coordinate_review_required": false,
+        "moon_km": 229.2056,
+        "mars_km": 100.2607
+      },
+      {
+        "id": 192,
+        "name": "Holuhraun Lava Flow",
+        "type": "Volcanic",
+        "coordinate_offset_km": 0.0024,
+        "coordinate_review_required": false,
+        "moon_km": 618.2644,
+        "mars_km": 84.7069
+      },
+      {
+        "id": 209,
+        "name": "Oskjuvatn",
+        "type": "Volcanic",
+        "coordinate_offset_km": 0,
+        "coordinate_review_required": false,
+        "moon_km": 606.0241,
+        "mars_km": 73.2525
+      },
+      {
+        "id": 214,
+        "name": "Baugur",
+        "type": "Volcanic",
+        "coordinate_offset_km": 3.5341,
+        "coordinate_review_required": true,
+        "moon_km": 614.5373,
+        "mars_km": 84.6188,
+        "attribute_based_moon_km": 617.4759,
+        "attribute_based_mars_km": 88.0211
+      }
+    ]
+  },
+  "field_validation": {
+    "observations_total": 0,
+    "independently_reviewed_observations": 0,
+    "state": "not_available"
+  },
+  "interpretation": [
+    "Feature-weight results are shortlist sensitivity diagnostics, not accuracy or independent-source validation.",
+    "All core descriptors come from the same Copernicus GLO-90 source family; the 26,475-tile inventory was not rescanned under each alternative weighting.",
+    "USGS distances are nearest-centre distances, not point-in-window intersections or evidence that those sites fail to be analogs.",
+    "The four USGS source records are volcanic context points; AnalogBody is blank for all. Baugur has a 3.5341 km geometry/attribute discrepancy.",
+    "No independent reviewer labels, AUC-eligible benchmark cases or ANALOG-X physical field observations are present."
+  ]
+}
