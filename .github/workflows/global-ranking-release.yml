@@ -28,6 +28,8 @@ on:
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - "scripts/process_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/build_ctx_dtm_dashboard_summary.py"
+      - "tests/test_ctx_dtm_dashboard_summary.py"
       - "scripts/audit_suparco_emis_quality.py"
       - "tests/test_suparco_emis_quality_audit.py"
   pull_request:
@@ -97,6 +99,8 @@ jobs:
           python -m unittest tests.test_nili_ctx_dtm_discovery
           python -m py_compile scripts/process_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_processing
+          python -m py_compile scripts/build_ctx_dtm_dashboard_summary.py
+          python -m unittest tests.test_ctx_dtm_dashboard_summary
           python -m py_compile scripts/audit_suparco_emis_quality.py
           python -m unittest tests.test_suparco_emis_quality_audit
 
@@ -211,6 +215,8 @@ jobs:
           key: analogx-nili-patera-hirise-mola-64ppd-v1
       - name: Process top co-located CTX DTM COGs and compare with observed MOLA
         run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json /tmp/nili_patera_ctx_dtm_discovery.json --output /tmp/nili_patera_ctx_dtm_processed.json --max-products 2
+      - name: Build compact CTX dashboard summary
+        run: python scripts/build_ctx_dtm_dashboard_summary.py --input /tmp/nili_patera_ctx_dtm_processed.json --output /tmp/nili_patera_ctx_dtm_dashboard_summary.json
       - name: Verify CTX DTM and MOLA report
         run: |
           python - <<'PY'
@@ -218,6 +224,7 @@ jobs:
           from pathlib import Path
 
           report = json.loads(Path("/tmp/nili_patera_ctx_dtm_processed.json").read_text())
+          dashboard = json.loads(Path("/tmp/nili_patera_ctx_dtm_dashboard_summary.json").read_text())
           if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
               raise SystemExit(f"Unexpected CTX processing status: {report.get('status')}")
           successful = report.get("products", [])
@@ -251,12 +258,21 @@ jobs:
                   f"paired MOLA coverage={result['paired_coverage_pct_of_observed_mola_cells']}%, "
                   f"RMSE={result['paired_elevation_comparison_m']['rmse_m']} m"
               )
+          if dashboard.get("status") != report.get("status"):
+              raise SystemExit("CTX dashboard summary status differs from full report")
+          if len(dashboard.get("products", [])) != len(successful):
+              raise SystemExit("CTX dashboard summary product count differs from full report")
+          if dashboard["quality_review"]["selected_products_with_large_difference_flag"] != report["quality_review"]["selected_products_with_large_difference_flag"]:
+              raise SystemExit("CTX dashboard summary QA count differs from full report")
+          print("CTX dashboard projection matches the full processed report.")
           PY
-      - name: Preserve processed CTX DTM and MOLA comparison report
+      - name: Preserve processed CTX DTM and MOLA dashboard reports
         uses: actions/upload-artifact@v4
         with:
           name: nili-patera-ctx-dtm-processed
-          path: /tmp/nili_patera_ctx_dtm_processed.json
+          path: |
+            /tmp/nili_patera_ctx_dtm_processed.json
+            /tmp/nili_patera_ctx_dtm_dashboard_summary.json
           if-no-files-found: error
           retention-days: 30
 
