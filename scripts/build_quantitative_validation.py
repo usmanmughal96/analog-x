@@ -493,6 +493,14 @@ def documented_analog_reference_report(registry: dict[str, Any] | None) -> dict[
     }
 
 
+def _valid_number(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(float(value))
+    )
+
+
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     radians = math.radians
     dlat = radians(lat2 - lat1)
