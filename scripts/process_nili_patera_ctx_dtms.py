@@ -296,6 +296,59 @@ def mola_aoi_window(aoi: list[float] = AOI) -> tuple[int, int, int, int]:
     return row_start, row_end, col_start, col_end
 
 
+def select_products_by_qa(
+    discovery: dict[str, Any],
+    qa_inventory: list[dict[str, Any]],
+    max_products: int = DEFAULT_PRODUCT_COUNT,
+    *,
+    minimum_bbox_overlap: float = 0.5,
+) -> tuple[list[dict[str, Any]], str]:
+    """Prioritize original-AOI products by published CTX–MOLA QA, not just footprint."""
+    if max_products < 1:
+        raise ValueError("max_products must be positive")
+    if not 0 <= minimum_bbox_overlap <= 1:
+        raise ValueError("minimum_bbox_overlap must be in [0, 1]")
+    items = {
+        item.get("id"): item
+        for item in discovery.get("items", [])
+        if isinstance(item, dict) and item.get("original_mola_aoi_stac_intersection") is True
+    }
+    ranked = []
+    for row in qa_inventory:
+        item = items.get(row.get("product_id"))
+        summary = row.get("published_qa_numeric_summary", {})
+        mean = summary.get("mean_difference_m")
+        stddev = summary.get("standard_deviation_difference_m")
+        overlap = row.get("catalogue_bbox_overlap_fraction")
+        if (
+            item is None
+            or row.get("status") != "retrieved"
+            or not isinstance(mean, (int, float))
+            or not math.isfinite(float(mean))
+            or not isinstance(stddev, (int, float))
+            or not math.isfinite(float(stddev))
+            or not isinstance(overlap, (int, float))
+            or float(overlap) < minimum_bbox_overlap
+            or not isinstance(item.get("assets", {}).get("dtm"), dict)
+        ):
+            continue
+        ranked.append((abs(float(mean)), float(stddev), -float(overlap), str(item["id"]), item))
+    if ranked:
+        ranked.sort(key=lambda row: row[:4])
+        return [row[4] for row in ranked[:max_products]], (
+            "Among original-AOI catalogue matches with at least "
+            f"{minimum_bbox_overlap:.0%} bounding-box overlap and a parsed provider QA report, "
+            "select the products with the smallest absolute published CTX–MOLA mean difference, "
+            "then the smallest standard deviation, then the largest AOI overlap. These QA values "
+            "are product screening metadata, not independent validation."
+        )
+    fallback = select_core_products(discovery, max_products)
+    return fallback, (
+        "No products met the QA completeness and overlap thresholds; fallback to largest "
+        "STAC bounding-box overlap. The selection is provisional and not quality-ranked."
+    )
+
+
 def _finite_values(values: np.ndarray) -> np.ndarray:
     arr = np.asarray(values, dtype=np.float64)
     return arr[np.isfinite(arr) & (np.abs(arr) < 100_000) & (arr != NODATA_FLOAT)]
@@ -710,26 +763,28 @@ def main() -> None:
     parser.add_argument("--max-products", type=int, default=DEFAULT_PRODUCT_COUNT)
     args = parser.parse_args()
     discovery = json.loads(args.discovery_json.read_text(encoding="utf-8"))
-    selected = select_core_products(discovery, args.max_products)
-    if not selected:
-        raise SystemExit("No verified CTX DTM catalogue records intersect the original MOLA AOI")
-    paths, mola_info, mola_artifacts = _download_mola()
-    mola_z, mola_counts, mola_observed, mola_transform, mola_coverage = _read_mola_aoi(paths, mola_info)
-    mola_crs = geographic_crs(MARS_A_RADIUS_KM)
     session = requests.Session()
     session.headers.update({
         "User-Agent": "ANALOG-X/1.0 (USGS CTX DTM processing; research prototype)",
         "Accept": "*/*",
     })
     catalogue_qa_inventory = build_catalogue_qa_inventory(session, discovery)
+    selected, selection_method = select_products_by_qa(
+        discovery, catalogue_qa_inventory, args.max_products
+    )
+    if not selected:
+        session.close()
+        raise SystemExit("No verified CTX DTM products passed the AOI and QA selection gates")
+    paths, mola_info, mola_artifacts = _download_mola()
+    mola_z, mola_counts, mola_observed, mola_transform, mola_coverage = _read_mola_aoi(paths, mola_info)
+    mola_crs = geographic_crs(MARS_A_RADIUS_KM)
     qa_by_id = {
         row["product_id"]: row
         for row in catalogue_qa_inventory
         if row.get("status") == "retrieved"
     }
-    # The published QA comparison is a selection aid, not a validation score.
-    # Preserve the two greatest-overlap products for the spatial comparison, while
-    # retaining the full ten-product QA inventory for alternatives review.
+    # Provider QA metrics are used as a product-selection screen, not as validation.
+    # The complete QA inventory for all AOI matches is retained in the output.
     products = []
     product_errors = []
     for item in selected:
@@ -807,9 +862,7 @@ def main() -> None:
             "product_ids": [product["product_id"] for product in products],
             "common_cells": int(common.sum()),
             "common_coverage_pct_of_original_aoi_grid": round(float(common.mean() * 100), 4),
-            "difference_product_2_minus_product_1_m": compute_metrics(
-                grids[0], grids[1]
-            ) if False else {
+            "difference_product_2_minus_product_1_m": {
                 "bias_m": round(float(np.mean(grids[1][common] - grids[0][common])), 4) if common.any() else None,
                 "mae_m": round(float(np.mean(np.abs(grids[1][common] - grids[0][common]))), 4) if common.any() else None,
                 "rmse_m": round(float(np.sqrt(np.mean((grids[1][common] - grids[0][common]) ** 2))), 4) if common.any() else None,
@@ -829,7 +882,7 @@ def main() -> None:
             "collection_documentation": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
             "source_note": "USGS collection describes 20 m posting CTX stereo DTMs, MOLA control, QA metrics, MOLA shot CSV and intersection-error products.",
         },
-        "selection_method": "The two catalogue products with the largest spherical-area approximation of STAC bbox overlap against the original MOLA AOI were selected from the complete 10-item AOI result set.",
+        "selection_method": selection_method,
         "catalogue_inventory": {
             "items_returned_for_original_aoi": discovery["summary"]["original_mola_aoi_stac_matches"],
             "items_in_wider_context": discovery["summary"]["wider_context_only_items"],
