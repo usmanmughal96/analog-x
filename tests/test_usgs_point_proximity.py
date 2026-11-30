@@ -107,9 +107,13 @@ class USGSPointProximityTests(unittest.TestCase):
         self.assertGreater(baugur["geometry_attribute_offset_km"], 3.5)
         self.assertIsNotNone(baugur["nearest_shortlisted_candidate_from_feature_geometry"])
         self.assertIsNotNone(baugur["nearest_shortlisted_candidate_from_source_attributes"])
-        self.assertNotEqual(
+        self.assertEqual(
             baugur["nearest_shortlisted_candidate_from_feature_geometry"]["candidate_id"],
+            "mars-near-baugur-geometry",
+        )
+        self.assertEqual(
             baugur["nearest_shortlisted_candidate_from_source_attributes"]["candidate_id"],
+            "mars-near-baugur-attributes",
         )
 
     def test_no_shortlist_rows_returns_null_nearest_candidates(self):
