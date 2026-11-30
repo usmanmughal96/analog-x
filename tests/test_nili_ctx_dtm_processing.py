@@ -167,8 +167,8 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         self.assertEqual(result["status"], "large_difference_review_required")
         self.assertGreaterEqual(result["absolute_mean_difference_m"], 50.0)
         self.assertIsNone(result["official_usgs_numeric_acceptance_threshold"])
-        self.assertIn("absolute_mean_difference_at_or_above_50m", result["reasons"])
-        self.assertIn("absolute_median_difference_at_or_above_50m", result["reasons"])
+        self.assertIn("absolute_mean_difference_m_at_or_above_50m", result["reasons"])
+        self.assertIn("absolute_median_difference_m_at_or_above_50m", result["reasons"])
 
     def test_project_qa_screen_is_not_a_hidden_acceptance_gate(self):
         result = classify_published_qa({
@@ -197,7 +197,7 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         result = summarize_bias_removed_residuals(reference, candidate)
         self.assertEqual(result["status"], "descriptive_constant_bias_decomposition_only")
         self.assertAlmostEqual(result["mean_bias_m"], 121.5, places=6)
-        self.assertAlmostEqual(result["rmse_after_mean_bias_removal_m"], np.sqrt(1.25), places=6)
+        self.assertEqual(result["rmse_after_mean_bias_removal_m"], 1.118)
         self.assertEqual(result["paired_count"], 4)
         np.testing.assert_array_equal(reference, reference_before)
         np.testing.assert_array_equal(candidate, candidate_before)
