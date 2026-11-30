@@ -807,6 +807,32 @@
         "flagged": 1,
         "max_geometry_attribute_distance_km": 3.5341
       }
+    },
+    {
+      "id": "usgs_astrogeology_controlled_ctx_dtm_nili_patera",
+      "name": "USGS Astrogeology controlled CTX DTM collection — Nili Patera AOI",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "state": "processed",
+      "data_type": "Controlled CTX stereo DTM COG windows, provider QA metrics, MOLA shot/control CSV and intersection-error summary",
+      "resolution": "~20.03 m DTM posting; local morphology resampled to ~80 m; CTX/MOLA comparison aggregated to MOLA 64 pixels/degree (~0.9 km)",
+      "coverage": "10 catalogue DTM footprints intersect original Nili Patera MOLA AOI; two remote COGs processed over bounded windows",
+      "artifacts": [
+        "data/mars/nili_patera_ctx_dtm_discovery.json",
+        "data/mars/nili_patera_ctx_dtm_processed.json",
+        "docs/MARS_CTX_DTM_QUALITY_REVIEW.md"
+      ],
+      "url": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+      "doi_or_identifier": "USGS STAC collection mro_ctx_controlled_usgs_dtms",
+      "limitations": [
+        "Two selected products have provider-published CTX-MOLA mean differences of +122.521 m and +124.617 m; medians +123.427 m and +125.253 m. Both require vertical-quality review before absolute-height use.",
+        "ANALOG-X's 50 m threshold is an internal triage flag, not an official USGS acceptance rule; no product acceptance is inferred.",
+        "Both CTX DTM products are MOLA-controlled. The 255-cell pairwise product comparison is not independent validation.",
+        "Only 255 and 431 cells respectively overlap valid CTX and observed MOLA cells; these support fractions are limited.",
+        "MOLA shot CSV rows are processing control inputs and are not treated as withheld validation points.",
+        "The intersection-error raster remains in source units and is not converted into a calibrated vertical accuracy interval.",
+        "Full DTM rasters are not committed; bounded remote COG reads are used.",
+        "No independent vertical control, calibrated uncertainty, rover mobility, route safety or analog-transferability claim is established."
+      ]
     }
   ]
 }
