@@ -252,9 +252,17 @@ def build_inventory(
                 )
 
     complete_queries = sum(1 for result in results if not result.get("error"))
+    truncated_queries = sum(1 for result in results if result.get("truncated_by_bound"))
     return {
         "schema_version": "1.0.0",
         "project": "ANALOG-X",
+        "status": (
+            "bounded_metadata_discovery_completed_with_errors"
+            if errors else
+            "bounded_metadata_discovery_completed_truncated"
+            if truncated_queries else
+            "bounded_metadata_discovery_completed"
+        ),
         "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "source": {
             "publisher": "U.S. Geological Survey / ScienceBase",
@@ -273,6 +281,7 @@ def build_inventory(
             "queries_attempted": len(results),
             "queries_completed": complete_queries,
             "query_errors": len(errors),
+            "truncated_queries": truncated_queries,
             "bounded_search": True,
         },
         "summary": {
@@ -293,6 +302,7 @@ def build_inventory(
             "downloaded_source_datasets": 0,
             "verified_field_study_footprints": 0,
             "benchmark_labels_created": 0,
+            "items_missing_verified_footprints": len(merged),
         },
         "errors": errors,
         "queries": results,
