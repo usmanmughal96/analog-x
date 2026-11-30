@@ -26,6 +26,7 @@ USGS_ANALOG_POINTS = ROOT / "data/validation/usgs_terrestrial_analog_sites.geojs
 REGISTRY = ROOT / "data/source_registry.json"
 MANIFEST = ROOT / "data/provenance/reproducibility_manifest.json"
 OUT = ROOT / "data/validation/quantitative_validation.json"
+PUBLIC_REPORT = ROOT / "data/validation/ranking_robustness_report.json"
 
 
 def read(path: Path) -> dict[str, Any] | None:
@@ -693,6 +694,168 @@ def target_report(
     return report
 
 
+def build_public_robustness_report(payload: dict[str, Any]) -> dict[str, Any]:
+    """Create the compact evidence-dashboard projection from the full report."""
+    target_summaries: dict[str, Any] = {}
+    for target in ("moon", "mars"):
+        diagnostic = (
+            payload.get("targets", {})
+            .get(target, {})
+            .get("core_feature_weight_sensitivity", {})
+        )
+        summary = diagnostic.get("summary", {})
+        target_summaries[target] = {
+            "candidate_pool_size": diagnostic.get("candidate_pool_size", 0),
+            "top_k": diagnostic.get("top_k", 25),
+            "scenario_count": diagnostic.get("scenario_count", 0),
+            "baseline_reproduction": diagnostic.get("baseline_reproduction", {
+                "passed": False,
+                "max_absolute_score_difference": None,
+            }),
+            "top_25_overlap": {
+                "min": summary.get("top_k_overlap_min"),
+                "median": summary.get("top_k_overlap_median"),
+                "max": summary.get("top_k_overlap_max"),
+            },
+            "spearman_vs_published_core": {
+                "min": summary.get("spearman_vs_published_core_min"),
+                "median": summary.get("spearman_vs_published_core_median"),
+                "max": summary.get("spearman_vs_published_core_max"),
+            },
+            "stable_top_25_count": len(
+                summary.get("published_top_k_candidates_retained_in_every_scenario", [])
+            ),
+            "stable_candidate_ids": summary.get(
+                "published_top_k_candidates_retained_in_every_scenario", []
+            ),
+            "scenarios": [
+                {
+                    "name": trial.get("scenario"),
+                    "spearman": trial.get("spearman_vs_published_core"),
+                    "top_25_overlap": trial.get(
+                        f"top_{diagnostic.get('top_k', 25)}_overlap_with_published_core"
+                    ),
+                }
+                for trial in diagnostic.get("weight_scenarios", [])
+            ],
+        }
+
+    proximity = payload.get("usgs_analog_point_proximity", {})
+    moon_points = {
+        str(point.get("source_object_id")): point
+        for point in proximity.get("moon", {}).get("points", [])
+    }
+    mars_points = {
+        str(point.get("source_object_id")): point
+        for point in proximity.get("mars", {}).get("points", [])
+    }
+    site_ids = list(dict.fromkeys([*moon_points.keys(), *mars_points.keys()]))
+    sites = []
+    for site_id in site_ids:
+        moon_point = moon_points.get(site_id, {})
+        mars_point = mars_points.get(site_id, {})
+        source = moon_point or mars_point
+
+        def nearest(point: dict[str, Any], key: str) -> dict[str, Any] | None:
+            result = point.get(key)
+            if not isinstance(result, dict):
+                return None
+            return {
+                "candidate_id": result.get("candidate_id"),
+                "candidate_global_sample_rank": result.get("candidate_global_sample_rank"),
+                "centre_distance_km": result.get("centre_distance_km"),
+            }
+
+        sites.append({
+            "id": source.get("source_object_id"),
+            "name": source.get("site_name"),
+            "type": source.get("analog_type"),
+            "geometry_lon_lat": source.get("geometry_lon_lat"),
+            "source_attribute_lat_lon": source.get("source_attribute_lat_lon"),
+            "coordinate_offset_km": source.get("geometry_attribute_offset_km"),
+            "coordinate_review_required": bool(
+                moon_point.get("coordinate_review_required")
+                or mars_point.get("coordinate_review_required")
+            ),
+            "moon_nearest_from_geometry": nearest(
+                moon_point, "nearest_shortlisted_candidate_from_feature_geometry"
+            ),
+            "moon_nearest_from_attributes": nearest(
+                moon_point, "nearest_shortlisted_candidate_from_source_attributes"
+            ),
+            "mars_nearest_from_geometry": nearest(
+                mars_point, "nearest_shortlisted_candidate_from_feature_geometry"
+            ),
+            "mars_nearest_from_attributes": nearest(
+                mars_point, "nearest_shortlisted_candidate_from_source_attributes"
+            ),
+        })
+
+    scan = payload.get("global_scan", {})
+    references = payload.get("documented_analog_reference_registry", {})
+    field = payload.get("ground_truth_validation", {})
+    return {
+        "schema_version": "1.0.0",
+        "generated_at_utc": payload.get("generated_at_utc"),
+        "source": {
+            "full_quantitative_report": "data/validation/quantitative_validation.json",
+            "generator": "scripts/build_quantitative_validation.py",
+            "interpretation": "This compact file is a display projection of the full quantitative report; use the full report for complete diagnostics and source data.",
+        },
+        "global_inventory": {
+            "land_tiles_processed": scan.get("tiles_processed"),
+            "land_tile_inventory_total": scan.get("global_land_tile_inventory_total"),
+            "terrain_windows_evaluated": scan.get("candidate_windows_evaluated"),
+            "shortlist_per_target": max(
+                (value.get("candidate_pool_size", 0) for value in target_summaries.values()),
+                default=0,
+            ),
+        },
+        "ranking_sensitivity": {
+            "method": (
+                "For each core terrain descriptor, independently test 0.5x, 2x and exclusion "
+                "weights, plus the equal-weight baseline. The baseline must reproduce the "
+                "published core score before perturbations are reported."
+            ),
+            **target_summaries,
+        },
+        "documented_analog_reference_registry": {
+            key: references.get(key)
+            for key in (
+                "status",
+                "case_count",
+                "target_counts",
+                "awaiting_independent_review",
+                "awaiting_verified_geospatial_footprint",
+                "independently_adjudicated_reference_cases",
+                "negative_control_count",
+                "external_spatial_reference_dataset_count",
+                "auc_eligible_labels",
+            )
+        },
+        "usgs_point_proximity": {
+            "status": proximity.get("status"),
+            "method": proximity.get("method"),
+            "auc_eligible_labels": proximity.get("auc_eligible_labels", 0),
+            "sites": sites,
+        },
+        "field_validation": {
+            "state": field.get("state"),
+            "observations_total": field.get("observations_total", 0),
+            "independently_reviewed_observations": field.get(
+                "independently_reviewed_observations", 0
+            ),
+        },
+        "interpretation": [
+            "Feature-weight results are shortlist sensitivity diagnostics, not accuracy or independent-source validation.",
+            "All core descriptors come from the same Copernicus GLO-90 source family; the global inventory is not rescanned under each alternative weighting.",
+            "USGS distances are nearest-centre distances, not point-in-window intersections or evidence that the listed sites fail to be analogs.",
+            "The downloaded USGS records are volcanic context points with no populated AnalogBody field; Baugur has a geometry/attribute coordinate discrepancy that requires review.",
+            "No independent reviewer labels, AUC-eligible benchmark cases or ANALOG-X physical field observations are present unless separately recorded in the full report.",
+        ],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-ranking-ready", action="store_true")
@@ -869,7 +1032,11 @@ def main() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    PUBLIC_REPORT.parent.mkdir(parents=True, exist_ok=True)
+    public_report = build_public_robustness_report(payload)
+    PUBLIC_REPORT.write_text(json.dumps(public_report, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({payload['status']})")
+    print(f"Wrote {PUBLIC_REPORT.relative_to(ROOT)}")
     ranking = payload.get("ranking_release", {})
     print(f"Ranking release: {ranking.get('status', 'unknown')}")
     if args.require_ranking_ready and ranking.get("ranking_ready") is not True:
