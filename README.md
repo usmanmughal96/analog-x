@@ -51,6 +51,8 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [ATFA return schema](docs/ATFA_REVIEW_RETURN_SCHEMA.json) | Structured response format; validate private returns with `scripts/validate_atfa_review_return.py` |
 | [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
 | [Feature-weight robustness and analog benchmark](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) | Core-score perturbation diagnostic and source-backed external reference-case register |
+| [USGS analog point snapshot](data/validation/usgs_terrestrial_analog_sites.geojson) | Four source points with WGS84 geometry; see metadata sidecar for provenance and coordinate QA |
+| [USGS point metadata and QA](data/validation/usgs_terrestrial_analog_sites_metadata.json) | Source fields, completeness, SHA-256 and geometry-vs-attribute coordinate checks |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
 | [LROC PSR Atlas metadata audit](docs/LROC_PSR_ATLAS_METADATA_AUDIT.md) | Shackleton Atlas fields, the unresolved Data Quality code, PSR product lineage and interpretation limits |
