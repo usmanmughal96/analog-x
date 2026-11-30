@@ -19,7 +19,13 @@ on:
       - "scripts/fetch_usgs_analog_reference.py"
       - "tests/test_usgs_analog_reference.py"
       - "tests/test_usgs_point_proximity.py"
+      - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "tests/test_sciencebase_analog_discovery.py"
+      - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
       - "tests/test_public_robustness_report.py"
+      - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "tests/test_sciencebase_analog_discovery.py"
+      - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
       - "data/validation/known_analog_reference_cases.json"
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
@@ -100,6 +106,8 @@ jobs:
           python -m unittest tests.test_usgs_analog_reference
           python -m unittest tests.test_usgs_point_proximity
           python -m unittest tests.test_public_robustness_report
+          python -m py_compile scripts/discover_sciencebase_terrestrial_analog_data.py
+          python -m unittest tests.test_sciencebase_analog_discovery
           python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_discovery
           python -m py_compile scripts/process_nili_patera_ctx_dtms.py
