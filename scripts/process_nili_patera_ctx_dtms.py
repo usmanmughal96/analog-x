@@ -652,17 +652,29 @@ def main() -> None:
         "Accept": "*/*",
     })
     products = []
+    product_errors = []
     for item in selected:
-        products.append(_product_metrics(
-            session, item,
-            mola_elevation=mola_z,
-            mola_counts=mola_counts,
-            mola_observed=mola_observed,
-            mola_transform=mola_transform,
-            mola_crs=mola_crs,
-            mola_coverage=mola_coverage,
-        ))
+        try:
+            products.append(_product_metrics(
+                session, item,
+                mola_elevation=mola_z,
+                mola_counts=mola_counts,
+                mola_observed=mola_observed,
+                mola_transform=mola_transform,
+                mola_crs=mola_crs,
+                mola_coverage=mola_coverage,
+            ))
+        except Exception as exc:
+            product_errors.append({
+                "product_id": item.get("id"),
+                "error": str(exc)[:1600],
+            })
     session.close()
+    if not products:
+        raise RuntimeError(
+            "No selected CTX DTM product could be processed: "
+            + json.dumps(product_errors, ensure_ascii=False)
+        )
 
     cross_product = {
         "status": "not_computed",
@@ -739,6 +751,7 @@ def main() -> None:
         },
         "mola_source_artifacts": mola_artifacts,
         "products": products,
+        "product_processing_errors": product_errors,
         "cross_product_consistency": cross_product,
         "interpretation": {
             "source_control": "These are MOLA-controlled CTX stereo products. MOLA is a production control source, not a blind external check for the CTX elevation product.",
