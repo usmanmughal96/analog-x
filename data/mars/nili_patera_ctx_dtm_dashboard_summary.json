@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-11-30T17:05:48Z",
+  "source": {
+    "workflow_run_id": 46469317056,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/46469317056",
+    "artifact_name": "nili-patera-ctx-dtm-processed",
+    "artifact_id": 15402487141,
+    "artifact_sha256": "aa76b54a5cb833869c1a22d65f413a6806922cebc12a9cfc38686603d05ef964",
+    "full_report": "CI artifact nili-patera-ctx-dtm-processed; retained separately from this compact UI projection"
+  },
+  "status": "processed_ctx_dtms_over_original_mola_aoi",
+  "original_mola_aoi": {
+    "name": "Original Nili Patera / Syrtis Major MOLA comparison window",
+    "bounds_wsen": [
+      66.74385693018546,
+      8.646940927128272,
+      67.25614306981454,
+      9.153059072871729
+    ]
+  },
+  "catalogue_inventory": {
+    "items_returned_for_original_aoi": 10,
+    "items_in_wider_context": 3,
+    "selected_product_count": 2,
+    "selected_product_ids": [
+      "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W"
+    ]
+  },
+  "mola_coverage": {
+    "total_cells": 1122,
+    "observed_cells": 567,
+    "observed_cell_coverage_pct": 50.53,
+    "interpretation": "Only positive-return MOLA cells enter the paired comparison."
+  },
+  "quality_review": {
+    "status": "selected_products_require_provider_qa_review",
+    "products_with_large_difference_flag": 10,
+    "catalogue_products_with_retrieved_qa": 10,
+    "selected_products_with_large_difference_flag": 2,
+    "project_triage_flag_m": 50,
+    "official_usgs_numeric_acceptance_threshold": null,
+    "note": "50 m is an ANALOG-X triage flag informed by USGS qualitative guidance, not an official USGS acceptance criterion. Both selected products require vertical-reference, registration and control-data review."
+  },
+  "products": [
+    {
+      "product_id": "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "catalogue_bbox_overlap_fraction": 0.5784398198832796,
+      "source_posting_m": 20.0312,
+      "analysis_support_m": 80,
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50,
+        "absolute_mean_difference_m": 122.521,
+        "absolute_median_difference_m": 123.427,
+        "standard_deviation_difference_m": 9.4654,
+        "official_usgs_numeric_acceptance_threshold": null
+      },
+      "qa_metrics": {
+        "mean_difference_m": 122.521,
+        "median_difference_m": 123.427,
+        "standard_deviation_difference_m": 9.46535,
+        "minimum_difference_m": 6.80765,
+        "maximum_difference_m": 169.882
+      },
+      "original_mola_aoi_comparison": {
+        "ctx_valid_cells_on_mola_grid": 398,
+        "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 35.4724,
+        "paired_observed_ctx_mola_cells": 255,
+        "paired_coverage_pct_of_original_aoi_mola_grid": 22.7273,
+        "paired_coverage_pct_of_observed_mola_cells": 44.9735,
+        "paired_elevation_comparison_m": {
+          "bias_dtm_minus_mola_m": 122.3774,
+          "mae_m": 122.3774,
+          "rmse_m": 122.8888,
+          "pearson_r": 0.995345,
+          "spearman_rho": 0.99396,
+          "constant_bias_decomposition": {
+            "status": "descriptive_constant_bias_decomposition_only",
+            "mean_bias_m": 122.3774,
+            "rmse_after_mean_bias_removal_m": 11.1997,
+            "paired_count": 255,
+            "note": "Sample-wide mean subtraction is diagnostic only; not a corrected DTM, uncertainty bound, independent validation or product acceptance."
+          }
+        },
+        "mola_control_csv": {
+          "row_count": 7372,
+          "coordinate_rows_inside_original_aoi": 1070
+        }
+      },
+      "intersection_error_raster": {
+        "status": "summarized_over_original_mola_aoi",
+        "minimum": 0.6963,
+        "median": 1.8039,
+        "p90": 2.7453,
+        "maximum": 3.6205,
+        "units": "source units; not converted to a calibrated vertical-accuracy bound"
+      }
+    },
+    {
+      "product_id": "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W",
+      "catalogue_bbox_overlap_fraction": 0.9733507743976048,
+      "source_posting_m": 20.0304,
+      "analysis_support_m": 80,
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50,
+        "absolute_mean_difference_m": 124.617,
+        "absolute_median_difference_m": 125.253,
+        "standard_deviation_difference_m": 12.7847,
+        "official_usgs_numeric_acceptance_threshold": null
+      },
+      "qa_metrics": {
+        "mean_difference_m": 124.617,
+        "median_difference_m": 125.253,
+        "standard_deviation_difference_m": 12.7847,
+        "minimum_difference_m": -70.7225,
+        "maximum_difference_m": 283.744
+      },
+      "original_mola_aoi_comparison": {
+        "ctx_valid_cells_on_mola_grid": 843,
+        "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 75.1337,
+        "paired_observed_ctx_mola_cells": 431,
+        "paired_coverage_pct_of_original_mola_aoi_grid": 38.4135,
+        "paired_coverage_pct_of_observed_mola_cells": 76.0141,
+        "paired_elevation_comparison_m": {
+          "bias_dtm_minus_mola_m": 126.2574,
+          "mae_m": 126.2574,
+          "rmse_m": 127.3073,
+          "pearson_r": 0.989228,
+          "spearman_rho": 0.989244,
+          "constant_bias_decomposition": {
+            "status": "descriptive_constant_bias_decomposition_only",
+            "mean_bias_m": 126.2574,
+            "rmse_after_mean_bias_removal_m": 16.3157,
+            "paired_count": 431,
+            "note": "Sample-wide mean subtraction is diagnostic only; not a corrected DTM, uncertainty bound, independent validation or product acceptance."
+          }
+        },
+        "mola_control_csv": {
+          "row_count": 6693,
+          "coordinate_rows_inside_original_aoi": 1708
+        }
+      },
+      "intersection_error_raster": {
+        "status": "summarized_over_original_mola_aoi",
+        "minimum": 0.4895,
+        "median": 2.2001,
+        "p90": 3.8943,
+        "maximum": 6.064,
+        "units": "source units; not converted to a calibrated vertical-accuracy bound"
+      }
+    }
+  ],
+  "cross_product_consistency": {
+    "status": "computed_on_common_observed_mola_cells",
+    "common_cells": 255,
+    "common_coverage_pct_of_original_aoi_grid": 22.7273,
+    "difference_product_2_minus_product_1_m": {
+      "bias_m": 1.8894,
+      "mae_m": 6.9147,
+      "rmse_m": 9.2956
+    },
+    "independence_limit": "Both CTX DTMs are MOLA-controlled; their mutual consistency is not independent validation."
+  },
+  "interpretation": [
+    "The first ten product footprints cover the original MOLA AOI in catalogue metadata; only two products were processed remotely.",
+    "Both selected products have large provider-reported CTX-MOLA mean/median differences and are flagged for review.",
+    "High correlation does not resolve the large absolute elevation bias.",
+    "Bias-removed residual RMSE is descriptive only and does not correct or validate either DTM.",
+    "MOLA control CSV rows are control inputs, not withheld validation points.",
+    "No rover-safety, mobility or Earth-to-Mars analog-transferability conclusion is established."
+  ]
+}
