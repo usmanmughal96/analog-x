@@ -2,13 +2,13 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
   "generated_at_utc": "2026-11-30T00:00:00Z",
-  "purpose": "A source-backed inventory of externally documented terrestrial analog research contexts to support reviewer benchmark design. These records are not labels for ANALOG-X global candidates.",
+  "purpose": "A source-backed inventory of externally documented terrestrial analog research/training contexts to support reviewer benchmark design; the 13 NASA gallery contexts and four USGS points are not classifier labels or ANALOG-X field observations.",
   "governance": {
     "benchmark_label_policy": "Always null until a qualified reviewer independently adjudicates a specific target, task, geospatial footprint and criterion.",
     "no_synthetic_labels": true,
     "external_reference_context_is_not_candidate_ground_truth": true,
     "spatial_footprints_verified": false,
-    "note": "The USGS point layer is fully fetched and hashed, but a point location is not a field-study footprint. Three geometry/Lat/Lon pairs are consistent within 100 m; Baugur differs by 3.5341 km and is flagged. Exact polygon extents and task-specific evidence still need independent sources/review."
+    "note": "Thirteen NASA-documented research/training contexts are included; none has a verified ANALOG-X comparison footprint or independent label. The linked USGS analog point layer has four records; all are volcanic, AnalogBody is blank, and Baugur has a 3.5341 km geometry/attribute discrepancy. Reference contexts are not model ground truth."
   },
   "cases": [
     {
@@ -27,6 +27,11 @@
           "publisher": "NASA Science",
           "title": "10 Things to Know About Planetary Analogs",
           "url": "https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/"
+        },
+        {
+          "publisher": "NASA Science",
+          "title": "Looking for Life: the Atacama Desert and Mars",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
         }
       ],
       "benchmark_label": null,
@@ -125,6 +130,11 @@
           "publisher": "NASA Science",
           "title": "Planetary Analog Explorer",
           "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        },
+        {
+          "publisher": "NASA Science",
+          "title": "Basalt Landscapes: Kilauea and the Moon",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
         }
       ],
       "benchmark_label": null,
@@ -177,6 +187,11 @@
           "publisher": "NASA",
           "title": "Analog Missions",
           "url": "https://www.nasa.gov/analog-missions/"
+        },
+        {
+          "publisher": "NASA Science",
+          "title": "Basalt Landscapes: Kilauea and the Moon",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
         }
       ],
       "benchmark_label": null,
@@ -185,6 +200,138 @@
       "limitations": [
         "The source references multiple Hawaiian sites; exact Kapoho training route geometry has not been obtained.",
         "A training analog does not provide lunar surface-material or environmental equivalence."
+      ]
+    },
+    {
+      "case_id": "NASA-MOON-MEDICINE-LAKE-008",
+      "target": "moon",
+      "site_name": "Medicine Lake Volcano lava caves, California, USA",
+      "task": "Subsurface void detection, lava-cave survey methods, imaging from surface/air and cave-access reconnaissance relevant to lunar cave exploration.",
+      "evidence_summary": "NASA's Planetary Analog Explorer describes field research near Medicine Lake Volcano where scientists explore lava caves inside and out while working toward detecting hidden lunar cave structures from above ground.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Lava Caves: California and the Moon",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "NASA's page identifies the area near Medicine Lake Volcano but does not provide a field-campaign polygon in the gallery record.",
+        "Lava-cave detection workflow relevance does not imply matching lunar cave geometry, gravity, vacuum, radiation or thermal conditions.",
+        "No ANALOG-X candidate window or route has been matched."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-DEATH-VALLEY-009",
+      "target": "mars",
+      "site_name": "Death Valley National Park, California, USA",
+      "task": "Rover hazard-avoidance rehearsal and rugged-terrain visual reconnaissance; compare terrain-observation workflow rather than universal geomorphic equivalence.",
+      "evidence_summary": "NASA's Planetary Analog Explorer says the Mars 2020 team practiced hazard avoidance in Death Valley before sending Perseverance and Ingenuity to Mars; the gallery pairs Death Valley landscapes with Viking 2 views of Utopia Planitia.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Rocky Reconnaissance: California and Mars",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The gallery record does not identify the exact training route or maneuver-test polygon.",
+        "A landscape used for rover hazard-avoidance practice is not evidence that its terrain is mechanically equivalent to Mars or safe for a specific rover.",
+        "No vehicle-specific trial data are ingested."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-PILOT-VALLEY-010",
+      "target": "mars",
+      "site_name": "Pilot Valley, Utah, USA",
+      "task": "Salt/perchlorate geochemistry and habitability-protocol context; test sample acquisition, mineral/salt identification and biosignature interpretation workflows.",
+      "evidence_summary": "NASA's Planetary Analog Explorer identifies salts in Utah's Pilot Valley as relevant to understanding Martian perchlorates and their potential relationship to habitability and biosignature searches.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Looking for Life: Utah and Mars",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The gallery does not provide a site polygon, sampled transect or exact analytical station coordinates.",
+        "The source describes salts and perchlorate relevance but does not establish that the same mineral assemblage or abundance occurs throughout the area.",
+        "A Mars perchlorate observation does not imply a one-to-one Earth compositional match."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-LAKE-SALDA-011",
+      "target": "mars",
+      "site_name": "Lake Salda shoreline sediments, Türkiye",
+      "task": "Carbonate-rich shoreline sediment, microbialite and deltaic-sediment interpretation as context for Jezero Crater ancient-lake deposits and biosignature search methods.",
+      "evidence_summary": "NASA's Planetary Analog Explorer describes Lake Salda's light-coloured shoreline sediments as potentially formed with microbial contributions and notes geological/mineral characteristics relevant to the ancient lake setting at Jezero Crater.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Looking for Life: Turkey and Mars",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The gallery does not define an exact shoreline sampling polygon or distinguish all facies around the lake.",
+        "The similarity is task- and sediment-context-specific, not a blanket Jezero equivalence claim.",
+        "No mineralogical assay or ANALOG-X field observation is imported from this page."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-VERDE-VALLEY-012",
+      "target": "mars",
+      "site_name": "Verde Valley, Arizona, USA",
+      "task": "Biosignature preservation in saline lakebed sediments and field/laboratory protocols for recognizing ancient-life signals in Martian sedimentary environments.",
+      "evidence_summary": "NASA's Planetary Analog Explorer describes field and laboratory research in Arizona's Verde Valley on how signs of life are preserved, linking the work to what robotic explorers such as Curiosity should investigate on Mars.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Looking for Life: Arizona and Mars",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The gallery page does not publish exact field stations or sampling footprints.",
+        "Biosignature preservation studies are not direct measurements of Martian habitability or evidence of life.",
+        "No spatial match to ANALOG-X candidate windows is inferred."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-VIKURSUNDAR-013",
+      "target": "mars",
+      "site_name": "Vikursundar region near Askja volcano, Iceland",
+      "task": "Aeolian ripple monitoring, repeat topographic survey, drone-derived digital terrain models and change detection for slow-moving Martian ripple analog processes.",
+      "evidence_summary": "NASA's Planetary Analog Explorer describes repeated drone-based terrain-model surveys of gravelly ripples in the Vikursundar region at the foot of Askja volcano; the page notes the Martian ridges shown are about ten times larger.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Land Ripples: Iceland and Mars",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The gallery reports a 300 m field of view but does not supply polygon coordinates or station locations.",
+        "The comparison is a process/morphology and monitoring-method context; Martian ripples are substantially larger and occur under different atmospheric and gravity conditions.",
+        "A named region near Askja is not a geospatially verified field footprint."
       ]
     }
   ],
