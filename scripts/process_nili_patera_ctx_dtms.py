@@ -535,6 +535,51 @@ def _download_mola() -> tuple[dict[str, Path], dict[str, dict[str, Any]], dict[s
     return paths, infos, artifacts
 
 
+def summarize_mola_vertical_reference(label_info: dict[str, Any]) -> dict[str, Any]:
+    """Preserve MOLA PDS label semantics beside the derived elevation metrics."""
+    label = label_info.get("label")
+    if not isinstance(label, dict):
+        raise ValueError("MOLA topography PDS label metadata is missing")
+    description = str(label.get("DESCRIPTION", "")).strip()
+    return {
+        "dataset_id": label.get("DATA_SET_ID"),
+        "product_id": label.get("PRODUCT_ID"),
+        "product_version_id": label.get("PRODUCT_VERSION_ID"),
+        "product_creation_time": label.get("PRODUCT_CREATION_TIME"),
+        "instrument_id": label.get("INSTRUMENT_ID"),
+        "target_name": label.get("TARGET_NAME"),
+        "coordinate_system_type": label.get("COORDINATE_SYSTEM_TYPE"),
+        "coordinate_system_name": label.get("COORDINATE_SYSTEM_NAME"),
+        "map_resolution_pixels_per_degree": label.get("MAP_RESOLUTION"),
+        "map_scale_km_per_pixel": label.get("MAP_SCALE"),
+        "sample_unit": label.get("UNIT"),
+        "sample_type": label.get("SAMPLE_TYPE"),
+        "sample_bits": label.get("SAMPLE_BITS"),
+        "scaling_factor": label_info.get("scaling_factor"),
+        "offset": label_info.get("offset"),
+        "coordinate_reference_description": description,
+        "topography_cell_semantics": (
+            "Median observed topography within a 0.015625° by 0.015625° cell; "
+            "interpolated values are supplied where no observations lie in a cell."
+        ),
+        "reference_system": (
+            "IAU2000; GMM3 areoid, degree/order 50, according to the PDS label."
+        ),
+        "topography_definition": (
+            "Planetary radius minus areoid radius at each longitude and latitude."
+        ),
+        "observation_epoch": {
+            "start": label.get("START_TIME"),
+            "stop": label.get("STOP_TIME"),
+        },
+        "interpretation_limits": [
+            "ANALOG-X retains only cells with positive observation counts for paired CTX/MOLA comparison.",
+            "Positive-count cells still contain median shot topography, not an area-average terrain value.",
+            "The MOLA MEGDR product is not a withheld independent validation set for CTX DTMs controlled using MOLA.",
+        ],
+    }
+
+
 def _read_mola_aoi(
     paths: dict[str, Path],
     infos: dict[str, dict[str, Any]],
@@ -578,6 +623,7 @@ def _read_mola_aoi(
             "median_positive": float(np.median(raw_count[observed])) if np.any(observed) else None,
             "maximum_positive": int(raw_count[observed].max()) if np.any(observed) else None,
         },
+        "vertical_reference": summarize_mola_vertical_reference(info),
     }
     return elevation, raw_count, observed, transform, coverage
 
