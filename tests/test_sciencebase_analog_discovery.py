@@ -157,7 +157,7 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(inventory["summary"]["items_with_distribution_services"], 1)
         self.assertEqual(inventory["summary"]["truncated_queries"], 1)
         self.assertEqual(inventory["summary"]["truncation_unknown_queries"], 0)
-        self.assertEqual(inventory["status"], "bounded_metadata_discovery_completed_truncated")
+        self.assertEqual(inventory["status"], "bounded_metadata_discovery_completed_with_errors")
         self.assertEqual(inventory["summary"]["downloaded_source_datasets"], 0)
         self.assertEqual(inventory["summary"]["verified_field_study_footprints"], 0)
         self.assertEqual(inventory["summary"]["benchmark_labels_created"], 0)
