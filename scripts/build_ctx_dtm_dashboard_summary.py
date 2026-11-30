@@ -65,7 +65,7 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
         summary_products.append({
             "product_id": product.get("product_id"),
             "catalogue_bbox_overlap_fraction": product.get(
-                "catalogue_bbox_overlap_fraction_of_original_aoi"
+                "catalogue_bbox_overlap_fraction"
             ),
             "source_posting_m": product.get("remote_cog_access", {}).get("source_pixel_size", [None])[0],
             "project_quality_screen": screen,
