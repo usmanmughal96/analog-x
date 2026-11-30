@@ -49,7 +49,8 @@ jobs:
         run: |
           python scripts/discover_sciencebase_terrestrial_analog_data.py \
             --page-size 20 \
-            --max-pages 2 \
+            --max-pages 2 \\
+            --max-detail-items 30 \
             --output /tmp/sciencebase_terrestrial_analog_discovery.json
 
       - name: Verify metadata-only and no-label policy
@@ -86,6 +87,8 @@ jobs:
               "items_with_files": summary["items_with_files"],
               "items_with_spatial_metadata": summary["items_with_spatial_metadata"],
               "items_with_distribution_services": summary["items_with_distribution_services"],
+              "items_with_detail_retrieved": summary["items_with_detail_retrieved"],
+              "item_detail_errors": summary["item_detail_errors"],
               "downloaded_source_datasets": summary["downloaded_source_datasets"],
               "verified_field_study_footprints": summary["verified_field_study_footprints"],
               "benchmark_labels_created": summary["benchmark_labels_created"],
