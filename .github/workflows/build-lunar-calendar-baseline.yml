@@ -1,0 +1,127 @@
+name: Build exploratory Shackleton calendar-year illumination baseline
+
+on:
+  pull_request:
+    paths:
+      - "scripts/build_lunar_calendar_baseline.py"
+      - "scripts/model_shackleton_mission_illumination.py"
+      - "scripts/rebuild_shackleton_lola_5m.py"
+      - "tests/test_lunar_calendar_baseline.py"
+      - "tests/test_shackleton_mission_illumination.py"
+      - ".github/workflows/build-lunar-calendar-baseline.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_lunar_calendar_baseline.py"
+      - "scripts/model_shackleton_mission_illumination.py"
+      - "scripts/rebuild_shackleton_lola_5m.py"
+      - "tests/test_lunar_calendar_baseline.py"
+      - ".github/workflows/build-lunar-calendar-baseline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache verified Site04 LOLA source rasters
+        uses: actions/cache@v4
+        with:
+          path: data/raw/lola_site04_5m
+          key: analogx-lola-site04-5m-pgda-v1
+
+      - name: Install geospatial and SPICE dependencies
+        run: python -m pip install --upgrade numpy rasterio pyproj scipy requests spiceypy
+
+      - name: Verify source rasters and run unit tests
+        run: |
+          python -m py_compile scripts/model_shackleton_mission_illumination.py scripts/build_lunar_calendar_baseline.py
+          python -m unittest tests.test_shackleton_mission_illumination
+          python -m unittest tests.test_lunar_calendar_baseline
+          python scripts/rebuild_shackleton_lola_5m.py
+
+      - name: Compute exploratory 2027 calendar-year baseline
+        run: |
+          python -m scripts.build_lunar_calendar_baseline \
+            --year 2027 \
+            --step-minutes 60 \
+            --output data/moon/shackleton_2027_calendar_year_illumination_baseline.json
+
+      - name: Verify baseline identity and scientific safeguards
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(
+              Path("data/moon/shackleton_2027_calendar_year_illumination_baseline.json")
+              .read_text(encoding="utf-8")
+          )
+          context = report.get("analysis_context", {})
+          interval = report.get("mission_interval", {})
+          gate = report.get("release_gate", {})
+          results = report.get("results", {})
+          if report.get("status") != "computed_exploratory_calendar_year_baseline":
+              raise SystemExit("Unexpected lunar baseline status")
+          if context.get("calendar_year_utc") != 2027:
+              raise SystemExit("Lunar baseline year must be 2027")
+          if context.get("operator_supplied_mission_dates") is not False:
+              raise SystemExit("Calendar-year baseline must not be described as operator-supplied")
+          if context.get("mission_designation") is not None:
+              raise SystemExit("Calendar-year baseline must not claim a mission designation")
+          if interval.get("start_utc") != "2027-01-01T00:00:00Z" or interval.get("end_utc") != "2028-01-01T00:00:00Z":
+              raise SystemExit("Unexpected calendar-year UTC endpoints")
+          if interval.get("time_step_minutes") != 60:
+              raise SystemExit("Expected hourly sampling")
+          if interval.get("time_steps_including_exact_end_if_needed", 0) > 11000:
+              raise SystemExit("Ephemeris sample count exceeds the model limit")
+          if results.get("observer_count") != 9:
+              raise SystemExit("Expected nine local-horizon observers")
+          if gate.get("mission_interval_explicitly_supplied") is not False:
+              raise SystemExit("Release gate must distinguish the research baseline from a mission run")
+          if gate.get("operational_suitability") != "not_established":
+              raise SystemExit("The baseline must not establish operational suitability")
+          print(json.dumps({
+              "status": report["status"],
+              "analysis_context": context,
+              "mission_interval": interval,
+              "results": {
+                  "observer_count": results.get("observer_count"),
+                  "mean_illumination_pct": results.get("mean_illuminated_time_fraction_pct_across_observers"),
+                  "minimum_checkpoint_pct": results.get("minimum_observer_illumination_fraction_pct"),
+                  "maximum_checkpoint_pct": results.get("maximum_observer_illumination_fraction_pct"),
+              },
+              "operational_suitability": gate.get("operational_suitability"),
+          }, indent=2))
+          PY
+
+      - name: Preserve calendar-year baseline for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: shackleton-2027-calendar-year-illumination-baseline-${{ github.run_id }}
+          path: data/moon/shackleton_2027_calendar_year_illumination_baseline.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish baseline on main only
+        if: github.event_name != 'pull_request'
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Publish exploratory 2027 Shackleton illumination baseline" \
+            data/moon/shackleton_2027_calendar_year_illumination_baseline.json
