@@ -1,0 +1,92 @@
+import unittest
+
+import numpy as np
+
+from scripts.process_nili_patera_ctx_dtms import (
+    AOI,
+    overlap_fraction,
+    parse_mola_csv,
+    parse_qa_metrics,
+    mola_aoi_window,
+    select_core_products,
+    trusted_asset_href,
+)
+
+
+class NiliCtxDtmProcessingTests(unittest.TestCase):
+    def test_bbox_overlap_fraction_is_spherical_and_bounded(self):
+        self.assertAlmostEqual(overlap_fraction(AOI), 1.0, places=10)
+        self.assertEqual(overlap_fraction([70, 10, 71, 11]), 0.0)
+        self.assertGreater(overlap_fraction([66.7, 8.5, 67.2, 9.2]), 0.0)
+        self.assertLess(overlap_fraction([66.7, 8.5, 67.2, 9.2]), 1.0)
+
+    def test_selects_only_original_aoi_matches_and_ranks_by_overlap(self):
+        discovery = {
+            "interpretation": {"status": "catalogue_complete_for_both_queries"},
+            "items": [
+                {
+                    "id": "context-only",
+                    "bbox": [67.3, 8.5, 68.0, 9.2],
+                    "original_mola_aoi_stac_intersection": False,
+                    "assets": {"dtm": {"href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/a.tif"}},
+                },
+                {
+                    "id": "partial",
+                    "bbox": [67.0, 8.7, 67.5, 9.2],
+                    "original_mola_aoi_stac_intersection": True,
+                    "assets": {"dtm": {"href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/b.tif"}},
+                },
+                {
+                    "id": "near-complete",
+                    "bbox": [66.7, 8.5, 67.3, 9.2],
+                    "original_mola_aoi_stac_intersection": True,
+                    "assets": {"dtm": {"href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/c.tif"}},
+                },
+            ],
+        }
+        rows = select_core_products(discovery, max_products=2)
+        self.assertEqual([row["id"] for row in rows], ["near-complete", "partial"])
+        self.assertGreater(rows[0]["aoi_bbox_overlap_fraction"], rows[1]["aoi_bbox_overlap_fraction"])
+        self.assertEqual(len(select_core_products(discovery, max_products=1)), 1)
+
+    def test_incomplete_catalogue_discovery_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "not complete"):
+            select_core_products({"interpretation": {"status": "catalogue_search_incomplete"}, "items": []})
+
+    def test_asset_host_is_allowlisted(self):
+        item = {"id": "good", "assets": {"dtm": {"href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/a.tif"}}}
+        self.assertTrue(trusted_asset_href(item, "dtm").endswith("/a.tif"))
+        bad = {"id": "bad", "assets": {"dtm": {"href": "https://evil.example/a.tif"}}}
+        with self.assertRaisesRegex(ValueError, "outside verified USGS asset host"):
+            trusted_asset_href(bad, "dtm")
+
+    def test_qa_metrics_are_preserved_without_assuming_numeric_semantics(self):
+        report = parse_qa_metrics("Mean error: 1.5\nN Points = 23\nPlain metadata line")
+        self.assertEqual(report["line_count"], 3)
+        self.assertEqual(report["key_values"]["Mean error"], "1.5")
+        self.assertEqual(report["key_values"]["N Points"], "23")
+        self.assertIn("Plain metadata line", report["text_excerpt"])
+
+    def test_mola_csv_coordinate_rows_are_counted_inside_original_aoi(self):
+        text = (
+            "latitude,longitude_east,elevation_m\n"
+            "8.9,67.0,100\n"
+            "8.4,67.0,101\n"
+            "8.9,68.0,102\n"
+            "not-a-lat,67.0,103\n"
+        )
+        report = parse_mola_csv(text)
+        self.assertEqual(report["row_count"], 4)
+        self.assertEqual(report["latitude_column"], "latitude")
+        self.assertEqual(report["longitude_column"], "longitude_east")
+        self.assertEqual(report["rows_with_valid_coordinates"], 3)
+        self.assertEqual(report["coordinate_rows_inside_original_aoi"], 1)
+
+    def test_mola_aoi_grid_indices_match_existing_core_window(self):
+        self.assertEqual(mola_aoi_window(), (5174, 5207, 4271, 4305))
+        rows = mola_aoi_window()
+        self.assertEqual((rows[1] - rows[0], rows[3] - rows[2]), (33, 34))
+
+
+if __name__ == "__main__":
+    unittest.main()
