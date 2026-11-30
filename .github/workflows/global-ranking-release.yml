@@ -268,6 +268,20 @@ jobs:
               raise SystemExit("EMIS portal rows must remain separate from physical field observations")
           if report["schema_provenance"]["station_id_present"] or report["schema_provenance"]["instrument_id_present"]:
               raise SystemExit("Unexpected station/instrument provenance: update the classification review")
+          integrity = report["record_integrity"]
+          coverage = report["temporal_and_spatial_coverage"]
+          if integrity["unique_city_label_count"] != 17:
+              raise SystemExit(f"Expected 17 EMIS labels, got {integrity['unique_city_label_count']}")
+          if coverage["city_series_month_count_min"] != 139 or coverage["city_series_month_count_max"] != 139:
+              raise SystemExit("EMIS monthly coverage changed from 139 months per location label")
+          if integrity["duplicate_city_month_record_count"] != 0:
+              raise SystemExit("Duplicate EMIS location-month rows detected")
+          if coverage["city_series_with_month_gaps"] != 0:
+              raise SystemExit("Missing months detected within one or more EMIS city series")
+          if report["candidate_site_match_summary"]["sites_with_portal_coordinate_within_50km"] != 0:
+              raise SystemExit("A portal point is now within 50 km of a candidate; re-review site-provenance classification")
+          if report["schema_provenance"]["units_declared_in_xsd"] is not False:
+              raise SystemExit("EMIS XSD units metadata changed; review provenance before updating interpretation")
           print(json.dumps({
               "records": report["source"]["record_count"],
               "cities": report["record_integrity"]["unique_city_label_count"],
