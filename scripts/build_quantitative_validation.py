@@ -356,6 +356,7 @@ def feature_weight_sensitivity(
             "top_k_overlap_max": max(overlaps),
             "spearman_vs_published_core_min": min(correlations) if correlations else None,
             "spearman_vs_published_core_median": float(np.median(correlations)) if correlations else None,
+            "spearman_vs_published_core_max": max(correlations) if correlations else None,
             "published_top_k_candidates_retained_in_every_scenario": stable,
             "candidate_selection_frequency": [
                 {
