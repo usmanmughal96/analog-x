@@ -7,6 +7,8 @@ on:
       - "scripts/audit_suparco_portals.py"
       - "scripts/audit_suparco_emis_quality.py"
       - "tests/test_suparco_emis_quality_audit.py"
+      - "data/suparco/api_responses/emis_atmospheric_data_2363.csv"
+      - "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd"
   schedule:
     - cron: "37 20 * * *" # 01:37 Asia/Karachi daily
   workflow_dispatch:
