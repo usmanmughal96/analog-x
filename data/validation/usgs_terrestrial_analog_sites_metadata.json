@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "source": {
+    "publisher": "U.S. Geological Survey, Astrogeology Science Center",
+    "title": "Known Terrestrial Analog Sites for Planetary Science",
+    "doi": "10.5066/P9J72921",
+    "catalog_url": "https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee",
+    "feature_service_url": "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Terrestrial_Analog_Sites_for_Planetary_Science/FeatureServer/0",
+    "license": "CC0 1.0 Universal (per USGS catalog record)"
+  },
+  "fetched_at_utc": "2026-11-30T13:01:53+00:00",
+  "download": {
+    "status": "complete",
+    "geometry_type": "esriGeometryPoint",
+    "source_spatial_reference": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    },
+    "requested_output_spatial_reference": "EPSG:4326",
+    "object_id_field": "FID",
+    "object_id_count": 4,
+    "feature_count": 4,
+    "batch_size": 500,
+    "batches": [
+      {
+        "batch": 1,
+        "requested_object_ids": 4,
+        "returned_features": 4
+      }
+    ],
+    "field_definitions": [
+      {
+        "name": "FID",
+        "type": "esriFieldTypeOID",
+        "alias": "FID",
+        "sqlType": "sqlTypeOther",
+        "nullable": false,
+        "editable": false,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Name",
+        "type": "esriFieldTypeString",
+        "alias": "Name",
+        "sqlType": "sqlTypeOther",
+        "length": 254,
+        "nullable": true,
+        "editable": true,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "AnalogType",
+        "type": "esriFieldTypeString",
+        "alias": "AnalogType",
+        "sqlType": "sqlTypeOther",
+        "length": 254,
+        "nullable": true,
+        "editable": true,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Lat",
+        "type": "esriFieldTypeSingle",
+        "alias": "Lat",
+        "sqlType": "sqlTypeOther",
+        "nullable": true,
+        "editable": true,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Lon",
+        "type": "esriFieldTypeSingle",
+        "alias": "Lon",
+        "sqlType": "sqlTypeOther",
+        "nullable": true,
+        "editable": true,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "AnalogBody",
+        "type": "esriFieldTypeString",
+        "alias": "AnalogBody",
+        "sqlType": "sqlTypeOther",
+        "length": 50,
+        "nullable": true,
+        "editable": true,
+        "domain": null,
+        "defaultValue": null
+      }
+    ],
+    "field_populated_counts": {
+      "FID": 4,
+      "Name": 4,
+      "AnalogType": 4,
+      "Lat": 4,
+      "Lon": 4,
+      "AnalogBody": 0
+    },
+    "source_extent": {
+      "xmin": -17436305.801422816,
+      "ymin": -4125448.142037696,
+      "xmax": 19156225.33002615,
+      "ymax": 13240404.758,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857
+      }
+    },
+    "wgs84_extent": {
+      "west": -116.37375,
+      "south": 34.74118,
+      "east": -16.52165,
+      "north": 65.01
+    },
+    "complete_object_id_coverage": true,
+    "source_coordinate_field_crosscheck": {
+      "method": "Great-circle distance between each WGS84 feature geometry and the source Lat/Lon attributes; 0.1 km is a QA flag threshold, not a positional-accuracy guarantee.",
+      "tolerance_km": 0.1,
+      "features_checked": 4,
+      "features_with_coordinate_discrepancy": 1,
+      "maximum_geometry_attribute_distance_km": 3.5341,
+      "features": [
+        {
+          "object_id": 191,
+          "name": "Pisgah Lava Flow",
+          "geometry_lon_lat": [
+            -116.37375,
+            34.74118
+          ],
+          "attribute_lat_lon": [
+            34.7412,
+            -116.374
+          ],
+          "geometry_attribute_distance_km": 0.023,
+          "status": "consistent_within_tolerance"
+        },
+        {
+          "object_id": 192,
+          "name": "Holuhraun Lava Flow",
+          "geometry_lon_lat": [
+            -16.52165,
+            64.9282
+          ],
+          "attribute_lat_lon": [
+            64.9282,
+            -16.5217
+          ],
+          "geometry_attribute_distance_km": 0.0024,
+          "status": "consistent_within_tolerance"
+        },
+        {
+          "object_id": 209,
+          "name": "Oskjuvatn",
+          "geometry_lon_lat": [
+            -16.71,
+            65.01
+          ],
+          "attribute_lat_lon": [
+            65.01,
+            -16.71
+          ],
+          "geometry_attribute_distance_km": 0,
+          "status": "consistent_within_tolerance"
+        },
+        {
+          "object_id": 214,
+          "name": "Baugur",
+          "geometry_lon_lat": [
+            -16.851113315668766,
+            64.89102290712178
+          ],
+          "attribute_lat_lon": [
+            64.85942,
+            -16.85907
+          ],
+          "geometry_attribute_distance_km": 3.5341,
+          "status": "coordinate_discrepancy_review_required"
+        }
+      ],
+      "interpretation": "Discrepancies must be resolved against source metadata or original field footprints before spatial matching. Do not silently choose one coordinate."
+    },
+    "feature_summary": {
+      "analog_type_counts": {
+        "Volcanic": 4
+      },
+      "analog_body_populated_count": 0,
+      "feature_names": [
+        "Pisgah Lava Flow",
+        "Holuhraun Lava Flow",
+        "Oskjuvatn",
+        "Baugur"
+      ]
+    },
+    "geojson_sha256": "06c6ecfff5cd7624a82b99f01f3037c4e2118c90fb349549e18bb7fbc0d1e554"
+  },
+  "interpretation": {
+    "role": "External spatial reference inventory for task-specific analog benchmark design",
+    "is_analogx_ground_truth": false,
+    "is_analogx_field_observation": false,
+    "labels_assigned": false,
+    "candidate_window_intersections_performed": false,
+    "warning": "The source is a point inventory of named analog contexts, not a polygon of field-study footprints or proof that every listed site is a positive for every Moon/Mars task. Review attributes, source papers and exact study footprints before any candidate intersection or label."
+  }
+}
