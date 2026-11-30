@@ -30,6 +30,7 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
             },
             "products": [{
                 "product_id": "CTX-A",
+                "catalogue_bbox_overlap_fraction": 0.73,
                 "remote_cog_access": {"source_pixel_size": [20.03, 20.03]},
                 "project_quality_screen": {
                     "status": "large_difference_review_required",
@@ -106,6 +107,7 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
         product = summary["products"][0]
         self.assertEqual(product["qa_metrics"]["mean_difference_m"], 122.5)
         self.assertEqual(product["qa_metrics"]["median_difference_m"], 123.4)
+        self.assertEqual(product["catalogue_bbox_overlap_fraction"], 0.73)
         self.assertEqual(
             product["original_mola_aoi_comparison"]["paired_elevation_comparison_m"]["rmse_m"],
             122.8888,
