@@ -30,11 +30,27 @@ class USGSPointProximityTests(unittest.TestCase):
                 "mars": {
                     "candidate_windows": [
                         {
-                            "id": "mars-near",
+                            "id": "mars-near-pisgah",
                             "global_sample_rank": 9,
                             "latitude": 34.75,
                             "longitude": -116.37,
                             "core_terrain_index": 88.0,
+                            "window_footprint_km": 5.55,
+                        },
+                        {
+                            "id": "mars-near-baugur-geometry",
+                            "global_sample_rank": 10,
+                            "latitude": 64.8910229,
+                            "longitude": -16.8511133,
+                            "core_terrain_index": 87.0,
+                            "window_footprint_km": 5.55,
+                        },
+                        {
+                            "id": "mars-near-baugur-attributes",
+                            "global_sample_rank": 11,
+                            "latitude": 64.85942,
+                            "longitude": -16.85907,
+                            "core_terrain_index": 86.0,
                             "window_footprint_km": 5.55,
                         }
                     ]
