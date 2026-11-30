@@ -67,6 +67,24 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         self.assertEqual(report["key_values"]["N Points"], "23")
         self.assertIn("Plain metadata line", report["text_excerpt"])
 
+    def test_published_qa_metrics_numeric_summary_is_parsed_without_rewriting_source(self):
+        from scripts.process_nili_patera_ctx_dtms import qa_numeric_summary
+
+        report = parse_qa_metrics(
+            "Max difference: 283.744 meters\n"
+            "Min difference: -70.7225 meters\n"
+            "Mean difference: 124.617 meters\n"
+            "StdDev of difference: 12.7847 meters\n"
+            "Median difference: 125.253 meters\n"
+        )
+        numeric = qa_numeric_summary(report)
+        self.assertEqual(numeric["maximum_difference_m"], 283.744)
+        self.assertEqual(numeric["minimum_difference_m"], -70.7225)
+        self.assertEqual(numeric["mean_difference_m"], 124.617)
+        self.assertEqual(numeric["standard_deviation_difference_m"], 12.7847)
+        self.assertEqual(numeric["median_difference_m"], 125.253)
+        self.assertIn("124.617 meters", report["text_excerpt"])
+
     def test_mola_csv_coordinate_rows_are_counted_inside_original_aoi(self):
         text = (
             "latitude,longitude_east,elevation_m\n"
