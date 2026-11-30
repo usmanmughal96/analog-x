@@ -200,11 +200,11 @@ function renderRankingRobustness(){
   return;
  }
  const targetMetrics=(target,result)=>{
-  const s=result.summary||{};
+  const overlap=result.top_25_overlap||{},rho=result.spearman_vs_published_core||{};
   return [
-   [target+" top-"+result.top_k+" overlap · min / median / max",fmt(s.top_k_overlap_min)+" / "+fmt(s.top_k_overlap_median)+" / "+fmt(s.top_k_overlap_max)],
-   [target+" Spearman · min / median / max",fmt(s.spearman_vs_published_core_min)+" / "+fmt(s.spearman_vs_published_core_median)+" / "+fmt(s.spearman_vs_published_core_max)],
-   [target+" candidates stable in all scenarios",fmt((s.published_top_k_candidates_retained_in_every_scenario||[]).length)]
+   [target+" top-25 overlap · min / median / max",fmt(overlap.min)+" / "+fmt(overlap.median)+" / "+fmt(overlap.max)],
+   [target+" Spearman · min / median / max",fmt(rho.min)+" / "+fmt(rho.median)+" / "+fmt(rho.max)],
+   [target+" candidates stable in all scenarios",fmt(result.stable_top_25_count)]
   ];
  };
  const metrics=[
@@ -221,7 +221,7 @@ function renderRankingRobustness(){
   const coordinateNote=flagged
    ?"Geometry/attribute offset "+fmtKm(point.coordinate_offset_km)+" · retain both coordinates; review required"
    :"Geometry/attribute offset "+fmtKm(point.coordinate_offset_km)+" · within 0.1 km QA threshold";
-  return '<div class="siteplan"><b>'+esc(point.name||"USGS point")+'</b><p>'+esc(point.type||"Type not supplied")+' · Moon nearest shortlisted centre: '+fmtKm(point.moon_km)+' · Mars nearest shortlisted centre: '+fmtKm(point.mars_km)+'</p><small>Source point ID '+esc(point.id)+' · '+esc(coordinateNote)+'</small></div>';
+  return '<div class="siteplan"><b>'+esc(point.name||"USGS point")+'</b><p>'+esc(point.type||"Type not supplied")+' · Moon nearest shortlisted centre: '+fmtKm(point.moon_nearest_from_geometry?.centre_distance_km)+' · Mars nearest shortlisted centre: '+fmtKm(point.mars_nearest_from_geometry?.centre_distance_km)+'</p><small>Source point ID '+esc(point.id)+' · '+esc(coordinateNote)+'</small></div>';
  }).join("")||'<div class="loading">No external points were returned.</div>';
  $("rankingRobustnessCaveat").textContent="The audit changes one core feature weight at a time (0.5×, 2×, or excluded) and compares with the published equal-weight score. The broad ordering remains correlated, but top-25 membership is sensitive. USGS distances are to the nearest centre among 1,200 retained candidates per target, not all 5.85 million evaluated windows. The source has four volcanic points, blank target-body fields and no study polygons; Baugur has a 3.5341 km geometry/attribute discrepancy. No positives, negatives, AUC, field observations or analog verdicts are created.";
 }
