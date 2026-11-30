@@ -202,5 +202,20 @@
       "reviewer_provenance"
     ],
     "suggested_control_design": "For each task, select candidate lookalikes matched on broad visual setting but with a documented failure of the relevant physical process or material criterion. Freeze control selection before inspecting ANALOG-X scores."
-  }
+  },
+  "external_spatial_reference_datasets": [
+    {
+      "title": "Known Terrestrial Analog Sites for Planetary Science",
+      "publisher": "U.S. Geological Survey, Astrogeology Science Center",
+      "doi": "10.5066/P9J72921",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee",
+      "landing_page": "https://www.usgs.gov/data/known-terrestrial-analog-sites-planetary-science",
+      "publication_date": "2020-12-18",
+      "rights": "CC0 1.0 Universal",
+      "data_type": "Point layer",
+      "description": "USGS release describing a global point layer of sites useful as planetary-science analogs, including impact craters, dunes, volcanoes and other processes.",
+      "access_status": "metadata_verified_data_payload_not_yet_ingested",
+      "ingestion_note": "The catalog record and DOI were verified; actual downloadable point data have not yet been retrieved, hashed, CRS-audited or intersected with ANALOG-X candidate windows."
+    }
+  ]
 }
