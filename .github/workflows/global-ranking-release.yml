@@ -19,6 +19,7 @@ on:
       - "scripts/fetch_usgs_analog_reference.py"
       - "tests/test_usgs_analog_reference.py"
       - "tests/test_usgs_point_proximity.py"
+      - "tests/test_public_robustness_report.py"
       - "data/validation/known_analog_reference_cases.json"
   pull_request:
     paths:
@@ -70,6 +71,7 @@ jobs:
           python -m py_compile scripts/fetch_usgs_analog_reference.py
           python -m unittest tests.test_usgs_analog_reference
           python -m unittest tests.test_usgs_point_proximity
+          python -m unittest tests.test_public_robustness_report
 
       - name: Run feature-weight sensitivity on the committed global candidate releases
         run: |
@@ -79,6 +81,7 @@ jobs:
           from pathlib import Path
 
           report = json.loads(Path("data/validation/quantitative_validation.json").read_text(encoding="utf-8"))
+          public = json.loads(Path("data/validation/ranking_robustness_report.json").read_text(encoding="utf-8"))
           targets = report.get("targets", {})
           for target in ("moon", "mars"):
               result = targets.get(target, {}).get("core_feature_weight_sensitivity", {})
@@ -128,13 +131,27 @@ jobs:
               f"{registry.get('external_spatial_reference_dataset_count', 0)} external dataset record(s); "
               "zero AUC labels."
           )
+          for target in ("moon", "mars"):
+              full = targets[target]["core_feature_weight_sensitivity"]
+              compact = public["ranking_sensitivity"][target]
+              if compact["baseline_reproduction"] != full["baseline_reproduction"]:
+                  raise SystemExit(f"{target}: compact report baseline differs from full report")
+              if compact["top_25_overlap"]["median"] != full["summary"]["top_k_overlap_median"]:
+                  raise SystemExit(f"{target}: compact report top-25 median differs from full report")
+          if public["usgs_point_proximity"]["auc_eligible_labels"] != 0:
+              raise SystemExit("Public report must not assign any USGS benchmark labels")
+          if len(public["usgs_point_proximity"]["sites"]) != len(proximity["moon"]["points"]):
+              raise SystemExit("Public report site count differs from full USGS proximity report")
+          print("Compact dashboard report matches the full quantitative report.")
           PY
 
       - name: Preserve quantitative validation report for dashboard publication
         uses: actions/upload-artifact@v4
         with:
           name: quantitative-validation-report-${{ github.run_id }}
-          path: data/validation/quantitative_validation.json
+          path: |
+            data/validation/quantitative_validation.json
+            data/validation/ranking_robustness_report.json
           if-no-files-found: error
           retention-days: 30
 
