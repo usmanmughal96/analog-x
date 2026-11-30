@@ -96,7 +96,7 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(result["reported_total"], 30)
         self.assertTrue(result["truncated_by_bound"])
         self.assertEqual(len(session.calls), 1)
-        self.assertEqual(session.calls[0]["params"]["offset"], 1)
+        self.assertEqual(session.calls[0]["params"]["offset"], 0)
         self.assertEqual(session.calls[0]["params"]["max"], 20)
         self.assertEqual(session.calls[0]["params"]["loadInstances"], "true")
         self.assertEqual(session.calls[0]["timeout"], (15, 60))
@@ -107,7 +107,7 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         result = query_sciencebase(session, "Death Valley", page_size=20, max_pages=2)
         self.assertEqual(result["records_observed"], 21)
         self.assertTrue(result["truncated_by_bound"])
-        self.assertEqual([call["params"]["offset"] for call in session.calls], [1, 21])
+        self.assertEqual([call["params"]["offset"] for call in session.calls], [0, 20])
         self.assertEqual(result["items"][0]["query_terms"], ["Death Valley"])
 
     def test_invalid_page_limits_are_rejected_before_network_access(self):
@@ -128,6 +128,15 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         result = query_sciencebase(session, "Unknown total", page_size=20, max_pages=1)
         self.assertIsNone(result["truncated_by_bound"])
         self.assertEqual(result["truncation_status"], "unknown_total_or_bound_reached")
+        short_session = FakeSession([{"items": [self.sample_item("short-1")]}])
+        short_result = query_sciencebase(
+            short_session, "Short page no total", page_size=20, max_pages=2
+        )
+        self.assertIsNone(short_result["truncated_by_bound"])
+        self.assertEqual(
+            short_result["truncation_status"],
+            "unknown_total_or_bound_reached",
+        )
 
     def test_structured_facets_and_ogc_service_links_are_normalized(self):
         self.assertEqual(
