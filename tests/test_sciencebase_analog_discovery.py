@@ -96,6 +96,7 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(session.calls), 1)
         self.assertEqual(session.calls[0]["params"]["offset"], 1)
         self.assertEqual(session.calls[0]["params"]["max"], 20)
+        self.assertEqual(session.calls[0]["params"]["loadInstances"], "true")
         self.assertEqual(session.calls[0]["timeout"], (15, 60))
 
         full_first_page = {"total": 50, "items": [self.sample_item(f"id-{i}") for i in range(20)]}
@@ -126,8 +127,8 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         two["file_count"] = 1
         inventory = build_inventory(
             [
-                {"query": "Atacama", "items": [one]},
-                {"query": "Mars analog", "items": [two]},
+                {"query": "Atacama", "items": [one], "truncated_by_bound": True},
+                {"query": "Mars analog", "items": [two], "truncated_by_bound": False},
                 {"query": "broken", "error": "Timeout", "items": []},
             ],
             generated_at_utc="2026-11-30T00:00:00+00:00",
@@ -136,6 +137,8 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(inventory["summary"]["items_with_files"], 1)
         self.assertEqual(inventory["summary"]["items_with_spatial_metadata"], 1)
         self.assertEqual(inventory["summary"]["items_with_distribution_services"], 1)
+        self.assertEqual(inventory["summary"]["truncated_queries"], 1)
+        self.assertEqual(inventory["status"], "bounded_metadata_discovery_completed_truncated")
         self.assertEqual(inventory["summary"]["downloaded_source_datasets"], 0)
         self.assertEqual(inventory["summary"]["verified_field_study_footprints"], 0)
         self.assertEqual(inventory["summary"]["benchmark_labels_created"], 0)
