@@ -32,7 +32,7 @@ def parse_provider_qa_numbers(qa_report: dict[str, Any]) -> dict[str, float | No
             None,
         )
         match = re.search(
-            r"[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][-+]?\\d+)?",
+            r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?",
             str(raw),
         ) if raw is not None else None
         result[output_key] = float(match.group(0)) if match else None
