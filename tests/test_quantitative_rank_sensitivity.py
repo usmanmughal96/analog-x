@@ -127,7 +127,7 @@ class FeatureWeightSensitivityTests(unittest.TestCase):
             feature_weight_sensitivity(rows, self.reference, self.scales, self.keys)
         with self.assertRaisesRegex(ValueError, "Feature scale must be positive"):
             feature_weight_sensitivity(
-                self.rows, self.reference, {"median_slope_deg": 0, **self.scales}, self.keys
+                self.rows, self.reference, {**self.scales, "median_slope_deg": 0}, self.keys
             )
 
 
