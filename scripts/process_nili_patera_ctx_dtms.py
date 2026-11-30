@@ -209,15 +209,16 @@ def build_catalogue_qa_inventory(
         except Exception as exc:
             row.update({"status": "retrieval_error", "error": str(exc)[:1000]})
         rows.append(row)
-    return sorted(
-        rows,
-        key=lambda row: (
-            row.get("published_qa_numeric_summary", {}).get("absolute_mean_difference_m") is None
-            if False else row.get("status") != "retrieved",
-            abs(row.get("published_qa_numeric_summary", {}).get("mean_difference_m") or float("inf")),
+    def sort_key(row: dict[str, Any]) -> tuple[bool, float, float]:
+        mean = row.get("published_qa_numeric_summary", {}).get("mean_difference_m")
+        mean_abs = abs(float(mean)) if isinstance(mean, (int, float)) and math.isfinite(float(mean)) else float("inf")
+        return (
+            row.get("status") != "retrieved",
+            mean_abs,
             -float(row.get("catalogue_bbox_overlap_fraction", 0)),
-        ),
-    )
+        )
+
+    return sorted(rows, key=sort_key)
 
 
 def parse_qa_metrics(text: str) -> dict[str, Any]:
