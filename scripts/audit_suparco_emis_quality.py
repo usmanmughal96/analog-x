@@ -221,11 +221,7 @@ def audit_csv_text(
         except Exception:
             continue
     all_parsed_dates.sort()
-    overall_months = {
-        month_key(parse_reading_date(row["reading_date"]))
-        for row in rows
-        if row.get("reading_date")
-    }
+    overall_months = {month_key(value) for value in all_parsed_dates}
 
     for column in numeric_columns:
         values = parsed_numeric[column]
