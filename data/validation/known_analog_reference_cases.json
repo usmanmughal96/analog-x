@@ -8,7 +8,7 @@
     "no_synthetic_labels": true,
     "external_reference_context_is_not_candidate_ground_truth": true,
     "spatial_footprints_verified": false,
-    "note": "The sources establish published analog research or astronaut field-training use at named sites, but the exact footprints have not yet been reconciled with the ANALOG-X 5.55 km global candidate-window grid. No coordinate is inferred from a site name."
+    "note": "The USGS point layer is fully fetched and hashed, but a point location is not a field-study footprint. Three geometry/Lat/Lon pairs are consistent within 100 m; Baugur differs by 3.5341 km and is flagged. Exact polygon extents and task-specific evidence still need independent sources/review."
   },
   "cases": [
     {
@@ -214,8 +214,42 @@
       "rights": "CC0 1.0 Universal",
       "data_type": "Point layer",
       "description": "USGS release describing a global point layer of sites useful as planetary-science analogs, including impact craters, dunes, volcanoes and other processes.",
-      "access_status": "metadata_verified_data_payload_not_yet_ingested",
-      "ingestion_note": "The catalog record and DOI were verified; actual downloadable point data have not yet been retrieved, hashed, CRS-audited or intersected with ANALOG-X candidate windows."
+      "access_status": "complete_four_feature_point_snapshot_ingested_and_provenance_hashed",
+      "ingestion_note": "The catalog record and DOI were verified; actual downloadable point data have not yet been retrieved, hashed, CRS-audited or intersected with ANALOG-X candidate windows.",
+      "downloaded_at_utc": "2026-11-30T13:01:53+00:00",
+      "service_url": "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Terrestrial_Analog_Sites_for_Planetary_Science/FeatureServer/0",
+      "snapshot_path": "data/validation/usgs_terrestrial_analog_sites.geojson",
+      "metadata_path": "data/validation/usgs_terrestrial_analog_sites_metadata.json",
+      "feature_count": 4,
+      "fields": [
+        "FID",
+        "Name",
+        "AnalogType",
+        "Lat",
+        "Lon",
+        "AnalogBody"
+      ],
+      "observed_values": {
+        "analog_type_counts": {
+          "Volcanic": 4
+        },
+        "analog_body_populated_count": 0,
+        "site_names": [
+          "Pisgah Lava Flow",
+          "Holuhraun Lava Flow",
+          "Oskjuvatn",
+          "Baugur"
+        ]
+      },
+      "coordinate_qa": {
+        "method": "Great-circle difference between WGS84 point geometry and source Lat/Lon attributes; 0.1 km QA threshold",
+        "features_checked": 4,
+        "flagged_features": 1,
+        "maximum_difference_km": 3.5341,
+        "flagged_site": "Baugur",
+        "action": "Retain both representations and do not spatially join Baugur until the source discrepancy is resolved."
+      },
+      "interpretation": "The live ArcGIS layer currently returns only four named volcanic analog points. The AnalogBody field is empty for all four. These are point locations, not study-area polygons; they do not supply target-specific or task-specific positive labels and do not support AUC."
     }
   ]
 }
