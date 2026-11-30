@@ -209,8 +209,28 @@ jobs:
           if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
               raise SystemExit(f"Unexpected CTX processing status: {report.get('status')}")
           successful = report.get("products", [])
-          if not successful:
-              raise SystemExit("No CTX DTM product was processed")
+          if len(successful) < 2:
+              raise SystemExit("Expected two successful CTX products for comparison")
+          qa_inventory = report.get("catalogue_qa_inventory", [])
+          expected_qa_records = report.get("catalogue_inventory", {}).get("items_returned_for_original_aoi", 0)
+          if len(qa_inventory) != expected_qa_records:
+              raise SystemExit(f"Provider QA inventory incomplete: {len(qa_inventory)} / {expected_qa_records}")
+          qa_failures = [row for row in qa_inventory if row.get("status") != "retrieved"]
+          if qa_failures:
+              raise SystemExit(
+                  "Could not retrieve provider QA metrics for every original-AOI product: "
+                  + ", ".join(row.get("product_id", "unknown") for row in qa_failures)
+              )
+          for row in qa_inventory:
+              metrics = row["published_qa_numeric_summary"]
+              print(
+                  f"provider QA {row['product_id']}: mean={metrics['mean_difference_m']} m; "
+                  f"median={metrics['median_difference_m']} m; "
+                  f"stddev={metrics['standard_deviation_difference_m']} m; "
+                  f"bbox overlap={row['catalogue_bbox_overlap_fraction']:.1%}"
+              )
+          if report.get("cross_product_consistency", {}).get("status") != "computed_on_common_observed_mola_cells":
+              raise SystemExit("Two-product co-located CTX consistency check did not complete")
           for product in successful:
               result = product["original_mola_aoi_comparison"]
               print(
