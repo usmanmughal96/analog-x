@@ -121,7 +121,8 @@ jobs:
         run: |
           python scripts/discover_sciencebase_terrestrial_analog_data.py \
             --page-size 20 \
-            --max-pages 2 \
+            --max-pages 2
+            --max-detail-items 30 \
             --output /tmp/sciencebase_terrestrial_analog_discovery.json
           python - <<'PY'
           import json
@@ -152,6 +153,8 @@ jobs:
               "items_with_files": summary.get("items_with_files"),
               "items_with_spatial_metadata": summary.get("items_with_spatial_metadata"),
               "items_with_distribution_services": summary.get("items_with_distribution_services"),
+              "items_with_detail_retrieved": summary.get("items_with_detail_retrieved"),
+              "item_detail_errors": summary.get("item_detail_errors"),
               "datasets_downloaded": summary.get("downloaded_source_datasets"),
               "labels_created": summary.get("benchmark_labels_created"),
           }, indent=2))
