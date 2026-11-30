@@ -15,22 +15,26 @@
   },
   "search_policy": {
     "query_terms": [
-      "Terrestrial Analogs Data Portal",
-      "planetary analog Atacama",
-      "Death Valley Mars rover",
-      "Pilot Valley Utah salts",
-      "Lake Salda Jezero",
-      "Verde Valley biosignature",
-      "Vikursundar Askja ripple",
-      "Medicine Lake lava caves",
-      "Kilauea lunar geology",
-      "McMurdo Dry Valleys Mars",
-      "University Valley Mars analog",
-      "Svalbard AMASE Mars",
-      "Chagai Nok Kundi playa",
-      "Hamun-i-Mashkel playa",
-      "Koh-i-Sultan volcanic",
-      "Hispar Glacier field data"
+      "PAAD",
+      "10.5066/P9IFVZEX",
+      "Aeolian",
+      "dune",
+      "Mars",
+      "Atacama",
+      "Death Valley",
+      "Pilot Valley",
+      "Lake Salda",
+      "Verde Valley",
+      "Vikursundar",
+      "Medicine Lake",
+      "Kilauea",
+      "McMurdo",
+      "University Valley",
+      "Svalbard",
+      "Chagai",
+      "Hamun-i-Mashkel",
+      "Koh-i-Sultan",
+      "Hispar"
     ],
     "page_size": 20,
     "max_pages_per_query": 2,
@@ -39,7 +43,8 @@
     "query_errors": 0,
     "truncated_queries": 0,
     "bounded_search": true,
-    "truncation_unknown_queries": 0
+    "truncation_unknown_queries": 0,
+    "max_detail_items": 30
   },
   "summary": {
     "unique_metadata_items": 0,
@@ -51,7 +56,9 @@
     "benchmark_labels_created": 0,
     "items_missing_verified_footprints": 0,
     "truncation_unknown_queries": 0,
-    "truncated_queries": 0
+    "truncated_queries": 0,
+    "items_with_detail_retrieved": 0,
+    "item_detail_errors": 0
   },
   "errors": [],
   "queries": [],
@@ -60,5 +67,14 @@
     "This file is a placeholder until the bounded ScienceBase query workflow completes on main.",
     "ScienceBase results are metadata leads; no source datasets have been downloaded.",
     "No field-study footprint, candidate match, benchmark label, AUC or physical field observation is inferred."
-  ]
+  ],
+  "item_detail_discovery": {
+    "status": "awaiting_first_live_detail_run",
+    "max_detail_items": 30,
+    "items_selected_for_detail": 0,
+    "items_with_detail_retrieved": 0,
+    "detail_errors": [],
+    "detail_fetch_is_metadata_only": true,
+    "source_file_payloads_downloaded": 0
+  }
 }
