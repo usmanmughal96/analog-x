@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.build_ctx_dtm_dashboard_summary import build_summary
+from scripts.build_ctx_dtm_dashboard_summary import build_summary, parse_provider_qa_numbers
 
 
 class CtxDtmDashboardSummaryTests(unittest.TestCase):
@@ -114,6 +114,21 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
             product["original_mola_aoi_comparison"]["paired_elevation_comparison_m"]["constant_bias_decomposition"]["rmse_after_mean_bias_removal_m"],
             11.1997,
         )
+
+    def test_provider_qa_parser_handles_signs_decimals_and_scientific_notation(self):
+        parsed = parse_provider_qa_numbers({
+            "key_values": {
+                "Mean difference": "+1.24521E+02 meters",
+                "Median difference": "-12.345 m",
+                "StdDev of difference": "9.46535",
+            }
+        })
+        self.assertEqual(parsed["mean_difference_m"], 124.521)
+        self.assertEqual(parsed["median_difference_m"], -12.345)
+        self.assertEqual(parsed["standard_deviation_difference_m"], 9.46535)
+        missing = parse_provider_qa_numbers({"key_values": {"Mean difference": "not published"}})
+        self.assertIsNone(missing["mean_difference_m"])
+        self.assertIsNone(missing["median_difference_m"])
 
     def test_summary_refuses_incomplete_or_unflagged_product_report(self):
         bad = dict(self.report, status="awaiting_data")
