@@ -62,10 +62,19 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
         screen = product.get("project_quality_screen")
         if not isinstance(screen, dict) or not screen.get("status"):
             raise ValueError(f"Product {product.get('product_id')} is missing project QA triage")
+        overlap = product.get("catalogue_bbox_overlap_fraction_of_original_aoi")
+        if (
+            isinstance(overlap, bool)
+            or not isinstance(overlap, (int, float))
+            or not 0 <= float(overlap) <= 1
+        ):
+            raise ValueError(
+                f"Product {product.get('product_id')} is missing valid original-AOI catalogue overlap"
+            )
         summary_products.append({
             "product_id": product.get("product_id"),
             "catalogue_bbox_overlap_fraction": product.get(
-                "catalogue_bbox_overlap_fraction"
+                "catalogue_bbox_overlap_fraction_of_original_aoi"
             ),
             "source_posting_m": product.get("remote_cog_access", {}).get("source_pixel_size", [None])[0],
             "project_quality_screen": screen,
