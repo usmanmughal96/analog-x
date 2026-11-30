@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from scripts.process_nili_patera_ctx_dtms import qa_numeric_summary
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/mars/nili_patera_ctx_dtm_processed.json"
 DEFAULT_OUTPUT = ROOT / "data/mars/nili_patera_ctx_dtm_dashboard_summary.json"
@@ -31,6 +33,7 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"Product {product.get('product_id')} has no paired-elevation metrics")
         qa = product.get("qa_metrics", {})
         key_values = qa.get("key_values", {}) if isinstance(qa, dict) else {}
+        numeric_qa = qa_numeric_summary(qa) if isinstance(qa, dict) else {}
         screen = product.get("project_quality_screen")
         if not isinstance(screen, dict) or not screen.get("status"):
             raise ValueError(f"Product {product.get('product_id')} is missing project QA triage")
@@ -40,24 +43,11 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
                 "catalogue_bbox_overlap_fraction_of_original_aoi"
             ),
             "source_posting_m": product.get("remote_cog_access", {}).get("source_pixel_size", [None])[0],
-            "analysis_support_m": product.get("morphology", {}).get("analysis_support_m"),
             "project_quality_screen": screen,
             "qa_metrics": {
-                "mean_difference_m": (
-                    product.get("published_qa_numeric_summary", {}).get("mean_difference_m")
-                    if isinstance(product.get("published_qa_numeric_summary"), dict)
-                    else None
-                ),
-                "median_difference_m": (
-                    product.get("published_qa_numeric_summary", {}).get("median_difference_m")
-                    if isinstance(product.get("published_qa_numeric_summary"), dict)
-                    else None
-                ),
-                "standard_deviation_difference_m": (
-                    product.get("published_qa_numeric_summary", {}).get("standard_deviation_difference_m")
-                    if isinstance(product.get("published_qa_numeric_summary"), dict)
-                    else None
-                ),
+                "mean_difference_m": numeric_qa.get("mean_difference_m"),
+                "median_difference_m": numeric_qa.get("median_difference_m"),
+                "standard_deviation_difference_m": numeric_qa.get("standard_deviation_difference_m"),
                 "source_text": {
                     "mean": key_values.get("Mean difference"),
                     "median": key_values.get("Median difference"),
@@ -124,7 +114,7 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
         "catalogue_inventory": report.get("catalogue_inventory"),
         "mola_coverage": {
             "total_cells": mola_grid.get("total_cells"),
-            "observed_cells": mola_grid.get("observed_cell_count"),
+            "observed_cells": mola_grid.get("observed_cells"),
             "observed_cell_coverage_pct": mola_grid.get("observed_cell_coverage_pct"),
         },
         "quality_review": quality,
