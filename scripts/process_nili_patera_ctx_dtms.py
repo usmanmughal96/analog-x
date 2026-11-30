@@ -183,6 +183,112 @@ def qa_numeric_summary(report: dict[str, Any]) -> dict[str, float | None]:
     return output
 
 
+PROJECT_QA_REVIEW_FLAG_M = 50.0
+
+
+def classify_published_qa(summary: dict[str, Any]) -> dict[str, Any]:
+    """Flag large published CTX–MOLA discrepancies for human review.
+
+    USGS guidance is qualitative: a few-metre differences generally indicate
+    good agreement, while many tens to hundreds of metres in mean/median/stddev
+    can indicate a large-scale DTM quality issue. The 50 m flag below is an
+    ANALOG-X triage threshold, not an official USGS acceptance criterion.
+    """
+    keys = (
+        "mean_difference_m",
+        "median_difference_m",
+        "standard_deviation_difference_m",
+    )
+    values: dict[str, float] = {}
+    missing = []
+    for key in keys:
+        value = summary.get(key)
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(float(value))
+        ):
+            missing.append(key)
+        else:
+            values[key] = float(value)
+
+    if missing:
+        return {
+            "status": "not_assessable_missing_provider_qa_metrics",
+            "project_triage_flag_m": PROJECT_QA_REVIEW_FLAG_M,
+            "missing_metrics": missing,
+            "reasons": [],
+            "official_usgs_numeric_acceptance_threshold": None,
+            "note": "Missing provider QA values prevent this triage screen; this is not a pass.",
+        }
+
+    reasons = []
+    for key in ("mean_difference_m", "median_difference_m"):
+        if abs(values[key]) >= PROJECT_QA_REVIEW_FLAG_M:
+            reasons.append(
+                f"absolute_{key}_at_or_above_{PROJECT_QA_REVIEW_FLAG_M:g}m"
+            )
+    if values["standard_deviation_difference_m"] >= PROJECT_QA_REVIEW_FLAG_M:
+        reasons.append(
+            f"standard_deviation_difference_at_or_above_{PROJECT_QA_REVIEW_FLAG_M:g}m"
+        )
+
+    flagged = bool(reasons)
+    return {
+        "status": (
+            "large_difference_review_required"
+            if flagged else "no_project_triage_flag_not_a_quality_pass"
+        ),
+        "project_triage_flag_m": PROJECT_QA_REVIEW_FLAG_M,
+        "absolute_mean_difference_m": round(abs(values["mean_difference_m"]), 4),
+        "absolute_median_difference_m": round(abs(values["median_difference_m"]), 4),
+        "standard_deviation_difference_m": round(values["standard_deviation_difference_m"], 4),
+        "reasons": reasons,
+        "official_usgs_numeric_acceptance_threshold": None,
+        "note": (
+            "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative "
+            "guidance; it is not a USGS pass/fail threshold. A flag requires review of "
+            "vertical reference, registration, control data and local artifacts. "
+            "Absence of a flag is not product acceptance or independent validation."
+        ),
+    }
+
+
+def summarize_bias_removed_residuals(
+    reference: np.ndarray,
+    candidate: np.ndarray,
+) -> dict[str, Any]:
+    """Separate a single constant mean offset from residual spread, descriptively."""
+    ref = np.asarray(reference, dtype=np.float64)
+    cand = np.asarray(candidate, dtype=np.float64)
+    if ref.shape != cand.shape:
+        raise ValueError("Reference and candidate arrays must have identical shapes")
+    valid = np.isfinite(ref) & np.isfinite(cand)
+    if not valid.any():
+        return {
+            "status": "no_paired_finite_values",
+            "mean_bias_m": None,
+            "rmse_after_mean_bias_removal_m": None,
+            "paired_count": 0,
+        }
+    difference = cand[valid] - ref[valid]
+    bias = float(np.mean(difference))
+    residual = difference - bias
+    return {
+        "status": "descriptive_constant_bias_decomposition_only",
+        "mean_bias_m": round(bias, 4),
+        "rmse_after_mean_bias_removal_m": round(
+            float(np.sqrt(np.mean(np.square(residual)))), 4
+        ),
+        "paired_count": int(difference.size),
+        "interpretation": (
+            "The residual spread is calculated after subtracting one sample-wide mean "
+            "offset for diagnosis only. It is not a corrected DTM, datum transformation, "
+            "uncertainty bound, independent validation or product acceptance."
+        ),
+    }
+
+
 def build_catalogue_qa_inventory(
     session: requests.Session,
     discovery: dict[str, Any],
@@ -200,10 +306,12 @@ def build_catalogue_qa_inventory(
             href = trusted_asset_href(item, "qa_metrics")
             asset = fetch_text_asset(session, href)
             parsed = parse_qa_metrics(asset["text"])
+            numeric = qa_numeric_summary(parsed)
             row.update({
                 "status": "retrieved",
                 "qa_metrics_asset": {key: value for key, value in asset.items() if key != "text"},
-                "published_qa_numeric_summary": qa_numeric_summary(parsed),
+                "published_qa_numeric_summary": numeric,
+                "project_quality_screen": classify_published_qa(numeric),
                 "qa_metrics": parsed,
             })
         except Exception as exc:
@@ -641,6 +749,7 @@ def _product_metrics(
         },
         "qa_metrics_asset": {key: value for key, value in qa.items() if key != "text"},
         "qa_metrics": QA_INFO,
+        "project_quality_screen": classify_published_qa(qa_numeric_summary(QA_INFO)),
         "mola_control_csv_asset": {key: value for key, value in mola_csv.items() if key != "text"},
         "mola_control_csv": MOLA_CSV_INFO,
         "remote_cog_access": {
@@ -721,6 +830,10 @@ def _product_metrics(
         "cells, compared only where MOLA counts are positive and CTX data are valid. "
         "This is a controlled cross-product consistency check, not independent validation; "
         "the USGS QA file also documents CTX–MOLA differences for the product."
+    )
+    comparison["constant_bias_decomposition"] = summarize_bias_removed_residuals(
+        np.where(paired, mola_elevation, np.nan),
+        np.where(paired, destination, np.nan),
     )
     count_sensitivity = mola_count_threshold_sensitivity(
         mola_elevation, destination, mola_counts, paired
@@ -870,6 +983,34 @@ def main() -> None:
             "independence_limit": "Both CTX DTMs are MOLA-controlled products; their mutual consistency is not an independent validation set.",
         }
 
+    qa_flagged = [
+        row for row in catalogue_qa_inventory
+        if row.get("project_quality_screen", {}).get("status") == "large_difference_review_required"
+    ]
+    selected_qa_flags = [
+        product for product in products
+        if product.get("project_quality_screen", {}).get("status") == "large_difference_review_required"
+    ]
+    quality_review = {
+        "status": (
+            "selected_products_require_provider_qa_review"
+            if selected_qa_flags else "selected_products_not_flagged_but_not_accepted"
+        ),
+        "products_with_large_difference_flag": len(qa_flagged),
+        "catalogue_products_with_retrieved_qa": sum(
+            1 for row in catalogue_qa_inventory if row.get("status") == "retrieved"
+        ),
+        "selected_products_with_large_difference_flag": len(selected_qa_flags),
+        "project_triage_flag_m": PROJECT_QA_REVIEW_FLAG_M,
+        "official_usgs_numeric_acceptance_threshold": None,
+        "note": (
+            "The project-defined 50 m triage flag is informed by USGS qualitative guidance "
+            "that many tens to hundreds of metres in mean/median/stddev may indicate large-scale "
+            "quality issues. It is not an official USGS cutoff. Flagged products remain useful "
+            "for diagnosis only until vertical reference, registration and control data are reviewed."
+        ),
+    }
+
     report = {
         "schema_version": "1.0.0",
         "project": "ANALOG-X",
@@ -891,6 +1032,7 @@ def main() -> None:
         },
         "mola_source_artifacts": mola_artifacts,
         "catalogue_qa_inventory": catalogue_qa_inventory,
+        "quality_review": quality_review,
         "products": products,
         "product_processing_errors": product_errors,
         "cross_product_consistency": cross_product,
@@ -898,6 +1040,13 @@ def main() -> None:
             "source_control": "These are MOLA-controlled CTX stereo products. MOLA is a production control source, not a blind external check for the CTX elevation product.",
             "not_independent_validation": "No withheld control points or independent altimetry are used. Cross-product agreement may share MOLA control and processing conventions.",
             "not_rover_safety": "80 m terrain descriptors and coarse MOLA comparison do not provide rover-scale mobility or landing safety.",
+            "provider_qa_quality_concern": (
+                "The selected CTX products have large provider-published CTX–MOLA mean/median differences "
+                "and are flagged for review; high cross-product correlation and low pairwise residual "
+                "spread do not override this concern."
+                if selected_qa_flags else
+                "Provider QA flags are screening metadata, not independent validation or product acceptance."
+            ),
             "no_full_source_raster_download": True,
             "no_raw_rasters_committed": True,
             "global_analog_ranking_unchanged": True,
