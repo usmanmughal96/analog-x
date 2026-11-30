@@ -21,6 +21,9 @@ on:
       - "tests/test_usgs_point_proximity.py"
       - "tests/test_public_robustness_report.py"
       - "data/validation/known_analog_reference_cases.json"
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_discovery.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -39,6 +42,9 @@ on:
       - "tests/test_usgs_analog_reference.py"
       - "data/validation/known_analog_reference_cases.json"
       - "tests/test_usgs_point_proximity.py"
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_discovery.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - ".github/workflows/global-ranking-release.yml"
   workflow_dispatch:
 permissions:
@@ -72,6 +78,8 @@ jobs:
           python -m unittest tests.test_usgs_analog_reference
           python -m unittest tests.test_usgs_point_proximity
           python -m unittest tests.test_public_robustness_report
+          python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
+          python -m unittest tests.test_nili_ctx_dtm_discovery
 
       - name: Run feature-weight sensitivity on the committed global candidate releases
         run: |
@@ -160,6 +168,29 @@ jobs:
           python scripts/fetch_usgs_analog_reference.py \
             --output /tmp/usgs_terrestrial_analog_sites.geojson \
             --metadata-output /tmp/usgs_terrestrial_analog_sites_metadata.json
+      - name: Query controlled CTX DTMs in the original and wider Nili search boxes
+        run: |
+          python scripts/discover_nili_patera_ctx_dtms.py \
+            --output /tmp/nili_patera_ctx_dtm_discovery.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/nili_patera_ctx_dtm_discovery.json").read_text())
+          for key in ("original_mola_aoi", "wider_nili_context"):
+              query = report["queries"][key]
+              if query["inventory_complete_for_query"] is not True:
+                  raise SystemExit(f"{key} STAC pagination incomplete: {query['status']}")
+          print(json.dumps(report["summary"], indent=2))
+          PY
+      - name: Preserve CTX DTM discovery as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-discovery-${{ github.run_id }}
+          path: /tmp/nili_patera_ctx_dtm_discovery.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Preserve fetched USGS analog source files as CI evidence
         uses: actions/upload-artifact@v4
         with:
