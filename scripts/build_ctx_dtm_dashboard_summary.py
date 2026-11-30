@@ -4,14 +4,39 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
-from scripts.process_nili_patera_ctx_dtms import qa_numeric_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/mars/nili_patera_ctx_dtm_processed.json"
 DEFAULT_OUTPUT = ROOT / "data/mars/nili_patera_ctx_dtm_dashboard_summary.json"
+
+
+def parse_provider_qa_numbers(qa_report: dict[str, Any]) -> dict[str, float | None]:
+    """Read common USGS CTX QA values from the preserved provider text summary."""
+    values = qa_report.get("key_values", {})
+    aliases = {
+        "mean_difference_m": ("Mean difference",),
+        "median_difference_m": ("Median difference",),
+        "standard_deviation_difference_m": (
+            "StdDev of difference",
+            "Standard deviation of difference",
+        ),
+    }
+    result: dict[str, float | None] = {}
+    for output_key, candidates in aliases.items():
+        raw = next(
+            (values.get(key) for key in candidates if values.get(key) is not None),
+            None,
+        )
+        match = re.search(
+            r"[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][-+]?\\d+)?",
+            str(raw),
+        ) if raw is not None else None
+        result[output_key] = float(match.group(0)) if match else None
+    return result
 
 
 def build_summary(report: dict[str, Any]) -> dict[str, Any]:
@@ -33,7 +58,7 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"Product {product.get('product_id')} has no paired-elevation metrics")
         qa = product.get("qa_metrics", {})
         key_values = qa.get("key_values", {}) if isinstance(qa, dict) else {}
-        numeric_qa = qa_numeric_summary(qa) if isinstance(qa, dict) else {}
+        numeric_qa = parse_provider_qa_numbers(qa) if isinstance(qa, dict) else {}
         screen = product.get("project_quality_screen")
         if not isinstance(screen, dict) or not screen.get("status"):
             raise ValueError(f"Product {product.get('product_id')} is missing project QA triage")
