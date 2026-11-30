@@ -56,6 +56,15 @@ def parse_utc(value: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
+def spice_utc_string(value: datetime) -> str:
+    """Format an aware datetime as UTC for SPICE without dropping microseconds."""
+    if value.tzinfo is None:
+        raise ValueError("SPICE time conversion requires an aware UTC datetime")
+    utc = value.astimezone(timezone.utc)
+    timespec = "microseconds" if utc.microsecond else "seconds"
+    return utc.isoformat(timespec=timespec).replace("+00:00", "")
+
+
 def validate_interval(start_utc: str, end_utc: str, step_minutes: int) -> tuple[datetime, datetime]:
     start = parse_utc(start_utc)
     end = parse_utc(end_utc)
@@ -402,8 +411,8 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
     spice.kclear()
     for name in KERNELS:
         spice.furnsh(str(KERNEL_DIR / name))
-    start_et = spice.str2et(start.strftime("%Y-%m-%dT%H:%M:%S"))
-    end_et = spice.str2et(end.strftime("%Y-%m-%dT%H:%M:%S"))
+    start_et = spice.str2et(spice_utc_string(start))
+    end_et = spice.str2et(spice_utc_string(end))
     step_seconds = step_minutes * 60
     et_values = build_sample_times(start_et, end_et, step_seconds)
     if len(et_values) > 11000:
@@ -580,7 +589,7 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
         "limitations": [
             "This is a nine-checkpoint local-horizon calculation inside the Site04 16 km square DEM, not a continuous illumination raster for the 29.6 km Shackleton comparison AOI.",
             "The 10 m ray step and 1-degree azimuth bins are sampling choices; narrow ridges and small obstacles can be missed. For off-grid Sun azimuths, the higher adjacent horizon bin is used conservatively.",
-            "Horizon angles include spherical lunar curvature; uncertainty in the DEM, observer height and horizontal registration is not propagated into the horizon or visibility result.",
+            "Horizon angles include spherical lunar curvature. The DEM elevation RMS raster is propagated through deterministic opposing one-RMS target/observer sensitivity scenarios; observer-height uncertainty, horizontal registration, error covariance and spatial correlation are not fully modelled.",
             "Shadow-run duration is the elapsed span between consecutive dark samples; brief illumination between time samples is unresolved.",
             "The calculation uses a geometric Sun vector without light-time correction and a spherical Moon radius matching the project raster CRS.",
             "The elevation RMS-error layer is propagated through deterministic opposing one-RMS target/observer perturbation scenarios. The resulting spread is not probabilistic because error correlation, bias, spatial covariance and registration uncertainty are not modeled.",
@@ -592,7 +601,9 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             "mission_interval_explicitly_supplied": True,
             "SPICE_kernels_loaded": True,
             "local_horizon_from_5m_DEM_computed": True,
-            "terrain_uncertainty_propagated": False,
+            "terrain_uncertainty_propagated": True,
+            "terrain_uncertainty_method": "deterministic_one_rms_opposing_target_observer_sensitivity",
+            "probabilistic_uncertainty_established": False,
             "independent_lunar_science_review": "awaiting",
             "operational_suitability": "not_established",
         },
