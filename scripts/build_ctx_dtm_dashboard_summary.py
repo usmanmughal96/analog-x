@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Project full CTX/MOLA processing output into a compact dashboard snapshot."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_INPUT = ROOT / "data/mars/nili_patera_ctx_dtm_processed.json"
+DEFAULT_OUTPUT = ROOT / "data/mars/nili_patera_ctx_dtm_dashboard_summary.json"
+
+
+def build_summary(report: dict[str, Any]) -> dict[str, Any]:
+    if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
+        raise ValueError("CTX processing report does not contain a completed original-AOI comparison")
+    if not isinstance(report.get("products"), list) or not report["products"]:
+        raise ValueError("CTX processing report contains no successfully processed products")
+    quality = report.get("quality_review")
+    if not isinstance(quality, dict):
+        raise ValueError("CTX processing report is missing its provider-QA review summary")
+
+    summary_products = []
+    for product in report["products"]:
+        comparison = product.get("original_mola_aoi_comparison")
+        if not isinstance(comparison, dict):
+            raise ValueError(f"Product {product.get('product_id')} is missing its original-AOI comparison")
+        paired = comparison.get("paired_elevation_comparison_m")
+        if not isinstance(paired, dict):
+            raise ValueError(f"Product {product.get('product_id')} has no paired-elevation metrics")
+        qa = product.get("qa_metrics", {})
+        key_values = qa.get("key_values", {}) if isinstance(qa, dict) else {}
+        screen = product.get("project_quality_screen")
+        if not isinstance(screen, dict) or not screen.get("status"):
+            raise ValueError(f"Product {product.get('product_id')} is missing project QA triage")
+        summary_products.append({
+            "product_id": product.get("product_id"),
+            "catalogue_bbox_overlap_fraction": product.get(
+                "catalogue_bbox_overlap_fraction_of_original_aoi"
+            ),
+            "source_posting_m": product.get("remote_cog_access", {}).get("source_pixel_size", [None])[0],
+            "analysis_support_m": product.get("morphology", {}).get("analysis_support_m"),
+            "project_quality_screen": screen,
+            "qa_metrics": {
+                "mean_difference_m": (
+                    product.get("published_qa_numeric_summary", {}).get("mean_difference_m")
+                    if isinstance(product.get("published_qa_numeric_summary"), dict)
+                    else None
+                ),
+                "median_difference_m": (
+                    product.get("published_qa_numeric_summary", {}).get("median_difference_m")
+                    if isinstance(product.get("published_qa_numeric_summary"), dict)
+                    else None
+                ),
+                "standard_deviation_difference_m": (
+                    product.get("published_qa_numeric_summary", {}).get("standard_deviation_difference_m")
+                    if isinstance(product.get("published_qa_numeric_summary"), dict)
+                    else None
+                ),
+                "source_text": {
+                    "mean": key_values.get("Mean difference"),
+                    "median": key_values.get("Median difference"),
+                    "standard_deviation": key_values.get("StdDev of difference"),
+                },
+            },
+            "original_mola_aoi_comparison": {
+                key: comparison.get(key)
+                for key in (
+                    "ctx_valid_cells_on_mola_grid",
+                    "ctx_valid_coverage_pct_of_original_aoi_mola_grid",
+                    "paired_observed_ctx_mola_cells",
+                    "paired_coverage_pct_of_original_aoi_mola_grid",
+                    "paired_coverage_pct_of_observed_mola_cells",
+                )
+            } | {
+                "paired_elevation_comparison_m": {
+                    key: paired.get(key)
+                    for key in (
+                        "paired_cell_count",
+                        "bias_dtm_minus_mola_m",
+                        "mae_m",
+                        "rmse_m",
+                        "pearson_r",
+                        "spearman_rho",
+                        "constant_bias_decomposition",
+                    )
+                }
+            },
+            "mola_control_csv": {
+                "row_count": product.get("mola_control_csv", {}).get("row_count"),
+                "coordinate_rows_inside_original_aoi": product.get("mola_control_csv", {}).get(
+                    "coordinate_rows_inside_original_aoi"
+                ),
+            },
+            "intersection_error_raster": (
+                {
+                    "status": product.get("intersection_error_raster", {}).get("status"),
+                    "minimum": product.get("intersection_error_raster", {}).get("distribution", {}).get("minimum"),
+                    "median": product.get("intersection_error_raster", {}).get("distribution", {}).get("median"),
+                    "p90": product.get("intersection_error_raster", {}).get("distribution", {}).get("p90"),
+                    "maximum": product.get("intersection_error_raster", {}).get("distribution", {}).get("maximum"),
+                    "units": "provider/source units; not a calibrated vertical-accuracy interval",
+                }
+            ),
+        })
+
+    mola_grid = report.get("products", [{}])[0].get("original_mola_aoi_comparison", {}).get("mola_grid", {})
+    cross = report.get("cross_product_consistency", {})
+    return {
+        "schema_version": "1.0.0",
+        "project": "ANALOG-X",
+        "generated_at_utc": report.get("generated_at_utc"),
+        "source": {
+            "publisher": report.get("source", {}).get("publisher"),
+            "collection": report.get("source", {}).get("collection"),
+            "documentation": report.get("source", {}).get("collection_documentation"),
+            "full_processing_report": "data/mars/nili_patera_ctx_dtm_processed.json",
+            "generator": "scripts/build_ctx_dtm_dashboard_summary.py",
+            "no_full_source_rasters_committed": True,
+        },
+        "status": report.get("status"),
+        "original_mola_aoi": report.get("original_mola_aoi"),
+        "catalogue_inventory": report.get("catalogue_inventory"),
+        "mola_coverage": {
+            "total_cells": mola_grid.get("total_cells"),
+            "observed_cells": mola_grid.get("observed_cell_count"),
+            "observed_cell_coverage_pct": mola_grid.get("observed_cell_coverage_pct"),
+        },
+        "quality_review": quality,
+        "products": summary_products,
+        "cross_product_consistency": {
+            key: cross.get(key)
+            for key in (
+                "status",
+                "common_cells",
+                "common_coverage_pct_of_original_aoi_grid",
+                "difference_product_2_minus_product_1_m",
+                "independence_limit",
+            )
+        },
+        "interpretation": report.get("interpretation", {}),
+        "limitations": report.get("limitations", []),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+    report = json.loads(args.input.read_text(encoding="utf-8"))
+    summary = build_summary(report)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps({
+        "output": str(args.output),
+        "processed_products": len(summary["products"]),
+        "provider_qa_review_flagged": summary["quality_review"]["products_with_large_difference_flag"],
+        "selected_products_flagged": summary["quality_review"]["selected_products_with_large_difference_flag"],
+        "official_usgs_threshold": summary["quality_review"]["official_usgs_numeric_acceptance_threshold"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
