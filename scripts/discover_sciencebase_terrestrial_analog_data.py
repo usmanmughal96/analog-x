@@ -319,7 +319,9 @@ def build_inventory(
             "bounded_metadata_discovery_completed_with_errors"
             if errors else
             "bounded_metadata_discovery_completed_truncated"
-            if truncated_queries or truncation_unknown_queries else
+            if truncated_queries else
+            "bounded_metadata_discovery_completeness_unknown"
+            if truncation_unknown_queries else
             "bounded_metadata_discovery_completed"
         ),
         "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
