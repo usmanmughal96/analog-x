@@ -133,6 +133,8 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         ]
         selected, method = select_products_by_qa(discovery, inventory, max_products=2)
         self.assertEqual([row["id"] for row in selected], ["best-qa", "higher-qa-coverage"])
+        self.assertAlmostEqual(selected[0]["aoi_bbox_overlap_fraction"], 0.60)
+        self.assertAlmostEqual(selected[1]["aoi_bbox_overlap_fraction"], 0.90)
         self.assertIn("provider QA", method)
         self.assertNotIn("too-small", [row["id"] for row in selected])
 
