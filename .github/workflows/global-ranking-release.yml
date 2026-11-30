@@ -26,6 +26,8 @@ on:
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - "scripts/process_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/audit_suparco_emis_quality.py"
+      - "tests/test_suparco_emis_quality_audit.py"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -49,6 +51,8 @@ on:
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - "scripts/process_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/audit_suparco_emis_quality.py"
+      - "tests/test_suparco_emis_quality_audit.py"
       - ".github/workflows/global-ranking-release.yml"
   workflow_dispatch:
 permissions:
@@ -87,6 +91,8 @@ jobs:
           python -m unittest tests.test_nili_ctx_dtm_discovery
           python -m py_compile scripts/process_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_processing
+          python -m py_compile scripts/audit_suparco_emis_quality.py
+          python -m unittest tests.test_suparco_emis_quality_audit
 
       - name: Run feature-weight sensitivity on the committed global candidate releases
         run: |
@@ -245,6 +251,38 @@ jobs:
         with:
           name: nili-patera-ctx-dtm-processed
           path: /tmp/nili_patera_ctx_dtm_processed.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Audit SUPARCO EMIS WFS series provenance and candidate-site coverage
+        run: |
+          python scripts/audit_suparco_emis_quality.py --output /tmp/emis_quality_audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/emis_quality_audit.json").read_text())
+          if report["source"]["record_count"] != 2363:
+              raise SystemExit("Unexpected SUPARCO EMIS CSV record count")
+          if report["classification"]["in_situ_field_observation"] is not False:
+              raise SystemExit("EMIS portal rows must remain separate from physical field observations")
+          if report["schema_provenance"]["station_id_present"] or report["schema_provenance"]["instrument_id_present"]:
+              raise SystemExit("Unexpected station/instrument provenance: update the classification review")
+          print(json.dumps({
+              "records": report["source"]["record_count"],
+              "cities": report["record_integrity"]["unique_city_label_count"],
+              "date_strings": report["record_integrity"]["unique_reading_date_strings_across_all_series"],
+              "month_coverage": report["temporal_and_spatial_coverage"]["city_series_month_count_min"],
+              "city_month_gaps": report["temporal_and_spatial_coverage"]["city_series_with_month_gaps"],
+              "site_proximity": report["temporal_and_spatial_coverage"]["candidate_site_proximity"],
+              "in_situ_field_observation": False,
+          }, indent=2))
+          PY
+      - name: Preserve SUPARCO EMIS provenance audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: suparco-emis-quality-audit-${{ github.run_id }}
+          path: /tmp/emis_quality_audit.json
           if-no-files-found: error
           retention-days: 30
 
