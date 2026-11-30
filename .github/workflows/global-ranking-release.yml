@@ -130,6 +130,14 @@ jobs:
           )
           PY
 
+      - name: Preserve quantitative validation report for dashboard publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantitative-validation-report-${{ github.run_id }}
+          path: data/validation/quantitative_validation.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Fetch and verify the complete USGS analog point inventory
         run: |
           python scripts/fetch_usgs_analog_reference.py \
