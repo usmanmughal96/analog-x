@@ -165,16 +165,16 @@
   },
   "documented_analog_reference_registry": {
     "status": "reference_context_registry_prepared",
-    "case_count": 7,
+    "case_count": 13,
     "target_counts": {
-      "moon": 2,
-      "mars": 5
+      "moon": 3,
+      "mars": 10
     },
-    "awaiting_independent_review": 7,
-    "awaiting_verified_geospatial_footprint": 7,
+    "awaiting_independent_review": 13,
+    "awaiting_verified_geospatial_footprint": 13,
     "independently_adjudicated_reference_cases": 0,
     "negative_control_count": 0,
-    "external_spatial_reference_dataset_count": 1,
+    "external_spatial_reference_dataset_count": 2,
     "auc_eligible_labels": 0
   },
   "usgs_point_proximity": {
@@ -334,6 +334,7 @@
     "All core descriptors come from the same Copernicus GLO-90 source family; the global inventory is not rescanned under each alternative weighting.",
     "USGS distances are nearest-centre distances, not point-in-window intersections or evidence that the listed sites fail to be analogs.",
     "The downloaded USGS records are volcanic context points with no populated AnalogBody field; Baugur has a geometry/attribute coordinate discrepancy that requires review.",
-    "No independent reviewer labels, AUC-eligible benchmark cases or ANALOG-X physical field observations are present unless separately recorded in the full report."
+    "No independent reviewer labels, AUC-eligible benchmark cases or ANALOG-X physical field observations are present unless separately recorded in the full report.",
+    "The reference registry contains 13 NASA-documented Moon/Mars research and training contexts (3 Moon, 10 Mars), all unlabelled and footprint-unverified; the four USGS point records remain separate context and are not AUC labels."
   ]
 }
