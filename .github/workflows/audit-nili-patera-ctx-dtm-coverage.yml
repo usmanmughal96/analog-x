@@ -5,11 +5,14 @@ on:
     paths:
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_processing.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
   push:
     branches: [main]
     paths:
       - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "scripts/process_nili_patera_ctx_dtms.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
   workflow_dispatch:
   schedule:
@@ -26,7 +29,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,13 +41,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install discovery dependency
-        run: python -m pip install --upgrade requests
+      - name: Install geospatial processing dependencies
+        run: python -m pip install --upgrade numpy requests rasterio scipy
 
-      - name: Compile and test CTX DTM discovery
+      - name: Compile and test CTX DTM discovery and processing
         run: |
-          python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
+          python -m py_compile scripts/discover_nili_patera_ctx_dtms.py scripts/process_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_discovery
+          python -m unittest tests.test_nili_ctx_dtm_processing
 
       - name: Query original MOLA AOI and wider Nili catalogue envelope
         run: python scripts/discover_nili_patera_ctx_dtms.py
@@ -68,6 +72,47 @@ jobs:
           print(json.dumps(report["summary"], indent=2))
           PY
 
+      - name: Restore shared PDS MOLA 64 ppd cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw/mars/nili_hirise_mola
+          key: analogx-nili-patera-hirise-mola-64ppd-v1
+
+      - name: Process co-located CTX DTM windows and MOLA comparison
+        run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json data/mars/nili_patera_ctx_dtm_discovery.json --output data/mars/nili_patera_ctx_dtm_processed.json --max-products 2
+
+      - name: Verify processed CTX report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/mars/nili_patera_ctx_dtm_processed.json").read_text())
+          if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
+              raise SystemExit(f"Unexpected CTX processing status: {report.get('status')}")
+          products = report.get("products", [])
+          if not products:
+              raise SystemExit("No co-located CTX DTM was processed")
+          for product in products:
+              paired = product["original_mola_aoi_comparison"]["paired_observed_ctx_mola_cells"]
+              if paired <= 0:
+                  raise SystemExit(f"{product['product_id']} produced no paired observed MOLA cells")
+          print(json.dumps({
+              "products_processed": len(products),
+              "product_ids": [product["product_id"] for product in products],
+              "errors": report.get("product_processing_errors", []),
+              "cross_product": report.get("cross_product_consistency", {}).get("status"),
+          }, indent=2))
+          PY
+
+      - name: Preserve processed CTX products as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-processing-${{ github.run_id }}
+          path: data/mars/nili_patera_ctx_dtm_processed.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Preserve live CTX DTM discovery as CI evidence
         uses: actions/upload-artifact@v4
         with:
@@ -78,4 +123,4 @@ jobs:
 
       - name: Publish refreshed discovery report on main only
         if: github.event_name != 'pull_request'
-        run: bash scripts/commit_generated_data.sh "Refresh Nili Patera CTX DTM STAC discovery" data/mars/nili_patera_ctx_dtm_discovery.json
+        run: bash scripts/commit_generated_data.sh "Refresh Nili Patera CTX DTM catalog and processing evidence" data/mars/nili_patera_ctx_dtm_discovery.json data/mars/nili_patera_ctx_dtm_processed.json
