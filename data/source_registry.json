@@ -837,6 +837,27 @@
         "nili-patera-ctx-dtm-discovery workflow artifact (30-day retention)",
         "nili-patera-ctx-dtm-processing workflow artifact with full DTM/MOLA report (30-day retention)"
       ]
+    },
+    {
+      "id": "nasa_planetary_analog_explorer_contexts",
+      "name": "NASA Planetary Analog Explorer — published Earth research/training contexts",
+      "provider": "NASA Science / NASA Astrobiology",
+      "state": "reference_only",
+      "data_type": "Curated gallery of task-specific Earth research and astronaut/mission-training contexts; narrative references, not a geospatial feature layer",
+      "resolution": "No coordinates, field polygons, sampling stations or DEMs supplied by this gallery record",
+      "coverage": "13 contexts represented in ANALOG-X reference register across Moon/Mars tasks; examples include Atacama, Kīlauea, Death Valley, Pilot Valley, Lake Salda, Verde Valley, Vikursundar/Askja and Medicine Lake",
+      "artifacts": [
+        "data/validation/known_analog_reference_cases.json",
+        "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
+      ],
+      "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+      "doi_or_identifier": "NASA Planetary Analog Explorer interactive gallery",
+      "limitations": [
+        "The gallery describes analog research and training contexts but does not supply exact spatial footprints or station coordinates for the cases registered here.",
+        "Gallery pairings are task-specific context, not independent validation of ANALOG-X rankings.",
+        "All 13 ANALOG-X reference records retain null benchmark labels and are excluded from AUC/accuracy evaluation pending independent adjudication.",
+        "No physical field observations or site-specific geological assays are imported from this gallery."
+      ]
     }
   ]
 }
