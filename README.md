@@ -54,6 +54,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [Mars CTX DTM quality review](docs/MARS_CTX_DTM_QUALITY_REVIEW.md) | Ten controlled DTM footprints intersect the original Nili Patera MOLA AOI; two remote COG windows processed, both flagged for large provider QA offsets |
 | [USGS analog point snapshot](data/validation/usgs_terrestrial_analog_sites.geojson) | Four source points with WGS84 geometry; see metadata sidecar for provenance and coordinate QA |
 | [USGS point metadata and QA](data/validation/usgs_terrestrial_analog_sites_metadata.json) | Source fields, completeness, SHA-256 and geometry-vs-attribute coordinate checks |
+| [ScienceBase / TADP discovery](docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md) | Bounded 16-query metadata search for source datasets, field footprints and OGC services; no downloads or labels inferred |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
 | [LROC PSR Atlas metadata audit](docs/LROC_PSR_ATLAS_METADATA_AUDIT.md) | Shackleton Atlas fields, the unresolved Data Quality code, PSR product lineage and interpretation limits |
