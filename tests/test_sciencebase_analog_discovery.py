@@ -7,6 +7,8 @@ from scripts.discover_sciencebase_terrestrial_analog_data import (
     summarize_item,
     _strings,
     _is_service_link,
+    enrich_inventory_items,
+    fetch_item_detail,
 )
 
 
@@ -120,6 +122,98 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
             with self.subTest(max_pages=pages):
                 with self.assertRaisesRegex(ValueError, "between 1 and 10"):
                     query_sciencebase(session, "test", max_pages=pages)
+        self.assertEqual(session.calls, [])
+
+    def test_item_detail_fetch_requests_full_metadata_and_validates_id(self):
+        payload = {
+            "id": "abc-123",
+            "title": "Detailed analog dataset",
+            "files": [{
+                "name": "field.csv",
+                "title": "Field records",
+                "contentType": "text/csv",
+                "size": 1234,
+                "url": "https://example.org/field.csv",
+            }],
+            "spatial": {"representationalPoint": {"latitude": 35.0, "longitude": -111.0}},
+            "distributionLinks": [{
+                "title": "WFS",
+                "uri": "https://example.org/wfs",
+                "type": "WFS",
+                "typeLabel": "OGC Web Feature Service",
+            }],
+        }
+        session = FakeSession([payload])
+        result = fetch_item_detail(session, "abc-123")
+        self.assertEqual(result["id"], "abc-123")
+        self.assertEqual(session.calls[0]["url"], "https://www.sciencebase.gov/catalog/item/abc-123")
+        self.assertEqual(session.calls[0]["params"]["loadInstances"], "true")
+        self.assertEqual(len(result["files"]), 1)
+        bad_session = FakeSession([dict(payload, id="other")])
+        with self.assertRaisesRegex(ValueError, "ID mismatch"):
+            fetch_item_detail(bad_session, "abc-123")
+
+    def test_item_detail_enrichment_recovers_file_spatial_and_service_metadata(self):
+        search_item = self.sample_item("paad-item")
+        search_item["files"] = []
+        search_item["distributionLinks"] = []
+        search_item["spatial"] = None
+        search_item["extents"] = None
+        inventory = build_inventory([{
+            "query": "PAAD",
+            "items": [summarize_item(search_item, "PAAD")],
+        }])
+        full = {
+            "id": "paad-item",
+            "title": "PAAD: The Planetary Aeolian Analog Database",
+            "summary": "45 terrestrial dune field analogs.",
+            "files": [{
+                "name": "paad.csv",
+                "title": "PAAD table",
+                "contentType": "text/csv",
+                "size": 4567,
+                "url": "https://example.org/paad.csv",
+            }],
+            "spatial": {"representationalPoint": {"latitude": 38.0, "longitude": -109.0}},
+            "distributionLinks": [{
+                "title": "PAAD WFS",
+                "uri": "https://example.org/paad/wfs",
+                "type": "WFS",
+                "typeLabel": "OGC WFS",
+            }],
+        }
+        session = FakeSession([full])
+        enriched = enrich_inventory_items(session, inventory, max_detail_items=1)
+        item = enriched["items"][0]
+        self.assertEqual(item["item_detail_status"], "retrieved")
+        self.assertEqual(item["file_count"], 1)
+        self.assertEqual(item["files"][0]["name"], "paad.csv")
+        self.assertIsNotNone(item["spatial"])
+        self.assertEqual(item["distribution_links"][0]["type"], "WFS")
+        self.assertFalse(item["source_dataset_downloaded"])
+        self.assertFalse(item["field_footprint_verified"])
+        self.assertIsNone(item["benchmark_label"])
+        self.assertEqual(enriched["summary"]["items_with_files"], 1)
+        self.assertEqual(enriched["summary"]["items_with_spatial_metadata"], 1)
+        self.assertEqual(enriched["summary"]["items_with_distribution_services"], 1)
+        self.assertEqual(enriched["summary"]["items_with_detail_retrieved"], 1)
+        self.assertEqual(enriched["summary"]["downloaded_source_datasets"], 0)
+
+    def test_item_detail_limit_is_enforced(self):
+        inventory = build_inventory([{
+            "query": "PAAD",
+            "items": [
+                summarize_item(self.sample_item("first"), "PAAD"),
+                summarize_item(self.sample_item("second"), "PAAD"),
+            ],
+        }])
+        session = FakeSession([{
+            "id": "first",
+            "title": "First item",
+            "files": [],
+        }])
+        with self.assertRaisesRegex(ValueError, "max_detail_items"):
+            enrich_inventory_items(session, inventory, max_detail_items=101)
         self.assertEqual(session.calls, [])
 
     def test_unknown_page_total_is_not_reported_as_complete(self):
