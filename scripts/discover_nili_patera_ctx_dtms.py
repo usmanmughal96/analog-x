@@ -228,7 +228,8 @@ def merge_query_items(
                 ))
                 if item.get("original_mola_aoi_stac_intersection") is True:
                     existing["original_mola_aoi_stac_intersection"] = True
-                    existing["interpretation"] = item["interpretation"]
+                    if isinstance(item.get("interpretation"), str):
+                        existing["interpretation"] = item["interpretation"]
     return sorted(
         merged.values(),
         key=lambda item: (
