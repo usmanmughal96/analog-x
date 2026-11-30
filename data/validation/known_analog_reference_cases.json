@@ -397,6 +397,30 @@
         "action": "Retain both representations and do not spatially join Baugur until the source discrepancy is resolved."
       },
       "interpretation": "The live ArcGIS layer currently returns only four named volcanic analog points. The AnalogBody field is empty for all four. These are point locations, not study-area polygons; they do not supply target-specific or task-specific positive labels and do not support AUC."
+    },
+    {
+      "title": "PAAD: The Planetary Aeolian Analog Database",
+      "publisher": "U.S. Geological Survey Astrogeology Science Center",
+      "doi": "10.5066/P9IFVZEX",
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "landing_page": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "publication_date": "2023-08-10",
+      "rights": "CC0 1.0 Universal",
+      "data_type": "Global terrestrial dune-field analog database; version 1",
+      "reported_site_count": 45,
+      "core_attributes_described": [
+        "bedform type",
+        "climate class",
+        "sand source",
+        "sand composition",
+        "latitude",
+        "longitude",
+        "average elevation",
+        "approximate areal coverage"
+      ],
+      "access_status": "landing_page_metadata_verified_asset_pending",
+      "snapshot_path": "data/validation/paad_reference_inventory.json",
+      "ingestion_note": "The USGS landing page documents 45 global sites and these core attributes; the downloadable file/WFS asset, exact feature count, CRS, geometries and per-site attributes have not yet been retrieved or inspected. Do not treat 45 as an ingested feature count."
     }
   ]
 }
