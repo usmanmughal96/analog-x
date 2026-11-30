@@ -178,7 +178,13 @@ def query_sciencebase(
     for page in range(1, max_pages + 1):
         response = session.get(
             SEARCH_URL,
-            params={"q": query_term, "format": "json", "max": page_size, "offset": offset},
+            params={
+                "q": query_term,
+                "format": "json",
+                "max": page_size,
+                "offset": offset,
+                "loadInstances": "true",
+            },
             timeout=(15, 60),
         )
         response.raise_for_status()
@@ -299,6 +305,7 @@ def build_inventory(
                     for link in item.get("distribution_links", [])
                 )
             ),
+            "truncated_queries": truncated_queries,
             "downloaded_source_datasets": 0,
             "verified_field_study_footprints": 0,
             "benchmark_labels_created": 0,
