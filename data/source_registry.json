@@ -555,13 +555,14 @@
       "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
       "state": "partially_processed",
       "data_type": "Dated WGS84 atmospheric portal points with location label, pollutant and meteorological fields; measurement origin unverified",
-      "resolution": "2,363 features; one record per each of 17 location labels per month across 139 months",
+      "resolution": "2,363 WFS features; 17 fixed-coordinate labels (16 city labels plus national aggregate), 139 monthly periods per series; station measurement origin, units and uncertainty unverified.",
       "coverage": "WGS84 envelope 62.3225–75.6371°E, 24.8607–35.9208°N; 17 labels include named cities and an aggregate Pakistan label",
       "artifacts": [
         "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
         "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
         "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
-        "data/suparco/api_ingest_report.json"
+        "data/suparco/api_ingest_report.json",
+        "data/suparco/emis_quality_audit.json"
       ],
       "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities",
       "limitations": [
@@ -572,7 +573,10 @@
         "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution.",
         "SUPARCO's Environment page documents a mobile laboratory capable of measuring CO2, CO, SOx, NOx, ground-level O3, black carbon, mercury and particulate matter; this is institutional capability evidence, not proof that individual EMIS WFS rows came from that lab.",
         "The 27 November 2026 Space4Climate smog bulletin acknowledges hourly reference-grade Punjab EPA PM2.5 data used to calibrate/validate a modelled ground-level PM2.5 product. Its public bulletin does not expose the underlying hourly EPA station rows.",
-        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified."
+        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified.",
+        "The reproducible EMIS quality report audits all 2,363 CSV rows and the published WFS XSD: 17 fixed-coordinate labels, 139 monthly observations per series, zero duplicate location-month records, and no declared units/station/instrument/calibration/QA/uncertainty fields.",
+        "The national 'Pakistan' aggregate uses a separate day-of-month convention from the 16 named city series; timestamp strings should be interpreted by year-month for monthly comparisons.",
+        "Nearest portal coordinates are approximately 352 km from Hamun-i-Mashkel, 386 km from Chagai playas, 421 km from Koh-i-Sultan and 86 km from Hispar. These are regional context distances, not site matches or station geolocations."
       ]
     },
     {
