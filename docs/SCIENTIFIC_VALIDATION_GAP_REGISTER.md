@@ -1,6 +1,6 @@
 # ANALOG-X Scientific Validation Gap Register
 
-**Last reviewed:** 2026-11-29  
+**Last reviewed:** 2026-11-30  
 **Purpose:** separate repository-verified engineering and research outputs from claims that still require independent, physical or mission-specific evidence.
 
 ## Executive state
@@ -8,8 +8,9 @@
 | Area | Repository state | What is actually established | Remaining evidence gate |
 |---|---|---|---|
 | Global candidate screening | Complete inventory; ranking structure passes | 26,475/26,475 enumerated global land DEM tiles; 24/24 shards; 5,852,396 terrain windows; 1,200 candidates per target | Independent scientific labels, spatially blocked evaluation, source-family robustness and domain review |
-| Ranking sensitivity | Diagnostic added and run | 11 core/secondary rank-percentile blends are now computed for each planetary target | Scores are still based on the same GLO-90 source family; no external truth labels |
+| Ranking sensitivity | Rank-family diagnostic previously run; new feature-weight audit implemented on review branch, pending CI | 11 core/secondary rank-percentile blends plus equal-weight-reproducing per-feature 0.5×/2×/exclusion scenarios are now defined | Feature-weight results not yet generated against the full release; all features remain from the same GLO-90 DSM; no external truth labels |
 | Analog transferability | 10 environments and 9 named experiment tracks | Experiment-level qualitative transfer rules and explicit non-transferability statements exist | External geologist/geomorphologist/planetary science review of the 41 site-track cases |
+| External analog reference benchmark | Source-backed context registry prepared on review branch | Seven NASA-documented research/training contexts plus USGS 2020 planetary-analog point-layer metadata; all labels null | Retrieve and spatially audit USGS point payload; match documented footprints; preregister task-specific hard negatives; obtain independent reviewer decisions |
 | Lunar PSR geometry | Full PGDA inventory plus LROC companion cross-check processed | 506,349 PGDA polygons; 1,421 positive-area intersections; 252.119252 km² PGDA union. LROC companion: 653 source polygons, three AOI intersections, 241.985 km² clipped union; PGDA/LROC union IoU 0.954261. Shackleton Atlas record SP_896450_1282030 centroid falls inside AOI | Interpret Atlas quality-code legend; independent lunar cartography review; mission-date illumination; local-horizon uncertainty |
 | Lunar illumination | Historical WAC processed; mission-date SPICE pipeline implemented but not run | 100 m WAC historical products; nine-checkpoint Site04 workflow now includes spherical horizons and deterministic opposing one-RMS terrain perturbation scenarios | Run for the actual mission window; extend beyond nine checkpoints and Site04 footprint; model error covariance/registration and obtain independent lunar review |
 | Lunar thermal context | Processed, model-derived; seven QA checks pass | Diviner PRP V2.0: 6,823 AOI triangles; 36 occupied 5 km blocks; 1,000 deterministic resamples; annual-average 2 cm median 103.786 K (95% spatial interval 84.587–115.491 K); annual maximum surface median 238.568 K (221.660–251.021 K); valid depth median 0.13019 m (0.07539–0.19377 m) | Thermal-model parameter/fit uncertainty, instrument/calibration error, terrain registration and future illumination remain unquantified; independent lunar thermal review required |
@@ -31,6 +32,17 @@ The rank-family sensitivity test blends core and secondary rank percentiles at 0
 - Median Spearman correlation of blended rankings against the core rank is 0.7104 for Moon and 0.6970 for Mars; the minimum values across tested weights are 0.0291 and -0.0146 respectively.
 
 These results expose strong ranking sensitivity. Both input score families are derived from the same Copernicus GLO-90 source, and the sweep is performed on the retained 1,200-candidate shortlist. It is not independent-source validation, raw-feature perturbation across the global inventory, accuracy, AUC, calibrated probability or proof of analog quality.
+
+### Per-feature weight sensitivity and external reference context (review branch)
+
+A second diagnostic has been added in `scripts/build_quantitative_validation.py` on branch `research/feature-robustness-reference-benchmark-2026-11-30`. It first recomputes the published equal-weight core score from each retained candidate's three terrain metrics and the exact target profile / Earth-IQR scales. It withholds all perturbation results unless the baseline reproduces the published scores to within 0.00011 index points. It then runs 0.5×, 2× and leave-one-feature-out scenarios for each core metric, reporting top-25 overlap, rank correlation and candidate selection frequency.
+
+The diagnostic has not yet been run by repository CI against the full 1,200-row target lists. It does not rescan the 26,475-tile land inventory and does not change the released core-only ranking. All metrics still derive from the same Copernicus GLO-90 DSM; this is a feature-weight sensitivity test, not an independent data source or an accuracy test.
+
+A source-backed external-context register has also been prepared at `data/validation/known_analog_reference_cases.json`. It includes seven NASA-documented Mars/Moon research or astronaut-training contexts and the USGS 2020 Known Terrestrial Analog Sites data release (DOI `10.5066/P9J72921`). The USGS metadata record is verified, but the underlying point-layer payload has not yet been retrieved, hashed, CRS-checked or spatially reconciled. The seven context entries have `benchmark_label: null`, no reviewer decisions and unverified footprints. They must not be counted as classifier positives. The hard-negative list remains empty until task-specific lookalikes and independent failure evidence can be preregistered.
+
+See [Feature-weight robustness and external analog benchmark](FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) for implementation, source status, validation sequence and interpretation limits.
+
 
 Independent label evaluation remains gated. Current Moon and Mars targets have zero returned independent labels and AUC is correctly withheld. The 96-case packet requires external positive, negative, inconclusive or insufficient-evidence assessments with independent references and spatial group controls.
 
