@@ -51,8 +51,8 @@ def build_calendar_year_baseline(
     }
     mission_interval = dict(report.get("mission_interval", {}))
     mission_interval["purpose"] = (
-        "Exploratory calendar-year baseline only; dates were selected for reproducible "
-        "research coverage, not provided by a mission operator."
+        "Exploratory calendar-year baseline only; this is not an operator-supplied mission interval. "
+        "Dates were selected for reproducible research coverage, not provided by a mission operator."
     )
     report["mission_interval"] = mission_interval
     gate = dict(report.get("release_gate", {}))
