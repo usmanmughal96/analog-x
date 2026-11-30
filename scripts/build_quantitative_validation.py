@@ -22,6 +22,7 @@ LITHOLOGY = ROOT / "data/global_discovery/global_lithology_enrichment.json"
 FIELD = ROOT / "data/field_validation/observations.json"
 LABEL_VALIDATION = ROOT / "data/validation/independent_analog_label_validation.json"
 REFERENCE_CASES = ROOT / "data/validation/known_analog_reference_cases.json"
+USGS_ANALOG_POINTS = ROOT / "data/validation/usgs_terrestrial_analog_sites.geojson"
 REGISTRY = ROOT / "data/source_registry.json"
 MANIFEST = ROOT / "data/provenance/reproducibility_manifest.json"
 OUT = ROOT / "data/validation/quantitative_validation.json"
@@ -492,6 +493,146 @@ def documented_analog_reference_report(registry: dict[str, Any] | None) -> dict[
     }
 
 
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    radians = math.radians
+    dlat = radians(lat2 - lat1)
+    dlon = radians(lon2 - lon1)
+    a = (
+        math.sin(dlat / 2) ** 2
+        + math.cos(radians(lat1)) * math.cos(radians(lat2))
+        * math.sin(dlon / 2) ** 2
+    )
+    return 6371.0088 * 2 * math.asin(min(1.0, math.sqrt(a)))
+
+
+def usgs_analog_point_proximity_report(
+    global_data: dict[str, Any],
+    reference_layer: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Nearest-centre context only; never infer point-in-window or benchmark labels."""
+    if not isinstance(reference_layer, dict):
+        return {
+            "status": "usgs_point_snapshot_unavailable",
+            "interpretation": "No spatial proximity result was calculated.",
+        }
+    if reference_layer.get("type") != "FeatureCollection":
+        raise ValueError("USGS reference point data must be a GeoJSON FeatureCollection")
+    features = reference_layer.get("features")
+    if not isinstance(features, list):
+        raise ValueError("USGS GeoJSON FeatureCollection is missing its features array")
+
+    output: dict[str, Any] = {}
+    for target in ("moon", "mars"):
+        rows = global_data.get("targets", {}).get(target, {}).get("candidate_windows", [])
+        valid_rows = [
+            row for row in rows
+            if isinstance(row, dict)
+            and isinstance(row.get("id"), str)
+            and _valid_coordinate_pair(row.get("latitude"), row.get("longitude"))
+        ]
+        point_results = []
+        for feature in features:
+            if not isinstance(feature, dict):
+                raise ValueError("USGS point feature must be an object")
+            geometry = feature.get("geometry")
+            properties = feature.get("properties")
+            if not isinstance(geometry, dict) or geometry.get("type") != "Point":
+                raise ValueError("USGS reference feature must have Point geometry")
+            coordinates = geometry.get("coordinates")
+            if not isinstance(coordinates, list) or len(coordinates) < 2:
+                raise ValueError("USGS point geometry has invalid coordinates")
+            geom_lon, geom_lat = coordinates[:2]
+            if not _valid_coordinate_pair(geom_lat, geom_lon):
+                raise ValueError("USGS point geometry coordinates are invalid")
+            properties = properties if isinstance(properties, dict) else {}
+            result = {
+                "source_object_id": feature.get("id"),
+                "site_name": properties.get("Name"),
+                "analog_type": properties.get("AnalogType"),
+                "analog_body_source_field": properties.get("AnalogBody"),
+                "geometry_lon_lat": [geom_lon, geom_lat],
+            }
+            attr_lat, attr_lon = properties.get("Lat"), properties.get("Lon")
+            if _valid_coordinate_pair(attr_lat, attr_lon):
+                result["source_attribute_lat_lon"] = [attr_lat, attr_lon]
+                offset = haversine_km(float(geom_lat), float(geom_lon), float(attr_lat), float(attr_lon))
+                result["geometry_attribute_offset_km"] = round(offset, 4)
+                result["coordinate_review_required"] = offset > 0.1
+            else:
+                result["source_attribute_lat_lon"] = None
+                result["geometry_attribute_offset_km"] = None
+                result["coordinate_review_required"] = True
+
+            def nearest(lat: float, lon: float) -> dict[str, Any] | None:
+                if not valid_rows:
+                    return None
+                match = min(
+                    valid_rows,
+                    key=lambda row: haversine_km(
+                        lat, lon, float(row["latitude"]), float(row["longitude"])
+                    ),
+                )
+                return {
+                    "candidate_id": match["id"],
+                    "candidate_global_sample_rank": match.get("global_sample_rank"),
+                    "candidate_latitude": match["latitude"],
+                    "candidate_longitude": match["longitude"],
+                    "candidate_core_terrain_index": match.get("core_terrain_index"),
+                    "window_footprint_km": match.get("window_footprint_km"),
+                    "centre_distance_km": round(
+                        haversine_km(
+                            lat, lon, float(match["latitude"]), float(match["longitude"])
+                        ),
+                        4,
+                    ),
+                }
+
+            result["nearest_shortlisted_candidate_from_feature_geometry"] = nearest(
+                float(geom_lat), float(geom_lon)
+            )
+            result["nearest_shortlisted_candidate_from_source_attributes"] = (
+                nearest(float(attr_lat), float(attr_lon))
+                if _valid_coordinate_pair(attr_lat, attr_lon) else None
+            )
+            point_results.append(result)
+
+        output[target] = {
+            "shortlisted_candidate_count": len(valid_rows),
+            "reference_point_count": len(point_results),
+            "points": point_results,
+        }
+
+    return {
+        "status": "nearest_candidate_centres_computed",
+        "method": (
+            "For each USGS point, compute great-circle distance to the nearest candidate "
+            "centre among the retained global shortlist for each target. When the source "
+            "Lat/Lon attributes are present, compute a second nearest-centre result from "
+            "those coordinates as well."
+        ),
+        "moon": output["moon"],
+        "mars": output["mars"],
+        "limitations": [
+            "Nearest-centre distance is not a polygon intersection, point-in-window test, analog verdict or benchmark label.",
+            "The comparison is limited to the retained 1,200-row candidate shortlist per target, not all 5,852,396 globally evaluated windows.",
+            "The USGS layer contains four points, not field-study polygons or instrument/traverse footprints.",
+            "The source AnalogBody field is blank in the downloaded records; no target body is inferred.",
+            "A coordinate discrepancy greater than 0.1 km is flagged and both coordinate representations are retained.",
+            "All four USGS records are classified as Volcanic by the source layer; process similarity alone does not establish task transferability.",
+        ],
+        "auc_eligible_labels": 0,
+    }
+
+
+def _valid_coordinate_pair(latitude: Any, longitude: Any) -> bool:
+    return (
+        _valid_number(latitude)
+        and _valid_number(longitude)
+        and -90 <= float(latitude) <= 90
+        and -180 <= float(longitude) <= 180
+    )
+
+
 def target_report(
     rows: list[dict[str, Any]],
     reference: dict[str, Any] | None = None,
@@ -608,6 +749,7 @@ def main() -> None:
         }
 
     payload["documented_analog_reference_registry"] = documented_analog_reference_report(read(REFERENCE_CASES))
+    payload["usgs_analog_point_proximity"] = usgs_analog_point_proximity_report(global_data or {}, read(USGS_ANALOG_POINTS))
 
     label_validation = read(LABEL_VALIDATION)
     payload["independent_analog_label_validation"] = label_validation or {
