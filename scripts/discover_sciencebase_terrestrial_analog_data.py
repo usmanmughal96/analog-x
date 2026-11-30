@@ -208,7 +208,7 @@ def query_sciencebase(
         raise ValueError("ScienceBase page_size must be an increment of 5 between 5 and 1000")
     if not 1 <= max_pages <= 10:
         raise ValueError("max_pages must be between 1 and 10")
-    offset = 1
+    offset = 0
     items_by_id: dict[str, dict[str, Any]] = {}
     total_reported = None
     page_results = []
@@ -256,10 +256,10 @@ def query_sciencebase(
     )
     if total_reported is not None:
         truncated_by_bound: bool | None = total_reported > len(items_by_id)
-    elif len(page_results) >= max_pages and last_page_full:
-        truncated_by_bound = None
     else:
-        truncated_by_bound = False
+        # ScienceBase did not disclose a total: neither a short last page nor
+        # exhausting the requested pages proves catalog completeness.
+        truncated_by_bound = None
 
     return {
         "query": query_term,
