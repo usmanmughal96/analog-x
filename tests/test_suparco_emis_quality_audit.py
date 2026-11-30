@@ -79,7 +79,7 @@ class SuparcoEmisQualityAuditTests(unittest.TestCase):
         self.assertEqual(report["candidate_site_match_summary"]["status"], "no_direct_site_observation_link")
 
     def test_invalid_rows_and_fixed_coordinate_stability_are_detected(self):
-        csv = self.csv + "e,500,30,Quetta,not-a-date,2.0,3.0\n"
+        csv = self.csv + "e,67.1,30.1,Quetta,2025-03-18Z,2.0,3.0\n" + "f,500,30,Quetta,not-a-date,2.0,3.0\n"
         report = audit_csv_text(csv, XSD, self.candidates)
         self.assertEqual(report["record_integrity"]["invalid_date_row_count"], 1)
         self.assertEqual(report["record_integrity"]["invalid_coordinate_row_count"], 1)
