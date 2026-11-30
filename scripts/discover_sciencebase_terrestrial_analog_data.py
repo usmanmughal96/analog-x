@@ -273,6 +273,7 @@ def enrich_inventory_items(
     prioritized = sorted(all_items, key=_detail_priority)[:max_detail_items]
     detail_errors = []
     retrieved = 0
+    item_index = {item["item_id"]: index for index, item in enumerate(all_items)}
     for item in prioritized:
         item_id = item["item_id"]
         query_terms = item.get("query_terms") or ["item-detail"]
@@ -294,7 +295,7 @@ def enrich_inventory_items(
             detailed["source_dataset_downloaded"] = False
             detailed["field_footprint_verified"] = False
             detailed["benchmark_label"] = None
-            all_items[all_items.index(item)] = detailed
+            all_items[item_index[item_id]] = detailed
             retrieved += 1
         except Exception as exc:
             item["item_detail_status"] = "failed"
