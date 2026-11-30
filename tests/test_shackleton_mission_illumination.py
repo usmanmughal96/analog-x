@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timedelta, timezone
 import numpy as np
 from rasterio.crs import CRS
 from rasterio.transform import Affine
@@ -10,6 +11,7 @@ from scripts.model_shackleton_mission_illumination import (
     longest_false_run,
     parse_utc,
     spherical_apparent_elevation_deg,
+    spice_utc_string,
     validate_interval,
 )
 
@@ -30,6 +32,17 @@ class MissionIlluminationTests(unittest.TestCase):
                 "2027-01-01T00:00:00Z",
                 30,
             )
+
+    def test_spice_utc_string_preserves_fractional_seconds_and_normalizes_offset(self):
+        value = datetime(
+            2027, 1, 1, 5, 30, 15, 123456,
+            tzinfo=timezone(timedelta(hours=5, minutes=30)),
+        )
+        self.assertEqual(spice_utc_string(value), "2027-01-01T00:00:15.123456")
+        whole_second = datetime(2027, 1, 1, tzinfo=timezone.utc)
+        self.assertEqual(spice_utc_string(whole_second), "2027-01-01T00:00:00")
+        with self.assertRaises(ValueError):
+            spice_utc_string(datetime(2027, 1, 1))
 
     def test_interval_rejects_oversized_or_invalid_step(self):
         with self.assertRaises(ValueError):
