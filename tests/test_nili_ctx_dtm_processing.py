@@ -13,10 +13,44 @@ from scripts.process_nili_patera_ctx_dtms import (
     trusted_asset_href,
     classify_published_qa,
     summarize_bias_removed_residuals,
+    summarize_mola_vertical_reference,
 )
 
 
 class NiliCtxDtmProcessingTests(unittest.TestCase):
+    def test_mola_pds_reference_metadata_is_preserved_and_limited(self):
+        result = summarize_mola_vertical_reference({
+            "scaling_factor": 1.0,
+            "offset": 0.0,
+            "label": {
+                "DATA_SET_ID": "MGS-M-MOLA-5-MEGDR-L3-V1.0",
+                "PRODUCT_ID": "MEGT90N000GB.IMG",
+                "PRODUCT_VERSION_ID": "2.0",
+                "PRODUCT_CREATION_TIME": "2003-03-21T01:00:00",
+                "INSTRUMENT_ID": "MOLA",
+                "TARGET_NAME": "MARS",
+                "COORDINATE_SYSTEM_TYPE": "BODY-FIXED ROTATING",
+                "COORDINATE_SYSTEM_NAME": "PLANETOCENTRIC",
+                "MAP_RESOLUTION": "64.0 <PIXEL/DEGREE>",
+                "MAP_SCALE": "0.926 <KM/PIXEL>",
+                "UNIT": "METER",
+                "SAMPLE_TYPE": "MSB_INTEGER",
+                "SAMPLE_BITS": "16",
+                "DESCRIPTION": "Topographic map; median observed topography per bin.",
+                "START_TIME": "1997-09-15T19:10:00.000",
+                "STOP_TIME": "2001-06-30T11:10:40.000",
+            },
+        })
+        self.assertEqual(result["reference_system"], "IAU2000; GMM3 areoid, degree/order 50, according to the PDS label.")
+        self.assertEqual(result["sample_unit"], "METER")
+        self.assertEqual(result["coordinate_system_name"], "PLANETOCENTRIC")
+        self.assertEqual(result["map_resolution_pixels_per_degree"], "64.0 <PIXEL/DEGREE>")
+        self.assertEqual(result["observation_epoch"]["stop"], "2001-06-30T11:10:40.000")
+        self.assertIn("Median observed topography", result["topography_cell_semantics"])
+        self.assertTrue(any("positive-count cells still contain median" in item.lower() for item in result["interpretation_limits"]))
+        with self.assertRaisesRegex(ValueError, "label metadata is missing"):
+            summarize_mola_vertical_reference({"label": None})
+
     def test_bbox_overlap_fraction_is_spherical_and_bounded(self):
         self.assertAlmostEqual(overlap_fraction(AOI), 1.0, places=10)
         self.assertEqual(overlap_fraction([70, 10, 71, 11]), 0.0)
