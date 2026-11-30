@@ -211,11 +211,13 @@ def audit_csv_text(
             "coordinates_lat_lon": [coords[0][0], coords[0][1]] if len(coords) == 1 else None,
         })
 
-    all_parsed_dates = sorted(
-        parse_reading_date(row["reading_date"])
-        for row in rows
-        if row.get("reading_date")
-    )
+    all_parsed_dates: list[date] = []
+    for row in rows:
+        try:
+            all_parsed_dates.append(parse_reading_date(row.get("reading_date", "")))
+        except Exception:
+            continue
+    all_parsed_dates.sort()
     overall_months = {
         month_key(parse_reading_date(row["reading_date"]))
         for row in rows
