@@ -49,6 +49,16 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
                         "total_cells": 1122,
                         "observed_cells": 567,
                         "observed_cell_coverage_pct": 50.5348,
+                        "vertical_reference": {
+                            "reference_system": "IAU2000; GMM3 areoid, degree/order 50",
+                            "coordinate_system_name": "PLANETOCENTRIC",
+                            "sample_unit": "METER",
+                            "topography_cell_semantics": "Median observed topography within a 0.015625 degree cell.",
+                            "observation_epoch": {
+                                "start": "1997-09-15T19:10:00.000",
+                                "stop": "2001-06-30T11:10:40.000",
+                            },
+                        },
                     },
                     "ctx_valid_cells_on_mola_grid": 398,
                     "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 35.4724,
@@ -104,6 +114,7 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
         self.assertEqual(summary["quality_review"]["products_with_large_difference_flag"], 10)
         self.assertIsNone(summary["quality_review"]["official_usgs_numeric_acceptance_threshold"])
         self.assertEqual(summary["mola_coverage"]["observed_cells"], 567)
+        self.assertEqual(summary["mola_coverage"]["vertical_reference"]["reference_system"], "IAU2000; GMM3 areoid, degree/order 50")
         product = summary["products"][0]
         self.assertEqual(product["qa_metrics"]["mean_difference_m"], 122.5)
         self.assertEqual(product["qa_metrics"]["median_difference_m"], 123.4)
