@@ -81,6 +81,14 @@ Distances above use FeatureServer geometry. The attribute-coordinate distances a
 
 This result must not be interpreted as four false negatives or as proof the sites are unsuitable. The USGS records are volcanic process-context points, the `AnalogBody` values are empty, and the source does not provide exact field-study polygons, target-specific tasks or mission criteria. A nearest-centre metric is not a window-intersection test or ground-truth evaluation. It is a useful diagnostic showing that the current terrain-profile shortlist does not reproduce these four specific point locations.
 
+## Additional USGS aeolian reference dataset: PAAD
+
+The USGS release page describes **PAAD: The Planetary Aeolian Analog Database** (DOI `10.5066/P9IFVZEX`, CC0 1.0) as a version-1 global database currently comprising 45 dune-field analog sites. The landing page says its core attributes include bedform types, climate class, sand source, sand composition, latitude, longitude, average elevation and approximate areal coverage. Source: [official USGS PAAD release](https://www.usgs.gov/data/paad-planetary-aeolian-analog-database).
+
+ANALOG-X has registered the release and added a pending metadata record at `data/validation/paad_reference_inventory.json`. **The underlying file and any web-feature-service endpoint have not yet been retrieved or parsed.** The reported 45 is the USGS landing-page count, not an ANALOG-X-ingested feature count. CRS, site geometries, site names, per-site uncertainty/citations, and exact footprints remain unverified. No candidate intersections or benchmark labels are assigned.
+
+PAAD is directly relevant to the aeolian-process dimension of Mars research and may be a useful independent reference inventory once ingested. It is not a general Moon/Mars analog dataset, and dune fields are not automatically positives for every aeolian experiment. A future benchmark must identify task-specific morphology/process criteria, use actual study polygons or validated site coverage, preserve source references and independent reviewer decisions, and keep spatial holdout regions separate.
+
 ## Negative-control policy
 
 The registry currently contains no hard-negative controls. A site must not be called a negative merely because NASA or USGS did not list it as an analog.
