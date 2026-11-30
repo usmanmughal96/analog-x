@@ -1,6 +1,7 @@
 import unittest
 
 from scripts.fetch_usgs_analog_reference import (
+    audit_coordinate_attributes,
     build_feature_collection,
     chunked,
     object_id_field,
@@ -75,6 +76,25 @@ class USGSAnalogReferenceTests(unittest.TestCase):
                 "OBJECTID",
                 set(self.ids),
             )
+
+    def test_source_geometry_and_attribute_coordinates_are_compared(self):
+        features = build_feature_collection(self.rows, "OBJECTID", self.ids)["features"]
+        features[0]["properties"]["Lat"] = 35.2
+        features[0]["properties"]["Lon"] = -111.5
+        features[1]["properties"]["Lat"] = 31.6
+        features[1]["properties"]["Lon"] = 72.4
+        report = audit_coordinate_attributes(features)
+        self.assertEqual(report["features_with_coordinate_discrepancy"], 0)
+        features[1]["properties"]["Lat"] = 31.7
+        report = audit_coordinate_attributes(features)
+        self.assertEqual(report["features_with_coordinate_discrepancy"], 1)
+        self.assertEqual(
+            report["features"][1]["status"],
+            "coordinate_discrepancy_review_required",
+        )
+        self.assertGreater(
+            report["features"][1]["geometry_attribute_distance_km"], 0.1
+        )
 
 
 if __name__ == "__main__":
