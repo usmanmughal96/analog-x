@@ -50,6 +50,11 @@ class SuparcoEmisQualityAuditTests(unittest.TestCase):
         }
         self.assertEqual(cities["Gilgit"]["missing_months_within_observed_span"], ["2025-02"])
 
+    def test_duplicate_city_month_records_are_counted(self):
+        csv = self.csv + "e,66.975,30.1798,Quetta,2025-01-18Z,23.0,17.0\n"
+        report = audit_csv_text(csv, XSD, self.candidates)
+        self.assertEqual(report["record_integrity"]["duplicate_city_month_record_count"], 1)
+
     def test_missingness_and_negative_values_are_review_flags_only(self):
         report = audit_csv_text(self.csv, XSD, self.candidates)
         pm = report["numeric_field_quality"]["pm25"]
