@@ -23,6 +23,8 @@ on:
       - "data/validation/known_analog_reference_cases.json"
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
+      - "tests/test_shackleton_mission_illumination.py"
+      - "scripts/model_shackleton_mission_illumination.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - "scripts/process_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_processing.py"
@@ -48,6 +50,8 @@ on:
       - "tests/test_usgs_point_proximity.py"
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
+      - "tests/test_shackleton_mission_illumination.py"
+      - "scripts/model_shackleton_mission_illumination.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - "scripts/process_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_processing.py"
@@ -73,11 +77,13 @@ jobs:
           python-version: "3.11"
       - name: Install scientific test dependencies
         run: python -m pip install --upgrade numpy requests rasterio pillow scipy
-      - name: Compile and run independent-validation and lunar-QA tests
+      - name: Compile and run independent-validation, lunar illumination and QA tests
         run: |
           python -m py_compile scripts/build_independent_review_pack.py scripts/import_independent_review_labels.py scripts/build_lunar_south_pole_reference.py scripts/build_reproducibility_manifest.py scripts/build_quantitative_validation.py
           python -m unittest tests.test_research_phase_pack
           python -m unittest tests.test_lunar_reference_source
+          python -m py_compile scripts/model_shackleton_mission_illumination.py
+          python -m unittest tests.test_shackleton_mission_illumination
           python -m unittest tests.test_analog_label_validation
           python -m unittest tests.test_independent_review_importer
           python -m unittest tests.test_validation_release
