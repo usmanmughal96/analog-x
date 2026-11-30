@@ -76,7 +76,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install scientific test dependencies
-        run: python -m pip install --upgrade numpy requests rasterio pillow scipy
+        run: python -m pip install --upgrade numpy requests rasterio pillow scipy pyproj spiceypy
       - name: Compile and run independent-validation, lunar illumination and QA tests
         run: |
           python -m py_compile scripts/build_independent_review_pack.py scripts/import_independent_review_labels.py scripts/build_lunar_south_pole_reference.py scripts/build_reproducibility_manifest.py scripts/build_quantitative_validation.py
