@@ -1,0 +1,152 @@
+import unittest
+
+from scripts.discover_sciencebase_terrestrial_analog_data import (
+    build_inventory,
+    extract_items,
+    query_sciencebase,
+    summarize_item,
+)
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self.payload
+
+
+class FakeSession:
+    def __init__(self, payloads):
+        self.payloads = list(payloads)
+        self.calls = []
+
+    def get(self, url, *, params, timeout):
+        self.calls.append({"url": url, "params": params, "timeout": timeout})
+        if not self.payloads:
+            raise AssertionError("Unexpected extra ScienceBase request")
+        return FakeResponse(self.payloads.pop(0))
+
+
+class ScienceBaseDiscoveryTests(unittest.TestCase):
+    def sample_item(self, item_id="abc-123"):
+        return {
+            "id": item_id,
+            "title": "Mars analog field research dataset",
+            "summary": "A bounded test item.",
+            "link": {"url": "https://www.sciencebase.gov/catalog/item/abc-123"},
+            "parentId": "parent-1",
+            "systemTypes": ["Mars", "Earth"],
+            "browseCategories": ["Planetary Analog"],
+            "browseTypes": ["Field Study"],
+            "tags": ["Mars", "salts"],
+            "dates": [{"type": "Publication", "dateString": "2022"}],
+            "spatial": {"representationalPoint": {"latitude": 38.0, "longitude": -109.0}},
+            "extents": [{"type": "Bounding Box", "west": -110, "east": -108}],
+            "rights": "Public metadata; file reuse terms to be checked.",
+            "citation": "Example author (2022).",
+            "contacts": [
+                {"type": "Originator", "organization": "USGS", "name": "Researcher", "email": "x@example.org"}
+            ],
+            "files": [
+                {"name": "field_data.csv", "title": "Station data", "contentType": "text/csv", "size": 1024, "url": "https://example.org/file.csv"},
+                {"name": "footprint.zip", "contentType": "application/zip", "size": 2048},
+            ],
+            "distributionLinks": [
+                {"title": "WFS", "uri": "https://example.org/wfs", "type": "wfs", "typeLabel": "OGC WFS service"}
+            ],
+        }
+
+    def test_extract_items_accepts_items_or_results_and_rejects_malformed_payload(self):
+        self.assertEqual(extract_items({"items": [{"id": "a"}]}), [{"id": "a"}])
+        self.assertEqual(extract_items({"results": [{"id": "b"}]}), [{"id": "b"}])
+        with self.assertRaisesRegex(ValueError, "omitted its items"):
+            extract_items({})
+        with self.assertRaisesRegex(ValueError, "non-object"):
+            extract_items({"items": ["not-an-object"]})
+
+    def test_summary_preserves_metadata_without_inventing_field_truth(self):
+        item = summarize_item(self.sample_item(), "planetary analog Atacama")
+        self.assertEqual(item["item_id"], "abc-123")
+        self.assertEqual(item["query_terms"], ["planetary analog Atacama"])
+        self.assertEqual(item["file_count"], 2)
+        self.assertEqual(item["files"][0]["name"], "field_data.csv")
+        self.assertEqual(item["distribution_links"][0]["type"], "wfs")
+        self.assertEqual(item["spatial"]["representationalPoint"]["latitude"], 38.0)
+        self.assertTrue(item["metadata_only"])
+        self.assertFalse(item["source_dataset_downloaded"])
+        self.assertFalse(item["field_footprint_verified"])
+        self.assertIsNone(item["benchmark_label"])
+        with self.assertRaisesRegex(ValueError, "no stable item ID"):
+            summarize_item({"title": "No ID"}, "test")
+
+    def test_bounded_search_uses_page_limit_and_deduplicates_ids(self):
+        first = {
+            "total": 30,
+            "items": [self.sample_item("one"), self.sample_item("two")],
+        }
+        session = FakeSession([first])
+        result = query_sciencebase(session, "Atacama", page_size=20, max_pages=2)
+        self.assertEqual(result["records_observed"], 2)
+        self.assertEqual(result["reported_total"], 30)
+        self.assertFalse(result["truncated_by_bound"])
+        self.assertEqual(len(session.calls), 1)
+        self.assertEqual(session.calls[0]["params"]["offset"], 1)
+        self.assertEqual(session.calls[0]["params"]["max"], 20)
+        self.assertEqual(session.calls[0]["timeout"], (15, 60))
+
+        full_first_page = {"total": 50, "items": [self.sample_item(f"id-{i}") for i in range(20)]}
+        second_page = {"total": 50, "items": [self.sample_item("id-0"), self.sample_item("id-20")]}
+        session = FakeSession([full_first_page, second_page])
+        result = query_sciencebase(session, "Death Valley", page_size=20, max_pages=2)
+        self.assertEqual(result["records_observed"], 21)
+        self.assertTrue(result["truncated_by_bound"])
+        self.assertEqual([call["params"]["offset"] for call in session.calls], [1, 21])
+        self.assertEqual(result["items"][0]["query_terms"], ["Death Valley"])
+
+    def test_invalid_page_limits_are_rejected_before_network_access(self):
+        session = FakeSession([])
+        for size in (4, 6, 1001):
+            with self.subTest(page_size=size):
+                with self.assertRaisesRegex(ValueError, "increment of 5"):
+                    query_sciencebase(session, "test", page_size=size)
+        for pages in (0, 11):
+            with self.subTest(max_pages=pages):
+                with self.assertRaisesRegex(ValueError, "between 1 and 10"):
+                    query_sciencebase(session, "test", max_pages=pages)
+        self.assertEqual(session.calls, [])
+
+    def test_inventory_merges_items_from_queries_and_keeps_zero_labels(self):
+        one = summarize_item(self.sample_item("same"), "Atacama")
+        two = summarize_item(self.sample_item("same"), "Mars analog")
+        two["files"] = [{"name": "additional.tif", "url": "https://example.org/additional.tif"}]
+        two["file_count"] = 1
+        inventory = build_inventory(
+            [
+                {"query": "Atacama", "items": [one]},
+                {"query": "Mars analog", "items": [two]},
+                {"query": "broken", "error": "Timeout", "items": []},
+            ],
+            generated_at_utc="2026-11-30T00:00:00+00:00",
+        )
+        self.assertEqual(inventory["summary"]["unique_metadata_items"], 1)
+        self.assertEqual(inventory["summary"]["items_with_files"], 1)
+        self.assertEqual(inventory["summary"]["items_with_spatial_metadata"], 1)
+        self.assertEqual(inventory["summary"]["items_with_distribution_services"], 1)
+        self.assertEqual(inventory["summary"]["downloaded_source_datasets"], 0)
+        self.assertEqual(inventory["summary"]["verified_field_study_footprints"], 0)
+        self.assertEqual(inventory["summary"]["benchmark_labels_created"], 0)
+        merged = inventory["items"][0]
+        self.assertCountEqual(merged["query_terms"], ["Atacama", "Mars analog"])
+        self.assertEqual(merged["file_count"], 2)
+        self.assertIsNone(merged["benchmark_label"])
+        self.assertEqual(inventory["search_policy"]["queries_completed"], 2)
+        self.assertEqual(inventory["search_policy"]["query_errors"], 1)
+        self.assertEqual(inventory["errors"][0]["query"], "broken")
+
+
+if __name__ == "__main__":
+    unittest.main()
