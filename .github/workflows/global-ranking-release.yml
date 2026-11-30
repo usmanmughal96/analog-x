@@ -191,6 +191,7 @@ jobs:
           print(json.dumps(report["summary"], indent=2))
           PY
 
+      # Only the MOLA source pair is cached; CTX COGs are read remotely by spatial window.
       - name: Restore shared PDS MOLA 64 ppd cache
         uses: actions/cache@v4
         with:
