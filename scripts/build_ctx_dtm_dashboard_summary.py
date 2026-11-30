@@ -150,6 +150,7 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
             "total_cells": mola_grid.get("total_cells"),
             "observed_cells": mola_grid.get("observed_cells"),
             "observed_cell_coverage_pct": mola_grid.get("observed_cell_coverage_pct"),
+            "vertical_reference": mola_grid.get("vertical_reference"),
         },
         "quality_review": quality,
         "products": summary_products,
