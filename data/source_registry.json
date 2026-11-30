@@ -164,17 +164,32 @@
       "name": "NASA MGS MOLA MEGDR",
       "provider": "NASA PDS Geosciences Node",
       "state": "processed",
-      "data_type": "Mars elevation and observation-count grids",
-      "resolution": "64 pixels per degree; approximately 925 m near Nili Patera",
+      "data_type": "MGS MOLA MEGDR median-topography and observation-count grids",
+      "resolution": "64 pixels per degree; 0.015625° cell; approximately 0.926 km at the equator",
       "coverage": "Selected Nili Patera regional window",
       "artifacts": [
         "data/terrain/terrain_comparison.json"
       ],
       "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
       "limitations": [
-        "Selected window has 50.53% observed-cell coverage; terrain summary is provisional.",
+        "Selected Nili Patera window has 50.53% observed-cell coverage; the current analysis only pairs positive-count cells.",
+        "The 64 ppd cell values are median shot topography, not area-mean terrain elevations; CTX comparison area-averages the DTM into these coarse bins.",
+        "The PDS label declares IAU2000/GMM3 areoid; the CTX COGs report IAU_2015:49910 CRS and GEOID=mola. Exact horizontal/vertical reference equivalence still requires confirmation.",
+        "MEGDR observation epoch spans 1997–2001; selected CTX DTMs are dated 2023-04-18, so possible time-dependent surface change must be considered.",
+        "MOLA is the control source for the selected CTX products and is not an independent validation set for those products.",
         "Not rover safety or site selection."
-      ]
+      ],
+      "pds_label_url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.lbl",
+      "reference_semantics": {
+        "coordinate_system": "IAU2000 planetocentric",
+        "areoid": "GMM3 Mars potential model, degree/order 50",
+        "cell_value": "Median observed topography within each 0.015625° by 0.015625° cell; interpolated values may be present where no observations exist",
+        "unit": "meter",
+        "observation_epoch": [
+          "1997-09-15T19:10:00.000",
+          "2001-06-30T11:10:40.000"
+        ]
+      }
     },
     {
       "id": "nasa_diviner_prp",
@@ -831,12 +846,21 @@
         "The intersection-error raster remains in source units and is not converted into a calibrated vertical accuracy interval.",
         "No independent vertical control, calibrated uncertainty, rover mobility, route safety or analog-transferability claim is established.",
         "Full discovery and processing JSON reports are retained as bounded GitHub Actions artifacts rather than committed repository files; the committed dashboard summary is the reproducible display projection.",
-        "Full DTM rasters are not committed; bounded remote COG reads are used."
+        "Full DTM rasters are not committed; bounded remote COG reads are used.",
+        "MOLA MEGDR values are medians within 0.015625° cells, whereas the CTX DTM is area-averaged to MOLA grid support; these are not identical spatial summaries.",
+        "The PDS MOLA label declares IAU2000/GMM3 and a 1997–2001 observation epoch; CTX COGs report IAU_2015:49910 and GEOID=mola and are dated 2023-04-18. Reference equivalence and temporal effects remain open."
       ],
       "ci_artifacts": [
         "nili-patera-ctx-dtm-discovery workflow artifact (30-day retention)",
         "nili-patera-ctx-dtm-processing workflow artifact with full DTM/MOLA report (30-day retention)"
-      ]
+      ],
+      "reference_review": {
+        "ctx_cog_source_crs": "IAU_2015:49910",
+        "ctx_cog_vertical_tag": "GEOID=mola",
+        "mola_megdr_reference": "IAU2000 planetocentric / GMM3 areoid degree/order 50",
+        "relationship_status": "not_yet_demonstrated_equivalent",
+        "note": "The two metadata declarations are preserved separately. Their difference is a review item and is not asserted to explain the observed 122–126 m bias."
+      }
     },
     {
       "id": "nasa_planetary_analog_explorer_contexts",
