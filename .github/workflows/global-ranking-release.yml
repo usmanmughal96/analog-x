@@ -24,6 +24,8 @@ on:
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_processing.py"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -45,6 +47,8 @@ on:
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_processing.py"
       - ".github/workflows/global-ranking-release.yml"
   workflow_dispatch:
 permissions:
@@ -57,13 +61,14 @@ jobs:
   scientific-tests:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install scientific test dependencies
-        run: python -m pip install --upgrade numpy requests rasterio pillow
+        run: python -m pip install --upgrade numpy requests rasterio pillow scipy
       - name: Compile and run independent-validation and lunar-QA tests
         run: |
           python -m py_compile scripts/build_independent_review_pack.py scripts/import_independent_review_labels.py scripts/build_lunar_south_pole_reference.py scripts/build_reproducibility_manifest.py scripts/build_quantitative_validation.py
@@ -80,6 +85,8 @@ jobs:
           python -m unittest tests.test_public_robustness_report
           python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_discovery
+          python -m py_compile scripts/process_nili_patera_ctx_dtms.py
+          python -m unittest tests.test_nili_ctx_dtm_processing
 
       - name: Run feature-weight sensitivity on the committed global candidate releases
         run: |
@@ -183,6 +190,43 @@ jobs:
                   raise SystemExit(f"{key} STAC pagination incomplete: {query['status']}")
           print(json.dumps(report["summary"], indent=2))
           PY
+
+      - name: Restore shared PDS MOLA 64 ppd cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw/mars/nili_hirise_mola
+          key: analogx-nili-patera-hirise-mola-64ppd-v1
+      - name: Process top co-located CTX DTM COGs and compare with observed MOLA
+        run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json /tmp/nili_patera_ctx_dtm_discovery.json --output /tmp/nili_patera_ctx_dtm_processed.json --max-products 2
+      - name: Verify CTX DTM and MOLA report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/nili_patera_ctx_dtm_processed.json").read_text())
+          if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
+              raise SystemExit(f"Unexpected CTX processing status: {report.get('status')}")
+          successful = report.get("products", [])
+          if not successful:
+              raise SystemExit("No CTX DTM product was processed")
+          for product in successful:
+              result = product["original_mola_aoi_comparison"]
+              print(
+                  f"{product['product_id']}: paired={result['paired_observed_ctx_mola_cells']}, "
+                  f"CTX coverage={result['ctx_valid_coverage_pct_of_original_aoi_mola_grid']}%, "
+                  f"paired MOLA coverage={result['paired_coverage_pct_of_observed_mola_cells']}%, "
+                  f"RMSE={result['paired_elevation_comparison_m']['rmse_m']} m"
+              )
+          PY
+      - name: Preserve processed CTX DTM and MOLA comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-processed
+          path: /tmp/nili_patera_ctx_dtm_processed.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Preserve CTX DTM discovery as CI evidence
         uses: actions/upload-artifact@v4
         with:
