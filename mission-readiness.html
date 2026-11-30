@@ -33,6 +33,7 @@
 <section class="panel wide"><h2>03 · Terrain evidence explorer</h2><p class="sub">Inspect the existing Earth and planetary terrain evidence at its actual spatial support. Numbers are descriptors, not safety thresholds.</p><label for="terrainSelect" class="sub">Select a study profile</label><select class="select" id="terrainSelect">
 <option value="chagai_small_playas">Chagai small salt playas · Pakistan</option><option value="hamun_i_mashkel">Hamun-i-Mashkel · Pakistan</option><option value="koh_i_sultan">Koh-i-Sultan · Pakistan</option><option value="hispar_glacier">Hispar Glacier · Pakistan</option><option value="shackleton5m">Shackleton Rim / Site04 · Moon · 5 m product</option><option value="nili_patera">Nili Patera core window · Mars · MOLA</option><option value="nili_patera_hirise">Nili Patera moving dunes · Mars · HiRISE + MOLA</option>
 </select><div id="terrainMetrics" class="metric-grid"><div class="loading">Loading terrain products…</div></div><div id="terrainContext" class="readout">Terrain interpretation will appear here.</div><div class="actions"><a class="action" href="./data/terrain/terrain_comparison.json">Earth / Mars terrain metrics</a><a class="action" href="./data/mars/nili_patera_hirise_local.json">HiRISE + local MOLA paired terrain report</a><a class="action" href="./data/moon/shackleton_rim_lola.json">Shackleton 5 m terrain metrics</a><a class="action" href="./data/moon/lola_5m_reproducibility.json">5 m source hashes & method</a><a class="action" href="./data/moon/lola_access_diagnostic.json">Independent raster verification</a><a class="action" href="./docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md">Lunar operations evidence plan</a></div></section>
+<section class="panel wide"><h2>03A · Mars Nili Patera CTX DTM coverage & vertical-quality review</h2><p class="sub">USGS controlled CTX DTM catalog footprints now intersect the original MOLA comparison window. Remote DTM windows have been processed, but large provider-published CTX–MOLA offsets require review before absolute-height use.</p><div id="ctxDtmStatus" class="loading">Loading CTX DTM quality report…</div><div class="kpis" id="ctxDtmKpis"></div><div id="ctxDtmProducts" class="siteplans"></div><div id="ctxDtmCaveat" class="readout">A high spatial correlation is not a vertical-quality pass. The products are MOLA-controlled and do not provide independent validation.</div><div class="actions"><a class="action" href="./data/mars/nili_patera_ctx_dtm_processed.json">Processed CTX/MOLA report</a><a class="action" href="./data/mars/nili_patera_ctx_dtm_discovery.json">STAC footprint inventory</a><a class="action" href="./docs/MARS_CTX_DTM_QUALITY_REVIEW.md">Vertical-quality review and next steps</a><a class="action" href="https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/" target="_blank" rel="noopener">USGS CTX DTM QA documentation ↗</a></div></section>
 <section class="panel wide"><h2>04 · Lunar polar environmental evidence</h2><p class="sub">Full NASA PGDA mapped-PSR geometry is intersected with the Shackleton window and cross-checked against the LROC South Pole PSR Mosaic companion shapefile (1,421 PGDA AOI intersections; 252.119 km² projected map-plane union; PGDA/LROC union IoU 0.954261). Historical LROC WAC and Diviner PRP layers provide separate context. A nine-checkpoint SPICE/local-horizon model is implemented but awaits an operator-supplied UTC interval; none of these products is an operational clearance.</p><div id="lunarPolarStatus" class="loading">Loading lunar polar evidence…</div><div id="lunarPolarMetrics" class="metric-grid"></div><div id="lunarPolarCaveats" class="readout">Historical products and their limits will appear here.</div><div class="actions"><a class="action" href="./data/moon/shackleton_polar_evidence.json">Open lunar polar evidence record</a><a class="action" href="./data/moon/diviner_prp_diagnostic/report.json">Diviner processing and QA report</a><a class="action" href="./data/moon/shackleton_diviner_qa.json">Diviner censoring / accounting QA</a><a class="action" href="https://github.com/usmanmughal96/analog-x/actions/workflows/model-shackleton-mission-illumination.yml">Run mission-window illumination model ↗</a><a class="action" href="./data/moon/lola_psr_site_overlap.json">PGDA LOLA PSR vector / AOI result</a><a class="action" href="./data/moon/lroc_psr_mosaic_site_overlap.json">LROC / PGDA PSR geometry cross-check</a><a class="action" href="./docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md">Lunar operations evidence plan</a></div></section>
 <section class="panel"><h2>05 · Pakistan field experiment gate</h2><p class="sub">The ANALOG-X campaign is planned, not deployed. SUPARCO/APSCO have separately documented field programmes; those records are institutional context and are not this project’s candidate-site observations.</p><div id="fieldStatus" class="loading">Loading campaign and observation ledger…</div><div class="gates" id="fieldGates"></div><h3 style="font-size:11px;margin:15px 0 6px">Proposed station designs · not scheduled field visits</h3><div id="fieldPlans" class="siteplans"></div><div class="actions"><a class="action primary" href="./field-validation.html">Open field capture kit ↗</a><a class="action" href="./docs/PAKISTAN_FIELD_CAMPAIGN_EXECUTION_PLAN.md">Campaign execution plan</a></div><div class="readout">Hispar remains a specialist glacier operation. Koh-i-Sultan requires qualified geological leadership. No field visit should proceed until local access, security, weather and site-specific safety approvals are current.</div></section>
 <section class="panel wide"><h2>05A · SUPARCO public evidence integration</h2><p class="sub">Public satellite-monitoring and mapped-geospatial context now supports campaign planning. It is kept separate from the physical observation ledger.</p><div class="kpis"><div class="kpi"><b>2,363</b><span>EMIS monthly atmospheric point records · 17 location labels · 139 months</span></div><div class="kpi"><b>15</b><span>15 lake IDs · up to three May 2026 satellite-area snapshots each</span></div><div class="kpi"><b>2</b><span>administrative district boundaries · Chagai and Washuk</span></div><div class="kpi"><b>6</b><span>decoded Geo-Waterways vector-tile samples · not full layers</span></div></div><div class="readout">SUPARCO/APSCO public documentation confirms programme-level field activity, including forest-carbon plot measurements, glacier debris surveys, ice-core collection and Biafo GPR work. The reviewed public sources do not expose raw plot/core/GPR tables with coordinates, UTC times, instrument calibration, uncertainty and sample custody. EMIS station provenance is also incomplete. These are valuable environmental and institutional evidence sources—not physical observations from the four ANALOG-X candidate sites. The project field ledger remains at zero.</div><div class="actions"><a class="action primary" href="./suparco-evidence.html">Open SUPARCO evidence workspace ↗</a><a class="action" href="./data/suparco/public_product_inventory.json">Public product inventory</a><a class="action" href="./docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md">Portal audit and limitations</a><a class="action" href="./docs/SUPARCO_RAW_FIELD_DATA_REQUEST.md">Raw field-data request register</a></div></section>
@@ -56,7 +57,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error(path+": HTTP "+r.status);return r.json();}
 function metric(label,value){return '<div class="metric"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';}
 function gate(n,title,detail){return '<div class="gate"><span class="n">'+n+'</span><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div></div>';}
-let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={},divinerQaData={},lrocPsrData={},suparcoData={},robustnessData={};
+let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={},divinerQaData={},lrocPsrData={},suparcoData={},robustnessData={},ctxDtmData={};
 function renderTerrain(){
  const id=$("terrainSelect").value;let m={},scale="",name="",context="";
  if(id==="shackleton5m"){
@@ -184,6 +185,43 @@ function renderLunarPolar(){
  const lrocNote=lrocPsrData.status==="processed_lroc_companion_psr_geometry_crosscheck"?" Independent LROC companion shapefile: "+fmt(lrocSource.source_feature_count)+" source features, "+fmt(lrocComparison.lroc_positive_area_intersection_count)+" positive-area AOI intersections; PGDA/LROC union IoU "+(Number(lrocComparison.pgda_lroc_union_jaccard_iou)*100).toFixed(2)+"%. Both products are LOLA/horizon-derived, so this measures cross-product consistency, not independent-sensor accuracy. The Atlas Shackleton record "+esc(lrocAtlas.psr_id)+" centroid is inside the AOI; that point is not used as a polygon boundary. ":" LROC companion polygon cross-check is pending; no agreement metric is inferred.";
  $("lunarPolarCaveats").textContent=psrCaveat+lrocNote+"The mapped boundary is a LOLA-derived terrain-shadow classification, not a water-ice detection or resource estimate. Diviner PRP V2.0 is a model-derived product based on the first year of LRO mapping observations (2010–2011); temperatures and ice-stability depths are not real-time measurements or evidence of ice abundance/accessibility."+spatialNote+" LROC WAC 100 m illumination-frequency products summarize observations from 15 February 2010 to 5 February 2011. The ≤5% WAC threshold remains only a historical low-illumination proxy, not a mission-date forecast or a formal PSR boundary. These sources do not establish a safe landing, rover route, accessible ice resource or permanent-base suitability.";
 }
+function renderMarsCtxDtm(){
+ const report=ctxDtmData||{};
+ const products=report.products||[];
+ const review=report.quality_review||{};
+ const inventory=report.catalogue_inventory||{};
+ if(report.status!=="processed_ctx_dtms_over_original_mola_aoi"||!products.length){
+  $("ctxDtmStatus").innerHTML='<span class="tag warn">No committed processed CTX report in this deployment</span>';
+  $("ctxDtmKpis").innerHTML="";
+  $("ctxDtmProducts").innerHTML="";
+  $("ctxDtmCaveat").textContent="The controlled-CTX coverage and processing workflow has produced CI artifacts, but this deployment does not yet contain its committed report. The original MOLA window remains at 50.53% observed-cell coverage. Do not infer DTM quality or rover suitability from catalogue footprints alone.";
+  return;
+ }
+ const flagged=products.filter(x=>x.project_quality_screen?.status==="large_difference_review_required").length;
+ const metrics=[
+  [fmt(inventory.items_returned_for_original_aoi),"catalogue CTX items intersecting MOLA AOI"],
+  [fmt(products.length),"processed remote COG windows"],
+  [fmt(review.products_with_large_difference_flag),"catalogue products with QA review flags"],
+  [fmt(review.selected_products_with_large_difference_flag),"selected products flagged"],
+  [fmt(report.cross_product_consistency?.common_cells),"common observed MOLA cells"],
+  [fmt(report.cross_product_consistency?.difference_product_2_minus_product_1_m?.rmse_m)+" m","inter-product RMSE on common cells"]
+ ];
+ $("ctxDtmKpis").innerHTML=metrics.map(([value,label])=>'<div class="kpi"><b>'+esc(value)+'</b><small>'+esc(label)+'</small></div>').join("");
+ $("ctxDtmStatus").innerHTML=flagged
+  ?'<span class="tag warn">'+flagged+' selected DTM(s) require provider-QA review</span> <span class="tag block">Not accepted for absolute-elevation use</span>'
+  :'<span class="tag warn">Exploratory processing only · not an acceptance review</span>';
+ $("ctxDtmProducts").innerHTML=products.map(product=>{
+  const cmp=product.original_mola_aoi_comparison||{},e=cmp.paired_elevation_comparison_m||{};
+  const screen=product.project_quality_screen||{};
+  const q=product.qa_metrics?.key_values||{};
+  const reviewTag=screen.status==="large_difference_review_required"
+   ?'<span class="tag warn">Review required</span>'
+   :'<span class="tag warn">Not a quality pass</span>';
+  const bias=e.constant_bias_decomposition||{};
+  return '<div class="siteplan"><b>'+esc(product.product_id||"CTX DTM")+'</b><p>'+reviewTag+' · Provider mean / median difference: '+esc(q["Mean difference"]||"—")+' / '+esc(q["Median difference"]||"—")+'</p><small>Paired observed MOLA cells: '+fmt(cmp.paired_observed_ctx_mola_cells)+' · coverage of observed MOLA cells: '+pct(cmp.paired_coverage_pct_of_observed_mola_cells)+' · DTM−MOLA bias / RMSE: '+fmt(e.bias_dtm_minus_mola_m)+' / '+fmt(e.rmse_m)+' m · correlation: '+fmt(e.pearson_r)+'</small>'+(bias.status?'<p>After subtracting the sample-wide mean only for diagnosis: residual RMSE '+fmt(bias.rmse_after_mean_bias_removal_m)+' m. This is not a corrected DTM or acceptance result.</p>':'')+'</div>';
+ }).join("");
+ $("ctxDtmCaveat").textContent="Both products are controlled to MOLA and therefore are not independent validation. USGS advises that provider mean, median and standard-deviation differences should generally be near zero; values of many tens to hundreds of metres can indicate large-scale DTM quality issues. ANALOG-X uses a 50 m internal triage flag for review only, not an official USGS cutoff. The high correlation between CTX and MOLA does not remove the +122 to +126 m absolute bias. MOLA shot CSVs are processing controls, not withheld validation. No bias is applied to the source data; no rover-safety or site-suitability conclusion is made.";
+}
 function renderRankingRobustness(){
  const moon=robustnessData.ranking_sensitivity?.moon||{};
  const mars=robustnessData.ranking_sensitivity?.mars||{};
@@ -228,6 +266,7 @@ function renderRankingRobustness(){
 function render(){
  const v=validationData,scan=v.global_scan||{},review=reviewData.cases||[],labels=v.independent_analog_label_validation?.targets||{},obs=fieldData.observations||[],supActivities=suparcoData.field_activity_documentation?.activities||[],supEmis=suparcoData.api?.atmospheric_feature_collection?.feature_count||0;
  renderRankingRobustness();
+ renderMarsCtxDtm();
  $("statWindows").textContent=fmt(scan.candidate_windows_evaluated);
  $("statTiles").textContent=fmt(scan.tiles_processed)+" / "+fmt(scan.global_land_tile_inventory_total);
  const returned=review.filter(c=>["positive","negative"].includes(c.independent_review?.label)).length;
@@ -253,11 +292,11 @@ function render(){
 }
 async function init(){
  try{
-  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData,divinerQaData,lrocPsrData,suparcoData,robustnessData]=await Promise.all([
+  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData,divinerQaData,lrocPsrData,suparcoData,robustnessData,ctxDtmData]=await Promise.all([
    json("./data/terrain/terrain_comparison.json"),json("./data/validation/quantitative_validation.json"),
    json("./data/field_validation/observations.json"),json("./data/field_validation/campaign_plan.json"),
    json("./data/validation/independent_analog_review_packet.json"),json("./data/transferability/transferability.json"),
-   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json"),json("./data/moon/shackleton_diviner_qa.json"),json("./data/moon/lroc_psr_mosaic_site_overlap.json"),json("./data/suparco/public_product_inventory.json"),json("./data/validation/ranking_robustness_report.json")
+   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json"),json("./data/moon/shackleton_diviner_qa.json"),json("./data/moon/lroc_psr_mosaic_site_overlap.json"),json("./data/suparco/public_product_inventory.json"),json("./data/validation/ranking_robustness_report.json"),json("./data/mars/nili_patera_ctx_dtm_processed.json").catch(()=>({}))
   ]);
   render();renderTerrain();renderLunarPolar();
  }catch(e){$("globalStatus").innerHTML='<span class="error">Could not load a committed evidence file: '+esc(e.message)+'. Connect once or open the repository source.</span>';console.error(e);}
