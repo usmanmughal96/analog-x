@@ -21,6 +21,7 @@ POWER = ROOT / "data/global_discovery/global_power_enrichment.json"
 LITHOLOGY = ROOT / "data/global_discovery/global_lithology_enrichment.json"
 FIELD = ROOT / "data/field_validation/observations.json"
 LABEL_VALIDATION = ROOT / "data/validation/independent_analog_label_validation.json"
+REFERENCE_CASES = ROOT / "data/validation/known_analog_reference_cases.json"
 REGISTRY = ROOT / "data/source_registry.json"
 MANIFEST = ROOT / "data/provenance/reproducibility_manifest.json"
 OUT = ROOT / "data/validation/quantitative_validation.json"
@@ -215,7 +216,243 @@ def blend_rank_sensitivity(
     }
 
 
-def target_report(rows: list[dict[str, Any]]) -> dict[str, Any]:
+
+def feature_weight_sensitivity(
+    rows: list[dict[str, Any]],
+    reference_profile: dict[str, Any] | None,
+    scales: dict[str, Any] | None,
+    feature_keys: list[str] | None = None,
+    *,
+    top_k: int = 25,
+) -> dict[str, Any]:
+    """Perturb one core terrain feature at a time without changing the release rank.
+
+    The baseline must reproduce the published core index before any sensitivity
+    result is reported. Every scenario re-ranks only the retained candidate
+    shortlist; it does not rescan the global DEM inventory.
+    """
+    if not rows:
+        return {"status": "no_global_candidates"}
+    if not isinstance(reference_profile, dict) or not isinstance(scales, dict):
+        return {"status": "not_available_missing_reference_profile"}
+    keys = list(feature_keys or [])
+    if len(keys) < 2 or len(set(keys)) != len(keys):
+        return {"status": "not_available_invalid_feature_family"}
+
+    ids = [str(row.get("id", "")) for row in rows]
+    if not all(ids) or len(ids) != len(set(ids)):
+        raise ValueError("Feature-weight sensitivity requires unique non-empty candidate IDs")
+
+    normalized_gaps: list[dict[str, float]] = []
+    published_scores: list[float] = []
+    for index, row in enumerate(rows):
+        terrain = row.get("terrain")
+        if not isinstance(terrain, dict):
+            raise ValueError(f"Candidate {ids[index]} is missing terrain metrics")
+        gaps: dict[str, float] = {}
+        for key in keys:
+            observed = terrain.get(key)
+            reference = reference_profile.get(key)
+            scale = scales.get(key)
+            if any(isinstance(value, bool) or not isinstance(value, (int, float))
+                   or not math.isfinite(float(value)) for value in (observed, reference, scale)):
+                raise ValueError(f"Candidate {ids[index]} has missing/non-finite feature input: {key}")
+            if float(scale) <= 0:
+                raise ValueError(f"Feature scale must be positive: {key}")
+            gaps[key] = abs(float(observed) - float(reference)) / float(scale)
+        normalized_gaps.append(gaps)
+
+        published = row.get("core_terrain_index")
+        if isinstance(published, bool) or not isinstance(published, (int, float)) or not math.isfinite(float(published)):
+            raise ValueError(f"Candidate {ids[index]} has an invalid published core score")
+        published_scores.append(float(published))
+
+    def score_with_factors(factors: dict[str, float]) -> list[float]:
+        denominator = sum(factors.values())
+        if denominator <= 0 or any(value < 0 or not math.isfinite(value) for value in factors.values()):
+            raise ValueError("Feature-weight factors must be finite, non-negative and not all zero")
+        return [
+            round(100.0 * math.exp(
+                -sum(gaps[key] * factors[key] for key in keys) / denominator
+            ), 4)
+            for gaps in normalized_gaps
+        ]
+
+    baseline_factors = {key: 1.0 for key in keys}
+    baseline_scores = score_with_factors(baseline_factors)
+    max_baseline_error = max(
+        abs(expected - observed)
+        for expected, observed in zip(baseline_scores, published_scores)
+    )
+    if max_baseline_error > 0.00011:
+        return {
+            "status": "baseline_formula_mismatch",
+            "max_absolute_score_difference": round(max_baseline_error, 6),
+            "note": "The perturbation audit was withheld because equal-weight recomputation did not reproduce the published core index.",
+        }
+
+    baseline_order = sorted(range(len(rows)), key=lambda i: (-published_scores[i], ids[i]))
+    baseline_top = {ids[i] for i in baseline_order[:min(max(int(top_k), 1), len(rows))]}
+    k = len(baseline_top)
+
+    scenarios: list[tuple[str, dict[str, float]]] = [("equal_weight_baseline", baseline_factors)]
+    for key in keys:
+        lower = dict(baseline_factors)
+        lower[key] = 0.5
+        scenarios.append((f"downweight_{key}_0_5x", lower))
+        higher = dict(baseline_factors)
+        higher[key] = 2.0
+        scenarios.append((f"upweight_{key}_2x", higher))
+        excluded = dict(baseline_factors)
+        excluded[key] = 0.0
+        scenarios.append((f"exclude_{key}", excluded))
+
+    trials = []
+    inclusion: Counter[str] = Counter()
+    overlaps: list[int] = []
+    correlations: list[float] = []
+    for name, factors in scenarios:
+        scores = score_with_factors(factors)
+        order = sorted(range(len(rows)), key=lambda i: (-scores[i], ids[i]))
+        selected = {ids[i] for i in order[:k]}
+        overlap = len(baseline_top & selected)
+        inclusion.update(selected)
+        overlaps.append(overlap)
+        rho = spearman(published_scores, scores)
+        if rho is not None:
+            correlations.append(rho)
+        trials.append({
+            "scenario": name,
+            "weight_factors": factors,
+            "spearman_vs_published_core": rho,
+            f"top_{k}_overlap_with_published_core": overlap,
+            f"top_{k}_overlap_pct_with_published_core": round(100.0 * overlap / k, 2),
+            "top_candidates": [ids[i] for i in order[:k]],
+        })
+
+    stable = sorted(candidate_id for candidate_id in baseline_top
+                    if inclusion[candidate_id] == len(scenarios))
+    frequency = sorted(inclusion.items(), key=lambda item: (-item[1], item[0]))
+    return {
+        "status": "computed_feature_weight_diagnostic_only",
+        "method": (
+            "Recompute the original IQR-normalized exponential terrain-distance score. "
+            "For each core feature, separately apply 0.5x, 2x and exclusion perturbations; "
+            "retain all other feature factors at 1.0. Compare top-K membership and rank "
+            "correlation with the released equal-weight core ranking."
+        ),
+        "feature_keys": keys,
+        "candidate_pool_size": len(rows),
+        "top_k": k,
+        "scenario_count": len(scenarios),
+        "baseline_reproduction": {
+            "passed": True,
+            "max_absolute_score_difference": round(max_baseline_error, 6),
+        },
+        "weight_scenarios": trials,
+        "summary": {
+            "top_k_overlap_min": min(overlaps),
+            "top_k_overlap_median": float(np.median(overlaps)),
+            "top_k_overlap_max": max(overlaps),
+            "spearman_vs_published_core_min": min(correlations) if correlations else None,
+            "spearman_vs_published_core_median": float(np.median(correlations)) if correlations else None,
+            "published_top_k_candidates_retained_in_every_scenario": stable,
+            "candidate_selection_frequency": [
+                {
+                    "candidate_id": candidate_id,
+                    "selected_scenarios": count,
+                    "selection_frequency_pct": round(100.0 * count / len(scenarios), 2),
+                }
+                for candidate_id, count in frequency[:min(50, len(frequency))]
+            ],
+        },
+        "limitations": [
+            "This is a feature-weight sensitivity diagnostic, not an independent-source validation or accuracy estimate.",
+            "The score is recomputed only for the retained candidate shortlist; the global land inventory is not rescanned under each perturbation.",
+            "All features still originate from the same Copernicus GLO-90 DSM and share its resolution, surface-object and coverage limitations.",
+            "A stable ranking does not establish geological process equivalence, field truth, material similarity, resource access or rover suitability.",
+        ],
+    }
+
+
+def documented_analog_reference_report(registry: dict[str, Any] | None) -> dict[str, Any]:
+    """Summarize literature-documented analog contexts without turning them into labels."""
+    if registry is None:
+        return {
+            "status": "awaiting_reference_registry",
+            "case_count": 0,
+            "auc_eligible_labels": 0,
+            "note": "No external reference-case registry is present; no labels or benchmark results are inferred.",
+        }
+    if registry.get("schema_version") != "1.0.0":
+        raise ValueError("Known-analog reference registry schema_version must be 1.0.0")
+    cases = registry.get("cases")
+    negatives = registry.get("negative_controls")
+    if not isinstance(cases, list) or not isinstance(negatives, list):
+        raise ValueError("Known-analog registry requires cases and negative_controls arrays")
+
+    seen: set[str] = set()
+    target_counts = {"moon": 0, "mars": 0}
+    awaiting_review = 0
+    awaiting_footprint = 0
+    adjudicated = 0
+    for index, case in enumerate(cases):
+        prefix = f"known analog case[{index}]"
+        if not isinstance(case, dict):
+            raise ValueError(f"{prefix} must be an object")
+        case_id = case.get("case_id")
+        if not isinstance(case_id, str) or not case_id or case_id in seen:
+            raise ValueError(f"{prefix} requires a unique non-empty case_id")
+        seen.add(case_id)
+        if case.get("target") not in target_counts:
+            raise ValueError(f"{prefix} target must be moon or mars")
+        if not isinstance(case.get("site_name"), str) or not case["site_name"].strip():
+            raise ValueError(f"{prefix} site_name is required")
+        if not isinstance(case.get("task"), str) or not case["task"].strip():
+            raise ValueError(f"{prefix} task is required")
+        sources = case.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError(f"{prefix} requires at least one source")
+        for source in sources:
+            if (not isinstance(source, dict)
+                    or not isinstance(source.get("url"), str)
+                    or not source["url"].startswith("https://")
+                    or not isinstance(source.get("publisher"), str)
+                    or not source["publisher"].strip()):
+                raise ValueError(f"{prefix} source requires publisher and HTTPS URL")
+        if case.get("benchmark_label") is not None:
+            raise ValueError(f"{prefix} benchmark_label must remain null until independent adjudication")
+        if case.get("review_status") == "independently_adjudicated":
+            adjudicated += 1
+        else:
+            awaiting_review += 1
+        if case.get("geospatial_footprint_status") != "verified":
+            awaiting_footprint += 1
+        target_counts[case["target"]] += 1
+
+    return {
+        "status": "reference_context_registry_prepared" if cases else "awaiting_reference_cases",
+        "case_count": len(cases),
+        "target_counts": target_counts,
+        "awaiting_independent_review": awaiting_review,
+        "awaiting_verified_geospatial_footprint": awaiting_footprint,
+        "independently_adjudicated_reference_cases": adjudicated,
+        "negative_control_count": len(negatives),
+        "auc_eligible_labels": 0,
+        "interpretation": (
+            "These are externally documented planetary-analog research contexts for reviewer "
+            "benchmark design. They are not ANALOG-X field observations, candidate labels, "
+            "classifier ground truth or an AUC dataset. A separate task-specific reviewer "
+            "decision and verified spatial footprint are required before evaluation."
+        ),
+    }
+
+
+def target_report(
+    rows: list[dict[str, Any]],
+    reference: dict[str, Any] | None = None,
+    scales: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     if not rows:
         return {"status": "no_global_candidates"}
     core = [float(row["core_terrain_index"]) for row in rows]
@@ -236,6 +473,12 @@ def target_report(rows: list[dict[str, Any]]) -> dict[str, Any]:
             abs(a - b) for a, b in zip(core, secondary)
         ])), 4),
         "rank_family_blend_sensitivity": blend_rank_sensitivity(rows),
+        "core_feature_weight_sensitivity": feature_weight_sensitivity(
+            rows,
+            (reference or {}).get("profile", {}),
+            scales or {},
+            (reference or {}).get("feature_families", {}).get("core", []),
+        ),
         "top_25_secondary_rank_range": [
             int(min(id_to_secondary_rank[rows[idx]["id"]] for idx in core_order[:min(25, len(rows))])),
             int(max(id_to_secondary_rank[rows[idx]["id"]] for idx in core_order[:min(25, len(rows))])),
@@ -271,9 +514,14 @@ def main() -> None:
     else:
         contract = global_data.get("completion_contract", {})
         targets: dict[str, Any] = {}
+        reference_profiles = global_data.get("method", {}).get("target_reference_profiles", {})
         for target in ("moon", "mars"):
             rows = global_data.get("targets", {}).get(target, {}).get("candidate_windows", [])
-            targets[target] = target_report(rows)
+            targets[target] = target_report(
+                rows,
+                reference_profiles.get(target),
+                reference_profiles.get("earth_iqr", {}),
+            )
         complete = (
             global_data.get("status") == "complete"
             and contract.get("complete_global_land_inventory_scan") is True
@@ -314,6 +562,8 @@ def main() -> None:
             "required_schema_version": "1.1.0",
             "targets": {},
         }
+
+    payload["documented_analog_reference_registry"] = documented_analog_reference_report(read(REFERENCE_CASES))
 
     label_validation = read(LABEL_VALIDATION)
     payload["independent_analog_label_validation"] = label_validation or {
