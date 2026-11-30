@@ -440,7 +440,8 @@ def select_products_by_qa(
             or not isinstance(item.get("assets", {}).get("dtm"), dict)
         ):
             continue
-        ranked.append((abs(float(mean)), float(stddev), -float(overlap), str(item["id"]), item))
+        selected_item = {**item, "aoi_bbox_overlap_fraction": float(overlap)}
+        ranked.append((abs(float(mean)), float(stddev), -float(overlap), str(item["id"]), selected_item))
     if ranked:
         ranked.sort(key=lambda row: row[:4])
         return [row[4] for row in ranked[:max_products]], (
