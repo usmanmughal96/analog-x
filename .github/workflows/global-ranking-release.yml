@@ -288,6 +288,14 @@ jobs:
               raise SystemExit("A portal point is now within 50 km of a candidate; re-review site-provenance classification")
           if report["schema_provenance"]["units_declared_in_xsd"] is not False:
               raise SystemExit("EMIS XSD units metadata changed; review provenance before updating interpretation")
+          if report["record_integrity"]["duplicate_city_month_record_count"] != 0:
+              raise SystemExit("Duplicate SUPARCO EMIS city-month rows detected")
+          if report["temporal_and_spatial_coverage"]["city_series_with_month_gaps"] != 0:
+              raise SystemExit("Missing monthly periods detected in SUPARCO EMIS city series")
+          if report["record_integrity"]["invalid_date_row_count"] != 0:
+              raise SystemExit("Invalid SUPARCO EMIS reading_date values detected")
+          if report["record_integrity"]["invalid_coordinate_row_count"] != 0:
+              raise SystemExit("Invalid SUPARCO EMIS WGS84 coordinates detected")
           print(json.dumps({
               "records": report["source"]["record_count"],
               "cities": report["record_integrity"]["unique_city_label_count"],
