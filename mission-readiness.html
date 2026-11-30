@@ -29,7 +29,7 @@
 <div class="grid">
 <section class="panel"><h2>01 · Global discovery release</h2><p class="sub">Completeness of the enumerated terrain inventory is not evidence of analog accuracy.</p><div id="globalStatus" class="loading">Loading committed validation report…</div><div class="kpis" id="globalKpis"></div><div class="readout">“Ranking ready” means schema, deterministic ordering and rank-integrity checks pass. It does not mean the top-ranked windows have been independently confirmed as useful planetary analogs.</div></section>
 <section class="panel"><h2>02 · Independent review gate</h2><p class="sub">Anonymized terrain-morphology cases are prepared for qualified external assessment.</p><div id="reviewStatus" class="loading">Loading review packet…</div><div class="kpis" id="reviewKpis"></div><div class="actions"><a class="action primary" href="./independent-review.html">Open reviewer desk ↗</a><a class="action" href="./data/validation/independent_analog_review_packet.json">Download blind packet</a><a class="action" href="./docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md">Review protocol</a></div><div class="readout">The repository currently contains no returned expert labels. Do not report an AUC, accuracy or independent endorsement until valid responses are imported and evaluated.</div></section>
-<section class="panel wide"><h2>02A · Ranking robustness & external reference checks</h2><p class="sub">Feature-weight sensitivity is tested on the committed 1,200-window shortlist per target. USGS points are shown as nearest-centre context, not point-in-window matches or validation labels.</p><div id="rankingRobustnessStatus" class="loading">Loading ranking robustness report…</div><div class="kpis" id="rankingRobustnessKpis"></div><div id="usgsReferenceRows" class="siteplans"></div><div id="rankingRobustnessCaveat" class="readout">The results are diagnostics only; they do not establish analog accuracy or target-task equivalence.</div><div class="actions"><a class="action" href="./data/validation/quantitative_validation.json">Quantitative validation JSON</a><a class="action" href="./docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md">Methods & interpretation</a><a class="action" href="./data/validation/usgs_terrestrial_analog_sites.geojson">USGS point snapshot</a><a class="action" href="./data/validation/usgs_terrestrial_analog_sites_metadata.json">USGS provenance & coordinate QA</a></div></section>
+<section class="panel wide"><h2>02A · Ranking robustness & external reference checks</h2><p class="sub">Feature-weight sensitivity is tested on the committed 1,200-window shortlist per target. USGS points are shown as nearest-centre context, not point-in-window matches or validation labels.</p><div id="rankingRobustnessStatus" class="loading">Loading ranking robustness report…</div><div class="kpis" id="rankingRobustnessKpis"></div><div id="usgsReferenceRows" class="siteplans"></div><div id="rankingRobustnessCaveat" class="readout">The results are diagnostics only; they do not establish analog accuracy or target-task equivalence.</div><div class="actions"><a class="action" href="./data/validation/ranking_robustness_report.json">Ranking robustness report JSON</a><a class="action" href="./data/validation/quantitative_validation.json">Full quantitative validation JSON</a><a class="action" href="./docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md">Methods & interpretation</a><a class="action" href="./data/validation/usgs_terrestrial_analog_sites.geojson">USGS point snapshot</a><a class="action" href="./data/validation/usgs_terrestrial_analog_sites_metadata.json">USGS provenance & coordinate QA</a></div></section>
 <section class="panel wide"><h2>03 · Terrain evidence explorer</h2><p class="sub">Inspect the existing Earth and planetary terrain evidence at its actual spatial support. Numbers are descriptors, not safety thresholds.</p><label for="terrainSelect" class="sub">Select a study profile</label><select class="select" id="terrainSelect">
 <option value="chagai_small_playas">Chagai small salt playas · Pakistan</option><option value="hamun_i_mashkel">Hamun-i-Mashkel · Pakistan</option><option value="koh_i_sultan">Koh-i-Sultan · Pakistan</option><option value="hispar_glacier">Hispar Glacier · Pakistan</option><option value="shackleton5m">Shackleton Rim / Site04 · Moon · 5 m product</option><option value="nili_patera">Nili Patera core window · Mars · MOLA</option><option value="nili_patera_hirise">Nili Patera moving dunes · Mars · HiRISE + MOLA</option>
 </select><div id="terrainMetrics" class="metric-grid"><div class="loading">Loading terrain products…</div></div><div id="terrainContext" class="readout">Terrain interpretation will appear here.</div><div class="actions"><a class="action" href="./data/terrain/terrain_comparison.json">Earth / Mars terrain metrics</a><a class="action" href="./data/mars/nili_patera_hirise_local.json">HiRISE + local MOLA paired terrain report</a><a class="action" href="./data/moon/shackleton_rim_lola.json">Shackleton 5 m terrain metrics</a><a class="action" href="./data/moon/lola_5m_reproducibility.json">5 m source hashes & method</a><a class="action" href="./data/moon/lola_access_diagnostic.json">Independent raster verification</a><a class="action" href="./docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md">Lunar operations evidence plan</a></div></section>
@@ -56,7 +56,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error(path+": HTTP "+r.status);return r.json();}
 function metric(label,value){return '<div class="metric"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';}
 function gate(n,title,detail){return '<div class="gate"><span class="n">'+n+'</span><div><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></div></div>';}
-let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={},divinerQaData={},lrocPsrData={},suparcoData={};
+let terrainData={},validationData={},fieldData={},campaignData={},reviewData={},atfaData={},lunarData={},lolaPsrData={},lolaVerifyData={},marsHiriseData={},divinerQaData={},lrocPsrData={},suparcoData={},robustnessData={};
 function renderTerrain(){
  const id=$("terrainSelect").value;let m={},scale="",name="",context="";
  if(id==="shackleton5m"){
@@ -185,11 +185,12 @@ function renderLunarPolar(){
  $("lunarPolarCaveats").textContent=psrCaveat+lrocNote+"The mapped boundary is a LOLA-derived terrain-shadow classification, not a water-ice detection or resource estimate. Diviner PRP V2.0 is a model-derived product based on the first year of LRO mapping observations (2010–2011); temperatures and ice-stability depths are not real-time measurements or evidence of ice abundance/accessibility."+spatialNote+" LROC WAC 100 m illumination-frequency products summarize observations from 15 February 2010 to 5 February 2011. The ≤5% WAC threshold remains only a historical low-illumination proxy, not a mission-date forecast or a formal PSR boundary. These sources do not establish a safe landing, rover route, accessible ice resource or permanent-base suitability.";
 }
 function renderRankingRobustness(){
- const moon=validationData.targets?.moon?.core_feature_weight_sensitivity||{};
- const mars=validationData.targets?.mars?.core_feature_weight_sensitivity||{};
- const proximity=validationData.usgs_analog_point_proximity||{};
- const registry=validationData.documented_analog_reference_registry||{};
- const complete=[moon.status,mars.status].every(x=>x==="computed_feature_weight_diagnostic_only")
+ const moon=robustnessData.ranking_sensitivity?.moon||{};
+ const mars=robustnessData.ranking_sensitivity?.mars||{};
+ const proximity=robustnessData.usgs_point_proximity||{};
+ const registry=robustnessData.documented_analog_reference_registry||{};
+ const complete=moon.baseline_reproduction?.passed===true
+  &&mars.baseline_reproduction?.passed===true
   &&proximity.status==="nearest_candidate_centres_computed";
  if(!complete){
   $("rankingRobustnessStatus").innerHTML='<span class="tag warn">New diagnostic report not yet published</span>';
@@ -210,18 +211,17 @@ function renderRankingRobustness(){
   ...targetMetrics("Moon",moon),
   ...targetMetrics("Mars",mars),
   ["Published analog contexts",fmt(registry.case_count)],
-  ["USGS point records / AUC labels",fmt(proximity.moon.reference_point_count)+" / "+fmt(proximity.auc_eligible_labels)]
+  ["USGS point records / AUC labels",fmt((proximity.sites||[]).length)+" / "+fmt(proximity.auc_eligible_labels)]
  ];
  $("rankingRobustnessStatus").innerHTML='<span class="tag good">CI diagnostics computed</span> <span class="tag warn">Not an accuracy validation</span>';
  $("rankingRobustnessKpis").innerHTML=metrics.map(([label,value])=>'<div class="kpi"><b>'+esc(value)+'</b><small>'+esc(label)+'</small></div>').join("");
- const byId=new Map((proximity.mars.points||[]).map(point=>[String(point.source_object_id),point]));
  const fmtKm=value=>Number.isFinite(Number(value))?fmt(value)+" km":"—";
- $("usgsReferenceRows").innerHTML=(proximity.moon.points||[]).map(point=>{
-  const marsPoint=byId.get(String(point.source_object_id));
-  const moonNearest=point.nearest_shortlisted_candidate_from_feature_geometry;
-  const marsNearest=marsPoint?.nearest_shortlisted_candidate_from_feature_geometry;
-  const flagged=point.coordinate_review_required||marsPoint?.coordinate_review_required;
-  return '<div class="siteplan"><b>'+esc(point.site_name||"USGS point")+'</b><p>'+esc(point.analog_type||"Type not supplied")+' · Moon nearest shortlist centre: '+fmtKm(moonNearest?.centre_distance_km)+' · Mars nearest shortlist centre: '+fmtKm(marsNearest?.centre_distance_km)+'</p><small>Source point ID '+esc(point.source_object_id)+' · Coordinate QA: '+(flagged?'<span class="tag warn">Review required</span>':'<span class="tag good">Within 0.1 km geometry/attribute tolerance</span>')+'</small></div>';
+ $("usgsReferenceRows").innerHTML=(proximity.sites||[]).map(point=>{
+  const flagged=point.coordinate_review_required===true;
+  const coordinateNote=flagged
+   ?"Geometry/attribute offset "+fmtKm(point.coordinate_offset_km)+" · retain both coordinates; review required"
+   :"Geometry/attribute offset "+fmtKm(point.coordinate_offset_km)+" · within 0.1 km QA threshold";
+  return '<div class="siteplan"><b>'+esc(point.name||"USGS point")+'</b><p>'+esc(point.type||"Type not supplied")+' · Moon nearest shortlisted centre: '+fmtKm(point.moon_km)+' · Mars nearest shortlisted centre: '+fmtKm(point.mars_km)+'</p><small>Source point ID '+esc(point.id)+' · '+esc(coordinateNote)+'</small></div>';
  }).join("")||'<div class="loading">No external points were returned.</div>';
  $("rankingRobustnessCaveat").textContent="The audit changes one core feature weight at a time (0.5×, 2×, or excluded) and compares with the published equal-weight score. The broad ordering remains correlated, but top-25 membership is sensitive. USGS distances are to the nearest centre among 1,200 retained candidates per target, not all 5.85 million evaluated windows. The source has four volcanic points, blank target-body fields and no study polygons; Baugur has a 3.5341 km geometry/attribute discrepancy. No positives, negatives, AUC, field observations or analog verdicts are created.";
 }
@@ -253,11 +253,11 @@ function render(){
 }
 async function init(){
  try{
-  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData,divinerQaData,lrocPsrData,suparcoData]=await Promise.all([
+  [terrainData,validationData,fieldData,campaignData,reviewData,atfaData,lunarData,lolaPsrData,lolaVerifyData,marsHiriseData,divinerQaData,lrocPsrData,suparcoData,robustnessData]=await Promise.all([
    json("./data/terrain/terrain_comparison.json"),json("./data/validation/quantitative_validation.json"),
    json("./data/field_validation/observations.json"),json("./data/field_validation/campaign_plan.json"),
    json("./data/validation/independent_analog_review_packet.json"),json("./data/transferability/transferability.json"),
-   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json"),json("./data/moon/shackleton_diviner_qa.json"),json("./data/moon/lroc_psr_mosaic_site_overlap.json"),json("./data/suparco/public_product_inventory.json")
+   json("./data/moon/shackleton_polar_evidence.json"),json("./data/moon/lola_psr_site_overlap.json"),json("./data/moon/lola_access_diagnostic.json"),json("./data/mars/nili_patera_hirise_local.json"),json("./data/moon/shackleton_diviner_qa.json"),json("./data/moon/lroc_psr_mosaic_site_overlap.json"),json("./data/suparco/public_product_inventory.json"),json("./data/validation/ranking_robustness_report.json")
   ]);
   render();renderTerrain();renderLunarPolar();
  }catch(e){$("globalStatus").innerHTML='<span class="error">Could not load a committed evidence file: '+esc(e.message)+'. Connect once or open the repository source.</span>';console.error(e);}
