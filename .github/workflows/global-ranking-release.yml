@@ -24,6 +24,9 @@ on:
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_discovery.py"
       - "tests/test_shackleton_mission_illumination.py"
+      - "scripts/build_lunar_calendar_baseline.py"
+      - "tests/test_lunar_calendar_baseline.py"
+      - ".github/workflows/build-lunar-calendar-baseline.yml"
       - "scripts/model_shackleton_mission_illumination.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
       - "scripts/process_nili_patera_ctx_dtms.py"
@@ -86,6 +89,8 @@ jobs:
           python -m unittest tests.test_lunar_reference_source
           python -m py_compile scripts/model_shackleton_mission_illumination.py
           python -m unittest tests.test_shackleton_mission_illumination
+          python -m py_compile scripts/build_lunar_calendar_baseline.py
+          python -m unittest tests.test_lunar_calendar_baseline
           python -m unittest tests.test_analog_label_validation
           python -m unittest tests.test_independent_review_importer
           python -m unittest tests.test_validation_release
