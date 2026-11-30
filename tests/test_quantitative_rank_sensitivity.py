@@ -173,4 +173,40 @@ class DocumentedAnalogReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "publisher and HTTPS URL"):
             documented_analog_reference_report(registry)
 
+    def test_spatial_dataset_requires_doi_and_https_url(self):
+        registry = dict(
+            self.registry,
+            external_spatial_reference_datasets=[{
+                "title": "USGS analog site layer",
+                "doi": "10.5066/example",
+                "url": "https://data.usgs.gov/example",
+            }],
+        )
+        report = documented_analog_reference_report(registry)
+        self.assertEqual(report["external_spatial_reference_dataset_count"], 1)
+        registry["external_spatial_reference_datasets"][0]["url"] = "http://example.com"
+        with self.assertRaisesRegex(ValueError, "title, DOI and HTTPS URL"):
+            documented_analog_reference_report(registry)
+
+    def test_hard_negative_requires_task_specific_failure_and_sources(self):
+        control = {
+            "case_id": "NEG-001",
+            "target": "mars",
+            "site_name": "Plausible lookalike",
+            "task": "Evaporite mapping",
+            "failure_criterion": "Independent geology evidence shows no evaporite unit in the defined footprint",
+            "geospatial_footprint_ref": "independent map polygon or DOI",
+            "sources": [{"publisher": "USGS", "url": "https://www.usgs.gov/example"}],
+            "benchmark_label": None,
+        }
+        report = documented_analog_reference_report(
+            dict(self.registry, negative_controls=[control])
+        )
+        self.assertEqual(report["negative_control_count"], 1)
+        control["failure_criterion"] = ""
+        with self.assertRaisesRegex(ValueError, "requires failure_criterion"):
+            documented_analog_reference_report(
+                dict(self.registry, negative_controls=[control])
+            )
+
 
