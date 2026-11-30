@@ -1,0 +1,81 @@
+name: Discover Nili Patera controlled CTX DTMs
+
+on:
+  pull_request:
+    paths:
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_discovery.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 21 * * 0" # 02:23 Asia/Karachi every Sunday
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install discovery dependency
+        run: python -m pip install --upgrade requests
+
+      - name: Compile and test CTX DTM discovery
+        run: |
+          python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
+          python -m unittest tests.test_nili_ctx_dtm_discovery
+
+      - name: Query original MOLA AOI and wider Nili catalogue envelope
+        run: python scripts/discover_nili_patera_ctx_dtms.py
+
+      - name: Verify both catalogue searches are complete
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/mars/nili_patera_ctx_dtm_discovery.json").read_text())
+          queries = report["queries"]
+          for key in ("original_mola_aoi", "wider_nili_context"):
+              result = queries[key]
+              if result.get("inventory_complete_for_query") is not True:
+                  raise SystemExit(
+                      f"{key} catalogue pagination is incomplete: "
+                      f"status={result.get('status')}, matched={result.get('matched_count_reported')}, "
+                      f"returned={result.get('items_returned')}"
+                  )
+          print(json.dumps(report["summary"], indent=2))
+          PY
+
+      - name: Preserve live CTX DTM discovery as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-discovery-${{ github.run_id }}
+          path: data/mars/nili_patera_ctx_dtm_discovery.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish refreshed discovery report on main only
+        if: github.event_name != 'pull_request'
+        run: bash scripts/commit_generated_data.sh "Refresh Nili Patera CTX DTM STAC discovery" data/mars/nili_patera_ctx_dtm_discovery.json
