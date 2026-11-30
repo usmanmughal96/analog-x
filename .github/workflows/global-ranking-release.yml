@@ -16,7 +16,9 @@ on:
       - "tests/test_research_phase_pack.py"
       - "tests/test_reproducibility_manifest.py"
       - "tests/test_quantitative_rank_sensitivity.py"
-      - "tests/test_quantitative_rank_sensitivity.py"
+      - "scripts/fetch_usgs_analog_reference.py"
+      - "tests/test_usgs_analog_reference.py"
+      - "data/validation/known_analog_reference_cases.json"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -31,6 +33,9 @@ on:
       - "tests/test_research_phase_pack.py"
       - "tests/test_lunar_reference_source.py"
       - "tests/test_reproducibility_manifest.py"
+      - "scripts/fetch_usgs_analog_reference.py"
+      - "tests/test_usgs_analog_reference.py"
+      - "data/validation/known_analog_reference_cases.json"
       - ".github/workflows/global-ranking-release.yml"
   workflow_dispatch:
 permissions:
@@ -60,6 +65,8 @@ jobs:
           python -m unittest tests.test_validation_release
           python -m unittest tests.test_reproducibility_manifest
           python -m unittest tests.test_quantitative_rank_sensitivity
+          python -m py_compile scripts/fetch_usgs_analog_reference.py
+          python -m unittest tests.test_usgs_analog_reference
 
       - name: Run feature-weight sensitivity on the committed global candidate releases
         run: |
@@ -102,6 +109,21 @@ jobs:
               "zero AUC labels."
           )
           PY
+
+      - name: Fetch and verify the complete USGS analog point inventory
+        run: |
+          python scripts/fetch_usgs_analog_reference.py \
+            --output /tmp/usgs_terrestrial_analog_sites.geojson \
+            --metadata-output /tmp/usgs_terrestrial_analog_sites_metadata.json
+      - name: Preserve fetched USGS analog source files as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: usgs-terrestrial-analog-reference-${{ github.run_id }}
+          path: |
+            /tmp/usgs_terrestrial_analog_sites.geojson
+            /tmp/usgs_terrestrial_analog_sites_metadata.json
+          if-no-files-found: error
+          retention-days: 30
 
   release:
     if: github.event_name != 'pull_request'
