@@ -64,6 +64,23 @@ These cases are **not** positive examples, negative examples, ANALOG-X field obs
 
 The live source download and integrity check ran in PR CI: [run 46424260788](https://github.com/usmanmughal96/analog-x/actions/runs/46424260788). It confirmed a complete 4/4 object-ID retrieval, WGS84 geometry conversion, and the coordinate-field comparison. The downloaded GeoJSON and sidecar are preserved in the repository. This does not expand the source beyond the four features exposed by that layer, and it does not resolve the absence of target/task attributes or field-study polygons.
 
+## USGS point proximity to the ranked shortlists
+
+The quantitative-validation pipeline now calculates each source point's nearest great-circle distance to a candidate centre in each retained 1,200-window shortlist. It computes results separately from the FeatureServer geometry and from the source `Lat`/`Lon` attributes; this is particularly important for Baugur.
+
+CI result: [workflow run 46425183100](https://github.com/usmanmughal96/analog-x/actions/runs/46425183100).
+
+| USGS point | Moon nearest shortlisted centre | Mars nearest shortlisted centre | Source coordinate QA |
+|---|---:|---:|---|
+| Pisgah Lava Flow | 229.2056 km | 100.2607 km | Within 0.1 km |
+| Holuhraun Lava Flow | 618.2644 km | 84.7069 km | Within 0.1 km |
+| Oskjuvatn | 606.0241 km | 73.2525 km | Within 0.1 km |
+| Baugur | 614.5373 km | 84.6188 km | 3.5341 km discrepancy; review required |
+
+Distances above use FeatureServer geometry. The attribute-coordinate distances are separately preserved in the generated quantitative report. **None of these four points is close to a candidate centre within a 5.55 km window.** The comparison is limited to the 1,200 retained candidates per target; it does not search all 5,852,396 evaluated windows.
+
+This result must not be interpreted as four false negatives or as proof the sites are unsuitable. The USGS records are volcanic process-context points, the `AnalogBody` values are empty, and the source does not provide exact field-study polygons, target-specific tasks or mission criteria. A nearest-centre metric is not a window-intersection test or ground-truth evaluation. It is a useful diagnostic showing that the current terrain-profile shortlist does not reproduce these four specific point locations.
+
 ## Negative-control policy
 
 The registry currently contains no hard-negative controls. A site must not be called a negative merely because NASA or USGS did not list it as an analog.
