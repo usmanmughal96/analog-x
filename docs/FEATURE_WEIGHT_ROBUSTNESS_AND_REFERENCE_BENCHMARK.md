@@ -1,0 +1,78 @@
+# Feature-weight robustness and external analog reference benchmark
+
+**Prepared:** 2026-11-30  
+**Status:** implementation on a review branch; diagnostics await CI execution against the full committed inventory.
+
+## Why this work was added
+
+The current global screen has a complete Copernicus GLO-90 land-tile inventory and a core-only ranking contract. Its earlier sensitivity report compared blended *rank percentiles* from two feature families. That is useful, but it does not tell us whether one of the three core terrain features dominates the released ordering.
+
+This addition tests the existing score under controlled feature-weight perturbations and prepares an external analog-reference register. It does not replace or reorder the released shortlist.
+
+## Feature-weight perturbation audit
+
+The declared core score is an equal-weight mean of IQR-normalized absolute differences from the target reference profile, transformed as:
+
+`score = 100 \times \exp(-mean(|x_j - r_j| / s_j))`
+
+where `x_j` is the candidate terrain descriptor, `r_j` is the planetary reference descriptor and `s_j` is the corresponding Earth-reference IQR scale.
+
+Before testing alternatives, the audit recomputes the equal-weight score from the stored candidate metrics and requires agreement with the published core score to within 0.00011 index points. If this baseline reproduction fails, all perturbation results for that target are withheld.
+
+For each core feature independently, the diagnostic creates three alternatives while leaving the other feature factors at 1.0:
+
+- down-weight the feature to 0.5×;
+- up-weight the feature to 2×;
+- exclude the feature (0×).
+
+The equal-weight baseline plus nine perturbations produce ten scenarios per target. Each scenario records Spearman rank correlation against the published core ordering, top-25 overlap, selected candidate IDs and how often candidates remain selected.
+
+**Interpretation:** this is a local sensitivity audit over the retained 1,200-candidate shortlist. It does not rescan the 26,475-tile inventory under each altered weighting. All inputs still come from the same Copernicus GLO-90 DSM; it is not independent-source validation, model accuracy, geologic equivalence or a probability. The published ranking remains unchanged.
+
+## External analog reference register
+
+`data/validation/known_analog_reference_cases.json` holds source-backed contexts documented by NASA and the USGS. Its first entries cover narrowly scoped research contexts at the Atacama Desert, Svalbard, University Valley, McMurdo Dry Valleys, Kīlauea, Iceland and Hawaiian Apollo geology-training areas.
+
+The registry also records the USGS 2020 **Known Terrestrial Analog Sites for Planetary Science** point-layer data release (DOI `10.5066/P9J72921`, CC0 1.0). The USGS catalog description says it contains sites useful for planetary-science analog research, including impact craters, dunes and volcanoes. At the time this branch was prepared, the metadata and DOI had been checked but the point-layer payload had **not** yet been downloaded, hashed, CRS-audited or intersected with the ANALOG-X candidate windows.
+
+Each research-context case currently has:
+
+- a task-specific description and primary-source URLs;
+- a null `benchmark_label`;
+- an `awaiting_independent_adjudication` review state;
+- an unverified spatial-footprint state and explicit limitations.
+
+These cases are **not** positive examples, negative examples, ANALOG-X field observations or classifier ground truth. The registry builder enforces null labels and reports zero AUC-eligible labels. A named site cannot be geocoded to a 5.55 km candidate window by guessing a centroid.
+
+## Negative-control policy
+
+The registry currently contains no hard-negative controls. A site must not be called a negative merely because NASA or USGS did not list it as an analog.
+
+A future negative control must be a plausible, task-specific lookalike with a defined footprint and independent evidence that it fails the named physical/process criterion. The schema validator requires the task, failure criterion, footprint reference, independent HTTPS source provenance and a null label pending review. Controls must be preregistered before inspecting ANALOG-X scores.
+
+## Path to a defensible benchmark
+
+1. Retrieve the USGS point-layer payload from the DOI/catalog record and record the exact file URL, timestamp, checksum, licence, CRS and attribute dictionary.
+2. Determine whether records have sufficient task/target semantics; split broad entries into evidence-backed cases without inferring missing detail.
+3. Reconcile each usable feature with the candidate-window footprint at matching spatial support. Preserve unmatched points and boundary ambiguities.
+4. Add independently supported, task-specific hard negatives; freeze the control list before score inspection.
+5. Invite qualified reviewers to independently adjudicate positive, negative, inconclusive or insufficient-evidence cases while blind to ANALOG-X scores and ranks.
+6. Only after reviewer returns, use the private review key to import labels and run the spatially grouped evaluation. Review the spatial-group design and the rank-stratified sampling scheme before reporting metrics.
+
+The existing blind review packet deliberately samples across six rank strata. Any resulting metric must be described as performance on that review sample and its stated criterion. It must not be presented as an unbiased estimate of prevalence or universal analog accuracy. AUC is withheld unless the existing minimum spatial-group and class-distribution gates pass; additional independent regions and reviewer agreement analysis are still needed.
+
+## What this work does not close
+
+- It does not obtain reviewer decisions.
+- It does not create a Pakistan field dataset or populate `data/field_validation/observations.json`.
+- It does not prove Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar are planetary analogs.
+- It does not establish rover trafficability or mission safety.
+- It does not change the released candidate rankings.
+
+## Sources
+
+- USGS, [Known Terrestrial Analog Sites for Planetary Science](https://www.usgs.gov/data/known-terrestrial-analog-sites-planetary-science), DOI [10.5066/P9J72921](https://doi.org/10.5066/P9J72921), publication date 2020-12-18, CC0 1.0.
+- NASA Astrobiology, [Astrobiology Field Sites / Research Locations](https://astrobiology.nasa.gov/research-locations/): Atacama, Kīlauea, McMurdo Dry Valleys, University Valley and Svalbard entries describe different processes and experimental uses; they are not blanket analog labels.
+- NASA, [Artemis II crew geology training in Iceland](https://science.nasa.gov/missions/artemis/nasas-artemis-ii-crew-uses-iceland-terrain-for-lunar-training/): a crew-training context, not a claim of environmental equivalence.
+- NASA, [Apollo XIV geology training in Hawaii](https://science.nasa.gov/resource/apollo-xiv-geology-training-hawaii/): a historical lunar-geology field-training context, not independent validation of ANALOG-X scores.
+- USGS, [Known Terrestrial Analog Sites data catalog record](https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee).
