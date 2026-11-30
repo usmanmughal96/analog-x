@@ -9,6 +9,7 @@ from scripts.process_nili_patera_ctx_dtms import (
     parse_qa_metrics,
     mola_aoi_window,
     select_core_products,
+    select_products_by_qa,
     trusted_asset_href,
 )
 
@@ -48,6 +49,56 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in rows], ["near-complete", "partial"])
         self.assertGreater(rows[0]["aoi_bbox_overlap_fraction"], rows[1]["aoi_bbox_overlap_fraction"])
         self.assertEqual(len(select_core_products(discovery, max_products=1)), 1)
+
+    def test_provider_qa_selects_lowest_absolute_mean_with_overlap_gate(self):
+        discovery = {
+            "items": [
+                {
+                    "id": product_id,
+                    "original_mola_aoi_stac_intersection": True,
+                    "bbox": bbox,
+                    "assets": {"dtm": {"href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/test.tif"}},
+                }
+                for product_id, bbox in [
+                    ("higher-qa-coverage", [66.7, 8.5, 67.3, 9.2]),
+                    ("best-qa", [66.8, 8.6, 67.3, 9.2]),
+                    ("too-small", [67.2, 8.8, 67.3, 9.2]),
+                ]
+            ]
+        }
+        inventory = [
+            {
+                "product_id": "higher-qa-coverage",
+                "status": "retrieved",
+                "catalogue_bbox_overlap_fraction": 0.90,
+                "published_qa_numeric_summary": {
+                    "mean_difference_m": 80.0,
+                    "standard_deviation_difference_m": 20.0,
+                },
+            },
+            {
+                "product_id": "best-qa",
+                "status": "retrieved",
+                "catalogue_bbox_overlap_fraction": 0.60,
+                "published_qa_numeric_summary": {
+                    "mean_difference_m": -3.0,
+                    "standard_deviation_difference_m": 4.0,
+                },
+            },
+            {
+                "product_id": "too-small",
+                "status": "retrieved",
+                "catalogue_bbox_overlap_fraction": 0.05,
+                "published_qa_numeric_summary": {
+                    "mean_difference_m": 0.5,
+                    "standard_deviation_difference_m": 1.0,
+                },
+            },
+        ]
+        selected, method = select_products_by_qa(discovery, inventory, max_products=2)
+        self.assertEqual([row["id"] for row in selected], ["best-qa", "higher-qa-coverage"])
+        self.assertIn("provider QA", method)
+        self.assertNotIn("too-small", [row["id"] for row in selected])
 
     def test_incomplete_catalogue_discovery_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "not complete"):
