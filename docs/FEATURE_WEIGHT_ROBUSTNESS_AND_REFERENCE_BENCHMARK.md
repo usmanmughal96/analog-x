@@ -45,7 +45,7 @@ CI workflow: [Verify and release completed global ranking](https://github.com/us
 
 ## External analog reference register
 
-`data/validation/known_analog_reference_cases.json` holds source-backed contexts documented by NASA and the USGS. Its first entries cover narrowly scoped research contexts at the Atacama Desert, Svalbard, University Valley, McMurdo Dry Valleys, Kīlauea, Iceland and Hawaiian Apollo geology-training areas.
+`data/validation/known_analog_reference_cases.json` holds source-backed contexts documented by NASA and the USGS. The register now includes **13 NASA-documented research/training contexts**: Atacama, Svalbard, University Valley, McMurdo Dry Valleys, Kīlauea/Hawaiʻi, Northern Iceland, Medicine Lake lava caves, Death Valley rover-hazard rehearsal, Utah's Pilot Valley salts, Türkiye's Lake Salda shoreline sediments, Arizona's Verde Valley, and Iceland's Vikursundar ripples. These are task-specific published contexts drawn from NASA Astrobiology/Science field-site pages and the official NASA Planetary Analog Explorer.
 
 The registry records the USGS 2020 **Known Terrestrial Analog Sites for Planetary Science** point-layer data release (DOI `10.5066/P9J72921`, CC0 1.0). The [official catalog record](https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee) describes a point layer of known analog research sites. We queried the linked public ArcGIS FeatureServer and retrieved all four object IDs it currently exposes. The checked snapshot contains four named volcanic points: Pisgah Lava Flow, Holuhraun Lava Flow, Oskjuvatn and Baugur. The source `AnalogBody` field is blank for all four, so the records are not assigned to Moon or Mars targets. Files and provenance are committed at `data/validation/usgs_terrestrial_analog_sites.geojson` and `data/validation/usgs_terrestrial_analog_sites_metadata.json`; the GeoJSON SHA-256 is recorded in the sidecar.
 
@@ -58,7 +58,7 @@ Each research-context case currently has:
 - an `awaiting_independent_adjudication` review state;
 - an unverified spatial-footprint state and explicit limitations.
 
-These cases are **not** positive examples, negative examples, ANALOG-X field observations or classifier ground truth. The registry builder enforces null labels and reports zero AUC-eligible labels. A named site cannot be geocoded to a 5.55 km candidate window by guessing a centroid.
+The NASA gallery adds task-specific examples such as Death Valley rover hazard-avoidance rehearsal, Pilot Valley perchlorate/salt context, Lake Salda/ J ezero sediment context, Verde Valley biosignature-preservation research and Vikursundar repeat drone-DEM monitoring. Exact field polygons and station coordinates are not published in the gallery record used here, so these cases remain footprint-unverified. These cases are **not** positive examples, negative examples, ANALOG-X field observations or classifier ground truth. The registry builder enforces null labels and reports zero AUC-eligible labels. A named site cannot be geocoded to a 5.55 km candidate window by guessing a centroid.
 
 ## Retrieved spatial snapshot
 
