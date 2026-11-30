@@ -858,6 +858,27 @@
         "All 13 ANALOG-X reference records retain null benchmark labels and are excluded from AUC/accuracy evaluation pending independent adjudication.",
         "No physical field observations or site-specific geological assays are imported from this gallery."
       ]
+    },
+    {
+      "id": "sciencebase_terrestrial_analog_metadata_discovery",
+      "name": "USGS ScienceBase / Terrestrial Analogs Data Portal bounded metadata discovery",
+      "provider": "U.S. Geological Survey / Astrogeology Science Center",
+      "state": "metadata_only",
+      "data_type": "Bounded catalog metadata search for research datasets, spatial extent metadata, file assets and OGC service links",
+      "resolution": "Varies by source record; not a geospatial layer itself",
+      "coverage": "16 query terms spanning NASA analog contexts and four Pakistan candidate research areas; maximum two 20-record pages per term",
+      "artifacts": [
+        "data/validation/sciencebase_terrestrial_analog_discovery.json"
+      ],
+      "url": "https://tadp.astrogeology.usgs.gov/",
+      "doi_or_identifier": "ScienceBase Catalog REST API; query endpoint /catalog/items",
+      "limitations": [
+        "Initial repository record is a pending placeholder until the bounded query workflow completes on main.",
+        "Search is limited to the named query terms and at most two result pages per term; it is not a complete TADP catalog crawl.",
+        "A textual match does not establish that a dataset covers an exact field-study site or experiment footprint.",
+        "No source data files are downloaded by this workflow; licences, CRS, methods, spatial support and provenance require item-level review.",
+        "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
+      ]
     }
   ]
 }
