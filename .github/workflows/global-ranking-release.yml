@@ -61,6 +61,42 @@ jobs:
           python -m unittest tests.test_reproducibility_manifest
           python -m unittest tests.test_quantitative_rank_sensitivity
 
+      - name: Run feature-weight sensitivity on the committed global candidate releases
+        run: |
+          python scripts/build_quantitative_validation.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/validation/quantitative_validation.json").read_text(encoding="utf-8"))
+          targets = report.get("targets", {})
+          for target in ("moon", "mars"):
+              result = targets.get(target, {}).get("core_feature_weight_sensitivity", {})
+              if result.get("status") != "computed_feature_weight_diagnostic_only":
+                  raise SystemExit(
+                      f"{target}: feature-weight audit did not complete: "
+                      f"{result.get('status', 'missing status')}; {result.get('note', '')}"
+                  )
+              if result.get("baseline_reproduction", {}).get("passed") is not True:
+                  raise SystemExit(f"{target}: published core score reproduction failed")
+              print(
+                  f"{target}: {result['candidate_pool_size']} shortlist rows, "
+                  f"{result['scenario_count']} scenarios, "
+                  f"top-{result['top_k']} overlap min/median/max = "
+                  f"{result['summary']['top_k_overlap_min']}/"
+                  f"{result['summary']['top_k_overlap_median']}/"
+                  f"{result['summary']['top_k_overlap_max']}"
+              )
+          registry = report.get("documented_analog_reference_registry", {})
+          if registry.get("auc_eligible_labels") != 0:
+              raise SystemExit("Reference-context registry must not create AUC-eligible labels")
+          print(
+              f"Reference registry: {registry.get('case_count', 0)} contexts; "
+              f"{registry.get('external_spatial_reference_dataset_count', 0)} external dataset record(s); "
+              "zero AUC labels."
+          )
+          PY
+
   release:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
