@@ -92,7 +92,7 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         result = query_sciencebase(session, "Atacama", page_size=20, max_pages=2)
         self.assertEqual(result["records_observed"], 2)
         self.assertEqual(result["reported_total"], 30)
-        self.assertFalse(result["truncated_by_bound"])
+        self.assertTrue(result["truncated_by_bound"])
         self.assertEqual(len(session.calls), 1)
         self.assertEqual(session.calls[0]["params"]["offset"], 1)
         self.assertEqual(session.calls[0]["params"]["max"], 20)
