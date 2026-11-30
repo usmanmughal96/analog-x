@@ -1,0 +1,80 @@
+# Nili Patera controlled CTX DTM quality review
+
+**Reviewed:** 30 November 2026  
+**Status:** Two co-located CTX DTM COGs were window-read and compared with observed MOLA cells; both selected products are flagged for provider-QA review. They are not accepted as absolute-elevation products by ANALOG-X.
+
+## Why this review exists
+
+The USGS Astrogeology controlled CTX DTM collection exposes DTM COGs, the provider's `qa_metrics.txt`, an intersection-error raster and the MOLA shot/control CSV. The USGS documentation says these DTMs are controlled to MOLA ground shots and that the QA file reports maximum, minimum, mean, median and standard deviation of final CTX–MOLA differences. USGS describes differences of a few metres as good agreement; mean, median or standard-deviation values of many tens to hundreds of metres may indicate disagreement or large-scale DTM quality issues.
+
+Sources:
+- USGS Astrogeology, [Mars ASP Generated CTX DTMs and Orthoimages](https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/).
+- PDS Geosciences Node, [MGS MOLA MEGDRs](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html).
+- PDS MOLA 64 ppd topography archive and label: [MEGDR 64 ppd](https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/).
+
+The MOLA MEGDR product is a gridded topographic product derived by binning altimetry observations; the 64 pixels/degree release includes topography and observation-count maps. The comparison below uses only MOLA cells with positive observation counts and valid CTX support. It is not a direct independent ground survey.
+
+## Catalogue coverage and processed products
+
+The complete paginated USGS collection search returned **10 DTM items intersecting the original Nili Patera MOLA AOI**, plus **3 additional items in the wider regional search**. Provider QA text was retrieved for all ten original-AOI items.
+
+Two products with at least 50% catalogue bounding-box overlap and the smallest absolute published mean difference were read remotely using bounded GDAL `/vsicurl` COG reads. Full source rasters were not downloaded or committed.
+
+| Product | Catalogue bbox overlap | CTX support | CTX cells valid on MOLA grid | Paired observed MOLA cells | Paired coverage of observed MOLA cells |
+|---|---:|---:|---:|---:|---:|
+| `B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W` | 57.84% | ~20.03 m posting | 398 / 1,122 (35.47%) | 255 | 44.97% |
+| `G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W` | 97.34% | ~20.03 m posting | 843 / 1,122 (75.13%) | 431 | 76.01% |
+
+The MOLA AOI itself has sparse observed-cell coverage. Pairing further reduces usable support, so the two products do not provide a dense 20 m verification of the region; the comparison is aggregated to the coarser MOLA 64 ppd grid.
+
+## Provider QA findings
+
+| Product | Provider mean CTX–MOLA difference | Provider median | Provider standard deviation | ANALOG-X screen |
+|---|---:|---:|---:|---|
+| B22… | +122.521 m | +123.427 m | 9.465 m | Large difference; review required |
+| G04… | +124.617 m | +125.253 m | 12.785 m | Large difference; review required |
+
+All ten original-AOI products have large absolute mean/median differences under the qualitative USGS guidance. The two selected products also exceed the project's 50 m triage flag.
+
+**The 50 m flag is an ANALOG-X screening rule only. It is not an official USGS acceptance threshold.** It is deliberately a review flag, not an automatic deletion or a claimed product rejection. Absence of the flag is not a quality pass.
+
+The raster-level paired comparison independently reproduces the same concern at matched MOLA-grid support:
+
+| Product | Paired-cell count | DTM − MOLA bias | MAE | RMSE | Pearson r |
+|---|---:|---:|---:|---:|---:|
+| B22… | 255 | +122.377 m | 122.377 m | 122.889 m | 0.9953 |
+| G04… | 431 | +126.257 m | 126.257 m | 127.307 m | 0.9892 |
+
+High correlation here means the broad spatial patterns co-vary. It does **not** resolve the large absolute vertical offset and must not be presented as a vertical-quality pass.
+
+The two products differ from each other by only 1.889 m mean, 6.915 m MAE and 9.296 m RMSE on 255 common observed MOLA cells. However, both products are controlled using MOLA; their agreement is not independent validation and cannot override the provider's large CTX–MOLA QA differences.
+
+## MOLA control records are not a withheld validation set
+
+The B22 MOLA shot/control CSV contains 7,372 records, including 1,070 coordinate rows within the selected AOI. The G04 CSV contains 6,693 records, including 1,708 within the AOI. These are processing-control inputs supplied with the DTM products. ANALOG-X does not treat them as withheld checks or independent validation samples.
+
+The source intersection-error rasters were summarized over the AOI, but their values are preserved in source units and have not been converted into a calibrated vertical-accuracy interval.
+
+## Required follow-up before absolute-elevation use
+
+1. Resolve the common ~122–126 m positive offset from source documentation and independent specialist review. Do not subtract it automatically or silently shift the DTMs.
+2. Inspect the complete PDS labels and ASP alignment metadata for each selected DTM, including vertical reference, control configuration, acquisition epochs and any product-specific corrections.
+3. Check whether the offset is uniform over the AOI or spatially structured. A sample-wide mean-bias subtraction is only a diagnostic decomposition; it is not a corrected DTM.
+4. Examine source MOLA shot geometry, observation counts and control-point distributions; distinguish control shots from independent withheld checks.
+5. Obtain an independent altimetry or validated terrain reference, if available, and co-register with a documented error budget before reporting absolute-elevation performance.
+6. Until these issues are resolved, use the CTX products only as flagged exploratory morphology/context inputs; do not use their absolute heights as accepted reference values or make rover-safety claims.
+
+## Reproducibility
+
+Implementation and tests:
+- `scripts/discover_nili_patera_ctx_dtms.py`
+- `scripts/process_nili_patera_ctx_dtms.py`
+- `tests/test_nili_ctx_dtm_discovery.py`
+- `tests/test_nili_ctx_dtm_processing.py`
+- `.github/workflows/audit-nili-patera-ctx-dtm-coverage.yml`
+
+The workflow records the query inventory, retrieves each provider QA text file, reads selected DTM COG windows, compares only valid cells with positive MOLA observation counts, and preserves outputs as CI artifacts. It does not commit source raster payloads.
+
+Latest completed run: [Verify and release completed global ranking #46465256021](https://github.com/usmanmughal96/analog-x/actions/runs/46465256021). The science-test job completed successfully, including CTX discovery, processing, QA checks and artifact preservation.
+
+**Conclusion:** A useful high-resolution Mars terrain workflow now reaches the original AOI, but the first two controlled CTX products show material provider-reported absolute-difference concerns. This closes a coverage/search gap, not the vertical-quality or rover-suitability gap.
