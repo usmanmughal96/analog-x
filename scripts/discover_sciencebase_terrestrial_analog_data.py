@@ -310,8 +310,14 @@ def build_inventory(
                     }.values())
 
     complete_queries = sum(1 for result in results if not result.get("error"))
-    truncated_queries = sum(1 for result in results if result.get("truncated_by_bound") is True)
-    truncation_unknown_queries = sum(1 for result in results if result.get("truncated_by_bound") is None)
+    truncated_queries = sum(
+        1 for result in results
+        if not result.get("error") and result.get("truncated_by_bound") is True
+    )
+    truncation_unknown_queries = sum(
+        1 for result in results
+        if not result.get("error") and result.get("truncated_by_bound") is None
+    )
     return {
         "schema_version": "1.0.0",
         "project": "ANALOG-X",
