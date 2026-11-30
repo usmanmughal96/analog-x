@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-23T16:10:40+00:00",
+  "generated_at_utc": "2026-11-30T17:09:04+00:00",
   "provider": "NASA Earthdata / Common Metadata Repository (CMR)",
   "api": "https://cmr.earthdata.nasa.gov/search",
   "access": "Public collection/granule metadata search; granule data access can require Earthdata Login depending on provider and endpoint.",
@@ -1691,22 +1691,22 @@
       "query_url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=M2T1NXAER&version=5.12.4&temporal=2026-10-01T00%3A00%3A00Z%2C2026-11-01T23%3A59%3A59Z&page_size=10&sort_key=-start_date",
       "short_name": "M2T1NXAER",
       "version": "5.12.4",
-      "returned_count": 1,
+      "returned_count": 10,
       "items": [
         {
-          "id": "G4379180606-GES_DISC",
-          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4",
-          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4",
-          "time_start": "2026-10-01T00:00:00.000Z",
-          "time_end": "2026-10-01T23:59:59.000Z",
+          "id": "G4426705347-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4",
+          "time_start": "2026-11-01T00:00:00.000Z",
+          "time_end": "2026-11-01T23:59:59.000Z",
           "day_night_flag": "UNSPECIFIED",
           "cloud_cover": null,
-          "granule_size": "481.37492656707764",
+          "granule_size": "480.9769649505615",
           "links": [
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
-              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4",
-              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4"
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/11/MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4"
             },
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
@@ -1716,7 +1716,475 @@
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
               "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
-              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261001.nc4"
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261101.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426777666-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4",
+          "time_start": "2026-10-31T00:00:00.000Z",
+          "time_end": "2026-10-31T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "480.0219306945801",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261031.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426775936-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4",
+          "time_start": "2026-10-30T00:00:00.000Z",
+          "time_end": "2026-10-30T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "481.97772884368896",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261030.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426773491-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4",
+          "time_start": "2026-10-29T00:00:00.000Z",
+          "time_end": "2026-10-29T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "481.23661613464355",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261029.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426617025-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4",
+          "time_start": "2026-10-28T00:00:00.000Z",
+          "time_end": "2026-10-28T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "481.0075397491455",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261028.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426777507-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4",
+          "time_start": "2026-10-27T00:00:00.000Z",
+          "time_end": "2026-10-27T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "480.14232444763184",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261027.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426634524-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4",
+          "time_start": "2026-10-26T00:00:00.000Z",
+          "time_end": "2026-10-26T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "483.38196754455566",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261026.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426620825-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4",
+          "time_start": "2026-10-25T00:00:00.000Z",
+          "time_end": "2026-10-25T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "482.80865478515625",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261025.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426478935-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4",
+          "time_start": "2026-10-24T00:00:00.000Z",
+          "time_end": "2026-10-24T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "480.2185277938843",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261024.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426484235-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4",
+          "time_start": "2026-10-23T00:00:00.000Z",
+          "time_end": "2026-10-23T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "474.863263130188",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261023.nc4"
             },
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
@@ -1756,22 +2224,22 @@
       "query_url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=M2T1NXAER&version=5.12.4&temporal=2026-10-01T00%3A00%3A00Z%2C2026-11-01T23%3A59%3A59Z&page_size=10&sort_key=-start_date",
       "short_name": "M2T1NXAER",
       "version": "5.12.4",
-      "returned_count": 1,
+      "returned_count": 10,
       "items": [
         {
-          "id": "G4379180606-GES_DISC",
-          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4",
-          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4",
-          "time_start": "2026-10-01T00:00:00.000Z",
-          "time_end": "2026-10-01T23:59:59.000Z",
+          "id": "G4426705347-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4",
+          "time_start": "2026-11-01T00:00:00.000Z",
+          "time_end": "2026-11-01T23:59:59.000Z",
           "day_night_flag": "UNSPECIFIED",
           "cloud_cover": null,
-          "granule_size": "481.37492656707764",
+          "granule_size": "480.9769649505615",
           "links": [
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
-              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4",
-              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261001.nc4"
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/11/MERRA2_400.tavg1_2d_aer_Nx.20261101.nc4"
             },
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
@@ -1781,7 +2249,475 @@
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
               "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
-              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261001.nc4"
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261101.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426777666-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4",
+          "time_start": "2026-10-31T00:00:00.000Z",
+          "time_end": "2026-10-31T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "480.0219306945801",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261031.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261031.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426775936-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4",
+          "time_start": "2026-10-30T00:00:00.000Z",
+          "time_end": "2026-10-30T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "481.97772884368896",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261030.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261030.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426773491-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4",
+          "time_start": "2026-10-29T00:00:00.000Z",
+          "time_end": "2026-10-29T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "481.23661613464355",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261029.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261029.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426617025-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4",
+          "time_start": "2026-10-28T00:00:00.000Z",
+          "time_end": "2026-10-28T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "481.0075397491455",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261028.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261028.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426777507-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4",
+          "time_start": "2026-10-27T00:00:00.000Z",
+          "time_end": "2026-10-27T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "480.14232444763184",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261027.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261027.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426634524-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4",
+          "time_start": "2026-10-26T00:00:00.000Z",
+          "time_end": "2026-10-26T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "483.38196754455566",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261026.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261026.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426620825-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4",
+          "time_start": "2026-10-25T00:00:00.000Z",
+          "time_end": "2026-10-25T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "482.80865478515625",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261025.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261025.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426478935-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4",
+          "time_start": "2026-10-24T00:00:00.000Z",
+          "time_end": "2026-10-24T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "480.2185277938843",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261024.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261024.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-m2t1nxaer-5.12.4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": null,
+              "href": "https://search.earthdata.nasa.gov/search/granules?p=C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": null,
+              "href": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1276812830-GES_DISC"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": null,
+              "href": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/"
+            }
+          ]
+        },
+        {
+          "id": "G4426484235-GES_DISC",
+          "producer_granule_id": "MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4",
+          "title": "M2T1NXAER.5.12.4:MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4",
+          "time_start": "2026-10-23T00:00:00.000Z",
+          "time_end": "2026-10-23T23:59:59.000Z",
+          "day_night_flag": "UNSPECIFIED",
+          "cloud_cover": null,
+          "granule_size": "474.863263130188",
+          "links": [
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/data#",
+              "title": "Download MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/data/MERRA2/M2T1NXAER.5.12.4/2026/10/MERRA2_400.tavg1_2d_aer_Nx.20261023.nc4"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
+              "title": "api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)",
+              "href": "https://data.gesdisc.earthdata.nasa.gov/s3credentials"
+            },
+            {
+              "rel": "http://esipfed.org/ns/fedsearch/1.1/service#",
+              "title": "OPeNDAP request URL (GET DATA : OPENDAP DATA)",
+              "href": "https://opendap.earthdata.nasa.gov/collections/C1276812830-GES_DISC/granules/M2T1NXAER.5.12.4%3AMERRA2_400.tavg1_2d_aer_Nx.20261023.nc4"
             },
             {
               "rel": "http://esipfed.org/ns/fedsearch/1.1/metadata#",
