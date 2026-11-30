@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "generated_at_utc": "2026-11-30T00:00:00Z",
+  "purpose": "A source-backed inventory of externally documented terrestrial analog research contexts to support reviewer benchmark design. These records are not labels for ANALOG-X global candidates.",
+  "governance": {
+    "benchmark_label_policy": "Always null until a qualified reviewer independently adjudicates a specific target, task, geospatial footprint and criterion.",
+    "no_synthetic_labels": true,
+    "external_reference_context_is_not_candidate_ground_truth": true,
+    "spatial_footprints_verified": false,
+    "note": "The sources establish published analog research or astronaut field-training use at named sites, but the exact footprints have not yet been reconciled with the ANALOG-X 5.55 km global candidate-window grid. No coordinate is inferred from a site name."
+  },
+  "cases": [
+    {
+      "case_id": "NASA-MARS-ATACAMA-001",
+      "target": "mars",
+      "site_name": "Atacama Desert, Chile",
+      "task": "Dry, high-salinity surface sediment context; testing life-detection instruments, drills, rover/drill autonomy and sample transfer workflows.",
+      "evidence_summary": "NASA Astrobiology describes Atacama research on low-biomass dry sediments and integrated rover/drill prototypes for Mars-relevant instrument and operations testing.",
+      "sources": [
+        {
+          "publisher": "NASA Astrobiology",
+          "title": "Astrobiology Field Sites — Atacama Desert",
+          "url": "https://astrobiology.nasa.gov/research-locations/"
+        },
+        {
+          "publisher": "NASA Science",
+          "title": "10 Things to Know About Planetary Analogs",
+          "url": "https://science.nasa.gov/solar-system/planetary-analogs/10-things-to-know-about-planetary-analogs/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The desert is heterogeneous; a site name cannot define the sample footprint.",
+        "Microbiology and drilling task transfer does not establish terrain-score validity.",
+        "No ANALOG-X candidate ID has been matched to the published field footprints."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-SVALBARD-002",
+      "target": "mars",
+      "site_name": "Svalbard / Bockfjord Volcanic Complex, Norway",
+      "task": "Permafrost, volcanic-hydrothermal context, carbonate geochemistry and Mars-relevant organic-detection protocol/instrument testing.",
+      "evidence_summary": "NASA Astrobiology documents AMASE field activity in Svalbard to test protocols and instruments for Mars-related organic chemistry and life detection; the page describes volcanoes, hot springs and permafrost.",
+      "sources": [
+        {
+          "publisher": "NASA Astrobiology",
+          "title": "Astrobiology Field Sites — Svalbard",
+          "url": "https://astrobiology.nasa.gov/research-locations/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The Svalbard archipelago contains multiple distinct environments.",
+        "Specific AMASE station coordinates and campaign polygons have not been recovered in this registry.",
+        "Not a general Mars-equivalence label."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-UNIVERSITY-VALLEY-003",
+      "target": "mars",
+      "site_name": "University Valley, McMurdo Dry Valleys, Antarctica",
+      "task": "Ice-cemented ground, subsurface sampling and drilling-system tests.",
+      "evidence_summary": "NASA Astrobiology identifies ice-cemented ground at University Valley as relevant to some Martian environments and documents use of the site to test subsurface sampling drills.",
+      "sources": [
+        {
+          "publisher": "NASA Astrobiology",
+          "title": "Astrobiology Field Sites — University Valley",
+          "url": "https://astrobiology.nasa.gov/research-locations/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The analog is specific to ice-cemented ground and drilling; it is not a blanket Mars analog.",
+        "Exact drill-test footprint not mapped to ANALOG-X candidate windows.",
+        "Ground-ice conditions must not be inferred from coarse GLO-90 terrain."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-MCMURDO-004",
+      "target": "mars",
+      "site_name": "McMurdo Dry Valleys, Antarctica",
+      "task": "Cold-arid surface environment, low-water-availability context, life-detection instrument testing and preservation of biosignatures.",
+      "evidence_summary": "NASA Astrobiology describes the Dry Valleys as a long-used Mars analog and notes historical testing of life-detection instruments and research on cryptoendolithic microbial communities.",
+      "sources": [
+        {
+          "publisher": "NASA Astrobiology",
+          "title": "Astrobiology Field Sites — McMurdo Dry Valleys",
+          "url": "https://astrobiology.nasa.gov/research-locations/"
+        },
+        {
+          "publisher": "USGS",
+          "title": "Terrestrial Analogs: Using Earth to Study Space",
+          "url": "https://www.usgs.gov/science/science-explorer/planetary-science/terrestrial-analogs"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "Dry Valleys cover multiple landforms and microclimates.",
+        "Biological analog utility is not equivalent to terrain morphology equivalence.",
+        "Specific site polygons and instrument campaign footprints remain to be sourced."
+      ]
+    },
+    {
+      "case_id": "NASA-MARS-KILAUEA-005",
+      "target": "mars",
+      "site_name": "Kīlauea Crater and lava-cave environments, Hawaiʻi, USA",
+      "task": "Volcanic lava-flow and lava-tube process analogs; subsurface shelter and instrument-access concepts.",
+      "evidence_summary": "NASA Astrobiology describes Hawaiian-style lava flows and lava tubes as relevant to possible ancient Martian volcanic and subsurface environments.",
+      "sources": [
+        {
+          "publisher": "NASA Astrobiology",
+          "title": "Astrobiology Field Sites — Kilauea Crater",
+          "url": "https://astrobiology.nasa.gov/research-locations/"
+        },
+        {
+          "publisher": "NASA Science",
+          "title": "Planetary Analog Explorer",
+          "url": "https://science.nasa.gov/solar-system/analog-explorer/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The Kīlauea analog statement concerns volcanic and lava-cave processes, not generic terrain resemblance.",
+        "Specific field plots and lava-tube survey extents are not mapped here."
+      ]
+    },
+    {
+      "case_id": "NASA-MOON-ICELAND-006",
+      "target": "moon",
+      "site_name": "Northern Iceland volcanic terrain",
+      "task": "Crew geology field training, basalt/breccia interpretation, navigation, tool use and field traverse practice in volcanic terrain.",
+      "evidence_summary": "NASA documents Artemis II crew geology training in Iceland and describes its basaltic volcanic terrain as useful for lunar field-geology preparation.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "NASA’s Artemis II Crew Uses Iceland Terrain for Lunar Training",
+          "url": "https://science.nasa.gov/missions/artemis/nasas-artemis-ii-crew-uses-iceland-terrain-for-lunar-training/"
+        },
+        {
+          "publisher": "Canadian Space Agency",
+          "title": "Training in geology",
+          "url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/space-mission-simulations/training-in-geology.asp"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "This is a crew geology training analog, not a claim of lunar gravity, radiation, vacuum, thermal or illumination equivalence.",
+        "Training routes and observation stations must be spatially identified before matching windows."
+      ]
+    },
+    {
+      "case_id": "NASA-MOON-HAWAII-007",
+      "target": "moon",
+      "site_name": "Kapoho and other Hawaiian volcanic training sites, Hawaiʻi, USA",
+      "task": "Apollo-style lunar surface geology traverse, sampling-tool practice and observation of volcanic landforms.",
+      "evidence_summary": "NASA's Apollo XIV geology-training record documents EVA geology simulation in Hawaii and describes the terrain features as similar to those found on the lunar surface.",
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "title": "Apollo 14 Geology Training in Hawaii",
+          "url": "https://science.nasa.gov/resource/apollo-xiv-geology-training-hawaii/"
+        },
+        {
+          "publisher": "NASA",
+          "title": "Analog Missions",
+          "url": "https://www.nasa.gov/analog-missions/"
+        }
+      ],
+      "benchmark_label": null,
+      "review_status": "awaiting_independent_adjudication",
+      "geospatial_footprint_status": "not_verified",
+      "limitations": [
+        "The source references multiple Hawaiian sites; exact Kapoho training route geometry has not been obtained.",
+        "A training analog does not provide lunar surface-material or environmental equivalence."
+      ]
+    }
+  ],
+  "negative_controls": [],
+  "negative_control_policy": {
+    "status": "awaiting_preregistered_controls",
+    "rule": "Do not call a site a hard negative merely because it is not listed by NASA or USGS. Negative controls must be task-specific, plausible lookalikes with independent evidence showing the named criterion fails.",
+    "required_fields": [
+      "target",
+      "task",
+      "site_name",
+      "geospatial_footprint",
+      "failure_criterion",
+      "independent_sources",
+      "reviewer_provenance"
+    ],
+    "suggested_control_design": "For each task, select candidate lookalikes matched on broad visual setting but with a documented failure of the relevant physical process or material criterion. Freeze control selection before inspecting ANALOG-X scores."
+  }
+}
