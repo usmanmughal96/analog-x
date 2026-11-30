@@ -31,7 +31,7 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
             "products": [{
                 "product_id": "CTX-A",
                 "catalogue_bbox_overlap_fraction_of_original_aoi": 0.73,
-                "remote_cog_access": {"source_pixel_size": [20.03, 20.03]},
+                "remote_cog_access": {"source_pixel_size": [20.03, 20.03], "source_crs": "IAU_2015:49910", "source_tags": {"GEOID": "mola", "AREA_OR_POINT": "Area", "OTHER": "discard"}},
                 "project_quality_screen": {
                     "status": "large_difference_review_required",
                     "absolute_mean_difference_m": 122.5,
@@ -119,6 +119,8 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
         self.assertEqual(product["qa_metrics"]["mean_difference_m"], 122.5)
         self.assertEqual(product["qa_metrics"]["median_difference_m"], 123.4)
         self.assertEqual(product["catalogue_bbox_overlap_fraction"], 0.73)
+        self.assertEqual(product["source_crs"], "IAU_2015:49910")
+        self.assertEqual(product["source_vertical_tags"], {"GEOID": "mola", "AREA_OR_POINT": "Area"})
         self.assertEqual(
             product["original_mola_aoi_comparison"]["paired_elevation_comparison_m"]["rmse_m"],
             122.8888,
