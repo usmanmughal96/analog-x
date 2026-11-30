@@ -391,6 +391,21 @@ def documented_analog_reference_report(registry: dict[str, Any] | None) -> dict[
     if not isinstance(cases, list) or not isinstance(negatives, list):
         raise ValueError("Known-analog registry requires cases and negative_controls arrays")
 
+    external_datasets = registry.get("external_spatial_reference_datasets", [])
+    if not isinstance(external_datasets, list):
+        raise ValueError("external_spatial_reference_datasets must be an array")
+    for index, dataset in enumerate(external_datasets):
+        if (not isinstance(dataset, dict)
+                or not isinstance(dataset.get("title"), str)
+                or not dataset["title"].strip()
+                or not isinstance(dataset.get("doi"), str)
+                or not dataset["doi"].strip()
+                or not isinstance(dataset.get("url"), str)
+                or not dataset["url"].startswith("https://")):
+            raise ValueError(
+                f"external spatial reference dataset[{index}] requires title, DOI and HTTPS URL"
+            )
+
     seen: set[str] = set()
     target_counts = {"moon": 0, "mars": 0}
     awaiting_review = 0
@@ -430,6 +445,33 @@ def documented_analog_reference_report(registry: dict[str, Any] | None) -> dict[
             awaiting_footprint += 1
         target_counts[case["target"]] += 1
 
+    negative_ids: set[str] = set()
+    for index, control in enumerate(negatives):
+        prefix = f"negative control[{index}]"
+        if not isinstance(control, dict):
+            raise ValueError(f"{prefix} must be an object")
+        case_id = control.get("case_id")
+        if not isinstance(case_id, str) or not case_id or case_id in seen or case_id in negative_ids:
+            raise ValueError(f"{prefix} requires a unique non-empty case_id")
+        negative_ids.add(case_id)
+        if control.get("target") not in target_counts:
+            raise ValueError(f"{prefix} target must be moon or mars")
+        for key in ("site_name", "task", "failure_criterion", "geospatial_footprint_ref"):
+            if not isinstance(control.get(key), str) or not control[key].strip():
+                raise ValueError(f"{prefix} requires {key}")
+        sources = control.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError(f"{prefix} requires independent sources")
+        for source in sources:
+            if (not isinstance(source, dict)
+                    or not isinstance(source.get("url"), str)
+                    or not source["url"].startswith("https://")
+                    or not isinstance(source.get("publisher"), str)
+                    or not source["publisher"].strip()):
+                raise ValueError(f"{prefix} source requires publisher and HTTPS URL")
+        if control.get("benchmark_label") is not None:
+            raise ValueError(f"{prefix} benchmark_label must remain null until independent adjudication")
+
     return {
         "status": "reference_context_registry_prepared" if cases else "awaiting_reference_cases",
         "case_count": len(cases),
@@ -438,6 +480,7 @@ def documented_analog_reference_report(registry: dict[str, Any] | None) -> dict[
         "awaiting_verified_geospatial_footprint": awaiting_footprint,
         "independently_adjudicated_reference_cases": adjudicated,
         "negative_control_count": len(negatives),
+        "external_spatial_reference_dataset_count": len(external_datasets),
         "auc_eligible_labels": 0,
         "interpretation": (
             "These are externally documented planetary-analog research contexts for reviewer "
