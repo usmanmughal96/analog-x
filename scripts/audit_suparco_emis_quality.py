@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import math
+import statistics
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from datetime import date
@@ -134,6 +135,7 @@ def audit_csv_text(
 
     city_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
     date_counter: Counter[str] = Counter()
+    city_month_record_counts: Counter[tuple[str, tuple[int, int]]] = Counter()
     feature_ids: list[str] = []
     invalid_date_rows = []
     invalid_coordinate_rows = []
@@ -159,6 +161,7 @@ def audit_csv_text(
             reading = parse_reading_date(raw_date)
             all_dates_by_city[city].append(reading)
             per_city_months[city].add(month_key(reading))
+            city_month_record_counts[(city, month_key(reading))] += 1
             date_counter[raw_date] += 1
             day_of_month_counts[reading.day] += 1
         except Exception:
@@ -231,7 +234,7 @@ def audit_csv_text(
             "missing_or_non_numeric_count": len(rows) - len(values),
             "missing_pct": round((len(rows) - len(values)) / max(len(rows), 1) * 100, 3),
             "minimum": round(min(values), 8) if values else None,
-            "median": round(sorted(values)[len(values) // 2], 8) if values else None,
+            "median": round(float(statistics.median(values)), 8) if values else None,
             "maximum": round(max(values), 8) if values else None,
             "negative_value_count": negative_counts[column],
             "negative_values_are_review_flags_not_automatic_rejections": True,
@@ -279,6 +282,7 @@ def audit_csv_text(
         },
         "record_integrity": {
             "duplicate_feature_id_count": duplicate_feature_ids,
+            "duplicate_city_month_record_count": sum(max(count - 1, 0) for count in city_month_record_counts.values()),
             "invalid_date_row_count": len(invalid_date_rows),
             "invalid_coordinate_row_count": len(invalid_coordinate_rows),
             "unique_city_label_count": len(city_rows),
