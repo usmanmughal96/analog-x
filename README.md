@@ -50,7 +50,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | [ATFA reviewer guide](docs/ATFA_EXTERNAL_REVIEW_GUIDE.md) | Review scope, independence rules, decision categories and return instructions |
 | [ATFA return schema](docs/ATFA_REVIEW_RETURN_SCHEMA.json) | Structured response format; validate private returns with `scripts/validate_atfa_review_return.py` |
 | [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
-| [Feature-weight robustness and analog benchmark](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) | Core-score perturbation diagnostic and source-backed external reference-case register |
+| [Feature-weight robustness and analog benchmark](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) | Core-score perturbation diagnostic and 13 NASA-documented research/training contexts plus the four-point USGS locator inventory; no labels are inferred |
 | [Mars CTX DTM quality review](docs/MARS_CTX_DTM_QUALITY_REVIEW.md) | Ten controlled DTM footprints intersect the original Nili Patera MOLA AOI; two remote COG windows processed, both flagged for large provider QA offsets |
 | [USGS analog point snapshot](data/validation/usgs_terrestrial_analog_sites.geojson) | Four source points with WGS84 geometry; see metadata sidecar for provenance and coordinate QA |
 | [USGS point metadata and QA](data/validation/usgs_terrestrial_analog_sites_metadata.json) | Source fields, completeness, SHA-256 and geometry-vs-attribute coordinate checks |
