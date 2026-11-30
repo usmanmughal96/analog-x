@@ -18,6 +18,7 @@ on:
       - "tests/test_quantitative_rank_sensitivity.py"
       - "scripts/fetch_usgs_analog_reference.py"
       - "tests/test_usgs_analog_reference.py"
+      - "tests/test_usgs_point_proximity.py"
       - "data/validation/known_analog_reference_cases.json"
   pull_request:
     paths:
@@ -67,6 +68,7 @@ jobs:
           python -m unittest tests.test_quantitative_rank_sensitivity
           python -m py_compile scripts/fetch_usgs_analog_reference.py
           python -m unittest tests.test_usgs_analog_reference
+          python -m unittest tests.test_usgs_point_proximity
 
       - name: Run feature-weight sensitivity on the committed global candidate releases
         run: |
@@ -100,6 +102,23 @@ jobs:
                   f"stable top-{result['top_k']} candidates = "
                   f"{len(result['summary']['published_top_k_candidates_retained_in_every_scenario'])}"
               )
+          proximity = report.get("usgs_analog_point_proximity", {})
+          if proximity.get("status") != "nearest_candidate_centres_computed":
+              raise SystemExit("USGS point-to-shortlist proximity diagnostic did not run")
+          if proximity.get("auc_eligible_labels") != 0:
+              raise SystemExit("USGS point proximity must not create benchmark labels")
+          for target in ("moon", "mars"):
+              print(f"{target} USGS nearest-centre context:")
+              for point in proximity[target]["points"]:
+                  geom = point["nearest_shortlisted_candidate_from_feature_geometry"]
+                  attr = point["nearest_shortlisted_candidate_from_source_attributes"]
+                  print(
+                      f"  {point.get('site_name')}: "
+                      f"geometry={geom['candidate_id']} at {geom['centre_distance_km']} km; "
+                      f"attributes={attr['candidate_id'] if attr else None} at "
+                      f"{attr['centre_distance_km'] if attr else None} km; "
+                      f"coordinate_review_required={point['coordinate_review_required']}"
+                  )
           registry = report.get("documented_analog_reference_registry", {})
           if registry.get("auc_eligible_labels") != 0:
               raise SystemExit("Reference-context registry must not create AUC-eligible labels")
