@@ -202,6 +202,136 @@ def summarize_item(item: dict[str, Any], query_term: str) -> dict[str, Any]:
     }
 
 
+ITEM_URL = "https://www.sciencebase.gov/catalog/item"
+MAX_DETAIL_ITEMS = 30
+PRIORITY_TERMS = (
+    "paad",
+    "planetary aeolian analog",
+    "terrestrial analog",
+    "mars analog",
+    "aeolian",
+    "dune field",
+    "mcmurdo",
+    "university valley",
+    "amase",
+    "atacama",
+    "perchlorate",
+    "rover hazard",
+)
+
+
+def fetch_item_detail(
+    session: requests.Session,
+    item_id: str,
+) -> dict[str, Any]:
+    """Fetch a single ScienceBase catalog item, including instance/file metadata."""
+    if not isinstance(item_id, str) or not item_id.strip():
+        raise ValueError("ScienceBase item ID must be a non-empty string")
+    response = session.get(
+        f"{ITEM_URL}/{item_id}",
+        params={"format": "json", "loadInstances": "true"},
+        timeout=(15, 60),
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict):
+        raise ValueError(f"ScienceBase item detail {item_id} was not a JSON object")
+    nested = payload.get("item")
+    if isinstance(nested, dict):
+        payload = nested
+    returned_id = payload.get("id") or payload.get("itemId")
+    if returned_id and str(returned_id) != item_id:
+        raise ValueError(
+            f"ScienceBase item detail ID mismatch: requested {item_id}, received {returned_id}"
+        )
+    return payload
+
+
+def _detail_priority(item: dict[str, Any]) -> tuple[int, str]:
+    text = " ".join([
+        str(item.get("title") or ""),
+        str(item.get("summary") or ""),
+        " ".join(item.get("query_terms") or []),
+    ]).lower()
+    for index, term in enumerate(PRIORITY_TERMS):
+        if term in text:
+            return index, str(item.get("item_id") or "")
+    return len(PRIORITY_TERMS), str(item.get("item_id") or "")
+
+
+def enrich_inventory_items(
+    session: requests.Session,
+    inventory: dict[str, Any],
+    *,
+    max_detail_items: int = MAX_DETAIL_ITEMS,
+) -> dict[str, Any]:
+    """Fetch a bounded set of high-priority item details without downloading file payloads."""
+    if isinstance(max_detail_items, bool) or not isinstance(max_detail_items, int) or not 0 <= max_detail_items <= 100:
+        raise ValueError("max_detail_items must be an integer between 0 and 100")
+
+    all_items = inventory.get("items", [])
+    prioritized = sorted(all_items, key=_detail_priority)[:max_detail_items]
+    detail_errors = []
+    retrieved = 0
+    for item in prioritized:
+        item_id = item["item_id"]
+        query_terms = item.get("query_terms") or ["item-detail"]
+        try:
+            detail_payload = fetch_item_detail(session, item_id)
+            detailed = summarize_item(detail_payload, query_terms[0])
+            detailed["query_terms"] = list(dict.fromkeys(query_terms))
+            # Preserve search-result content if the detail endpoint omits a field.
+            for key in (
+                "title", "summary", "item_url", "parent_id", "system_types",
+                "browse_categories", "browse_types", "tags", "dates", "spatial",
+                "extents", "rights", "citation", "contacts"
+            ):
+                if detailed.get(key) in (None, "", [], {}) and item.get(key) not in (None, "", [], {}):
+                    detailed[key] = item[key]
+            detailed["item_detail_status"] = "retrieved"
+            detailed["item_detail_url"] = f"{ITEM_URL}/{item_id}"
+            detailed["item_detail_error"] = None
+            detailed["source_dataset_downloaded"] = False
+            detailed["field_footprint_verified"] = False
+            detailed["benchmark_label"] = None
+            all_items[all_items.index(item)] = detailed
+            retrieved += 1
+        except Exception as exc:
+            item["item_detail_status"] = "failed"
+            item["item_detail_url"] = f"{ITEM_URL}/{item_id}"
+            item["item_detail_error"] = f"{type(exc).__name__}: {exc}"
+            detail_errors.append({"item_id": item_id, "title": item.get("title"), "error": item["item_detail_error"]})
+
+    file_count = sum(1 for item in all_items if item.get("file_count", 0) > 0)
+    spatial_count = sum(1 for item in all_items if item.get("spatial") or item.get("extents"))
+    service_count = sum(
+        1 for item in all_items
+        if any(_is_service_link(link) for link in item.get("distribution_links", []) + item.get("web_links", []))
+    )
+    inventory["item_detail_discovery"] = {
+        "status": "completed_with_errors" if detail_errors else "completed",
+        "max_detail_items": max_detail_items,
+        "items_selected_for_detail": len(prioritized),
+        "items_with_detail_retrieved": retrieved,
+        "detail_errors": detail_errors,
+        "detail_fetch_is_metadata_only": True,
+        "source_file_payloads_downloaded": 0,
+    }
+    summary = inventory.setdefault("summary", {})
+    summary.update({
+        "items_with_files": file_count,
+        "items_with_spatial_metadata": spatial_count,
+        "items_with_distribution_services": service_count,
+        "items_with_detail_retrieved": retrieved,
+        "item_detail_errors": len(detail_errors),
+        "downloaded_source_datasets": 0,
+        "verified_field_study_footprints": 0,
+        "benchmark_labels_created": 0,
+        "items_missing_verified_footprints": len(all_items),
+    })
+    return inventory
+
+
 def query_sciencebase(
     session: requests.Session,
     query_term: str,
@@ -392,6 +522,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--page-size", type=int, default=PAGE_SIZE)
     parser.add_argument("--max-pages", type=int, default=MAX_PAGES_PER_QUERY)
+
+    parser.add_argument("--max-detail-items", type=int, default=MAX_DETAIL_ITEMS)
     args = parser.parse_args()
 
     session = make_session()
@@ -407,12 +539,16 @@ def main() -> None:
                 ))
             except Exception as exc:
                 results.append({"query": query_term, "error": f"{type(exc).__name__}: {exc}", "items": []})
+        inventory = build_inventory(results)
+        inventory = enrich_inventory_items(
+            session, inventory, max_detail_items=args.max_detail_items
+        )
     finally:
         session.close()
 
-    inventory = build_inventory(results)
     inventory["search_policy"]["page_size"] = args.page_size
     inventory["search_policy"]["max_pages_per_query"] = args.max_pages
+    inventory["search_policy"]["max_detail_items"] = args.max_detail_items
     if inventory["search_policy"]["queries_completed"] == 0:
         raise SystemExit("All ScienceBase queries failed; no inventory was written.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -428,6 +564,8 @@ def main() -> None:
         "items_with_files": inventory["summary"]["items_with_files"],
         "items_with_spatial_metadata": inventory["summary"]["items_with_spatial_metadata"],
         "items_with_distribution_services": inventory["summary"]["items_with_distribution_services"],
+        "items_with_detail_retrieved": inventory["summary"].get("items_with_detail_retrieved", 0),
+        "item_detail_errors": inventory["summary"].get("item_detail_errors", 0),
         "source_files_downloaded": 0,
         "benchmark_labels_created": 0,
     }, indent=2))
