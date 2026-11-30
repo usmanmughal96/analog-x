@@ -142,6 +142,11 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
         bad = dict(self.report, products=[dict(self.report["products"][0], project_quality_screen=None)])
         with self.assertRaisesRegex(ValueError, "missing project QA triage"):
             build_summary(bad)
+        product = dict(self.report["products"][0])
+        product.pop("catalogue_bbox_overlap_fraction_of_original_aoi")
+        bad = dict(self.report, products=[product])
+        with self.assertRaisesRegex(ValueError, "missing valid original-AOI catalogue overlap"):
+            build_summary(bad)
 
 
 if __name__ == "__main__":
