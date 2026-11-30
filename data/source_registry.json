@@ -903,6 +903,35 @@
         "No source data files are downloaded by this workflow; licences, CRS, methods, spatial support and provenance require item-level review.",
         "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
       ]
+    },
+    {
+      "id": "usgs_paad_planetary_aeolian_analog_database",
+      "name": "PAAD: The Planetary Aeolian Analog Database",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "state": "metadata_only",
+      "data_type": "Peer-reviewed global dune-field analog database; 45 records described by USGS with bedform, climate class, sand source/composition, coordinates, average elevation and approximate areal coverage",
+      "resolution": "Point/location and approximate areal-coverage metadata; actual file geometry/schema/payload not yet inspected",
+      "coverage": "45 terrestrial aeolian analog sites worldwide (USGS release description, version 1; exact site inventory not yet ingested)",
+      "artifacts": [
+        "data/validation/paad_reference_inventory.json"
+      ],
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
+      "license": "CC0 1.0 Universal per USGS landing page",
+      "publication_date": "2023-08-10",
+      "authors": [
+        "Amber L. Gullikson",
+        "Timothy N. Titus",
+        "Marc A. Hunter"
+      ],
+      "limitations": [
+        "USGS landing-page metadata describes 45 dune-field analog sites, but ANALOG-X has not yet retrieved or parsed the released dataset file.",
+        "The actual per-site geometry, site names, coordinate reference, attribute completeness, source citations and asset checksum remain unverified.",
+        "PAAD is specifically an aeolian/dune-field analog inventory; it is not a general Moon/Mars analog classifier or a field dataset for Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar by default.",
+        "No candidate-window matches, benchmark labels, physical observations, AUC or independent validation are inferred from the release description."
+      ],
+      "retrieved_at_utc": "2026-11-30T00:00:00Z",
+      "retrieval_status": "landing_page_metadata_verified_asset_pending"
     }
   ]
 }
