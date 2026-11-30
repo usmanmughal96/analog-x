@@ -77,6 +77,11 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
                 "catalogue_bbox_overlap_fraction_of_original_aoi"
             ),
             "source_posting_m": product.get("remote_cog_access", {}).get("source_pixel_size", [None])[0],
+            "source_crs": product.get("remote_cog_access", {}).get("source_crs"),
+            "source_vertical_tags": {
+                key: value for key, value in product.get("remote_cog_access", {}).get("source_tags", {}).items()
+                if key in {"GEOID", "AREA_OR_POINT"}
+            },
             "project_quality_screen": screen,
             "qa_metrics": {
                 "mean_difference_m": numeric_qa.get("mean_difference_m"),
