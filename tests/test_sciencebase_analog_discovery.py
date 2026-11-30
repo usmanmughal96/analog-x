@@ -5,6 +5,8 @@ from scripts.discover_sciencebase_terrestrial_analog_data import (
     extract_items,
     query_sciencebase,
     summarize_item,
+    _strings,
+    _is_service_link,
 )
 
 
@@ -120,6 +122,22 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
                     query_sciencebase(session, "test", max_pages=pages)
         self.assertEqual(session.calls, [])
 
+    def test_unknown_page_total_is_not_reported_as_complete(self):
+        full_page = {"items": [self.sample_item(f"unknown-{i}") for i in range(20)]}
+        session = FakeSession([full_page])
+        result = query_sciencebase(session, "Unknown total", page_size=20, max_pages=1)
+        self.assertIsNone(result["truncated_by_bound"])
+        self.assertEqual(result["truncation_status"], "unknown_total_or_bound_reached")
+
+    def test_structured_facets_and_ogc_service_links_are_normalized(self):
+        self.assertEqual(
+            _strings([{"name": "Mars"}, {"label": "Field Study"}, "Atacama", None]),
+            ["Mars", "Field Study", "Atacama"],
+        )
+        self.assertTrue(_is_service_link({"type": "WFS"}))
+        self.assertTrue(_is_service_link({"typeLabel": "OGC Web Map Service", "uri": "https://example.org"}))
+        self.assertFalse(_is_service_link({"type": "download", "typeLabel": "CSV file"}))
+
     def test_inventory_merges_items_from_queries_and_keeps_zero_labels(self):
         one = summarize_item(self.sample_item("same"), "Atacama")
         two = summarize_item(self.sample_item("same"), "Mars analog")
@@ -138,13 +156,14 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(inventory["summary"]["items_with_spatial_metadata"], 1)
         self.assertEqual(inventory["summary"]["items_with_distribution_services"], 1)
         self.assertEqual(inventory["summary"]["truncated_queries"], 1)
+        self.assertEqual(inventory["summary"]["truncation_unknown_queries"], 0)
         self.assertEqual(inventory["status"], "bounded_metadata_discovery_completed_truncated")
         self.assertEqual(inventory["summary"]["downloaded_source_datasets"], 0)
         self.assertEqual(inventory["summary"]["verified_field_study_footprints"], 0)
         self.assertEqual(inventory["summary"]["benchmark_labels_created"], 0)
         merged = inventory["items"][0]
         self.assertCountEqual(merged["query_terms"], ["Atacama", "Mars analog"])
-        self.assertEqual(merged["file_count"], 2)
+        self.assertEqual(merged["file_count"], 3)
         self.assertIsNone(merged["benchmark_label"])
         self.assertEqual(inventory["search_policy"]["queries_completed"], 2)
         self.assertEqual(inventory["search_policy"]["query_errors"], 1)
