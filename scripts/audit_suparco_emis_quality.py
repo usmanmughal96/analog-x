@@ -355,9 +355,6 @@ def main() -> None:
         catalog.get("candidate_sites", []),
         source_sha256=sha256_bytes(csv_bytes),
     )
-    report["generated_at_utc"] = __import__("datetime").datetime.now(
-        __import__("datetime").timezone.utc
-    ).replace(microsecond=0).isoformat()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({
