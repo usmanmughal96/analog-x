@@ -47,7 +47,9 @@ CI workflow: [Verify and release completed global ranking](https://github.com/us
 
 `data/validation/known_analog_reference_cases.json` holds source-backed contexts documented by NASA and the USGS. Its first entries cover narrowly scoped research contexts at the Atacama Desert, Svalbard, University Valley, McMurdo Dry Valleys, Kīlauea, Iceland and Hawaiian Apollo geology-training areas.
 
-The registry also records the USGS 2020 **Known Terrestrial Analog Sites for Planetary Science** point-layer data release (DOI `10.5066/P9J72921`, CC0 1.0). The USGS catalog description says it contains sites useful for planetary-science analog research, including impact craters, dunes and volcanoes. At the time this branch was prepared, the metadata and DOI had been checked but the point-layer payload had **not** yet been downloaded, hashed, CRS-audited or intersected with the ANALOG-X candidate windows.
+The registry records the USGS 2020 **Known Terrestrial Analog Sites for Planetary Science** point-layer data release (DOI `10.5066/P9J72921`, CC0 1.0). The [official catalog record](https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee) describes a point layer of known analog research sites. We queried the linked public ArcGIS FeatureServer and retrieved all four object IDs it currently exposes. The checked snapshot contains four named volcanic points: Pisgah Lava Flow, Holuhraun Lava Flow, Oskjuvatn and Baugur. The source `AnalogBody` field is blank for all four, so the records are not assigned to Moon or Mars targets. Files and provenance are committed at `data/validation/usgs_terrestrial_analog_sites.geojson` and `data/validation/usgs_terrestrial_analog_sites_metadata.json`; the GeoJSON SHA-256 is recorded in the sidecar.
+
+A coordinate QA pass compares each point geometry with the source `Lat`/`Lon` attributes. Three pairs agree within 100 m. **Baugur differs by 3.5341 km**, so both coordinate representations are preserved and its location is flagged for source review. This discrepancy is substantial relative to a 5.55 km candidate window. No point-to-window benchmark match is made from Baugur until it is resolved. The source gives points, not field-study polygons or route footprints, and the four records are not positive/negative classifier labels.
 
 Each research-context case currently has:
 
@@ -57,6 +59,10 @@ Each research-context case currently has:
 - an unverified spatial-footprint state and explicit limitations.
 
 These cases are **not** positive examples, negative examples, ANALOG-X field observations or classifier ground truth. The registry builder enforces null labels and reports zero AUC-eligible labels. A named site cannot be geocoded to a 5.55 km candidate window by guessing a centroid.
+
+## Retrieved spatial snapshot
+
+The live source download and integrity check ran in PR CI: [run 46424260788](https://github.com/usmanmughal96/analog-x/actions/runs/46424260788). It confirmed a complete 4/4 object-ID retrieval, WGS84 geometry conversion, and the coordinate-field comparison. The downloaded GeoJSON and sidecar are preserved in the repository. This does not expand the source beyond the four features exposed by that layer, and it does not resolve the absence of target/task attributes or field-study polygons.
 
 ## Negative-control policy
 
