@@ -85,7 +85,13 @@ jobs:
                   f"top-{result['top_k']} overlap min/median/max = "
                   f"{result['summary']['top_k_overlap_min']}/"
                   f"{result['summary']['top_k_overlap_median']}/"
-                  f"{result['summary']['top_k_overlap_max']}"
+                  f"{result['summary']['top_k_overlap_max']}; "
+                  f"Spearman min/median/max = "
+                  f"{result['summary']['spearman_vs_published_core_min']}/"
+                  f"{result['summary']['spearman_vs_published_core_median']}/"
+                  f"{result['summary']['spearman_vs_published_core_max']}; "
+                  f"stable top-{result['top_k']} candidates = "
+                  f"{len(result['summary']['published_top_k_candidates_retained_in_every_scenario'])}"
               )
           registry = report.get("documented_analog_reference_registry", {})
           if registry.get("auc_eligible_labels") != 0:
