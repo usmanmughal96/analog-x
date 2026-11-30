@@ -7,12 +7,15 @@ on:
       - "tests/test_nili_ctx_dtm_discovery.py"
       - "scripts/process_nili_patera_ctx_dtms.py"
       - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/build_ctx_dtm_dashboard_summary.py"
+      - "tests/test_ctx_dtm_dashboard_summary.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
   push:
     branches: [main]
     paths:
       - "scripts/discover_nili_patera_ctx_dtms.py"
       - "scripts/process_nili_patera_ctx_dtms.py"
+      - "scripts/build_ctx_dtm_dashboard_summary.py"
       - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
   workflow_dispatch:
   schedule:
@@ -49,6 +52,8 @@ jobs:
           python -m py_compile scripts/discover_nili_patera_ctx_dtms.py scripts/process_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_discovery
           python -m unittest tests.test_nili_ctx_dtm_processing
+          python -m py_compile scripts/build_ctx_dtm_dashboard_summary.py
+          python -m unittest tests.test_ctx_dtm_dashboard_summary
 
       - name: Query original MOLA AOI and wider Nili catalogue envelope
         run: python scripts/discover_nili_patera_ctx_dtms.py
@@ -80,6 +85,8 @@ jobs:
 
       - name: Process co-located CTX DTM windows and MOLA comparison
         run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json data/mars/nili_patera_ctx_dtm_discovery.json --output data/mars/nili_patera_ctx_dtm_processed.json --max-products 2
+      - name: Build dashboard projection from processed CTX/MOLA report
+        run: python scripts/build_ctx_dtm_dashboard_summary.py
 
       - name: Verify processed CTX report
         run: |
@@ -154,7 +161,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nili-patera-ctx-dtm-processing-${{ github.run_id }}
-          path: data/mars/nili_patera_ctx_dtm_processed.json
+          path: |
+            data/mars/nili_patera_ctx_dtm_processed.json
+            data/mars/nili_patera_ctx_dtm_dashboard_summary.json
           if-no-files-found: error
           retention-days: 30
 
@@ -168,4 +177,4 @@ jobs:
 
       - name: Publish refreshed discovery report on main only
         if: github.event_name != 'pull_request'
-        run: bash scripts/commit_generated_data.sh "Refresh Nili Patera CTX DTM catalog and processing evidence" data/mars/nili_patera_ctx_dtm_discovery.json data/mars/nili_patera_ctx_dtm_processed.json
+        run: bash scripts/commit_generated_data.sh "Refresh Nili Patera CTX DTM catalog and processing evidence" data/mars/nili_patera_ctx_dtm_discovery.json data/mars/nili_patera_ctx_dtm_processed.json data/mars/nili_patera_ctx_dtm_dashboard_summary.json
