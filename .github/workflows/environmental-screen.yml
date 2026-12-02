@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install NASA POWER test dependency
+        run: python -m pip install --upgrade requests
       - name: Compile and run environmental and NASA POWER contract tests
         run: |
           python -m py_compile scripts/build_environmental_screen.py scripts/enrich_global_power.py
