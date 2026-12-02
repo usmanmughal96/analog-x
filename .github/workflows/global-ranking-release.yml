@@ -18,12 +18,20 @@ on:
       - "tests/test_quantitative_rank_sensitivity.py"
       - "scripts/fetch_usgs_analog_reference.py"
       - "tests/test_usgs_analog_reference.py"
+      - "scripts/fetch_sciencebase_priority_data.py"
+      - "tests/test_sciencebase_priority_data.py"
+      - "scripts/analyze_paad_aeolian_reference.py"
+      - "tests/test_paad_aeolian_reference.py"
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
       - "tests/test_usgs_point_proximity.py"
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
       - "scripts/fetch_sciencebase_priority_data.py"
       - "tests/test_sciencebase_priority_data.py"
       - "scripts/analyze_paad_aeolian_reference.py"
       - "tests/test_paad_aeolian_reference.py"
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
       - "tests/test_sciencebase_analog_discovery.py"
       - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
       - "tests/test_public_robustness_report.py"
@@ -116,6 +124,8 @@ jobs:
           python -m unittest tests.test_sciencebase_priority_data
           python -m py_compile scripts/analyze_paad_aeolian_reference.py
           python -m unittest tests.test_paad_aeolian_reference
+          python -m py_compile scripts/analyze_usgs_aeolian_process_data.py
+          python -m unittest tests.test_usgs_aeolian_process_data
           python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_discovery
           python -m py_compile scripts/process_nili_patera_ctx_dtms.py
@@ -188,6 +198,11 @@ jobs:
             --global-discovery data/global_discovery/global_discovery.json \
             --geojson /tmp/paad_aeolian_reference_sites.geojson \
             --report /tmp/paad_aeolian_reference_analysis.json
+      - name: Summarize USGS aeolian process measurements and sample crosswalks
+        run: |
+          python scripts/analyze_usgs_aeolian_process_data.py \\
+            --input-dir /tmp/sciencebase_priority_data \\
+            --output /tmp/usgs_aeolian_process_reference_analysis.json
 
       - name: Preserve USGS priority source CSVs and audit as CI evidence
         uses: actions/upload-artifact@v4
@@ -198,6 +213,7 @@ jobs:
             /tmp/sciencebase_priority_data_inventory.json
             /tmp/paad_aeolian_reference_sites.geojson
             /tmp/paad_aeolian_reference_analysis.json
+            /tmp/usgs_aeolian_process_reference_analysis.json
           if-no-files-found: error
           retention-days: 30
       - name: Publish CC0 USGS priority CSVs and provenance inventory on main only
@@ -208,12 +224,14 @@ jobs:
           cp /tmp/sciencebase_priority_data_inventory.json data/validation/sciencebase_priority_data_inventory.json
           cp /tmp/paad_aeolian_reference_sites.geojson data/validation/paad_aeolian_reference_sites.geojson
           cp /tmp/paad_aeolian_reference_analysis.json data/validation/paad_aeolian_reference_analysis.json
+          cp /tmp/usgs_aeolian_process_reference_analysis.json data/validation/usgs_aeolian_process_reference_analysis.json
           bash scripts/commit_generated_data.sh \
             "Publish CC0 USGS aeolian reference CSVs and source audit" \
             data/validation/sciencebase_priority_data/ \
             data/validation/sciencebase_priority_data_inventory.json \
             data/validation/paad_aeolian_reference_sites.geojson \
-            data/validation/paad_aeolian_reference_analysis.json
+            data/validation/paad_aeolian_reference_analysis.json \\
+            data/validation/usgs_aeolian_process_reference_analysis.json
 
       - name: Restore verified Site04 LOLA 5 m source cache
         uses: actions/cache@v4
