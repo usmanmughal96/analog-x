@@ -53,6 +53,15 @@ High correlation here means the broad spatial patterns co-vary. It does **not** 
 
 The two products differ from each other by only 1.889 m mean, 6.915 m MAE and 9.296 m RMSE on 255 common observed MOLA cells. However, both products are controlled using MOLA; their agreement is not independent validation and cannot override the provider's large CTX–MOLA QA differences.
 
+### Spatial-block bias diagnostic
+
+The processing pipeline now divides the original 33 × 34 MOLA AOI grid into a deterministic 3 × 3 set of row/column blocks. Within each block it summarizes CTX area-mean minus positive-count MOLA-cell differences only where the original paired mask is valid. Each block reports its row/column index, paired-cell count, local paired coverage, mean bias, median difference, MAE, RMSE and within-block standard deviation. Blocks with fewer than five paired cells are retained as explicitly withheld and receive no imputed statistics.
+
+This diagnostic is intended to determine whether the observed ~122–126 m positive difference is spatially uniform or varies across the original comparison window. A block-wise pattern may help prioritize checks of registration, product datum, control-shot distribution, local relief or epoch differences; it does not establish which factor caused the offset. The within-block standard deviation is not a measurement uncertainty, and the block bias is not a proposed correction.
+
+The new values are surfaced in `data/mars/nili_patera_ctx_dtm_dashboard_summary.json` and the Mission Readiness Mars CTX card once the refreshed CI output is published. CI verifies that the nine blocks account for every paired cell, that reported blocks meet the five-pair minimum and that sparse blocks contain no inferred metrics.
+
+
 ## MOLA control records are not a withheld validation set
 
 The B22 MOLA shot/control CSV contains 7,372 records, including 1,070 coordinate rows within the selected AOI. The G04 CSV contains 6,693 records, including 1,708 within the AOI. These are processing-control inputs supplied with the DTM products. ANALOG-X does not treat them as withheld checks or independent validation samples.
