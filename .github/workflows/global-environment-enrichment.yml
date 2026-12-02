@@ -1,6 +1,12 @@
 name: Enrich global candidates with 2023 land-cover evidence
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/enrich_global_landcover.py"
+      - "tests/test_global_landcover.py"
+      - ".github/workflows/global-environment-enrichment.yml"
   workflow_run:
     workflows: ["Build global Copernicus GLO-90 discovery and validation"]
     types: [completed]
