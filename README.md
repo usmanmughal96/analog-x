@@ -43,6 +43,14 @@ Among Moon candidates, 1,114 observed windows fail the exposed-surface land-cove
 
 This is **filter-before-ranking within the retained 1,200-candidate shortlists**, not an environmental scan of all 5.85 million windows. The ranking of survivors uses the existing core-terrain index; no new calibrated composite score or probability is claimed. Land-cover enrichment totals 1,238 / 2,400 (51.583%) overall and is strongly uneven between targets. NASA POWER values are gridded climatology, not station measurements. GLO-90 support is about 925 m; the surviving Moon terrain windows are still rugged at regional scale, so this is not rover-suitability or route-safety evidence. Thresholds are heuristic, uncalibrated and not field-validated.
 
+### Ranking sensitivity: a valid order is not a stable analog verdict
+
+The release passes its **data-integrity contract**: 1,200 unique candidates per target, sequential core ranks and a complete, failure-free GLO-90 inventory. A separate diagnostic compares the two terrain descriptor families over those same retained candidates. Their agreement is very weak: Moon Spearman ρ = **0.0291** (top-25 overlap **1/25**; top-100 overlap **11/100**); Mars ρ = **−0.0146** (top-25 overlap **1/25**; top-100 overlap **5/100**). The secondary family is calculated from the same DEM, so this is an internal metric-family disagreement—not an independent validation test.
+
+A different test perturbs one core feature weight at a time (0.5×, 2× or excluded), while retaining the other feature factors. Across the ten scenarios per target, top-25 overlap with the published core order ranges from **1–25** (Moon; median 20) and **3–25** (Mars; median 17.5). This indicates the primary top set can also move under reasonable weighting choices, even though the underlying formula is reproduced and the release order is structurally valid.
+
+**Interpretation:** keep the core-only order explicit, expose both descriptor families and the sensitivity diagnostics, and avoid a blended “consensus” score until weights are independently justified and task-specific labels exist. Neither stability test measures planetary analog accuracy, geology, field truth or mission suitability. See the [live Global Discovery diagnostics](global-discovery.html#rankEvidence) and [full quantitative report](data/validation/quantitative_validation.json).
+
 [Inspect the machine-readable screening results](data/global_discovery/environmental_screen.json) · [Read the method and limitations](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md#environmental-first-shortlist-screen).
   
 ## Explore the platform
