@@ -232,10 +232,9 @@ class EnvironmentalScreenTests(unittest.TestCase):
 
         valid_land = land_row({"bare_ground": 90, "rangeland": 10})
         power = climate(12, 12, float("nan"), 45)
-        from build_environmental_screen import apply_climate
         surface, status, _ = screen.screen_landcover("moon", row, valid_land, 1)
         self.assertIsNotNone(surface)
-        outcome = apply_climate("moon", surface, power)
+        outcome = screen.apply_climate("moon", surface, power)
         self.assertEqual(outcome, "climate_unresolved")
 
 
