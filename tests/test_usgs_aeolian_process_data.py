@@ -39,7 +39,7 @@ def build_fixture(root):
             {"Sample_no": "W1 ", "Sample_Type": "Las_Vegas_Formation_Sediments", "Sand_percent": "20", "Silt_percent": "60", "Clay_percent": "20"},
             {"Sample_no": "A1", "Sample_Type": "Alluvium_<2mm", "Sand_percent": "80", "Silt_percent": "15", "Clay_percent": "5"},
         ],
-        "particle_detail": [{"Sample_no": "W1"}],
+        "particle_detail": [{"Sample_no": "W1", "0.12-0.06_micrometers": "100"}],
         "mineral_wetland": [{"Sample_no": "W1", "Quartz_percent": "10", "Calcite_percent": "40"}],
         "mineral_alluvial": [{"Sample_no": "A1", "Size_fraction": "<2mm", "Quartz_percent": "20"}],
         "magnetic": [{"Sample_no": "W1", "MSlf_meters_cubed_per_kilogram": "1e-7"}],
