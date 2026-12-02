@@ -104,6 +104,45 @@ jobs:
                   if records.get(relative) != actual:
                       stale.append(relative)
 
+          # Hash equality alone is not enough: the provenance builder can hash
+          # a stale generated report together with a newer report builder.
+          # Require the product contract itself to match the current pipeline.
+          site_registry_path = Path("scripts/sites.json")
+          report_path = Path("data/global_discovery/environmental_screen.json")
+          if site_registry_path.is_file() and report_path.is_file():
+              site_registry = json.loads(site_registry_path.read_text(encoding="utf-8"))
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+              expected_site_ids = set(site_registry)
+              proximity = report.get("curated_site_proximity") or {}
+              reported_sites = proximity.get("sites") or {}
+              if report.get("schema_version") != "1.5.0":
+                  stale.append("environmental_screen.json is not schema 1.5.0")
+              if proximity.get("status") != "computed_proximity_only":
+                  stale.append("environmental_screen curated-site proximity is missing")
+              if set(reported_sites) != expected_site_ids:
+                  stale.append("environmental_screen does not cover all curated site IDs")
+              for site_id, site in site_registry.items():
+                  row = reported_sites.get(site_id) or {}
+                  coordinate = (row.get("site") or {}).get("reference_coordinate") or {}
+                  if coordinate.get("latitude") != site.get("latitude") or coordinate.get("longitude") != site.get("longitude"):
+                      stale.append(f"environmental_screen has stale coordinates for {site_id}")
+                  for target in ("moon", "mars"):
+                      expected = (((report.get("targets") or {}).get(target) or {}).get("counts") or {}).get("climate_eligible")
+                      actual = (((row.get("targets") or {}).get(target) or {}).get("climate_proxy_pass_candidate_count"))
+                      if actual != expected:
+                          stale.append(f"environmental_screen has stale proximity population for {site_id}/{target}")
+              expected_registry_hash = hashlib.sha256(site_registry_path.read_bytes()).hexdigest()
+              report_hash = (report.get("input_hashes") or {}).get("curated_site_registry")
+              if report_hash != expected_registry_hash:
+                  stale.append("environmental_screen was not built from the current curated site registry")
+              for target in ("moon", "mars"):
+                  target_report = (report.get("targets") or {}).get(target) or {}
+                  profile = target_report.get("climate_verified_terrain_profile") or {}
+                  if profile.get("candidate_count") != ((target_report.get("counts") or {}).get("climate_eligible")):
+                      stale.append(f"environmental_screen terrain profile is stale for {target}")
+          else:
+              stale.append("missing curated site registry or environmental-screen report")
+
           output = Path(__import__("os").environ["GITHUB_OUTPUT"])
           if stale:
               print("Enrichment products are stale or incomplete:")
@@ -112,7 +151,7 @@ jobs:
               with output.open("a", encoding="utf-8") as stream:
                   stream.write("should_run=true\n")
           else:
-              print("Current enrichment inputs, scripts and environmental-screen output match the reproducibility manifest; no duplicate rebuild is needed.")
+              print("Current enrichment inputs, scripts and schema-1.5 environmental-screen products match the reproducibility manifest and curated-site contract; no duplicate rebuild is needed.")
               with output.open("a", encoding="utf-8") as stream:
                   stream.write("should_run=false\n")
           PY
