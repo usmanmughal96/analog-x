@@ -61,11 +61,11 @@ class EnvironmentalScreenTests(unittest.TestCase):
         global_data["targets"] = {
             "moon": {"candidate_windows": [
                 candidate("forest-high-score", 99.9, 10, 10),
-                candidate("bare-ground-lower-score", 91.0, 20, 20),
+                candidate("moon-bare-ground-lower-score", 91.0, 20, 20),
             ]},
             "mars": {"candidate_windows": [
                 candidate("rangeland-high-score", 99.9, 30, 30),
-                candidate("bare-ground-lower-score", 90.0, 40, 40),
+                candidate("mars-bare-ground-lower-score", 90.0, 40, 40),
             ]},
         }
         land = {
@@ -73,9 +73,9 @@ class EnvironmentalScreenTests(unittest.TestCase):
             "source": {"year": 2023, "native_resolution_m": 10},
             "candidate_results": {
                 "forest-high-score": land_row({"trees": 98, "bare_ground": 2}),
-                "bare-ground-lower-score": land_row({"bare_ground": 90, "rangeland": 10}),
+                "moon-bare-ground-lower-score": land_row({"bare_ground": 90, "rangeland": 10}),
                 "rangeland-high-score": land_row({"rangeland": 100}),
-                "bare-ground-lower-score": land_row({"bare_ground": 60, "rangeland": 35, "water": 5}),
+                "mars-bare-ground-lower-score": land_row({"bare_ground": 60, "rangeland": 35, "water": 5}),
             },
         }
         power = {"candidate_results": [
@@ -84,8 +84,8 @@ class EnvironmentalScreenTests(unittest.TestCase):
         report = screen.build_report(global_data, land, power)
         moon = report["targets"]["moon"]["candidates"]
         mars = report["targets"]["mars"]["candidates"]
-        self.assertEqual([row["id"] for row in moon], ["bare-ground-lower-score"])
-        self.assertEqual([row["id"] for row in mars], ["bare-ground-lower-score"])
+        self.assertEqual([row["id"] for row in moon], ["moon-bare-ground-lower-score"])
+        self.assertEqual([row["id"] for row in mars], ["mars-bare-ground-lower-score"])
         self.assertEqual(moon[0]["core_terrain_index"], 91.0)
         self.assertEqual(mars[0]["core_terrain_index"], 90.0)
         self.assertEqual(moon[0]["screen_rank"], 1)
