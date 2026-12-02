@@ -1,6 +1,6 @@
 # ANALOG-X Scientific Validation Gap Register
 
-**Last reviewed:** 2026-11-30  
+**Last reviewed:** 2026-12-02  
 **Purpose:** separate repository-verified engineering and research outputs from claims that still require independent, physical or mission-specific evidence.
 
 ## Executive state
@@ -8,6 +8,7 @@
 | Area | Repository state | What is actually established | Remaining evidence gate |
 |---|---|---|---|
 | Global candidate screening | Complete inventory; ranking structure passes | 26,475/26,475 enumerated global land DEM tiles; 24/24 shards; 5,852,396 terrain windows; 1,200 candidates per target | Independent scientific labels, spatially blocked evaluation, source-family robustness and domain review |
+| Environmental-first pilot screen | Bounded, CI-verified top-100 sample per target | Moon: 2 eligible / 95 assessed / 5 cloud-unresolved; Mars: 1 / 43 / 57 land-cover-unresolved; strict bare-ground and rangeland separation; global inventory metadata corrected | Expand environmental enrichment across the 1,200 retained windows and then rerun on an unbiased/spatially stratified global sample; thresholds remain heuristic; independent field/expert labels still absent |
 | Ranking sensitivity | Rank-family and per-feature sensitivity diagnostics run; new audit CI-verified on review branch | Full 1,200-candidate shortlists: Moon top-25 overlap 1/20/25 min/median/max, Spearman 0.4546/0.81505/1.0000, 1 candidate stable in all 10 scenarios; Mars overlap 3/17.5/25, Spearman 0.4683/0.7884/1.0000, 0 candidates stable | Same GLO-90 DSM; top-25 membership sensitive to weight choices; no external truth labels; review branch not yet merged |
 | Analog transferability | 10 environments and 9 named experiment tracks | Experiment-level qualitative transfer rules and explicit non-transferability statements exist | External geologist/geomorphologist/planetary science review of the 41 site-track cases |
 | External analog reference benchmark | Source-backed context registry expanded to 13 NASA-documented research/training contexts plus four USGS volcanic points | All 13 NASA context labels remain null and footprints unverified; all four USGS point records have blank target-body fields; Baugur geometry/attribute discrepancy 3.5341 km | Obtain exact source field-study polygons/station coordinates; preregister task-specific hard negatives; obtain independent reviewer decisions; no AUC until label and spatial-group gates pass |
