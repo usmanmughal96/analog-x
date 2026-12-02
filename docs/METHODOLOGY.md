@@ -97,7 +97,7 @@ The shortlist is ordered by documented task overlap, then under-characterized le
 - Copernicus DEM GLO-30 is a DSM, not bare-earth terrain.
 - The 925 m analysis is too coarse for rover-scale hazards or field-scale obstacles.
 - Absolute elevations are not compared between Earth DSM and Mars areoid reference.
-- LOLA 80 m elevation/count products are now processed; Diviner annual-temperature and water-ice-permafrost products are not yet processed. The LOLA surface is interpolated and its count map is reported separately.
+- LOLA 80 m elevation/count products are processed; the LOLA surface is interpolated and its count map is reported separately. Diviner PRP V2.0 is also processed: all 2,880,000 source rows were read and 6,823 triangles fall in the analyst-defined Shackleton AOI. Annual-average temperature at 2 cm has a 103.786 K median; annual maximum surface temperature has a 238.568 K median. Ice-depth accounting reconciles 2,812 valid numeric values, 2,514 values censored at the product's -999 sentinel (depth beyond 2.8738 m), and 1,497 invalid/unreadable values. A reproducible 5 km occupied-block bootstrap describes within-AOI spatial representativeness only; Diviner model-parameter, instrument and terrain-registration uncertainty are not propagated, and no independent in-situ validation exists. The PRP is model-derived and does not establish exposed, accessible or extractable ice.
 - Sentinel-2 true-colour is not mineral classification; spectral indices need cloud/snow/shadow masks and validation.
 - The EvK2CNR glacier inventory is cited, not redistributed.
 - No NDMA or SUPARCO data API or redistribution licence is confirmed.
