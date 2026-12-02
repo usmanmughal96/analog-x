@@ -148,6 +148,71 @@ def texture_summary(rows: list[dict[str, str]]) -> dict[str, Any]:
     return result
 
 
+def mineralogy_summary(rows: list[dict[str, str]], group_column: str | None = None) -> dict[str, Any]:
+    groups: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in rows:
+        label = (row.get(group_column) or "UNSPECIFIED").strip() if group_column else "all_records"
+        groups[label].append(row)
+    result = {}
+    for label, group in sorted(groups.items()):
+        metrics = {}
+        for column in ("Quartz_percent", "Calcite_percent", "Dolomite_percent", "Plagioclase_percent", "K-Feldspar_percent", "Mica_percent", "Amphibole_percent", "Gypsum_percent", "Montmorillonite_percent"):
+            if column not in group[0]:
+                continue
+            vals = []
+            missing = non_numeric = 0
+            for row in group:
+                raw = (row.get(column) or "").strip()
+                if not raw:
+                    missing += 1
+                    continue
+                try:
+                    value = float(raw)
+                except ValueError:
+                    non_numeric += 1
+                    continue
+                if math.isfinite(value):
+                    vals.append(value)
+                else:
+                    non_numeric += 1
+            metrics[column] = {
+                "mean_percent": round(statistics.mean(vals), 3) if vals else None,
+                "median_percent": round(statistics.median(vals), 3) if vals else None,
+                "n": len(vals),
+                "missing": missing,
+                "non_numeric": non_numeric,
+            }
+        result[label] = {"record_count": len(group), "mineral_percentages": metrics}
+    return result
+
+
+def particle_detail_qa(rows: list[dict[str, str]]) -> dict[str, Any]:
+    totals = []
+    for row in rows:
+        values = []
+        for column, raw in row.items():
+            if column == "Sample_no" or not (raw or "").strip():
+                continue
+            try:
+                value = float(raw)
+            except ValueError:
+                continue
+            if math.isfinite(value):
+                values.append(value)
+        if values:
+            totals.append(sum(values))
+    return {
+        "record_count": len(rows),
+        "size_bin_count": max(0, len(rows[0]) - 1) if rows else 0,
+        "rows_with_numeric_bins": len(totals),
+        "row_percentage_total_minimum": round(min(totals), 3) if totals else None,
+        "row_percentage_total_median": round(statistics.median(totals), 3) if totals else None,
+        "row_percentage_total_maximum": round(max(totals), 3) if totals else None,
+        "rows_total_within_1_percent_of_100": sum(abs(value - 100) <= 1 for value in totals),
+        "interpretation": "Each bin is a source percentage by particle-size interval; no bin remapping or grain-size conversion is performed.",
+    }
+
+
 def crosswalk(tables: dict[str, list[dict[str, str]]]) -> dict[str, Any]:
     wet = sample_ids(tables["wetland"])
     alluvial = sample_ids(tables["alluvial"])
@@ -228,9 +293,12 @@ def build_report(input_dir: Path) -> dict[str, Any]:
                 "dust_trap_metadata_records": len(tables["dust_traps"]),
                 "particle_size_summary_records": len(tables["particle"]),
                 "particle_size_detail_records": len(tables["particle_detail"]),
+                "particle_size_detail_qa": particle_detail_qa(tables["particle_detail"]),
                 "particle_size_by_sample_type": texture_summary(tables["particle"]),
                 "wetland_mineralogy_records": len(tables["mineral_wetland"]),
+                "wetland_mineralogy_summary": mineralogy_summary(tables["mineral_wetland"]),
                 "alluvial_mineralogy_records": len(tables["mineral_alluvial"]),
+                "alluvial_mineralogy_by_size_fraction": mineralogy_summary(tables["mineral_alluvial"], "Size_fraction"),
                 "magnetic_susceptibility_records": len(tables["magnetic"]),
                 "geochemistry_records": len(tables["geochemistry"]),
                 "sample_id_crosswalk": crosswalk(tables),
