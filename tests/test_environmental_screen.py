@@ -104,6 +104,57 @@ class EnvironmentalScreenTests(unittest.TestCase):
         self.assertEqual(moon["surface_candidates"][0]["surface_screen_rank"], 1)
         self.assertEqual(mars["climate_verified_candidates"][0]["screen_rank"], 1)
 
+    def test_curated_site_proximity_uses_climate_proxy_survivors_only(self):
+        rows = [
+            candidate("nearest", 98, 0.0, 0.5),
+            candidate("farther", 97, 0.0, 1.0),
+            candidate("climate-fail", 96, 0.0, 0.1),
+        ]
+        land = {
+            "candidate_results": {
+                row["id"]: land_row({"bare_ground": 90, "rangeland": 10})
+                for row in rows
+            }
+        }
+        power = {
+            "candidate_results": [
+                climate(0.0, 0.5, 0.5, 45),
+                climate(0.0, 1.0, 0.5, 45),
+                climate(0.0, 0.1, 0.5, 90),
+            ]
+        }
+        sites = {
+            "reference": {
+                "name": "Reference field site",
+                "country": "Test",
+                "environment": "Test environment",
+                "latitude": 0.0,
+                "longitude": 0.0,
+            }
+        }
+        report = screen.build_report(
+            complete_global(rows, []), land, power, curated_sites=sites
+        )
+        proximity = report["curated_site_proximity"]
+        result = proximity["sites"]["reference"]["targets"]["moon"]
+
+        self.assertEqual(proximity["status"], "computed_proximity_only")
+        self.assertEqual(result["climate_proxy_pass_candidate_count"], 2)
+        self.assertEqual(result["nearest_candidates"][0]["candidate_id"], "nearest")
+        self.assertAlmostEqual(
+            result["nearest_candidates"][0]["distance_km"], 55.60, delta=0.2
+        )
+        self.assertEqual(result["candidate_count_within_radius"]["25_km"], 0)
+        self.assertEqual(result["candidate_count_within_radius"]["100_km"], 1)
+        self.assertIn(
+            "not a spatial overlap",
+            proximity["limitations"][0].lower(),
+        )
+        self.assertNotIn(
+            "climate-fail",
+            [x["candidate_id"] for x in result["nearest_candidates"]],
+        )
+
     def test_terrain_profile_summary_uses_only_climate_verified_survivors(self):
         rows = [
             candidate("pass-a", 98, 1, 1),
