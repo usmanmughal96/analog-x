@@ -233,32 +233,32 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
   <div class="dataCard"><div class="dataTitle">Regional GLO-30 discovery</div><div class="dataMetric">7,290 Earth windows</div><p>Ten curated Pakistan/global regions subdivided into overlapping 5.55 km windows at about 925 m support. This selected-region layer complements—not replaces—the separate completed global GLO-90 inventory.</p></div>
   <div class="dataCard"><div class="dataTitle">Planetary references</div><div class="dataMetric">729 Moon · 21 Mars</div><p>Shackleton Rim LOLA and Nili Patera MOLA regional windows. MOLA observed-cell coverage is 50.53% (567/1,122 cells), with 87 complete 3×3 neighbourhoods.</p></div>
   <div class="dataCard"><div class="dataTitle">Lunar terrain + environment</div><div class="dataMetric">5 m LOLA · 100 m WAC</div><p>Site04 has 10.24M terrain pixels (100% interpolated; 9.154% direct-return support). Historical WAC mean illumination is 24.86%; Diviner median annual average at 2 cm is 103.786 K. These are historical products, not mission-date forecasts.</p></div>
-  <div class="dataCard"><div class="dataTitle">Global GLO-90 discovery</div><div class="dataMetric">26,475 / 26,475 tiles</div><p>24/24 shards complete; zero reported tile failures; 5,852,396 terrain windows evaluated. Separate Moon and Mars shortlists retain 1,200 candidates each. Ranking-file integrity passes; independent accuracy is not established.</p></div>
+  <div class="dataCard"><div class="dataTitle">Global GLO-90 discovery</div><div class="dataMetric">26,475 / 26,475 tiles</div><p>24/24 shards complete; zero reported tile failures; 5,852,396 terrain windows evaluated. Separate Moon and Mars shortlists retain 1,200 candidates each. The two terrain metric families disagree (Spearman ρ = 0.0291 Moon; −0.0146 Mars; shared top-25 only 1/25 each). Ranking-file integrity passes; independent accuracy is not established.</p></div>
   <div class="dataCard"><div class="dataTitle">Independent validation</div><div class="dataMetric">96 + 41 cases · 0 decisions</div><p>The terrain packet contains 48 Moon and 48 Mars cases; a separate ATFA packet has 41 site–experiment cases. Neither has external decisions yet. ANALOG-X has 0 project-specific site observations in its ledger. Separately, SUPARCO/APSCO document 5 field-activity types; raw site records are not available for auditable import.</p></div>
  </div>
  <div class="environmentScreen">
-  <div class="screenHeading"><span>ALL 1,200 RETAINED WINDOWS PER TARGET</span><b>FILTER FIRST · RANK SURVIVORS</b></div>
+  <div class="screenHeading"><span>ALL 1,200 RETAINED WINDOWS PER TARGET</span><b>SURFACE SCREEN · CLIMATE PROXY · RANK SURVIVORS</b></div>
   <div class="screenPanels">
    <div class="screenPanel">
     <div class="screenTarget">MOON · LAND-COVER SURFACE SCREEN</div>
-    <div class="screenMetric"><strong>26</strong><span>exposed-surface leads</span></div>
-    <div class="screenBar" role="img" aria-label="Moon: 26 surface leads, 1114 screened out, 60 unresolved out of 1200">
-     <span class="eligible" style="width:2.167%"></span><span class="excluded" style="width:92.833%"></span><span class="unresolved" style="width:5%"></span>
+    <div class="screenMetric"><strong>26</strong><span>surface-screen leads</span></div>
+    <div class="screenBar" role="img" aria-label="Moon: 26 surface-screen leads, 1106 excluded, 68 unresolved out of 1200">
+     <span class="eligible" style="width:2.1667%"></span><span class="excluded" style="width:92.1667%"></span><span class="unresolved" style="width:5.6667%"></span>
     </div>
-    <div class="screenLegend"><span><i class="legendEligible"></i>26 surface pass</span><span><i class="legendExcluded"></i>1,114 screened out</span><span><i class="legendUnresolved"></i>60 unresolved</span></div>
-    <p>1,195 / 1,200 land-cover records · 2 climate-verified · 24 climate pending</p>
+    <div class="screenLegend"><span><i class="legendEligible"></i>26 surface pass</span><span><i class="legendExcluded"></i>1,106 excluded</span><span><i class="legendUnresolved"></i>68 unresolved</span></div>
+    <p>1,187 / 1,200 land-cover records · 22 POWER proxy passes · 4 excluded · 0 climate pending</p>
    </div>
    <div class="screenPanel">
     <div class="screenTarget">MARS · DRY, BARE-SURFACE SCREEN</div>
-    <div class="screenMetric"><strong>1</strong><span>surface lead</span></div>
-    <div class="screenBar" role="img" aria-label="Mars: 1 surface lead, 42 screened out, 1157 unresolved out of 1200">
-     <span class="eligible" style="width:0.0833%"></span><span class="excluded" style="width:3.5%"></span><span class="unresolved" style="width:96.4167%"></span>
+    <div class="screenMetric"><strong>36</strong><span>surface-screen leads</span></div>
+    <div class="screenBar" role="img" aria-label="Mars: 36 surface-screen leads, 1155 excluded, 9 unresolved out of 1200">
+     <span class="eligible" style="width:3%"></span><span class="excluded" style="width:96.25%"></span><span class="unresolved" style="width:0.75%"></span>
     </div>
-    <div class="screenLegend"><span><i class="legendEligible"></i>1 surface pass</span><span><i class="legendExcluded"></i>42 screened out</span><span><i class="legendUnresolved"></i>1,157 unresolved</span></div>
-    <p>43 / 1,200 land-cover records · 1 climate-verified</p>
+    <div class="screenLegend"><span><i class="legendEligible"></i>36 surface pass</span><span><i class="legendExcluded"></i>1,155 excluded</span><span><i class="legendUnresolved"></i>9 unresolved</span></div>
+    <p>1,192 / 1,200 land-cover records · 35 POWER proxy passes · 1 excluded · 0 climate pending</p>
    </div>
   </div>
-  <div class="screenCaveat"><b>Evidence gap:</b> NASA POWER covers the top 100 coordinates per target; 24 Moon surface leads still need climate context. 1,157 Mars windows lack land-cover records. These are heuristic regional screening leads—not validated planetary analogs, rover-suitability or safety results (~925 m GLO-90 support).</div>
+  <div class="screenCaveat"><b>Evidence boundary:</b> 2,379 / 2,400 land-cover records are processed (99.125%); 77 remain unresolved due to missing, low-validity or cloud-obscured data. All 62 observed surface-screen survivors received NASA POWER queries: 57 pass and 5 fail the precipitation/humidity proxy, with no request failures or climate-pending survivors. The standard meteorological source grid is 0.5° × 0.625°, so nearby 5.55 km windows can share one climate cell. These are heuristic screening leads—not validated planetary analogs, rover-suitability or safety results (~925 m GLO-90 support).</div>
  </div>
  <div class="foot"><span>Sources include NASA POWER, NASA PDS, MOLA, LOLA, Diviner, Copernicus DEM / Sentinel-2, GLiM and NASA Earthdata CMR.</span><span>03 / 07</span></div>
 </section>

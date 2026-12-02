@@ -28,20 +28,20 @@ Built for the **NASA Space Apps Challenge 2026** · Participant project · **Tea
 
 ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
 
-### First quantitative finding: filtering changes the shortlist
+### First quantitative finding: climate testing is now complete for the observed surface survivors
 
-The completed Copernicus GLO-90 scan evaluated **5,852,396 terrain windows** and retained 1,200 candidates per target. We then applied the land-cover surface filters to **all 2,400 retained candidates**, not just the first 100. NASA POWER climate context is available for only the first 100 terrain-ranked coordinates per target, so surface leads outside that subset remain climate-pending.
+The completed Copernicus GLO-90 scan evaluated **5,852,396 terrain windows** and retained 1,200 candidates per target. The 2023 land-cover screen was applied to all 2,400 retained candidates. The refreshed build processed **2,379 / 2,400 windows (99.125%)**. NASA POWER is now queried for the union of the original top-100 terrain candidates per target and **every observed land-cover surface-screen survivor**. All 62 surface survivors received a climate query; none remains climate-pending.
 
-| Target | Land cover processed | Surface-screen leads | NASA POWER climate-verified | Climate pending | Land-cover missing / low quality | Cloud unresolved |
+| Target | Land cover processed | Surface assessed | Surface-screen leads | NASA POWER proxy passes | Proxy exclusions | Surface unresolved |
 |---|---:|---:|---:|---:|---:|---:|
-| Moon | **1,195 / 1,200 (99.6%)** | **26** | **2** | **24** | 6 | 54 |
-| Mars | **43 / 1,200 (3.6%)** | **1** | **1** | 0 | 1,157 | 0 |
+| Moon | **1,187 / 1,200 (98.9%)** | 1,132 | **26** | **22** | 4 | 68 |
+| Mars | **1,192 / 1,200 (99.3%)** | 1,191 | **36** | **35** | 1 | 9 |
 
-Among Moon candidates, 1,114 observed windows fail the exposed-surface land-cover rule; 54 are cloud-obscured, five lack usable land-cover records and one falls below the valid-pixel threshold. On Mars, 42 of the 43 land-cover-observed windows fail the surface rule, while **1,157 remain unresolved** because land-cover data is absent. This severe Mars coverage gap is visible in the result—not hidden as a zero score.
+The Moon screen excludes 1,106 observed windows; 68 remain unresolved (54 cloud-obscured, 13 without usable land-cover records, and one below the valid-pixel threshold). The Mars screen excludes 1,155 observed windows; nine remain unresolved (one cloud-obscured and eight without usable land-cover records). Unresolved records are not counted as environmental failures or passes.
 
-**What survived:** 26 Moon-target windows pass the land-cover surface screen across the complete retained shortlist. Two of those also pass the currently available NASA POWER precipitation/humidity proxy; the other 24 need climate records before they can be considered climate-screened. One Mars-target window passes both available stages. The three current climate-context leads are centred at 33.12280°S, 70.25923°W; 39.47807°N, 74.47716°E; and 34.02690°N, 86.45055°E. These are GLO-90 window centres, not surveyed field stations.
+**What survived:** 26 Moon-target windows and 36 Mars-target windows pass the land-cover surface screen. Of these, 22 Moon and 35 Mars candidates also pass the precipitation/humidity proxy; four Moon and one Mars candidates do not. These are **screening outcomes**, not confirmed environmental analogs or site measurements. The unchanged core-terrain index orders survivors; no new calibrated composite score or probability is claimed.
 
-This is **filter-before-ranking within the retained 1,200-candidate shortlists**, not an environmental scan of all 5.85 million windows. The ranking of survivors uses the existing core-terrain index; no new calibrated composite score or probability is claimed. Land-cover enrichment totals 1,238 / 2,400 (51.583%) overall and is strongly uneven between targets. NASA POWER values are gridded climatology, not station measurements. GLO-90 support is about 925 m; the surviving Moon terrain windows are still rugged at regional scale, so this is not rover-suitability or route-safety evidence. Thresholds are heuristic, uncalibrated and not field-validated.
+NASA POWER processed **256 candidate-point requests** with no request failures: the original top-100 terrain candidates per target plus all observed surface-screen survivors, deduplicated by candidate ID. Standard meteorological fields use a 0.5° latitude × 0.625° longitude source grid, so multiple 5.55 km windows can share a climate cell; the returned point records are not independent window-scale measurements. Land-cover enrichment is still partial at 99.125%, and 77 windows remain unresolved overall. This is **filter-before-ranking within the retained 1,200-candidate shortlists**, not an environmental scan of all 5.85 million windows. GLO-90 support is about 925 m and cannot establish rover-scale hazards, routes or mission safety. Thresholds are heuristic, uncalibrated and not field-validated.
 
 ### Ranking sensitivity: a valid order is not a stable analog verdict
 
@@ -153,8 +153,8 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | Rank-family sensitivity | **11 blends / target** | Median top-25 overlap: Moon 7, Mars 4; diagnostic only; not independent validation |
 | Core-feature weight robustness | **10 scenarios / target · 1,200 candidates each** | Top-25 overlap min/median/max: Moon 1/20/25, Mars 3/17.5/25; 1 Moon candidate and 0 Mars candidates remain in every scenario; same GLO-90 source, diagnostic only |
 | Planetary archive discovery | **4 HiRISE DTM · 12 MOLA · 20 LOLA records** | Catalogue discovery remains metadata-only; the selected 1.01 m/pixel HiRISE DTM has a separate processed full-raster report with co-located MOLA 64 ppd context. The separate Diviner PRP thermal summary is processed |
-| 2023 land-cover context | **1,238 / 2,400 windows (51.583%)** | Partial shortlist enrichment; not geology or field truth |
-| NASA POWER global context | **200 / 200 points** | Top-100-per-target coordinate context; not field measurements |
+| 2023 land-cover context | **2,379 / 2,400 windows (99.125%)** | Partial shortlist enrichment; 77 unresolved; not geology or field truth |
+| NASA POWER global context | **256 / 256 candidate-point requests** | Top-100-per-target plus all observed surface survivors; native meteorological grid is coarse; not field measurements |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
 | ATFA domain review | **41 site-track cases · 0 reviews** | Blinded packet committed; project-assigned classes and scores withheld pending reviewers |
