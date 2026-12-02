@@ -1,7 +1,7 @@
 # Feature-weight robustness and external analog reference benchmark
 
 **Prepared:** 2026-11-30  
-**Status:** implementation on a review branch; diagnostics await CI execution against the full committed inventory.
+**Status:** implementation merged into `main` via PR #33 (merge commit `6a530805ca8b74f42afa9a4ab4023c6d3f4598f1`); diagnostics passed the full 1,200-row Moon and Mars shortlist CI audit. Independent scientific labels and external adjudication remain outstanding.
 
 ## Why this work was added
 
