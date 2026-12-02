@@ -62,7 +62,7 @@ jobs:
       - name: Compile science scripts and run deterministic unit tests
         run: |
           python -m py_compile scripts/*.py science/*.py
-          python -m unittest tests.test_global_discovery tests.test_global_landcover tests.test_global_power
+          python -m unittest tests.test_global_discovery tests.test_global_landcover tests.test_global_power tests.test_commit_generated_data
 
       - name: Validate the empty-or-populated field ledger
         run: python scripts/validate_field_observations.py
