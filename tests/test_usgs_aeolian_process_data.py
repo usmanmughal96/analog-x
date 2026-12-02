@@ -1,0 +1,93 @@
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.analyze_usgs_aeolian_process_data import FILES, REQUIRED, build_report
+
+
+def write_table(root, key, rows):
+    folder, filename = FILES[key]
+    path = root / folder / filename
+    path.parent.mkdir(parents=True, exist_ok=True)
+    headers = list(REQUIRED[key])
+    for row in rows:
+        for name in row:
+            if name not in headers:
+                headers.append(name)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=headers)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def build_fixture(root):
+    values = {
+        "paad": [{"Country": "USA", "Field_Site": "Test Dune", "Center_Latitude": "34", "Center_Longitude": "-110"}],
+        "flux": [{"PlotID": "P1", "Start_Seas_Date": "6/1/2020", "Coll_Seas_Date": "9/1/2020", "Flux_100cm": "1.25"}],
+        "plots": [{"PlotID": "P1", "UTM_Northing": "4000000", "UTM_Easting": "500000"}],
+        "threshold": [{"Location_ID": "L1", "Latitude_NAD83": "36.8", "Longitude _NAD83": "-111.6", "Date": "3/16/2021", "Site": "Sandbar", "PI-SWERL_u*t": "0.5", "Volumetric_Water": "12"}],
+        "moisture": [{"Date": "3/16/2021", "Volumetric_Water": "12", "Distance_from_shore": "3"}],
+        "wind": [{"RunTime": "3/16/2021 15:00", "Wind_Speed": "2.5"}],
+        "dsm": [{"Int_Lab": "2002-1984", "Class": "All"}],
+        "tls": [{"Surv_Int": "Feb11_Mar19", "Class": "All"}],
+        "dictionary": [{"Table Name": "4_Particle_Size_summary", "Parameter": "Sand_percent", "Definition": "Percent sand"}],
+        "wetland": [{"Sample_no": "W1", "UTM_Zone": "11S", "Easting": "650000", "Northing": "4020000"}],
+        "alluvial": [{"Sample_no": "A1", "UTM_Zone": "11S", "Easting": "650100", "Northing": "4020100"}],
+        "dust_traps": [{"Dust_Trap_no": "T1", "Area": "Tule Springs"}],
+        "particle": [
+            {"Sample_no": "W1 ", "Sample_Type": "Las_Vegas_Formation_Sediments", "Sand_percent": "20", "Silt_percent": "60", "Clay_percent": "20"},
+            {"Sample_no": "A1", "Sample_Type": "Alluvium_<2mm", "Sand_percent": "80", "Silt_percent": "15", "Clay_percent": "5"},
+        ],
+        "particle_detail": [{"Sample_no": "W1"}],
+        "mineral_wetland": [{"Sample_no": "W1", "Quartz_percent": "10", "Calcite_percent": "40"}],
+        "mineral_alluvial": [{"Sample_no": "A1", "Size_fraction": "<2mm", "Quartz_percent": "20"}],
+        "magnetic": [{"Sample_no": "W1", "MSlf_meters_cubed_per_kilogram": "1e-7"}],
+        "geochemistry": [{"Sample_no": "A1", "Sample_Type": "Alluvium"}],
+    }
+    for key, rows in values.items():
+        write_table(root, key, rows)
+
+
+class USGSAeolianProcessAnalysisTests(unittest.TestCase):
+    def test_builds_descriptive_report_and_keeps_scientific_guardrails(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            build_fixture(root)
+            report = build_report(root)
+        self.assertEqual(report["status"], "usgs_aeolian_process_reference_descriptives_computed")
+        summary = report["source_release_summary"]
+        self.assertEqual(summary["paad"]["valid_center_coordinate_rows"], 1)
+        self.assertEqual(summary["colorado_plateau_flux"]["flux_records"], 1)
+        self.assertEqual(summary["colorado_plateau_flux"]["flux_plot_ids_with_metadata"], 1)
+        self.assertEqual(summary["lees_ferry_process"]["threshold_coordinate_records"], 1)
+        self.assertEqual(summary["las_vegas_paleowetland"]["wetland_sample_info_records"], 1)
+        texture = summary["las_vegas_paleowetland"]["particle_size_by_sample_type"]
+        self.assertEqual(texture["Las_Vegas_Formation_Sediments"]["texture_percentages"]["Silt_percent"]["mean_percent"], 60.0)
+        crosswalk = summary["las_vegas_paleowetland"]["sample_id_crosswalk"]
+        self.assertEqual(crosswalk["particle"]["matches_wetland_sample_info"], 1)
+        self.assertEqual(crosswalk["particle"]["matches_alluvial_sample_info"], 1)
+        self.assertEqual(report["governance"]["benchmark_labels_created"], 0)
+        self.assertEqual(report["governance"]["analogx_physical_field_observations_created"], 0)
+        self.assertIn("not inferred", summary["colorado_plateau_flux"]["flux_100cm"]["unit_interpretation"])
+        self.assertTrue(report["interpretation_limits"])
+
+    def test_missing_source_file_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            build_fixture(root)
+            (root / FILES["paad"][0] / FILES["paad"][1]).unlink()
+            with self.assertRaisesRegex(FileNotFoundError, "Required source CSV is missing"):
+                build_report(root)
+
+    def test_missing_required_column_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            build_fixture(root)
+            write_table(root, "paad", [{"Country": "USA", "Field_Site": "No coordinates"}])
+            with self.assertRaisesRegex(ValueError, "missing required columns"):
+                build_report(root)
+
+
+if __name__ == "__main__":
+    unittest.main()
