@@ -149,6 +149,34 @@ jobs:
               paired = product["original_mola_aoi_comparison"]["paired_observed_ctx_mola_cells"]
               if paired <= 0:
                   raise SystemExit(f"{product['product_id']} produced no paired observed MOLA cells")
+              spatial = product.get("spatial_block_residual_diagnostic", {})
+              if spatial.get("status") not in {
+                  "computed_spatial_block_bias_diagnostic_only",
+                  "insufficient_paired_support_for_spatial_block_diagnostic",
+              }:
+                  raise SystemExit(f"{product['product_id']} spatial-block diagnostic did not run")
+              if spatial.get("total_paired_cells") != paired:
+                  raise SystemExit(f"{product['product_id']} spatial-block paired-cell total is inconsistent")
+              blocks = spatial.get("blocks", [])
+              if spatial.get("blocks_total") != 9 or len(blocks) != 9:
+                  raise SystemExit(f"{product['product_id']} spatial-block grid is not 3x3")
+              if sum(block.get("paired_cell_count", 0) for block in blocks) != paired:
+                  raise SystemExit(f"{product['product_id']} spatial blocks do not account for all paired cells")
+              for block in blocks:
+                  count = block.get("paired_cell_count", 0)
+                  if block.get("status") == "computed_descriptive_block_summary":
+                      if count < spatial.get("minimum_pairs_per_block", 5):
+                          raise SystemExit(f"{product['product_id']} reported a sparse spatial block")
+                      if not isinstance(block.get("bias_dtm_minus_mola_m"), (int, float)):
+                          raise SystemExit(f"{product['product_id']} spatial block has no bias metric")
+                  elif block.get("status") == "insufficient_paired_cells_for_block_summary":
+                      if any(block.get(key) is not None for key in (
+                          "bias_dtm_minus_mola_m", "median_difference_m",
+                          "mae_m", "rmse_m", "difference_stddev_m"
+                      )):
+                          raise SystemExit(f"{product['product_id']} sparse spatial block must not contain inferred metrics")
+                  else:
+                      raise SystemExit(f"{product['product_id']} has an unknown spatial-block status")
           print(json.dumps({
               "products_processed": len(products),
               "product_ids": [product["product_id"] for product in products],
