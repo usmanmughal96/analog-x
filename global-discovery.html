@@ -26,6 +26,8 @@ h1{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.05em;margin:
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.metric{padding:9px;background:#0b2030;border:1px solid #203f53;border-radius:8px}.metric b{display:block;font-size:15px}.metric span{font-size:8px;color:var(--muted)}
 .card{padding:12px;margin:10px 0;background:#0a2030;border:1px solid #234457;border-radius:9px}.card b{display:block;font-size:9px;color:#97bdca;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.card p{font-size:10px;color:#afc4ce;margin:4px 0}
 .method{margin-top:13px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#081825}.method h3{margin:0 0 8px;font-size:13px}.method p,.method li{font-size:10px;color:#a8bdc8}.method code{color:#b6eff6}
+ .rankGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0}.rankCard{padding:12px;border:1px solid var(--line);border-radius:9px;background:#0a2030}.rankCard h4{margin:0 0 8px;font-size:11px;color:#d7edf4}.rankMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rankMetric{padding:8px;background:#071724;border:1px solid #1c3a4d;border-radius:7px}.rankMetric b{display:block;font-size:16px;color:var(--gold)}.rankMetric span{display:block;font-size:8px;color:var(--muted)}.rankCard p{margin:8px 0 0;font-size:9px;color:#a8bdc8}.rankFoot{font-size:9px;color:var(--muted)}@media(max-width:650px){.rankGrid{grid-template-columns:1fr}.rankMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .empty{padding:20px;border:1px dashed #416174;border-radius:10px;color:#a9bfca;background:#0a1a27;margin:10px 0;font-size:11px}
 footer{padding:20px 0;color:#728f9f;font-size:9px}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}#map{height:390px}.kpis{grid-template-columns:repeat(3,1fr)}}
@@ -71,6 +73,12 @@ footer{padding:20px 0;color:#728f9f;font-size:9px}
   <div class="details" id="details"><div class="sub">Run the Global Discovery workflow to populate candidates.</div></div>
  </aside>
 </div>
+<section class="method" id="rankEvidence">
+ <h3>Ranking sensitivity · two different tests</h3>
+ <p>The rank comparison below places two terrain-descriptor families side by side; the separate weight audit perturbs only the three features used by the released core score. These answer different questions and must not be collapsed into one consensus score.</p>
+ <div id="rankDiagnostics" class="rankGrid"><div class="empty">Loading committed rank-sensitivity diagnostics…</div></div>
+ <p class="rankFoot">The core/secondary comparison uses two descriptor families from the same Copernicus GLO-90 DEM; it is not independent-source validation. Feature-weight scenarios recompute the core formula over the retained shortlist, not the entire global inventory. Both are sensitivity diagnostics, not accuracy, probability or analog validity. <a href="./data/validation/quantitative_validation.json">Open the full quantitative report ↗</a></p>
+</section>
 <section class="method">
  <h3>Method, quantitative checks and evidence limitations</h3>
  <p><b>Global search:</b> the engine enumerates the provider's public one-degree GLO-90 land-tile inventory, partitions it into 24 longitude shards, reads each COG and resamples to a nominal 925 m local metric grid. It then evaluates non-overlapping 6×6-cell windows. The merge report provides assigned, processed, failed and no-window tile counts; incomplete or failed shards prevent a complete-scan status.</p>
@@ -175,6 +183,34 @@ function download(type){
  ["primary_rank,id,tile_id,latitude,longitude,primary_core_index,secondary_diagnostic_index,score_family_gap_points,median_slope_deg,p90_slope_deg,p90_local_relief_m,p95_slope_deg,elevation_iqr_m,detrended_roughness_rms_m"].concat(rows.map(function(w){return [w.shortlist_rank,w.id,w.tile_id,w.latitude,w.longitude,w.core_terrain_index,w.secondary_diagnostic_index,w.score_family_gap_points,w.terrain.median_slope_deg,w.terrain.p90_slope_deg,w.terrain.p90_local_relief_m,w.terrain.p95_slope_deg,w.terrain.elevation_iqr_m,w.terrain.detrended_roughness_rms_m].map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}).join(",");})).join("\n");
  var blob=new Blob([value],{type:type==="json"?"application/json":"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="analogx-global-"+$("target").value+"-shortlist."+(type==="json"?"json":"csv");a.click();URL.revokeObjectURL(url);
 }
+function renderRankDiagnostics(report){
+ var node=$("rankDiagnostics");
+ if(!node)return;
+ if(!report||!report.targets){node.innerHTML='<div class="empty">Rank diagnostics are not available in this data release.</div>';return;}
+ var cards=[];
+ [["moon","Moon"],["mars","Mars"]].forEach(function(item){
+  var d=report.targets[item[0]]||{};
+  var blend=d.rank_family_blend_sensitivity||{};
+  var weight=d.core_feature_weight_sensitivity||{};
+  var bs=blend.summary||{},ws=weight.summary||{};
+  var rho=d.core_vs_secondary_spearman;
+  var rhoText=Number.isFinite(Number(rho))?Number(rho).toFixed(4):"—";
+  var top25=Number.isFinite(Number(d.top_25_overlap))?d.top_25_overlap+"/25":"—";
+  var top100=Number.isFinite(Number(d.top_100_overlap))?d.top_100_overlap+"/100":"—";
+  var min=Number.isFinite(Number(ws.top_k_overlap_min))?ws.top_k_overlap_min+"/25":"—";
+  var median=Number.isFinite(Number(ws.top_k_overlap_median))?Number(ws.top_k_overlap_median).toFixed(1)+"/25":"—";
+  var max=Number.isFinite(Number(ws.top_k_overlap_max))?ws.top_k_overlap_max+"/25":"—";
+  cards.push('<article class="rankCard"><h4>'+item[1]+' · 1,200 retained candidates</h4>'+
+   '<div class="rankMetrics">'+
+   '<div class="rankMetric"><b>'+rhoText+'</b><span>Core vs secondary Spearman ρ</span></div>'+
+   '<div class="rankMetric"><b>'+top25+'</b><span>Shared top-25 candidates</span></div>'+
+   '<div class="rankMetric"><b>'+top100+'</b><span>Shared top-100 candidates</span></div>'+
+   '</div><p>Core-feature weight audit · top-25 overlap across '+esc(weight.scenario_count||"—")+' scenarios: '+min+' min · '+median+' median · '+max+' max.</p>'+
+   '<p>Rank-family blend sweep · median top-25 overlap with core order: '+(Number.isFinite(Number(bs.top_k_overlap_median))?Number(bs.top_k_overlap_median).toFixed(1)+"/25":"—")+'.</p></article>');
+ });
+ node.innerHTML=cards.join("");
+}
+fetch("./data/validation/quantitative_validation.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(renderRankDiagnostics).catch(function(){renderRankDiagnostics(null);});
 function showStatusUnavailable(){
  $("scanStatus").className="status pending";$("scanStatus").textContent="Loading committed global scan…";
  $("rows").innerHTML='<tr><td colspan="5">The global GLO-90 workflow has not yet published a merged scan.</td></tr>';
