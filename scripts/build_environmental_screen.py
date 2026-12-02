@@ -88,6 +88,75 @@ def finite_number(value: Any) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def summarize_climate_verified_terrain(candidates: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize regional terrain metrics for candidates passing both screens.
+
+    These are shortlist diagnostics at each candidate's stated analysis
+    support. They are not rover-scale mobility or hazard assessments.
+    """
+    metric_units = {
+        "median_slope_deg": "degrees",
+        "p90_slope_deg": "degrees",
+        "p90_local_relief_m": "metres",
+        "detrended_roughness_rms_m": "metres",
+    }
+    metrics: dict[str, Any] = {}
+    for key, units in metric_units.items():
+        values = sorted(
+            value
+            for value in (
+                finite_number((candidate.get("terrain") or {}).get(key))
+                for candidate in candidates
+            )
+            if value is not None
+        )
+
+        def at_quantile(q: float) -> float | None:
+            if not values:
+                return None
+            position = (len(values) - 1) * q
+            lower = math.floor(position)
+            upper = math.ceil(position)
+            weight = position - lower
+            value = values[lower] * (1.0 - weight) + values[upper] * weight
+            return round(value, 2)
+
+        metrics[key] = {
+            "units": units,
+            "sample_count": len(values),
+            "minimum": round(values[0], 2) if values else None,
+            "p25": at_quantile(0.25),
+            "median": at_quantile(0.50),
+            "p75": at_quantile(0.75),
+            "maximum": round(values[-1], 2) if values else None,
+        }
+
+    supports = sorted({
+        value for value in (
+            finite_number(candidate.get("analysis_support_m"))
+            for candidate in candidates
+        ) if value is not None
+    })
+    footprints = sorted({
+        value for value in (
+            finite_number(candidate.get("window_footprint_km"))
+            for candidate in candidates
+        ) if value is not None
+    })
+    return {
+        "population": "Only candidates passing both the land-cover surface screen and NASA POWER climate proxy.",
+        "candidate_count": len(candidates),
+        "analysis_support_m_values": supports,
+        "window_footprint_km_values": footprints,
+        "metrics": metrics,
+        "limitation": (
+            "Regional shortlist terrain descriptors at the stated analysis support. "
+            "They do not establish rover-scale mobility, local hazards, trafficability "
+            "or mission safety; the rank and feature families are not independent validation."
+        ),
+    }
+
+
 def coordinate_key(latitude: Any, longitude: Any) -> tuple[float, float]:
     lat = finite_number(latitude)
     lon = finite_number(longitude)
@@ -484,10 +553,13 @@ def build_report(
             "surface_candidates": surface_candidates,
             "climate_verified_candidates": final_candidates,
             "climate_pending_candidates": pending_candidates,
+            "climate_verified_terrain_profile": summarize_climate_verified_terrain(
+                final_candidates
+            ),
         }
 
     return {
-        "schema_version": "1.3.0",
+        "schema_version": "1.4.0",
         "project": "ANALOG-X",
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "status": "full_shortlist_environmental_screen_with_partial_coverage",
