@@ -393,6 +393,10 @@ def fetch_priority_data(
     *,
     session: requests.Session | None = None,
 ) -> dict[str, Any]:
+    if not isinstance(discovery, dict) or not isinstance(discovery.get("items"), list):
+        raise ValueError("ScienceBase discovery input must contain an items array")
+    if discovery.get("search_policy", {}).get("bounded_search") is not True:
+        raise ValueError("ScienceBase discovery report is not marked as bounded")
     own_session = session is None
     session = session or make_session()
     try:
