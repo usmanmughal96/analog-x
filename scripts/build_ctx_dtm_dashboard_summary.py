@@ -116,6 +116,37 @@ def build_summary(report: dict[str, Any]) -> dict[str, Any]:
                     )
                 }
             },
+            "spatial_block_residual_diagnostic": (
+                {
+                    "status": product.get("spatial_block_residual_diagnostic", {}).get("status"),
+                    "block_grid": product.get("spatial_block_residual_diagnostic", {}).get("block_grid"),
+                    "minimum_pairs_per_block": product.get("spatial_block_residual_diagnostic", {}).get("minimum_pairs_per_block"),
+                    "total_paired_cells": product.get("spatial_block_residual_diagnostic", {}).get("total_paired_cells"),
+                    "blocks_total": product.get("spatial_block_residual_diagnostic", {}).get("blocks_total"),
+                    "blocks_with_summaries": product.get("spatial_block_residual_diagnostic", {}).get("blocks_with_summaries"),
+                    "block_bias_range_m": product.get("spatial_block_residual_diagnostic", {}).get("block_bias_range_m"),
+                    "blocks": [
+                        {
+                            key: block.get(key)
+                            for key in (
+                                "block_row",
+                                "block_column",
+                                "paired_cell_count",
+                                "status",
+                                "bias_dtm_minus_mola_m",
+                                "median_difference_m",
+                                "mae_m",
+                                "rmse_m",
+                                "difference_stddev_m",
+                            )
+                        }
+                        for block in product.get("spatial_block_residual_diagnostic", {}).get("blocks", [])
+                    ],
+                    "limitations": product.get("spatial_block_residual_diagnostic", {}).get("limitations", []),
+                }
+                if isinstance(product.get("spatial_block_residual_diagnostic"), dict)
+                else {"status": "awaiting_spatial_block_diagnostic"}
+            ),
             "mola_control_csv": {
                 "row_count": product.get("mola_control_csv", {}).get("row_count"),
                 "coordinate_rows_inside_original_aoi": product.get("mola_control_csv", {}).get(
