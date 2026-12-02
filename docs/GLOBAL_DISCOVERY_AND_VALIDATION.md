@@ -70,18 +70,20 @@ The secondary family is generated from the same GLO-90 elevation source and is n
 - **GLiM global geology context:** the point-query enrichment has a committed output for the retained top-100-per-target subset: 200 of 200 centre-point queries succeeded and returned generalized lithology features. The source registry records this as processed contextual data, not as area-weighted geology, field evidence or ranking input. Confirm the served ArcGIS derivative's reuse terms before redistribution. When run, it will record generalized lithology polygons at approximate candidate-window centres, as contextual evidence only and excluded from terrain ranking. The served ArcGIS derivative's reuse terms must be confirmed before redistribution; the PANGAEA GLiM data record carries CC BY 3.0. No feature returned remains unknown. This is not an area-weighted lithology survey, field geology, mineral identification or regolith measurement.
 - **Existing regional layers:** selected Pakistan/global reference regions retain finer Copernicus GLO-30 context, Sentinel-2 L2A spectral-derived screens, and curated study dossiers. These remain a separate resolution tier; they are not silently mixed with the GLO-90 global scan.
 
-### Environmental-first pilot screen (2 December 2026)
+### Environmental-first shortlist screen (2 December 2026)
 
-A second-stage screen was added to test whether the terrain-shortlist leaders also have coarse environmental context compatible with exposed-surface field rehearsal. It joins the first **100 rows** of each published **1,200-candidate** target shortlist to 2023 io-lulc-annual-v02 land-cover fractions and NASA POWER RE climatology.
+The environmental screen now iterates **all 1,200 retained candidates for each target**, joining the available 2023 io-lulc-annual-v02 land-cover fractions before ordering surface-screen survivors. NASA POWER RE climatology is attached where coordinate-matched point data exists. This replaces the narrower first-100-only screen; it still does not scan all global GLO-90 windows.
 
-| Target | Eligible for specialist review | Assessed | Screened out | Unresolved |
-|---|---:|---:|---:|---:|
-| Moon | **2** | 95 | 93 | 5 |
-| Mars | **1** | 43 | 42 | 57 |
+| Target | Retained candidates | Land cover processed | Surface assessed | Surface leads | Climate verified | Climate pending | Surface unresolved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Moon | 1,200 | **1,195 (99.583%)** | 1,140 | **26** | **2** | **24** | 60 |
+| Mars | 1,200 | **43 (3.583%)** | 43 | **1** | **1** | 0 | 1,157 |
 
-The Moon unresolved cases have more than 5% cloud-class fraction. The 57 unresolved Mars cases lack usable land-cover records in this top-100 sample. Missing and cloud-obscured evidence is not treated as a negative environmental result.
+The Moon surface screen excludes 1,114 observed windows under its land-cover criteria. Its 60 unresolved rows comprise 54 cloud-obscured records, five missing land-cover records and one record below the valid-pixel threshold. Of the 26 Moon surface leads, two have matching NASA POWER context and pass the precipitation/humidity proxy; 24 lie outside the current top-100 climate-point subset and remain **climate-pending**, not climate failures.
 
-The surviving screening leads are:
+The Mars surface screen excludes 42 of the 43 land-cover-observed windows. Its one remaining surface lead also passes the available NASA POWER proxy. **1,157 / 1,200 Mars windows are unresolved because the land-cover enrichment is missing**; the one passing candidate must not be read as evidence that the other 1,157 fail.
+
+The three currently climate-verified window centres are:
 
 | Target | GLO-90 window centre (WGS84) | Bare ground | Rangeland | NASA POWER precipitation / RH |
 |---|---|---:|---:|---:|
@@ -89,11 +91,15 @@ The surviving screening leads are:
 | Moon | 39.47807°N, 74.47716°E | 92.766% | 2.673% | 0.29 mm/day / 48.47% |
 | Mars | 34.02690°N, 86.45055°E | 64.868% | 29.253% | 0.67 mm/day / 48.73% |
 
-The screen explicitly treats rangeland as distinct from bare ground. Its target-specific heuristic thresholds also constrain snow/ice, cloud fraction, water, trees, crops, built/flooded cover, annual precipitation and relative humidity. A candidate must have at least 90% valid land-cover pixels, valid class fractions summing to 99.5–100.5%, and finite climate inputs. Records with missing, malformed or excessively cloudy land-cover data remain unresolved. The exact thresholds and each check are in [environmental_screen.json](../data/global_discovery/environmental_screen.json).
+The Moon surface-pass set contains 24 additional candidates outside the climate-covered top-100, at original terrain ranks 167–1,193. They are exported separately in `surface_candidates` with `climate_status=pending_nasa_power_context`; they must not be described as having passed the climate filter. Candidate order is the unchanged `core_terrain_index` among screen survivors; no blended score or calibrated probability is added.
 
-**Interpretation:** this is evidence that environmental filters can remove obvious terrain-only false positives from a small pilot sample; it is not a new global ranking. The first 100 candidates are selected by the existing terrain order, not randomly or spatially blocked. The filter was not applied to all 1,200 retained candidates, much less all 5,852,396 evaluated terrain windows. The overall land-cover enrichment is only 1,238 / 2,400 (51.583%) complete. NASA POWER is gridded climatology, not station measurements. The approximate GLO-90 window support is ~925 m; coordinates are window centres, not surveyed field stations. Thresholds are heuristic and uncalibrated. No survivor is a validated Moon/Mars analog, geology/mineralogy claim, rover-suitability result or safety decision.
+The land-cover rule keeps **bare ground and rangeland separate**. Moon requires bare ground >= 60%, rangeland <= 20% and snow/ice <= 10%; Mars requires bare ground >= 50%, rangeland <= 40% and snow/ice <= 15%. Both constrain cloud fraction to <= 5%, trees/crops/built/water/flooded cover to <= 10%, valid pixels to >= 90%, and require reported class fractions to sum to 99.5–100.5%. Where NASA POWER exists, the second stage applies annual precipitation <= 1.0 mm/day and relative humidity <= 65%. These are explicit heuristic triage thresholds, not calibrated planetary-analog criteria or formal aridity classes.
 
-The report's global-scan summary now reads the actual `completion_contract` in `global_discovery.json`: 26,475 / 26,475 land tiles, zero tile failures and 5,852,396 windows evaluated. The previous report builder looked for a non-existent `global_scan` object and emitted null metadata. The corrected builder also validates class-fraction completeness, unknown classes, finite values and cloud obscuration. Its dedicated [environmental-screen workflow](https://github.com/usmanmughal96/analog-x/actions/workflows/environmental-screen.yml) passed the builder tests and committed-source rebuild.
+The overall land-cover enrichment is **1,238 / 2,400 (51.583%)**, with strikingly uneven target coverage: 1,195/1,200 Moon rows but only 43/1,200 Mars rows. The NASA POWER point file contains 100 coordinates per target (the original terrain-ranked top-100 subset). Missing, malformed, invalid or cloud-obscured land-cover data remain unresolved. NASA POWER is gridded climatology, not station measurement; the 10 m thematic product was sampled on a 30 m grid, which does not create 30 m native information.
+
+**Interpretation and boundary:** this is a complete iteration over the retained 1,200-row shortlists with partial environmental evidence—not a global environmental ranking across the 5,852,396 GLO-90 windows. The remaining Moon leads are concentrated in rugged exposed regions; the current regional GLO-90 support is ~925 m and cannot establish rover-scale hazards or routes. The three climate-context leads are not field-validated planetary analogs, geological/mineralogical equivalence findings, rover-suitability results or mission-safety decisions. The ANALOG-X physical field ledger and independent expert-label set remain empty.
+
+The report's global-scan summary reads the actual `completion_contract` in `global_discovery.json`: 26,475 / 26,475 land tiles, zero tile failures and 5,852,396 windows evaluated. The builder validates class-fraction completeness, unknown classes, finite values, cloud obscuration and climate coverage. The dedicated [environmental-screen workflow](https://github.com/usmanmughal96/analog-x/actions/workflows/environmental-screen.yml) tests the full-shortlist accounting and compares the committed JSON against a fresh rebuild, including SHA-256 source provenance.
 
 ### Release-state reconciliation
 
