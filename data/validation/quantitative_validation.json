@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "generated_at_utc": "2026-12-02T13:59:07+00:00",
+  "generated_at_utc": "2026-12-02T14:09:49+00:00",
   "status": "diagnostic_only",
   "ranking_release": {
     "status": "ready",
@@ -3107,8 +3107,8 @@
   "global_land_cover_enrichment": {
     "state": "partially_processed",
     "shortlist_candidate_windows_unique": 2400,
-    "processed_candidate_windows": 2391,
-    "coverage_percent_of_shortlist": 99.625,
+    "processed_candidate_windows": 2379,
+    "coverage_percent_of_shortlist": 99.125,
     "source_collection": "io-lulc-annual-v02",
     "year": 2023,
     "interpretation": "2023 Sentinel-2-derived land-cover context for retained shortlist windows only; not geology or field truth."
@@ -3116,12 +3116,17 @@
   "global_nasa_power_climatology": {
     "state": "processed",
     "scope": {
-      "unique_candidate_coordinates_attempted": 200,
+      "unique_candidate_coordinates_attempted": 256,
       "top_candidates_per_target": 100,
-      "unique_coordinates_processed": 200,
+      "surface_screen_survivors_selected_by_target": {
+        "moon": 26,
+        "mars": 36
+      },
+      "unique_coordinates_processed": 256,
       "unavailable_or_failed": 0,
       "coverage_percent": 100.0,
-      "coverage_note": "Enrichment is limited to the retained top-100-per-target terrain shortlist, deduplicated by candidate window ID; it is not a global climate raster or all-window climate scan."
+      "selection_strategy": "Union of the original top-100 terrain candidates per target and every candidate that passes the explicit land-cover surface screen among all 1,200 retained candidates per target; deduplicated by candidate ID.",
+      "coverage_note": "NASA POWER point climatology is queried for every observed land-cover surface-screen survivor plus the original top-100 terrain sample. This remains a candidate shortlist sample, not a global climate raster or a scan of all 5,852,396 terrain windows."
     },
     "parameters": [
       "T2M",
@@ -3211,10 +3216,10 @@
   },
   "reproducibility": {
     "manifest_state": "present",
-    "manifest_sha256": "c1aa35c5750651b9a1b6b89000efa5075c6b374a2163b440b4a8c330d73e081c",
+    "manifest_sha256": "ff6a90d37d4a108787f971135e09fa10a3c089435c64b27019ea444b50af7532",
     "hashed_repository_file_count": 407,
     "source_registry_records": 48,
-    "manifest_generated_at_utc": "2026-12-02T13:59:07+00:00",
+    "manifest_generated_at_utc": "2026-12-02T14:09:48+00:00",
     "quantitative_report_excluded_from_manifest": true,
     "manifest_reference_semantics": "manifest_sha256 and hashed_repository_file_count refer to the manifest loaded when this report was generated; the report itself is excluded from the manifest to avoid a circular dependency.",
     "limitations": [

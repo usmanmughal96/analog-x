@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-02T13:59:07+00:00",
-  "repository_commit_before_manifest_commit": "2f5dd210c9447ee4ab1092f7029091c1c1cd5056",
+  "generated_at_utc": "2026-12-02T14:09:48+00:00",
+  "repository_commit_before_manifest_commit": "a74ece127f7742bd4aa4ade525076544cbe217b8",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 407,
-  "source_registry_sha256": "7345b42a8aacdf3e3abf346b06a39f2eb54d940e772f715ab28fae25be180718",
+  "source_registry_sha256": "9adc3e273b96f38b1c024e5c749edd5e1452219679b8c8b3abbad65cf026fab5",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -920,14 +920,14 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 37580,
-      "sha256": "0b97835a40ee2d6f4e2af275adfd9400085709b568aac4c2b403b0b90e085e77",
+      "size_bytes": 37790,
+      "sha256": "826de648a899c2f709f37dec63c71b3775ae43bfd367a942487ebf8f4d319a7f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "index.html",
-      "size_bytes": 168407,
-      "sha256": "7977d26cc7cc25bf843b91558e4eba85d8c85fe88ec9508258796121a8673b88",
+      "size_bytes": 168894,
+      "sha256": "8028450b49b8a9b5108e814df3ff0d7c1737d2da30e9052e06e86446afbb6e33",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1004,32 +1004,32 @@
     },
     {
       "path": "data/global_discovery/environmental_screen.json",
-      "size_bytes": 107517,
-      "sha256": "07f9059e02dad4f39a51ae37238aab4d5f07d5657e0226d81d3d56f6cd9126e8",
+      "size_bytes": 263542,
+      "sha256": "c4401b6f77553e8793d4e4ce928bb0610658bbdf6f6ceb0c8202a49f715572e9",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_discovery.json",
-      "size_bytes": 10613947,
-      "sha256": "d399cdb06624e44541d381d64cc203066876841eb410c6a076782e6b3cd2e2ab",
+      "size_bytes": 11155013,
+      "sha256": "93f1b1d3493c97e691a5d836149f1ef7417c9f1457fa1ec09a1665e4c809d465",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_landcover_enrichment.json",
-      "size_bytes": 3627589,
-      "sha256": "f288a2c619968179eb6ae6b58b839052dff2d29e8a7aa681f40df2160dd7bbd4",
+      "size_bytes": 3612869,
+      "sha256": "7fbc52b5e62fee549273033b3b99fd6b615476acae53ae48e5ed92e8f235547e",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_lithology_enrichment.json",
       "size_bytes": 214215,
-      "sha256": "21d57be538df276692e37e38699129218dc0c62cfbea37f320fce3a30ed58e71",
+      "sha256": "874bbd0508eac05a13ec183274cf7992a7a0b86ba2655aaba06b317e45f2281b",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_power_enrichment.json",
-      "size_bytes": 1484488,
-      "sha256": "dc47780971f68b1ed74681844156a973788a7f73aa966070a69ad32af7544b1d",
+      "size_bytes": 1974817,
+      "sha256": "7824a5d8f8c45a91635c2a7ff8f7ae4b8d3aeb42a5f25bbc7834177d47700364",
       "evidence_class_hint": "global_discovery_output"
     },
     {
@@ -1533,7 +1533,7 @@
     {
       "path": "data/source_registry.json",
       "size_bytes": 73721,
-      "sha256": "7345b42a8aacdf3e3abf346b06a39f2eb54d940e772f715ab28fae25be180718",
+      "sha256": "9adc3e273b96f38b1c024e5c749edd5e1452219679b8c8b3abbad65cf026fab5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2174,8 +2174,8 @@
     },
     {
       "path": "scripts/build_environmental_screen.py",
-      "size_bytes": 26480,
-      "sha256": "d588d6f4480882420418b6620c371bc78c29a3daf4aa2efffc2c12cd44b3da66",
+      "size_bytes": 30603,
+      "sha256": "aa3dc8feaabb10d4856bf13812313f5b92ac6796e231ea541b9246b767b048f8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2294,8 +2294,8 @@
     },
     {
       "path": "scripts/enrich_global_power.py",
-      "size_bytes": 9203,
-      "sha256": "42d24aa993b7d8c73d185ab3214a310fdbbb9ed0f9007881a824e123b4fa3931",
+      "size_bytes": 12537,
+      "sha256": "73069efd3d2062ea26a35ccfd3e88c974b3eee291b61e82953a53adfd5e6b4eb",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2648,8 +2648,8 @@
     },
     {
       "path": "docs/METHODOLOGY.md",
-      "size_bytes": 15082,
-      "sha256": "cce42a1ad3216de6bdc01595b0e19922e7d7ff6509014c927c0c9a2d95d15cb9",
+      "size_bytes": 16188,
+      "sha256": "f9b7556b9405bc91867dcbb0bfc9b36a0e3baaf98694bf8bf3102b88f3b82a04",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2834,8 +2834,8 @@
     },
     {
       "path": ".github/workflows/build-provenance-manifest.yml",
-      "size_bytes": 2985,
-      "sha256": "e81561e745b3d4ab45484291ae2344cc02c85bb8b3c29886f6b862da0468bb6d",
+      "size_bytes": 3017,
+      "sha256": "c97cc079998dd43b821e1eef1440c302f60fa5f9d4a89c5ed12b67504e202d75",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2882,8 +2882,8 @@
     },
     {
       "path": ".github/workflows/environmental-screen.yml",
-      "size_bytes": 8984,
-      "sha256": "e1d322dd12a3515b45288a8b63ac6d31940e4997cebdca3018c4ffe120449be7",
+      "size_bytes": 9183,
+      "sha256": "2561c2ac0167138c1b2d35b1230ffbe8a87c307950d7fac456d3501edc68580d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2906,14 +2906,14 @@
     },
     {
       "path": ".github/workflows/global-discovery.yml",
-      "size_bytes": 6273,
-      "sha256": "f665c99739a8e5be189b1f63bc34a29041c016903d2f2b74c49a5fe6f1464678",
+      "size_bytes": 6558,
+      "sha256": "a8830c9b317ca1ca9e0d490be79b76c02ec45e85744f637c2eeafa75e4fe6f54",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": ".github/workflows/global-environment-enrichment.yml",
-      "size_bytes": 3891,
-      "sha256": "99f3f8bb1e3a42a2b48bbd3176b454a1294ac5790dbac50bc69cbe7c7fe454d4",
+      "size_bytes": 4381,
+      "sha256": "e2f2d2390aa8b14419424420c0ab6a432ded400ec7282484cf5f1a751a0beb29",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3032,8 +3032,8 @@
     },
     {
       "path": "tests/test_environmental_screen.py",
-      "size_bytes": 10189,
-      "sha256": "c005085342bb80eb9b3a9186d3cf6a732717d70d2071dcfde3a4a587de8c59e9",
+      "size_bytes": 11383,
+      "sha256": "ffc79bb0c938d0b7e3200169e029c797e6bd2f46c290d0f097490eb64109bd00",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3062,8 +3062,8 @@
     },
     {
       "path": "tests/test_global_power.py",
-      "size_bytes": 2085,
-      "sha256": "6e25bed596d6c0868ba088ac4b85806bc55c818c02bbfb8b631dbc1cb2591374",
+      "size_bytes": 4504,
+      "sha256": "953c99c1b547d5b077dbac0c40b81cbf439eeef2a15e81d2b04e55e9496385c6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
