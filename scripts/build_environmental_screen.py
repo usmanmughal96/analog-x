@@ -271,7 +271,7 @@ def build_curated_site_proximity(
         "radius_thresholds_km": list(radius_thresholds_km),
         "sites": sites_output,
         "limitations": [
-            "Distances are between a candidate-window centre and a curated reference coordinate, not between surveyed boundaries.",
+            "Distances are between a candidate-window centre and a curated reference coordinate; they are not spatial overlap, footprint intersection or surveyed-boundary distances.",
             "A nearby candidate is not an observation at the curated site and does not validate the site's geology, surface strength, hydrology or operations.",
             "Candidate windows have regional (~925 m) terrain support and a 5.55 km footprint; the proximity calculation does not test footprint intersection.",
             "The candidate population is a heuristic shortlist screen, not a global search over all terrain windows.",
