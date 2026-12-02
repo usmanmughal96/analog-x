@@ -200,8 +200,8 @@ jobs:
             --report /tmp/paad_aeolian_reference_analysis.json
       - name: Summarize USGS aeolian process measurements and sample crosswalks
         run: |
-          python scripts/analyze_usgs_aeolian_process_data.py \\
-            --input-dir /tmp/sciencebase_priority_data \\
+          python scripts/analyze_usgs_aeolian_process_data.py \
+            --input-dir /tmp/sciencebase_priority_data \
             --output /tmp/usgs_aeolian_process_reference_analysis.json
 
       - name: Preserve USGS priority source CSVs and audit as CI evidence
@@ -230,7 +230,7 @@ jobs:
             data/validation/sciencebase_priority_data/ \
             data/validation/sciencebase_priority_data_inventory.json \
             data/validation/paad_aeolian_reference_sites.geojson \
-            data/validation/paad_aeolian_reference_analysis.json \\
+            data/validation/paad_aeolian_reference_analysis.json \
             data/validation/usgs_aeolian_process_reference_analysis.json
 
       - name: Restore verified Site04 LOLA 5 m source cache
