@@ -34,7 +34,7 @@ jobs:
         run: |
           python -m py_compile scripts/build_environmental_screen.py
           python -m unittest tests.test_environmental_screen
-      - name: Rebuild the bounded screen from committed source records
+      - name: Rebuild and verify the bounded screen from committed source records
         run: |
           python scripts/build_environmental_screen.py --output /tmp/environmental_screen.json
           python - <<'PY'
@@ -46,6 +46,14 @@ jobs:
           scope = report.get("scope", {})
           if scope.get("environmental_screen_sample_per_target") != 100:
               raise SystemExit("Unexpected environmental-screen sample scope")
+          if scope.get("global_land_tile_inventory_total") != 26475:
+              raise SystemExit("Global tile inventory metadata is missing or incorrect")
+          if scope.get("global_glo90_land_tiles_processed") != 26475:
+              raise SystemExit("Global processed-tile metadata is missing or incorrect")
+          if scope.get("global_terrain_windows_evaluated") != 5852396:
+              raise SystemExit("Global terrain-window metadata is missing or incorrect")
+          if scope.get("global_tile_failures") != 0 or scope.get("global_inventory_complete") is not True:
+              raise SystemExit("The source global inventory is not a verified zero-failure complete scan")
           if "not a filter-before-ranking pass" not in scope.get("explicit_boundary", ""):
               raise SystemExit("The bounded-screen limitation must remain explicit")
           for target in ("moon", "mars"):
@@ -53,13 +61,21 @@ jobs:
               rows = result.get("candidates", [])
               if result["counts"]["eligible"] != len(rows):
                   raise SystemExit(f"{target}: eligible count does not match exported candidates")
+              if result["counts"]["sample_size"] != 100:
+                  raise SystemExit(f"{target}: unexpected sample size")
+              if result["counts"]["fully_observed"] + result["counts"]["unresolved"] != 100:
+                  raise SystemExit(f"{target}: assessed and unresolved accounting does not reconcile")
               if [row.get("screen_rank") for row in rows] != list(range(1, len(rows) + 1)):
                   raise SystemExit(f"{target}: screened ranks are not sequential")
               if rows != sorted(rows, key=lambda row: (-row["core_terrain_index"], row["id"])):
                   raise SystemExit(f"{target}: survivors are not ordered by unchanged core terrain index")
               if any(not all(row["eligibility_checks"].values()) for row in rows):
                   raise SystemExit(f"{target}: an exported candidate failed an environmental filter")
-              print(f"{target}: {len(rows)} eligible; {result['counts']['fully_observed']} assessed; {result['counts']['unresolved']} unresolved")
+              print(
+                  f"{target}: {len(rows)} eligible; "
+                  f"{result['counts']['fully_observed']} assessed; "
+                  f"{result['counts']['unresolved']} unresolved"
+              )
           print("Environmental-first pilot screen contract passed; no global-ranking claim made.")
           PY
       - uses: actions/upload-artifact@v4
