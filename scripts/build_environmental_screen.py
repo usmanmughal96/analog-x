@@ -461,7 +461,7 @@ def build_report(
             "scope": (
                 f"All {len(rows)} retained {target.upper()} terrain-shortlist candidates; "
                 "land-cover surface filtering is applied before survivor ordering. "
-                "NASA POWER climatology is attached only where a point record exists."
+                "NASA POWER point climatology is attached to every observed land-cover surface survivor plus the original top-100 terrain sample; request failures remain unresolved."
             ),
             "landcover_coverage_percent_of_shortlist": round(coverage, 3),
             "counts": counts,
@@ -475,8 +475,8 @@ def build_report(
             "ranking_after_screen": (
                 "All retained candidates are evaluated against available land cover. "
                 "Surface-screen survivors are ordered by the unchanged core_terrain_index "
-                "descending, then candidate ID. NASA POWER is a second-stage climate "
-                "context check where the point record exists; no new composite score is used."
+                "descending, then candidate ID. NASA POWER is a second-stage context check "
+                "for every land-cover survivor; no new composite score is used."
             ),
             "surface_candidates": surface_candidates,
             "climate_verified_candidates": final_candidates,
@@ -484,14 +484,14 @@ def build_report(
         }
 
     return {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "project": "ANALOG-X",
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "status": "full_shortlist_environmental_screen_with_partial_coverage",
         "purpose": (
             "Apply a land-cover eligibility screen to all retained terrain shortlist "
             "rows before ordering surface-screen survivors; append NASA POWER climatology "
-            "only for candidates with matching point records."
+            "for all observed surface survivors plus the original top-100 terrain sample."
         ),
         "scope": {
             "global_scan_status": global_data.get("status"),
@@ -579,7 +579,8 @@ def build_report(
                 "iterate all retained terrain-shortlist candidates for each target",
                 "join land-cover classes by candidate ID and leave missing or invalid vectors unresolved",
                 "apply explicit bare-ground, rangeland, snow, cloud and other-cover filters before survivor ordering",
-                "join NASA POWER RE climatology where coordinate-matched point data exists",
+                "query NASA POWER RE climatology for all land-cover surface survivors plus the original top-100 terrain sample",
+                "join NASA POWER records by candidate ID first, then validated coordinate fallback; keep request failures unresolved",
                 "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending",
             ],
             "excluded_cover_classes": list(EXCLUDED_COVER),
@@ -595,7 +596,7 @@ def build_report(
         "targets": target_reports,
         "interpretation": [
             "The land-cover pre-screen covers all retained 1,200-row target shortlists, but enrichment coverage is strongly uneven: nearly complete for Moon and sparse for Mars.",
-            "Where NASA POWER climate is available, it is used as a second-stage proxy. Other surface-screen survivors remain climate-pending rather than being treated as passes or failures.",
+            "NASA POWER is requested for every observed surface-screen survivor. A request failure or missing metric is unresolved, while a candidate without a request record remains pending; neither is treated as a pass or climate failure.",
             "Rangeland is never added to bare-ground fraction. This prevents vegetated steppe from passing as exposed ground merely because it is sparse.",
             "The remaining candidates are research leads for specialist review only; they do not establish regolith, mineralogy, subsurface ice, radiation response, thermal safety, rover mobility or mission suitability.",
             "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent.",
