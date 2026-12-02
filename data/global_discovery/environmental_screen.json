@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-02T11:53:39Z",
-  "status": "pilot_environmental_screen",
-  "purpose": "Apply explicit environmental eligibility screens before ordering survivors by the existing terrain-only index.",
+  "generated_at_utc": "2026-12-02T12:03:32Z",
+  "status": "full_shortlist_environmental_screen_with_partial_coverage",
+  "purpose": "Apply a land-cover eligibility screen to all retained terrain shortlist rows before ordering surface-screen survivors; append NASA POWER climatology only for candidates with matching point records.",
   "scope": {
     "global_scan_status": "complete",
     "global_inventory_complete": true,
@@ -15,9 +15,8 @@
       "moon": 1200,
       "mars": 1200
     },
-    "environmental_screen_sample_per_target": 100,
-    "source_shortlist_selection": "First 100 rows in each published core-terrain shortlist, not a random or spatially blocked sample.",
-    "explicit_boundary": "This is a pilot screen of the retained top-100 sample per target. It is not an environmental re-ranking of all 1,200 candidates, not a filter-before-ranking pass across all 5.85 million terrain windows, and not a validated global leaderboard."
+    "screening_scope": "All 1,200 retained terrain candidates per target are iterated. Environmental results are coverage-aware: land-cover records are present for only part of each shortlist and NASA POWER is available for the retained top-100-per-target coordinate subset.",
+    "not_a_global_research_inventory": "This is not a new environmental scan of all 5,852,396 terrain windows or all global land. It filters only the retained 1,200-candidate shortlists; missing enrichment remains unresolved."
   },
   "sources": {
     "land_cover": {
@@ -44,7 +43,7 @@
       "cloud_treatment": "Cloud-class fraction above 5% is unresolved; it is not interpreted as land cover or as an environmental failure.",
       "limitations": [
         "Sentinel-2-derived thematic product; not field observations.",
-        "The current 2,400-row enrichment is partial and especially incomplete in the Mars candidate inventory.",
+        "The 2,400-row land-cover enrichment is partial: 1,238 processed windows overall.",
         "Rangeland is not equivalent to barren ground, exposed substrate or regolith.",
         "The 30 m sampling grid does not create 30 m native information from a 10 m thematic product."
       ]
@@ -56,21 +55,21 @@
         "PRECTOTCORR",
         "RH2M"
       ],
-      "sampled_coordinates_per_target": 100,
+      "coverage": "200 point records across the first 100 terrain-ranked candidates per target; no matching NASA POWER climate layer for the remaining shortlist rows.",
       "limitations": [
         "Gridded climatology, not weather-station data or a forecast.",
         "Precipitation and humidity thresholds are heuristic screening proxies, not a formal UNEP aridity-index or Köppen classification.",
-        "The sample is conditioned on the existing terrain shortlist and is not an unbiased global climate sample.",
         "Two-metre air temperature and climatological precipitation do not measure surface temperature, soil moisture, subsurface ice or mineralogy."
       ]
     }
   },
   "method": {
     "order": [
-      "join land-cover and NASA POWER data to candidate coordinates",
-      "exclude rows with missing, invalid, cloudy or inadequate environmental evidence as unresolved",
-      "apply target-specific bare-ground, rangeland, snow, land-cover and climate triage filters",
-      "sort eligible survivors by unchanged core_terrain_index descending"
+      "iterate all retained terrain-shortlist candidates for each target",
+      "join land-cover classes by candidate ID and leave missing or invalid vectors unresolved",
+      "apply explicit bare-ground, rangeland, snow, cloud and other-cover filters before survivor ordering",
+      "join NASA POWER RE climatology where coordinate-matched point data exists",
+      "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending"
     ],
     "excluded_cover_classes": [
       "trees",
@@ -97,28 +96,39 @@
   },
   "targets": {
     "moon": {
-      "status": "pilot_screen_partial_coverage",
+      "status": "partial_landcover_coverage",
       "target": "moon",
       "screen_name": "Exposed, low-vegetation surface rehearsal",
-      "sample_scope": "First 100 rows of the published target-specific 1200-candidate terrain shortlist, selected by the existing core-terrain order.",
+      "scope": "All 1200 retained MOON terrain-shortlist candidates; land-cover surface filtering is applied before survivor ordering. NASA POWER climatology is attached only where a point record exists.",
+      "landcover_coverage_percent_of_shortlist": 99.583,
       "counts": {
-        "sample_size": 100,
-        "power_records_matched": 100,
-        "landcover_processed": 100,
-        "landcover_unavailable_or_missing": 0,
-        "landcover_below_validity_threshold": 0,
-        "landcover_cloud_screened_unresolved": 5,
-        "fully_observed": 95,
-        "eligible": 2,
-        "excluded": 93,
-        "unresolved": 5,
-        "screened_out": 93
+        "shortlist_candidate_count": 1200,
+        "landcover_processed": 1195,
+        "landcover_unavailable_or_missing": 5,
+        "landcover_below_validity_threshold": 2,
+        "landcover_invalid_or_inconsistent": 0,
+        "cloud_unresolved": 54,
+        "surface_assessed": 1140,
+        "surface_eligible": 26,
+        "surface_excluded": 1114,
+        "power_points_matched": 100,
+        "climate_assessed": 2,
+        "climate_eligible": 2,
+        "climate_excluded": 0,
+        "climate_pending": 24,
+        "climate_unresolved": 0,
+        "surface_unresolved": 60,
+        "climate_checked_surface_candidates": 2
+      },
+      "surface_exclusion_reasons": {
+        "landcover_surface_filter_failed": 1114
       },
       "unresolved_reasons": {
-        "environmental_filter_failed": 93,
-        "landcover_cloud_fraction_above_threshold": 5
+        "landcover_cloud_fraction_above_threshold": 54,
+        "landcover_unavailable": 5,
+        "landcover_coverage_below_threshold": 1
       },
-      "screening_rule": "bare ground >= 60%; rangeland <= 20%; snow/ice <= 10%; cloud class <= 5%; trees + crops + built + water + flooded vegetation <= 10%; NASA POWER annual precipitation <= 1.0 mm/day; relative humidity <= 65%.",
+      "screening_rule": "Land cover: bare ground >= 60%; rangeland <= 20%; snow/ice <= 10%; cloud class <= 5%; trees + crops + built + water + flooded vegetation <= 10%. Where NASA POWER is available: annual precipitation <= 1.0 mm/day and relative humidity <= 65%.",
       "thresholds": {
         "minimum_bare_ground_percent": 60,
         "maximum_rangeland_percent": 20,
@@ -129,13 +139,14 @@
         "maximum_nasa_power_annual_relative_humidity_percent": 65,
         "minimum_landcover_valid_pixel_percent": 90
       },
-      "ranking_after_screen": "Environmental eligibility filters are applied first. Eligible survivors are ordered by the unchanged core_terrain_index (descending), then candidate ID. No composite score is added.",
-      "candidates": [
+      "ranking_after_screen": "All retained candidates are evaluated against available land cover. Surface-screen survivors are ordered by unchanged core_terrain_index descending, then candidate ID. NASA POWER is a second-stage climate context check where the point record exists; no new composite score is used.",
+      "surface_candidates": [
         {
           "id": "Copernicus_DSM_COG_30_S34_00_W071_00_DEM_r12_c72",
           "latitude": -33.1228,
           "longitude": -70.25923,
           "terrain_rank_before_screen": 67,
+          "surface_screen_rank": 1,
           "core_terrain_index": 95.9447,
           "analysis_support_m": 925,
           "window_footprint_km": 5.55,
@@ -161,22 +172,25 @@
               "rangeland": 18.411
             }
           },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "climate_context_pass",
           "nasa_power": {
             "source": "NASA POWER RE climatology point",
             "annual_precipitation_mm_day": 0.7,
             "annual_relative_humidity_percent": 49.05,
             "annual_air_temperature_2m_c": -1.65
           },
-          "eligibility_checks": {
-            "bare_ground_pass": true,
-            "rangeland_limit_pass": true,
-            "snow_ice_pass": true,
-            "cloud_fraction_pass": true,
-            "anthropogenic_or_wet_cover_pass": true,
+          "climate_eligibility_checks": {
             "precipitation_proxy_pass": true,
             "humidity_context_pass": true
           },
-          "interpretation": "Eligible for specialist review and field-campaign prioritisation only; not a validated planetary analog or rover-suitability decision.",
+          "interpretation": "Passes the heuristic land-cover surface screen and the available NASA POWER climatology proxy; eligible for specialist review only, not a validated planetary analog or rover suitability decision.",
           "screen_rank": 1
         },
         {
@@ -184,6 +198,7 @@
           "latitude": 39.47807,
           "longitude": 74.47716,
           "terrain_rank_before_screen": 71,
+          "surface_screen_rank": 2,
           "core_terrain_index": 95.9028,
           "analysis_support_m": 925,
           "window_footprint_km": 5.55,
@@ -207,49 +222,2131 @@
               "rangeland": 2.673
             }
           },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "climate_context_pass",
           "nasa_power": {
             "source": "NASA POWER RE climatology point",
             "annual_precipitation_mm_day": 0.29,
             "annual_relative_humidity_percent": 48.47,
             "annual_air_temperature_2m_c": -0.03
           },
-          "eligibility_checks": {
+          "climate_eligibility_checks": {
+            "precipitation_proxy_pass": true,
+            "humidity_context_pass": true
+          },
+          "interpretation": "Passes the heuristic land-cover surface screen and the available NASA POWER climatology proxy; eligible for specialist review only, not a validated planetary analog or rover suitability decision.",
+          "screen_rank": 2
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N39_00_E073_00_DEM_r66_c66",
+          "latitude": 39.43524,
+          "longitude": 73.72919,
+          "terrain_rank_before_screen": 167,
+          "surface_screen_rank": 3,
+          "core_terrain_index": 94.739,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.299042701721191,
+            "p90_slope_deg": 23.406187057495117,
+            "p95_slope_deg": 26.15671730041504,
+            "p90_local_relief_m": 967.1279296875,
+            "elevation_iqr_m": 532.391845703125,
+            "detrended_roughness_rms_m": 167.429990258296,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 90.229,
+              "snow_ice": 9.289,
+              "rangeland": 0.482
+            }
+          },
+          "surface_eligibility_checks": {
             "bare_ground_pass": true,
             "rangeland_limit_pass": true,
             "snow_ice_pass": true,
             "cloud_fraction_pass": true,
-            "anthropogenic_or_wet_cover_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S34_00_W070_00_DEM_r30_c12",
+          "latitude": -33.27241,
+          "longitude": -69.85411,
+          "terrain_rank_before_screen": 209,
+          "surface_screen_rank": 4,
+          "core_terrain_index": 94.3792,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.067132949829102,
+            "p90_slope_deg": 22.814208984375,
+            "p95_slope_deg": 25.53997802734375,
+            "p90_local_relief_m": 973.3892822265625,
+            "elevation_iqr_m": 418.39178466796875,
+            "detrended_roughness_rms_m": 269.9275897078617,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 36.11111111111111,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 88.573,
+              "snow_ice": 3.874,
+              "rangeland": 7.553
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+          "latitude": 39.3274,
+          "longitude": 68.3495,
+          "terrain_rank_before_screen": 247,
+          "surface_screen_rank": 5,
+          "core_terrain_index": 94.1334,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.784820556640625,
+            "p90_slope_deg": 21.970478057861328,
+            "p95_slope_deg": 23.60418701171875,
+            "p90_local_relief_m": 974.525634765625,
+            "elevation_iqr_m": 451.8729248046875,
+            "detrended_roughness_rms_m": 159.80125080795696,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 77.984,
+              "snow_ice": 5.765,
+              "rangeland": 16.251
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N34_00_E078_00_DEM_r72_c78",
+          "latitude": 34.39171,
+          "longitude": 78.80087,
+          "terrain_rank_before_screen": 277,
+          "surface_screen_rank": 6,
+          "core_terrain_index": 93.9322,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.427515983581543,
+            "p90_slope_deg": 22.793601989746094,
+            "p95_slope_deg": 24.279977798461914,
+            "p90_local_relief_m": 924.257080078125,
+            "elevation_iqr_m": 507.4093017578125,
+            "detrended_roughness_rms_m": 263.7047504993645,
+            "slope_under_5_deg_pct": 13.88888888888889,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.009,
+              "bare_ground": 78.449,
+              "snow_ice": 5.654,
+              "rangeland": 15.889
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S32_00_W070_00_DEM_r42_c6",
+          "latitude": -31.37231,
+          "longitude": -69.91638,
+          "terrain_rank_before_screen": 288,
+          "surface_screen_rank": 7,
+          "core_terrain_index": 93.8977,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.936578750610352,
+            "p90_slope_deg": 22.689088821411133,
+            "p95_slope_deg": 26.609054565429688,
+            "p90_local_relief_m": 1023.239990234375,
+            "elevation_iqr_m": 391.0008544921875,
+            "detrended_roughness_rms_m": 151.9071498701311,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 99.971,
+              "snow_ice": 0.023,
+              "rangeland": 0.006
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S26_00_W069_00_DEM_r78_c48",
+          "latitude": -25.67587,
+          "longitude": -68.5299,
+          "terrain_rank_before_screen": 295,
+          "surface_screen_rank": 8,
+          "core_terrain_index": 93.8093,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.441166877746582,
+            "p90_slope_deg": 23.486291885375977,
+            "p95_slope_deg": 24.169527053833008,
+            "p90_local_relief_m": 948.456787109375,
+            "elevation_iqr_m": 529.316162109375,
+            "detrended_roughness_rms_m": 178.12800224739598,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 27.77777777777778,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 99.474,
+              "rangeland": 0.526
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S25_00_W069_00_DEM_r48_c78",
+          "latitude": -24.42428,
+          "longitude": -68.26092,
+          "terrain_rank_before_screen": 307,
+          "surface_screen_rank": 9,
+          "core_terrain_index": 93.7076,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.046407699584961,
+            "p90_slope_deg": 22.806133270263672,
+            "p95_slope_deg": 23.83783721923828,
+            "p90_local_relief_m": 950.651123046875,
+            "elevation_iqr_m": 485.0333251953125,
+            "detrended_roughness_rms_m": 149.55202252206678,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 96.812,
+              "snow_ice": 0.015,
+              "rangeland": 3.173
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+          "latitude": 36.18619,
+          "longitude": 71.50364,
+          "terrain_rank_before_screen": 359,
+          "surface_screen_rank": 10,
+          "core_terrain_index": 93.3531,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.635112762451172,
+            "p90_slope_deg": 23.22909164428711,
+            "p95_slope_deg": 24.487415313720703,
+            "p90_local_relief_m": 944.66015625,
+            "elevation_iqr_m": 274.753173828125,
+            "detrended_roughness_rms_m": 225.67351226150748,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 83.357,
+              "snow_ice": 0.359,
+              "rangeland": 16.283
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S35_00_W071_00_DEM_r54_c48",
+          "latitude": -34.47039,
+          "longitude": -70.49756,
+          "terrain_rank_before_screen": 438,
+          "surface_screen_rank": 11,
+          "core_terrain_index": 92.8642,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.402008056640625,
+            "p90_slope_deg": 23.525463104248047,
+            "p95_slope_deg": 24.623626708984375,
+            "p90_local_relief_m": 941.517822265625,
+            "elevation_iqr_m": 384.87493896484375,
+            "detrended_roughness_rms_m": 210.02115692452645,
+            "slope_under_5_deg_pct": 22.22222222222222,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.459,
+              "bare_ground": 81.861,
+              "rangeland": 17.68
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+          "latitude": 36.03792,
+          "longitude": 72.58364,
+          "terrain_rank_before_screen": 555,
+          "surface_screen_rank": 12,
+          "core_terrain_index": 92.2808,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.362350463867188,
+            "p90_slope_deg": 22.44400405883789,
+            "p95_slope_deg": 24.331281661987305,
+            "p90_local_relief_m": 917.0009765625,
+            "elevation_iqr_m": 270.1114501953125,
+            "detrended_roughness_rms_m": 198.4844523239221,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 78.112,
+              "snow_ice": 5.584,
+              "rangeland": 16.304
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S32_00_W071_00_DEM_r36_c90",
+          "latitude": -31.32464,
+          "longitude": -70.10281,
+          "terrain_rank_before_screen": 614,
+          "surface_screen_rank": 13,
+          "core_terrain_index": 92.0539,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.631094932556152,
+            "p90_slope_deg": 23.19386100769043,
+            "p95_slope_deg": 23.85956573486328,
+            "p90_local_relief_m": 927.23828125,
+            "elevation_iqr_m": 431.62255859375,
+            "detrended_roughness_rms_m": 212.76271693391575,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 90.98,
+              "snow_ice": 5.876,
+              "rangeland": 3.144
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S25_00_W068_00_DEM_r30_c24",
+          "latitude": -24.27391,
+          "longitude": -67.75972,
+          "terrain_rank_before_screen": 694,
+          "surface_screen_rank": 14,
+          "core_terrain_index": 91.7277,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 12.66750717163086,
+            "p90_slope_deg": 23.17890739440918,
+            "p95_slope_deg": 24.51910400390625,
+            "p90_local_relief_m": 969.437744140625,
+            "elevation_iqr_m": 581.087158203125,
+            "detrended_roughness_rms_m": 187.5465753277562,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 100
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S16_00_W075_00_DEM_r42_c48",
+          "latitude": -15.3759,
+          "longitude": -74.56042,
+          "terrain_rank_before_screen": 808,
+          "surface_screen_rank": 15,
+          "core_terrain_index": 91.2895,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.489474296569824,
+            "p90_slope_deg": 23.74789047241211,
+            "p95_slope_deg": 24.66071319580078,
+            "p90_local_relief_m": 928.5841674804688,
+            "elevation_iqr_m": 809.7202301025391,
+            "detrended_roughness_rms_m": 137.45947061470108,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 30.555555555555557,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.02,
+              "crops": 3.173,
+              "built_area": 0.129,
+              "bare_ground": 93.812,
+              "rangeland": 2.866
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S33_00_W070_00_DEM_r108_c12",
+          "latitude": -32.92328,
+          "longitude": -69.86186,
+          "terrain_rank_before_screen": 809,
+          "surface_screen_rank": 16,
+          "core_terrain_index": 91.2807,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.43342399597168,
+            "p90_slope_deg": 24.17949676513672,
+            "p95_slope_deg": 25.7056827545166,
+            "p90_local_relief_m": 945.0234375,
+            "elevation_iqr_m": 740.6987915039062,
+            "detrended_roughness_rms_m": 206.43844763303855,
+            "slope_under_5_deg_pct": 11.11111111111111,
+            "slope_over_20_deg_pct": 30.555555555555557,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 87.386,
+              "rangeland": 12.614
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E082_00_DEM_r90_c24",
+          "latitude": 36.23462,
+          "longitude": 82.26808,
+          "terrain_rank_before_screen": 848,
+          "surface_screen_rank": 17,
+          "core_terrain_index": 91.1337,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.968591690063477,
+            "p90_slope_deg": 23.270933151245117,
+            "p95_slope_deg": 25.130748748779297,
+            "p90_local_relief_m": 944.239501953125,
+            "elevation_iqr_m": 370.5224609375,
+            "detrended_roughness_rms_m": 157.15853694441222,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 80.669,
+              "snow_ice": 5.969,
+              "rangeland": 13.362
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E082_00_DEM_r78_c48",
+          "latitude": 36.33178,
+          "longitude": 82.51699,
+          "terrain_rank_before_screen": 853,
+          "surface_screen_rank": 18,
+          "core_terrain_index": 91.1191,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.827933311462402,
+            "p90_slope_deg": 24.653404235839844,
+            "p95_slope_deg": 26.07618522644043,
+            "p90_local_relief_m": 986.783203125,
+            "elevation_iqr_m": 375.05615234375,
+            "detrended_roughness_rms_m": 235.42580770989088,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 30.555555555555557,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 80.576,
+              "snow_ice": 7.947,
+              "rangeland": 11.477
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S34_00_W070_00_DEM_r48_c24",
+          "latitude": -33.42334,
+          "longitude": -69.7362,
+          "terrain_rank_before_screen": 888,
+          "surface_screen_rank": 19,
+          "core_terrain_index": 90.9919,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.576560974121094,
+            "p90_slope_deg": 22.119415283203125,
+            "p95_slope_deg": 24.803482055664062,
+            "p90_local_relief_m": 914.9803466796875,
+            "elevation_iqr_m": 519.0767822265625,
+            "detrended_roughness_rms_m": 194.64017450639426,
+            "slope_under_5_deg_pct": 11.11111111111111,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.05,
+              "bare_ground": 84.961,
+              "snow_ice": 7.132,
+              "rangeland": 7.857
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E078_00_DEM_r48_c18",
+          "latitude": 36.57964,
+          "longitude": 78.19475,
+          "terrain_rank_before_screen": 923,
+          "surface_screen_rank": 20,
+          "core_terrain_index": 90.8688,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 12.867830276489258,
+            "p90_slope_deg": 22.98819351196289,
+            "p95_slope_deg": 25.20486831665039,
+            "p90_local_relief_m": 936.47119140625,
+            "elevation_iqr_m": 339.5498046875,
+            "detrended_roughness_rms_m": 244.36675159800208,
+            "slope_under_5_deg_pct": 11.11111111111111,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.374,
+              "bare_ground": 82.969,
+              "rangeland": 16.657
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r6_c18",
+          "latitude": 31.92897,
+          "longitude": 78.17558,
+          "terrain_rank_before_screen": 930,
+          "surface_screen_rank": 21,
+          "core_terrain_index": 90.8543,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.307394027709961,
+            "p90_slope_deg": 21.671403884887695,
+            "p95_slope_deg": 22.6832218170166,
+            "p90_local_relief_m": 933.381103515625,
+            "elevation_iqr_m": 527.0897216796875,
+            "detrended_roughness_rms_m": 203.3196711194572,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 79.547,
+              "snow_ice": 6.919,
+              "rangeland": 13.534
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S28_00_W068_00_DEM_r30_c0",
+          "latitude": -27.27541,
+          "longitude": -67.97853,
+          "terrain_rank_before_screen": 949,
+          "surface_screen_rank": 22,
+          "core_terrain_index": 90.7984,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.86378288269043,
+            "p90_slope_deg": 24.6759033203125,
+            "p95_slope_deg": 26.07900619506836,
+            "p90_local_relief_m": 992.2633056640625,
+            "elevation_iqr_m": 332.935791015625,
+            "detrended_roughness_rms_m": 185.22917401084163,
+            "slope_under_5_deg_pct": 3.3333333333333335,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 87.214,
+              "rangeland": 12.786
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N32_00_E079_00_DEM_r108_c90",
+          "latitude": 32.0851,
+          "longitude": 79.90959,
+          "terrain_rank_before_screen": 1090,
+          "surface_screen_rank": 23,
+          "core_terrain_index": 90.2546,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.46714973449707,
+            "p90_slope_deg": 22.218555450439453,
+            "p95_slope_deg": 23.298837661743164,
+            "p90_local_relief_m": 893.798095703125,
+            "elevation_iqr_m": 540.7366943359375,
+            "detrended_roughness_rms_m": 194.65565967124792,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.067,
+              "bare_ground": 77.233,
+              "snow_ice": 6.034,
+              "rangeland": 16.666
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S33_00_W070_00_DEM_r30_c30",
+          "latitude": -32.27356,
+          "longitude": -69.67887,
+          "terrain_rank_before_screen": 1092,
+          "surface_screen_rank": 24,
+          "core_terrain_index": 90.2354,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.203147888183594,
+            "p90_slope_deg": 21.3287353515625,
+            "p95_slope_deg": 22.795970916748047,
+            "p90_local_relief_m": 995.54931640625,
+            "elevation_iqr_m": 403.1470947265625,
+            "detrended_roughness_rms_m": 164.8492588683236,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 13.88888888888889,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 92.029,
+              "snow_ice": 1.461,
+              "rangeland": 6.51
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N38_00_E088_00_DEM_r18_c60",
+          "latitude": 38.83017,
+          "longitude": 88.66896,
+          "terrain_rank_before_screen": 1130,
+          "surface_screen_rank": 25,
+          "core_terrain_index": 90.0958,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.769330978393555,
+            "p90_slope_deg": 22.658851623535156,
+            "p95_slope_deg": 25.162452697753906,
+            "p90_local_relief_m": 972.579345703125,
+            "elevation_iqr_m": 518.5322875976562,
+            "detrended_roughness_rms_m": 188.4912433146767,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 95.112,
+              "rangeland": 4.888
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+          "latitude": 31.79257,
+          "longitude": 78.88296,
+          "terrain_rank_before_screen": 1193,
+          "surface_screen_rank": 26,
+          "core_terrain_index": 89.8878,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.065143585205078,
+            "p90_slope_deg": 23.818790435791016,
+            "p95_slope_deg": 27.877744674682617,
+            "p90_local_relief_m": 957.11865234375,
+            "elevation_iqr_m": 390.87408447265625,
+            "detrended_roughness_rms_m": 259.0694394143972,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 25,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 83.018,
+              "rangeland": 16.982
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        }
+      ],
+      "climate_verified_candidates": [
+        {
+          "id": "Copernicus_DSM_COG_30_S34_00_W071_00_DEM_r12_c72",
+          "latitude": -33.1228,
+          "longitude": -70.25923,
+          "terrain_rank_before_screen": 67,
+          "surface_screen_rank": 1,
+          "core_terrain_index": 95.9447,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.040422439575195,
+            "p90_slope_deg": 22.93106460571289,
+            "p95_slope_deg": 24.416343688964844,
+            "p90_local_relief_m": 996.19091796875,
+            "elevation_iqr_m": 334.7908935546875,
+            "detrended_roughness_rms_m": 236.0870727896215,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.581,
+              "built_area": 0.012,
+              "bare_ground": 80.368,
+              "snow_ice": 0.628,
+              "rangeland": 18.411
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "climate_context_pass",
+          "nasa_power": {
+            "source": "NASA POWER RE climatology point",
+            "annual_precipitation_mm_day": 0.7,
+            "annual_relative_humidity_percent": 49.05,
+            "annual_air_temperature_2m_c": -1.65
+          },
+          "climate_eligibility_checks": {
             "precipitation_proxy_pass": true,
             "humidity_context_pass": true
           },
-          "interpretation": "Eligible for specialist review and field-campaign prioritisation only; not a validated planetary analog or rover-suitability decision.",
+          "interpretation": "Passes the heuristic land-cover surface screen and the available NASA POWER climatology proxy; eligible for specialist review only, not a validated planetary analog or rover suitability decision.",
+          "screen_rank": 1
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N39_00_E074_00_DEM_r60_c42",
+          "latitude": 39.47807,
+          "longitude": 74.47716,
+          "terrain_rank_before_screen": 71,
+          "surface_screen_rank": 2,
+          "core_terrain_index": 95.9028,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.46755599975586,
+            "p90_slope_deg": 22.648662567138672,
+            "p95_slope_deg": 24.717578887939453,
+            "p90_local_relief_m": 945.5205078125,
+            "elevation_iqr_m": 502.87615966796875,
+            "detrended_roughness_rms_m": 193.24151229402685,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 92.766,
+              "snow_ice": 4.561,
+              "rangeland": 2.673
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "climate_context_pass",
+          "nasa_power": {
+            "source": "NASA POWER RE climatology point",
+            "annual_precipitation_mm_day": 0.29,
+            "annual_relative_humidity_percent": 48.47,
+            "annual_air_temperature_2m_c": -0.03
+          },
+          "climate_eligibility_checks": {
+            "precipitation_proxy_pass": true,
+            "humidity_context_pass": true
+          },
+          "interpretation": "Passes the heuristic land-cover surface screen and the available NASA POWER climatology proxy; eligible for specialist review only, not a validated planetary analog or rover suitability decision.",
           "screen_rank": 2
+        }
+      ],
+      "climate_pending_candidates": [
+        {
+          "id": "Copernicus_DSM_COG_30_N39_00_E073_00_DEM_r66_c66",
+          "latitude": 39.43524,
+          "longitude": 73.72919,
+          "terrain_rank_before_screen": 167,
+          "surface_screen_rank": 3,
+          "core_terrain_index": 94.739,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.299042701721191,
+            "p90_slope_deg": 23.406187057495117,
+            "p95_slope_deg": 26.15671730041504,
+            "p90_local_relief_m": 967.1279296875,
+            "elevation_iqr_m": 532.391845703125,
+            "detrended_roughness_rms_m": 167.429990258296,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 90.229,
+              "snow_ice": 9.289,
+              "rangeland": 0.482
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S34_00_W070_00_DEM_r30_c12",
+          "latitude": -33.27241,
+          "longitude": -69.85411,
+          "terrain_rank_before_screen": 209,
+          "surface_screen_rank": 4,
+          "core_terrain_index": 94.3792,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.067132949829102,
+            "p90_slope_deg": 22.814208984375,
+            "p95_slope_deg": 25.53997802734375,
+            "p90_local_relief_m": 973.3892822265625,
+            "elevation_iqr_m": 418.39178466796875,
+            "detrended_roughness_rms_m": 269.9275897078617,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 36.11111111111111,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 88.573,
+              "snow_ice": 3.874,
+              "rangeland": 7.553
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+          "latitude": 39.3274,
+          "longitude": 68.3495,
+          "terrain_rank_before_screen": 247,
+          "surface_screen_rank": 5,
+          "core_terrain_index": 94.1334,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.784820556640625,
+            "p90_slope_deg": 21.970478057861328,
+            "p95_slope_deg": 23.60418701171875,
+            "p90_local_relief_m": 974.525634765625,
+            "elevation_iqr_m": 451.8729248046875,
+            "detrended_roughness_rms_m": 159.80125080795696,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 77.984,
+              "snow_ice": 5.765,
+              "rangeland": 16.251
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N34_00_E078_00_DEM_r72_c78",
+          "latitude": 34.39171,
+          "longitude": 78.80087,
+          "terrain_rank_before_screen": 277,
+          "surface_screen_rank": 6,
+          "core_terrain_index": 93.9322,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.427515983581543,
+            "p90_slope_deg": 22.793601989746094,
+            "p95_slope_deg": 24.279977798461914,
+            "p90_local_relief_m": 924.257080078125,
+            "elevation_iqr_m": 507.4093017578125,
+            "detrended_roughness_rms_m": 263.7047504993645,
+            "slope_under_5_deg_pct": 13.88888888888889,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.009,
+              "bare_ground": 78.449,
+              "snow_ice": 5.654,
+              "rangeland": 15.889
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S32_00_W070_00_DEM_r42_c6",
+          "latitude": -31.37231,
+          "longitude": -69.91638,
+          "terrain_rank_before_screen": 288,
+          "surface_screen_rank": 7,
+          "core_terrain_index": 93.8977,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.936578750610352,
+            "p90_slope_deg": 22.689088821411133,
+            "p95_slope_deg": 26.609054565429688,
+            "p90_local_relief_m": 1023.239990234375,
+            "elevation_iqr_m": 391.0008544921875,
+            "detrended_roughness_rms_m": 151.9071498701311,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 99.971,
+              "snow_ice": 0.023,
+              "rangeland": 0.006
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S26_00_W069_00_DEM_r78_c48",
+          "latitude": -25.67587,
+          "longitude": -68.5299,
+          "terrain_rank_before_screen": 295,
+          "surface_screen_rank": 8,
+          "core_terrain_index": 93.8093,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.441166877746582,
+            "p90_slope_deg": 23.486291885375977,
+            "p95_slope_deg": 24.169527053833008,
+            "p90_local_relief_m": 948.456787109375,
+            "elevation_iqr_m": 529.316162109375,
+            "detrended_roughness_rms_m": 178.12800224739598,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 27.77777777777778,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 99.474,
+              "rangeland": 0.526
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S25_00_W069_00_DEM_r48_c78",
+          "latitude": -24.42428,
+          "longitude": -68.26092,
+          "terrain_rank_before_screen": 307,
+          "surface_screen_rank": 9,
+          "core_terrain_index": 93.7076,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.046407699584961,
+            "p90_slope_deg": 22.806133270263672,
+            "p95_slope_deg": 23.83783721923828,
+            "p90_local_relief_m": 950.651123046875,
+            "elevation_iqr_m": 485.0333251953125,
+            "detrended_roughness_rms_m": 149.55202252206678,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 96.812,
+              "snow_ice": 0.015,
+              "rangeland": 3.173
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+          "latitude": 36.18619,
+          "longitude": 71.50364,
+          "terrain_rank_before_screen": 359,
+          "surface_screen_rank": 10,
+          "core_terrain_index": 93.3531,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.635112762451172,
+            "p90_slope_deg": 23.22909164428711,
+            "p95_slope_deg": 24.487415313720703,
+            "p90_local_relief_m": 944.66015625,
+            "elevation_iqr_m": 274.753173828125,
+            "detrended_roughness_rms_m": 225.67351226150748,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 83.357,
+              "snow_ice": 0.359,
+              "rangeland": 16.283
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S35_00_W071_00_DEM_r54_c48",
+          "latitude": -34.47039,
+          "longitude": -70.49756,
+          "terrain_rank_before_screen": 438,
+          "surface_screen_rank": 11,
+          "core_terrain_index": 92.8642,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.402008056640625,
+            "p90_slope_deg": 23.525463104248047,
+            "p95_slope_deg": 24.623626708984375,
+            "p90_local_relief_m": 941.517822265625,
+            "elevation_iqr_m": 384.87493896484375,
+            "detrended_roughness_rms_m": 210.02115692452645,
+            "slope_under_5_deg_pct": 22.22222222222222,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.459,
+              "bare_ground": 81.861,
+              "rangeland": 17.68
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+          "latitude": 36.03792,
+          "longitude": 72.58364,
+          "terrain_rank_before_screen": 555,
+          "surface_screen_rank": 12,
+          "core_terrain_index": 92.2808,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.362350463867188,
+            "p90_slope_deg": 22.44400405883789,
+            "p95_slope_deg": 24.331281661987305,
+            "p90_local_relief_m": 917.0009765625,
+            "elevation_iqr_m": 270.1114501953125,
+            "detrended_roughness_rms_m": 198.4844523239221,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 78.112,
+              "snow_ice": 5.584,
+              "rangeland": 16.304
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S32_00_W071_00_DEM_r36_c90",
+          "latitude": -31.32464,
+          "longitude": -70.10281,
+          "terrain_rank_before_screen": 614,
+          "surface_screen_rank": 13,
+          "core_terrain_index": 92.0539,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.631094932556152,
+            "p90_slope_deg": 23.19386100769043,
+            "p95_slope_deg": 23.85956573486328,
+            "p90_local_relief_m": 927.23828125,
+            "elevation_iqr_m": 431.62255859375,
+            "detrended_roughness_rms_m": 212.76271693391575,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 90.98,
+              "snow_ice": 5.876,
+              "rangeland": 3.144
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S25_00_W068_00_DEM_r30_c24",
+          "latitude": -24.27391,
+          "longitude": -67.75972,
+          "terrain_rank_before_screen": 694,
+          "surface_screen_rank": 14,
+          "core_terrain_index": 91.7277,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 12.66750717163086,
+            "p90_slope_deg": 23.17890739440918,
+            "p95_slope_deg": 24.51910400390625,
+            "p90_local_relief_m": 969.437744140625,
+            "elevation_iqr_m": 581.087158203125,
+            "detrended_roughness_rms_m": 187.5465753277562,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 100
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S16_00_W075_00_DEM_r42_c48",
+          "latitude": -15.3759,
+          "longitude": -74.56042,
+          "terrain_rank_before_screen": 808,
+          "surface_screen_rank": 15,
+          "core_terrain_index": 91.2895,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.489474296569824,
+            "p90_slope_deg": 23.74789047241211,
+            "p95_slope_deg": 24.66071319580078,
+            "p90_local_relief_m": 928.5841674804688,
+            "elevation_iqr_m": 809.7202301025391,
+            "detrended_roughness_rms_m": 137.45947061470108,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 30.555555555555557,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.02,
+              "crops": 3.173,
+              "built_area": 0.129,
+              "bare_ground": 93.812,
+              "rangeland": 2.866
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S33_00_W070_00_DEM_r108_c12",
+          "latitude": -32.92328,
+          "longitude": -69.86186,
+          "terrain_rank_before_screen": 809,
+          "surface_screen_rank": 16,
+          "core_terrain_index": 91.2807,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.43342399597168,
+            "p90_slope_deg": 24.17949676513672,
+            "p95_slope_deg": 25.7056827545166,
+            "p90_local_relief_m": 945.0234375,
+            "elevation_iqr_m": 740.6987915039062,
+            "detrended_roughness_rms_m": 206.43844763303855,
+            "slope_under_5_deg_pct": 11.11111111111111,
+            "slope_over_20_deg_pct": 30.555555555555557,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 87.386,
+              "rangeland": 12.614
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E082_00_DEM_r90_c24",
+          "latitude": 36.23462,
+          "longitude": 82.26808,
+          "terrain_rank_before_screen": 848,
+          "surface_screen_rank": 17,
+          "core_terrain_index": 91.1337,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.968591690063477,
+            "p90_slope_deg": 23.270933151245117,
+            "p95_slope_deg": 25.130748748779297,
+            "p90_local_relief_m": 944.239501953125,
+            "elevation_iqr_m": 370.5224609375,
+            "detrended_roughness_rms_m": 157.15853694441222,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 80.669,
+              "snow_ice": 5.969,
+              "rangeland": 13.362
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E082_00_DEM_r78_c48",
+          "latitude": 36.33178,
+          "longitude": 82.51699,
+          "terrain_rank_before_screen": 853,
+          "surface_screen_rank": 18,
+          "core_terrain_index": 91.1191,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.827933311462402,
+            "p90_slope_deg": 24.653404235839844,
+            "p95_slope_deg": 26.07618522644043,
+            "p90_local_relief_m": 986.783203125,
+            "elevation_iqr_m": 375.05615234375,
+            "detrended_roughness_rms_m": 235.42580770989088,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 30.555555555555557,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 80.576,
+              "snow_ice": 7.947,
+              "rangeland": 11.477
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S34_00_W070_00_DEM_r48_c24",
+          "latitude": -33.42334,
+          "longitude": -69.7362,
+          "terrain_rank_before_screen": 888,
+          "surface_screen_rank": 19,
+          "core_terrain_index": 90.9919,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.576560974121094,
+            "p90_slope_deg": 22.119415283203125,
+            "p95_slope_deg": 24.803482055664062,
+            "p90_local_relief_m": 914.9803466796875,
+            "elevation_iqr_m": 519.0767822265625,
+            "detrended_roughness_rms_m": 194.64017450639426,
+            "slope_under_5_deg_pct": 11.11111111111111,
+            "slope_over_20_deg_pct": 19.444444444444446,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.05,
+              "bare_ground": 84.961,
+              "snow_ice": 7.132,
+              "rangeland": 7.857
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N36_00_E078_00_DEM_r48_c18",
+          "latitude": 36.57964,
+          "longitude": 78.19475,
+          "terrain_rank_before_screen": 923,
+          "surface_screen_rank": 20,
+          "core_terrain_index": 90.8688,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 12.867830276489258,
+            "p90_slope_deg": 22.98819351196289,
+            "p95_slope_deg": 25.20486831665039,
+            "p90_local_relief_m": 936.47119140625,
+            "elevation_iqr_m": 339.5498046875,
+            "detrended_roughness_rms_m": 244.36675159800208,
+            "slope_under_5_deg_pct": 11.11111111111111,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.374,
+              "bare_ground": 82.969,
+              "rangeland": 16.657
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r6_c18",
+          "latitude": 31.92897,
+          "longitude": 78.17558,
+          "terrain_rank_before_screen": 930,
+          "surface_screen_rank": 21,
+          "core_terrain_index": 90.8543,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.307394027709961,
+            "p90_slope_deg": 21.671403884887695,
+            "p95_slope_deg": 22.6832218170166,
+            "p90_local_relief_m": 933.381103515625,
+            "elevation_iqr_m": 527.0897216796875,
+            "detrended_roughness_rms_m": 203.3196711194572,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 22.22222222222222,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 79.547,
+              "snow_ice": 6.919,
+              "rangeland": 13.534
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S28_00_W068_00_DEM_r30_c0",
+          "latitude": -27.27541,
+          "longitude": -67.97853,
+          "terrain_rank_before_screen": 949,
+          "surface_screen_rank": 22,
+          "core_terrain_index": 90.7984,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.86378288269043,
+            "p90_slope_deg": 24.6759033203125,
+            "p95_slope_deg": 26.07900619506836,
+            "p90_local_relief_m": 992.2633056640625,
+            "elevation_iqr_m": 332.935791015625,
+            "detrended_roughness_rms_m": 185.22917401084163,
+            "slope_under_5_deg_pct": 3.3333333333333335,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 87.214,
+              "rangeland": 12.786
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N32_00_E079_00_DEM_r108_c90",
+          "latitude": 32.0851,
+          "longitude": 79.90959,
+          "terrain_rank_before_screen": 1090,
+          "surface_screen_rank": 23,
+          "core_terrain_index": 90.2546,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 13.46714973449707,
+            "p90_slope_deg": 22.218555450439453,
+            "p95_slope_deg": 23.298837661743164,
+            "p90_local_relief_m": 893.798095703125,
+            "elevation_iqr_m": 540.7366943359375,
+            "detrended_roughness_rms_m": 194.65565967124792,
+            "slope_under_5_deg_pct": 5.555555555555555,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 0.067,
+              "bare_ground": 77.233,
+              "snow_ice": 6.034,
+              "rangeland": 16.666
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_S33_00_W070_00_DEM_r30_c30",
+          "latitude": -32.27356,
+          "longitude": -69.67887,
+          "terrain_rank_before_screen": 1092,
+          "surface_screen_rank": 24,
+          "core_terrain_index": 90.2354,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.203147888183594,
+            "p90_slope_deg": 21.3287353515625,
+            "p95_slope_deg": 22.795970916748047,
+            "p90_local_relief_m": 995.54931640625,
+            "elevation_iqr_m": 403.1470947265625,
+            "detrended_roughness_rms_m": 164.8492588683236,
+            "slope_under_5_deg_pct": 8.333333333333332,
+            "slope_over_20_deg_pct": 13.88888888888889,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 92.029,
+              "snow_ice": 1.461,
+              "rangeland": 6.51
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N38_00_E088_00_DEM_r18_c60",
+          "latitude": 38.83017,
+          "longitude": 88.66896,
+          "terrain_rank_before_screen": 1130,
+          "surface_screen_rank": 25,
+          "core_terrain_index": 90.0958,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.769330978393555,
+            "p90_slope_deg": 22.658851623535156,
+            "p95_slope_deg": 25.162452697753906,
+            "p90_local_relief_m": 972.579345703125,
+            "elevation_iqr_m": 518.5322875976562,
+            "detrended_roughness_rms_m": 188.4912433146767,
+            "slope_under_5_deg_pct": 0,
+            "slope_over_20_deg_pct": 16.666666666666664,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 95.112,
+              "rangeland": 4.888
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
+        },
+        {
+          "id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+          "latitude": 31.79257,
+          "longitude": 78.88296,
+          "terrain_rank_before_screen": 1193,
+          "surface_screen_rank": 26,
+          "core_terrain_index": 89.8878,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 14.065143585205078,
+            "p90_slope_deg": 23.818790435791016,
+            "p95_slope_deg": 27.877744674682617,
+            "p90_local_relief_m": 957.11865234375,
+            "elevation_iqr_m": 390.87408447265625,
+            "detrended_roughness_rms_m": 259.0694394143972,
+            "slope_under_5_deg_pct": 2.7777777777777777,
+            "slope_over_20_deg_pct": 25,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "bare_ground": 83.018,
+              "rangeland": 16.982
+            }
+          },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "pending_nasa_power_context",
+          "nasa_power": null,
+          "climate_eligibility_checks": null,
+          "interpretation": "Passes the heuristic land-cover surface screen and is eligible for climate-context review; not a validated planetary analog or rover suitability decision."
         }
       ]
     },
     "mars": {
-      "status": "pilot_screen_partial_coverage",
+      "status": "partial_landcover_coverage",
       "target": "mars",
       "screen_name": "Dry, predominantly bare-surface field-process rehearsal",
-      "sample_scope": "First 100 rows of the published target-specific 1200-candidate terrain shortlist, selected by the existing core-terrain order.",
+      "scope": "All 1200 retained MARS terrain-shortlist candidates; land-cover surface filtering is applied before survivor ordering. NASA POWER climatology is attached only where a point record exists.",
+      "landcover_coverage_percent_of_shortlist": 3.583,
       "counts": {
-        "sample_size": 100,
-        "power_records_matched": 100,
+        "shortlist_candidate_count": 1200,
         "landcover_processed": 43,
-        "landcover_unavailable_or_missing": 57,
+        "landcover_unavailable_or_missing": 1157,
         "landcover_below_validity_threshold": 0,
-        "landcover_cloud_screened_unresolved": 0,
-        "fully_observed": 43,
-        "eligible": 1,
-        "excluded": 42,
-        "unresolved": 57,
-        "screened_out": 42
+        "landcover_invalid_or_inconsistent": 0,
+        "cloud_unresolved": 0,
+        "surface_assessed": 43,
+        "surface_eligible": 1,
+        "surface_excluded": 42,
+        "power_points_matched": 100,
+        "climate_assessed": 1,
+        "climate_eligible": 1,
+        "climate_excluded": 0,
+        "climate_pending": 0,
+        "climate_unresolved": 0,
+        "surface_unresolved": 1157,
+        "climate_checked_surface_candidates": 1
+      },
+      "surface_exclusion_reasons": {
+        "landcover_surface_filter_failed": 42
       },
       "unresolved_reasons": {
-        "environmental_filter_failed": 42,
-        "landcover_unavailable": 57
+        "landcover_unavailable": 1157
       },
-      "screening_rule": "bare ground >= 50%; rangeland <= 40%; snow/ice <= 15%; cloud class <= 5%; trees + crops + built + water + flooded vegetation <= 10%; NASA POWER annual precipitation <= 1.0 mm/day; relative humidity <= 65%.",
+      "screening_rule": "Land cover: bare ground >= 50%; rangeland <= 40%; snow/ice <= 15%; cloud class <= 5%; trees + crops + built + water + flooded vegetation <= 10%. Where NASA POWER is available: annual precipitation <= 1.0 mm/day and relative humidity <= 65%.",
       "thresholds": {
         "minimum_bare_ground_percent": 50,
         "maximum_rangeland_percent": 40,
@@ -260,13 +2357,14 @@
         "maximum_nasa_power_annual_relative_humidity_percent": 65,
         "minimum_landcover_valid_pixel_percent": 90
       },
-      "ranking_after_screen": "Environmental eligibility filters are applied first. Eligible survivors are ordered by the unchanged core_terrain_index (descending), then candidate ID. No composite score is added.",
-      "candidates": [
+      "ranking_after_screen": "All retained candidates are evaluated against available land cover. Surface-screen survivors are ordered by unchanged core_terrain_index descending, then candidate ID. NASA POWER is a second-stage climate context check where the point record exists; no new composite score is used.",
+      "surface_candidates": [
         {
           "id": "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
           "latitude": 34.0269,
           "longitude": 86.45055,
           "terrain_rank_before_screen": 21,
+          "surface_screen_rank": 1,
           "core_terrain_index": 99.8462,
           "analysis_support_m": 925,
           "window_footprint_km": 5.55,
@@ -290,32 +2388,88 @@
               "rangeland": 29.253
             }
           },
+          "surface_eligibility_checks": {
+            "bare_ground_pass": true,
+            "rangeland_limit_pass": true,
+            "snow_ice_pass": true,
+            "cloud_fraction_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "climate_context_pass",
           "nasa_power": {
             "source": "NASA POWER RE climatology point",
             "annual_precipitation_mm_day": 0.67,
             "annual_relative_humidity_percent": 48.73,
             "annual_air_temperature_2m_c": -5.4
           },
-          "eligibility_checks": {
+          "climate_eligibility_checks": {
+            "precipitation_proxy_pass": true,
+            "humidity_context_pass": true
+          },
+          "interpretation": "Passes the heuristic land-cover surface screen and the available NASA POWER climatology proxy; eligible for specialist review only, not a validated planetary analog or rover suitability decision.",
+          "screen_rank": 1
+        }
+      ],
+      "climate_verified_candidates": [
+        {
+          "id": "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+          "latitude": 34.0269,
+          "longitude": 86.45055,
+          "terrain_rank_before_screen": 21,
+          "surface_screen_rank": 1,
+          "core_terrain_index": 99.8462,
+          "analysis_support_m": 925,
+          "window_footprint_km": 5.55,
+          "terrain": {
+            "median_slope_deg": 1.374942421913147,
+            "p90_slope_deg": 2.276076316833496,
+            "p95_slope_deg": 2.5182738304138184,
+            "p90_local_relief_m": 94.238525390625,
+            "elevation_iqr_m": 54.18115234375,
+            "detrended_roughness_rms_m": 11.137971189247688,
+            "slope_under_5_deg_pct": 100,
+            "slope_over_20_deg_pct": 0,
+            "valid_cell_pct": 100
+          },
+          "land_cover": {
+            "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
+            "valid_pixel_percent": 100,
+            "class_fractions_percent": {
+              "water": 5.879,
+              "bare_ground": 64.868,
+              "rangeland": 29.253
+            }
+          },
+          "surface_eligibility_checks": {
             "bare_ground_pass": true,
             "rangeland_limit_pass": true,
             "snow_ice_pass": true,
             "cloud_fraction_pass": true,
-            "anthropogenic_or_wet_cover_pass": true,
+            "other_cover_pass": true
+          },
+          "climate_status": "climate_context_pass",
+          "nasa_power": {
+            "source": "NASA POWER RE climatology point",
+            "annual_precipitation_mm_day": 0.67,
+            "annual_relative_humidity_percent": 48.73,
+            "annual_air_temperature_2m_c": -5.4
+          },
+          "climate_eligibility_checks": {
             "precipitation_proxy_pass": true,
             "humidity_context_pass": true
           },
-          "interpretation": "Eligible for specialist review and field-campaign prioritisation only; not a validated planetary analog or rover-suitability decision.",
+          "interpretation": "Passes the heuristic land-cover surface screen and the available NASA POWER climatology proxy; eligible for specialist review only, not a validated planetary analog or rover suitability decision.",
           "screen_rank": 1
         }
-      ]
+      ],
+      "climate_pending_candidates": []
     }
   },
   "interpretation": [
-    "Terrain-only ranking can promote forest, crop, built, wet or snow/ice-covered places that are poor matches for an exposed-surface rehearsal.",
-    "Rangeland is not treated as barren ground. The stricter Mars rule therefore removes candidates that passed only because rangeland was added to bare ground.",
-    "The Mars survivors are dry, predominantly bare-surface screening leads only within the environmentally resolved part of the sampled top-100; unresolved rows must not be treated as failures or passes.",
-    "The Moon survivors are exposed-ground screening leads only within the sampled top-100; coarse regional terrain scores do not establish lunar regolith, radiation, vacuum, thermal, resource or mobility equivalence.",
-    "All land-cover and climate thresholds are explicit heuristic research-triage rules. They are not empirically calibrated planetary-analog criteria."
+    "The land-cover pre-screen covers all retained 1,200-row target shortlists, but enrichment coverage is strongly uneven: nearly complete for Moon and sparse for Mars.",
+    "Where NASA POWER climate is available, it is used as a second-stage proxy. Other surface-screen survivors remain climate-pending rather than being treated as passes or failures.",
+    "Rangeland is never added to bare-ground fraction. This prevents vegetated steppe from passing as exposed ground merely because it is sparse.",
+    "The remaining candidates are research leads for specialist review only; they do not establish regolith, mineralogy, subsurface ice, radiation response, thermal safety, rover mobility or mission suitability.",
+    "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent."
   ]
 }
