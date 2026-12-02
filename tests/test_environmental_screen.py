@@ -104,6 +104,52 @@ class EnvironmentalScreenTests(unittest.TestCase):
         self.assertEqual(moon["surface_candidates"][0]["surface_screen_rank"], 1)
         self.assertEqual(mars["climate_verified_candidates"][0]["screen_rank"], 1)
 
+    def test_terrain_profile_summary_uses_only_climate_verified_survivors(self):
+        rows = [
+            candidate("pass-a", 98, 1, 1),
+            candidate("pass-b", 97, 2, 2),
+            candidate("climate-fail", 96, 3, 3),
+        ]
+        terrain_values = [
+            (10.0, 20.0, 100.0, 5.0),
+            (20.0, 40.0, 200.0, 15.0),
+            (50.0, 80.0, 900.0, 90.0),
+        ]
+        for row, values in zip(rows, terrain_values):
+            row["terrain"].update({
+                "median_slope_deg": values[0],
+                "p90_slope_deg": values[1],
+                "p90_local_relief_m": values[2],
+                "detrended_roughness_rms_m": values[3],
+            })
+
+        land = {
+            "candidate_results": {
+                row["id"]: land_row({"bare_ground": 90, "rangeland": 10})
+                for row in rows
+            }
+        }
+        power = {
+            "candidate_results": [
+                climate(1, 1, 0.5, 45),
+                climate(2, 2, 0.5, 45),
+                climate(3, 3, 0.5, 90),
+            ]
+        }
+        report = screen.build_report(complete_global(rows, []), land, power)
+        profile = report["targets"]["moon"]["climate_verified_terrain_profile"]
+
+        self.assertEqual(profile["candidate_count"], 2)
+        self.assertEqual(profile["analysis_support_m_values"], [925.0])
+        self.assertEqual(profile["window_footprint_km_values"], [5.55])
+        self.assertEqual(profile["metrics"]["median_slope_deg"]["sample_count"], 2)
+        self.assertEqual(profile["metrics"]["median_slope_deg"]["median"], 15.0)
+        self.assertEqual(profile["metrics"]["median_slope_deg"]["p25"], 12.5)
+        self.assertEqual(profile["metrics"]["p90_slope_deg"]["median"], 30.0)
+        self.assertEqual(profile["metrics"]["p90_local_relief_m"]["median"], 150.0)
+        self.assertEqual(profile["metrics"]["detrended_roughness_rms_m"]["median"], 10.0)
+        self.assertIn("not establish rover-scale mobility", profile["limitation"])
+
     def test_inventory_metadata_reads_completion_contract(self):
         report = screen.build_report(
             complete_global(), {"candidate_results": {}}, {"candidate_results": []}

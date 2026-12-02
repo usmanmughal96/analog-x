@@ -1,18 +1,6 @@
 name: Enrich global candidates with 2023 land-cover evidence
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/enrich_global_landcover.py"
-      - "scripts/enrich_global_power.py"
-      - "scripts/build_environmental_screen.py"
-      - "tests/test_global_landcover.py"
-      - "tests/test_global_power.py"
-      - "tests/test_environmental_screen.py"
-      - "tests/test_commit_generated_data.py"
-      - "scripts/commit_generated_data.sh"
-      - ".github/workflows/global-environment-enrichment.yml"
   workflow_run:
     workflows: ["Build global Copernicus GLO-90 discovery and validation"]
     types: [completed]
@@ -30,8 +18,11 @@ jobs:
   enrich:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'push' ||
-      github.event.workflow_run.conclusion == 'success'
+      (
+        github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_sha == github.sha
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
