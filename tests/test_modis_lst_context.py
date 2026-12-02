@@ -41,12 +41,12 @@ class ModisLSTTests(unittest.TestCase):
     def test_emissivity_and_lst_error_thresholds(self):
         raw = np.array([[15000, 15000, 15000, 15000]], dtype=np.uint16)
         # Emissivity error 1 and LST error 1 are retained; 2 in either field is rejected.
-        qc = np.array([
+        qc = np.array([[
             (1 << 4) | (1 << 6),
             (2 << 4),
             (2 << 6),
             (3 << 4) | (3 << 6),
-        ], dtype=np.uint8)
+        ]], dtype=np.uint8)
         result = modis.decode_lst_celsius(raw, qc)
         self.assertTrue(np.isfinite(result[0, 0]))
         self.assertTrue(np.isnan(result[0, 1]))
