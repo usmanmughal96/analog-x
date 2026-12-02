@@ -691,7 +691,8 @@ def build_report(
         "purpose": (
             "Apply a land-cover eligibility screen to all retained terrain shortlist "
             "rows before ordering surface-screen survivors; append NASA POWER climatology "
-            "for all observed surface survivors plus the original top-100 terrain sample."
+            "for all observed surface survivors plus the original top-100 terrain sample; "
+            "compare proxy-pass window centres with curated site reference coordinates."
         ),
         "scope": {
             "global_scan_status": global_data.get("status"),
@@ -790,6 +791,7 @@ def build_report(
                 "query NASA POWER RE climatology for all land-cover surface survivors plus the original top-100 terrain sample",
                 "join NASA POWER records by candidate ID first, then validated coordinate fallback; keep request failures unresolved",
                 "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending",
+            "compare climate-proxy-pass candidate-window centres with curated reference points using Haversine distances; report nearest candidates and radius counts, not spatial overlap or field observation matches",
             ],
             "excluded_cover_classes": list(EXCLUDED_COVER),
             "rangeland_is_not_bare_ground": True,
@@ -811,6 +813,7 @@ def build_report(
             "Rangeland is never added to bare-ground fraction. This prevents vegetated steppe from passing as exposed ground merely because it is sparse.",
             "The remaining candidates are research leads for specialist review only; they do not establish regolith, mineralogy, subsurface ice, radiation response, thermal safety, rover mobility or mission suitability.",
             "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent.",
+            "Curated-site proximity is a regional follow-up aid only. It is not polygon overlap, a field-data join, or evidence that a candidate window has been sampled at the named site.",
         ],
     }
 
