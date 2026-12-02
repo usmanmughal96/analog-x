@@ -326,6 +326,9 @@ def build_report(
             else:
                 counts["landcover_processed"] += 1
 
+            if outcome == "landcover_coverage_below_threshold":
+                counts["landcover_below_validity_threshold"] += 1
+
             if outcome in {
                 "landcover_validity_missing_or_invalid", "landcover_fractions_missing",
                 "landcover_unknown_class", "landcover_fraction_invalid",
