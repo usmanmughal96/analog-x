@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "scripts/build_environmental_screen.py"
+      - "scripts/sites.json"
       - "scripts/enrich_global_power.py"
       - "tests/test_environmental_screen.py"
       - "tests/test_global_power.py"
@@ -91,6 +92,32 @@ jobs:
               raise SystemExit("The source global inventory is not a verified zero-failure complete scan")
           if "not a new environmental scan of all 5,852,396 terrain windows" not in scope.get("not_a_global_research_inventory", ""):
               raise SystemExit("The bounded global-inventory limitation must remain explicit")
+          sites_registry = json.loads(Path("scripts/sites.json").read_text(encoding="utf-8"))
+          proximity = report.get("curated_site_proximity", {})
+          proximity_sites = proximity.get("sites", {})
+          if proximity.get("status") != "computed_proximity_only":
+              raise SystemExit("Curated site proximity diagnostic is missing")
+          if set(proximity_sites) != set(sites_registry):
+              raise SystemExit("Proximity report does not cover every curated site reference")
+          if proximity.get("radius_thresholds_km") != [25.0, 50.0, 100.0, 250.0, 500.0]:
+              raise SystemExit("Unexpected curated-site proximity radius thresholds")
+          for site_id, site_result in proximity_sites.items():
+              site = site_result.get("site", {})
+              if site.get("reference_coordinate", {}).get("latitude") != sites_registry[site_id]["latitude"]:
+                  raise SystemExit(f"{site_id}: latitude differs from the curated site registry")
+              if site.get("reference_coordinate", {}).get("longitude") != sites_registry[site_id]["longitude"]:
+                  raise SystemExit(f"{site_id}: longitude differs from the curated site registry")
+              for target in ("moon", "mars"):
+                  target_proximity = site_result["targets"][target]
+                  expected_count = report["targets"][target]["counts"]["climate_eligible"]
+                  if target_proximity.get("climate_proxy_pass_candidate_count") != expected_count:
+                      raise SystemExit(f"{site_id}/{target}: proximity population does not match climate-proxy survivors")
+                  nearest = target_proximity.get("nearest_candidates", [])
+                  distances = [row.get("distance_km") for row in nearest]
+                  if distances != sorted(distances) or len(nearest) > 3:
+                      raise SystemExit(f"{site_id}/{target}: nearest candidates are not sorted or bounded to three")
+                  if any(distance is None or distance < 0 for distance in distances):
+                      raise SystemExit(f"{site_id}/{target}: invalid proximity distance")
           for target in ("moon", "mars"):
               result = report["targets"][target]
               counts = result["counts"]

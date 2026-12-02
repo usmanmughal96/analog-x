@@ -27,6 +27,8 @@ h1{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-.05em;margin:
 .card{padding:12px;margin:10px 0;background:#0a2030;border:1px solid #234457;border-radius:9px}.card b{display:block;font-size:9px;color:#97bdca;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.card p{font-size:10px;color:#afc4ce;margin:4px 0}
 .method{margin-top:13px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#081825}.method h3{margin:0 0 8px;font-size:13px}.method p,.method li{font-size:10px;color:#a8bdc8}.method code{color:#b6eff6}
  .rankGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0}.rankCard{padding:12px;border:1px solid var(--line);border-radius:9px;background:#0a2030}.rankCard h4{margin:0 0 8px;font-size:11px;color:#d7edf4}.rankMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rankMetric{padding:8px;background:#071724;border:1px solid #1c3a4d;border-radius:7px}.rankMetric b{display:block;font-size:16px;color:var(--gold)}.rankMetric span{display:block;font-size:8px;color:var(--muted)}.rankCard p{margin:8px 0 0;font-size:9px;color:#a8bdc8}.rankFoot{font-size:9px;color:var(--muted)}@media(max-width:650px){.rankGrid{grid-template-columns:1fr}.rankMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.proxCard{padding:12px;border:1px solid var(--line);border-radius:9px;background:#0a2030}.proxCard h4{margin:0 0 7px;font-size:11px;color:#d7edf4}.proxTarget{display:grid;grid-template-columns:54px 1fr;gap:6px;padding:7px 0;border-top:1px solid #1c3a4d;font-size:9px;color:#a8bdc8}.proxTarget b{color:var(--gold)}.proxTarget small{grid-column:2;font-size:8px;color:var(--muted)}.proxFoot{margin-top:7px;color:var(--muted);font-size:8px}
+
 
 .empty{padding:20px;border:1px dashed #416174;border-radius:10px;color:#a9bfca;background:#0a1a27;margin:10px 0;font-size:11px}
 footer{padding:20px 0;color:#728f9f;font-size:9px}
@@ -79,6 +81,13 @@ footer{padding:20px 0;color:#728f9f;font-size:9px}
  <div id="rankDiagnostics" class="rankGrid"><div class="empty">Loading committed rank-sensitivity diagnostics…</div></div>
  <p class="rankFoot">The core/secondary comparison uses two descriptor families from the same Copernicus GLO-90 DEM; it is not independent-source validation. Feature-weight scenarios recompute the core formula over the retained shortlist, not the entire global inventory. Both are sensitivity diagnostics, not accuracy, probability or analog validity. <a href="./data/validation/quantitative_validation.json">Open the full quantitative report ↗</a></p>
 </section>
+<section class="method" id="siteProximity">
+ <h3>Pakistan reference-site proximity · candidate centres only</h3>
+ <p>Nearest climate-proxy-pass global candidate-window centres to four Pakistan reference sites. This is a geographic lookup, not field validation, footprint overlap or an environmental match.</p>
+ <div id="siteProximityCards" class="rankGrid"><div class="empty">Loading curated-site proximity audit…</div></div>
+ <p class="rankFoot">Distances use Haversine great-circle calculations between reference coordinates and candidate-window centres. Candidate windows have a 5.55 km footprint and ~925 m terrain support; nearby centres are not measurements at the named site. <a href="./data/global_discovery/environmental_screen.json">Open environmental screen and full ten-site proximity report ↗</a></p>
+</section>
+
 <section class="method">
  <h3>Method, quantitative checks and evidence limitations</h3>
  <p><b>Global search:</b> the engine enumerates the provider's public one-degree GLO-90 land-tile inventory, partitions it into 24 longitude shards, reads each COG and resamples to a nominal 925 m local metric grid. It then evaluates non-overlapping 6×6-cell windows. The merge report provides assigned, processed, failed and no-window tile counts; incomplete or failed shards prevent a complete-scan status.</p>
@@ -211,6 +220,37 @@ function renderRankDiagnostics(report){
  node.innerHTML=cards.join("");
 }
 fetch("./data/validation/quantitative_validation.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(renderRankDiagnostics).catch(function(){renderRankDiagnostics(null);});
+ function renderPakistanProximity(report){
+  var node=$("siteProximityCards");
+  if(!node)return;
+  if(!report||report.status!=="computed_proximity_only"||!report.sites){
+   node.innerHTML='<div class="empty">The curated-site proximity audit will appear after the schema 1.5 environmental report is published.</div>';
+   return;
+  }
+  var selected=[
+   ["koh","Koh-i-Sultan / Chagai"],
+   ["chagai_small_playas","Chagai small salt playas"],
+   ["hamun_i_mashkel","Hamun-i-Mashkel"],
+   ["hispar_glacier","Hispar Glacier / Karakoram"]
+  ];
+  var cards=[];
+  selected.forEach(function(pair){
+   var item=report.sites[pair[0]];
+   if(!item)return;
+   function targetLine(key,label){
+    var target=(item.targets||{})[key]||{};
+    var nearest=(target.nearest_candidates||[])[0]||{};
+    var count=target.candidate_count_within_radius||{};
+    return '<div class="proxTarget"><b>'+label+'</b><span>Nearest centre: '+fmt(nearest.distance_km,1)+' km · '+esc(count["100_km"]||0)+' within 100 km</span><small>Proxy-pass candidates: '+esc(target.climate_proxy_pass_candidate_count||0)+' · nearest original terrain rank: '+esc(nearest.original_terrain_rank==null?"—":nearest.original_terrain_rank)+'</small></div>';
+   }
+   cards.push('<article class="proxCard"><h4>'+esc(item.site&&item.site.name||pair[1])+'</h4>'+
+    targetLine("moon","Moon")+targetLine("mars","Mars")+
+    '<div class="proxFoot">Reference point: '+fmt(item.site&&item.site.reference_coordinate&&item.site.reference_coordinate.latitude,3)+'°, '+fmt(item.site&&item.site.reference_coordinate&&item.site.reference_coordinate.longitude,3)+'°</div></article>');
+  });
+  node.innerHTML=cards.length?cards.join(""):'<div class="empty">Pakistan reference sites are not present in the curated registry.</div>';
+ }
+ fetch("./data/global_discovery/environmental_screen.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(renderPakistanProximity).catch(function(){renderPakistanProximity(null);});
+
 function showStatusUnavailable(){
  $("scanStatus").className="status pending";$("scanStatus").textContent="Loading committed global scan…";
  $("rows").innerHTML='<tr><td colspan="5">The global GLO-90 workflow has not yet published a merged scan.</td></tr>';
