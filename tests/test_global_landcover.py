@@ -53,6 +53,20 @@ class GlobalLandCoverTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"expired or unknown SAS token"):
             lc.sign_href("https://example.test/file.tif?se=2026-11-29&sig=expired","")
 
+    def test_stac_search_keeps_exact_2023_annual_tile(self):
+        self.assertEqual(lc.item_year({"id":"33P-2023"}),2023)
+        self.assertEqual(lc.item_year({"id":"33P-2022"}),2022)
+        self.assertEqual(lc.item_year({"assets":{"data":{"href":"https://example.test/33P_20230101-20240101.tif"}}}),2023)
+        self.assertIsNone(lc.item_year({"id":"33P"}))
+
+    def test_error_sanitizer_removes_temporary_sas_query(self):
+        error=RuntimeError("read failed at https://example.test/file.tif?st=2026-12-02&se=2026-12-03&sig=secret")
+        safe=lc.sanitize_error(error)
+        self.assertIn("https://example.test/file.tif",safe)
+        self.assertNotIn("st=2026-12-02",safe)
+        self.assertNotIn("se=2026-12-03",safe)
+        self.assertNotIn("sig=secret",safe)
+
     def test_global_source_and_year_are_fixed(self):
         self.assertEqual(lc.COLLECTION,"io-lulc-annual-v02")
         self.assertIn("2023",lc.YEAR_START)
