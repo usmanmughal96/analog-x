@@ -313,22 +313,45 @@ def csv_schema_summary(raw: bytes) -> dict[str, Any]:
     body = rows[1:]
     nonempty_records = [row for row in body if any(str(value).strip() for value in row)]
     width_mismatches = sum(1 for row in nonempty_records if len(row) != len(header))
-    populated = {
-        header[i] if i < len(header) else f"column_{i+1}": sum(
+    blank_header_columns = [i + 1 for i, value in enumerate(header) if not value.strip()]
+    header_counts: dict[str, int] = {}
+    populated = {}
+    for i, raw_name in enumerate(header):
+        display_name = raw_name.strip() or f"__blank_column_{i+1}"
+        header_counts[display_name] = header_counts.get(display_name, 0) + 1
+        populated[display_name] = sum(
             1 for row in nonempty_records if i < len(row) and str(row[i]).strip()
         )
-        for i in range(len(header))
-    }
+    duplicate_headers = sorted(
+        name for name, count in header_counts.items()
+        if count > 1 and not name.startswith("__blank_column_")
+    )
     normalized = {
         re.sub(r"[^a-z0-9]+", "", name.lower()): name
         for name in header
     }
     latitude_column = next(
-        (normalized[key] for key in ("latitude", "lat", "latitude_dd", "latdd") if key in normalized),
+        (
+            normalized[key]
+            for key in (
+                "latitude", "lat", "latitude_dd", "latdd",
+                "centerlatitude", "centrelatitude", "latitudecenter",
+                "latitudecentre", "latitudenad83", "latitude_wgs84",
+            )
+            if key in normalized
+        ),
         None,
     )
     longitude_column = next(
-        (normalized[key] for key in ("longitude", "lon", "long", "longitude_dd", "londd") if key in normalized),
+        (
+            normalized[key]
+            for key in (
+                "longitude", "lon", "long", "longitude_dd", "londd",
+                "centerlongitude", "centrelongitude", "longitudecenter",
+                "longitudecentre", "longitudenad83", "longitude_wgs84",
+            )
+            if key in normalized
+        ),
         None,
     )
     coordinate_summary: dict[str, Any] = {
@@ -373,6 +396,9 @@ def csv_schema_summary(raw: bytes) -> dict[str, Any]:
         "record_count": len(nonempty_records),
         "empty_rows": len(body) - len(nonempty_records),
         "rows_with_field_count_mismatch": width_mismatches,
+        "blank_header_column_count": len(blank_header_columns),
+        "blank_header_column_positions_1_based": blank_header_columns,
+        "duplicate_named_headers": duplicate_headers,
         "nonempty_values_per_column": populated,
         "coordinate_columns": coordinate_summary,
         "first_two_records_preview": [
