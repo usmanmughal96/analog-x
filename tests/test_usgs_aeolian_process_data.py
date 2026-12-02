@@ -65,7 +65,10 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertEqual(summary["las_vegas_paleowetland"]["wetland_sample_info_records"], 1)
         texture = summary["las_vegas_paleowetland"]["particle_size_by_sample_type"]
         self.assertEqual(texture["Las_Vegas_Formation_Sediments"]["texture_percentages"]["Silt_percent"]["mean_percent"], 60.0)
-        crosswalk = summary["las_vegas_paleowetland"]["sample_id_crosswalk"]
+        lvf = summary["las_vegas_paleowetland"]
+        self.assertEqual(lvf["particle_size_detail_qa"]["rows_total_within_1_percent_of_100"], 1)
+        self.assertEqual(lvf["wetland_mineralogy_summary"]["all_records"]["mineral_percentages"]["Calcite_percent"]["mean_percent"], 40.0)
+        crosswalk = lvf["sample_id_crosswalk"]
         self.assertEqual(crosswalk["particle"]["matches_wetland_sample_info"], 1)
         self.assertEqual(crosswalk["particle"]["matches_alluvial_sample_info"], 1)
         self.assertEqual(report["governance"]["benchmark_labels_created"], 0)
