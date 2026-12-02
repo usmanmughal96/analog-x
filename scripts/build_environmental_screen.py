@@ -325,11 +325,6 @@ def build_report(
                 counts["landcover_unavailable_or_missing"] += 1
             else:
                 counts["landcover_processed"] += 1
-                valid_pct = finite_number(land.get("valid_pixel_percent"))
-                if valid_pct is None or not 0 <= valid_pct <= 100:
-                    counts["landcover_invalid_or_inconsistent"] += 1
-                elif valid_pct < RULES[target]["minimum_landcover_valid_pixel_percent"]:
-                    counts["landcover_below_validity_threshold"] += 1
 
             if outcome in {
                 "landcover_validity_missing_or_invalid", "landcover_fractions_missing",
