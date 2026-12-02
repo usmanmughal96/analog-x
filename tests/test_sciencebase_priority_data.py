@@ -64,6 +64,10 @@ def make_discovery(csv_bytes=b"Site,Latitude,Longitude,Value\nA,10,20,1\nB,-5,30
             "item_id": source["item_id"],
             "title": source["expected_title"],
             "citation": f"Example citation doi:{source['doi']}",
+            "publisher": "U.S. Geological Survey",
+            "rights": "Source rights note retained unchanged",
+            "contacts": [{"name": "Data curator", "email": "curator@example.org"}],
+            "spatial": {"boundingBox": {"minX": 1, "maxX": 2, "minY": 3, "maxY": 4}},
             "item_detail_status": "retrieved",
             "files": files,
         })
@@ -110,6 +114,10 @@ class ScienceBasePriorityDataTests(unittest.TestCase):
             self.assertFalse(report["governance"]["counted_as_analogx_physical_field_observations"])
             for source_report in report["sources"]:
                 self.assertEqual(source_report["files_downloaded"], len(source_report["files"]))
+                self.assertEqual(source_report["publisher"], "U.S. Geological Survey")
+                self.assertEqual(source_report["source_rights_text"], "Source rights note retained unchanged")
+                self.assertEqual(source_report["source_contacts"][0]["email"], "curator@example.org")
+                self.assertIsNotNone(source_report["source_spatial_metadata"])
                 for file_report in source_report["files"]:
                     self.assertTrue(Path(file_report["local_path"]).is_file())
                     self.assertEqual(file_report["csv"]["record_count"], 2)
