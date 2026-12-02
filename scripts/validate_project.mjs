@@ -358,7 +358,20 @@ assert(read("scripts/process_diviner_prp.py").includes("def spatial_block_bootst
 
 assert(!readinessHtml.includes("The product does not establish illumination"), "Dashboard must not hide the separately processed historical illumination evidence");
 assert(operationalDoc.includes("**LROC WAC, 100 m:** historical") && operationalDoc.includes("103.786 K"), "Operational readiness documentation must describe the historical lunar evidence and limits");
-assert((read("README.md").includes("Evidence snapshot — 28 November 2026") || read("README.md").includes("Evidence snapshot — 29 November 2026")) && read("README.md").includes("NASA LROC WAC"), "README must use a current evidence date and disclose historical WAC evidence");
+const readmeEvidenceDate = read("README.md").match(/^## Evidence snapshot — (.+)$/m)?.[1];
+const evidenceDateMs = readmeEvidenceDate ? Date.parse(`${readmeEvidenceDate} 00:00:00 UTC`) : NaN;
+const todayUtc = new Date();
+const todayUtcMs = Date.UTC(todayUtc.getUTCFullYear(), todayUtc.getUTCMonth(), todayUtc.getUTCDate());
+const evidenceUtc = new Date(evidenceDateMs);
+const evidenceUtcMs = Number.isFinite(evidenceDateMs)
+  ? Date.UTC(evidenceUtc.getUTCFullYear(), evidenceUtc.getUTCMonth(), evidenceUtc.getUTCDate())
+  : NaN;
+const evidenceAgeDays = (todayUtcMs - evidenceUtcMs) / 86400000;
+assert(
+  Number.isFinite(evidenceAgeDays) && evidenceAgeDays >= 0 && evidenceAgeDays <= 7,
+  "README evidence snapshot must be dated within the previous seven UTC days",
+);
+assert(read("README.md").includes("NASA LROC WAC"), "README must disclose NASA LROC WAC historical illumination evidence");
 const serviceWorkerSource = read("service-worker.js");
 const fieldPassportAssetVersion = read("index.html").match(/\.\/assets\/analogx-field-passport\.js\?v=([A-Za-z0-9_-]+)/)?.[1];
 assert(/const CACHE_VERSION="analogx-offline-v\d+";/.test(serviceWorkerSource), "Offline app cache must use an explicitly versioned cache namespace");

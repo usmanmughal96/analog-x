@@ -1,0 +1,208 @@
+name: Discover Nili Patera controlled CTX DTMs
+
+on:
+  pull_request:
+    paths:
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_discovery.py"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/build_ctx_dtm_dashboard_summary.py"
+      - "tests/test_ctx_dtm_dashboard_summary.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "scripts/build_ctx_dtm_dashboard_summary.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 21 * * 0" # 02:23 Asia/Karachi every Sunday
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install geospatial processing dependencies
+        run: python -m pip install --upgrade numpy requests rasterio scipy
+
+      - name: Compile and test CTX DTM discovery and processing
+        run: |
+          python -m py_compile scripts/discover_nili_patera_ctx_dtms.py scripts/process_nili_patera_ctx_dtms.py
+          python -m unittest tests.test_nili_ctx_dtm_discovery
+          python -m unittest tests.test_nili_ctx_dtm_processing
+          python -m py_compile scripts/build_ctx_dtm_dashboard_summary.py
+          python -m unittest tests.test_ctx_dtm_dashboard_summary
+
+      - name: Query original MOLA AOI and wider Nili catalogue envelope
+        run: python scripts/discover_nili_patera_ctx_dtms.py
+
+      - name: Verify both catalogue searches are complete
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/mars/nili_patera_ctx_dtm_discovery.json").read_text())
+          queries = report["queries"]
+          for key in ("original_mola_aoi", "wider_nili_context"):
+              result = queries[key]
+              if result.get("inventory_complete_for_query") is not True:
+                  raise SystemExit(
+                      f"{key} catalogue pagination is incomplete: "
+                      f"status={result.get('status')}, matched={result.get('matched_count_reported')}, "
+                      f"returned={result.get('items_returned')}"
+                  )
+          print(json.dumps(report["summary"], indent=2))
+          PY
+
+      - name: Restore shared PDS MOLA 64 ppd cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw/mars/nili_hirise_mola
+          key: analogx-nili-patera-hirise-mola-64ppd-v1
+
+      - name: Process co-located CTX DTM windows and MOLA comparison
+        run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json data/mars/nili_patera_ctx_dtm_discovery.json --output data/mars/nili_patera_ctx_dtm_processed.json --max-products 2
+      - name: Build dashboard projection from processed CTX/MOLA report
+        run: python scripts/build_ctx_dtm_dashboard_summary.py
+
+      - name: Verify processed CTX report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/mars/nili_patera_ctx_dtm_processed.json").read_text())
+          if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
+              raise SystemExit(f"Unexpected CTX processing status: {report.get('status')}")
+          products = report.get("products", [])
+          if len(products) < 2:
+              raise SystemExit("Expected two successful CTX products for comparison")
+          qa_inventory = report.get("catalogue_qa_inventory", [])
+          expected_qa_records = report.get("catalogue_inventory", {}).get("items_returned_for_original_aoi", 0)
+          if len(qa_inventory) != expected_qa_records:
+              raise SystemExit(f"Provider QA inventory incomplete: {len(qa_inventory)} / {expected_qa_records}")
+          qa_failures = [row for row in qa_inventory if row.get("status") != "retrieved"]
+          if qa_failures:
+              raise SystemExit(
+                  "Could not retrieve provider QA metrics for every original-AOI product: "
+                  + ", ".join(row.get("product_id", "unknown") for row in qa_failures)
+              )
+          flagged = []
+          for row in qa_inventory:
+              metrics = row["published_qa_numeric_summary"]
+              screen = row.get("project_quality_screen")
+              if not isinstance(screen, dict) or not screen.get("status"):
+                  raise SystemExit(f"Missing project QA triage for {row['product_id']}")
+              if screen.get("official_usgs_numeric_acceptance_threshold") is not None:
+                  raise SystemExit("Do not describe the project triage threshold as an official USGS criterion")
+              if screen["status"] == "large_difference_review_required":
+                  flagged.append(row["product_id"])
+              print(
+                  f"provider QA {row['product_id']}: mean={metrics['mean_difference_m']} m; "
+                  f"median={metrics['median_difference_m']} m; "
+                  f"stddev={metrics['standard_deviation_difference_m']} m; "
+                  f"bbox overlap={row['catalogue_bbox_overlap_fraction']:.1%}; "
+                  f"ANALOG-X screen={screen['status']}"
+              )
+          quality = report.get("quality_review", {})
+          if quality.get("products_with_large_difference_flag") != len(flagged):
+              raise SystemExit("Root CTX quality summary does not match its catalogue QA inventory")
+          selected_flagged = [
+              product["product_id"] for product in products
+              if product.get("project_quality_screen", {}).get("status") == "large_difference_review_required"
+          ]
+          if quality.get("selected_products_with_large_difference_flag") != len(selected_flagged):
+              raise SystemExit("Selected CTX quality summary is inconsistent")
+          print(json.dumps({
+              "provider_qa_products_flagged_for_review": len(flagged),
+              "selected_products_flagged_for_review": selected_flagged,
+              "project_triage_threshold_m": quality.get("project_triage_flag_m"),
+              "official_usgs_threshold": quality.get("official_usgs_numeric_acceptance_threshold"),
+              "interpretation": quality.get("status"),
+          }, indent=2))
+          if report.get("cross_product_consistency", {}).get("status") != "computed_on_common_observed_mola_cells":
+              raise SystemExit("Two-product co-located CTX consistency check did not complete")
+          for product in products:
+              paired = product["original_mola_aoi_comparison"]["paired_observed_ctx_mola_cells"]
+              if paired <= 0:
+                  raise SystemExit(f"{product['product_id']} produced no paired observed MOLA cells")
+              spatial = product.get("spatial_block_residual_diagnostic", {})
+              if spatial.get("status") not in {
+                  "computed_spatial_block_bias_diagnostic_only",
+                  "insufficient_paired_support_for_spatial_block_diagnostic",
+              }:
+                  raise SystemExit(f"{product['product_id']} spatial-block diagnostic did not run")
+              if spatial.get("total_paired_cells") != paired:
+                  raise SystemExit(f"{product['product_id']} spatial-block paired-cell total is inconsistent")
+              blocks = spatial.get("blocks", [])
+              if spatial.get("blocks_total") != 9 or len(blocks) != 9:
+                  raise SystemExit(f"{product['product_id']} spatial-block grid is not 3x3")
+              if sum(block.get("paired_cell_count", 0) for block in blocks) != paired:
+                  raise SystemExit(f"{product['product_id']} spatial blocks do not account for all paired cells")
+              for block in blocks:
+                  count = block.get("paired_cell_count", 0)
+                  if block.get("status") == "computed_descriptive_block_summary":
+                      if count < spatial.get("minimum_pairs_per_block", 5):
+                          raise SystemExit(f"{product['product_id']} reported a sparse spatial block")
+                      if not isinstance(block.get("bias_dtm_minus_mola_m"), (int, float)):
+                          raise SystemExit(f"{product['product_id']} spatial block has no bias metric")
+                  elif block.get("status") == "insufficient_paired_cells_for_block_summary":
+                      if any(block.get(key) is not None for key in (
+                          "bias_dtm_minus_mola_m", "median_difference_m",
+                          "mae_m", "rmse_m", "difference_stddev_m"
+                      )):
+                          raise SystemExit(f"{product['product_id']} sparse spatial block must not contain inferred metrics")
+                  else:
+                      raise SystemExit(f"{product['product_id']} has an unknown spatial-block status")
+          print(json.dumps({
+              "products_processed": len(products),
+              "product_ids": [product["product_id"] for product in products],
+              "errors": report.get("product_processing_errors", []),
+              "cross_product": report.get("cross_product_consistency", {}).get("status"),
+          }, indent=2))
+          PY
+
+      - name: Preserve processed CTX products as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-processing-${{ github.run_id }}
+          path: |
+            data/mars/nili_patera_ctx_dtm_processed.json
+            data/mars/nili_patera_ctx_dtm_dashboard_summary.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Preserve live CTX DTM discovery as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-discovery-${{ github.run_id }}
+          path: data/mars/nili_patera_ctx_dtm_discovery.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish refreshed discovery report on main only
+        if: github.event_name != 'pull_request'
+        run: bash scripts/commit_generated_data.sh "Refresh Nili Patera CTX DTM catalog and processing evidence" data/mars/nili_patera_ctx_dtm_discovery.json data/mars/nili_patera_ctx_dtm_processed.json data/mars/nili_patera_ctx_dtm_dashboard_summary.json

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "awaiting_paad_asset_retrieval",
+  "generated_at_utc": null,
+  "source": {
+    "publisher": "U.S. Geological Survey Astrogeology Science Center",
+    "title": "PAAD: The Planetary Aeolian Analog Database",
+    "doi": "10.5066/P9IFVZEX",
+    "landing_page": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+    "license": "CC0 1.0 Universal (per USGS landing page)",
+    "publication_date": "2023-08-10",
+    "authors": [
+      "Amber L. Gullikson",
+      "Timothy N. Titus",
+      "Marc A. Hunter"
+    ]
+  },
+  "release_description": {
+    "reported_site_count": 45,
+    "theme": "Terrestrial dune-field analogs",
+    "attributes_described": [
+      "bedform types",
+      "climate class",
+      "sand source",
+      "sand composition",
+      "latitude",
+      "longitude",
+      "average elevation",
+      "approximate areal coverage"
+    ],
+    "source_scope": "The USGS release describes version 1 of the database; exact payload contents and schema have not yet been ingested by ANALOG-X."
+  },
+  "retrieval": {
+    "status": "landing_page_metadata_verified_asset_pending",
+    "data_asset_url": null,
+    "downloaded": false,
+    "checksum": null,
+    "file_format": null,
+    "coordinate_reference_system": null,
+    "feature_or_record_count": null,
+    "schema_inspected": false,
+    "spatial_footprints_verified": false
+  },
+  "benchmark_policy": {
+    "positive_or_negative_labels_created": 0,
+    "auc_eligible_labels": 0,
+    "candidate_window_intersections_performed": false,
+    "interpretation": "PAAD is an external aeolian analog reference inventory. Its dune sites are not automatically positive Moon/Mars labels; target task, field study footprint, material/process evidence and independent adjudication are required before benchmark use."
+  },
+  "next_steps": [
+    "Resolve DOI 10.5066/P9IFVZEX through the USGS/ScienceBase catalog and identify the canonical downloadable file or WFS endpoint.",
+    "Retrieve the released file only after confirming the asset URL, format and CC0 licence; record SHA-256 and original metadata.",
+    "Inspect CRS, geometry, site identifiers, exact site names, coordinate precision and approximate area attributes.",
+    "Compare PAAD coverage with the 13 NASA contexts and the four USGS analog points; deduplicate only with documented source identifiers.",
+    "Spatially intersect true site footprints/areas with candidate windows only when the underlying data supports that operation; do not infer polygons from site centroids.",
+    "Use a task-specific dune-process criterion and obtain independent reviewer decisions before any positive/negative label or accuracy statistic is considered."
+  ],
+  "interpretation": [
+    "This is a pending metadata record, not the PAAD payload or 45 ingested site features.",
+    "The reported 45-site count is sourced from the USGS landing page and has not been independently counted from the released file.",
+    "No ANALOG-X field observations, candidate matches, benchmark labels or model-accuracy claims are created."
+  ]
+}

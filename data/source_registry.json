@@ -164,17 +164,32 @@
       "name": "NASA MGS MOLA MEGDR",
       "provider": "NASA PDS Geosciences Node",
       "state": "processed",
-      "data_type": "Mars elevation and observation-count grids",
-      "resolution": "64 pixels per degree; approximately 925 m near Nili Patera",
+      "data_type": "MGS MOLA MEGDR median-topography and observation-count grids",
+      "resolution": "64 pixels per degree; 0.015625° cell; approximately 0.926 km at the equator",
       "coverage": "Selected Nili Patera regional window",
       "artifacts": [
         "data/terrain/terrain_comparison.json"
       ],
       "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
       "limitations": [
-        "Selected window has 50.53% observed-cell coverage; terrain summary is provisional.",
+        "Selected Nili Patera window has 50.53% observed-cell coverage; the current analysis only pairs positive-count cells.",
+        "The 64 ppd cell values are median shot topography, not area-mean terrain elevations; CTX comparison area-averages the DTM into these coarse bins.",
+        "The PDS label declares IAU2000/GMM3 areoid; the CTX COGs report IAU_2015:49910 CRS and GEOID=mola. Exact horizontal/vertical reference equivalence still requires confirmation.",
+        "MEGDR observation epoch spans 1997–2001; selected CTX DTMs are dated 2023-04-18, so possible time-dependent surface change must be considered.",
+        "MOLA is the control source for the selected CTX products and is not an independent validation set for those products.",
         "Not rover safety or site selection."
-      ]
+      ],
+      "pds_label_url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.lbl",
+      "reference_semantics": {
+        "coordinate_system": "IAU2000 planetocentric",
+        "areoid": "GMM3 Mars potential model, degree/order 50",
+        "cell_value": "Median observed topography within each 0.015625° by 0.015625° cell; interpolated values may be present where no observations exist",
+        "unit": "meter",
+        "observation_epoch": [
+          "1997-09-15T19:10:00.000",
+          "2001-06-30T11:10:40.000"
+        ]
+      }
     },
     {
       "id": "nasa_diviner_prp",
@@ -555,13 +570,14 @@
       "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
       "state": "partially_processed",
       "data_type": "Dated WGS84 atmospheric portal points with location label, pollutant and meteorological fields; measurement origin unverified",
-      "resolution": "2,363 features; one record per each of 17 location labels per month across 139 months",
+      "resolution": "2,363 WFS features; 17 fixed-coordinate labels (16 city labels plus national aggregate), 139 monthly periods per series; station measurement origin, units and uncertainty unverified.",
       "coverage": "WGS84 envelope 62.3225–75.6371°E, 24.8607–35.9208°N; 17 labels include named cities and an aggregate Pakistan label",
       "artifacts": [
         "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
         "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
         "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
-        "data/suparco/api_ingest_report.json"
+        "data/suparco/api_ingest_report.json",
+        "data/suparco/emis_quality_audit.json"
       ],
       "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities",
       "limitations": [
@@ -572,7 +588,10 @@
         "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution.",
         "SUPARCO's Environment page documents a mobile laboratory capable of measuring CO2, CO, SOx, NOx, ground-level O3, black carbon, mercury and particulate matter; this is institutional capability evidence, not proof that individual EMIS WFS rows came from that lab.",
         "The 27 November 2026 Space4Climate smog bulletin acknowledges hourly reference-grade Punjab EPA PM2.5 data used to calibrate/validate a modelled ground-level PM2.5 product. Its public bulletin does not expose the underlying hourly EPA station rows.",
-        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified."
+        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified.",
+        "The reproducible EMIS quality report audits all 2,363 CSV rows and the published WFS XSD: 17 fixed-coordinate labels, 139 monthly observations per series, zero duplicate location-month records, and no declared units/station/instrument/calibration/QA/uncertainty fields.",
+        "The national 'Pakistan' aggregate uses a separate day-of-month convention from the 16 named city series; timestamp strings should be interpreted by year-month for monthly comparisons.",
+        "Nearest portal coordinates are approximately 352 km from Hamun-i-Mashkel, 386 km from Chagai playas, 421 km from Koh-i-Sultan and 86 km from Hispar. These are regional context distances, not site matches or station geolocations."
       ]
     },
     {
@@ -770,6 +789,149 @@
         "The page describes optical/radar glacier-extent mapping, mass-balance assessment, satellite feature-tracking surface velocity, supraglacial lake/GLOF risk mapping, snow/melt and debris-cover analysis.",
         "Capability descriptions are not raw observations; no glacier-specific mass-balance series, velocity vectors, GPR traces, ice-core values or field GNSS tracks were downloaded from the thematic page."
       ]
+    },
+    {
+      "id": "usgs_terrestrial_analog_sites_reference",
+      "name": "USGS Known Terrestrial Analog Sites for Planetary Science — four-point snapshot",
+      "provider": "U.S. Geological Survey, Astrogeology Science Center",
+      "state": "reference_only",
+      "data_type": "Public point inventory of named terrestrial analog research contexts; 4 point features (all AnalogType=Volcanic)",
+      "resolution": "Point locations only; no study polygons, traverse boundaries or instrument footprints",
+      "coverage": "Four current FeatureServer records: Pisgah Lava Flow (USA), Holuhraun Lava Flow (Iceland), Oskjuvatn (Iceland), Baugur (Iceland)",
+      "artifacts": [
+        "data/validation/usgs_terrestrial_analog_sites.geojson",
+        "data/validation/usgs_terrestrial_analog_sites_metadata.json",
+        "data/validation/known_analog_reference_cases.json"
+      ],
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee",
+      "doi_or_identifier": "DOI 10.5066/P9J72921; ArcGIS FeatureServer layer 0",
+      "license": "CC0 1.0 Universal per USGS catalog record",
+      "feature_count": 4,
+      "limitations": [
+        "All four source AnalogBody values are blank; no Moon/Mars target assignment is inferred.",
+        "Only four points are exposed by the linked live FeatureServer; this is not a comprehensive global analog inventory.",
+        "Points do not delineate field-study polygons, experimental stations, traverses or operational envelopes.",
+        "Baugur geometry and source Lat/Lon attributes differ by 3.5341 km; both are retained and the point is excluded from spatial matching pending source review.",
+        "Nearest-centre diagnostics to the retained 1,200-window shortlists are context only; they do not create positive/negative labels, AUC-eligible observations or validation claims.",
+        "No ANALOG-X physical field observations or independent reviewer decisions are supplied by this source."
+      ],
+      "retrieved_at_utc": "2026-11-30T13:01:53+00:00",
+      "snapshot_sha256": "06c6ecfff5cd7624a82b99f01f3037c4e2118c90fb349549e18bb7fbc0d1e554",
+      "coordinate_qa": {
+        "features_checked": 4,
+        "flagged": 1,
+        "max_geometry_attribute_distance_km": 3.5341
+      }
+    },
+    {
+      "id": "usgs_astrogeology_controlled_ctx_dtm_nili_patera",
+      "name": "USGS Astrogeology controlled CTX DTM collection — Nili Patera AOI",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "state": "processed",
+      "data_type": "Controlled CTX stereo DTM COG windows, provider QA metrics, MOLA shot/control CSV and intersection-error summary",
+      "resolution": "~20.03 m DTM posting; local morphology resampled to ~80 m; CTX/MOLA comparison aggregated to MOLA 64 pixels/degree (~0.9 km)",
+      "coverage": "10 catalogue DTM footprints intersect original Nili Patera MOLA AOI; two remote COGs processed over bounded windows",
+      "artifacts": [
+        "data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
+        "docs/MARS_CTX_DTM_QUALITY_REVIEW.md"
+      ],
+      "url": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+      "doi_or_identifier": "USGS STAC collection mro_ctx_controlled_usgs_dtms",
+      "limitations": [
+        "Two selected products have provider-published CTX-MOLA mean differences of +122.521 m and +124.617 m; medians +123.427 m and +125.253 m. Both require vertical-quality review before absolute-height use.",
+        "ANALOG-X's 50 m threshold is an internal triage flag, not an official USGS acceptance rule; no product acceptance is inferred.",
+        "Both CTX DTM products are MOLA-controlled. The 255-cell pairwise product comparison is not independent validation.",
+        "Only 255 and 431 cells respectively overlap valid CTX and observed MOLA cells; these support fractions are limited.",
+        "MOLA shot CSV rows are processing control inputs and are not treated as withheld validation points.",
+        "The intersection-error raster remains in source units and is not converted into a calibrated vertical accuracy interval.",
+        "No independent vertical control, calibrated uncertainty, rover mobility, route safety or analog-transferability claim is established.",
+        "Full discovery and processing JSON reports are retained as bounded GitHub Actions artifacts rather than committed repository files; the committed dashboard summary is the reproducible display projection.",
+        "Full DTM rasters are not committed; bounded remote COG reads are used.",
+        "MOLA MEGDR values are medians within 0.015625° cells, whereas the CTX DTM is area-averaged to MOLA grid support; these are not identical spatial summaries.",
+        "The PDS MOLA label declares IAU2000/GMM3 and a 1997–2001 observation epoch; CTX COGs report IAU_2015:49910 and GEOID=mola and are dated 2023-04-18. Reference equivalence and temporal effects remain open."
+      ],
+      "ci_artifacts": [
+        "nili-patera-ctx-dtm-discovery workflow artifact (30-day retention)",
+        "nili-patera-ctx-dtm-processing workflow artifact with full DTM/MOLA report (30-day retention)"
+      ],
+      "reference_review": {
+        "ctx_cog_source_crs": "IAU_2015:49910",
+        "ctx_cog_vertical_tag": "GEOID=mola",
+        "mola_megdr_reference": "IAU2000 planetocentric / GMM3 areoid degree/order 50",
+        "relationship_status": "not_yet_demonstrated_equivalent",
+        "note": "The two metadata declarations are preserved separately. Their difference is a review item and is not asserted to explain the observed 122–126 m bias."
+      }
+    },
+    {
+      "id": "nasa_planetary_analog_explorer_contexts",
+      "name": "NASA Planetary Analog Explorer — published Earth research/training contexts",
+      "provider": "NASA Science / NASA Astrobiology",
+      "state": "reference_only",
+      "data_type": "Curated gallery of task-specific Earth research and astronaut/mission-training contexts; narrative references, not a geospatial feature layer",
+      "resolution": "No coordinates, field polygons, sampling stations or DEMs supplied by this gallery record",
+      "coverage": "13 contexts represented in ANALOG-X reference register across Moon/Mars tasks; examples include Atacama, Kīlauea, Death Valley, Pilot Valley, Lake Salda, Verde Valley, Vikursundar/Askja and Medicine Lake",
+      "artifacts": [
+        "data/validation/known_analog_reference_cases.json",
+        "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
+      ],
+      "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+      "doi_or_identifier": "NASA Planetary Analog Explorer interactive gallery",
+      "limitations": [
+        "The gallery describes analog research and training contexts but does not supply exact spatial footprints or station coordinates for the cases registered here.",
+        "Gallery pairings are task-specific context, not independent validation of ANALOG-X rankings.",
+        "All 13 ANALOG-X reference records retain null benchmark labels and are excluded from AUC/accuracy evaluation pending independent adjudication.",
+        "No physical field observations or site-specific geological assays are imported from this gallery."
+      ]
+    },
+    {
+      "id": "sciencebase_terrestrial_analog_metadata_discovery",
+      "name": "USGS ScienceBase / Terrestrial Analogs Data Portal bounded metadata discovery",
+      "provider": "U.S. Geological Survey / Astrogeology Science Center",
+      "state": "metadata_only",
+      "data_type": "Bounded catalog metadata search for research datasets, spatial extent metadata, file assets and OGC service links",
+      "resolution": "Varies by source record; not a geospatial layer itself",
+      "coverage": "16 query terms spanning NASA analog contexts and four Pakistan candidate research areas; maximum two 20-record pages per term",
+      "artifacts": [
+        "data/validation/sciencebase_terrestrial_analog_discovery.json"
+      ],
+      "url": "https://tadp.astrogeology.usgs.gov/",
+      "doi_or_identifier": "ScienceBase Catalog REST API; query endpoint /catalog/items",
+      "limitations": [
+        "Initial repository record is a pending placeholder until the bounded query workflow completes on main.",
+        "Search is limited to the named query terms and at most two result pages per term; it is not a complete TADP catalog crawl.",
+        "A textual match does not establish that a dataset covers an exact field-study site or experiment footprint.",
+        "No source data files are downloaded by this workflow; licences, CRS, methods, spatial support and provenance require item-level review.",
+        "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
+      ]
+    },
+    {
+      "id": "usgs_paad_planetary_aeolian_analog_database",
+      "name": "PAAD: The Planetary Aeolian Analog Database",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "state": "metadata_only",
+      "data_type": "Peer-reviewed global dune-field analog database; 45 records described by USGS with bedform, climate class, sand source/composition, coordinates, average elevation and approximate areal coverage",
+      "resolution": "Point/location and approximate areal-coverage metadata; actual file geometry/schema/payload not yet inspected",
+      "coverage": "45 terrestrial aeolian analog sites worldwide (USGS release description, version 1; exact site inventory not yet ingested)",
+      "artifacts": [
+        "data/validation/paad_reference_inventory.json"
+      ],
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
+      "license": "CC0 1.0 Universal per USGS landing page",
+      "publication_date": "2023-08-10",
+      "authors": [
+        "Amber L. Gullikson",
+        "Timothy N. Titus",
+        "Marc A. Hunter"
+      ],
+      "limitations": [
+        "USGS landing-page metadata describes 45 dune-field analog sites, but ANALOG-X has not yet retrieved or parsed the released dataset file.",
+        "The actual per-site geometry, site names, coordinate reference, attribute completeness, source citations and asset checksum remain unverified.",
+        "PAAD is specifically an aeolian/dune-field analog inventory; it is not a general Moon/Mars analog classifier or a field dataset for Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar by default.",
+        "No candidate-window matches, benchmark labels, physical observations, AUC or independent validation are inferred from the release description."
+      ],
+      "retrieved_at_utc": "2026-11-30T00:00:00Z",
+      "retrieval_status": "landing_page_metadata_verified_asset_pending"
     }
   ]
 }

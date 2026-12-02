@@ -16,7 +16,35 @@ on:
       - "tests/test_research_phase_pack.py"
       - "tests/test_reproducibility_manifest.py"
       - "tests/test_quantitative_rank_sensitivity.py"
-      - "tests/test_quantitative_rank_sensitivity.py"
+      - "scripts/fetch_usgs_analog_reference.py"
+      - "tests/test_usgs_analog_reference.py"
+      - "tests/test_usgs_point_proximity.py"
+      - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "scripts/fetch_sciencebase_priority_data.py"
+      - "tests/test_sciencebase_priority_data.py"
+      - "scripts/analyze_paad_aeolian_reference.py"
+      - "tests/test_paad_aeolian_reference.py"
+      - "tests/test_sciencebase_analog_discovery.py"
+      - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
+      - "tests/test_public_robustness_report.py"
+      - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "tests/test_sciencebase_analog_discovery.py"
+      - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
+      - "data/validation/known_analog_reference_cases.json"
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_discovery.py"
+      - "tests/test_shackleton_mission_illumination.py"
+      - "scripts/build_lunar_calendar_baseline.py"
+      - "tests/test_lunar_calendar_baseline.py"
+      - ".github/workflows/build-lunar-calendar-baseline.yml"
+      - "scripts/model_shackleton_mission_illumination.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/build_ctx_dtm_dashboard_summary.py"
+      - "tests/test_ctx_dtm_dashboard_summary.py"
+      - "scripts/audit_suparco_emis_quality.py"
+      - "tests/test_suparco_emis_quality_audit.py"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -31,6 +59,19 @@ on:
       - "tests/test_research_phase_pack.py"
       - "tests/test_lunar_reference_source.py"
       - "tests/test_reproducibility_manifest.py"
+      - "scripts/fetch_usgs_analog_reference.py"
+      - "tests/test_usgs_analog_reference.py"
+      - "data/validation/known_analog_reference_cases.json"
+      - "tests/test_usgs_point_proximity.py"
+      - "scripts/discover_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_discovery.py"
+      - "tests/test_shackleton_mission_illumination.py"
+      - "scripts/model_shackleton_mission_illumination.py"
+      - ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml"
+      - "scripts/process_nili_patera_ctx_dtms.py"
+      - "tests/test_nili_ctx_dtm_processing.py"
+      - "scripts/audit_suparco_emis_quality.py"
+      - "tests/test_suparco_emis_quality_audit.py"
       - ".github/workflows/global-ranking-release.yml"
   workflow_dispatch:
 permissions:
@@ -43,23 +84,437 @@ jobs:
   scientific-tests:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install scientific test dependencies
-        run: python -m pip install --upgrade numpy requests rasterio pillow
-      - name: Compile and run independent-validation and lunar-QA tests
+        run: python -m pip install --upgrade numpy requests rasterio pillow scipy pyproj spiceypy
+      - name: Compile and run independent-validation, lunar illumination and QA tests
         run: |
           python -m py_compile scripts/build_independent_review_pack.py scripts/import_independent_review_labels.py scripts/build_lunar_south_pole_reference.py scripts/build_reproducibility_manifest.py scripts/build_quantitative_validation.py
           python -m unittest tests.test_research_phase_pack
           python -m unittest tests.test_lunar_reference_source
+          python -m py_compile scripts/model_shackleton_mission_illumination.py
+          python -m unittest tests.test_shackleton_mission_illumination
+          python -m py_compile scripts/build_lunar_calendar_baseline.py
+          python -m unittest tests.test_lunar_calendar_baseline
           python -m unittest tests.test_analog_label_validation
           python -m unittest tests.test_independent_review_importer
           python -m unittest tests.test_validation_release
           python -m unittest tests.test_reproducibility_manifest
           python -m unittest tests.test_quantitative_rank_sensitivity
+          python -m py_compile scripts/fetch_usgs_analog_reference.py
+          python -m unittest tests.test_usgs_analog_reference
+          python -m unittest tests.test_usgs_point_proximity
+          python -m unittest tests.test_public_robustness_report
+          python -m py_compile scripts/discover_sciencebase_terrestrial_analog_data.py
+          python -m unittest tests.test_sciencebase_analog_discovery
+          python -m py_compile scripts/fetch_sciencebase_priority_data.py
+          python -m unittest tests.test_sciencebase_priority_data
+          python -m py_compile scripts/analyze_paad_aeolian_reference.py
+          python -m unittest tests.test_paad_aeolian_reference
+          python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
+          python -m unittest tests.test_nili_ctx_dtm_discovery
+          python -m py_compile scripts/process_nili_patera_ctx_dtms.py
+          python -m unittest tests.test_nili_ctx_dtm_processing
+          python -m py_compile scripts/build_ctx_dtm_dashboard_summary.py
+          python -m unittest tests.test_ctx_dtm_dashboard_summary
+          python -m py_compile scripts/audit_suparco_emis_quality.py
+          python -m unittest tests.test_suparco_emis_quality_audit
+
+      - name: Run bounded ScienceBase / TADP metadata discovery
+        run: |
+          python scripts/discover_sciencebase_terrestrial_analog_data.py \
+            --page-size 20 \
+            --max-pages 2 \
+            --max-detail-items 30 \
+            --output /tmp/sciencebase_terrestrial_analog_discovery.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/sciencebase_terrestrial_analog_discovery.json").read_text(encoding="utf-8"))
+          policy = report["search_policy"]
+          summary = report["summary"]
+          if policy.get("queries_completed", 0) < 1:
+              raise SystemExit("No ScienceBase query completed")
+          if summary.get("downloaded_source_datasets") != 0:
+              raise SystemExit("ScienceBase search unexpectedly downloaded a source dataset")
+          if summary.get("verified_field_study_footprints") != 0:
+              raise SystemExit("ScienceBase metadata must not be treated as verified field footprints")
+          if summary.get("benchmark_labels_created") != 0:
+              raise SystemExit("ScienceBase metadata must not create benchmark labels")
+          for item in report.get("items", []):
+              if item.get("benchmark_label") is not None:
+                  raise SystemExit(f"ScienceBase item {item.get('item_id')} has an unexpected label")
+          print(json.dumps({
+              "status": report.get("status"),
+              "queries_completed": policy.get("queries_completed"),
+              "queries_attempted": policy.get("queries_attempted"),
+              "query_errors": policy.get("query_errors"),
+              "truncated_queries": policy.get("truncated_queries"),
+              "truncation_unknown_queries": policy.get("truncation_unknown_queries"),
+              "unique_metadata_items": summary.get("unique_metadata_items"),
+              "items_with_files": summary.get("items_with_files"),
+              "items_with_spatial_metadata": summary.get("items_with_spatial_metadata"),
+              "items_with_distribution_services": summary.get("items_with_distribution_services"),
+              "items_with_detail_retrieved": summary.get("items_with_detail_retrieved"),
+              "item_detail_errors": summary.get("item_detail_errors"),
+              "datasets_downloaded": summary.get("downloaded_source_datasets"),
+              "labels_created": summary.get("benchmark_labels_created"),
+          }, indent=2))
+          PY
+      - name: Preserve ScienceBase metadata discovery as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sciencebase-terrestrial-analog-discovery-${{ github.run_id }}
+          path: /tmp/sciencebase_terrestrial_analog_discovery.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Download allowlisted USGS priority CSV datasets
+        run: |
+          python scripts/fetch_sciencebase_priority_data.py \
+            --discovery-json /tmp/sciencebase_terrestrial_analog_discovery.json \
+            --output-dir /tmp/sciencebase_priority_data \
+            --report /tmp/sciencebase_priority_data_inventory.json
+      - name: Build PAAD representative-point layer and shortlist proximity audit
+        run: |
+          python scripts/analyze_paad_aeolian_reference.py \
+            --csv "/tmp/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv" \
+            --global-discovery data/global_discovery/global_discovery.json \
+            --geojson /tmp/paad_aeolian_reference_sites.geojson \
+            --report /tmp/paad_aeolian_reference_analysis.json
+
+      - name: Preserve USGS priority source CSVs and audit as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sciencebase-priority-source-data-${{ github.run_id }}
+          path: |
+            /tmp/sciencebase_priority_data/
+            /tmp/sciencebase_priority_data_inventory.json
+            /tmp/paad_aeolian_reference_sites.geojson
+            /tmp/paad_aeolian_reference_analysis.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish CC0 USGS priority CSVs and provenance inventory on main only
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p data/validation/sciencebase_priority_data
+          cp -R /tmp/sciencebase_priority_data/. data/validation/sciencebase_priority_data/
+          cp /tmp/sciencebase_priority_data_inventory.json \
+            data/validation/sciencebase_priority_data_inventory.json
+            data/validation/paad_aeolian_reference_sites.geojson \
+            data/validation/paad_aeolian_reference_analysis.json
+          cp /tmp/paad_aeolian_reference_sites.geojson data/validation/paad_aeolian_reference_sites.geojson
+          cp /tmp/paad_aeolian_reference_analysis.json data/validation/paad_aeolian_reference_analysis.json
+          bash scripts/commit_generated_data.sh \
+            "Publish CC0 USGS aeolian reference CSVs and source audit" \
+            data/validation/sciencebase_priority_data/ \
+            data/validation/sciencebase_priority_data_inventory.json
+
+      - name: Restore verified Site04 LOLA 5 m source cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw/lola_site04_5m
+          key: analogx-lola-site04-5m-pgda-v1
+      - name: Verify original Site04 LOLA source rasters for lunar baseline
+        run: python scripts/rebuild_shackleton_lola_5m.py
+      - name: Compute exploratory 2027 Shackleton calendar-year baseline
+        run: |
+          python -m scripts.build_lunar_calendar_baseline \
+            --year 2027 \
+            --step-minutes 60 \
+            --output /tmp/shackleton_2027_calendar_year_illumination_baseline.json
+      - name: Verify exploratory lunar baseline identity and safeguards
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/shackleton_2027_calendar_year_illumination_baseline.json").read_text(encoding="utf-8"))
+          context = report.get("analysis_context", {})
+          interval = report.get("mission_interval", {})
+          gate = report.get("release_gate", {})
+          results = report.get("results", {})
+          if report.get("status") != "computed_exploratory_calendar_year_baseline":
+              raise SystemExit("Unexpected exploratory lunar baseline status")
+          if context.get("calendar_year_utc") != 2027 or context.get("operator_supplied_mission_dates") is not False:
+              raise SystemExit("Lunar baseline must explicitly identify itself as a non-mission 2027 calendar-year study")
+          if context.get("mission_designation") is not None:
+              raise SystemExit("Calendar-year study cannot claim a mission designation")
+          if interval.get("start_utc") != "2027-01-01T00:00:00Z" or interval.get("end_utc") != "2028-01-01T00:00:00Z":
+              raise SystemExit("Unexpected lunar baseline year bounds")
+          if interval.get("time_step_minutes") != 60:
+              raise SystemExit("Lunar calendar baseline must use hourly sampling")
+          if results.get("observer_count") != 9:
+              raise SystemExit("Expected all nine Site04 local-horizon checkpoints")
+          if gate.get("mission_interval_explicitly_supplied") is not False or gate.get("operational_suitability") != "not_established":
+              raise SystemExit("Exploratory baseline must not establish mission or operational suitability")
+          print(json.dumps({
+              "status": report["status"],
+              "analysis_context": context,
+              "mission_interval": interval,
+              "mean_illumination_pct_across_nine_checkpoints": results.get("mean_illuminated_time_fraction_pct_across_observers"),
+              "minimum_checkpoint_pct": results.get("minimum_observer_illumination_fraction_pct"),
+              "maximum_checkpoint_pct": results.get("maximum_observer_illumination_fraction_pct"),
+              "operational_suitability": gate.get("operational_suitability"),
+          }, indent=2))
+          PY
+      - name: Preserve lunar calendar-year baseline as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: shackleton-2027-calendar-year-illumination-baseline-${{ github.run_id }}
+          path: /tmp/shackleton_2027_calendar_year_illumination_baseline.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Run feature-weight sensitivity on the committed global candidate releases
+        run: |
+          python scripts/build_quantitative_validation.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/validation/quantitative_validation.json").read_text(encoding="utf-8"))
+          public = json.loads(Path("data/validation/ranking_robustness_report.json").read_text(encoding="utf-8"))
+          targets = report.get("targets", {})
+          for target in ("moon", "mars"):
+              result = targets.get(target, {}).get("core_feature_weight_sensitivity", {})
+              if result.get("status") != "computed_feature_weight_diagnostic_only":
+                  raise SystemExit(
+                      f"{target}: feature-weight audit did not complete: "
+                      f"{result.get('status', 'missing status')}; {result.get('note', '')}"
+                  )
+              if result.get("baseline_reproduction", {}).get("passed") is not True:
+                  raise SystemExit(f"{target}: published core score reproduction failed")
+              print(
+                  f"{target}: {result['candidate_pool_size']} shortlist rows, "
+                  f"{result['scenario_count']} scenarios, "
+                  f"top-{result['top_k']} overlap min/median/max = "
+                  f"{result['summary']['top_k_overlap_min']}/"
+                  f"{result['summary']['top_k_overlap_median']}/"
+                  f"{result['summary']['top_k_overlap_max']}; "
+                  f"Spearman min/median/max = "
+                  f"{result['summary']['spearman_vs_published_core_min']}/"
+                  f"{result['summary']['spearman_vs_published_core_median']}/"
+                  f"{result['summary']['spearman_vs_published_core_max']}; "
+                  f"stable top-{result['top_k']} candidates = "
+                  f"{len(result['summary']['published_top_k_candidates_retained_in_every_scenario'])}"
+              )
+          proximity = report.get("usgs_analog_point_proximity", {})
+          if proximity.get("status") != "nearest_candidate_centres_computed":
+              raise SystemExit("USGS point-to-shortlist proximity diagnostic did not run")
+          if proximity.get("auc_eligible_labels") != 0:
+              raise SystemExit("USGS point proximity must not create benchmark labels")
+          for target in ("moon", "mars"):
+              print(f"{target} USGS nearest-centre context:")
+              for point in proximity[target]["points"]:
+                  geom = point["nearest_shortlisted_candidate_from_feature_geometry"]
+                  attr = point["nearest_shortlisted_candidate_from_source_attributes"]
+                  print(
+                      f"  {point.get('site_name')}: "
+                      f"geometry={geom['candidate_id']} at {geom['centre_distance_km']} km; "
+                      f"attributes={attr['candidate_id'] if attr else None} at "
+                      f"{attr['centre_distance_km'] if attr else None} km; "
+                      f"coordinate_review_required={point['coordinate_review_required']}"
+                  )
+          registry = report.get("documented_analog_reference_registry", {})
+          if registry.get("auc_eligible_labels") != 0:
+              raise SystemExit("Reference-context registry must not create AUC-eligible labels")
+          print(
+              f"Reference registry: {registry.get('case_count', 0)} contexts; "
+              f"{registry.get('external_spatial_reference_dataset_count', 0)} external dataset record(s); "
+              "zero AUC labels."
+          )
+          for target in ("moon", "mars"):
+              full = targets[target]["core_feature_weight_sensitivity"]
+              compact = public["ranking_sensitivity"][target]
+              if compact["baseline_reproduction"] != full["baseline_reproduction"]:
+                  raise SystemExit(f"{target}: compact report baseline differs from full report")
+              if compact["top_25_overlap"]["median"] != full["summary"]["top_k_overlap_median"]:
+                  raise SystemExit(f"{target}: compact report top-25 median differs from full report")
+          if public["usgs_point_proximity"]["auc_eligible_labels"] != 0:
+              raise SystemExit("Public report must not assign any USGS benchmark labels")
+          if len(public["usgs_point_proximity"]["sites"]) != len(proximity["moon"]["points"]):
+              raise SystemExit("Public report site count differs from full USGS proximity report")
+          print("Compact dashboard report matches the full quantitative report.")
+          PY
+
+      - name: Preserve quantitative validation report for dashboard publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantitative-validation-report-${{ github.run_id }}
+          path: |
+            data/validation/quantitative_validation.json
+            data/validation/ranking_robustness_report.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Fetch and verify the complete USGS analog point inventory
+        run: |
+          python scripts/fetch_usgs_analog_reference.py \
+            --output /tmp/usgs_terrestrial_analog_sites.geojson \
+            --metadata-output /tmp/usgs_terrestrial_analog_sites_metadata.json
+      - name: Query controlled CTX DTMs in the original and wider Nili search boxes
+        run: |
+          python scripts/discover_nili_patera_ctx_dtms.py \
+            --output /tmp/nili_patera_ctx_dtm_discovery.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/nili_patera_ctx_dtm_discovery.json").read_text())
+          for key in ("original_mola_aoi", "wider_nili_context"):
+              query = report["queries"][key]
+              if query["inventory_complete_for_query"] is not True:
+                  raise SystemExit(f"{key} STAC pagination incomplete: {query['status']}")
+          print(json.dumps(report["summary"], indent=2))
+          PY
+
+      # Only the MOLA source pair is cached; CTX COGs are read remotely by spatial window.
+      - name: Restore shared PDS MOLA 64 ppd cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw/mars/nili_hirise_mola
+          key: analogx-nili-patera-hirise-mola-64ppd-v1
+      - name: Process top co-located CTX DTM COGs and compare with observed MOLA
+        run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json /tmp/nili_patera_ctx_dtm_discovery.json --output /tmp/nili_patera_ctx_dtm_processed.json --max-products 2
+      - name: Build compact CTX dashboard summary
+        run: python scripts/build_ctx_dtm_dashboard_summary.py --input /tmp/nili_patera_ctx_dtm_processed.json --output /tmp/nili_patera_ctx_dtm_dashboard_summary.json
+      - name: Verify CTX DTM and MOLA report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/nili_patera_ctx_dtm_processed.json").read_text())
+          dashboard = json.loads(Path("/tmp/nili_patera_ctx_dtm_dashboard_summary.json").read_text())
+          if report.get("status") != "processed_ctx_dtms_over_original_mola_aoi":
+              raise SystemExit(f"Unexpected CTX processing status: {report.get('status')}")
+          successful = report.get("products", [])
+          if len(successful) < 2:
+              raise SystemExit("Expected two successful CTX products for comparison")
+          qa_inventory = report.get("catalogue_qa_inventory", [])
+          expected_qa_records = report.get("catalogue_inventory", {}).get("items_returned_for_original_aoi", 0)
+          if len(qa_inventory) != expected_qa_records:
+              raise SystemExit(f"Provider QA inventory incomplete: {len(qa_inventory)} / {expected_qa_records}")
+          qa_failures = [row for row in qa_inventory if row.get("status") != "retrieved"]
+          if qa_failures:
+              raise SystemExit(
+                  "Could not retrieve provider QA metrics for every original-AOI product: "
+                  + ", ".join(row.get("product_id", "unknown") for row in qa_failures)
+              )
+          for row in qa_inventory:
+              metrics = row["published_qa_numeric_summary"]
+              print(
+                  f"provider QA {row['product_id']}: mean={metrics['mean_difference_m']} m; "
+                  f"median={metrics['median_difference_m']} m; "
+                  f"stddev={metrics['standard_deviation_difference_m']} m; "
+                  f"bbox overlap={row['catalogue_bbox_overlap_fraction']:.1%}"
+              )
+          if report.get("cross_product_consistency", {}).get("status") != "computed_on_common_observed_mola_cells":
+              raise SystemExit("Two-product co-located CTX consistency check did not complete")
+          for product in successful:
+              result = product["original_mola_aoi_comparison"]
+              print(
+                  f"{product['product_id']}: paired={result['paired_observed_ctx_mola_cells']}, "
+                  f"CTX coverage={result['ctx_valid_coverage_pct_of_original_aoi_mola_grid']}%, "
+                  f"paired MOLA coverage={result['paired_coverage_pct_of_observed_mola_cells']}%, "
+                  f"RMSE={result['paired_elevation_comparison_m']['rmse_m']} m"
+              )
+          if dashboard.get("status") != report.get("status"):
+              raise SystemExit("CTX dashboard summary status differs from full report")
+          if len(dashboard.get("products", [])) != len(successful):
+              raise SystemExit("CTX dashboard summary product count differs from full report")
+          if dashboard["quality_review"]["selected_products_with_large_difference_flag"] != report["quality_review"]["selected_products_with_large_difference_flag"]:
+              raise SystemExit("CTX dashboard summary QA count differs from full report")
+          print("CTX dashboard projection matches the full processed report.")
+          PY
+      - name: Preserve processed CTX DTM and MOLA dashboard reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-processed
+          path: |
+            /tmp/nili_patera_ctx_dtm_processed.json
+            /tmp/nili_patera_ctx_dtm_dashboard_summary.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Audit SUPARCO EMIS WFS series provenance and candidate-site coverage
+        run: |
+          python scripts/audit_suparco_emis_quality.py --output /tmp/emis_quality_audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/emis_quality_audit.json").read_text())
+          if report["source"]["record_count"] != 2363:
+              raise SystemExit("Unexpected SUPARCO EMIS CSV record count")
+          if report["classification"]["in_situ_field_observation"] is not False:
+              raise SystemExit("EMIS portal rows must remain separate from physical field observations")
+          if report["schema_provenance"]["station_id_present"] or report["schema_provenance"]["instrument_id_present"]:
+              raise SystemExit("Unexpected station/instrument provenance: update the classification review")
+          integrity = report["record_integrity"]
+          coverage = report["temporal_and_spatial_coverage"]
+          if integrity["unique_city_label_count"] != 17:
+              raise SystemExit(f"Expected 17 EMIS labels, got {integrity['unique_city_label_count']}")
+          if coverage["city_series_month_count_min"] != 139 or coverage["city_series_month_count_max"] != 139:
+              raise SystemExit("EMIS monthly coverage changed from 139 months per location label")
+          if integrity["duplicate_city_month_record_count"] != 0:
+              raise SystemExit("Duplicate EMIS location-month rows detected")
+          if coverage["city_series_with_month_gaps"] != 0:
+              raise SystemExit("Missing months detected within one or more EMIS city series")
+          if report["candidate_site_match_summary"]["sites_with_portal_coordinate_within_50km"] != 0:
+              raise SystemExit("A portal point is now within 50 km of a candidate; re-review site-provenance classification")
+          if report["schema_provenance"]["units_declared_in_xsd"] is not False:
+              raise SystemExit("EMIS XSD units metadata changed; review provenance before updating interpretation")
+          if report["record_integrity"]["duplicate_city_month_record_count"] != 0:
+              raise SystemExit("Duplicate SUPARCO EMIS city-month rows detected")
+          if report["temporal_and_spatial_coverage"]["city_series_with_month_gaps"] != 0:
+              raise SystemExit("Missing monthly periods detected in SUPARCO EMIS city series")
+          if report["record_integrity"]["invalid_date_row_count"] != 0:
+              raise SystemExit("Invalid SUPARCO EMIS reading_date values detected")
+          if report["record_integrity"]["invalid_coordinate_row_count"] != 0:
+              raise SystemExit("Invalid SUPARCO EMIS WGS84 coordinates detected")
+          print(json.dumps({
+              "records": report["source"]["record_count"],
+              "cities": report["record_integrity"]["unique_city_label_count"],
+              "date_strings": report["record_integrity"]["unique_reading_date_strings_across_all_series"],
+              "month_coverage": report["temporal_and_spatial_coverage"]["city_series_month_count_min"],
+              "city_month_gaps": report["temporal_and_spatial_coverage"]["city_series_with_month_gaps"],
+              "site_proximity": report["temporal_and_spatial_coverage"]["candidate_site_proximity"],
+              "in_situ_field_observation": False,
+          }, indent=2))
+          PY
+      - name: Preserve SUPARCO EMIS provenance audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: suparco-emis-quality-audit-${{ github.run_id }}
+          path: /tmp/emis_quality_audit.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Preserve CTX DTM discovery as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: nili-patera-ctx-dtm-discovery-${{ github.run_id }}
+          path: /tmp/nili_patera_ctx_dtm_discovery.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Preserve fetched USGS analog source files as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: usgs-terrestrial-analog-reference-${{ github.run_id }}
+          path: |
+            /tmp/usgs_terrestrial_analog_sites.geojson
+            /tmp/usgs_terrestrial_analog_sites_metadata.json
+          if-no-files-found: error
+          retention-days: 30
 
   release:
     if: github.event_name != 'pull_request'

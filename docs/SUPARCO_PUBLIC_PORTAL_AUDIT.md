@@ -129,6 +129,19 @@ The EMIS WMS capabilities advertise **1,713 layers**, and WFS lists three featur
 
 The WFS atmospheric source is registered as `partially_processed`: the full response and schema were acquired, paged and checked, but measurement provenance, scientific interpretation and reuse licensing are not complete. No values were promoted into the ANALOG-X physical field-observation ledger.
 
+### EMIS export-quality audit (2 December 2026)
+
+The reproducible audit now parses the full CSV and original WFS XSD rather than relying on a few sample rows. It confirms:
+- 2,363 unique location-month records; no duplicate location-month keys, invalid date strings or invalid coordinates.
+- 17 fixed point coordinates (16 named city labels plus the national Pakistan aggregate), each with 139 months. Named-city series use day 18; the national aggregate uses day 25. These dates are monthly labels, not proof of an instrument's exact observation time.
+- The XSD has 19 elements, but geometry is not present in the CSV export. No station/instrument ID, method, units, calibration, QA flag or uncertainty fields are declared.
+- Missingness is substantial and field-dependent: CH4 51.5%, SO2 40.8%, CO 34.5%, O3 32.2%, NO2 31.0%, PM2.5 28.9%, AOD 26.7%, CO2 30.2%; humidity, temperature, precipitation, and wind speed each have under 1% missingness in this export.
+- Negative SO2 and SO2 surface-column values and unusual maxima are preserved as review flags, not silently clipped, because units and valid ranges are absent.
+
+The nearest fixed portal coordinates remain far from the four ANALOG-X field leads: about 352 km from Hamun-i-Mashkel, 386 km from Chagai, 421 km from Koh-i-Sultan and 86 km from Hispar. These are distances to city-label coordinates, **not** identified monitoring stations or direct site observations. The quality report classifies the dataset as regional atmospheric context only and disallows import into the physical field ledger.
+
+The machine-readable audit is [data/suparco/emis_quality_audit.json](../data/suparco/emis_quality_audit.json). The SUPARCO evidence workspace displays column completeness alongside schema/provenance limits.
+
 ## Geo-Waterways tile endpoint — public vector data retrieved, field observations still absent
 
 The public Geo-Waterways client bundle defines its vector API base as same-origin `/vector-api`. The working read-only tile route is:

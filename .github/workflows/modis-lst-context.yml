@@ -1,0 +1,64 @@
+name: Decode NASA MOD11A2 LST context for Chile Andes candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build_modis_lst_context.py"
+      - "tests/test_modis_lst_context.py"
+      - ".github/workflows/modis-lst-context.yml"
+      - "data/global_discovery/environmental_screen.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decode-and-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install geospatial dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy requests rasterio
+      - name: Compile and test MODIS scaling and QA decoder
+        run: |
+          python -m py_compile scripts/build_modis_lst_context.py
+          python -m unittest tests.test_modis_lst_context
+      - name: Query public INPE STAC and decode the 2025 MOD11A2 COGs
+        run: |
+          python scripts/build_modis_lst_context.py --year 2025 --min-composites 20 --output /tmp/modis_lst_andes_2025.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/modis_lst_andes_2025.json").read_text(encoding="utf-8"))
+          if report.get("data", {}).get("collection_id") != "mod11a2-6.1":
+              raise SystemExit("Unexpected MODIS collection")
+          if report.get("target_earth_candidate", {}).get("candidate_id") != "Copernicus_DSM_COG_30_S34_00_W071_00_DEM_r12_c72":
+              raise SystemExit("Unexpected Earth candidate")
+          if report.get("processing", {}).get("composites_processed", 0) < 20:
+              raise SystemExit("Too few temporal composites were processed")
+          summary = report["summary"]
+          if summary["day"]["composites_with_valid_pixels"] < 20:
+              raise SystemExit("Daytime MODIS QA coverage is too thin")
+          if summary["night"]["composites_with_valid_pixels"] < 20:
+              raise SystemExit("Nighttime MODIS QA coverage is too thin")
+          if report.get("data", {}).get("collection_license_flag") != "proprietary":
+              raise SystemExit("The source collection's licensing flag must remain visible")
+          if "regional" not in report.get("data", {}).get("spatial_coverage", "").lower():
+              raise SystemExit("The regional-only coverage limitation must remain explicit")
+          print(
+              "MODIS LST context passed: "
+              f"day median={summary['day']['median_of_8day_medians_c']} C; "
+              f"night median={summary['night']['median_of_8day_medians_c']} C"
+          )
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analog-x-mod11a2-andes-summary
+          path: /tmp/modis_lst_andes_2025.json
+          if-no-files-found: error
+          retention-days: 30

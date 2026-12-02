@@ -1,0 +1,140 @@
+name: Verify environmental-first shortlist screen
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_environmental_screen.py"
+      - "tests/test_environmental_screen.py"
+      - "data/global_discovery/global_discovery.json"
+      - "data/global_discovery/global_landcover_enrichment.json"
+      - "data/global_discovery/global_power_enrichment.json"
+      - "data/global_discovery/environmental_screen.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build_environmental_screen.py"
+      - "tests/test_environmental_screen.py"
+      - "data/global_discovery/global_discovery.json"
+      - "data/global_discovery/global_landcover_enrichment.json"
+      - "data/global_discovery/global_power_enrichment.json"
+      - "data/global_discovery/environmental_screen.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and run environmental-screen contract tests
+        run: |
+          python -m py_compile scripts/build_environmental_screen.py
+          python -m unittest tests.test_environmental_screen
+      - name: Rebuild and verify the full-shortlist screen from committed source records
+        run: |
+          python scripts/build_environmental_screen.py --output /tmp/environmental_screen.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/environmental_screen.json").read_text(encoding="utf-8"))
+          committed_path = Path("data/global_discovery/environmental_screen.json")
+          committed = json.loads(committed_path.read_text(encoding="utf-8"))
+          generated_for_compare = dict(report)
+          committed_for_compare = dict(committed)
+          # The build timestamp is expected to differ. Every other field,
+          # including source SHA-256 hashes and candidate rows, must match.
+          committed_for_compare["generated_at_utc"] = generated_for_compare.get("generated_at_utc")
+          if generated_for_compare != committed_for_compare:
+              def differences(expected, actual, prefix=""):
+                  found = []
+                  if isinstance(expected, dict) and isinstance(actual, dict):
+                      for key in sorted(set(expected) | set(actual)):
+                          child = f"{prefix}.{key}" if prefix else key
+                          if key not in expected or key not in actual:
+                              found.append((child, "missing key", None))
+                          else:
+                              found.extend(differences(expected[key], actual[key], child))
+                          if len(found) >= 20:
+                              break
+                  elif isinstance(expected, list) and isinstance(actual, list):
+                      if len(expected) != len(actual):
+                          found.append((prefix + ".length", len(expected), len(actual)))
+                      for index, (left, right) in enumerate(zip(expected, actual)):
+                          found.extend(differences(left, right, f"{prefix}[{index}]"))
+                          if len(found) >= 20:
+                              break
+                  elif expected != actual:
+                      found.append((prefix, expected, actual))
+                  return found
+              for path, expected, actual in differences(generated_for_compare, committed_for_compare):
+                  print(f"REPORT_DIFF {path}: generated={str(expected)[:500]!r} committed={str(actual)[:500]!r}")
+              raise SystemExit("Committed environmental-screen JSON is stale or differs from the reproducible rebuild")
+          if report.get("status") != "full_shortlist_environmental_screen_with_partial_coverage":
+              raise SystemExit("Unexpected environmental-screen status")
+          scope = report.get("scope", {})
+          if any(size != 1200 for size in scope.get("published_shortlist_per_target", {}).values()):
+              raise SystemExit("Environmental screen must iterate all 1,200 retained candidates per target")
+          if scope.get("global_land_tile_inventory_total") != 26475:
+              raise SystemExit("Global tile inventory metadata is missing or incorrect")
+          if scope.get("global_glo90_land_tiles_processed") != 26475:
+              raise SystemExit("Global processed-tile metadata is missing or incorrect")
+          if scope.get("global_terrain_windows_evaluated") != 5852396:
+              raise SystemExit("Global terrain-window metadata is missing or incorrect")
+          if scope.get("global_tile_failures") != 0 or scope.get("global_inventory_complete") is not True:
+              raise SystemExit("The source global inventory is not a verified zero-failure complete scan")
+          if "not a new environmental scan of all 5,852,396 terrain windows" not in scope.get("not_a_global_research_inventory", ""):
+              raise SystemExit("The bounded global-inventory limitation must remain explicit")
+          for target in ("moon", "mars"):
+              result = report["targets"][target]
+              counts = result["counts"]
+              surface_rows = result.get("surface_candidates", [])
+              climate_rows = result.get("climate_verified_candidates", [])
+              pending_rows = result.get("climate_pending_candidates", [])
+              if counts["shortlist_candidate_count"] != 1200:
+                  raise SystemExit(f"{target}: all 1,200 retained candidates must be iterated")
+              if counts["surface_eligible"] != len(surface_rows):
+                  raise SystemExit(f"{target}: surface-eligible count does not match exported rows")
+              if counts["climate_eligible"] != len(climate_rows):
+                  raise SystemExit(f"{target}: climate-eligible count does not match exported rows")
+              if counts["climate_pending"] != len(pending_rows):
+                  raise SystemExit(f"{target}: climate-pending count does not match exported rows")
+              if counts["surface_assessed"] + counts["surface_unresolved"] != 1200:
+                  raise SystemExit(f"{target}: surface evidence accounting does not reconcile")
+              if counts["landcover_processed"] + counts["landcover_unavailable_or_missing"] != 1200:
+                  raise SystemExit(f"{target}: land-cover coverage accounting does not reconcile")
+              if counts["surface_excluded"] + counts["surface_eligible"] != counts["surface_assessed"]:
+                  raise SystemExit(f"{target}: surface pass/fail accounting does not reconcile")
+              if counts["climate_eligible"] + counts["climate_excluded"] != counts["climate_assessed"]:
+                  raise SystemExit(f"{target}: climate pass/fail accounting does not reconcile")
+              if counts["climate_assessed"] + counts["climate_pending"] + counts["climate_unresolved"] != counts["surface_eligible"]:
+                  raise SystemExit(f"{target}: climate evidence accounting does not reconcile")
+              if [row.get("surface_screen_rank") for row in surface_rows] != list(range(1, len(surface_rows) + 1)):
+                  raise SystemExit(f"{target}: surface ranks are not sequential")
+              if [row.get("screen_rank") for row in climate_rows] != list(range(1, len(climate_rows) + 1)):
+                  raise SystemExit(f"{target}: climate-verified ranks are not sequential")
+              for collection in (surface_rows, climate_rows):
+                  if collection != sorted(collection, key=lambda row: (-row["core_terrain_index"], row["id"])):
+                      raise SystemExit(f"{target}: survivors are not ordered by unchanged core terrain index")
+              if any(not all(row["surface_eligibility_checks"].values()) for row in surface_rows):
+                  raise SystemExit(f"{target}: an exported surface candidate failed a filter")
+              if any(row.get("climate_status") != "climate_context_pass" or not all(row["climate_eligibility_checks"].values()) for row in climate_rows):
+                  raise SystemExit(f"{target}: a climate-verified candidate failed a climate filter")
+              print(
+                  f"{target}: {len(surface_rows)} surface leads; "
+                  f"{len(climate_rows)} climate-verified; "
+                  f"{len(pending_rows)} climate pending; "
+                  f"{counts['landcover_unavailable_or_missing']} land-cover missing / 1,200"
+              )
+          print("Full-shortlist environmental screen contract passed; no global-inventory ranking claim made.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: analog-x-environmental-screen
+          path: /tmp/environmental_screen.json
+          if-no-files-found: warn
+          retention-days: 30

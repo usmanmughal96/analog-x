@@ -150,7 +150,7 @@ jobs:
             echo "- Result: **$JOB_STATUS**"
             echo "- Trigger: $EVENT_NAME"
             echo "- Ref: $REF_NAME"
-            echo "- Commit: `$SHA`"
+            echo "- Commit: ${SHA}"
             echo "- Run: $RUN_URL"
             echo '- Scope: deterministic repository tests, field/source provenance, local API smoke test, live API/CORS, and deployed Pages checks.'
             echo '- This watch does not collect physical measurements, label candidates, certify rover safety, or make scientific claims.'

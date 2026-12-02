@@ -142,6 +142,31 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 .evidenceGrid .dataCard p{font-size:9px;line-height:1.35}
 @media(max-width:800px){.evidenceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.evidenceGrid{grid-template-columns:1fr}.spaceappsBadge img{width:100px}}
+.environmentScreen{margin-top:11px;padding:11px 13px;border:1px solid #275063;border-radius:12px;background:linear-gradient(115deg,#0a2333,#0b1e2d)}
+.screenHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#93b4c1;font-size:8px;font-weight:900;letter-spacing:.12em}
+.screenHeading b{color:#79ddc2;font-size:8px;letter-spacing:.09em}
+.screenPanels{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.screenPanel{padding:10px 11px;border:1px solid #294d60;border-radius:9px;background:#071a28}
+.screenTarget{color:#8eb9c7;font-size:8px;font-weight:900;letter-spacing:.1em}
+.screenMetric{display:flex;align-items:baseline;gap:9px;margin-top:4px}
+.screenMetric strong{font-size:36px;line-height:1;color:#82e2c6;letter-spacing:-.05em}
+.screenPanel:nth-child(2) .screenMetric strong{color:#75d8bd}
+.screenMetric span{font-size:10px;font-weight:800;color:#ecf5f6}
+.screenBar{display:flex;height:12px;margin-top:10px;border-radius:99px;overflow:hidden;background:#173143}
+.screenBar span{display:block;height:100%}
+.screenBar .eligible{background:#62d2b2}
+.screenBar .excluded{background:#45738a}
+.screenBar .unresolved{background:#d7ad6b}
+.screenLegend{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;color:#a9bfca;font-size:7px}
+.screenLegend span{display:flex;align-items:center;gap:4px}
+.screenLegend i{width:6px;height:6px;display:inline-block;border-radius:50%}
+.legendEligible{background:#62d2b2}.legendExcluded{background:#45738a}.legendUnresolved{background:#d7ad6b}
+.screenPanel p{margin:6px 0 0;color:#d7e5e9;font-size:8px}
+.screenCaveat{margin-top:8px;padding:7px 9px;border-left:3px solid #d7ad6b;border-radius:0 6px 6px 0;background:#262318;color:#d9cda9;font-size:8px;line-height:1.35}
+.screenCaveat b{color:#f0dfb9}
+.gateBullets{margin:6px 0 0;padding-left:17px;color:#abc0c9;font-size:8px;line-height:1.35}
+.gateBullets li{margin:3px 0}
+@media(max-width:800px){.screenPanels{grid-template-columns:1fr}.screenHeading{align-items:flex-start;flex-direction:column}}
 </style>
 <script defer src="./assets/analogx-analytics.js?v=20261128"></script>
 </head>
@@ -154,7 +179,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  <p class="lede">ANALOG-X helps mission teams answer a more useful question: which Earth experiments can prepare us for work on the Moon or Mars, what evidence supports that choice, and where does the comparison break?</p>
  <div class="storySplit">
   <div class="storyPanel problem"><div class="storyLabel">THE PROBLEM</div><h3>“This place looks similar” is not enough.</h3><p>Earth analog sites are valuable rehearsal grounds, but they are not always fully characterized. A visual match alone cannot tell a team which method transfers, what the data actually proves, or what still needs to be measured.</p></div>
-  <div class="storyPanel breakthrough"><div class="storyLabel">OUR BREAKTHROUGH</div><h3>Test the experiment—not the whole landscape.</h3><p>ANALOG-X connects Earth and planetary evidence to specific field tasks. Its ATFA framework shows what can be rehearsed, what cannot be transferred, and the next evidence needed.</p></div>
+  <div class="storyPanel breakthrough"><div class="storyLabel">OUR APPROACH</div><h3>Test the experiment—not the whole landscape.</h3><p>ANALOG-X connects Earth and planetary evidence to specific field tasks. Its ATFA framework shows what can be rehearsed, what cannot be transferred, and the next evidence needed.</p></div>
  </div>
  <div class="statstrip">
   <div class="statbox"><b>10</b><span>curated Earth study sites</span></div>
@@ -211,14 +236,34 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
   <div class="dataCard"><div class="dataTitle">Global GLO-90 discovery</div><div class="dataMetric">26,475 / 26,475 tiles</div><p>24/24 shards complete; zero reported tile failures; 5,852,396 terrain windows evaluated. Separate Moon and Mars shortlists retain 1,200 candidates each. Ranking-file integrity passes; independent accuracy is not established.</p></div>
   <div class="dataCard"><div class="dataTitle">Independent validation</div><div class="dataMetric">96 + 41 cases · 0 decisions</div><p>The terrain packet contains 48 Moon and 48 Mars cases; a separate ATFA packet has 41 site–experiment cases. Neither has external decisions yet. ANALOG-X has 0 project-specific site observations in its ledger. Separately, SUPARCO/APSCO document 5 field-activity types; raw site records are not available for auditable import.</p></div>
  </div>
- <div class="storySplit" style="margin-top:11px">
-  <div class="storyPanel"><div class="storyLabel">RANKING RELEASE / READY</div><h3>Integrity checks passed. Accuracy is still untested.</h3><p>The schema, core-only ordering, sequential ranks and unique candidate IDs pass for both 1,200-candidate target lists. These are terrain-screening ranks—not calibrated probabilities, field truth or a NASA Space Apps leaderboard position.</p></div>
-  <div class="storyPanel problem"><div class="storyLabel">EVIDENCE BOUNDARIES</div><h3>Browse, metadata and measurements stay separate.</h3><p>Sentinel-2 RGB quicklooks are browse imagery; NASA CMR MODIS/MERRA-2 results are catalogue metadata, not decoded science arrays. Land-cover context covers 2,391 / 2,400 shortlist windows; NASA POWER and GLiM context each cover 200 / 200 points. These layers do not replace field geology or independent review.</p></div>
+ <div class="environmentScreen">
+  <div class="screenHeading"><span>ALL 1,200 RETAINED WINDOWS PER TARGET</span><b>FILTER FIRST · RANK SURVIVORS</b></div>
+  <div class="screenPanels">
+   <div class="screenPanel">
+    <div class="screenTarget">MOON · LAND-COVER SURFACE SCREEN</div>
+    <div class="screenMetric"><strong>26</strong><span>exposed-surface leads</span></div>
+    <div class="screenBar" role="img" aria-label="Moon: 26 surface leads, 1114 screened out, 60 unresolved out of 1200">
+     <span class="eligible" style="width:2.167%"></span><span class="excluded" style="width:92.833%"></span><span class="unresolved" style="width:5%"></span>
+    </div>
+    <div class="screenLegend"><span><i class="legendEligible"></i>26 surface pass</span><span><i class="legendExcluded"></i>1,114 screened out</span><span><i class="legendUnresolved"></i>60 unresolved</span></div>
+    <p>1,195 / 1,200 land-cover records · 2 climate-verified · 24 climate pending</p>
+   </div>
+   <div class="screenPanel">
+    <div class="screenTarget">MARS · DRY, BARE-SURFACE SCREEN</div>
+    <div class="screenMetric"><strong>1</strong><span>surface lead</span></div>
+    <div class="screenBar" role="img" aria-label="Mars: 1 surface lead, 42 screened out, 1157 unresolved out of 1200">
+     <span class="eligible" style="width:0.0833%"></span><span class="excluded" style="width:3.5%"></span><span class="unresolved" style="width:96.4167%"></span>
+    </div>
+    <div class="screenLegend"><span><i class="legendEligible"></i>1 surface pass</span><span><i class="legendExcluded"></i>42 screened out</span><span><i class="legendUnresolved"></i>1,157 unresolved</span></div>
+    <p>43 / 1,200 land-cover records · 1 climate-verified</p>
+   </div>
+  </div>
+  <div class="screenCaveat"><b>Evidence gap:</b> NASA POWER covers the top 100 coordinates per target; 24 Moon surface leads still need climate context. 1,157 Mars windows lack land-cover records. These are heuristic regional screening leads—not validated planetary analogs, rover-suitability or safety results (~925 m GLO-90 support).</div>
  </div>
  <div class="foot"><span>Sources include NASA POWER, NASA PDS, MOLA, LOLA, Diviner, Copernicus DEM / Sentinel-2, GLiM and NASA Earthdata CMR.</span><span>03 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>03 / THE BREAKTHROUGH · ATFA</span></div><span>41 PATHWAYS · 9 TRACKS</span></div>
+ <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>03 / OUR APPROACH · ATFA</span></div><span>41 PATHWAYS · 9 TRACKS</span></div>
  <div class="kicker">Analog Transferability & Failure Analysis</div>
  <h2>Don't ask “does it look like Mars?”<br><span class="gold">Ask “what can we actually rehearse here?”</span></h2>
  <p class="lede" style="font-size:13px;margin-top:8px">ATFA changes the unit of comparison from an entire landscape to a named experiment or field method—and makes the limits visible.</p>
@@ -327,7 +372,13 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  </div>
  <div class="storySplit" style="margin-top:10px">
   <div class="storyPanel breakthrough"><div class="storyLabel">WHY THIS IS DIFFERENT</div><h3>From “Mars-like place” to “testable mission rehearsal.”</h3><p>ANALOG-X does not hide uncertainty behind one score. It connects a named task to evidence, failure boundaries and the next measurement a researcher should collect.</p></div>
-  <div class="storyPanel problem"><div class="storyLabel">SCIENTIFIC BOUNDARIES / NEXT PHASE</div><h3>Independent review and field truth are still open.</h3><p>The 96-case blind packet (48 Moon / 48 Mars) has no returned labels; the field ledger has zero physical observations. AUC is withheld until a spatially independent holdout has at least five groups and at least two groups supporting each class. Formal Shackleton mapped-PSR geometry is processed (506,349 PGDA polygons; 1,421 AOI intersections; 252.119 km² projected map-plane union) and cross-checked against the LROC companion product (union IoU 0.954261; both LOLA/horizon-derived, not independent sensor validation). Diviner data-accounting QA passes, but thermal-model uncertainty remains. The nine-checkpoint mission-date SPICE/local-horizon model is implemented with one-RMS DEM sensitivity; a mission-specific run still needs an operator UTC interval. Field mineralogy, independent labels, rover trials and safety certification remain open.</p></div>
+  <div class="storyPanel problem"><div class="storyLabel">SCIENTIFIC BOUNDARIES · DONE / OPEN / NEXT</div><h3>The strongest result is a better-scoped question—not a safety claim.</h3><ul class="gateBullets">
+   <li><b>Done:</b> global terrain inventory, bounded environmental pilot, lunar PSR geometry and Diviner data-accounting QA.</li>
+   <li><b>Open:</b> 96 terrain cases and 41 ATFA cases have zero external decisions; the project field ledger has zero physical observations. AUC remains withheld.</li>
+   <li><b>AUC gate:</b> Withheld until the spatial holdout has at least five groups and at least two groups supporting each class.</li>
+   <li><b>Scale:</b> ~925 m global terrain cannot establish rover-scale hazards; lunar model uncertainty and Mars CTX–MOLA vertical offsets still need specialist review.</li>
+   <li><b>Next:</b> independent reviewers, calibrated field measurements and declared mission-date illumination tests.</li>
+  </ul></div>
  </div>
  <div class="judgeLenses">
   <div class="judgeLens"><b>IMPACT</b><span>Better experiment and field-site decisions</span></div>
@@ -337,9 +388,9 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
   <div class="judgeLens"><b>PRESENTATION</b><span>Working portal + inspectable science module</span></div>
  </div>
  <div class="storyPanel breakthrough" style="margin-top:12px">
-  <div class="storyLabel">NEXT PHASE · MISSION-OPERATIONAL BREAKTHROUGH</div>
+  <div class="storyLabel">NEXT PHASE · MISSION-OPERATIONAL EVIDENCE</div>
   <h3>Finish independent validation, then prove operational value.</h3>
-  <p>Next: obtain qualified decisions for 96 terrain cases and 41 ATFA site–experiment cases; collect permitted GNSS-tagged and calibrated Pakistan field observations; run the nine-checkpoint SPICE model for a declared UTC interval and close lunar/Mars terrain uncertainty; then conduct preregistered UGV/rover-analogue trials measuring route error, wheel slip, sinkage, energy and task repeatability. This is planned work—not a current result.</p>
+  <p>Recruit planetary reviewers for the 96 terrain and 41 ATFA cases; collect permitted GNSS-tagged, calibrated Pakistan field observations; run mission-date SPICE illumination for a declared UTC window; then preregister UGV trials for route error, wheel slip, sinkage, energy and repeatability. These are next steps, not completed results.</p>
  </div>
  <div class="foot"><span>LIVE DEMO: <a href="https://usmanmughal96.github.io/analog-x/">Portal</a> · <a href="https://usmanmughal96.github.io/analog-x/global-discovery.html">Global engine</a> · <a href="https://usmanmughal96.github.io/analog-x/discovery.html">Regional scan</a> · <a href="https://usmanmughal96.github.io/analog-x/field-validation.html">Field kit</a> · <a href="https://usmanmughal96.github.io/analog-x/transferability.html">ATFA</a> · <a href="https://usmanmughal96.github.io/analog-x/mission-readiness.html">Readiness gates</a> · <a href="https://usmanmughal96.github.io/analog-x/independent-review.html">Review desk</a> · <a href="https://github.com/usmanmughal96/analog-x">Source code</a> · <a href="https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/">Official challenge</a></span><span>07 / 07</span></div>
 </section>

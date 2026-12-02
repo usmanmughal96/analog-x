@@ -23,6 +23,19 @@ NASA PGDA product 78 publishes Site04 total elevation RMS-error and slope RMS-er
 3. **Mission-date illumination:** use pinned NASA/JPL [NAIF SPICE kernels](https://naif.jpl.nasa.gov/naif/data.html) for a terrain-based Sun-vector/ephemeris simulation over the planned mission interval, with explicit time system, kernel versions, lunar frame, latitude/longitude, terrain resolution, observer height and time step. Compare modeled illumination with the LROC WAC historical product as a consistency check, not as interchangeable data.
 4. **LOLA uncertainty ensemble:** use the published Site04 clones or propagate the supplied height/slope RMS error through an appropriate ensemble method. Report the spread in slope and illumination statistics. A per-pixel RMS layer alone is not a probability of safety.
 
+## Exploratory 2027 calendar-year baseline
+
+The existing SPICE/local-horizon model requires an operator-defined UTC interval for a mission-specific run. To support research and software validation without inventing a mission schedule, ANALOG-X now has a separate **2027 calendar-year baseline** workflow:
+
+- Builder: `scripts/build_lunar_calendar_baseline.py`
+- Workflow: `.github/workflows/build-lunar-calendar-baseline.yml`
+- Test: `tests/test_lunar_calendar_baseline.py`
+- Output path after a successful main-branch publication: `data/moon/shackleton_2027_calendar_year_illumination_baseline.json`
+
+The baseline uses 1-hour SPICE sampling from 2027-01-01T00:00:00Z through 2028-01-01T00:00:00Z at the same nine Site04 horizon checkpoints. It is explicitly tagged `computed_exploratory_calendar_year_baseline`, records that no operator supplied the interval, and keeps operational suitability as `not_established`.
+
+This is a temporal reference for investigating seasonal/annual variability and validating the ephemeris workflow. It is **not** an operator's mission plan, landing clearance, full-AOI illumination raster or prediction of future mission conditions. Hourly sampling can miss short illumination events and shadow transitions, and the model remains limited to nine points inside the 16 km Site04 DEM. A separate operator-supplied UTC interval is still required before any mission-window output can be described as mission-specific.
+
 ## Rover-scale hazard and traverse requirements
 
 A defensible rover assessment needs more than median/P90 slope and 15 m local relief. It should include:
