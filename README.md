@@ -175,7 +175,7 @@ Machine-readable status: [quantitative validation](data/validation/quantitative_
 
 | Source | Role | Important limit |
 |---|---|---|
-| NASA POWER | Ten-site and global candidate climatology | Gridded context, not local station observations or forecasts |
+| NASA POWER | Ten-site and global candidate climatology | Meteorology: 0.5° × 0.625°; radiation: 1° × 1°. Not station data; multiple 5.55 km windows may share one native climate cell |
 | Sentinel-2 L2A | Scene discovery, spectral-context screens and RGB quicklooks | Spectral screens do not establish mineralogy or brine; RGB is browse-only |
 | Copernicus DEM GLO-30 | Terrain context for ten curated Earth regions | Digital surface model; selected windows, not global GLO-30 coverage |
 | Copernicus DEM GLO-90 | Global land-inventory terrain screening | Screening index, not independent analog validation |
@@ -185,7 +185,7 @@ Machine-readable status: [quantitative validation](data/validation/quantitative_
 | NASA Diviner PRP V2.0 | Historical model-derived thermal and ice-stability-depth context | Not in-situ; depth QA, accessible-ice interpretation and resource claims remain open |
 | NASA LROC WAC | Historical 100 m south-pole illumination-frequency products | 2010–2011 observation period; not a mission-date forecast or formal PSR delineation |
 | LROC PSR Mosaic companion shapefile | Image-mosaic digitization of LOLA-derived South Pole PSRs >5 km² | 653 features in source; three intersect the project AOI; union IoU against full PGDA map = 0.954261; both rely on LOLA/horizon evidence, not independent ground truth |
-| NASA Earthdata CMR | MODIS and MERRA-2 catalogue discovery | Metadata-only; science arrays have not been decoded by this integration |
+| NASA Earthdata CMR / MODIS browse pack | MODIS and MERRA-2 catalogue discovery; MODIS browse imagery | Ten Pakistan-site MOD11A2 granule metadata records and separate browse previews; no decoded site-level MODIS or MERRA-2 science-array output is committed in this release |
 | NASA PDS Search API | Federated Moon/Mars product catalogue queries | API returned HTTP 500 during the latest build; this is a service error, not evidence that archives lack products |
 | PDS Geosciences ODE | Archive-specific MOLA, LOLA, Diviner and Nili Patera HiRISE DTM discovery | Metadata-only; uses live IIPT types and a separate east-expanded DTM search box; original MOLA comparison AOI is unchanged |
 | USGS Astrogeology STAC | HiRISE RDR image-observation metadata around Nili Patera | Image observations are not stereo DTMs; no imagery assets are downloaded by discovery |
