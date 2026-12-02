@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T13:02:32+00:00",
+  "generated_at_utc": "2026-12-02T13:59:06+00:00",
   "state": "processed",
   "scope": {
     "top_candidates_per_target": 100,
@@ -32,6 +32,28 @@
     "role": "Contextual geology evidence only; excluded from all terrain ranking and scoring."
   },
   "records": {
+    "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 29.28299,
+        "longitude": 102.42003,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 454817,
+          "lithology_level_2_code": "ssmx",
+          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "ss",
+          "original_feature_id": 60
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A102.42003%2C%22y%22%3A29.28299%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24": {
       "state": "processed",
       "coordinate": {
@@ -75,28 +97,6 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A78.87329%2C%22y%22%3A30.84213%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 29.28299,
-        "longitude": 102.42003,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 454817,
-          "lithology_level_2_code": "ssmx",
-          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "ss",
-          "original_feature_id": 60
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A102.42003%2C%22y%22%3A29.28299%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24": {
       "state": "processed",
@@ -208,28 +208,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-66.86998%2C%22y%22%3A-16.97653%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -46.9669,
-        "longitude": -73.38047,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 72660,
-          "lithology_level_2_code": "pa__",
-          "lithology_description": "Acid plutonic rocks",
-          "lithology_level_1_code": "pa",
-          "original_feature_id": 16
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-73.38047%2C%22y%22%3A-46.9669%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24": {
       "state": "processed",
       "coordinate": {
@@ -251,6 +229,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-115.64742%2C%22y%22%3A50.88451%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -46.9669,
+        "longitude": -73.38047,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 72660,
+          "lithology_level_2_code": "pa__",
+          "lithology_description": "Acid plutonic rocks",
+          "lithology_level_1_code": "pa",
+          "original_feature_id": 16
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-73.38047%2C%22y%22%3A-46.9669%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36": {
       "state": "processed",
@@ -362,6 +362,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A104.23863%2C%22y%22%3A21.32438%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 19.02537,
+        "longitude": -97.29415,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 764618,
+          "lithology_level_2_code": "va__",
+          "lithology_description": "Acid volcanic rocks",
+          "lithology_level_1_code": "va",
+          "original_feature_id": 74
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-97.29415%2C%22y%22%3A19.02537%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24": {
       "state": "processed",
       "coordinate": {
@@ -405,28 +427,6 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A95.2445%2C%22y%22%3A25.7382%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 19.02537,
-        "longitude": -97.29415,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 764618,
-          "lithology_level_2_code": "va__",
-          "lithology_description": "Acid volcanic rocks",
-          "lithology_level_1_code": "va",
-          "original_feature_id": 74
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-97.29415%2C%22y%22%3A19.02537%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12": {
       "state": "processed",
@@ -494,6 +494,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-65.61488%2C%22y%22%3A-67.56402%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 35.19198,
+        "longitude": 71.19332,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 25639,
+          "lithology_level_2_code": "mt__",
+          "lithology_description": "Metamorphics",
+          "lithology_level_1_code": "mt",
+          "original_feature_id": 7
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A71.19332%2C%22y%22%3A35.19198%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N42_00_E074_00_DEM_r54_c78": {
       "state": "processed",
       "coordinate": {
@@ -538,28 +560,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A141.72625%2C%22y%22%3A-5.27572%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 35.19198,
-        "longitude": 71.19332,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 25639,
-          "lithology_level_2_code": "mt__",
-          "lithology_description": "Metamorphics",
-          "lithology_level_1_code": "mt",
-          "original_feature_id": 7
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A71.19332%2C%22y%22%3A35.19198%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N28_00_E098_00_DEM_r108_c72": {
       "state": "processed",
       "coordinate": {
@@ -582,50 +582,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A98.70535%2C%22y%22%3A28.0766%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 64.08193,
-        "longitude": -129.14939,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 334491,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-129.14939%2C%22y%22%3A64.08193%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N27_00_E091_00_DEM_r84_c102": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 27.2843,
-        "longitude": 91.97614,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 23121,
-          "lithology_level_2_code": "mt__",
-          "lithology_description": "Metamorphics",
-          "lithology_level_1_code": "mt",
-          "original_feature_id": 7
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A91.97614%2C%22y%22%3A27.2843%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N28_00_E103_00_DEM_r60_c78": {
       "state": "processed",
       "coordinate": {
@@ -647,6 +603,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A103.75627%2C%22y%22%3A28.48319%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 64.08193,
+        "longitude": -129.14939,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 334491,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-129.14939%2C%22y%22%3A64.08193%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N27_00_E098_00_DEM_r114_c24": {
       "state": "processed",
@@ -692,6 +670,50 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A76.34283%2C%22y%22%3A37.73424%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_N54_00_E108_00_DEM_r66_c36": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 54.43805,
+        "longitude": 108.52446,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 878891,
+          "lithology_level_2_code": "wb__",
+          "lithology_description": "Water Bodies",
+          "lithology_level_1_code": "wb",
+          "original_feature_id": 90
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A108.52446%2C%22y%22%3A54.43805%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N27_00_E091_00_DEM_r84_c102": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 27.2843,
+        "longitude": 91.97614,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 23121,
+          "lithology_level_2_code": "mt__",
+          "lithology_description": "Metamorphics",
+          "lithology_level_1_code": "mt",
+          "original_feature_id": 7
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A91.97614%2C%22y%22%3A27.2843%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N60_00_W045_00_DEM_r96_c30": {
       "state": "processed",
       "coordinate": {
@@ -713,28 +735,6 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-44.44974%2C%22y%22%3A60.18036%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_S06_00_E142_00_DEM_r48_c30": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -5.42619,
-        "longitude": 142.2745,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 256663,
-          "lithology_level_2_code": "scpy",
-          "lithology_description": "Carbonate sedimentary rocks - Pyroclastics mentioned",
-          "lithology_level_1_code": "sc",
-          "original_feature_id": 43
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A142.2745%2C%22y%22%3A-5.42619%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N68_00_E018_00_DEM_r12_c42": {
       "state": "processed",
@@ -758,28 +758,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A18.91614%2C%22y%22%3A68.88912%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N54_00_E108_00_DEM_r66_c36": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 54.43805,
-        "longitude": 108.52446,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 878891,
-          "lithology_level_2_code": "wb__",
-          "lithology_description": "Water Bodies",
-          "lithology_level_1_code": "wb",
-          "original_feature_id": 90
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A108.52446%2C%22y%22%3A54.43805%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_S06_00_E143_00_DEM_r6_c42": {
       "state": "processed",
       "coordinate": {
@@ -802,6 +780,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A143.37215%2C%22y%22%3A-5.07401%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_S06_00_E142_00_DEM_r48_c30": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -5.42619,
+        "longitude": 142.2745,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 256663,
+          "lithology_level_2_code": "scpy",
+          "lithology_description": "Carbonate sedimentary rocks - Pyroclastics mentioned",
+          "lithology_level_1_code": "sc",
+          "original_feature_id": 43
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A142.2745%2C%22y%22%3A-5.42619%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N35_00_E077_00_DEM_r108_c60": {
       "state": "processed",
       "coordinate": {
@@ -823,28 +823,6 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A77.61646%2C%22y%22%3A35.08352%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N70_00_W027_00_DEM_r72_c0": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 70.38062,
-        "longitude": -26.92595,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 823035,
-          "lithology_level_2_code": "vb__",
-          "lithology_description": "Basic volcanic rocks",
-          "lithology_level_1_code": "vb",
-          "original_feature_id": 78
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-26.92595%2C%22y%22%3A70.38062%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r0_c54": {
       "state": "processed",
@@ -890,6 +868,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-127.79837%2C%22y%22%3A54.48676%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_N70_00_W027_00_DEM_r72_c0": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 70.38062,
+        "longitude": -26.92595,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 823035,
+          "lithology_level_2_code": "vb__",
+          "lithology_description": "Basic volcanic rocks",
+          "lithology_level_1_code": "vb",
+          "original_feature_id": 78
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-26.92595%2C%22y%22%3A70.38062%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N31_00_E101_00_DEM_r12_c78": {
       "state": "processed",
       "coordinate": {
@@ -912,28 +912,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A101.78928%2C%22y%22%3A31.8797%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S42_00_W073_00_DEM_r12_c84": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -41.10504,
-        "longitude": -72.06913,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 855102,
-          "lithology_level_2_code": "wb__",
-          "lithology_description": "Water Bodies",
-          "lithology_level_1_code": "wb",
-          "original_feature_id": 90
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-72.06913%2C%22y%22%3A-41.10504%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N56_00_W124_00_DEM_r114_c24": {
       "state": "processed",
       "coordinate": {
@@ -955,6 +933,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-123.60001%2C%22y%22%3A56.03022%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_S42_00_W073_00_DEM_r12_c84": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -41.10504,
+        "longitude": -72.06913,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 855102,
+          "lithology_level_2_code": "wb__",
+          "lithology_description": "Water Bodies",
+          "lithology_level_1_code": "wb",
+          "original_feature_id": 90
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-72.06913%2C%22y%22%3A-41.10504%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N61_00_W143_00_DEM_r72_c30": {
       "state": "processed",
@@ -1022,28 +1022,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A103.84636%2C%22y%22%3A32.43499%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S42_00_W072_00_DEM_r102_c30": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -41.86111,
-        "longitude": -71.67221,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 833322,
-          "lithology_level_2_code": "vi__",
-          "lithology_description": "Intermediate volcanic rocks",
-          "lithology_level_1_code": "vi",
-          "original_feature_id": 85
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-71.67221%2C%22y%22%3A-41.86111%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N30_00_E081_00_DEM_r84_c42": {
       "state": "processed",
       "coordinate": {
@@ -1065,6 +1043,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A81.43279%2C%22y%22%3A30.27697%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_S42_00_W072_00_DEM_r102_c30": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -41.86111,
+        "longitude": -71.67221,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 833322,
+          "lithology_level_2_code": "vi__",
+          "lithology_description": "Intermediate volcanic rocks",
+          "lithology_level_1_code": "vi",
+          "original_feature_id": 85
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-71.67221%2C%22y%22%3A-41.86111%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N47_00_E012_00_DEM_r48_c24": {
       "state": "processed",
@@ -1110,28 +1110,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A108.59266%2C%22y%22%3A31.6873%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N28_00_E083_00_DEM_r84_c30": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 28.28777,
-        "longitude": 83.2977,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 339925,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A83.2977%2C%22y%22%3A28.28777%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N37_00_E043_00_DEM_r12_c12": {
       "state": "processed",
       "coordinate": {
@@ -1153,6 +1131,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A43.13426%2C%22y%22%3A37.87717%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N28_00_E083_00_DEM_r84_c30": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 28.28777,
+        "longitude": 83.2977,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 339925,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A83.2977%2C%22y%22%3A28.28777%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N28_00_E094_00_DEM_r54_c72": {
       "state": "processed",
@@ -1264,28 +1264,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-28.21084%2C%22y%22%3A70.18555%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N35_00_E077_00_DEM_r96_c0": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 35.19516,
-        "longitude": 77.01055,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 117753,
-          "lithology_level_2_code": "pa__",
-          "lithology_description": "Acid plutonic rocks",
-          "lithology_level_1_code": "pa",
-          "original_feature_id": 16
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A77.01055%2C%22y%22%3A35.19516%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_S44_00_E170_00_DEM_r60_c30": {
       "state": "processed",
       "coordinate": {
@@ -1307,6 +1285,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A170.36912%2C%22y%22%3A-43.52301%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N35_00_E077_00_DEM_r96_c0": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 35.19516,
+        "longitude": 77.01055,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 117753,
+          "lithology_level_2_code": "pa__",
+          "lithology_description": "Acid plutonic rocks",
+          "lithology_level_1_code": "pa",
+          "original_feature_id": 16
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A77.01055%2C%22y%22%3A35.19516%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S72_00_E013_00_DEM_r42_c24": {
       "state": "processed",
@@ -1374,50 +1374,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A83.01445%2C%22y%22%3A42.39688%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c84": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 36.17788,
-        "longitude": 71.87356,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 273505,
-          "lithology_level_2_code": "scsh",
-          "lithology_description": "Carbonate sedimentary rocks - Fine grained",
-          "lithology_level_1_code": "sc",
-          "original_feature_id": 44
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A71.87356%2C%22y%22%3A36.17788%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N50_00_W127_00_DEM_r18_c60": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 50.82975,
-        "longitude": -126.17967,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 135182,
-          "lithology_level_2_code": "pa__",
-          "lithology_description": "Acid plutonic rocks",
-          "lithology_level_1_code": "pa",
-          "original_feature_id": 16
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-126.17967%2C%22y%22%3A50.82975%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N56_00_W132_00_DEM_r102_c30": {
       "state": "processed",
       "coordinate": {
@@ -1440,11 +1396,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-131.51932%2C%22y%22%3A56.13769%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S05_00_E137_00_DEM_r30_c24": {
+    "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c84": {
       "state": "processed",
       "coordinate": {
-        "latitude": -4.27537,
-        "longitude": 137.22288,
+        "latitude": 36.17788,
+        "longitude": 71.87356,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -1452,15 +1408,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 318280,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
+          "feature_id": 273505,
+          "lithology_level_2_code": "scsh",
+          "lithology_description": "Carbonate sedimentary rocks - Fine grained",
+          "lithology_level_1_code": "sc",
+          "original_feature_id": 44
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A137.22288%2C%22y%22%3A-4.27537%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A71.87356%2C%22y%22%3A36.17788%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N34_00_E074_00_DEM_r72_c90": {
       "state": "processed",
@@ -1484,6 +1440,50 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A74.93121%2C%22y%22%3A34.37848%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_S05_00_E137_00_DEM_r30_c24": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -4.27537,
+        "longitude": 137.22288,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 318280,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A137.22288%2C%22y%22%3A-4.27537%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N50_00_W127_00_DEM_r18_c60": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 50.82975,
+        "longitude": -126.17967,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 135182,
+          "lithology_level_2_code": "pa__",
+          "lithology_description": "Acid plutonic rocks",
+          "lithology_level_1_code": "pa",
+          "original_feature_id": 16
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-126.17967%2C%22y%22%3A50.82975%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_S34_00_W071_00_DEM_r12_c72": {
       "state": "processed",
       "coordinate": {
@@ -1506,28 +1506,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-70.25923%2C%22y%22%3A-33.1228%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N27_00_E092_00_DEM_r96_c84": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 27.17679,
-        "longitude": 92.81079,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 339190,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A92.81079%2C%22y%22%3A27.17679%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N32_00_E049_00_DEM_r66_c42": {
       "state": "processed",
       "coordinate": {
@@ -1549,6 +1527,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A49.43322%2C%22y%22%3A32.43053%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N27_00_E092_00_DEM_r96_c84": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 27.17679,
+        "longitude": 92.81079,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 339190,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A92.81079%2C%22y%22%3A27.17679%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r48_c36": {
       "state": "processed",
@@ -1593,28 +1593,6 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A74.47716%2C%22y%22%3A39.47807%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N38_00_E075_00_DEM_r48_c66": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 38.57687,
-        "longitude": 75.73273,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 257897,
-          "lithology_level_2_code": "scpy",
-          "lithology_description": "Carbonate sedimentary rocks - Pyroclastics mentioned",
-          "lithology_level_1_code": "sc",
-          "original_feature_id": 43
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A75.73273%2C%22y%22%3A38.57687%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N50_00_W122_00_DEM_r114_c18": {
       "state": "processed",
@@ -1682,11 +1660,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A72.65591%2C%22y%22%3A38.23993%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N36_00_E045_00_DEM_r66_c6": {
+    "Copernicus_DSM_COG_30_N38_00_E075_00_DEM_r48_c66": {
       "state": "processed",
       "coordinate": {
-        "latitude": 36.4288,
-        "longitude": 45.09287,
+        "latitude": 38.57687,
+        "longitude": 75.73273,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -1694,21 +1672,21 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 3675,
-          "lithology_level_2_code": "ev__",
-          "lithology_description": "Evaporites",
-          "lithology_level_1_code": "ev",
-          "original_feature_id": 1
+          "feature_id": 257897,
+          "lithology_level_2_code": "scpy",
+          "lithology_description": "Carbonate sedimentary rocks - Pyroclastics mentioned",
+          "lithology_level_1_code": "sc",
+          "original_feature_id": 43
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A45.09287%2C%22y%22%3A36.4288%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A75.73273%2C%22y%22%3A38.57687%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N08_00_W071_00_DEM_r0_c36": {
+    "Copernicus_DSM_COG_30_N55_00_W128_00_DEM_r24_c30": {
       "state": "processed",
       "coordinate": {
-        "latitude": 8.97652,
-        "longitude": -70.67704,
+        "latitude": 55.78289,
+        "longitude": -127.51882,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -1716,15 +1694,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 20232,
-          "lithology_level_2_code": "mt__",
-          "lithology_description": "Metamorphics",
-          "lithology_level_1_code": "mt",
-          "original_feature_id": 7
+          "feature_id": 330962,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-70.67704%2C%22y%22%3A8.97652%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-127.51882%2C%22y%22%3A55.78289%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N36_00_E073_00_DEM_r12_c84": {
       "state": "processed",
@@ -1748,11 +1726,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A73.88013%2C%22y%22%3A36.8865%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N55_00_W128_00_DEM_r24_c30": {
+    "Copernicus_DSM_COG_30_N08_00_W071_00_DEM_r0_c36": {
       "state": "processed",
       "coordinate": {
-        "latitude": 55.78289,
-        "longitude": -127.51882,
+        "latitude": 8.97652,
+        "longitude": -70.67704,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -1760,15 +1738,59 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 330962,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
+          "feature_id": 20232,
+          "lithology_level_2_code": "mt__",
+          "lithology_description": "Metamorphics",
+          "lithology_level_1_code": "mt",
+          "original_feature_id": 7
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-127.51882%2C%22y%22%3A55.78289%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-70.67704%2C%22y%22%3A8.97652%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N49_00_W117_00_DEM_r42_c60": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 49.62711,
+        "longitude": -116.19308,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 447078,
+          "lithology_level_2_code": "ssmx",
+          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "ss",
+          "original_feature_id": 60
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-116.19308%2C%22y%22%3A49.62711%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N36_00_E045_00_DEM_r66_c6": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 36.4288,
+        "longitude": 45.09287,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 3675,
+          "lithology_level_2_code": "ev__",
+          "lithology_description": "Evaporites",
+          "lithology_level_1_code": "ev",
+          "original_feature_id": 1
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A45.09287%2C%22y%22%3A36.4288%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S52_00_W074_00_DEM_r90_c36": {
       "state": "processed",
@@ -1836,6 +1858,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-127.73574%2C%22y%22%3A61.98379%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_N52_00_W118_00_DEM_r102_c24": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 52.12932,
+        "longitude": -117.63803,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 284481,
+          "lithology_level_2_code": "scsh",
+          "lithology_description": "Carbonate sedimentary rocks - Fine grained",
+          "lithology_level_1_code": "sc",
+          "original_feature_id": 44
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-117.63803%2C%22y%22%3A52.12932%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_S12_00_W077_00_DEM_r96_c36": {
       "state": "processed",
       "coordinate": {
@@ -1880,11 +1924,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-65.77352%2C%22y%22%3A-24.86449%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N52_00_W118_00_DEM_r102_c24": {
+    "Copernicus_DSM_COG_30_N54_00_W164_00_DEM_r24_c0": {
       "state": "processed",
       "coordinate": {
-        "latitude": 52.12932,
-        "longitude": -117.63803,
+        "latitude": 54.78756,
+        "longitude": -163.96209,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -1892,37 +1936,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 284481,
-          "lithology_level_2_code": "scsh",
-          "lithology_description": "Carbonate sedimentary rocks - Fine grained",
-          "lithology_level_1_code": "sc",
-          "original_feature_id": 44
+          "feature_id": 5577,
+          "lithology_level_2_code": "ig__",
+          "lithology_description": "Ice and Glaciers",
+          "lithology_level_1_code": "ig",
+          "original_feature_id": 6
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-117.63803%2C%22y%22%3A52.12932%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N49_00_W117_00_DEM_r42_c60": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 49.62711,
-        "longitude": -116.19308,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 447078,
-          "lithology_level_2_code": "ssmx",
-          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "ss",
-          "original_feature_id": 60
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-116.19308%2C%22y%22%3A49.62711%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-163.96209%2C%22y%22%3A54.78756%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N28_00_E093_00_DEM_r72_c12": {
       "state": "processed",
@@ -1946,50 +1968,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A93.14161%2C%22y%22%3A28.37744%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N40_00_E073_00_DEM_r96_c12": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 40.17771,
-        "longitude": 73.15775,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 345254,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A73.15775%2C%22y%22%3A40.17771%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N54_00_W164_00_DEM_r24_c0": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 54.78756,
-        "longitude": -163.96209,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "moon"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 5577,
-          "lithology_level_2_code": "ig__",
-          "lithology_description": "Ice and Glaciers",
-          "lithology_level_1_code": "ig",
-          "original_feature_id": 6
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-163.96209%2C%22y%22%3A54.78756%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N34_00_E076_00_DEM_r12_c48": {
       "state": "processed",
       "coordinate": {
@@ -2011,6 +1989,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A76.51476%2C%22y%22%3A34.88192%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N40_00_E073_00_DEM_r96_c12": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 40.17771,
+        "longitude": 73.15775,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "moon"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 345254,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A73.15775%2C%22y%22%3A40.17771%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N33_00_E076_00_DEM_r30_c30": {
       "state": "processed",
@@ -2232,28 +2232,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A9.68498%2C%22y%22%3A46.32804%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 63.97644,
-        "longitude": 91.10067,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 259580,
-          "lithology_level_2_code": "scpy",
-          "lithology_description": "Carbonate sedimentary rocks - Pyroclastics mentioned",
-          "lithology_level_1_code": "sc",
-          "original_feature_id": 43
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A91.10067%2C%22y%22%3A63.97644%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84": {
       "state": "processed",
       "coordinate": {
@@ -2275,6 +2253,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A6.79915%2C%22y%22%3A26.23838%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 63.97644,
+        "longitude": 91.10067,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 259580,
+          "lithology_level_2_code": "scpy",
+          "lithology_description": "Carbonate sedimentary rocks - Pyroclastics mentioned",
+          "lithology_level_1_code": "sc",
+          "original_feature_id": 43
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A91.10067%2C%22y%22%3A63.97644%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78": {
       "state": "processed",
@@ -2342,28 +2342,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-42.75307%2C%22y%22%3A63.54022%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 42.796,
-        "longitude": -119.0542,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 773991,
-          "lithology_level_2_code": "va__",
-          "lithology_description": "Acid volcanic rocks",
-          "lithology_level_1_code": "va",
-          "original_feature_id": 74
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-119.0542%2C%22y%22%3A42.796%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42": {
       "state": "processed",
       "coordinate": {
@@ -2408,6 +2386,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-43.24808%2C%22y%22%3A-16.57195%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 42.796,
+        "longitude": -119.0542,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 773991,
+          "lithology_level_2_code": "va__",
+          "lithology_description": "Acid volcanic rocks",
+          "lithology_level_1_code": "va",
+          "original_feature_id": 74
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-119.0542%2C%22y%22%3A42.796%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66": {
       "state": "processed",
       "coordinate": {
@@ -2429,28 +2429,6 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A14.5765%2C%22y%22%3A6.2227%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 48.0278,
-        "longitude": -85.0884,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 132862,
-          "lithology_level_2_code": "pa__",
-          "lithology_description": "Acid plutonic rocks",
-          "lithology_level_1_code": "pa",
-          "original_feature_id": 16
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-85.0884%2C%22y%22%3A48.0278%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18": {
       "state": "processed",
@@ -2496,11 +2474,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A17.78236%2C%22y%22%3A-9.77213%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30": {
+    "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72": {
       "state": "processed",
       "coordinate": {
-        "latitude": 54.6787,
-        "longitude": -117.54318,
+        "latitude": 48.0278,
+        "longitude": -85.0884,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -2508,15 +2486,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 473424,
-          "lithology_level_2_code": "sspy",
-          "lithology_description": "Siliciclastic sedimentary rocks - Pyroclastics mentioned",
-          "lithology_level_1_code": "ss",
-          "original_feature_id": 61
+          "feature_id": 132862,
+          "lithology_level_2_code": "pa__",
+          "lithology_description": "Acid plutonic rocks",
+          "lithology_level_1_code": "pa",
+          "original_feature_id": 16
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-117.54318%2C%22y%22%3A54.6787%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-85.0884%2C%22y%22%3A48.0278%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60": {
       "state": "processed",
@@ -2540,11 +2518,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-50.40691%2C%22y%22%3A-28.07387%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30": {
+    "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30": {
       "state": "processed",
       "coordinate": {
-        "latitude": -81.45032,
-        "longitude": 156.52617,
+        "latitude": 54.6787,
+        "longitude": -117.54318,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -2552,15 +2530,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 400754,
-          "lithology_level_2_code": "ssmx",
-          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
+          "feature_id": 473424,
+          "lithology_level_2_code": "sspy",
+          "lithology_description": "Siliciclastic sedimentary rocks - Pyroclastics mentioned",
           "lithology_level_1_code": "ss",
-          "original_feature_id": 60
+          "original_feature_id": 61
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A156.52617%2C%22y%22%3A-81.45032%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-117.54318%2C%22y%22%3A54.6787%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N52_00_W073_00_DEM_r6_c54": {
       "state": "processed",
@@ -2584,6 +2562,28 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-72.21863%2C%22y%22%3A52.93046%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -81.45032,
+        "longitude": 156.52617,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 400754,
+          "lithology_level_2_code": "ssmx",
+          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "ss",
+          "original_feature_id": 60
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A156.52617%2C%22y%22%3A-81.45032%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r48_c0": {
       "state": "processed",
       "coordinate": {
@@ -2606,28 +2606,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A16.02282%2C%22y%22%3A-26.42577%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 64.83339,
-        "longitude": 91.69883,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 823103,
-          "lithology_level_2_code": "vb__",
-          "lithology_description": "Basic volcanic rocks",
-          "lithology_level_1_code": "vb",
-          "original_feature_id": 78
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A91.69883%2C%22y%22%3A64.83339%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30": {
       "state": "processed",
       "coordinate": {
@@ -2649,6 +2627,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A104.50008%2C%22y%22%3A57.18035%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 34.0269,
+        "longitude": 86.45055,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 725241,
+          "lithology_level_2_code": "sush",
+          "lithology_description": "Unconsolidated sediments - Fine grained",
+          "lithology_level_1_code": "su",
+          "original_feature_id": 72
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A86.45055%2C%22y%22%3A34.0269%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30": {
       "state": "processed",
@@ -2716,11 +2716,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A29.64194%2C%22y%22%3A-16.3189%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42": {
+    "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36": {
       "state": "processed",
       "coordinate": {
-        "latitude": 34.0269,
-        "longitude": 86.45055,
+        "latitude": 64.83339,
+        "longitude": 91.69883,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -2728,15 +2728,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 725241,
-          "lithology_level_2_code": "sush",
-          "lithology_description": "Unconsolidated sediments - Fine grained",
-          "lithology_level_1_code": "su",
-          "original_feature_id": 72
+          "feature_id": 823103,
+          "lithology_level_2_code": "vb__",
+          "lithology_description": "Basic volcanic rocks",
+          "lithology_level_1_code": "vb",
+          "original_feature_id": 78
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A86.45055%2C%22y%22%3A34.0269%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A91.69883%2C%22y%22%3A64.83339%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S01_00_W060_00_DEM_r42_c72": {
       "state": "processed",
@@ -2782,28 +2782,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A163.78139%2C%22y%22%3A66.28586%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N71_00_W051_00_DEM_r78_c12": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 71.33042,
-        "longitude": -50.61164,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 6675,
-          "lithology_level_2_code": "ig__",
-          "lithology_description": "Ice and Glaciers",
-          "lithology_level_1_code": "ig",
-          "original_feature_id": 6
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-50.61164%2C%22y%22%3A71.33042%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_S23_00_W052_00_DEM_r96_c66": {
       "state": "processed",
       "coordinate": {
@@ -2826,11 +2804,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-51.38397%2C%22y%22%3A-22.82684%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N44_00_W093_00_DEM_r66_c54": {
+    "Copernicus_DSM_COG_30_N71_00_W051_00_DEM_r78_c12": {
       "state": "processed",
       "coordinate": {
-        "latitude": 44.42788,
-        "longitude": -92.33759,
+        "latitude": 71.33042,
+        "longitude": -50.61164,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -2838,59 +2816,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 299524,
-          "lithology_level_2_code": "scss",
-          "lithology_description": "Carbonate sedimentary rocks - Coarse grained",
-          "lithology_level_1_code": "sc",
-          "original_feature_id": 45
+          "feature_id": 6675,
+          "lithology_level_2_code": "ig__",
+          "lithology_description": "Ice and Glaciers",
+          "lithology_level_1_code": "ig",
+          "original_feature_id": 6
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-92.33759%2C%22y%22%3A44.42788%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_S04_00_W047_00_DEM_r102_c48": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -3.87767,
-        "longitude": -46.57712,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 612742,
-          "lithology_level_2_code": "sula",
-          "lithology_description": "Unconsolidated sediments - Laterites",
-          "lithology_level_1_code": "su",
-          "original_feature_id": 66
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-46.57712%2C%22y%22%3A-3.87767%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
-    "Copernicus_DSM_COG_30_N42_00_W006_00_DEM_r48_c60": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 42.59105,
-        "longitude": -5.31801,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 323151,
-          "lithology_level_2_code": "smmx",
-          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 52
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-5.31801%2C%22y%22%3A42.59105%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-50.61164%2C%22y%22%3A71.33042%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N46_00_W069_00_DEM_r0_c30": {
       "state": "processed",
@@ -2914,6 +2848,50 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-68.59865%2C%22y%22%3A46.97869%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
+    "Copernicus_DSM_COG_30_S04_00_W047_00_DEM_r102_c48": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -3.87767,
+        "longitude": -46.57712,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 612742,
+          "lithology_level_2_code": "sula",
+          "lithology_description": "Unconsolidated sediments - Laterites",
+          "lithology_level_1_code": "su",
+          "original_feature_id": 66
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-46.57712%2C%22y%22%3A-3.87767%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N44_00_W093_00_DEM_r66_c54": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 44.42788,
+        "longitude": -92.33759,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 299524,
+          "lithology_level_2_code": "scss",
+          "lithology_description": "Carbonate sedimentary rocks - Coarse grained",
+          "lithology_level_1_code": "sc",
+          "original_feature_id": 45
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-92.33759%2C%22y%22%3A44.42788%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
     "Copernicus_DSM_COG_30_N42_00_W114_00_DEM_r90_c6": {
       "state": "processed",
       "coordinate": {
@@ -2935,6 +2913,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-113.9099%2C%22y%22%3A42.2277%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N42_00_W006_00_DEM_r48_c60": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 42.59105,
+        "longitude": -5.31801,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 323151,
+          "lithology_level_2_code": "smmx",
+          "lithology_description": "Mixed sedimentary rocks - Mixed grain size",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 52
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-5.31801%2C%22y%22%3A42.59105%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N51_00_W005_00_DEM_r12_c66": {
       "state": "processed",
@@ -2958,28 +2958,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-4.11168%2C%22y%22%3A51.88698%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -14.5759,
-        "longitude": 33.74708,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 20384,
-          "lithology_level_2_code": "mt__",
-          "lithology_description": "Metamorphics",
-          "lithology_level_1_code": "mt",
-          "original_feature_id": 7
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A33.74708%2C%22y%22%3A-14.5759%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N08_00_W062_00_DEM_r90_c42": {
       "state": "processed",
       "coordinate": {
@@ -3001,6 +2979,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-61.62418%2C%22y%22%3A8.22496%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -14.5759,
+        "longitude": 33.74708,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 20384,
+          "lithology_level_2_code": "mt__",
+          "lithology_description": "Metamorphics",
+          "lithology_level_1_code": "mt",
+          "original_feature_id": 7
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A33.74708%2C%22y%22%3A-14.5759%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N59_00_E121_00_DEM_r30_c54": {
       "state": "processed",
@@ -3222,28 +3222,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A115.71736%2C%22y%22%3A68.23521%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N38_00_E098_00_DEM_r24_c84": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 38.77919,
-        "longitude": 98.91569,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 727450,
-          "lithology_level_2_code": "sush",
-          "lithology_description": "Unconsolidated sediments - Fine grained",
-          "lithology_level_1_code": "su",
-          "original_feature_id": 72
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A98.91569%2C%22y%22%3A38.77919%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N22_00_E018_00_DEM_r78_c90": {
       "state": "processed",
       "coordinate": {
@@ -3265,6 +3243,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A18.82762%2C%22y%22%3A22.33701%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N38_00_E098_00_DEM_r24_c84": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 38.77919,
+        "longitude": 98.91569,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 727450,
+          "lithology_level_2_code": "sush",
+          "lithology_description": "Unconsolidated sediments - Fine grained",
+          "lithology_level_1_code": "su",
+          "original_feature_id": 72
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A98.91569%2C%22y%22%3A38.77919%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N10_00_E013_00_DEM_r78_c60": {
       "state": "processed",
@@ -3442,28 +3442,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A28.12578%2C%22y%22%3A-10.67713%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_S20_00_W044_00_DEM_r66_c18": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": -19.57564,
-        "longitude": -43.81747,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 364195,
-          "lithology_level_2_code": "smsh",
-          "lithology_description": "Mixed sedimentary rocks - Fine grained",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 55
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-43.81747%2C%22y%22%3A-19.57564%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_S08_00_E035_00_DEM_r60_c84": {
       "state": "processed",
       "coordinate": {
@@ -3485,6 +3463,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A35.72658%2C%22y%22%3A-7.52292%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_S20_00_W044_00_DEM_r66_c18": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": -19.57564,
+        "longitude": -43.81747,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 364195,
+          "lithology_level_2_code": "smsh",
+          "lithology_description": "Mixed sedimentary rocks - Fine grained",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 55
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-43.81747%2C%22y%22%3A-19.57564%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N27_00_E011_00_DEM_r114_c90": {
       "state": "processed",
@@ -3948,28 +3948,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A39.94892%2C%22y%22%3A23.17323%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N40_00_W079_00_DEM_r78_c24": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 40.34171,
-        "longitude": -78.72556,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 495898,
-          "lithology_level_2_code": "sssh",
-          "lithology_description": "Siliciclastic sedimentary rocks - Fine grained",
-          "lithology_level_1_code": "ss",
-          "original_feature_id": 62
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-78.72556%2C%22y%22%3A40.34171%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N70_00_E108_00_DEM_r108_c12": {
       "state": "processed",
       "coordinate": {
@@ -3991,6 +3969,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A108.35317%2C%22y%22%3A70.08395%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N40_00_W079_00_DEM_r78_c24": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 40.34171,
+        "longitude": -78.72556,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 495898,
+          "lithology_level_2_code": "sssh",
+          "lithology_description": "Siliciclastic sedimentary rocks - Fine grained",
+          "lithology_level_1_code": "ss",
+          "original_feature_id": 62
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-78.72556%2C%22y%22%3A40.34171%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S76_00_W069_00_DEM_r66_c18": {
       "state": "processed",
@@ -4190,28 +4190,6 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A100.76087%2C%22y%22%3A36.17835%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N48_00_W069_00_DEM_r54_c54": {
-      "state": "processed",
-      "coordinate": {
-        "latitude": 48.52781,
-        "longitude": -68.28587,
-        "status": "approximate GLO-90 window centre; not survey-grade"
-      },
-      "target_membership": [
-        "mars"
-      ],
-      "lithology_features": [
-        {
-          "feature_id": 394798,
-          "lithology_level_2_code": "smss",
-          "lithology_description": "Mixed sedimentary rocks - Coarse grained",
-          "lithology_level_1_code": "sm",
-          "original_feature_id": 56
-        }
-      ],
-      "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-68.28587%2C%22y%22%3A48.52781%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
-    },
     "Copernicus_DSM_COG_30_N65_00_W020_00_DEM_r96_c42": {
       "state": "processed",
       "coordinate": {
@@ -4278,11 +4256,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A104.1773%2C%22y%22%3A46.12733%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N10_00_E042_00_DEM_r72_c54": {
+    "Copernicus_DSM_COG_30_N48_00_W069_00_DEM_r54_c54": {
       "state": "processed",
       "coordinate": {
-        "latitude": 10.37747,
-        "longitude": 42.47759,
+        "latitude": 48.52781,
+        "longitude": -68.28587,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -4290,15 +4268,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 795142,
-          "lithology_level_2_code": "vb__",
-          "lithology_description": "Basic volcanic rocks",
-          "lithology_level_1_code": "vb",
-          "original_feature_id": 78
+          "feature_id": 394798,
+          "lithology_level_2_code": "smss",
+          "lithology_description": "Mixed sedimentary rocks - Coarse grained",
+          "lithology_level_1_code": "sm",
+          "original_feature_id": 56
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A42.47759%2C%22y%22%3A10.37747%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-68.28587%2C%22y%22%3A48.52781%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N23_00_E019_00_DEM_r90_c66": {
       "state": "processed",
@@ -4322,11 +4300,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A19.62026%2C%22y%22%3A23.22995%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N31_00_W009_00_DEM_r66_c66": {
+    "Copernicus_DSM_COG_30_N10_00_E042_00_DEM_r72_c54": {
       "state": "processed",
       "coordinate": {
-        "latitude": 31.42634,
-        "longitude": -8.32844,
+        "latitude": 10.37747,
+        "longitude": 42.47759,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -4334,15 +4312,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 423310,
-          "lithology_level_2_code": "ssmx",
-          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
-          "lithology_level_1_code": "ss",
-          "original_feature_id": 60
+          "feature_id": 795142,
+          "lithology_level_2_code": "vb__",
+          "lithology_description": "Basic volcanic rocks",
+          "lithology_level_1_code": "vb",
+          "original_feature_id": 78
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-8.32844%2C%22y%22%3A31.42634%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A42.47759%2C%22y%22%3A10.37747%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S12_00_E017_00_DEM_r18_c36": {
       "state": "processed",
@@ -4366,11 +4344,11 @@
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A17.32433%2C%22y%22%3A-11.17324%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
-    "Copernicus_DSM_COG_30_N46_00_W089_00_DEM_r36_c42": {
+    "Copernicus_DSM_COG_30_N31_00_W009_00_DEM_r66_c66": {
       "state": "processed",
       "coordinate": {
-        "latitude": 46.68325,
-        "longitude": -88.48076,
+        "latitude": 31.42634,
+        "longitude": -8.32844,
         "status": "approximate GLO-90 window centre; not survey-grade"
       },
       "target_membership": [
@@ -4378,15 +4356,15 @@
       ],
       "lithology_features": [
         {
-          "feature_id": 502395,
-          "lithology_level_2_code": "sssh",
-          "lithology_description": "Siliciclastic sedimentary rocks - Fine grained",
+          "feature_id": 423310,
+          "lithology_level_2_code": "ssmx",
+          "lithology_description": "Siliciclastic sedimentary rocks - Mixed grain size",
           "lithology_level_1_code": "ss",
-          "original_feature_id": 62
+          "original_feature_id": 60
         }
       ],
       "feature_count": 1,
-      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-88.48076%2C%22y%22%3A46.68325%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-8.32844%2C%22y%22%3A31.42634%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_N47_00_W109_00_DEM_r18_c30": {
       "state": "processed",
@@ -4409,6 +4387,28 @@
       ],
       "feature_count": 1,
       "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-108.59822%2C%22y%22%3A47.83929%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
+    },
+    "Copernicus_DSM_COG_30_N46_00_W089_00_DEM_r36_c42": {
+      "state": "processed",
+      "coordinate": {
+        "latitude": 46.68325,
+        "longitude": -88.48076,
+        "status": "approximate GLO-90 window centre; not survey-grade"
+      },
+      "target_membership": [
+        "mars"
+      ],
+      "lithology_features": [
+        {
+          "feature_id": 502395,
+          "lithology_level_2_code": "sssh",
+          "lithology_description": "Siliciclastic sedimentary rocks - Fine grained",
+          "lithology_level_1_code": "ss",
+          "original_feature_id": 62
+        }
+      ],
+      "feature_count": 1,
+      "source_query_url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1/query?f=json&where=1%3D1&geometry=%7B%22x%22%3A-88.48076%2C%22y%22%3A46.68325%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CLithoL2%2CLithology%2CLitho16%2CORIG_FID&returnGeometry=false&outSR=4326"
     },
     "Copernicus_DSM_COG_30_S37_00_E148_00_DEM_r54_c90": {
       "state": "processed",
