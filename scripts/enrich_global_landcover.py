@@ -10,7 +10,6 @@ from __future__ import annotations
 import concurrent.futures
 import json
 import math
-import re
 import sys
 import threading
 from datetime import datetime, timezone
@@ -95,31 +94,37 @@ def public_asset_href(href:str)->str:
 
 def item_year(item:dict[str,Any])->int|None:
     item_id=str(item.get("id") or "")
-    match=re.search(r"-(20\\d{2})$",item_id)
-    if match:
-        return int(match.group(1))
+    suffix=item_id.rsplit("-",1)[-1]
+    if len(suffix)==4 and suffix.isdigit():
+        return int(suffix)
     href=str((item.get("assets") or {}).get("data",{}).get("href") or "")
-    match=re.search(r"_(20\\d{2})0101-(20\\d{2})0101",href)
-    if match and int(match.group(2))-int(match.group(1))==1:
-        return int(match.group(1))
+    if "_20230101-20240101" in href:
+        return 2023
+    if "_20220101-20230101" in href:
+        return 2022
     return None
 
 
 def sanitize_error(exc:Exception)->str:
     message=str(exc)
-    # Rasterio/GDAL errors often embed the full signed URL; remove its query.
-    message=re.sub(
-        r"https?://[^\\s'\\\"]+",
-        lambda match: public_asset_href(match.group(0)),
-        message,
-    )
-    message=re.sub(
-        r"(?i)(sig|token|authorization)=([^&\\s'\\\"]+)",
-        r"\\1=[redacted]",
-        message,
-    )
+    # Rasterio/GDAL errors may embed a signed COG URL. Remove temporary SAS
+    # query strings before storing the error in public provenance JSON.
+    for prefix in ("https://","http://"):
+        search_from=0
+        while True:
+            start=message.find(prefix,search_from)
+            if start<0:
+                break
+            end=len(message)
+            for delimiter in (" ","\\t","\\r","\\n","'","\\\"","<",">",")","("):
+                position=message.find(delimiter,start)
+                if position>=0:
+                    end=min(end,position)
+            raw_url=message[start:end]
+            safe_url=public_asset_href(raw_url)
+            message=message[:start]+safe_url+message[end:]
+            search_from=start+len(safe_url)
     return f"{type(exc).__name__}: {message}"[:700]
-
 
 def find_items(bbox:list[float],sess:requests.Session)->list[dict[str,Any]]:
     response=sess.post(
@@ -141,7 +146,6 @@ def find_items(bbox:list[float],sess:requests.Session)->list[dict[str,Any]]:
 
 
 def reproject_item(href:str,token:str,crs:str,left:float,top:float,width:int,height:int)->np.ndarray:
-    target=np.zeros((height,width),dtype=np.uint8)
     signed=sign_href(href,token)
     with rasterio.Env(
         GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
