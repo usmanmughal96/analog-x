@@ -50,11 +50,11 @@ jobs:
           committed_for_compare["generated_at_utc"] = generated_for_compare.get("generated_at_utc")
           if generated_for_compare != committed_for_compare:
               raise SystemExit("Committed environmental-screen JSON is stale or differs from the reproducible rebuild")
-          if report.get("status") != "pilot_environmental_screen":
+          if report.get("status") != "full_shortlist_environmental_screen_with_partial_coverage":
               raise SystemExit("Unexpected environmental-screen status")
           scope = report.get("scope", {})
-          if scope.get("environmental_screen_sample_per_target") != 100:
-              raise SystemExit("Unexpected environmental-screen sample scope")
+          if any(size != 1200 for size in scope.get("published_shortlist_per_target", {}).values()):
+              raise SystemExit("Environmental screen must iterate all 1,200 retained candidates per target")
           if scope.get("global_land_tile_inventory_total") != 26475:
               raise SystemExit("Global tile inventory metadata is missing or incorrect")
           if scope.get("global_glo90_land_tiles_processed") != 26475:
@@ -67,25 +67,40 @@ jobs:
               raise SystemExit("The bounded-screen limitation must remain explicit")
           for target in ("moon", "mars"):
               result = report["targets"][target]
-              rows = result.get("candidates", [])
-              if result["counts"]["eligible"] != len(rows):
-                  raise SystemExit(f"{target}: eligible count does not match exported candidates")
-              if result["counts"]["sample_size"] != 100:
-                  raise SystemExit(f"{target}: unexpected sample size")
-              if result["counts"]["fully_observed"] + result["counts"]["unresolved"] != 100:
-                  raise SystemExit(f"{target}: assessed and unresolved accounting does not reconcile")
-              if [row.get("screen_rank") for row in rows] != list(range(1, len(rows) + 1)):
-                  raise SystemExit(f"{target}: screened ranks are not sequential")
-              if rows != sorted(rows, key=lambda row: (-row["core_terrain_index"], row["id"])):
-                  raise SystemExit(f"{target}: survivors are not ordered by unchanged core terrain index")
-              if any(not all(row["eligibility_checks"].values()) for row in rows):
-                  raise SystemExit(f"{target}: an exported candidate failed an environmental filter")
+              counts = result["counts"]
+              surface_rows = result.get("surface_candidates", [])
+              climate_rows = result.get("climate_verified_candidates", [])
+              pending_rows = result.get("climate_pending_candidates", [])
+              if counts["shortlist_candidate_count"] != 1200:
+                  raise SystemExit(f"{target}: all 1,200 retained candidates must be iterated")
+              if counts["surface_eligible"] != len(surface_rows):
+                  raise SystemExit(f"{target}: surface-eligible count does not match exported rows")
+              if counts["climate_eligible"] != len(climate_rows):
+                  raise SystemExit(f"{target}: climate-eligible count does not match exported rows")
+              if counts["climate_pending"] != len(pending_rows):
+                  raise SystemExit(f"{target}: climate-pending count does not match exported rows")
+              if counts["surface_assessed"] + counts["surface_unresolved"] != 1200:
+                  raise SystemExit(f"{target}: surface evidence accounting does not reconcile")
+              if counts["climate_assessed"] + counts["climate_pending"] + counts["climate_unresolved"] != counts["surface_eligible"]:
+                  raise SystemExit(f"{target}: climate evidence accounting does not reconcile")
+              if [row.get("surface_screen_rank") for row in surface_rows] != list(range(1, len(surface_rows) + 1)):
+                  raise SystemExit(f"{target}: surface ranks are not sequential")
+              if [row.get("screen_rank") for row in climate_rows] != list(range(1, len(climate_rows) + 1)):
+                  raise SystemExit(f"{target}: climate-verified ranks are not sequential")
+              for collection in (surface_rows, climate_rows):
+                  if collection != sorted(collection, key=lambda row: (-row["core_terrain_index"], row["id"])):
+                      raise SystemExit(f"{target}: survivors are not ordered by unchanged core terrain index")
+              if any(not all(row["surface_eligibility_checks"].values()) for row in surface_rows):
+                  raise SystemExit(f"{target}: an exported surface candidate failed a filter")
+              if any(row.get("climate_status") != "climate_context_pass" or not all(row["climate_eligibility_checks"].values()) for row in climate_rows):
+                  raise SystemExit(f"{target}: a climate-verified candidate failed a climate filter")
               print(
-                  f"{target}: {len(rows)} eligible; "
-                  f"{result['counts']['fully_observed']} assessed; "
-                  f"{result['counts']['unresolved']} unresolved"
+                  f"{target}: {len(surface_rows)} surface leads; "
+                  f"{len(climate_rows)} climate-verified; "
+                  f"{len(pending_rows)} climate pending; "
+                  f"{counts['landcover_unavailable_or_missing']} land-cover missing / 1,200"
               )
-          print("Environmental-first pilot screen contract passed; no global-ranking claim made.")
+          print("Full-shortlist environmental screen contract passed; no global-inventory ranking claim made.")
           PY
       - uses: actions/upload-artifact@v4
         with:
