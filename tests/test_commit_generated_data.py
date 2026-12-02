@@ -80,6 +80,8 @@ class CommitGeneratedDataTests(unittest.TestCase):
 
         result = self.run_publisher("data/enrichment.json")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        # A push advances the remote but not necessarily the local tracking ref.
+        git(self.local, "fetch", "origin", "main")
 
         self.assertEqual(git(self.local, "show", "origin/main:data/enrichment.json"), '{"status":"complete"}')
         self.assertEqual(git(self.local, "show", "origin/main:remote.txt"), "concurrent main update")
