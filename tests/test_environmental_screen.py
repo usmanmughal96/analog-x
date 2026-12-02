@@ -238,5 +238,31 @@ class EnvironmentalScreenTests(unittest.TestCase):
         self.assertEqual(outcome, "climate_unresolved")
 
 
+    def test_power_request_failure_by_candidate_id_is_unresolved_not_pending(self):
+        row = candidate("power-timeout", 95, 13, 13)
+        report = screen.build_report(
+            complete_global([row], []),
+            {"candidate_results": {
+                "power-timeout": land_row({"bare_ground": 90, "rangeland": 10})
+            }},
+            {"candidate_results": {
+                "power-timeout": {
+                    "state": "unavailable",
+                    "error": "HTTP timeout",
+                }
+            }},
+        )
+        result = report["targets"]["moon"]
+        self.assertEqual(result["counts"]["surface_eligible"], 1)
+        self.assertEqual(result["counts"]["climate_pending"], 0)
+        self.assertEqual(result["counts"]["climate_unresolved"], 1)
+        self.assertEqual(result["counts"]["climate_eligible"], 0)
+        self.assertEqual(
+            result["surface_candidates"][0]["climate_status"],
+            "nasa_power_request_failed",
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
