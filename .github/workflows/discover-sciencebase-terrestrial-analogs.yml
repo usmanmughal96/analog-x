@@ -124,17 +124,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish CC0 PAAD CSV and source audit on main only
+      - name: Publish CC0 USGS priority CSVs and provenance inventory on main only
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p data/validation/sciencebase_priority_data
-          cp "/tmp/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv" \
-            data/validation/sciencebase_priority_data/paad_core_attributes.csv
+          cp -R /tmp/sciencebase_priority_data/. data/validation/sciencebase_priority_data/
           cp /tmp/sciencebase_priority_data_inventory.json \
             data/validation/sciencebase_priority_data_inventory.json
           bash scripts/commit_generated_data.sh \
-            "Publish CC0 PAAD dataset and ScienceBase priority data audit" \
-            data/validation/sciencebase_priority_data/paad_core_attributes.csv \
+            "Publish CC0 USGS aeolian reference CSVs and source audit" \
+            data/validation/sciencebase_priority_data/ \
             data/validation/sciencebase_priority_data_inventory.json
 
       - name: Publish discovery inventory on main only
