@@ -41,7 +41,7 @@ jobs:
             exit 0
           fi
           git fetch origin main
-          if git diff --quiet "$EVENT_HEAD_SHA" origin/main -- \
+          if ! git diff --quiet "$EVENT_HEAD_SHA" origin/main -- \
             .github/workflows/global-environment-enrichment.yml \
             .github/workflows/global-discovery.yml \
             scripts/enrich_global_landcover.py \
@@ -59,12 +59,61 @@ jobs:
             tests/test_global_lithology.py \
             tests/test_environmental_screen.py \
             tests/test_commit_generated_data.py; then
-            echo "Science pipeline code matches current main; proceeding."
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          else
             echo "This workflow_run predates science-pipeline changes on main; skipping stale rebuild."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          echo "Science pipeline code matches current main; checking whether its data products are already current."
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          manifest_path = Path("data/provenance/reproducibility_manifest.json")
+          required = [
+              "scripts/build_environmental_screen.py",
+              "scripts/enrich_global_landcover.py",
+              "scripts/enrich_global_power.py",
+              "scripts/enrich_global_lithology.py",
+              "scripts/refresh_source_registry.py",
+              "scripts/build_quantitative_validation.py",
+              "scripts/build_reproducibility_manifest.py",
+              "scripts/validate_evidence_inventory.py",
+              "scripts/validate_field_observations.py",
+              "data/global_discovery/global_discovery.json",
+              "data/global_discovery/global_landcover_enrichment.json",
+              "data/global_discovery/global_power_enrichment.json",
+              "data/global_discovery/global_lithology_enrichment.json",
+              "data/global_discovery/environmental_screen.json",
+              "data/source_registry.json",
+          ]
+          stale = []
+          if not manifest_path.exists():
+              stale.append("missing reproducibility manifest")
+          else:
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              records = {item.get("path"): item.get("sha256") for item in manifest.get("records", [])}
+              for relative in required:
+                  path = Path(relative)
+                  if not path.is_file():
+                      stale.append(f"missing file: {relative}")
+                      continue
+                  actual = hashlib.sha256(path.read_bytes()).hexdigest()
+                  if records.get(relative) != actual:
+                      stale.append(relative)
+
+          output = Path(__import__("os").environ["GITHUB_OUTPUT"])
+          if stale:
+              print("Enrichment products are stale or incomplete:")
+              for path in stale:
+                  print(f" - {path}")
+              with output.open("a", encoding="utf-8") as stream:
+                  stream.write("should_run=true\\n")
+          else:
+              print("Current enrichment inputs, scripts and environmental-screen output match the reproducibility manifest; no duplicate rebuild is needed.")
+              with output.open("a", encoding="utf-8") as stream:
+                  stream.write("should_run=false\\n")
+          PY
 
   enrich:
     name: Enrich global shortlist and publish derived evidence
