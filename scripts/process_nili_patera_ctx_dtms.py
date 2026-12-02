@@ -391,7 +391,7 @@ def summarize_spatial_block_residuals(
             "This describes spatial variation in the observed CTX–MOLA cross-product difference; it does not identify its cause.",
             "The selected CTX DTMs are MOLA-controlled. These block summaries are not independent validation.",
             "Block standard deviation is within-block sample spread, not a measurement uncertainty or vertical-accuracy bound.",
-            "Do not apply block or global offsets to the source DTM without a documented datum/registration transformation and independent validation.",
+            "This is not a correction or datum transformation; do not apply block or global offsets to the source DTM without a documented transformation and independent validation.",
             "Blocks with fewer than the minimum paired cells are withheld, not imputed.",
         ],
     }
