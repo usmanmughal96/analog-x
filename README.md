@@ -71,8 +71,9 @@ This is **filter-before-ranking within the retained 1,200-candidate shortlists**
 | [Mars CTX DTM quality review](docs/MARS_CTX_DTM_QUALITY_REVIEW.md) | Ten controlled DTM footprints intersect the original Nili Patera MOLA AOI; two remote COG windows processed, both flagged for large provider QA offsets |
 | [USGS analog point snapshot](data/validation/usgs_terrestrial_analog_sites.geojson) | Four source points with WGS84 geometry; see metadata sidecar for provenance and coordinate QA |
 | [USGS point metadata and QA](data/validation/usgs_terrestrial_analog_sites_metadata.json) | Source fields, completeness, SHA-256 and geometry-vs-attribute coordinate checks |
-| [USGS PAAD aeolian analog inventory](data/validation/paad_reference_inventory.json) | USGS describes 45 global dune analog sites; actual file/CRS/attributes remain pending asset retrieval |
-| [ScienceBase / TADP discovery](docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md) | Bounded 16-query metadata search for source datasets, field footprints and OGC services; no downloads or labels inferred |
+| [USGS PAAD and CC0 aeolian reference bundle](docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md) | 45 PAAD site centres across 12 countries; 18 CSVs from five CC0 releases retrieved and checksummed; no field footprints or benchmark labels inferred |
+| [USGS aeolian process evidence analysis](docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md) | Colorado Plateau flux, Lees Ferry threshold/moisture/wind and repeat-topography records, plus Las Vegas particle-size/mineralogy/geochemistry; sample crosswalk and QA |
+| [ScienceBase / TADP discovery](docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md) | Bounded 20-query metadata discovery plus allowlisted source-payload retrieval; source CSVs are descriptive references, not candidate-site ground truth |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
 | [LROC PSR Atlas metadata audit](docs/LROC_PSR_ATLAS_METADATA_AUDIT.md) | Shackleton Atlas fields, the unresolved Data Quality code, PSR product lineage and interpretation limits |
