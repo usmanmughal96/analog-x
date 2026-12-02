@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.3.0",
+  "schema_version": "1.4.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-02T14:21:18+00:00",
+  "generated_at_utc": "2026-12-02T14:33:24+00:00",
   "status": "full_shortlist_environmental_screen_with_partial_coverage",
   "purpose": "Apply a land-cover eligibility screen to all retained terrain shortlist rows before ordering surface-screen survivors; append NASA POWER climatology for all observed surface survivors plus the original top-100 terrain sample.",
   "scope": {
@@ -31,8 +31,8 @@
       "analysis_sampling_resolution_m": 30,
       "current_enrichment_state": "partially_processed",
       "total_candidate_windows": 2400,
-      "processed_candidate_windows": 2364,
-      "coverage_percent_of_2400_shortlist": 98.5,
+      "processed_candidate_windows": 2391,
+      "coverage_percent_of_2400_shortlist": 99.625,
       "class_names": [
         "bare_ground",
         "built_area",
@@ -47,7 +47,7 @@
       "cloud_treatment": "Cloud-class fraction above 5% is unresolved; it is not interpreted as land cover or as an environmental failure.",
       "limitations": [
         "Sentinel-2-derived thematic product; not field observations.",
-        "The current land-cover snapshot processed 2364 of 2400 retained windows (98.5% coverage).",
+        "The current land-cover snapshot processed 2391 of 2400 retained windows (99.625% coverage).",
         "Rangeland is not equivalent to barren ground, exposed substrate or regolith.",
         "The 30 m sampling grid does not create 30 m native information from a 10 m thematic product."
       ]
@@ -101,9 +101,9 @@
     "no_calibrated_probability": true,
     "no_independent_validation": true,
     "input_sha256": {
-      "global_discovery": "1a2ae26a736e3618832b6174d82b0427c9b66b3448c263ab2c1069d770d4a476",
-      "global_landcover_enrichment": "c6c89231f4a64aca0d8f791509c98d59a7b1ce94ab13965163e8b8c45c6213bf",
-      "global_power_enrichment": "d9984da3e3ac23465ddb50c6e261bc4be46ae4e6bb925a9d94f0883ff1966c10"
+      "global_discovery": "c492f4ee9ee74667f8ab2997c4a2c18a8b994a5e262b19de72bfe6cdbe289e6a",
+      "global_landcover_enrichment": "25a891b4915a33602eaed5f38adc594b58f383728bcbc4dabaedd94ce6ddcc40",
+      "global_power_enrichment": "b1fb1c34e7086f5c43831bc29788924505880bf49aca8b6b2a6e7c73d33ef704"
     }
   },
   "targets": {
@@ -112,33 +112,33 @@
       "target": "moon",
       "screen_name": "Exposed, low-vegetation surface rehearsal",
       "scope": "All 1200 retained MOON terrain-shortlist candidates; land-cover surface filtering is applied before survivor ordering. NASA POWER point climatology is attached to every observed land-cover surface survivor plus the original top-100 terrain sample; request failures remain unresolved.",
-      "landcover_coverage_percent_of_shortlist": 97.333,
+      "landcover_coverage_percent_of_shortlist": 99.583,
       "counts": {
         "shortlist_candidate_count": 1200,
-        "landcover_processed": 1168,
-        "landcover_unavailable_or_missing": 32,
+        "landcover_processed": 1195,
+        "landcover_unavailable_or_missing": 5,
         "landcover_below_validity_threshold": 1,
         "landcover_invalid_or_inconsistent": 0,
         "cloud_unresolved": 54,
-        "surface_assessed": 1113,
+        "surface_assessed": 1140,
         "surface_eligible": 26,
-        "surface_excluded": 1087,
+        "surface_excluded": 1114,
         "power_points_matched": 124,
         "climate_assessed": 26,
         "climate_eligible": 22,
         "climate_excluded": 4,
         "climate_pending": 0,
         "climate_unresolved": 0,
-        "surface_unresolved": 87,
+        "surface_unresolved": 60,
         "climate_checked_surface_candidates": 26
       },
       "surface_exclusion_reasons": {
-        "landcover_surface_filter_failed": 1087,
+        "landcover_surface_filter_failed": 1114,
         "climate_filter_failed": 4
       },
       "unresolved_reasons": {
         "landcover_cloud_fraction_above_threshold": 54,
-        "landcover_unavailable": 32,
+        "landcover_unavailable": 5,
         "landcover_coverage_below_threshold": 1
       },
       "screening_rule": "Land cover: bare ground >= 60%; rangeland <= 20%; snow/ice <= 10%; cloud class <= 5%; trees + crops + built + water + flooded vegetation <= 10%. Where NASA POWER is available: annual precipitation <= 1.0 mm/day and relative humidity <= 65%.",
@@ -2554,7 +2554,56 @@
           "screen_rank": 22
         }
       ],
-      "climate_pending_candidates": []
+      "climate_pending_candidates": [],
+      "climate_verified_terrain_profile": {
+        "population": "Only candidates passing both the land-cover surface screen and NASA POWER climate proxy.",
+        "candidate_count": 22,
+        "analysis_support_m_values": [
+          925.0
+        ],
+        "window_footprint_km_values": [
+          5.55
+        ],
+        "metrics": {
+          "median_slope_deg": {
+            "units": "degrees",
+            "sample_count": 22,
+            "minimum": 12.87,
+            "p25": 13.41,
+            "median": 13.52,
+            "p75": 13.85,
+            "maximum": 14.77
+          },
+          "p90_slope_deg": {
+            "units": "degrees",
+            "sample_count": 22,
+            "minimum": 21.33,
+            "p25": 22.65,
+            "median": 22.87,
+            "p75": 23.37,
+            "maximum": 24.68
+          },
+          "p90_local_relief_m": {
+            "units": "metres",
+            "sample_count": 22,
+            "minimum": 893.8,
+            "p25": 937.73,
+            "median": 946.99,
+            "p75": 974.24,
+            "maximum": 1023.24
+          },
+          "detrended_roughness_rms_m": {
+            "units": "metres",
+            "sample_count": 22,
+            "minimum": 149.55,
+            "p25": 170.1,
+            "median": 194.65,
+            "p75": 222.45,
+            "maximum": 269.93
+          }
+        },
+        "limitation": "Regional shortlist terrain descriptors at the stated analysis support. They do not establish rover-scale mobility, local hazards, trafficability or mission safety; the rank and feature families are not independent validation."
+      }
     },
     "mars": {
       "status": "partial_landcover_coverage",
@@ -6091,7 +6140,56 @@
           "screen_rank": 35
         }
       ],
-      "climate_pending_candidates": []
+      "climate_pending_candidates": [],
+      "climate_verified_terrain_profile": {
+        "population": "Only candidates passing both the land-cover surface screen and NASA POWER climate proxy.",
+        "candidate_count": 35,
+        "analysis_support_m_values": [
+          925.0
+        ],
+        "window_footprint_km_values": [
+          5.55
+        ],
+        "metrics": {
+          "median_slope_deg": {
+            "units": "degrees",
+            "sample_count": 35,
+            "minimum": 1.31,
+            "p25": 1.35,
+            "median": 1.36,
+            "p75": 1.39,
+            "maximum": 1.43
+          },
+          "p90_slope_deg": {
+            "units": "degrees",
+            "sample_count": 35,
+            "minimum": 2.17,
+            "p25": 2.24,
+            "median": 2.27,
+            "p75": 2.29,
+            "maximum": 2.36
+          },
+          "p90_local_relief_m": {
+            "units": "metres",
+            "sample_count": 35,
+            "minimum": 92.19,
+            "p25": 93.5,
+            "median": 94.54,
+            "p75": 95.4,
+            "maximum": 98.85
+          },
+          "detrended_roughness_rms_m": {
+            "units": "metres",
+            "sample_count": 35,
+            "minimum": 7.17,
+            "p25": 12.74,
+            "median": 16.83,
+            "p75": 19.91,
+            "maximum": 24.67
+          }
+        },
+        "limitation": "Regional shortlist terrain descriptors at the stated analysis support. They do not establish rover-scale mobility, local hazards, trafficability or mission safety; the rank and feature families are not independent validation."
+      }
     }
   },
   "interpretation": [
