@@ -1035,8 +1035,8 @@
       "provider": "International Centre for Integrated Mountain Development (ICIMOD)",
       "state": "metadata_only",
       "data_type": "Daily field ablation-stake measurements on clean and debris-covered glacier ice",
-      "resolution": "Daily stake melt readings; debris thickness range 0.5–40 cm",
-      "coverage": "Ghulkin, Hinarchi and Hoper glaciers in the Karakoram / Hunza region; not the Hispar candidate site",
+      "resolution": "Eight ablation stakes per glacier across clean ice and 0.5, 1, 2, 5, 10, 20 and 40 cm debris treatments; daily readings; 12 thermistors installed, only two yielded usable data",
+      "coverage": "Ghulkin (east-facing), Hinarchi (south-facing) and Hoper (north-facing), lower ablation zones around 2,700–2,800 m; field campaigns September–October 2018 and July–August 2019; not Hispar",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
@@ -1046,10 +1046,14 @@
       "license": "CC BY 4.0 per ICIMOD RDS metadata",
       "access_requirement": "ICIMOD RDS registration and acceptance of the data-use agreement required before download",
       "limitations": [
-        "Metadata and licence are public, but the raw data payload has not been downloaded; access requires registration and agreement acceptance.",
+        "Metadata and dataset licence are public, but the raw data payload has not been downloaded; access requires registration and data-use agreement acceptance.",
+        "The associated open paper describes daily ablation-stake measurements, eight debris treatments per glacier and a lower-ablation-zone study design.",
+        "Only two of twelve installed thermistors returned usable data, according to the associated paper.",
         "Measurements are from Ghulkin, Hinarchi and Hoper, not Hispar; use only as regional Karakoram process reference.",
-        "No data are added to ANALOG-X's candidate-site field-observation ledger until the raw payload, station coordinates, methods and uncertainty are inspected."
-      ]
+        "No data are added to ANALOG-X's candidate-site field-observation ledger until the raw payload, stake coordinates, methods and uncertainty are inspected."
+      ],
+      "associated_publication": "https://doi.org/10.1016/j.scitotenv.2020.141119",
+      "publication_license": "CC BY-NC-ND 4.0 for associated article; dataset metadata declares CC BY 4.0"
     },
     {
       "id": "pakistan_stratigraphy_dataset_v4_2_1",
