@@ -289,6 +289,114 @@ def summarize_bias_removed_residuals(
     }
 
 
+def summarize_spatial_block_residuals(
+    reference: np.ndarray,
+    candidate: np.ndarray,
+    paired_mask: np.ndarray,
+    *,
+    block_rows: int = 3,
+    block_columns: int = 3,
+    minimum_pairs_per_block: int = 5,
+) -> dict[str, Any]:
+    """Summarize CTX-minus-MOLA residuals in fixed AOI grid blocks.
+
+    Blocks partition the existing MOLA AOI grid and use only cells in the
+    supplied paired mask. The output is a spatial diagnostic of the observed
+    cross-product offset, not a correction, uncertainty estimate or validation.
+    """
+    ref = np.asarray(reference, dtype=np.float64)
+    cand = np.asarray(candidate, dtype=np.float64)
+    mask = np.asarray(paired_mask, dtype=bool)
+    if ref.shape != cand.shape or ref.shape != mask.shape:
+        raise ValueError("Reference, candidate and paired mask must have identical shapes")
+    if block_rows < 1 or block_columns < 1:
+        raise ValueError("Spatial block dimensions must be positive")
+    if minimum_pairs_per_block < 1:
+        raise ValueError("minimum_pairs_per_block must be positive")
+    height, width = ref.shape
+    if block_rows > height or block_columns > width:
+        raise ValueError("Spatial block grid cannot exceed the AOI raster dimensions")
+
+    valid = mask & np.isfinite(ref) & np.isfinite(cand)
+    row_groups = np.array_split(np.arange(height), block_rows)
+    col_groups = np.array_split(np.arange(width), block_columns)
+    blocks: list[dict[str, Any]] = []
+    for row_index, row_ids in enumerate(row_groups):
+        for col_index, col_ids in enumerate(col_groups):
+            r0, r1 = int(row_ids[0]), int(row_ids[-1]) + 1
+            c0, c1 = int(col_ids[0]), int(col_ids[-1]) + 1
+            local_mask = valid[r0:r1, c0:c1]
+            count = int(local_mask.sum())
+            block: dict[str, Any] = {
+                "block_row": row_index,
+                "block_column": col_index,
+                "row_start_inclusive": r0,
+                "row_end_exclusive": r1,
+                "column_start_inclusive": c0,
+                "column_end_exclusive": c1,
+                "paired_cell_count": count,
+                "grid_cell_count": int(local_mask.size),
+                "paired_cell_coverage_pct": round(count / max(local_mask.size, 1) * 100.0, 4),
+            }
+            if count < minimum_pairs_per_block:
+                block.update({
+                    "status": "insufficient_paired_cells_for_block_summary",
+                    "minimum_pairs_required": minimum_pairs_per_block,
+                    "bias_dtm_minus_mola_m": None,
+                    "median_difference_m": None,
+                    "mae_m": None,
+                    "rmse_m": None,
+                    "difference_stddev_m": None,
+                })
+            else:
+                difference = cand[r0:r1, c0:c1][local_mask] - ref[r0:r1, c0:c1][local_mask]
+                block.update({
+                    "status": "computed_descriptive_block_summary",
+                    "bias_dtm_minus_mola_m": round(float(np.mean(difference)), 4),
+                    "median_difference_m": round(float(np.median(difference)), 4),
+                    "mae_m": round(float(np.mean(np.abs(difference))), 4),
+                    "rmse_m": round(float(np.sqrt(np.mean(np.square(difference)))), 4),
+                    "difference_stddev_m": round(float(np.std(difference)), 4),
+                })
+            blocks.append(block)
+
+    usable = [row for row in blocks if row["status"] == "computed_descriptive_block_summary"]
+    biases = [float(row["bias_dtm_minus_mola_m"]) for row in usable]
+    return {
+        "status": (
+            "computed_spatial_block_bias_diagnostic_only"
+            if usable else "insufficient_paired_support_for_spatial_block_diagnostic"
+        ),
+        "method": (
+            "Partition the original MOLA AOI raster grid into a regular "
+            f"{block_rows}x{block_columns} array of row/column blocks. Summarize "
+            "CTX area-mean minus positive-count MOLA-cell differences only where "
+            "the original paired mask is true."
+        ),
+        "block_grid": [block_rows, block_columns],
+        "minimum_pairs_per_block": minimum_pairs_per_block,
+        "total_paired_cells": int(valid.sum()),
+        "blocks_total": len(blocks),
+        "blocks_with_summaries": len(usable),
+        "block_bias_range_m": (
+            {
+                "minimum": round(min(biases), 4),
+                "maximum": round(max(biases), 4),
+                "span": round(max(biases) - min(biases), 4),
+            }
+            if biases else None
+        ),
+        "blocks": blocks,
+        "limitations": [
+            "This describes spatial variation in the observed CTX–MOLA cross-product difference; it does not identify its cause.",
+            "The selected CTX DTMs are MOLA-controlled. These block summaries are not independent validation.",
+            "Block standard deviation is within-block sample spread, not a measurement uncertainty or vertical-accuracy bound.",
+            "Do not apply block or global offsets to the source DTM without a documented datum/registration transformation and independent validation.",
+            "Blocks with fewer than the minimum paired cells are withheld, not imputed.",
+        ],
+    }
+
+
 def build_catalogue_qa_inventory(
     session: requests.Session,
     discovery: dict[str, Any],
@@ -887,6 +995,10 @@ def _product_metrics(
     )
     for trial in count_sensitivity.get("threshold_trials", []):
         trial["note"] = comparison["note"]
+    result["spatial_block_residual_diagnostic"] = summarize_spatial_block_residuals(
+        mola_elevation, destination, paired,
+        block_rows=3, block_columns=3, minimum_pairs_per_block=5,
+    )
     result["original_mola_aoi_comparison"] = {
         "mola_grid": mola_coverage,
         "ctx_valid_cells_on_mola_grid": int(dtm_valid.sum()),
