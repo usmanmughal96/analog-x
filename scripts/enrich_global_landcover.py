@@ -10,6 +10,7 @@ from __future__ import annotations
 import concurrent.futures
 import json
 import math
+import re
 import sys
 import threading
 from datetime import datetime, timezone
@@ -92,6 +93,34 @@ def public_asset_href(href:str)->str:
     return urlunsplit((parsed.scheme,parsed.netloc,parsed.path,"",""))
 
 
+def item_year(item:dict[str,Any])->int|None:
+    item_id=str(item.get("id") or "")
+    match=re.search(r"-(20\\d{2})$",item_id)
+    if match:
+        return int(match.group(1))
+    href=str((item.get("assets") or {}).get("data",{}).get("href") or "")
+    match=re.search(r"_(20\\d{2})0101-(20\\d{2})0101",href)
+    if match and int(match.group(2))-int(match.group(1))==1:
+        return int(match.group(1))
+    return None
+
+
+def sanitize_error(exc:Exception)->str:
+    message=str(exc)
+    # Rasterio/GDAL errors often embed the full signed URL; remove its query.
+    message=re.sub(
+        r"https?://[^\\s'\\\"]+",
+        lambda match: public_asset_href(match.group(0)),
+        message,
+    )
+    message=re.sub(
+        r"(?i)(sig|token|authorization)=([^&\\s'\\\"]+)",
+        r"\\1=[redacted]",
+        message,
+    )
+    return f"{type(exc).__name__}: {message}"[:700]
+
+
 def find_items(bbox:list[float],sess:requests.Session)->list[dict[str,Any]]:
     response=sess.post(
         STAC+"/search",
@@ -100,7 +129,15 @@ def find_items(bbox:list[float],sess:requests.Session)->list[dict[str,Any]]:
     )
     response.raise_for_status()
     payload=response.json()
-    return [item for item in payload.get("features",[]) if item.get("assets",{}).get("data",{}).get("href")]
+    # STAC datetime interval queries may return adjacent annual products whose
+    # end/start time touches the requested year. Keep only the exact 2023 tile.
+    selected=[]
+    for item in payload.get("features",[]):
+        if not item.get("assets",{}).get("data",{}).get("href"):
+            continue
+        if item_year(item)==2023:
+            selected.append(item)
+    return selected
 
 
 def reproject_item(href:str,token:str,crs:str,left:float,top:float,width:int,height:int)->np.ndarray:
@@ -161,7 +198,7 @@ def enrich_one(candidate:dict[str,Any],token:str)->dict[str,Any]:
             if np.any(tile!=0):
                 used.append({"item_id":item.get("id"),"datetime":item.get("properties",{}).get("datetime"),"asset_href":public_asset_href(href),"license":item.get("properties",{}).get("license","CC-BY-4.0")})
         except Exception as exc:
-            errors.append({"item_id":item.get("id"),"error":str(exc)[:400]})
+            errors.append({"item_id":item.get("id"),"error":sanitize_error(exc)[:400]})
     valid=grid!=0
     valid_count=int(valid.sum())
     total=int(grid.size)
