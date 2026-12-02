@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-30T13:19:37+00:00",
+  "generated_at_utc": "2026-12-02T12:55:06+00:00",
   "source": {
     "full_quantitative_report": "data/validation/quantitative_validation.json",
     "generator": "scripts/build_quantitative_validation.py",
@@ -20,17 +20,17 @@
       "scenario_count": 10,
       "baseline_reproduction": {
         "passed": true,
-        "max_absolute_score_difference": 0
+        "max_absolute_score_difference": 0.0
       },
       "top_25_overlap": {
         "min": 1,
-        "median": 20,
+        "median": 20.0,
         "max": 25
       },
       "spearman_vs_published_core": {
         "min": 0.4546,
         "median": 0.81505,
-        "max": 1
+        "max": 1.0
       },
       "stable_top_25_count": 1,
       "stable_candidate_ids": [
@@ -39,7 +39,7 @@
       "scenarios": [
         {
           "name": "equal_weight_baseline",
-          "spearman": 1,
+          "spearman": 1.0,
           "top_25_overlap": 25
         },
         {
@@ -95,7 +95,7 @@
       "scenario_count": 10,
       "baseline_reproduction": {
         "passed": true,
-        "max_absolute_score_difference": 0
+        "max_absolute_score_difference": 0.0
       },
       "top_25_overlap": {
         "min": 3,
@@ -105,14 +105,14 @@
       "spearman_vs_published_core": {
         "min": 0.4683,
         "median": 0.7884,
-        "max": 1
+        "max": 1.0
       },
       "stable_top_25_count": 0,
       "stable_candidate_ids": [],
       "scenarios": [
         {
           "name": "equal_weight_baseline",
-          "spearman": 1,
+          "spearman": 1.0,
           "top_25_overlap": 25
         },
         {
@@ -264,7 +264,7 @@
           65.01,
           -16.71
         ],
-        "coordinate_offset_km": 0,
+        "coordinate_offset_km": 0.0,
         "coordinate_review_required": false,
         "moon_nearest_from_geometry": {
           "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
@@ -334,7 +334,6 @@
     "All core descriptors come from the same Copernicus GLO-90 source family; the global inventory is not rescanned under each alternative weighting.",
     "USGS distances are nearest-centre distances, not point-in-window intersections or evidence that the listed sites fail to be analogs.",
     "The downloaded USGS records are volcanic context points with no populated AnalogBody field; Baugur has a geometry/attribute coordinate discrepancy that requires review.",
-    "No independent reviewer labels, AUC-eligible benchmark cases or ANALOG-X physical field observations are present unless separately recorded in the full report.",
-    "The reference registry contains 13 NASA-documented Moon/Mars research and training contexts (3 Moon, 10 Mars), all unlabelled and footprint-unverified; the four USGS point records remain separate context and are not AUC labels."
+    "No independent reviewer labels, AUC-eligible benchmark cases or ANALOG-X physical field observations are present unless separately recorded in the full report."
   ]
 }

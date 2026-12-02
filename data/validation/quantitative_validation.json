@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "generated_at_utc": "2026-12-01T09:24:44+00:00",
+  "generated_at_utc": "2026-12-02T12:55:06+00:00",
   "status": "diagnostic_only",
   "ranking_release": {
     "status": "ready",
@@ -701,6 +701,673 @@
           "Rank stability does not establish analog validity, field truth, calibrated accuracy or mission suitability."
         ]
       },
+      "core_feature_weight_sensitivity": {
+        "status": "computed_feature_weight_diagnostic_only",
+        "method": "Recompute the original IQR-normalized exponential terrain-distance score. For each core feature, separately apply 0.5x, 2x and exclusion perturbations; retain all other feature factors at 1.0. Compare top-K membership and rank correlation with the released equal-weight core ranking.",
+        "feature_keys": [
+          "median_slope_deg",
+          "p90_slope_deg",
+          "p90_local_relief_m"
+        ],
+        "candidate_pool_size": 1200,
+        "top_k": 25,
+        "scenario_count": 10,
+        "baseline_reproduction": {
+          "passed": true,
+          "max_absolute_score_difference": 0.0
+        },
+        "weight_scenarios": [
+          {
+            "scenario": "equal_weight_baseline",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 1.0,
+            "top_25_overlap_with_published_core": 25,
+            "top_25_overlap_pct_with_published_core": 100.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N25_00_E095_00_DEM_r30_c24",
+              "Copernicus_DSM_COG_30_S11_00_W077_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_S68_00_W066_00_DEM_r66_c18",
+              "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18",
+              "Copernicus_DSM_COG_30_N42_00_E074_00_DEM_r54_c78",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c84",
+              "Copernicus_DSM_COG_30_N28_00_E098_00_DEM_r108_c72"
+            ]
+          },
+          {
+            "scenario": "downweight_median_slope_deg_0_5x",
+            "weight_factors": {
+              "median_slope_deg": 0.5,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.852,
+            "top_25_overlap_with_published_core": 20,
+            "top_25_overlap_pct_with_published_core": 80.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_S11_00_W077_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N42_00_E074_00_DEM_r54_c78",
+              "Copernicus_DSM_COG_30_N31_00_E101_00_DEM_r12_c78",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_S44_00_E170_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N30_00_E081_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N27_00_E091_00_DEM_r84_c102",
+              "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N30_00_E057_00_DEM_r108_c42"
+            ]
+          },
+          {
+            "scenario": "upweight_median_slope_deg_2x",
+            "weight_factors": {
+              "median_slope_deg": 2.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.8166,
+            "top_25_overlap_with_published_core": 20,
+            "top_25_overlap_pct_with_published_core": 80.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N25_00_E095_00_DEM_r30_c24",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_N28_00_E098_00_DEM_r108_c72",
+              "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42",
+              "Copernicus_DSM_COG_30_S68_00_W066_00_DEM_r66_c18",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c84",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N27_00_E098_00_DEM_r114_c24",
+              "Copernicus_DSM_COG_30_N68_00_E018_00_DEM_r12_c42",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_N28_00_E103_00_DEM_r60_c78",
+              "Copernicus_DSM_COG_30_S42_00_W072_00_DEM_r102_c30"
+            ]
+          },
+          {
+            "scenario": "exclude_median_slope_deg",
+            "weight_factors": {
+              "median_slope_deg": 0.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.5723,
+            "top_25_overlap_with_published_core": 8,
+            "top_25_overlap_pct_with_published_core": 32.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N39_00_E071_00_DEM_r36_c6",
+              "Copernicus_DSM_COG_30_S06_00_E146_00_DEM_r90_c0",
+              "Copernicus_DSM_COG_30_N56_00_W132_00_DEM_r36_c42",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N35_00_E072_00_DEM_r30_c90",
+              "Copernicus_DSM_COG_30_N19_00_E042_00_DEM_r78_c0",
+              "Copernicus_DSM_COG_30_S78_00_W086_00_DEM_r114_c0",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_S79_00_W086_00_DEM_r30_c12",
+              "Copernicus_DSM_COG_30_N45_00_E007_00_DEM_r36_c18",
+              "Copernicus_DSM_COG_30_N30_00_E093_00_DEM_r90_c42",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_N04_00_W077_00_DEM_r24_c54",
+              "Copernicus_DSM_COG_30_S44_00_E170_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_S17_00_W068_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N31_00_E101_00_DEM_r12_c78",
+              "Copernicus_DSM_COG_30_S03_00_E120_00_DEM_r42_c60",
+              "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "Copernicus_DSM_COG_30_N31_00_W008_00_DEM_r78_c54",
+              "Copernicus_DSM_COG_30_N42_00_E085_00_DEM_r84_c12",
+              "Copernicus_DSM_COG_30_N35_00_E067_00_DEM_r72_c36"
+            ]
+          },
+          {
+            "scenario": "downweight_p90_slope_deg_0_5x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 0.5,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.8821,
+            "top_25_overlap_with_published_core": 20,
+            "top_25_overlap_pct_with_published_core": 80.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42",
+              "Copernicus_DSM_COG_30_N25_00_E095_00_DEM_r30_c24",
+              "Copernicus_DSM_COG_30_N27_00_E098_00_DEM_r114_c24",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_S06_00_E142_00_DEM_r48_c30",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_S11_00_W077_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r0_c54",
+              "Copernicus_DSM_COG_30_N42_00_E074_00_DEM_r54_c78",
+              "Copernicus_DSM_COG_30_N60_00_W045_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24"
+            ]
+          },
+          {
+            "scenario": "upweight_p90_slope_deg_2x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 2.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.8192,
+            "top_25_overlap_with_published_core": 21,
+            "top_25_overlap_pct_with_published_core": 84.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_S68_00_W066_00_DEM_r66_c18",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N27_00_E091_00_DEM_r84_c102",
+              "Copernicus_DSM_COG_30_N37_00_E076_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_N68_00_E018_00_DEM_r12_c42",
+              "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_N28_00_E098_00_DEM_r108_c72",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c84",
+              "Copernicus_DSM_COG_30_S06_00_E143_00_DEM_r6_c42"
+            ]
+          },
+          {
+            "scenario": "exclude_p90_slope_deg",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 0.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.6658,
+            "top_25_overlap_with_published_core": 8,
+            "top_25_overlap_pct_with_published_core": 32.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42",
+              "Copernicus_DSM_COG_30_N48_00_W115_00_DEM_r0_c54",
+              "Copernicus_DSM_COG_30_N61_00_W153_00_DEM_r84_c6",
+              "Copernicus_DSM_COG_30_N46_00_E011_00_DEM_r84_c24",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N27_00_E098_00_DEM_r114_c24",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N25_00_E095_00_DEM_r30_c24",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_S06_00_E142_00_DEM_r48_c30",
+              "Copernicus_DSM_COG_30_N36_00_E076_00_DEM_r108_c6",
+              "Copernicus_DSM_COG_30_N58_00_W135_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N50_00_W124_00_DEM_r114_c24",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_N29_00_E099_00_DEM_r42_c42",
+              "Copernicus_DSM_COG_30_N49_00_W117_00_DEM_r42_c60",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r0_c54",
+              "Copernicus_DSM_COG_30_S52_00_W074_00_DEM_r102_c42",
+              "Copernicus_DSM_COG_30_N33_00_E076_00_DEM_r78_c96",
+              "Copernicus_DSM_COG_30_N30_00_E093_00_DEM_r102_c6",
+              "Copernicus_DSM_COG_30_S44_00_W072_00_DEM_r84_c12",
+              "Copernicus_DSM_COG_30_N49_00_W126_00_DEM_r12_c18"
+            ]
+          },
+          {
+            "scenario": "downweight_p90_local_relief_m_0_5x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 0.5
+            },
+            "spearman_vs_published_core": 0.8135,
+            "top_25_overlap_with_published_core": 20,
+            "top_25_overlap_pct_with_published_core": 80.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N28_00_E098_00_DEM_r108_c72",
+              "Copernicus_DSM_COG_30_N68_00_E018_00_DEM_r12_c42",
+              "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18",
+              "Copernicus_DSM_COG_30_S68_00_W066_00_DEM_r66_c18",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c84",
+              "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12",
+              "Copernicus_DSM_COG_30_S44_00_W073_00_DEM_r66_c66",
+              "Copernicus_DSM_COG_30_N54_00_W128_00_DEM_r60_c12",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_N39_00_E074_00_DEM_r60_c42",
+              "Copernicus_DSM_COG_30_N37_00_E043_00_DEM_r12_c12"
+            ]
+          },
+          {
+            "scenario": "upweight_p90_local_relief_m_2x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 2.0
+            },
+            "spearman_vs_published_core": 0.8015,
+            "top_25_overlap_with_published_core": 20,
+            "top_25_overlap_pct_with_published_core": 80.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "Copernicus_DSM_COG_30_S11_00_W077_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "Copernicus_DSM_COG_30_N42_00_E074_00_DEM_r54_c78",
+              "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42",
+              "Copernicus_DSM_COG_30_N25_00_E095_00_DEM_r30_c24",
+              "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "Copernicus_DSM_COG_30_S06_00_E142_00_DEM_r48_c30",
+              "Copernicus_DSM_COG_30_N27_00_E098_00_DEM_r114_c24",
+              "Copernicus_DSM_COG_30_S42_00_W073_00_DEM_r12_c84",
+              "Copernicus_DSM_COG_30_S44_00_E170_00_DEM_r60_c30"
+            ]
+          },
+          {
+            "scenario": "exclude_p90_local_relief_m",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 0.0
+            },
+            "spearman_vs_published_core": 0.4546,
+            "top_25_overlap_with_published_core": 1,
+            "top_25_overlap_pct_with_published_core": 4.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N28_00_E099_00_DEM_r42_c66",
+              "Copernicus_DSM_COG_30_N51_00_W127_00_DEM_r24_c48",
+              "Copernicus_DSM_COG_30_S44_00_W073_00_DEM_r66_c66",
+              "Copernicus_DSM_COG_30_N68_00_E018_00_DEM_r12_c42",
+              "Copernicus_DSM_COG_30_N49_00_W124_00_DEM_r36_c6",
+              "Copernicus_DSM_COG_30_N51_00_W118_00_DEM_r102_c54",
+              "Copernicus_DSM_COG_30_N39_00_E074_00_DEM_r60_c42",
+              "Copernicus_DSM_COG_30_N33_00_E080_00_DEM_r36_c0",
+              "Copernicus_DSM_COG_30_N52_00_E102_00_DEM_r108_c6",
+              "Copernicus_DSM_COG_30_N29_00_E093_00_DEM_r36_c18",
+              "Copernicus_DSM_COG_30_N52_00_W118_00_DEM_r102_c24",
+              "Copernicus_DSM_COG_30_N45_00_E006_00_DEM_r72_c30",
+              "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_S51_00_W074_00_DEM_r24_c6",
+              "Copernicus_DSM_COG_30_N18_00_W072_00_DEM_r42_c48",
+              "Copernicus_DSM_COG_30_N41_00_E073_00_DEM_r24_c30",
+              "Copernicus_DSM_COG_30_N36_00_E073_00_DEM_r12_c84",
+              "Copernicus_DSM_COG_30_N34_00_E078_00_DEM_r72_c78",
+              "Copernicus_DSM_COG_30_S09_00_W078_00_DEM_r108_c84",
+              "Copernicus_DSM_COG_30_N61_00_E006_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_S50_00_W074_00_DEM_r78_c66",
+              "Copernicus_DSM_COG_30_N30_00_E103_00_DEM_r30_c24",
+              "Copernicus_DSM_COG_30_S05_00_E140_00_DEM_r96_c108",
+              "Copernicus_DSM_COG_30_N22_00_E120_00_DEM_r12_c90",
+              "Copernicus_DSM_COG_30_N37_00_E085_00_DEM_r90_c78"
+            ]
+          }
+        ],
+        "summary": {
+          "top_k_overlap_min": 1,
+          "top_k_overlap_median": 20.0,
+          "top_k_overlap_max": 25,
+          "spearman_vs_published_core_min": 0.4546,
+          "spearman_vs_published_core_median": 0.81505,
+          "spearman_vs_published_core_max": 1.0,
+          "published_top_k_candidates_retained_in_every_scenario": [
+            "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24"
+          ],
+          "candidate_selection_frequency": [
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N45_00_E010_00_DEM_r6_c24",
+              "selected_scenarios": 10,
+              "selection_frequency_pct": 100.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N06_00_W074_00_DEM_r102_c18",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N26_00_E097_00_DEM_r60_c24",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E101_00_DEM_r24_c78",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N28_00_E100_00_DEM_r84_c96",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N29_00_E102_00_DEM_r84_c42",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E078_00_DEM_r18_c90",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N41_00_E078_00_DEM_r6_c72",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N50_00_W116_00_DEM_r12_c24",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S17_00_W067_00_DEM_r114_c12",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N21_00_E104_00_DEM_r78_c24",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N28_00_E091_00_DEM_r108_c60",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N32_00_E077_00_DEM_r96_c0",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N46_00_E010_00_DEM_r12_c36",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S47_00_W074_00_DEM_r114_c48",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N19_00_W098_00_DEM_r114_c78",
+              "selected_scenarios": 6,
+              "selection_frequency_pct": 60.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E103_00_DEM_r0_c24",
+              "selected_scenarios": 6,
+              "selection_frequency_pct": 60.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N25_00_E095_00_DEM_r30_c24",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S79_00_E162_00_DEM_r6_c12",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E098_00_DEM_r114_c24",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N28_00_E098_00_DEM_r108_c72",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N35_00_E071_00_DEM_r96_c18",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N42_00_E074_00_DEM_r54_c78",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N64_00_W130_00_DEM_r108_c42",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N68_00_E018_00_DEM_r12_c42",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S06_00_E141_00_DEM_r30_c84",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S11_00_W077_00_DEM_r48_c0",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S68_00_W066_00_DEM_r66_c18",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S06_00_E142_00_DEM_r48_c30",
+              "selected_scenarios": 3,
+              "selection_frequency_pct": 30.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S44_00_E170_00_DEM_r60_c30",
+              "selected_scenarios": 3,
+              "selection_frequency_pct": 30.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N10_00_W074_00_DEM_r0_c54",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N27_00_E091_00_DEM_r84_c102",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N31_00_E101_00_DEM_r12_c78",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N39_00_E074_00_DEM_r60_c42",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S44_00_W073_00_DEM_r66_c66",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N04_00_W077_00_DEM_r24_c54",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N18_00_W072_00_DEM_r42_c48",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N19_00_E042_00_DEM_r78_c0",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N22_00_E120_00_DEM_r12_c90",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N28_00_E099_00_DEM_r42_c66",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N28_00_E103_00_DEM_r60_c78",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N29_00_E093_00_DEM_r36_c18",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N29_00_E099_00_DEM_r42_c42",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E057_00_DEM_r108_c42",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E081_00_DEM_r84_c42",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E093_00_DEM_r102_c6",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E093_00_DEM_r90_c42",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N30_00_E103_00_DEM_r30_c24",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N31_00_W008_00_DEM_r78_c54",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N33_00_E076_00_DEM_r78_c96",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            }
+          ]
+        },
+        "limitations": [
+          "This is a feature-weight sensitivity diagnostic, not an independent-source validation or accuracy estimate.",
+          "The score is recomputed only for the retained candidate shortlist; the global land inventory is not rescanned under each perturbation.",
+          "All features still originate from the same Copernicus GLO-90 DSM and share its resolution, surface-object and coverage limitations.",
+          "A stable ranking does not establish geological process equivalence, field truth, material similarity, resource access or rover suitability."
+        ]
+      },
       "top_25_secondary_rank_range": [
         22,
         1189
@@ -1371,6 +2038,671 @@
           "Rank stability does not establish analog validity, field truth, calibrated accuracy or mission suitability."
         ]
       },
+      "core_feature_weight_sensitivity": {
+        "status": "computed_feature_weight_diagnostic_only",
+        "method": "Recompute the original IQR-normalized exponential terrain-distance score. For each core feature, separately apply 0.5x, 2x and exclusion perturbations; retain all other feature factors at 1.0. Compare top-K membership and rank correlation with the released equal-weight core ranking.",
+        "feature_keys": [
+          "median_slope_deg",
+          "p90_slope_deg",
+          "p90_local_relief_m"
+        ],
+        "candidate_pool_size": 1200,
+        "top_k": 25,
+        "scenario_count": 10,
+        "baseline_reproduction": {
+          "passed": true,
+          "max_absolute_score_difference": 0.0
+        },
+        "weight_scenarios": [
+          {
+            "scenario": "equal_weight_baseline",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 1.0,
+            "top_25_overlap_with_published_core": 25,
+            "top_25_overlap_pct_with_published_core": 100.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90",
+              "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N52_00_W073_00_DEM_r6_c54",
+              "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36",
+              "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30",
+              "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N67_00_E113_00_DEM_r48_c36",
+              "Copernicus_DSM_COG_30_S17_00_E029_00_DEM_r36_c72",
+              "Copernicus_DSM_COG_30_S01_00_W060_00_DEM_r42_c72",
+              "Copernicus_DSM_COG_30_N66_00_E163_00_DEM_r84_c36"
+            ]
+          },
+          {
+            "scenario": "downweight_median_slope_deg_0_5x",
+            "weight_factors": {
+              "median_slope_deg": 0.5,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.8278,
+            "top_25_overlap_with_published_core": 17,
+            "top_25_overlap_pct_with_published_core": 68.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90",
+              "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N46_00_W069_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_N67_00_E113_00_DEM_r48_c36",
+              "Copernicus_DSM_COG_30_N51_00_W005_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_S10_00_E035_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_N39_00_W007_00_DEM_r102_c12",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N71_00_W051_00_DEM_r78_c12",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_N22_00_E053_00_DEM_r114_c90",
+              "Copernicus_DSM_COG_30_N34_00_W114_00_DEM_r12_c60",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_S01_00_W060_00_DEM_r42_c72"
+            ]
+          },
+          {
+            "scenario": "upweight_median_slope_deg_2x",
+            "weight_factors": {
+              "median_slope_deg": 2.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.7917,
+            "top_25_overlap_with_published_core": 18,
+            "top_25_overlap_pct_with_published_core": 72.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_N52_00_W073_00_DEM_r6_c54",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_N66_00_E163_00_DEM_r84_c36",
+              "Copernicus_DSM_COG_30_S23_00_W052_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_S17_00_E029_00_DEM_r36_c72",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_N62_00_W159_00_DEM_r84_c0",
+              "Copernicus_DSM_COG_30_N50_00_E012_00_DEM_r18_c48",
+              "Copernicus_DSM_COG_30_N22_00_E018_00_DEM_r78_c90",
+              "Copernicus_DSM_COG_30_N47_00_W075_00_DEM_r30_c60",
+              "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36",
+              "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N44_00_W093_00_DEM_r66_c54",
+              "Copernicus_DSM_COG_30_S04_00_W047_00_DEM_r102_c48"
+            ]
+          },
+          {
+            "scenario": "exclude_median_slope_deg",
+            "weight_factors": {
+              "median_slope_deg": 0.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.5601,
+            "top_25_overlap_with_published_core": 5,
+            "top_25_overlap_pct_with_published_core": 20.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30",
+              "Copernicus_DSM_COG_30_N53_00_E047_00_DEM_r30_c12",
+              "Copernicus_DSM_COG_30_N46_00_W069_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_S10_00_E035_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90",
+              "Copernicus_DSM_COG_30_S17_00_W063_00_DEM_r30_c84",
+              "Copernicus_DSM_COG_30_S46_00_W072_00_DEM_r108_c24",
+              "Copernicus_DSM_COG_30_S35_00_E116_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_N46_00_E004_00_DEM_r72_c66",
+              "Copernicus_DSM_COG_30_S27_00_E015_00_DEM_r114_c90",
+              "Copernicus_DSM_COG_30_N51_00_W005_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_N54_00_W002_00_DEM_r72_c18",
+              "Copernicus_DSM_COG_30_N31_00_E093_00_DEM_r96_c12",
+              "Copernicus_DSM_COG_30_N48_00_W069_00_DEM_r54_c54",
+              "Copernicus_DSM_COG_30_N34_00_W114_00_DEM_r12_c60",
+              "Copernicus_DSM_COG_30_N39_00_E075_00_DEM_r30_c84",
+              "Copernicus_DSM_COG_30_S29_00_W052_00_DEM_r78_c96",
+              "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r96_c48",
+              "Copernicus_DSM_COG_30_N39_00_W007_00_DEM_r102_c12",
+              "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N09_00_W008_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_N46_00_W089_00_DEM_r36_c42"
+            ]
+          },
+          {
+            "scenario": "downweight_p90_slope_deg_0_5x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 0.5,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.8427,
+            "top_25_overlap_with_published_core": 17,
+            "top_25_overlap_pct_with_published_core": 68.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_S23_00_W052_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_N22_00_E018_00_DEM_r78_c90",
+              "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N52_00_W073_00_DEM_r6_c54",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_N50_00_E012_00_DEM_r18_c48",
+              "Copernicus_DSM_COG_30_N31_00_W009_00_DEM_r66_c66",
+              "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "Copernicus_DSM_COG_30_S15_00_W040_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N10_00_E013_00_DEM_r78_c60",
+              "Copernicus_DSM_COG_30_N47_00_W075_00_DEM_r30_c60",
+              "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36",
+              "Copernicus_DSM_COG_30_S09_00_W042_00_DEM_r114_c36"
+            ]
+          },
+          {
+            "scenario": "upweight_p90_slope_deg_2x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 2.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.7851,
+            "top_25_overlap_with_published_core": 19,
+            "top_25_overlap_pct_with_published_core": 76.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_S17_00_E029_00_DEM_r36_c72",
+              "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30",
+              "Copernicus_DSM_COG_30_S01_00_W060_00_DEM_r42_c72",
+              "Copernicus_DSM_COG_30_N46_00_W069_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "Copernicus_DSM_COG_30_N08_00_W062_00_DEM_r90_c42",
+              "Copernicus_DSM_COG_30_N67_00_E113_00_DEM_r48_c36",
+              "Copernicus_DSM_COG_30_S04_00_W047_00_DEM_r102_c48",
+              "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_N51_00_W005_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_S10_00_E035_00_DEM_r12_c66"
+            ]
+          },
+          {
+            "scenario": "exclude_p90_slope_deg",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 0.0,
+              "p90_local_relief_m": 1.0
+            },
+            "spearman_vs_published_core": 0.5774,
+            "top_25_overlap_with_published_core": 3,
+            "top_25_overlap_pct_with_published_core": 12.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N31_00_W009_00_DEM_r66_c66",
+              "Copernicus_DSM_COG_30_N29_00_E036_00_DEM_r60_c90",
+              "Copernicus_DSM_COG_30_N62_00_W145_00_DEM_r0_c24",
+              "Copernicus_DSM_COG_30_S09_00_W042_00_DEM_r114_c36",
+              "Copernicus_DSM_COG_30_N22_00_E018_00_DEM_r78_c90",
+              "Copernicus_DSM_COG_30_S23_00_W052_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N06_00_E042_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_S19_00_E026_00_DEM_r6_c48",
+              "Copernicus_DSM_COG_30_N66_00_E029_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_S15_00_W040_00_DEM_r36_c90",
+              "Copernicus_DSM_COG_30_N41_00_W081_00_DEM_r108_c54",
+              "Copernicus_DSM_COG_30_S20_00_E046_00_DEM_r18_c54",
+              "Copernicus_DSM_COG_30_N61_00_E135_00_DEM_r24_c42",
+              "Copernicus_DSM_COG_30_N62_00_W112_00_DEM_r72_c42",
+              "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "Copernicus_DSM_COG_30_S21_00_E014_00_DEM_r42_c84",
+              "Copernicus_DSM_COG_30_S11_00_W063_00_DEM_r24_c108",
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_N06_00_E041_00_DEM_r72_c0",
+              "Copernicus_DSM_COG_30_N41_00_E115_00_DEM_r6_c30",
+              "Copernicus_DSM_COG_30_N57_00_E100_00_DEM_r60_c60",
+              "Copernicus_DSM_COG_30_N50_00_E012_00_DEM_r18_c48",
+              "Copernicus_DSM_COG_30_N35_00_E086_00_DEM_r48_c60",
+              "Copernicus_DSM_COG_30_N10_00_E013_00_DEM_r78_c60"
+            ]
+          },
+          {
+            "scenario": "downweight_p90_local_relief_m_0_5x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 0.5
+            },
+            "spearman_vs_published_core": 0.8001,
+            "top_25_overlap_with_published_core": 20,
+            "top_25_overlap_pct_with_published_core": 80.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_S17_00_E029_00_DEM_r36_c72",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N66_00_E163_00_DEM_r84_c36",
+              "Copernicus_DSM_COG_30_S04_00_W047_00_DEM_r102_c48",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_N44_00_W093_00_DEM_r66_c54",
+              "Copernicus_DSM_COG_30_N08_00_W062_00_DEM_r90_c42",
+              "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N52_00_W073_00_DEM_r6_c54",
+              "Copernicus_DSM_COG_30_N59_00_E121_00_DEM_r30_c54",
+              "Copernicus_DSM_COG_30_S01_00_W060_00_DEM_r42_c72",
+              "Copernicus_DSM_COG_30_N42_00_W114_00_DEM_r90_c6",
+              "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36",
+              "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90"
+            ]
+          },
+          {
+            "scenario": "upweight_p90_local_relief_m_2x",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 2.0
+            },
+            "spearman_vs_published_core": 0.7787,
+            "top_25_overlap_with_published_core": 19,
+            "top_25_overlap_pct_with_published_core": 76.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90",
+              "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30",
+              "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30",
+              "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30",
+              "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "Copernicus_DSM_COG_30_N71_00_W051_00_DEM_r78_c12",
+              "Copernicus_DSM_COG_30_S23_00_W052_00_DEM_r96_c66",
+              "Copernicus_DSM_COG_30_N46_00_W069_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_N51_00_W005_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_N67_00_E113_00_DEM_r48_c36",
+              "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "Copernicus_DSM_COG_30_S10_00_E035_00_DEM_r12_c66",
+              "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84",
+              "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36"
+            ]
+          },
+          {
+            "scenario": "exclude_p90_local_relief_m",
+            "weight_factors": {
+              "median_slope_deg": 1.0,
+              "p90_slope_deg": 1.0,
+              "p90_local_relief_m": 0.0
+            },
+            "spearman_vs_published_core": 0.4683,
+            "top_25_overlap_with_published_core": 4,
+            "top_25_overlap_pct_with_published_core": 16.0,
+            "top_candidates": [
+              "Copernicus_DSM_COG_30_N61_00_W152_00_DEM_r90_c48",
+              "Copernicus_DSM_COG_30_N65_00_W126_00_DEM_r0_c12",
+              "Copernicus_DSM_COG_30_N23_00_E113_00_DEM_r6_c24",
+              "Copernicus_DSM_COG_30_S20_00_E048_00_DEM_r72_c18",
+              "Copernicus_DSM_COG_30_N59_00_E098_00_DEM_r66_c6",
+              "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "Copernicus_DSM_COG_30_N25_00_W105_00_DEM_r18_c42",
+              "Copernicus_DSM_COG_30_S23_00_W049_00_DEM_r54_c42",
+              "Copernicus_DSM_COG_30_S17_00_E029_00_DEM_r36_c72",
+              "Copernicus_DSM_COG_30_N24_00_E084_00_DEM_r48_c66",
+              "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "Copernicus_DSM_COG_30_N76_00_E107_00_DEM_r84_c6",
+              "Copernicus_DSM_COG_30_S06_00_E021_00_DEM_r36_c84",
+              "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+              "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "Copernicus_DSM_COG_30_N48_00_E104_00_DEM_r84_c6",
+              "Copernicus_DSM_COG_30_S42_00_W073_00_DEM_r30_c18",
+              "Copernicus_DSM_COG_30_S69_00_E078_00_DEM_r72_c30",
+              "Copernicus_DSM_COG_30_N71_00_E107_00_DEM_r18_c12",
+              "Copernicus_DSM_COG_30_S09_00_E113_00_DEM_r0_c30",
+              "Copernicus_DSM_COG_30_N52_00_W008_00_DEM_r66_c36",
+              "Copernicus_DSM_COG_30_S70_00_E067_00_DEM_r96_c18",
+              "Copernicus_DSM_COG_30_N35_00_W094_00_DEM_r48_c0",
+              "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "Copernicus_DSM_COG_30_S45_00_E170_00_DEM_r108_c66"
+            ]
+          }
+        ],
+        "summary": {
+          "top_k_overlap_min": 3,
+          "top_k_overlap_median": 17.5,
+          "top_k_overlap_max": 25,
+          "spearman_vs_published_core_min": 0.4683,
+          "spearman_vs_published_core_median": 0.7884,
+          "spearman_vs_published_core_max": 1.0,
+          "published_top_k_candidates_retained_in_every_scenario": [],
+          "candidate_selection_frequency": [
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N63_00_E091_00_DEM_r0_c6",
+              "selected_scenarios": 9,
+              "selection_frequency_pct": 90.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N26_00_E006_00_DEM_r90_c84",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S28_00_E030_00_DEM_r102_c78",
+              "selected_scenarios": 8,
+              "selection_frequency_pct": 80.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N06_00_E014_00_DEM_r90_c66",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N37_00_E041_00_DEM_r12_c12",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N48_00_W086_00_DEM_r114_c72",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N54_00_W118_00_DEM_r36_c30",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N63_00_W043_00_DEM_r54_c12",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S17_00_W044_00_DEM_r66_c84",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S19_00_W050_00_DEM_r18_c42",
+              "selected_scenarios": 7,
+              "selection_frequency_pct": 70.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N46_00_E105_00_DEM_r0_c18",
+              "selected_scenarios": 6,
+              "selection_frequency_pct": 60.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S10_00_E017_00_DEM_r90_c90",
+              "selected_scenarios": 6,
+              "selection_frequency_pct": 60.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S29_00_W051_00_DEM_r6_c60",
+              "selected_scenarios": 6,
+              "selection_frequency_pct": 60.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N33_00_E057_00_DEM_r18_c30",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N57_00_E104_00_DEM_r96_c30",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N64_00_E091_00_DEM_r18_c36",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S17_00_E029_00_DEM_r36_c72",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S82_00_E156_00_DEM_r60_c30",
+              "selected_scenarios": 5,
+              "selection_frequency_pct": 50.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N46_00_W069_00_DEM_r0_c30",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N51_00_W005_00_DEM_r12_c66",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N52_00_W073_00_DEM_r6_c54",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N67_00_E113_00_DEM_r48_c36",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S01_00_W060_00_DEM_r42_c72",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S10_00_E035_00_DEM_r12_c66",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S15_00_E033_00_DEM_r66_c84",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S23_00_W052_00_DEM_r96_c66",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S27_00_E016_00_DEM_r48_c0",
+              "selected_scenarios": 4,
+              "selection_frequency_pct": 40.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N22_00_E018_00_DEM_r78_c90",
+              "selected_scenarios": 3,
+              "selection_frequency_pct": 30.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N50_00_E012_00_DEM_r18_c48",
+              "selected_scenarios": 3,
+              "selection_frequency_pct": 30.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N66_00_E163_00_DEM_r84_c36",
+              "selected_scenarios": 3,
+              "selection_frequency_pct": 30.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S04_00_W047_00_DEM_r102_c48",
+              "selected_scenarios": 3,
+              "selection_frequency_pct": 30.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N08_00_W062_00_DEM_r90_c42",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N10_00_E013_00_DEM_r78_c60",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N31_00_W009_00_DEM_r66_c66",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N34_00_W114_00_DEM_r12_c60",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N39_00_W007_00_DEM_r102_c12",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N44_00_W093_00_DEM_r66_c54",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N47_00_W075_00_DEM_r30_c60",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N71_00_W051_00_DEM_r78_c12",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S09_00_W042_00_DEM_r114_c36",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_S15_00_W040_00_DEM_r36_c90",
+              "selected_scenarios": 2,
+              "selection_frequency_pct": 20.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N06_00_E041_00_DEM_r72_c0",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N06_00_E042_00_DEM_r90_c48",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N08_00_E041_00_DEM_r30_c30",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N09_00_W008_00_DEM_r36_c90",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N22_00_E053_00_DEM_r114_c90",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N23_00_E113_00_DEM_r6_c24",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            },
+            {
+              "candidate_id": "Copernicus_DSM_COG_30_N24_00_E084_00_DEM_r48_c66",
+              "selected_scenarios": 1,
+              "selection_frequency_pct": 10.0
+            }
+          ]
+        },
+        "limitations": [
+          "This is a feature-weight sensitivity diagnostic, not an independent-source validation or accuracy estimate.",
+          "The score is recomputed only for the retained candidate shortlist; the global land inventory is not rescanned under each perturbation.",
+          "All features still originate from the same Copernicus GLO-90 DSM and share its resolution, surface-object and coverage limitations.",
+          "A stable ranking does not establish geological process equivalence, field truth, material similarity, resource access or rover suitability."
+        ]
+      },
       "top_25_secondary_rank_range": [
         21,
         1138
@@ -1385,9 +2717,321 @@
     }
   },
   "interpretation": "Global terrain screening is complete only for the enumerated Copernicus GLO-90 land-tile inventory. The stored list is a bounded shortlist, not all evaluated windows. Primary rank uses the core terrain family only; the alternative family is diagnostic. Neither score is a probability, calibrated accuracy or analog verdict.",
+  "documented_analog_reference_registry": {
+    "status": "reference_context_registry_prepared",
+    "case_count": 13,
+    "target_counts": {
+      "moon": 3,
+      "mars": 10
+    },
+    "awaiting_independent_review": 13,
+    "awaiting_verified_geospatial_footprint": 13,
+    "independently_adjudicated_reference_cases": 0,
+    "negative_control_count": 0,
+    "external_spatial_reference_dataset_count": 2,
+    "auc_eligible_labels": 0,
+    "interpretation": "These are externally documented planetary-analog research contexts for reviewer benchmark design. They are not ANALOG-X field observations, candidate labels, classifier ground truth or an AUC dataset. A separate task-specific reviewer decision and verified spatial footprint are required before evaluation."
+  },
+  "usgs_analog_point_proximity": {
+    "status": "nearest_candidate_centres_computed",
+    "method": "For each USGS point, compute great-circle distance to the nearest candidate centre among the retained global shortlist for each target. When the source Lat/Lon attributes are present, compute a second nearest-centre result from those coordinates as well.",
+    "moon": {
+      "shortlisted_candidate_count": 1200,
+      "reference_point_count": 4,
+      "points": [
+        {
+          "source_object_id": 191,
+          "site_name": "Pisgah Lava Flow",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": " ",
+          "geometry_lon_lat": [
+            -116.37375,
+            34.74118
+          ],
+          "source_attribute_lat_lon": [
+            34.7412,
+            -116.374
+          ],
+          "geometry_attribute_offset_km": 0.023,
+          "coordinate_review_required": false,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N36_00_W119_00_DEM_r84_c90",
+            "candidate_global_sample_rank": 9,
+            "candidate_latitude": 36.28677,
+            "candidate_longitude": -118.04944,
+            "candidate_core_terrain_index": 93.8082,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 229.2056
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N36_00_W119_00_DEM_r84_c90",
+            "candidate_global_sample_rank": 9,
+            "candidate_latitude": 36.28677,
+            "candidate_longitude": -118.04944,
+            "candidate_core_terrain_index": 93.8082,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 229.1889
+          }
+        },
+        {
+          "source_object_id": 192,
+          "site_name": "Holuhraun Lava Flow",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": " ",
+          "geometry_lon_lat": [
+            -16.52165,
+            64.9282
+          ],
+          "source_attribute_lat_lon": [
+            64.9282,
+            -16.5217
+          ],
+          "geometry_attribute_offset_km": 0.0024,
+          "coordinate_review_required": false,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
+            "candidate_global_sample_rank": 27,
+            "candidate_latitude": 69.63042,
+            "candidate_longitude": -24.24848,
+            "candidate_core_terrain_index": 90.6397,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 618.2644
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
+            "candidate_global_sample_rank": 27,
+            "candidate_latitude": 69.63042,
+            "candidate_longitude": -24.24848,
+            "candidate_core_terrain_index": 90.6397,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 618.2633
+          }
+        },
+        {
+          "source_object_id": 209,
+          "site_name": "Oskjuvatn",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": " ",
+          "geometry_lon_lat": [
+            -16.71,
+            65.01
+          ],
+          "source_attribute_lat_lon": [
+            65.01,
+            -16.71
+          ],
+          "geometry_attribute_offset_km": 0.0,
+          "coordinate_review_required": false,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
+            "candidate_global_sample_rank": 27,
+            "candidate_latitude": 69.63042,
+            "candidate_longitude": -24.24848,
+            "candidate_core_terrain_index": 90.6397,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 606.0241
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
+            "candidate_global_sample_rank": 27,
+            "candidate_latitude": 69.63042,
+            "candidate_longitude": -24.24848,
+            "candidate_core_terrain_index": 90.6397,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 606.0241
+          }
+        },
+        {
+          "source_object_id": 214,
+          "site_name": "Baugur",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": null,
+          "geometry_lon_lat": [
+            -16.851113315668766,
+            64.89102290712178
+          ],
+          "source_attribute_lat_lon": [
+            64.85942,
+            -16.85907
+          ],
+          "geometry_attribute_offset_km": 3.5341,
+          "coordinate_review_required": true,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
+            "candidate_global_sample_rank": 27,
+            "candidate_latitude": 69.63042,
+            "candidate_longitude": -24.24848,
+            "candidate_core_terrain_index": 90.6397,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 614.5373
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N69_00_W025_00_DEM_r42_c30",
+            "candidate_global_sample_rank": 27,
+            "candidate_latitude": 69.63042,
+            "candidate_longitude": -24.24848,
+            "candidate_core_terrain_index": 90.6397,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 617.4759
+          }
+        }
+      ]
+    },
+    "mars": {
+      "shortlisted_candidate_count": 1200,
+      "reference_point_count": 4,
+      "points": [
+        {
+          "source_object_id": 191,
+          "site_name": "Pisgah Lava Flow",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": " ",
+          "geometry_lon_lat": [
+            -116.37375,
+            34.74118
+          ],
+          "source_attribute_lat_lon": [
+            34.7412,
+            -116.374
+          ],
+          "geometry_attribute_offset_km": 0.023,
+          "coordinate_review_required": false,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+            "candidate_global_sample_rank": 9,
+            "candidate_latitude": 35.53584,
+            "candidate_longitude": -115.85275,
+            "candidate_core_terrain_index": 99.7641,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 100.2607
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+            "candidate_global_sample_rank": 9,
+            "candidate_latitude": 35.53584,
+            "candidate_longitude": -115.85275,
+            "candidate_core_terrain_index": 99.7641,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 100.2695
+          }
+        },
+        {
+          "source_object_id": 192,
+          "site_name": "Holuhraun Lava Flow",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": " ",
+          "geometry_lon_lat": [
+            -16.52165,
+            64.9282
+          ],
+          "source_attribute_lat_lon": [
+            64.9282,
+            -16.5217
+          ],
+          "geometry_attribute_offset_km": 0.0024,
+          "coordinate_review_required": false,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+            "candidate_global_sample_rank": 2,
+            "candidate_latitude": 65.64032,
+            "candidate_longitude": -17.16881,
+            "candidate_core_terrain_index": 99.7468,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 84.7069
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+            "candidate_global_sample_rank": 2,
+            "candidate_latitude": 65.64032,
+            "candidate_longitude": -17.16881,
+            "candidate_core_terrain_index": 99.7468,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 84.706
+          }
+        },
+        {
+          "source_object_id": 209,
+          "site_name": "Oskjuvatn",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": " ",
+          "geometry_lon_lat": [
+            -16.71,
+            65.01
+          ],
+          "source_attribute_lat_lon": [
+            65.01,
+            -16.71
+          ],
+          "geometry_attribute_offset_km": 0.0,
+          "coordinate_review_required": false,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+            "candidate_global_sample_rank": 2,
+            "candidate_latitude": 65.64032,
+            "candidate_longitude": -17.16881,
+            "candidate_core_terrain_index": 99.7468,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 73.2525
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+            "candidate_global_sample_rank": 2,
+            "candidate_latitude": 65.64032,
+            "candidate_longitude": -17.16881,
+            "candidate_core_terrain_index": 99.7468,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 73.2525
+          }
+        },
+        {
+          "source_object_id": 214,
+          "site_name": "Baugur",
+          "analog_type": "Volcanic",
+          "analog_body_source_field": null,
+          "geometry_lon_lat": [
+            -16.851113315668766,
+            64.89102290712178
+          ],
+          "source_attribute_lat_lon": [
+            64.85942,
+            -16.85907
+          ],
+          "geometry_attribute_offset_km": 3.5341,
+          "coordinate_review_required": true,
+          "nearest_shortlisted_candidate_from_feature_geometry": {
+            "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+            "candidate_global_sample_rank": 2,
+            "candidate_latitude": 65.64032,
+            "candidate_longitude": -17.16881,
+            "candidate_core_terrain_index": 99.7468,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 84.6188
+          },
+          "nearest_shortlisted_candidate_from_source_attributes": {
+            "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+            "candidate_global_sample_rank": 2,
+            "candidate_latitude": 65.64032,
+            "candidate_longitude": -17.16881,
+            "candidate_core_terrain_index": 99.7468,
+            "window_footprint_km": 5.55,
+            "centre_distance_km": 88.0211
+          }
+        }
+      ]
+    },
+    "limitations": [
+      "Nearest-centre distance is not a polygon intersection, point-in-window test, analog verdict or benchmark label.",
+      "The comparison is limited to the retained 1,200-row candidate shortlist per target, not all 5,852,396 globally evaluated windows.",
+      "The USGS layer contains four points, not field-study polygons or instrument/traverse footprints.",
+      "The source AnalogBody field is blank in the downloaded records; no target body is inferred.",
+      "A coordinate discrepancy greater than 0.1 km is flagged and both coordinate representations are retained.",
+      "All four USGS records are classified as Volcanic by the source layer; process similarity alone does not establish task transferability."
+    ],
+    "auc_eligible_labels": 0
+  },
   "independent_analog_label_validation": {
     "schema_version": "1.0.0",
-    "generated_at_utc": "2026-11-29T19:08:49+00:00",
+    "generated_at_utc": "2026-12-02T12:55:05+00:00",
     "status": "awaiting_spatially_blocked_labels",
     "method": {
       "score": "core_terrain_index",
@@ -1567,10 +3211,10 @@
   },
   "reproducibility": {
     "manifest_state": "present",
-    "manifest_sha256": "82ae39bfc834da5437ba1b60200d37de7d37e8a0b03891cf279c52b5294aefc7",
-    "hashed_repository_file_count": 338,
-    "source_registry_records": 36,
-    "manifest_generated_at_utc": "2026-12-01T09:24:44+00:00",
+    "manifest_sha256": "3cf4520df72a590330eac91a20acf67e1d27b93ad3e40fbd0625f1705b3d334d",
+    "hashed_repository_file_count": 405,
+    "source_registry_records": 41,
+    "manifest_generated_at_utc": "2026-12-02T12:55:05+00:00",
     "quantitative_report_excluded_from_manifest": true,
     "manifest_reference_semantics": "manifest_sha256 and hashed_repository_file_count refer to the manifest loaded when this report was generated; the report itself is excluded from the manifest to avoid a circular dependency.",
     "limitations": [
@@ -1581,14 +3225,14 @@
     ]
   },
   "evidence_registry": {
-    "source_records": 36,
+    "source_records": 41,
     "state_counts": {
       "browse_only": 2,
-      "metadata_only": 4,
+      "metadata_only": 6,
       "partially_processed": 4,
       "planned": 1,
-      "processed": 13,
-      "reference_only": 12
+      "processed": 14,
+      "reference_only": 14
     },
     "rule": "browse_only, metadata_only and reference_only records are not represented as fully processed quantitative science inputs."
   },

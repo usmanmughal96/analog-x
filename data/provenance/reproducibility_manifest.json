@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-01T09:24:44+00:00",
-  "repository_commit_before_manifest_commit": "a93296388cdeebdd01bc6e6e3a44213f5b7a77be",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-02T12:55:05+00:00",
+  "repository_commit_before_manifest_commit": "2ea30661986697b41a970ebc85746307cc40200b",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 338,
-  "source_registry_sha256": "1a1ca6df711e30aef44e6c5e330e08d938d87b63dd58d6558beb6905e596257b",
+  "file_count": 405,
+  "source_registry_sha256": "7d37477aa66391b14fb2c386d2580db0751b53dde79904945bd6c7c846189fb1",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -178,7 +178,11 @@
         "data/terrain/terrain_comparison.json"
       ],
       "limitations": [
-        "Selected window has 50.53% observed-cell coverage; terrain summary is provisional.",
+        "Selected Nili Patera window has 50.53% observed-cell coverage; the current analysis only pairs positive-count cells.",
+        "The 64 ppd cell values are median shot topography, not area-mean terrain elevations; CTX comparison area-averages the DTM into these coarse bins.",
+        "The PDS label declares IAU2000/GMM3 areoid; the CTX COGs report IAU_2015:49910 CRS and GEOID=mola. Exact horizontal/vertical reference equivalence still requires confirmation.",
+        "MEGDR observation epoch spans 1997\u20132001; selected CTX DTMs are dated 2023-04-18, so possible time-dependent surface change must be considered.",
+        "MOLA is the control source for the selected CTX products and is not an independent validation set for those products.",
         "Not rover safety or site selection."
       ]
     },
@@ -497,7 +501,8 @@
         "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
         "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
         "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd",
-        "data/suparco/api_ingest_report.json"
+        "data/suparco/api_ingest_report.json",
+        "data/suparco/emis_quality_audit.json"
       ],
       "limitations": [
         "Full WFS collection retrieved: 2,363 features, 17 location labels, 139 calendar months and zero duplicate location-month pairs.",
@@ -507,7 +512,10 @@
         "Public reuse licence has not been verified; preserve source attribution and check terms before redistribution.",
         "SUPARCO's Environment page documents a mobile laboratory capable of measuring CO2, CO, SOx, NOx, ground-level O3, black carbon, mercury and particulate matter; this is institutional capability evidence, not proof that individual EMIS WFS rows came from that lab.",
         "The 27 November 2026 Space4Climate smog bulletin acknowledges hourly reference-grade Punjab EPA PM2.5 data used to calibrate/validate a modelled ground-level PM2.5 product. Its public bulletin does not expose the underlying hourly EPA station rows.",
-        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified."
+        "Until a specific EMIS row can be linked to a station/instrument, measurement timestamp, method, calibration and QA, retain its measurement origin as unverified.",
+        "The reproducible EMIS quality report audits all 2,363 CSV rows and the published WFS XSD: 17 fixed-coordinate labels, 139 monthly observations per series, zero duplicate location-month records, and no declared units/station/instrument/calibration/QA/uncertainty fields.",
+        "The national 'Pakistan' aggregate uses a separate day-of-month convention from the 16 named city series; timestamp strings should be interpreted by year-month for monthly comparisons.",
+        "Nearest portal coordinates are approximately 352 km from Hamun-i-Mashkel, 386 km from Chagai playas, 421 km from Koh-i-Sultan and 86 km from Hispar. These are regional context distances, not site matches or station geolocations."
       ]
     },
     {
@@ -684,13 +692,112 @@
         "The page describes optical/radar glacier-extent mapping, mass-balance assessment, satellite feature-tracking surface velocity, supraglacial lake/GLOF risk mapping, snow/melt and debris-cover analysis.",
         "Capability descriptions are not raw observations; no glacier-specific mass-balance series, velocity vectors, GPR traces, ice-core values or field GNSS tracks were downloaded from the thematic page."
       ]
+    },
+    {
+      "id": "usgs_terrestrial_analog_sites_reference",
+      "state": "reference_only",
+      "provider": "U.S. Geological Survey, Astrogeology Science Center",
+      "name": "USGS Known Terrestrial Analog Sites for Planetary Science \u2014 four-point snapshot",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee",
+      "doi_or_identifier": "DOI 10.5066/P9J72921; ArcGIS FeatureServer layer 0",
+      "artifacts": [
+        "data/validation/usgs_terrestrial_analog_sites.geojson",
+        "data/validation/usgs_terrestrial_analog_sites_metadata.json",
+        "data/validation/known_analog_reference_cases.json"
+      ],
+      "limitations": [
+        "All four source AnalogBody values are blank; no Moon/Mars target assignment is inferred.",
+        "Only four points are exposed by the linked live FeatureServer; this is not a comprehensive global analog inventory.",
+        "Points do not delineate field-study polygons, experimental stations, traverses or operational envelopes.",
+        "Baugur geometry and source Lat/Lon attributes differ by 3.5341 km; both are retained and the point is excluded from spatial matching pending source review.",
+        "Nearest-centre diagnostics to the retained 1,200-window shortlists are context only; they do not create positive/negative labels, AUC-eligible observations or validation claims.",
+        "No ANALOG-X physical field observations or independent reviewer decisions are supplied by this source."
+      ]
+    },
+    {
+      "id": "usgs_astrogeology_controlled_ctx_dtm_nili_patera",
+      "state": "processed",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "name": "USGS Astrogeology controlled CTX DTM collection \u2014 Nili Patera AOI",
+      "url": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+      "doi_or_identifier": "USGS STAC collection mro_ctx_controlled_usgs_dtms",
+      "artifacts": [
+        "data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
+        "docs/MARS_CTX_DTM_QUALITY_REVIEW.md"
+      ],
+      "limitations": [
+        "Two selected products have provider-published CTX-MOLA mean differences of +122.521 m and +124.617 m; medians +123.427 m and +125.253 m. Both require vertical-quality review before absolute-height use.",
+        "ANALOG-X's 50 m threshold is an internal triage flag, not an official USGS acceptance rule; no product acceptance is inferred.",
+        "Both CTX DTM products are MOLA-controlled. The 255-cell pairwise product comparison is not independent validation.",
+        "Only 255 and 431 cells respectively overlap valid CTX and observed MOLA cells; these support fractions are limited.",
+        "MOLA shot CSV rows are processing control inputs and are not treated as withheld validation points.",
+        "The intersection-error raster remains in source units and is not converted into a calibrated vertical accuracy interval.",
+        "No independent vertical control, calibrated uncertainty, rover mobility, route safety or analog-transferability claim is established.",
+        "Full discovery and processing JSON reports are retained as bounded GitHub Actions artifacts rather than committed repository files; the committed dashboard summary is the reproducible display projection.",
+        "Full DTM rasters are not committed; bounded remote COG reads are used.",
+        "MOLA MEGDR values are medians within 0.015625\u00b0 cells, whereas the CTX DTM is area-averaged to MOLA grid support; these are not identical spatial summaries.",
+        "The PDS MOLA label declares IAU2000/GMM3 and a 1997\u20132001 observation epoch; CTX COGs report IAU_2015:49910 and GEOID=mola and are dated 2023-04-18. Reference equivalence and temporal effects remain open."
+      ]
+    },
+    {
+      "id": "nasa_planetary_analog_explorer_contexts",
+      "state": "reference_only",
+      "provider": "NASA Science / NASA Astrobiology",
+      "name": "NASA Planetary Analog Explorer \u2014 published Earth research/training contexts",
+      "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+      "doi_or_identifier": "NASA Planetary Analog Explorer interactive gallery",
+      "artifacts": [
+        "data/validation/known_analog_reference_cases.json",
+        "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
+      ],
+      "limitations": [
+        "The gallery describes analog research and training contexts but does not supply exact spatial footprints or station coordinates for the cases registered here.",
+        "Gallery pairings are task-specific context, not independent validation of ANALOG-X rankings.",
+        "All 13 ANALOG-X reference records retain null benchmark labels and are excluded from AUC/accuracy evaluation pending independent adjudication.",
+        "No physical field observations or site-specific geological assays are imported from this gallery."
+      ]
+    },
+    {
+      "id": "sciencebase_terrestrial_analog_metadata_discovery",
+      "state": "metadata_only",
+      "provider": "U.S. Geological Survey / Astrogeology Science Center",
+      "name": "USGS ScienceBase / Terrestrial Analogs Data Portal bounded metadata discovery",
+      "url": "https://tadp.astrogeology.usgs.gov/",
+      "doi_or_identifier": "ScienceBase Catalog REST API; query endpoint /catalog/items",
+      "artifacts": [
+        "data/validation/sciencebase_terrestrial_analog_discovery.json"
+      ],
+      "limitations": [
+        "Initial repository record is a pending placeholder until the bounded query workflow completes on main.",
+        "Search is limited to the named query terms and at most two result pages per term; it is not a complete TADP catalog crawl.",
+        "A textual match does not establish that a dataset covers an exact field-study site or experiment footprint.",
+        "No source data files are downloaded by this workflow; licences, CRS, methods, spatial support and provenance require item-level review.",
+        "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
+      ]
+    },
+    {
+      "id": "usgs_paad_planetary_aeolian_analog_database",
+      "state": "metadata_only",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "name": "PAAD: The Planetary Aeolian Analog Database",
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
+      "artifacts": [
+        "data/validation/paad_reference_inventory.json"
+      ],
+      "limitations": [
+        "USGS landing-page metadata describes 45 dune-field analog sites, but ANALOG-X has not yet retrieved or parsed the released dataset file.",
+        "The actual per-site geometry, site names, coordinate reference, attribute completeness, source citations and asset checksum remain unverified.",
+        "PAAD is specifically an aeolian/dune-field analog inventory; it is not a general Moon/Mars analog classifier or a field dataset for Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar by default.",
+        "No candidate-window matches, benchmark labels, physical observations, AUC or independent validation are inferred from the release description."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 31394,
-      "sha256": "36bdd2fa4529903752c40bc561f67853013ad7112d5896cadc2804f2880214e0",
+      "size_bytes": 37322,
+      "sha256": "569663601ab58604ce345be864b37d70afd446aae919a16667666d5a2a0e3429",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -701,8 +808,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 43603,
-      "sha256": "62cdbddee7a009c53933339ae0331b08bc0adb94c1d3f04ccd4f0f1a61562c17",
+      "size_bytes": 46633,
+      "sha256": "a6b0f479fbbb0acac9dc20482b286497faf7d55b6f0924db415b35adc1c258da",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -772,6 +879,12 @@
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
+      "path": "data/global_discovery/environmental_screen.json",
+      "size_bytes": 107517,
+      "sha256": "07f9059e02dad4f39a51ae37238aab4d5f07d5657e0226d81d3d56f6cd9126e8",
+      "evidence_class_hint": "global_discovery_output"
+    },
+    {
       "path": "data/global_discovery/global_discovery.json",
       "size_bytes": 9697617,
       "sha256": "95fa263d961637fed55a242abdf77fdc8f0a511003200784a45177561feddbdd",
@@ -800,6 +913,24 @@
       "size_bytes": 48426,
       "sha256": "ee0488c5ce9ab2d264c1c049515b57b4170abaa0c9e4733f90049e9903b3b5e5",
       "evidence_class_hint": "global_discovery_output"
+    },
+    {
+      "path": "data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
+      "size_bytes": 20663,
+      "sha256": "672c64ae4dcea927ce005fe3dec9dacfe695d68964521b758e9885c6eb55a14b",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/mars/nili_patera_ctx_dtm_discovery.json",
+      "size_bytes": 375124,
+      "sha256": "43663c34c673365b7d0be241aae0c9438595f7dc5fbd2f03e2e23912ec8c4c1f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/mars/nili_patera_ctx_dtm_processed.json",
+      "size_bytes": 85883,
+      "sha256": "6bd19cc7abc1f7a1e0b23a84119b089ddd2ce2887711d1e42459735cb507bfd6",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/mars/nili_patera_hirise_local.json",
@@ -924,7 +1055,7 @@
     {
       "path": "data/nasa/epic_latest.json",
       "size_bytes": 1003,
-      "sha256": "41f09fc8bffc3a2cb5de09f3357963fe5183f7a8bfd98dcf30e98f4120cdd638",
+      "sha256": "60ad91ed6d693bf545f6b57483fc184b9907036f4a365300b7590e0bc4062478",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1151,8 +1282,8 @@
     },
     {
       "path": "data/pakistan/public_scene_catalog.json",
-      "size_bytes": 883260,
-      "sha256": "66aa7c385e328034927425ff5343f0ed6f9a76f2060943c3ad7879fe4e665c6a",
+      "size_bytes": 882569,
+      "sha256": "5b70ef2e895ac10c39160a9314322a9e3e7b6cfbe09e4cf7258e76c00e12302c",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1176,7 +1307,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "e65b0e7434a3ad8f06703c448818fc1309236b6bdf0e039246c14140e32543d7",
+      "sha256": "9fa6d88806060328226c2ff9f2cdf4d2d52b41f07895321e51260981e78372da",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1277,8 +1408,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 49918,
-      "sha256": "1a1ca6df711e30aef44e6c5e330e08d938d87b63dd58d6558beb6905e596257b",
+      "size_bytes": 62848,
+      "sha256": "7d37477aa66391b14fb2c386d2580db0751b53dde79904945bd6c7c846189fb1",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1534,9 +1665,15 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/suparco/emis_quality_audit.json",
+      "size_bytes": 22525,
+      "sha256": "e437decfd2c53920f88c76b1b1d2071e5f5b2484410e9cbd3921aa0db031b842",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 85828,
-      "sha256": "7c9408e358aa3adfe470d31a6e3352ff9c1a40e24fa24b8abedd2e5f5e314918",
+      "size_bytes": 59177,
+      "sha256": "48929480ed1c2a6fee6bd8703c3f109bd31d613109e75a650eebc2759de12896",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1638,7 +1775,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "2e3c6efed35a60b0ab5bf27324df8fbe81ea8897f06f3924a4a55ece8ae68992",
+      "sha256": "928e299f17e813e94b716905f8364337253c3629ae8557582c9aa53e83b27797",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1654,6 +1791,12 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/validation/known_analog_reference_cases.json",
+      "size_bytes": 22954,
+      "sha256": "ff92a9abd7631c1a5c032f6f81047eb2a7c547bb0b754772bccb3e94ff6cf752",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/nasadem_crosscheck.json",
       "size_bytes": 14743,
       "sha256": "cccb9836902b238a8018a4a5df0a16d9e3621096e3f914c9f75c78aed0d42a23",
@@ -1666,9 +1809,153 @@
       "evidence_class_hint": "metadata_only"
     },
     {
+      "path": "data/validation/paad_reference_inventory.json",
+      "size_bytes": 3107,
+      "sha256": "e3e3548a06e384c15e2d225a77cd24fcee5768d741bddb134ca47266d53460c4",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/ranking_robustness_report.json",
+      "size_bytes": 11378,
+      "sha256": "1523dbb22c5364c8c5779a1da627212e36e0f753b564e49be0ed7bf96c82f637",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/rover_mobility_assessment.json",
       "size_bytes": 2750,
       "sha256": "0091710bca335cd4731678163e182c0569fc7648e8c7960d3d0caca5a46d9615",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_colorado_plateau_aeolian_flux_2023/Flux_Data.csv",
+      "size_bytes": 34495,
+      "sha256": "f0f9f2482ddb45e3754ce2ee8c6ec1f9614939a6b8c3e760b6b15649e9bf9323",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_colorado_plateau_aeolian_flux_2023/Plots_Data.csv",
+      "size_bytes": 3824,
+      "sha256": "0fa9f1c74587cef19973c96043d952aa07ce3c7c905d0dcd933ad5d60ed7ce4b",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/0_Data_Dictionary_tusk_dust.csv",
+      "size_bytes": 14994,
+      "sha256": "c7312ed74fd532cd3e67b2da303a853214313ba6d10e2f93a7003ea9807ad74d",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/1_wetland_sample_info.csv",
+      "size_bytes": 1630,
+      "sha256": "eef50071da8f2b7e871697978dbe1d581eff72155002b34ae8ccb9c79c796cfd",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/2_alluvial_sample_info.csv",
+      "size_bytes": 1415,
+      "sha256": "f9b7829e8891d638d076c2704490fccb1fb3ef891259930b4fcec14d0a0a458b",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/3_dust_trap_info.csv",
+      "size_bytes": 453,
+      "sha256": "72822680bbdaa59e45a42eb9deb03debb2d46cc275e029453b2c0aa3f4884e70",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/4_particle_size_summary.csv",
+      "size_bytes": 5119,
+      "sha256": "eefff159f439b91e6de491c612879ad2f4d5b1bc86b7c3b1fc86cdcf48b04970",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/5_particle_size_detail.csv",
+      "size_bytes": 11770,
+      "sha256": "f2995de169194386e09c2a79a0779ea1f1084e6ce05fe82bcb93acdf8c46e240",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/6_mineralogy_wetland_samples.csv",
+      "size_bytes": 1390,
+      "sha256": "82c9a0523ea79d3383b679264df9e3c0f1e8042409b749237abd81bb2eb84584",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/7_mineralogy_alluvial_samples.csv",
+      "size_bytes": 1898,
+      "sha256": "ce01d4eadacccafc48b9b1824ca1a022665b43f5f0573b84fc78d0573657e39a",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/8_magnetic_susceptibilty.csv",
+      "size_bytes": 2791,
+      "sha256": "21bf679b5c13d96b4195ab198cc534aaaad992ffea2e04ed4827c28fc56813b7",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_las_vegas_paleowetland_aeolian_2021/9_geochemistry.csv",
+      "size_bytes": 26352,
+      "sha256": "6bb03f1fd8190fffa1f1147ce22062b356cd7631b31e6868c1b0a019264ac2a8",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv",
+      "size_bytes": 8348,
+      "sha256": "b58b83f28cb0f9d2868d04b992ec5b70e739639657bd9158905e53cf794950f7",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/Moisture_Transect_Data.csv",
+      "size_bytes": 8886,
+      "sha256": "ab8e1a13e6735021dbd5e239e0e51722c27744e4bcc8bb89b5441475dee8c250",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/Wind_Data.csv",
+      "size_bytes": 109597,
+      "sha256": "44ac96724591d7a1b3d11d0d949e1354f08073ac666f4b76c7314a4321caaa37",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_lees_ferry_dune_topographic_change_2024/DSM_ChangeSummary.csv",
+      "size_bytes": 2323,
+      "sha256": "ad388be5e684bd378c295fbff2cca43da38d655bb9389c61aa9251fb0e74ebc8",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_lees_ferry_dune_topographic_change_2024/TLS_ChangeSummary.csv",
+      "size_bytes": 10090,
+      "sha256": "91fe0fbe90c8b82963eda50123d064ec275dc173d7e80de8b8d0a7fc00203193",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+      "size_bytes": 33976,
+      "sha256": "5be67b4da584987d9ce5207f2ee3c90b5b3b5849469461847111eaab5aafcecd",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_priority_data_inventory.json",
+      "size_bytes": 113630,
+      "sha256": "e668dc2008d880a78773037339f43f3ae4ff589806c6acac4354a3a28575343b",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/sciencebase_terrestrial_analog_discovery.json",
+      "size_bytes": 1277966,
+      "sha256": "65196d21d98f6cc4636fc94b8fb261ea966f7d93a74b547bd247e4cfadc314c8",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/usgs_terrestrial_analog_sites.geojson",
+      "size_bytes": 1051,
+      "sha256": "06c6ecfff5cd7624a82b99f01f3037c4e2118c90fb349549e18bb7fbc0d1e554",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/usgs_terrestrial_analog_sites_metadata.json",
+      "size_bytes": 6212,
+      "sha256": "6b21651ee7e1bd1c6302ae51e9ebe9137b444c277c2b2b3ac3536cdddcc9c61f",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1714,9 +2001,27 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/analyze_paad_aeolian_reference.py",
+      "size_bytes": 14896,
+      "sha256": "e938b60f138f65dfba902334f4708da762d714a0a709ba37b3cb13245308bab2",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/analyze_usgs_aeolian_process_data.py",
+      "size_bytes": 17721,
+      "sha256": "25159f06caeb941c0c209000b3642a4401caebedc52a0a621196ef98feb6a368",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/audit_nili_patera_hirise_dtms.py",
       "size_bytes": 11590,
       "sha256": "a078e7184d4f60cf800d67a98889b8662f45c3bc1d5e062261b5bd20c659d38f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/audit_suparco_emis_quality.py",
+      "size_bytes": 17318,
+      "sha256": "df72177e14bae932f400057726f4ebed70cc5ed37dfb6e04e534f6eacbd1267e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1732,9 +2037,21 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/build_ctx_dtm_dashboard_summary.py",
+      "size_bytes": 11263,
+      "sha256": "62a87e318244db4755f9aa87be325daae40bbb83251bfb4ec7fcc42c1936f88a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/build_diviner_qa_report.py",
       "size_bytes": 11033,
       "sha256": "b8f2b1162423341e5eb74c9e82f92da1c1731b549afd1d2f7b8389e1658c4554",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/build_environmental_screen.py",
+      "size_bytes": 26480,
+      "sha256": "d588d6f4480882420418b6620c371bc78c29a3daf4aa2efffc2c12cd44b3da66",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1750,6 +2067,18 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/build_lunar_calendar_baseline.py",
+      "size_bytes": 4989,
+      "sha256": "4d9c618eaa2b3fc91f4b584196c925d1d3f75273f780860579ffcd9158c6a3e8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/build_lunar_calendar_dashboard_summary.py",
+      "size_bytes": 7997,
+      "sha256": "1b26edb9cbf289cbd75d8bb34a950f2cb81c0d21f2ba7510d413bc1d9b8942fc",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/build_lunar_south_pole_lola_80m.py",
       "size_bytes": 13233,
       "sha256": "ea80222d9a99d9ab2751998ebd95cb26972d947bc320f831109f96ca1778fa46",
@@ -1762,9 +2091,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/build_modis_lst_context.py",
+      "size_bytes": 17127,
+      "sha256": "aecc10bc4c58a84d3b17592401827b5989799ba2423d0a7f0e5a9f2265d65a3a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/build_quantitative_validation.py",
-      "size_bytes": 21847,
-      "sha256": "6c8c842ae5578e0d831ae2a1b58b2449b020b9d249fd1629356452b8ac2a72d6",
+      "size_bytes": 51550,
+      "sha256": "45531996734447bbde9cdebefdf0fd8fb48560b6a6bf0a2774e00fc4cd42e135",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1807,6 +2142,18 @@
       "path": "scripts/diagnose_lola_mit_access.py",
       "size_bytes": 2375,
       "sha256": "101285dfd607876265941953d7517fc02a014b79bfec7da9ed4683fd743322eb",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/discover_nili_patera_ctx_dtms.py",
+      "size_bytes": 18819,
+      "sha256": "7157031b7cb63eaef5f6e47c9ecee0d8c80af63a81315f698786412bd1ecacfb",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/discover_sciencebase_terrestrial_analog_data.py",
+      "size_bytes": 22800,
+      "sha256": "138729560a7c1fd9bae69903d646b218b590a32074c73d909b776e0a9ac88744",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1870,6 +2217,18 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/fetch_sciencebase_priority_data.py",
+      "size_bytes": 26711,
+      "sha256": "91ace780cfe1900f23efccd474d7dcc9eb94d34e0af53fdedbc876df3ab29dcc",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/fetch_usgs_analog_reference.py",
+      "size_bytes": 17178,
+      "sha256": "576128f6c01d456b16f77d2e8e0255fc73c9e4b4f6556f7ff9c164e92b929e5b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/import_independent_review_labels.py",
       "size_bytes": 8941,
       "sha256": "bdc64f3242ef2138844476531184d3f1079087cb71fc394169faf6c7e32a2876",
@@ -1889,8 +2248,8 @@
     },
     {
       "path": "scripts/model_shackleton_mission_illumination.py",
-      "size_bytes": 30712,
-      "sha256": "5d77af272e7f57ea1fede971cbbec684105afa0a164324466747beed84c8167b",
+      "size_bytes": 31378,
+      "sha256": "5481e0754509b371dce622584934d2d4241ab1772e88ca11073845daf4c19dc6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1915,6 +2274,12 @@
       "path": "scripts/process_lunar_psr_vectors.py",
       "size_bytes": 20948,
       "sha256": "10689cf890b2ff26b2746431c825f98974a9e163f304346dab455af41776eb05",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/process_nili_patera_ctx_dtms.py",
+      "size_bytes": 56888,
+      "sha256": "4acdfe5846cf1605e19505ee35324f50bba32853cb030097253e042e674af62f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1979,8 +2344,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 54752,
-      "sha256": "9b07952ebd43988efc5dd2ce2c671c70beaf9e630184ad5c5650f3fde69293e6",
+      "size_bytes": 55366,
+      "sha256": "7038aca49a098b436fdd15a033ff77b39124c953a9657e3322b48fff2d209182",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2015,8 +2380,8 @@
     },
     {
       "path": "docs/AGENT_RESEARCH_BACKLOG.md",
-      "size_bytes": 6421,
-      "sha256": "d83eadef53d00f2217d7f531aed6d9f2c92b3427efeadc6d254d7bd2d5189b52",
+      "size_bytes": 7582,
+      "sha256": "331348d77ec50ccdb8b9f8238d647a84efe7fcfa4ae28c80255f8fb259f7bccd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2104,9 +2469,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md",
+      "size_bytes": 14440,
+      "sha256": "89b2e16fb6695aa30ea8ee18cff228f1c0004e423601cc8b185327d76add824d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md",
-      "size_bytes": 17932,
-      "sha256": "a9c940ebc59f148ffa6cf13cbc073776939c0e2374f8078bdd2f03b86dda7a58",
+      "size_bytes": 22616,
+      "sha256": "e27ae45185c828a44ab2d4b008ea5d6e53f19907f93e87dee8dba07f3146293c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2141,8 +2512,14 @@
     },
     {
       "path": "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
-      "size_bytes": 6837,
-      "sha256": "4db6abe6b54427aad4bcf300a400997296da643eb8bc47b52ae7be1a55a387b4",
+      "size_bytes": 8284,
+      "sha256": "ece1677358bd069b76600d7bb97803d70b90c54dcf75e161b53c22f8709a1baa",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/MARS_CTX_DTM_QUALITY_REVIEW.md",
+      "size_bytes": 10177,
+      "sha256": "67cf560494008004bb18ad2b4955cfeae796b24a27604e9c01f34719f4a2ab01",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2218,9 +2595,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
+      "size_bytes": 11942,
+      "sha256": "66376e7b40b8553bc9b51f33ae46dcfce7c2167d02b536a32bcc44722cc84767",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 33273,
-      "sha256": "250a72137293466acf37e1eb2861dfbb03ddbd20200683a1cafe559e0f02b908",
+      "size_bytes": 41318,
+      "sha256": "d954a68916ca41d566f8e4fce633b74b01de1a6d48e2aaf8f6903cd0e5208c66",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2231,8 +2614,8 @@
     },
     {
       "path": "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
-      "size_bytes": 34469,
-      "sha256": "f69d7eaaf0605ee0f830ed9d54ee9ed9ac4a689d5c1a4f6519c360d575a00ada",
+      "size_bytes": 36236,
+      "sha256": "d3ac592a91608e86976b1ada919596d946a03797f1f24a441081cdf1095f6da9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2248,6 +2631,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md",
+      "size_bytes": 5630,
+      "sha256": "1f2b11efad2f0093c8a8fe73764c9867c85a544cb45661fef3fffa1ff21239ef",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/agents/analogx-overnight.md",
       "size_bytes": 5158,
       "sha256": "5c377dcedf9dcdadcc67c9583f65e065d7f42120a11c353d8eb0f735f7e33811",
@@ -2260,6 +2649,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/audit-nili-patera-ctx-dtm-coverage.yml",
+      "size_bytes": 10855,
+      "sha256": "72d516335ba8b74d8caa81b7ca12ebb1be0788321774d9fa7ced958ea7696812",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/audit-nili-patera-dtm-footprints.yml",
       "size_bytes": 1319,
       "sha256": "48cef20454e8fb908ba17e228e16688700517a8ebc804d6c3dcabf36cbdc4ced",
@@ -2267,8 +2662,8 @@
     },
     {
       "path": ".github/workflows/audit-suparco-public-portals.yml",
-      "size_bytes": 1634,
-      "sha256": "541e7e61a982169ac1873e5e6deb3808ee9c5b9bd9e7c4ef1679d2cdd9baf301",
+      "size_bytes": 2147,
+      "sha256": "42586f8634a090684e3f18abdf281ae9b3341090ae09ac313871f65646feb5d9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2281,6 +2676,12 @@
       "path": ".github/workflows/build-diviner-qa.yml",
       "size_bytes": 1255,
       "sha256": "f4d0cc01c2e9a6676078fcac5ee18c00e8bea38b665624a04023f04d03a133a3",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/build-lunar-calendar-baseline.yml",
+      "size_bytes": 5648,
+      "sha256": "1d37a841d51316165ecfad29f81f0c19655de5a56ff9957ceabbe305cc099e95",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2344,6 +2745,18 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/discover-sciencebase-terrestrial-analogs.yml",
+      "size_bytes": 7802,
+      "sha256": "ecb4a03aa4c166ad679d0a41ef217a9c0e332791cd6c17861f37e56ce839582e",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/environmental-screen.yml",
+      "size_bytes": 8984,
+      "sha256": "e1d322dd12a3515b45288a8b63ac6d31940e4997cebdca3018c4ffe120449be7",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/fetch-nasa-cmr.yml",
       "size_bytes": 986,
       "sha256": "6302b206c87d69f8febb86f26441d28ceaaa78a3da86ba8a920857d51230e0ea",
@@ -2375,8 +2788,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 4418,
-      "sha256": "0f4504807fb7835481691be9a5741f675e184d951bb4a6a7647ff393099d0bfd",
+      "size_bytes": 32658,
+      "sha256": "6db8d7d22cfbf44e3c6b6e5f4db143af35c165c871627eed46846b46f9dd3032",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2389,6 +2802,12 @@
       "path": ".github/workflows/model-shackleton-mission-illumination.yml",
       "size_bytes": 2266,
       "sha256": "d0fc9c3ef234ba15b2be96db6de74f71599f1d9f690de2390da0207ce2d49a7c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/modis-lst-context.yml",
+      "size_bytes": 2958,
+      "sha256": "202ed9d5a2de4dbf51312530adba62186863efd323815f33866cda1f04fa1a11",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2436,7 +2855,7 @@
     {
       "path": ".github/workflows/server-continuity-watch.yml",
       "size_bytes": 7688,
-      "sha256": "c7186a1d997d66c79ce3d48cba1ed139d4f303a1e50b6da4e22bd333a51a3de1",
+      "sha256": "6d93ff659685ba4c82435557d3afdb21b5a2aad99e6df33a06f56c4d64c8bf4a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2458,6 +2877,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_ctx_dtm_dashboard_summary.py",
+      "size_bytes": 10268,
+      "sha256": "3a43f4ce9b183ab37f3a0d3f2a0766cf106447174794708b685f2612316e161a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_diviner_prp.py",
       "size_bytes": 4691,
       "sha256": "6f619206d96bf64329c91e914122fa4e3a13cf63e6b35c85d7c8a6a87b085937",
@@ -2467,6 +2892,12 @@
       "path": "tests/test_diviner_qa_report.py",
       "size_bytes": 6826,
       "sha256": "4329784d105e6d8bf3042da56c7d2b51c040f8d7eb29443f9130e5e6f40bf4ef",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_environmental_screen.py",
+      "size_bytes": 10189,
+      "sha256": "c005085342bb80eb9b3a9186d3cf6a732717d70d2071dcfde3a4a587de8c59e9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2524,6 +2955,18 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_lunar_calendar_baseline.py",
+      "size_bytes": 3069,
+      "sha256": "fed80d686900af5a643a37f8803743a1a195044c7866c84156edd8b5e63c4c9a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_lunar_calendar_dashboard_summary.py",
+      "size_bytes": 5274,
+      "sha256": "1738577adf6b1f2dfef19541e263eeb67a22366f49fc61e915555488199529de",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_lunar_psr_intersection.py",
       "size_bytes": 7092,
       "sha256": "02ea8d45da9d6aa0aa9663fc62133f1fb41e7dcf1f2b3ab2c4af56c5ac3a4945",
@@ -2536,9 +2979,33 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_modis_lst_context.py",
+      "size_bytes": 3034,
+      "sha256": "38588a6f0f624ef913dfa0b4a56a1bed047a5e60f08636a27d995ddc52a00a26",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_nili_ctx_dtm_discovery.py",
+      "size_bytes": 7725,
+      "sha256": "a2d114d7dadb629b8322fd71150243a9d044d432664494a1070f15a547789cee",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_nili_ctx_dtm_processing.py",
+      "size_bytes": 14486,
+      "sha256": "9cabb5210cdd28a2a05453b7eeeb492e474c1092e6a25bc4e42c440cc554af67",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_nili_patera_hirise_dtm.py",
       "size_bytes": 5103,
       "sha256": "335f2493eb1505d41fad2fd3087a89a91699e58f57ea235418b888ae177cb674",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_paad_aeolian_reference.py",
+      "size_bytes": 6515,
+      "sha256": "a49440559ae8323cb25023608f0a690c636fe4ae7aad3a24822c4554ad925397",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2554,9 +3021,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_public_robustness_report.py",
+      "size_bytes": 6619,
+      "sha256": "636a63f28eb834f9b9537592bde1e6521cbfdcb2468f2bc4896f39f3ded1dfb8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_quantitative_rank_sensitivity.py",
-      "size_bytes": 1958,
-      "sha256": "23e345a9d8bd76375c877fd975feac924ee6e153a1791f92f61a9b8ef7c87b89",
+      "size_bytes": 9553,
+      "sha256": "b2918f8b40db7d915a2df455d4ca027cd493c048cacba02b0ada706cfb220fe2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2590,9 +3063,27 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_sciencebase_analog_discovery.py",
+      "size_bytes": 13220,
+      "sha256": "978c6f1f8904f41be3546d593c651d945504e3ea0f55e7edcafc3b902346b2ce",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_sciencebase_priority_data.py",
+      "size_bytes": 8667,
+      "sha256": "6f95c5372c3b5b651ed06ad1b095119eb93d9579e5d244778bd4049c4164498c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_shackleton_mission_illumination.py",
-      "size_bytes": 6186,
-      "sha256": "e0ff3288fbc06e397e556e924e4427d634368fc9aec1af4f372e27f94928e56d",
+      "size_bytes": 6808,
+      "sha256": "cb12b4664bc64cd1e26223d0ce80cba57cbdf6f45155535585c6d1d3cd09617d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_suparco_emis_quality_audit.py",
+      "size_bytes": 4847,
+      "sha256": "0f8ffe45aaed95e16efc95795dc0ff5f24eb0975cc85a86bc3ca455e5170a6fa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2605,6 +3096,24 @@
       "path": "tests/test_suparco_public_api.py",
       "size_bytes": 5853,
       "sha256": "64c25c17ce83f46ff6631f0e3e3f1ea2cdfba7e6f1c548df5e858109d9e166cc",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_usgs_aeolian_process_data.py",
+      "size_bytes": 5858,
+      "sha256": "1acb7916e524912eb94f60a3c18a478f5e48e7424742dc2ccff3078c68a15e73",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_usgs_analog_reference.py",
+      "size_bytes": 3941,
+      "sha256": "283f97b021aa98c729f755fe164b93e28e5b35bfe30eeb0f416be6af3b668d89",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_usgs_point_proximity.py",
+      "size_bytes": 5984,
+      "sha256": "ff27c986e36ba993eee5426e17597f09907be7eacd51f43dddebd8fbce8476de",
       "evidence_class_hint": "method_or_documentation"
     },
     {
