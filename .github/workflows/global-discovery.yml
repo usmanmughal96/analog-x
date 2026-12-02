@@ -25,7 +25,11 @@ on:
       - "tests/test_analog_label_validation.py"
       - "tests/test_global_discovery.py"
       - "scripts/enrich_global_landcover.py"
+      - "scripts/enrich_global_power.py"
+      - "scripts/build_environmental_screen.py"
       - "tests/test_global_landcover.py"
+      - "tests/test_global_power.py"
+      - "tests/test_environmental_screen.py"
       - ".github/workflows/global-environment-enrichment.yml"
   workflow_dispatch:
 
@@ -53,6 +57,8 @@ jobs:
           python -m py_compile scripts/*.py science/*.py
           python -m unittest tests.test_global_discovery
           python -m unittest tests.test_global_landcover
+          python -m unittest tests.test_global_power
+          python -m unittest tests.test_environmental_screen
           python -m unittest tests.test_analog_label_validation
           python -m unittest tests.test_validation_release
           python -m unittest tests.test_reproducibility_manifest
