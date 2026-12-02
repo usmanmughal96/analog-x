@@ -310,6 +310,15 @@ def build_report(
 
         for index, row in enumerate(rows, start=1):
             land = land_by_id.get(row.get("id"))
+            power = None
+            try:
+                power = power_by_coordinate.get(
+                    coordinate_key(row.get("latitude"), row.get("longitude"))
+                )
+            except ValueError:
+                pass
+            if power:
+                counts["power_points_matched"] += 1
             candidate, outcome, _checks = screen_landcover(target, row, land, index)
 
             if not land or land.get("state") != "processed":
@@ -351,15 +360,6 @@ def build_report(
 
             counts["surface_assessed"] += 1
             counts["surface_eligible"] += 1
-            power = None
-            try:
-                key = coordinate_key(row.get("latitude"), row.get("longitude"))
-                power = power_by_coordinate.get(key)
-            except ValueError:
-                pass
-            if power:
-                counts["power_points_matched"] += 1
-
             climate_outcome = apply_climate(target, candidate, power)
             if climate_outcome == "climate_eligible":
                 counts["climate_assessed"] += 1
