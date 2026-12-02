@@ -1,0 +1,2607 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "priority_sciencebase_csvs_downloaded_and_schema_audited",
+  "generated_at_utc": "2026-12-02T12:53:56+00:00",
+  "discovery_source": "bounded ScienceBase/TADP metadata discovery report",
+  "total_files_downloaded": 18,
+  "total_bytes_downloaded": 279351,
+  "total_download_safety_cap_bytes": 5242880,
+  "sources": [
+    {
+      "source_id": "usgs_paad_2023",
+      "item_id": "64d418c3d34ef477cf3ced10",
+      "title": "PAAD: The Planetary Aeolian Analog Database",
+      "doi": "10.5066/P9IFVZEX",
+      "official_usgs_landing_page": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "official_license": "CC0 1.0 Universal",
+      "citation": "Gullikson, A.L., Titus, T.N., and Hunter, M.A., 2023, PAAD: The Planetary Aeolian Analog Database: U.S. Geological Survey data release, https://doi.org/10.5066/P9IFVZEX.",
+      "publisher": null,
+      "publication_date": [
+        {
+          "type": "Publication",
+          "dateString": "2023-08-10",
+          "label": "Publication Date"
+        },
+        {
+          "type": "Info",
+          "dateString": "2023-06-20",
+          "label": "Time Period"
+        }
+      ],
+      "source_summary": "The Terrestrial Analogs Data Portal (TADP; https://tadp.astrogeology.usgs.gov/) has been established as a repository and data discovery portal which leverages USGS ScienceBase, a trusted long-term digital repository that provides access to all USGS data services. Creation of the TADP service is in response to a number of NASA-generated reports identifying the need for a permanent planetary analog repository which adheres to standards-based archives. Presented here is the first version of the Planetary Aeolian Analog Database (PAAD) that will be incorporated into the TADP. This dataset is focused on dune field analogs, currently comprising 45 sites from all over the world and includes a set of \"core\" attributes (that is, types of bedforms [...]",
+      "source_rights_text": null,
+      "source_contacts": [
+        {
+          "type": "Point of Contact",
+          "organization": {
+            "displayText": "Astrogeology Science Center"
+          },
+          "name": "Amber L Gullikson",
+          "email": "agullikson@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Astrogeology Science Center"
+          },
+          "name": "Amber L Gullikson",
+          "email": "agullikson@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Astrogeology Science Center"
+          },
+          "name": "Timothy N Titus",
+          "email": "ttitus@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Astrogeology Science Center"
+          },
+          "name": "Marc A Hunter",
+          "email": "mahunter@usgs.gov"
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {
+            "displayText": "Astrogeology Science Center"
+          },
+          "name": "Amber L Gullikson",
+          "email": "agullikson@usgs.gov"
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {},
+          "name": "U.S. Geological Survey, Southwest Region",
+          "email": "agullikson@usgs.gov"
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": {},
+          "name": "Astrogeology Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {
+            "directoryId": "64221",
+            "displayText": "Core Science Systems"
+          },
+          "name": "Core Science Systems",
+          "email": null
+        }
+      ],
+      "source_spatial_metadata": {
+        "representationalPoint": [
+          -30.7713,
+          10.193449999999999
+        ],
+        "representationalPointIsDerived": true,
+        "boundingBox": {
+          "minX": -120.3784,
+          "maxX": 58.8358,
+          "minY": -26.6629,
+          "maxY": 47.0498
+        }
+      },
+      "source_item_modified": null,
+      "expected_record_count": 45,
+      "observed_file_record_counts": [
+        45
+      ],
+      "expected_record_count_check": "matches_expected",
+      "data_role": "published terrestrial dune-field analog context inventory",
+      "intended_use": "Prepare task-specific aeolian-process reference cases and inspect site attributes; do not use catalogue points as field-study polygons or automatic labels.",
+      "rights_note": "USGS landing page explicitly marks this release CC0 1.0 Universal.",
+      "allowed_for_repository_redistribution": true,
+      "raw_file_repository_policy": "Eligible for repository publication under CC0 after checksum and metadata review",
+      "files_downloaded": 1,
+      "files": [
+        {
+          "filename": "Planetary Aeolian Analog Database_core attributes.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/64d418c3d34ef477cf3ced10?f=__disk__5d%2Fc9%2Fe5%2F5dc9e5cddd850a6b67d000ee0523b770f969e49a",
+          "content_type": "text/csv",
+          "declared_size_bytes": 33976,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/64d418c3d34ef477cf3ced10?f=__disk__5d%2Fc9%2Fe5%2F5dc9e5cddd850a6b67d000ee0523b770f969e49a",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/64d418c3d34ef477cf3ced10?f=__disk__5d%2Fc9%2Fe5%2F5dc9e5cddd850a6b67d000ee0523b770f969e49a",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "33976",
+            "bytes_read": 33976,
+            "sha256": "5be67b4da584987d9ce5207f2ee3c90b5b3b5849469461847111eaab5aafcecd"
+          },
+          "local_path": "usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Country",
+              "Field_Site",
+              "Description_of_Location",
+              "Dune_Type",
+              "Sand_Source",
+              "Composition_of_Sand",
+              "Center_Latitude",
+              "Center_Longitude",
+              "Elevation",
+              "Areal_Coverage",
+              "Köppen_Geiger_Climate_Classification",
+              "References"
+            ],
+            "record_count": 45,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 1,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Country": 45,
+              "Field_Site": 45,
+              "Description_of_Location": 45,
+              "Dune_Type": 45,
+              "Sand_Source": 44,
+              "Composition_of_Sand": 44,
+              "Center_Latitude": 45,
+              "Center_Longitude": 45,
+              "Elevation": 44,
+              "Areal_Coverage": 33,
+              "Köppen_Geiger_Climate_Classification": 45,
+              "References": 45
+            },
+            "coordinate_columns": {
+              "latitude_column": "Center_Latitude",
+              "longitude_column": "Center_Longitude",
+              "coordinate_rows_valid": 45,
+              "coordinate_rows_invalid_or_missing": 0,
+              "extent_wgs84": {
+                "west": -155.3238,
+                "south": -77.5599,
+                "east": 177.5,
+                "north": 64.9405
+              }
+            },
+            "first_two_records_preview": [
+              {
+                "Country": "USA",
+                "Field_Site": "Algodones Dunes",
+                "Description_of_Location": "In the Mojave Desert, along the southeastern border of the Cahuilla Basin, a structural depression in southeastern California. ",
+                "Dune_Type": "B",
+                "Sand_Source": "Sand derived from Colorado River sediments deposited in the basin containing Lake Cahuilla, rather than surrounding mountains (a). ",
+                "Composition_of_Sand": "Felsic: quartz (~60%), feldspar (~40%) (b). Quartz (72%), plagioclase (12%), potassium feldspar (7%), graphite/magnetite/spinel (8%) (c).",
+                "Center_Latitude": "32.9290",
+                "Center_Longitude": "-115.0640",
+                "Elevation": "90",
+                "Areal_Coverage": "~2600  (a)",
+                "Köppen_Geiger_Climate_Classification": "Hot arid desert",
+                "References": "a: Zimbelman and Williams (2007) Eolian dunes and deposits in the western United States as analogs to wind-related features on Mars, in The Geology of Mars: Evidence from Earth-based Analogs, ed. Mary Chapman, published by Cambridge University Press. b: Norris, R.M and Norris, K.S., 1961, Algodones Dunes of Southeastern California, Geo. Soc. of Amer. Bull. v. 72, pg. 605-620. c: Hubbard et al. (2018) Determining mineralogical variations of aeolian deposits using thermal infrared emissivity and linear deconvolution methods. Aeolian Research, v. 30, pg. 54-96. "
+              },
+              {
+                "Country": "Mexico",
+                "Field_Site": "Gran Desierto",
+                "Description_of_Location": "Expansive dune field and sand sheet on the northern coast of the Gulf of California. ",
+                "Dune_Type": "S, L, P, SS",
+                "Sand_Source": "Source material from the Ancestral Colorado River, contemporaneous influx from the lower Colorado River valley and coastal influx from the Bahia del Adair inlet (a). ",
+                "Composition_of_Sand": "Dominant mineral phase is quartz, with a minor amount of feldspar. Biotite and volcanic rock fragments are found in the east and northeast portions of the dune field, shell fragments and foraminiferal are found near the coast (c). ",
+                "Center_Latitude": "32.0000",
+                "Center_Longitude": "-114.300",
+                "Elevation": "104",
+                "Areal_Coverage": "~5700 (a)",
+                "Köppen_Geiger_Climate_Classification": "Hot arid desert",
+                "References": "a: Zimbelman and Williams (2007) Eolian dunes and deposits in the western United States as analogs to wind-related features on Mars, in The Geology of Mars: Evidence from Earth-based Analogs, ed. Mary Chapman, published by Cambridge University Press. b: Beveridge et al. (2006) Developments of spatially diverse and complex dune-field patterns: Gran Desierto Dune Field, Sonora, Mexico. Sedimentology, v. 53 no. 6, pg. 1391-1409. c: Lancaster, N., Greeley, R. and Christensen, P.R. (1987) Dunes of the Gran Desierto sand-sea, Sonora, Mexico. Earth Surf. Proc. Land., 12, 277– 288."
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        }
+      ],
+      "benchmark_labels_created": 0,
+      "field_study_footprints_verified": 0,
+      "analogue_verdicts_created": 0
+    },
+    {
+      "source_id": "usgs_colorado_plateau_aeolian_flux_2023",
+      "item_id": "638f657dd34ed907bf7cb46f",
+      "title": "Aeolian mass flux data for the Colorado Plateau",
+      "doi": "10.5066/P9ZQNFMZ",
+      "official_usgs_landing_page": "https://www.usgs.gov/data/aeolian-mass-flux-data-colorado-plateau",
+      "official_license": "CC0 1.0 Universal",
+      "citation": "Nauman, T.W., and Duniway, M.C., 2023, Aeolian mass flux data for the Colorado Plateau: U.S. Geological Survey data release, https://doi.org/10.5066/P9ZQNFMZ.",
+      "publisher": null,
+      "publication_date": [
+        {
+          "type": "Publication",
+          "dateString": "2023-06-14",
+          "label": "Publication Date"
+        },
+        {
+          "type": "Start",
+          "dateString": "2017",
+          "label": ""
+        },
+        {
+          "type": "End",
+          "dateString": "2020",
+          "label": ""
+        }
+      ],
+      "source_summary": "These data were compiled to measure airborne horizontal mass flux of sediments moved by wind across soils, climates, vegetation types, and land uses on the Colorado Plateau. Objectives of our study were to quantify spatial and temporal patterns in wind erosion and further our understanding of how soil and site setting, climate, and land uses are controlling wind erosion and horizontal mass flux. These data represent seasonal cumulative horizontal mass flux as measured using passive aspirated sediment traps, Big Spring Number Eight (BSNE) samplers. These data were collected in Grand and San Juan counties, Utah, and Mesa County, Colorado, USA between August 2017 and November 2020. These data were collected by the U.S. Geological Survey, [...]",
+      "source_rights_text": "The author(s) of these data request that data users contact them regarding intended use and to assist with understanding limitations and interpretation. Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty.",
+      "source_contacts": [
+        {
+          "type": "Point of Contact",
+          "organization": {
+            "displayText": "U.S. Geological Survey"
+          },
+          "name": "Michael C Duniway",
+          "email": null
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Travis W Nauman",
+          "email": "tnauman@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "U.S. Geological Survey"
+          },
+          "name": "Michael C Duniway",
+          "email": null
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {
+            "displayText": "U.S. Geological Survey"
+          },
+          "name": "Michael C Duniway",
+          "email": null
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": null,
+          "name": "Southwest Biological Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {
+            "directoryId": "17044",
+            "displayText": "Ecosystems"
+          },
+          "name": "Ecosystems",
+          "email": null
+        }
+      ],
+      "source_spatial_metadata": {
+        "boundingBox": {
+          "minX": -109.9505942,
+          "maxX": -108.9272496,
+          "minY": 37.95065052,
+          "maxY": 39.35163887
+        }
+      },
+      "source_item_modified": null,
+      "expected_record_count": null,
+      "observed_file_record_counts": [
+        751,
+        81
+      ],
+      "expected_record_count_check": "not_applicable",
+      "data_role": "published field-sampler aeolian sediment mass/flux observations",
+      "intended_use": "Inspect measured wind-driven sediment flux, sampler metadata, dates and site coordinates for an Earth aeolian process reference; not Mars ground truth.",
+      "rights_note": "The ScienceBase item requests author contact for intended use and interpretation; the official USGS data-release page separately marks the release CC0 1.0 Universal. Publish with attribution while retaining the contact request as an interpretation advisory.",
+      "allowed_for_repository_redistribution": true,
+      "raw_file_repository_policy": "Eligible for repository publication under CC0 after checksum and metadata review",
+      "files_downloaded": 2,
+      "files": [
+        {
+          "filename": "Flux_Data.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/638f657dd34ed907bf7cb46f?f=__disk__c7%2Fec%2Ffc%2Fc7ecfc2d5c2aa96bedfe5c19e755e77bad8711f5",
+          "content_type": "text/csv",
+          "declared_size_bytes": 34495,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/638f657dd34ed907bf7cb46f?f=__disk__c7%2Fec%2Ffc%2Fc7ecfc2d5c2aa96bedfe5c19e755e77bad8711f5",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/638f657dd34ed907bf7cb46f?f=__disk__c7%2Fec%2Ffc%2Fc7ecfc2d5c2aa96bedfe5c19e755e77bad8711f5",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "34495",
+            "bytes_read": 34495,
+            "sha256": "f0f9f2482ddb45e3754ce2ee8c6ec1f9614939a6b8c3e760b6b15649e9bf9323"
+          },
+          "local_path": "usgs_colorado_plateau_aeolian_flux_2023/Flux_Data.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "PlotID",
+              "Start_Season",
+              "Start_Seas_Date",
+              "Coll_Seas_Date",
+              "Flux_100cm"
+            ],
+            "record_count": 751,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "PlotID": 751,
+              "Start_Season": 751,
+              "Start_Seas_Date": 751,
+              "Coll_Seas_Date": 751,
+              "Flux_100cm": 751
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "PlotID": "BC21",
+                "Start_Season": "sum19",
+                "Start_Seas_Date": "6/20/2019",
+                "Coll_Seas_Date": "11/12/2019",
+                "Flux_100cm": "3.27019877"
+              },
+              {
+                "PlotID": "BC6",
+                "Start_Season": "wint18",
+                "Start_Seas_Date": "11/27/2018",
+                "Coll_Seas_Date": "3/24/2019",
+                "Flux_100cm": "0.258928564"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "Plots_Data.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/638f657dd34ed907bf7cb46f?f=__disk__18%2Fe5%2Fac%2F18e5acf8af279b70db3763f8fc8e3deb03f3753d",
+          "content_type": "text/csv",
+          "declared_size_bytes": 3824,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/638f657dd34ed907bf7cb46f?f=__disk__18%2Fe5%2Fac%2F18e5acf8af279b70db3763f8fc8e3deb03f3753d",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/638f657dd34ed907bf7cb46f?f=__disk__18%2Fe5%2Fac%2F18e5acf8af279b70db3763f8fc8e3deb03f3753d",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "3824",
+            "bytes_read": 3824,
+            "sha256": "0fa9f1c74587cef19973c96043d952aa07ce3c7c905d0dcd933ad5d60ed7ce4b"
+          },
+          "local_path": "usgs_colorado_plateau_aeolian_flux_2023/Plots_Data.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "PlotID",
+              "UTM_Northing",
+              "UTM_Easting",
+              "Landuse",
+              "graze",
+              "wellpad",
+              "human",
+              "PA_Year"
+            ],
+            "record_count": 81,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "PlotID": 81,
+              "UTM_Northing": 81,
+              "UTM_Easting": 81,
+              "Landuse": 81,
+              "graze": 81,
+              "wellpad": 81,
+              "human": 81,
+              "PA_Year": 81
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "PlotID": "3G-DHP",
+                "UTM_Northing": "4265886",
+                "UTM_Easting": "605967",
+                "Landuse": "heavygraze",
+                "graze": "3",
+                "wellpad": "0",
+                "human": "0",
+                "PA_Year": "1800"
+              },
+              {
+                "PlotID": "3G-ISKY",
+                "UTM_Northing": "4254367.4",
+                "UTM_Easting": "602708.4",
+                "Landuse": "nograze",
+                "graze": "0",
+                "wellpad": "0",
+                "human": "0",
+                "PA_Year": "1800"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        }
+      ],
+      "benchmark_labels_created": 0,
+      "field_study_footprints_verified": 0,
+      "analogue_verdicts_created": 0
+    },
+    {
+      "source_id": "usgs_lees_ferry_aeolian_threshold_velocity_2022",
+      "item_id": "634d6e85d34e47431c14d371",
+      "title": "Threshold friction velocities for aeolian transport of river-sourced sand, with related moisture content, grain size, topographic, and wind data from Lees Ferry, Arizona",
+      "doi": "10.5066/P91WBUYO",
+      "official_usgs_landing_page": "https://www.usgs.gov/data/threshold-friction-velocities-aeolian-transport-river-sourced-sand-related-moisture-content",
+      "official_license": "CC0 1.0 Universal",
+      "citation": "Sankey, J.B., and Caster, J., 2022, Threshold friction velocities for aeolian transport of river-sourced sand, with related moisture content, grain size, topographic, and wind data from Lees Ferry, Arizona: U.S. Geological Survey data release, https://doi.org/10.5066/P91WBUYO.",
+      "publisher": null,
+      "publication_date": [
+        {
+          "type": "Publication",
+          "dateString": "2022-11-29",
+          "label": "Publication Date"
+        },
+        {
+          "type": "Start",
+          "dateString": "2021-03-15",
+          "label": ""
+        },
+        {
+          "type": "End",
+          "dateString": "2021-03-20",
+          "label": ""
+        }
+      ],
+      "source_summary": "These data were compiled to investigate the control of drying on the aeolian transport of river-sourced sand. Objectives of our study were to to examine aeolian sediment transport during a five-day period of low steady river flow on a river sandbar and adjacent aeolian dunefield. These data represent the observed and theoretical threshold fiction velocities for aeolian sediment transport, as well as the grain size, sediment moisture content, surface roughness and other characteristics of the sandbar and sand dune surfaces. These data were collected at a sandbar and aeolian sand dune along the Colorado River approximately 19 km downstream from Glen Canyon Dam at Lees Ferry, Arizona, USA from March 15 to 20, 2021. These data were collected [...]",
+      "source_rights_text": "The author(s) of these data request that data users contact them regarding intended use and to assist with understanding limitations and interpretation. Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty.",
+      "source_contacts": [
+        {
+          "type": "Point of Contact",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joshua J Caster",
+          "email": "jcaster@usgs.gov"
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": {},
+          "name": "Southwest Biological Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {
+            "directoryId": "17044",
+            "displayText": "Ecosystems"
+          },
+          "name": "Ecosystems",
+          "email": null
+        }
+      ],
+      "source_spatial_metadata": {
+        "boundingBox": {
+          "minX": -111.605023,
+          "maxX": -111.5971766,
+          "minY": 36.85446746,
+          "maxY": 36.86146798
+        }
+      },
+      "source_item_modified": null,
+      "expected_record_count": null,
+      "observed_file_record_counts": [
+        40,
+        219,
+        1711
+      ],
+      "expected_record_count_check": "not_applicable",
+      "data_role": "Observed and theoretical aeolian threshold friction velocities with sand grain-size, sediment moisture, roughness and wind measurements",
+      "intended_use": "Inspect task-relevant field data for wind-driven sediment initiation, moisture effects and grain-size controls; this is a Colorado River sandbar/dune field study, not Mars ground truth or an ANALOG-X candidate observation.",
+      "rights_note": "The ScienceBase item requests author contact for intended use and interpretation; the official USGS data-release page separately marks the release CC0 1.0 Universal. Publish with attribution while retaining the contact request as an interpretation advisory.",
+      "allowed_for_repository_redistribution": true,
+      "raw_file_repository_policy": "Eligible for repository publication under CC0 after checksum and metadata review",
+      "files_downloaded": 3,
+      "files": [
+        {
+          "filename": "AeolianThresholdFrictionVelocity_Related_Data.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__fd%2Fce%2F8c%2Ffdce8c9b7726739335fa39a93307b65d1e1e4f59",
+          "content_type": "text/csv",
+          "declared_size_bytes": 8348,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__fd%2Fce%2F8c%2Ffdce8c9b7726739335fa39a93307b65d1e1e4f59",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__fd%2Fce%2F8c%2Ffdce8c9b7726739335fa39a93307b65d1e1e4f59",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "8348",
+            "bytes_read": 8348,
+            "sha256": "b58b83f28cb0f9d2868d04b992ec5b70e739639657bd9158905e53cf794950f7"
+          },
+          "local_path": "usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Location_ID",
+              "Latitude_NAD83",
+              "Longitude _NAD83",
+              "Date",
+              "Day",
+              "Site",
+              "PI-SWERL_u*t",
+              "Volumetric_Water",
+              "Gravimetric_Water",
+              "Fecan_u*td",
+              "Bagnold_u*t",
+              "FecanBagnold_u*tw",
+              "ShaoLu_u*t",
+              "FecanShaoLu_u*tw",
+              "Elevation_Above_River_Stage",
+              "Lidar_Roughness_10cm_kernel",
+              "Lidar_Roughness_20cm_kernel",
+              "Sand_Fraction",
+              "Fine_Silt_Clay_Fraction",
+              "Alpha",
+              "D50_Grain_Size",
+              "Mode_Grain_Size"
+            ],
+            "record_count": 40,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Location_ID": 40,
+              "Latitude_NAD83": 40,
+              "Longitude _NAD83": 40,
+              "Date": 40,
+              "Day": 40,
+              "Site": 40,
+              "PI-SWERL_u*t": 40,
+              "Volumetric_Water": 40,
+              "Gravimetric_Water": 40,
+              "Fecan_u*td": 40,
+              "Bagnold_u*t": 40,
+              "FecanBagnold_u*tw": 40,
+              "ShaoLu_u*t": 40,
+              "FecanShaoLu_u*tw": 40,
+              "Elevation_Above_River_Stage": 32,
+              "Lidar_Roughness_10cm_kernel": 40,
+              "Lidar_Roughness_20cm_kernel": 40,
+              "Sand_Fraction": 40,
+              "Fine_Silt_Clay_Fraction": 40,
+              "Alpha": 40,
+              "D50_Grain_Size": 40,
+              "Mode_Grain_Size": 40
+            },
+            "coordinate_columns": {
+              "latitude_column": "Latitude_NAD83",
+              "longitude_column": "Longitude _NAD83",
+              "coordinate_rows_valid": 40,
+              "coordinate_rows_invalid_or_missing": 0,
+              "extent_wgs84": {
+                "west": -111.605023,
+                "south": 36.85446746,
+                "east": -111.5971766,
+                "north": 36.86146798
+              }
+            },
+            "first_two_records_preview": [
+              {
+                "Location_ID": "RX1.1",
+                "Latitude_NAD83": "36.85489509",
+                "Longitude _NAD83": "-111.6046516",
+                "Date": "3/16/2021",
+                "Day": "1",
+                "Site": "Sandbar",
+                "PI-SWERL_u*t": "0.489196149",
+                "Volumetric_Water": "7.472405608",
+                "Gravimetric_Water": "3.375805",
+                "Fecan_u*td": "0.252192393",
+                "Bagnold_u*t": "0.241398115",
+                "FecanBagnold_u*tw": "0.468257694",
+                "ShaoLu_u*t": "0.287511074",
+                "FecanShaoLu_u*tw": "0.557706395",
+                "Elevation_Above_River_Stage": "0.910081",
+                "Lidar_Roughness_10cm_kernel": "0.186",
+                "Lidar_Roughness_20cm_kernel": "0.1881",
+                "Sand_Fraction": "99.579",
+                "Fine_Silt_Clay_Fraction": "0.05",
+                "Alpha": "0.93608515",
+                "D50_Grain_Size": "0.23",
+                "Mode_Grain_Size": "0.275"
+              },
+              {
+                "Location_ID": "RX1.2",
+                "Latitude_NAD83": "36.85489509",
+                "Longitude _NAD83": "-111.6046516",
+                "Date": "3/17/2021",
+                "Day": "2",
+                "Site": "Sandbar",
+                "PI-SWERL_u*t": "0.431766235",
+                "Volumetric_Water": "6.191403311",
+                "Gravimetric_Water": "2.760367",
+                "Fecan_u*td": "0.2337994",
+                "Bagnold_u*t": "0.241398115",
+                "FecanBagnold_u*tw": "0.445799071",
+                "ShaoLu_u*t": "0.287511074",
+                "FecanShaoLu_u*tw": "0.530957624",
+                "Elevation_Above_River_Stage": "0.910081",
+                "Lidar_Roughness_10cm_kernel": "0.186",
+                "Lidar_Roughness_20cm_kernel": "0.1881",
+                "Sand_Fraction": "99.579",
+                "Fine_Silt_Clay_Fraction": "0.03",
+                "Alpha": "0.93608515",
+                "D50_Grain_Size": "0.29",
+                "Mode_Grain_Size": "0.275"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "Moisture_Transect_Data.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__e3%2F3a%2F12%2Fe33a123f14489d06da2b5bc48477cd6ba1eb4433",
+          "content_type": "text/csv",
+          "declared_size_bytes": 8886,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__e3%2F3a%2F12%2Fe33a123f14489d06da2b5bc48477cd6ba1eb4433",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__e3%2F3a%2F12%2Fe33a123f14489d06da2b5bc48477cd6ba1eb4433",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "8886",
+            "bytes_read": 8886,
+            "sha256": "ab8e1a13e6735021dbd5e239e0e51722c27744e4bcc8bb89b5441475dee8c250"
+          },
+          "local_path": "usgs_lees_ferry_aeolian_threshold_velocity_2022/Moisture_Transect_Data.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Date",
+              "Day",
+              "Daily_SampleID",
+              "SM150_Uncalibratd_water_volume",
+              "Volumetric_Water",
+              "Distance_from_shore",
+              "Distance_from_shore_notes"
+            ],
+            "record_count": 219,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Date": 219,
+              "Day": 219,
+              "Daily_SampleID": 219,
+              "SM150_Uncalibratd_water_volume": 219,
+              "Volumetric_Water": 219,
+              "Distance_from_shore": 219,
+              "Distance_from_shore_notes": 219
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Date": "3/15/2021",
+                "Day": "0",
+                "Daily_SampleID": "1",
+                "SM150_Uncalibratd_water_volume": "51.6",
+                "Volumetric_Water": "46.10125093",
+                "Distance_from_shore": "0",
+                "Distance_from_shore_notes": "0"
+              },
+              {
+                "Date": "3/15/2021",
+                "Day": "0",
+                "Daily_SampleID": "2",
+                "SM150_Uncalibratd_water_volume": "51.6",
+                "Volumetric_Water": "46.10125093",
+                "Distance_from_shore": "1",
+                "Distance_from_shore_notes": "1"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "Wind_Data.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__e8%2Ff7%2F12%2Fe8f712563b1c2e015f41ac6aa938185d48f067d4",
+          "content_type": "text/csv",
+          "declared_size_bytes": 109597,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__e8%2Ff7%2F12%2Fe8f712563b1c2e015f41ac6aa938185d48f067d4",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/634d6e85d34e47431c14d371?f=__disk__e8%2Ff7%2F12%2Fe8f712563b1c2e015f41ac6aa938185d48f067d4",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "109597",
+            "bytes_read": 109597,
+            "sha256": "44ac96724591d7a1b3d11d0d949e1354f08073ac666f4b76c7314a4321caaa37"
+          },
+          "local_path": "usgs_lees_ferry_aeolian_threshold_velocity_2022/Wind_Data.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Record",
+              "Day",
+              "Time",
+              "RunTime",
+              "Hour",
+              "Wind_Speed",
+              "Annual_Average_Wind_Speed",
+              "Spring_Average_Wind_Speed"
+            ],
+            "record_count": 1711,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Record": 1711,
+              "Day": 1711,
+              "Time": 1711,
+              "RunTime": 1711,
+              "Hour": 1711,
+              "Wind_Speed": 1711,
+              "Annual_Average_Wind_Speed": 1711,
+              "Spring_Average_Wind_Speed": 1711
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Record": "1",
+                "Day": "0",
+                "Time": "15:00",
+                "RunTime": "3/15/2021 15:00",
+                "Hour": "1",
+                "Wind_Speed": "3.978656",
+                "Annual_Average_Wind_Speed": "2.285355413",
+                "Spring_Average_Wind_Speed": "2.66933617"
+              },
+              {
+                "Record": "2",
+                "Day": "0",
+                "Time": "15:04",
+                "RunTime": "3/15/2021 15:04",
+                "Hour": "1",
+                "Wind_Speed": "2.950464",
+                "Annual_Average_Wind_Speed": "2.252553351",
+                "Spring_Average_Wind_Speed": "2.727864416"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        }
+      ],
+      "benchmark_labels_created": 0,
+      "field_study_footprints_verified": 0,
+      "analogue_verdicts_created": 0
+    },
+    {
+      "source_id": "usgs_lees_ferry_dune_topographic_change_2024",
+      "item_id": "658efe37d34e3265ab14d2c1",
+      "title": "Aerial imagery analysis and topographic change detection (digital surface models), field observations and topographic change (terrestrial lidar surveys), and 4-minute wind speed record data for an aeolian dune field near Lees Ferry, AZ",
+      "doi": "10.5066/P9UW0LR4",
+      "official_usgs_landing_page": "https://www.usgs.gov/data/compilation-topographic-data-aerial-imagery-and-land-cover-classification-collected-between",
+      "official_license": "CC0 1.0 Universal",
+      "citation": "Caster, J.J., Sankey, J.B., Sankey, T., and DeBenedetto, G.P., 2024, Compilation of topographic data, aerial imagery, and land cover classification, collected between 1984 to 2021 for an aeolian dune field near Lees Ferry, AZ: U.S. Geological Survey data release, https://doi.org/10.5066/P9UW0LR4.",
+      "publisher": null,
+      "publication_date": [
+        {
+          "type": "Publication",
+          "dateString": "2024-01-02",
+          "label": "Publication Date"
+        },
+        {
+          "type": "Start",
+          "dateString": "1984",
+          "label": ""
+        },
+        {
+          "type": "End",
+          "dateString": "2021",
+          "label": ""
+        }
+      ],
+      "source_summary": "These data were compiled for assessing how geomorphic changes measured as topographic differences from repeat surveys represent measured and modelled estimates of aeolian sediment transport and dune mobility. Objective(s) of our study were to investigate whether topographic changes can serve as a proxy for aeolian transport and sediment mobility in dunefield environments. This was accomplished by relating topographic changes to modeled and observed estimates of sediment transport and dune mobility over months to decades within a partially vegetated dunefield starved of upwind sediment supplies. We specifically tested if topographic changes measured as net and total volume changes and topographic surface roughness differences provide [...]",
+      "source_rights_text": "The author(s) of these data request that data users contact them regarding intended use and to assist with understanding limitations and interpretation. Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty.",
+      "source_contacts": [
+        {
+          "type": "Point of Contact",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joshua J Caster",
+          "email": "jcaster@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Temuulen Sankey",
+          "email": null
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Arizona Water Science Center"
+          },
+          "name": "Geoffrey P DeBenedetto",
+          "email": "gdebened@usgs.gov"
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {
+            "displayText": "Southwest Biological Science Center"
+          },
+          "name": "Joshua J Caster",
+          "email": "jcaster@usgs.gov"
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": {},
+          "name": "Southwest Biological Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {
+            "directoryId": "17044",
+            "displayText": "Ecosystems"
+          },
+          "name": "Ecosystems",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        }
+      ],
+      "source_spatial_metadata": {
+        "boundingBox": {
+          "minX": -111.5993,
+          "maxX": -111.5958,
+          "minY": 36.8602,
+          "maxY": 36.8627
+        }
+      },
+      "source_item_modified": null,
+      "expected_record_count": null,
+      "observed_file_record_counts": [
+        24,
+        61
+      ],
+      "expected_record_count_check": "not_applicable",
+      "data_role": "Repeat-survey DSM and terrestrial-lidar topographic change summary tables for an aeolian dune field",
+      "intended_use": "Inspect how repeat topographic change summaries relate to measured/modelled sediment transport and dune mobility. The larger 4-minute wind CSV and raster assets are not included in this bounded intake.",
+      "rights_note": "The ScienceBase item requests author contact for intended use and interpretation; the official USGS data-release page separately marks the release CC0 1.0 Universal. Publish with attribution while retaining the contact request as an interpretation advisory.",
+      "allowed_for_repository_redistribution": true,
+      "raw_file_repository_policy": "Eligible for repository publication under CC0 after checksum and metadata review",
+      "files_downloaded": 2,
+      "files": [
+        {
+          "filename": "DSM_ChangeSummary.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/658efe37d34e3265ab14d2c1?f=__disk__e9%2F4c%2Fd7%2Fe94cd7c870af4203daa7a64802d5af2c46fd1828",
+          "content_type": "text/csv",
+          "declared_size_bytes": 2323,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/658efe37d34e3265ab14d2c1?f=__disk__e9%2F4c%2Fd7%2Fe94cd7c870af4203daa7a64802d5af2c46fd1828",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/658efe37d34e3265ab14d2c1?f=__disk__e9%2F4c%2Fd7%2Fe94cd7c870af4203daa7a64802d5af2c46fd1828",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "2323",
+            "bytes_read": 2323,
+            "sha256": "ad388be5e684bd378c295fbff2cca43da38d655bb9389c61aa9251fb0e74ebc8"
+          },
+          "local_path": "usgs_lees_ferry_dune_topographic_change_2024/DSM_ChangeSummary.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Int_Lab",
+              "Class",
+              "Slope",
+              "SlpChng",
+              "TotVol",
+              "NetVol",
+              "IMB",
+              "Cover_Area",
+              "DuneCoverArea",
+              "End_Veg_Can_Cov",
+              "VegCanChange",
+              "Celerity",
+              "M"
+            ],
+            "record_count": 24,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Int_Lab": 24,
+              "Class": 24,
+              "Slope": 20,
+              "SlpChng": 20,
+              "TotVol": 24,
+              "NetVol": 24,
+              "IMB": 24,
+              "Cover_Area": 24,
+              "DuneCoverArea": 24,
+              "End_Veg_Can_Cov": 20,
+              "VegCanChange": 20,
+              "Celerity": 4,
+              "M": 4
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Int_Lab": "2002-1984",
+                "Class": "All",
+                "Slope": "",
+                "SlpChng": "",
+                "TotVol": "2556.330017",
+                "NetVol": "82.34",
+                "IMB": "1.61",
+                "Cover_Area": "27908",
+                "DuneCoverArea": "11780",
+                "End_Veg_Can_Cov": "",
+                "VegCanChange": "",
+                "Celerity": "",
+                "M": ""
+              },
+              {
+                "Int_Lab": "2009-2002",
+                "Class": "All",
+                "Slope": "",
+                "SlpChng": "",
+                "TotVol": "2074.855042",
+                "NetVol": "-784.04",
+                "IMB": "18.89",
+                "Cover_Area": "27908",
+                "DuneCoverArea": "11780",
+                "End_Veg_Can_Cov": "",
+                "VegCanChange": "",
+                "Celerity": "",
+                "M": ""
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "TLS_ChangeSummary.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/658efe37d34e3265ab14d2c1?f=__disk__15%2F33%2Ff0%2F1533f0adc21cf69e3c4d471d40f2381bb6c33346",
+          "content_type": "text/csv",
+          "declared_size_bytes": 10090,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/658efe37d34e3265ab14d2c1?f=__disk__15%2F33%2Ff0%2F1533f0adc21cf69e3c4d471d40f2381bb6c33346",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/658efe37d34e3265ab14d2c1?f=__disk__15%2F33%2Ff0%2F1533f0adc21cf69e3c4d471d40f2381bb6c33346",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "10090",
+            "bytes_read": 10090,
+            "sha256": "91fe0fbe90c8b82963eda50123d064ec275dc173d7e80de8b8d0a7fc00203193"
+          },
+          "local_path": "usgs_lees_ferry_dune_topographic_change_2024/TLS_ChangeSummary.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Surv_Int",
+              "Class",
+              "Rainfall",
+              "NDVI",
+              "W_per",
+              "DP",
+              "RDP",
+              "Qcdk",
+              "Qbsne",
+              "NetVol",
+              "TotVol",
+              "IMB",
+              "Rough_5cm",
+              "Rough_10cm",
+              "Rough_20cm",
+              "Rough_30cm",
+              "DeltaRough_5cm",
+              "DeltaRough_10cm",
+              "DeltaRough_20cm",
+              "DeltaRough_30cm",
+              "Cover_Area"
+            ],
+            "record_count": 61,
+            "empty_rows": 7,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Surv_Int": 60,
+              "Class": 60,
+              "Rainfall": 10,
+              "NDVI": 10,
+              "W_per": 10,
+              "DP": 11,
+              "RDP": 10,
+              "Qcdk": 10,
+              "Qbsne": 10,
+              "NetVol": 60,
+              "TotVol": 60,
+              "IMB": 60,
+              "Rough_5cm": 50,
+              "Rough_10cm": 50,
+              "Rough_20cm": 50,
+              "Rough_30cm": 50,
+              "DeltaRough_5cm": 50,
+              "DeltaRough_10cm": 50,
+              "DeltaRough_20cm": 50,
+              "DeltaRough_30cm": 50,
+              "Cover_Area": 60
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Surv_Int": "Feb11_Mar19",
+                "Class": "All",
+                "Rainfall": "16.002",
+                "NDVI": "0.1",
+                "W_per": "17.61365773",
+                "DP": "4.045390789",
+                "RDP": "2.567800339",
+                "Qcdk": "86872.52285",
+                "Qbsne": "1.538197675",
+                "NetVol": "0.381453247",
+                "TotVol": "1.904901733",
+                "IMB": "10.01241272",
+                "Rough_5cm": "",
+                "Rough_10cm": "",
+                "Rough_20cm": "",
+                "Rough_30cm": "",
+                "DeltaRough_5cm": "",
+                "DeltaRough_10cm": "",
+                "DeltaRough_20cm": "",
+                "DeltaRough_30cm": "",
+                "Cover_Area": "27908"
+              },
+              {
+                "Surv_Int": "Mar19_Apr14",
+                "Class": "All",
+                "Rainfall": "2.032",
+                "NDVI": "0.107",
+                "W_per": "34.31641518",
+                "DP": "18.85473945",
+                "RDP": "17.458874",
+                "Qcdk": "169556.2422",
+                "Qbsne": "6.588068889",
+                "NetVol": "0.732839966",
+                "TotVol": "2.096898804",
+                "IMB": "17.47437608",
+                "Rough_5cm": "",
+                "Rough_10cm": "",
+                "Rough_20cm": "",
+                "Rough_30cm": "",
+                "DeltaRough_5cm": "",
+                "DeltaRough_10cm": "",
+                "DeltaRough_20cm": "",
+                "DeltaRough_30cm": "",
+                "Cover_Area": "27908"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        }
+      ],
+      "benchmark_labels_created": 0,
+      "field_study_footprints_verified": 0,
+      "analogue_verdicts_created": 0
+    },
+    {
+      "source_id": "usgs_las_vegas_paleowetland_aeolian_2021",
+      "item_id": "6061e55ad34ec5fa65f12e77",
+      "title": "Supporting data for Aeolian sediments in paleowetland deposits of the Las Vegas Formation",
+      "doi": "10.5066/P96578BP",
+      "official_usgs_landing_page": "https://www.usgs.gov/data/supporting-data-physical-and-chemical-evidence-aeolian-component-paleowetland-deposits",
+      "official_license": "CC0 1.0 Universal",
+      "citation": "Goldstein, H.L., 2021, Supporting data for Aeolian sediments in paleowetland deposits of the Las Vegas Formation: U.S. Geological Survey data release, https://doi.org/10.5066/P96578BP.",
+      "publisher": null,
+      "publication_date": [
+        {
+          "type": "Publication",
+          "dateString": "2021-03-29",
+          "label": "Publication Date"
+        },
+        {
+          "type": "Start",
+          "dateString": "2015",
+          "label": ""
+        },
+        {
+          "type": "End",
+          "dateString": "2019",
+          "label": ""
+        }
+      ],
+      "source_summary": "The Las Vegas Formation (LVF) is a well-characterized sequence of groundwater discharge (GWD) deposits exposed in and around the Las Vegas Valley in southern Nevada. Nearly monolithologic bedrock surrounds the valley and provides an excellent opportunity to test the hypothesis that GWD deposits include an aeolian component. Mineralogical data indicate that the LVF sediments are dominated by carbonate minerals, similar to the local bedrock, but silicate minerals are also present. The median particle size is ~35 µm, consistent with modern dust in the region, and magnetic properties contrast strongly with local bedrock, implying an extralocal origin. By combining geochemical data from the LVF sediments and modern dust, we found that an [...]",
+      "source_rights_text": null,
+      "source_contacts": [
+        {
+          "type": "Point of Contact",
+          "organization": {
+            "displayText": "Geosciences and Environmental Change Science Center"
+          },
+          "name": "Harland L Goldstein",
+          "email": "hgoldstein@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {
+            "displayText": "Geosciences and Environmental Change Science Center"
+          },
+          "name": "Harland L Goldstein",
+          "email": "hgoldstein@usgs.gov"
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {
+            "displayText": "Geosciences and Environmental Change Science Center"
+          },
+          "name": "Harland L Goldstein",
+          "email": "hgoldstein@usgs.gov"
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": null,
+          "name": "Geosciences and Environmental Change Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {
+            "directoryId": "64221",
+            "displayText": "Core Science Systems"
+          },
+          "name": "Core Science Systems",
+          "email": null
+        }
+      ],
+      "source_spatial_metadata": {
+        "boundingBox": {
+          "minX": -115.4861,
+          "maxX": -115.141,
+          "minY": 36.59381,
+          "maxY": 36.81989
+        }
+      },
+      "source_item_modified": null,
+      "expected_record_count": null,
+      "observed_file_record_counts": [
+        171,
+        22,
+        24,
+        4,
+        110,
+        46,
+        22,
+        46,
+        69,
+        69
+      ],
+      "expected_record_count_check": "not_applicable",
+      "data_role": "published paleowetland/aeolian sediment particle-size, mineralogy and geochemistry support data",
+      "intended_use": "Inspect material-property and sedimentological observations for task-specific Mars paleowetland/aeolian process rehearsal; no geological equivalence is inferred.",
+      "rights_note": "The retrieved ScienceBase item detail did not populate a rights field; the official USGS data-release page separately marks the release CC0 1.0 Universal. Publish with attribution and preserve the original metadata omission in this audit.",
+      "allowed_for_repository_redistribution": true,
+      "raw_file_repository_policy": "Eligible for repository publication under CC0 after checksum and metadata review",
+      "files_downloaded": 10,
+      "files": [
+        {
+          "filename": "0_Data_Dictionary_tusk_dust.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__36%2Fbe%2F3e%2F36be3e5a20034cd2f955ed9a7ca3b2d9bb38e128",
+          "content_type": "text/csv",
+          "declared_size_bytes": 14994,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__36%2Fbe%2F3e%2F36be3e5a20034cd2f955ed9a7ca3b2d9bb38e128",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__36%2Fbe%2F3e%2F36be3e5a20034cd2f955ed9a7ca3b2d9bb38e128",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "14994",
+            "bytes_read": 14994,
+            "sha256": "c7312ed74fd532cd3e67b2da303a853214313ba6d10e2f93a7003ea9807ad74d"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/0_Data_Dictionary_tusk_dust.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Table Name",
+              "Parameter",
+              "Definition",
+              "Valid_values_or_range_of_valid_values"
+            ],
+            "record_count": 171,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Table Name": 171,
+              "Parameter": 171,
+              "Definition": 171,
+              "Valid_values_or_range_of_valid_values": 171
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Table Name": "1_wetland_sample_info",
+                "Parameter": "Sample_no",
+                "Definition": "Unique_sample_identifier",
+                "Valid_values_or_range_of_valid_values": "n/a"
+              },
+              {
+                "Table Name": "1_wetland_sample_info",
+                "Parameter": "UTM_Zone",
+                "Definition": "Universal_Transverse_Mercator_Zone_number",
+                "Valid_values_or_range_of_valid_values": "n/a"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "1_wetland_sample_info.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__1f%2F3b%2F73%2F1f3b730ab9071c04d61807410876c115f14599cd",
+          "content_type": "text/csv",
+          "declared_size_bytes": 1630,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__1f%2F3b%2F73%2F1f3b730ab9071c04d61807410876c115f14599cd",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__1f%2F3b%2F73%2F1f3b730ab9071c04d61807410876c115f14599cd",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "1630",
+            "bytes_read": 1630,
+            "sha256": "eef50071da8f2b7e871697978dbe1d581eff72155002b34ae8ccb9c79c796cfd"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/1_wetland_sample_info.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "UTM_Zone",
+              "Easting",
+              "Northing",
+              "Unit",
+              "Hydrologic_regime",
+              "Method",
+              "Age_(ka_BP)",
+              "plus_minus"
+            ],
+            "record_count": 22,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 22,
+              "UTM_Zone": 22,
+              "Easting": 22,
+              "Northing": 22,
+              "Unit": 22,
+              "Hydrologic_regime": 22,
+              "Method": 22,
+              "Age_(ka_BP)": 22,
+              "plus_minus": 22
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "18KS6-14.3",
+                "UTM_Zone": "11S",
+                "Easting": "665988",
+                "Northing": "4018505",
+                "Unit": "Bed_E2c",
+                "Hydrologic_regime": "spring-fed_stream",
+                "Method": "14-C",
+                "Age_(ka_BP)": "9.36",
+                "plus_minus": "0.11"
+              },
+              {
+                "Sample_no": "LVV-X-5",
+                "UTM_Zone": "11S",
+                "Easting": "653593",
+                "Northing": "4023954",
+                "Unit": "Bed_E2b",
+                "Hydrologic_regime": "spring-fed_stream",
+                "Method": "14-C",
+                "Age_(ka_BP)": "11.14",
+                "plus_minus": "0.06"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "2_alluvial_sample_info.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__b9%2F3a%2Fff%2Fb93aff7b10c067f4c49e2c66f3271d3a5559f348",
+          "content_type": "text/csv",
+          "declared_size_bytes": 1415,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__b9%2F3a%2Fff%2Fb93aff7b10c067f4c49e2c66f3271d3a5559f348",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__b9%2F3a%2Fff%2Fb93aff7b10c067f4c49e2c66f3271d3a5559f348",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "1415",
+            "bytes_read": 1415,
+            "sha256": "f9b7829e8891d638d076c2704490fccb1fb3ef891259930b4fcec14d0a0a458b"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/2_alluvial_sample_info.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "Area",
+              "UTM_Zone",
+              "Easting",
+              "Northing",
+              "Size_fraction_collected"
+            ],
+            "record_count": 24,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 24,
+              "Area": 24,
+              "UTM_Zone": 24,
+              "Easting": 24,
+              "Northing": 24,
+              "Size_fraction_collected": 24
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "CC-1",
+                "Area": "Corn_Creek",
+                "UTM_Zone": "11S",
+                "Easting": "646229",
+                "Northing": "4039295",
+                "Size_fraction_collected": "<2mm"
+              },
+              {
+                "Sample_no": "CC-2",
+                "Area": "Corn_Creek",
+                "UTM_Zone": "11S",
+                "Easting": "645276",
+                "Northing": "4050865",
+                "Size_fraction_collected": "<2mm"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "3_dust_trap_info.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__dd%2Fe1%2F77%2Fdde177f3d60326e2de5b321390fc7d9127debe0e",
+          "content_type": "text/csv",
+          "declared_size_bytes": 453,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__dd%2Fe1%2F77%2Fdde177f3d60326e2de5b321390fc7d9127debe0e",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__dd%2Fe1%2F77%2Fdde177f3d60326e2de5b321390fc7d9127debe0e",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "453",
+            "bytes_read": 453,
+            "sha256": "72822680bbdaa59e45a42eb9deb03debb2d46cc275e029453b2c0aa3f4884e70"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/3_dust_trap_info.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Dust_Trap_no",
+              "Area",
+              "UTM_Zone",
+              "Easting",
+              "Northing",
+              "Date_Range_Particle Size",
+              "Date_Range_Calcium_Carbonate%",
+              "Date_Range_Chemistry"
+            ],
+            "record_count": 4,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Dust_Trap_no": 4,
+              "Area": 4,
+              "UTM_Zone": 4,
+              "Easting": 4,
+              "Northing": 4,
+              "Date_Range_Particle Size": 4,
+              "Date_Range_Calcium_Carbonate%": 4,
+              "Date_Range_Chemistry": 4
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Dust_Trap_no": "T16",
+                "Area": "Tule_Springs_National_Monument",
+                "UTM_Zone": "11S",
+                "Easting": "650990",
+                "Northing": "4027017",
+                "Date_Range_Particle Size": "1984-1999_2005-2011",
+                "Date_Range_Calcium_Carbonate%": "1984-1999",
+                "Date_Range_Chemistry": "1991"
+              },
+              {
+                "Dust_Trap_no": "T17",
+                "Area": "Kyle_Canyon",
+                "UTM_Zone": "11S",
+                "Easting": "630851",
+                "Northing": "4016212",
+                "Date_Range_Particle Size": "1985-1987",
+                "Date_Range_Calcium_Carbonate%": "1984-1988",
+                "Date_Range_Chemistry": "no_data"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "4_particle_size_summary.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__ac%2F4e%2Fe7%2Fac4ee7d6dd7f24ece70421ddd9706deced52917c",
+          "content_type": "text/csv",
+          "declared_size_bytes": 5119,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__ac%2F4e%2Fe7%2Fac4ee7d6dd7f24ece70421ddd9706deced52917c",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__ac%2F4e%2Fe7%2Fac4ee7d6dd7f24ece70421ddd9706deced52917c",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "5119",
+            "bytes_read": 5119,
+            "sha256": "eefff159f439b91e6de491c612879ad2f4d5b1bc86b7c3b1fc86cdcf48b04970"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/4_particle_size_summary.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "Sample_Type",
+              "Sand_percent",
+              "Silt_percent",
+              "Clay_percent"
+            ],
+            "record_count": 110,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 110,
+              "Sample_Type": 110,
+              "Sand_percent": 110,
+              "Silt_percent": 110,
+              "Clay_percent": 110
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "18KS6-14.3",
+                "Sample_Type": "Las_Vegas_Formation_Sediments",
+                "Sand_percent": "63.64",
+                "Silt_percent": "29.99",
+                "Clay_percent": "6.37"
+              },
+              {
+                "Sample_no": "LVV-X-5",
+                "Sample_Type": "Las_Vegas_Formation_Sediments",
+                "Sand_percent": "3.48",
+                "Silt_percent": "75.45",
+                "Clay_percent": "21.07"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "5_particle_size_detail.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__97%2F36%2Fde%2F9736def76b2f544651b02339e583ee8aee1681e6",
+          "content_type": "text/csv",
+          "declared_size_bytes": 11770,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__97%2F36%2Fde%2F9736def76b2f544651b02339e583ee8aee1681e6",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__97%2F36%2Fde%2F9736def76b2f544651b02339e583ee8aee1681e6",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "11770",
+            "bytes_read": 11770,
+            "sha256": "f2995de169194386e09c2a79a0779ea1f1084e6ce05fe82bcb93acdf8c46e240"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/5_particle_size_detail.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "2000-1680_micrometers",
+              "1680-1414_micrometers",
+              "1414-1189_micrometers",
+              "1189-1000_micrometers",
+              "1000-841_micrometers",
+              "841-707_micrometers",
+              "707-595_micrometers",
+              "595-500_micrometers",
+              "500-420_micrometers",
+              "420-354_micrometers",
+              "354-297_micrometers",
+              "297-250_micrometers",
+              "250-210_micrometers",
+              "210-177_micrometers",
+              "177-149_micrometers",
+              "149-125_micrometers",
+              "125-105_micrometers",
+              "105-88_micrometers",
+              "88-74_micrometers",
+              "74-63_micrometers",
+              "63-53_micrometers",
+              "53-44_micrometers",
+              "44-37_micrometers",
+              "37-31.2_micrometers",
+              "31.2-26.3_micrometers",
+              "26.3-22.1_micrometers",
+              "22.1-18.6_micrometers",
+              "18.6-15.6_micrometers",
+              "15.6-13.1_micrometers",
+              "13.1-11_micrometers",
+              "11-9.3_micrometers",
+              "9.3-7.8_micrometers",
+              "7.8-6.6_micrometers",
+              "6.6-5.5_micrometers",
+              "5.5-4.6_micrometers",
+              "4.6-3.9_micrometers",
+              "3.9-3.3_micrometers",
+              "3.3-2.8_micrometers",
+              "2.8-2.3_micrometers",
+              "2.3-1.95_micrometers",
+              "1.95-1.64_micrometers",
+              "1.64-1.38_micrometers",
+              "1.38-1.16_micrometers",
+              "1.16-0.98_micrometers",
+              "0.98-0.82_micrometers",
+              "0.82-0.69_micrometers",
+              "0.69-0.58_micrometers",
+              "0.58-0.49_micrometers",
+              "0.49-0.24_micrometers",
+              "0.24-0.12_micrometers",
+              "0.12-0.06_micrometers"
+            ],
+            "record_count": 46,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 46,
+              "2000-1680_micrometers": 46,
+              "1680-1414_micrometers": 46,
+              "1414-1189_micrometers": 46,
+              "1189-1000_micrometers": 46,
+              "1000-841_micrometers": 46,
+              "841-707_micrometers": 46,
+              "707-595_micrometers": 46,
+              "595-500_micrometers": 46,
+              "500-420_micrometers": 46,
+              "420-354_micrometers": 46,
+              "354-297_micrometers": 46,
+              "297-250_micrometers": 46,
+              "250-210_micrometers": 46,
+              "210-177_micrometers": 46,
+              "177-149_micrometers": 46,
+              "149-125_micrometers": 46,
+              "125-105_micrometers": 46,
+              "105-88_micrometers": 46,
+              "88-74_micrometers": 46,
+              "74-63_micrometers": 46,
+              "63-53_micrometers": 46,
+              "53-44_micrometers": 46,
+              "44-37_micrometers": 46,
+              "37-31.2_micrometers": 46,
+              "31.2-26.3_micrometers": 46,
+              "26.3-22.1_micrometers": 46,
+              "22.1-18.6_micrometers": 46,
+              "18.6-15.6_micrometers": 46,
+              "15.6-13.1_micrometers": 46,
+              "13.1-11_micrometers": 46,
+              "11-9.3_micrometers": 46,
+              "9.3-7.8_micrometers": 46,
+              "7.8-6.6_micrometers": 46,
+              "6.6-5.5_micrometers": 46,
+              "5.5-4.6_micrometers": 46,
+              "4.6-3.9_micrometers": 46,
+              "3.9-3.3_micrometers": 46,
+              "3.3-2.8_micrometers": 46,
+              "2.8-2.3_micrometers": 46,
+              "2.3-1.95_micrometers": 46,
+              "1.95-1.64_micrometers": 46,
+              "1.64-1.38_micrometers": 46,
+              "1.38-1.16_micrometers": 46,
+              "1.16-0.98_micrometers": 46,
+              "0.98-0.82_micrometers": 46,
+              "0.82-0.69_micrometers": 46,
+              "0.69-0.58_micrometers": 46,
+              "0.58-0.49_micrometers": 46,
+              "0.49-0.24_micrometers": 46,
+              "0.24-0.12_micrometers": 46,
+              "0.12-0.06_micrometers": 46
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "18KS6-14.3",
+                "2000-1680_micrometers": "0",
+                "1680-1414_micrometers": "0",
+                "1414-1189_micrometers": "0",
+                "1189-1000_micrometers": "0",
+                "1000-841_micrometers": "0",
+                "841-707_micrometers": "0",
+                "707-595_micrometers": "0",
+                "595-500_micrometers": "0",
+                "500-420_micrometers": "0",
+                "420-354_micrometers": "0",
+                "354-297_micrometers": "0",
+                "297-250_micrometers": "0.01",
+                "250-210_micrometers": "1.54",
+                "210-177_micrometers": "4.79",
+                "177-149_micrometers": "7.85",
+                "149-125_micrometers": "10.33",
+                "125-105_micrometers": "11.32",
+                "105-88_micrometers": "11.17",
+                "88-74_micrometers": "9.55",
+                "74-63_micrometers": "7.08",
+                "63-53_micrometers": "5.57",
+                "53-44_micrometers": "3.99",
+                "44-37_micrometers": "2.43",
+                "37-31.2_micrometers": "1.74",
+                "31.2-26.3_micrometers": "1.51",
+                "26.3-22.1_micrometers": "1.55",
+                "22.1-18.6_micrometers": "1.62",
+                "18.6-15.6_micrometers": "1.7",
+                "15.6-13.1_micrometers": "1.66",
+                "13.1-11_micrometers": "1.56",
+                "11-9.3_micrometers": "1.36",
+                "9.3-7.8_micrometers": "1.27",
+                "7.8-6.6_micrometers": "1.09",
+                "6.6-5.5_micrometers": "1.09",
+                "5.5-4.6_micrometers": "0.99",
+                "4.6-3.9_micrometers": "0.86",
+                "3.9-3.3_micrometers": "0.82",
+                "3.3-2.8_micrometers": "0.76",
+                "2.8-2.3_micrometers": "0.83",
+                "2.3-1.95_micrometers": "0.62",
+                "1.95-1.64_micrometers": "0.58",
+                "1.64-1.38_micrometers": "0.51",
+                "1.38-1.16_micrometers": "0.46",
+                "1.16-0.98_micrometers": "0.42",
+                "0.98-0.82_micrometers": "0.41",
+                "0.82-0.69_micrometers": "0.35",
+                "0.69-0.58_micrometers": "0.29",
+                "0.58-0.49_micrometers": "0.21",
+                "0.49-0.24_micrometers": "0.1",
+                "0.24-0.12_micrometers": "0",
+                "0.12-0.06_micrometers": "0"
+              },
+              {
+                "Sample_no": "LVV-X-5",
+                "2000-1680_micrometers": "0",
+                "1680-1414_micrometers": "0",
+                "1414-1189_micrometers": "0",
+                "1189-1000_micrometers": "0",
+                "1000-841_micrometers": "0",
+                "841-707_micrometers": "0",
+                "707-595_micrometers": "0",
+                "595-500_micrometers": "0.02",
+                "500-420_micrometers": "0.03",
+                "420-354_micrometers": "0.03",
+                "354-297_micrometers": "0.03",
+                "297-250_micrometers": "0.03",
+                "250-210_micrometers": "0.03",
+                "210-177_micrometers": "0.05",
+                "177-149_micrometers": "0.09",
+                "149-125_micrometers": "0.18",
+                "125-105_micrometers": "0.34",
+                "105-88_micrometers": "0.59",
+                "88-74_micrometers": "0.89",
+                "74-63_micrometers": "1.16",
+                "63-53_micrometers": "1.62",
+                "53-44_micrometers": "2.19",
+                "44-37_micrometers": "2.46",
+                "37-31.2_micrometers": "2.84",
+                "31.2-26.3_micrometers": "3.3",
+                "26.3-22.1_micrometers": "3.91",
+                "22.1-18.6_micrometers": "4.48",
+                "18.6-15.6_micrometers": "5.23",
+                "15.6-13.1_micrometers": "5.85",
+                "13.1-11_micrometers": "6.4",
+                "11-9.3_micrometers": "6.51",
+                "9.3-7.8_micrometers": "6.96",
+                "7.8-6.6_micrometers": "6.48",
+                "6.6-5.5_micrometers": "6.66",
+                "5.5-4.6_micrometers": "5.87",
+                "4.6-3.9_micrometers": "4.71",
+                "3.9-3.3_micrometers": "4.02",
+                "3.3-2.8_micrometers": "3.24",
+                "2.8-2.3_micrometers": "3.06",
+                "2.3-1.95_micrometers": "2.01",
+                "1.95-1.64_micrometers": "1.68",
+                "1.64-1.38_micrometers": "1.38",
+                "1.38-1.16_micrometers": "1.2",
+                "1.16-0.98_micrometers": "1.07",
+                "0.98-0.82_micrometers": "1.04",
+                "0.82-0.69_micrometers": "0.9",
+                "0.69-0.58_micrometers": "0.74",
+                "0.58-0.49_micrometers": "0.49",
+                "0.49-0.24_micrometers": "0.23",
+                "0.24-0.12_micrometers": "0",
+                "0.12-0.06_micrometers": "0"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "6_mineralogy_wetland_samples.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__6e%2F54%2F9c%2F6e549c39983d8e1910d9a3eb277965945fd455b2",
+          "content_type": "text/csv",
+          "declared_size_bytes": 1390,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__6e%2F54%2F9c%2F6e549c39983d8e1910d9a3eb277965945fd455b2",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__6e%2F54%2F9c%2F6e549c39983d8e1910d9a3eb277965945fd455b2",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "1390",
+            "bytes_read": 1390,
+            "sha256": "82c9a0523ea79d3383b679264df9e3c0f1e8042409b749237abd81bb2eb84584"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/6_mineralogy_wetland_samples.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "Quartz_percent",
+              "Calcite_percent",
+              "Dolomite_percent",
+              "Plagioclase_percent",
+              "K-Feldspar_percent",
+              "Mica_percent",
+              "Kaolinite-Chlorite_percent",
+              "Kaolinite_percent",
+              "Amphibole_percent",
+              "Gypsum_percent",
+              "Montmorillonite_percent"
+            ],
+            "record_count": 22,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 22,
+              "Quartz_percent": 22,
+              "Calcite_percent": 22,
+              "Dolomite_percent": 22,
+              "Plagioclase_percent": 22,
+              "K-Feldspar_percent": 22,
+              "Mica_percent": 22,
+              "Kaolinite-Chlorite_percent": 22,
+              "Kaolinite_percent": 22,
+              "Amphibole_percent": 22,
+              "Gypsum_percent": 22,
+              "Montmorillonite_percent": 22
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "18KS6-14.3",
+                "Quartz_percent": "9.33",
+                "Calcite_percent": "20.64",
+                "Dolomite_percent": "42.46",
+                "Plagioclase_percent": "22.8",
+                "K-Feldspar_percent": "4.77",
+                "Mica_percent": "0",
+                "Kaolinite-Chlorite_percent": "0",
+                "Kaolinite_percent": "0",
+                "Amphibole_percent": "0",
+                "Gypsum_percent": "0",
+                "Montmorillonite_percent": "0"
+              },
+              {
+                "Sample_no": "LVV-X-5",
+                "Quartz_percent": "4.35",
+                "Calcite_percent": "52.12",
+                "Dolomite_percent": "40.25",
+                "Plagioclase_percent": "2.03",
+                "K-Feldspar_percent": "0.77",
+                "Mica_percent": "0.49",
+                "Kaolinite-Chlorite_percent": "0",
+                "Kaolinite_percent": "0",
+                "Amphibole_percent": "0",
+                "Gypsum_percent": "0",
+                "Montmorillonite_percent": "0"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "7_mineralogy_alluvial_samples.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__78%2Ff1%2F13%2F78f113ffc0349de164df40677074da7766b8972d",
+          "content_type": "text/csv",
+          "declared_size_bytes": 1898,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__78%2Ff1%2F13%2F78f113ffc0349de164df40677074da7766b8972d",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__78%2Ff1%2F13%2F78f113ffc0349de164df40677074da7766b8972d",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "1898",
+            "bytes_read": 1898,
+            "sha256": "ce01d4eadacccafc48b9b1824ca1a022665b43f5f0573b84fc78d0573657e39a"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/7_mineralogy_alluvial_samples.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "Size_fraction",
+              "Quartz_percent",
+              "Calcite_percent",
+              "Dolomite_percent",
+              "Plagioclase_percent",
+              "K-Feldspar_percent",
+              "Mica_percent",
+              "Amphibole_percent",
+              "Gypsum_percent"
+            ],
+            "record_count": 46,
+            "empty_rows": 0,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 46,
+              "Size_fraction": 46,
+              "Quartz_percent": 46,
+              "Calcite_percent": 46,
+              "Dolomite_percent": 46,
+              "Plagioclase_percent": 46,
+              "K-Feldspar_percent": 46,
+              "Mica_percent": 46,
+              "Amphibole_percent": 46,
+              "Gypsum_percent": 46
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "CC-1",
+                "Size_fraction": "<2mm",
+                "Quartz_percent": "4.4",
+                "Calcite_percent": "10",
+                "Dolomite_percent": "83.2",
+                "Plagioclase_percent": "0.7",
+                "K-Feldspar_percent": "1",
+                "Mica_percent": "0",
+                "Amphibole_percent": "0.8",
+                "Gypsum_percent": "0"
+              },
+              {
+                "Sample_no": "CC-2",
+                "Size_fraction": "<2mm",
+                "Quartz_percent": "4",
+                "Calcite_percent": "11.5",
+                "Dolomite_percent": "80.6",
+                "Plagioclase_percent": "1.9",
+                "K-Feldspar_percent": "1.9",
+                "Mica_percent": "0",
+                "Amphibole_percent": "0",
+                "Gypsum_percent": "0"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "8_magnetic_susceptibilty.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__c9%2F93%2F44%2Fc9934462ab52f09d0a815e52b352c8afdf446af7",
+          "content_type": "text/csv",
+          "declared_size_bytes": 2791,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__c9%2F93%2F44%2Fc9934462ab52f09d0a815e52b352c8afdf446af7",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__c9%2F93%2F44%2Fc9934462ab52f09d0a815e52b352c8afdf446af7",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "2791",
+            "bytes_read": 2791,
+            "sha256": "21bf679b5c13d96b4195ab198cc534aaaad992ffea2e04ed4827c28fc56813b7"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/8_magnetic_susceptibilty.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "Sample_Type",
+              "MSlf_meters_cubed_per_kilogram"
+            ],
+            "record_count": 69,
+            "empty_rows": 76,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 0,
+            "blank_header_column_positions_1_based": [],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 69,
+              "Sample_Type": 68,
+              "MSlf_meters_cubed_per_kilogram": 68
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "18KS6-14.3",
+                "Sample_Type": "Las_Vegas_Formation_Sediments",
+                "MSlf_meters_cubed_per_kilogram": "not_determined"
+              },
+              {
+                "Sample_no": "LVV-X-5",
+                "Sample_Type": "Las_Vegas_Formation_Sediments",
+                "MSlf_meters_cubed_per_kilogram": "1.86E-07"
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        },
+        {
+          "filename": "9_geochemistry.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__df%2F22%2F58%2Fdf2258feb84e9aedcb361fbd25a64faf23490d21",
+          "content_type": "text/csv",
+          "declared_size_bytes": 26352,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__df%2F22%2F58%2Fdf2258feb84e9aedcb361fbd25a64faf23490d21",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6061e55ad34ec5fa65f12e77?f=__disk__df%2F22%2F58%2Fdf2258feb84e9aedcb361fbd25a64faf23490d21",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "26352",
+            "bytes_read": 26352,
+            "sha256": "6bb03f1fd8190fffa1f1147ce22062b356cd7631b31e6868c1b0a019264ac2a8"
+          },
+          "local_path": "usgs_las_vegas_paleowetland_aeolian_2021/9_geochemistry.csv",
+          "csv": {
+            "encoding": "decoded_with_utf8_sig_or_compatible_fallback",
+            "delimiter": ",",
+            "header": [
+              "Sample_no",
+              "Sample_Type",
+              "Al_percent_xrf",
+              "Ca_percent_xrf",
+              "Fe_percent_xrf",
+              "K_percent_xrf",
+              "Mg_percent_xrf",
+              "P_percent_xrf",
+              "S_percent_xrf",
+              "Si_percent_xrf",
+              "Ti_percent_xrf",
+              "Ag_ppm_icp",
+              "As_ppm_icp",
+              "B_ppm_icp",
+              "Ba_ppm_icp",
+              "Be_ppm_icp",
+              "Bi_ppm_icp",
+              "Cd_ppm_icp",
+              "Ce_ppm_icp",
+              "Co_ppm_icp",
+              "Cr_ppm_icp",
+              "Cs_ppm_icp",
+              "Cu_ppm_icp",
+              "Dy_ppm_icp",
+              "Er_ppm_icp",
+              "Eu_ppm_icp",
+              "Ga_ppm_icp",
+              "Gd_ppm_icp",
+              "Ge_ppm_icp",
+              "Hf_ppm_icp",
+              "Ho_ppm_icp",
+              "In_ppm_icp",
+              "La_ppm_icp",
+              "Li_ppm_icp",
+              "Lu_ppm_icp",
+              "Mn_ppm_icp",
+              "Mo_ppm_icp",
+              "Nb_ppm_icp",
+              "Nd_ppm_icp",
+              "Ni_ppm_icp",
+              "Pb_ppm_icp",
+              "Pr_ppm_icp",
+              "Rb_ppm_icp",
+              "Sb_ppm_icp",
+              "Sc_ppm_icp",
+              "Se_ppm_icp",
+              "Sm_ppm_icp",
+              "Sn_ppm_icp",
+              "Sr_ppm_icp",
+              "Ta_ppm_icp",
+              "Tb_ppm_icp",
+              "Te_ppm_icp",
+              "Th_ppm_icp",
+              "Tl_ppm_icp",
+              "Tm_ppm_icp",
+              "U_ppm_icp",
+              "V_ppm_icp",
+              "W_ppm_icp",
+              "Y_ppm_icp",
+              "Yb_ppm_icp",
+              "Zn_ppm_icp",
+              "Zr_ppm_icp",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "record_count": 69,
+            "empty_rows": 72,
+            "rows_with_field_count_mismatch": 0,
+            "blank_header_column_count": 11,
+            "blank_header_column_positions_1_based": [
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73
+            ],
+            "duplicate_named_headers": [],
+            "nonempty_values_per_column": {
+              "Sample_no": 69,
+              "Sample_Type": 68,
+              "Al_percent_xrf": 68,
+              "Ca_percent_xrf": 68,
+              "Fe_percent_xrf": 68,
+              "K_percent_xrf": 68,
+              "Mg_percent_xrf": 68,
+              "P_percent_xrf": 68,
+              "S_percent_xrf": 68,
+              "Si_percent_xrf": 68,
+              "Ti_percent_xrf": 68,
+              "Ag_ppm_icp": 68,
+              "As_ppm_icp": 68,
+              "B_ppm_icp": 68,
+              "Ba_ppm_icp": 68,
+              "Be_ppm_icp": 68,
+              "Bi_ppm_icp": 68,
+              "Cd_ppm_icp": 68,
+              "Ce_ppm_icp": 68,
+              "Co_ppm_icp": 68,
+              "Cr_ppm_icp": 68,
+              "Cs_ppm_icp": 68,
+              "Cu_ppm_icp": 68,
+              "Dy_ppm_icp": 68,
+              "Er_ppm_icp": 68,
+              "Eu_ppm_icp": 68,
+              "Ga_ppm_icp": 68,
+              "Gd_ppm_icp": 68,
+              "Ge_ppm_icp": 68,
+              "Hf_ppm_icp": 68,
+              "Ho_ppm_icp": 68,
+              "In_ppm_icp": 68,
+              "La_ppm_icp": 68,
+              "Li_ppm_icp": 68,
+              "Lu_ppm_icp": 68,
+              "Mn_ppm_icp": 68,
+              "Mo_ppm_icp": 68,
+              "Nb_ppm_icp": 68,
+              "Nd_ppm_icp": 68,
+              "Ni_ppm_icp": 68,
+              "Pb_ppm_icp": 68,
+              "Pr_ppm_icp": 68,
+              "Rb_ppm_icp": 68,
+              "Sb_ppm_icp": 68,
+              "Sc_ppm_icp": 68,
+              "Se_ppm_icp": 68,
+              "Sm_ppm_icp": 68,
+              "Sn_ppm_icp": 68,
+              "Sr_ppm_icp": 68,
+              "Ta_ppm_icp": 68,
+              "Tb_ppm_icp": 68,
+              "Te_ppm_icp": 68,
+              "Th_ppm_icp": 68,
+              "Tl_ppm_icp": 68,
+              "Tm_ppm_icp": 68,
+              "U_ppm_icp": 68,
+              "V_ppm_icp": 68,
+              "W_ppm_icp": 68,
+              "Y_ppm_icp": 68,
+              "Yb_ppm_icp": 68,
+              "Zn_ppm_icp": 68,
+              "Zr_ppm_icp": 68,
+              "__blank_column_63": 22,
+              "__blank_column_64": 22,
+              "__blank_column_65": 22,
+              "__blank_column_66": 22,
+              "__blank_column_67": 22,
+              "__blank_column_68": 22,
+              "__blank_column_69": 22,
+              "__blank_column_70": 22,
+              "__blank_column_71": 22,
+              "__blank_column_72": 22,
+              "__blank_column_73": 22
+            },
+            "coordinate_columns": {
+              "latitude_column": null,
+              "longitude_column": null,
+              "coordinate_rows_valid": null,
+              "coordinate_rows_invalid_or_missing": null,
+              "extent_wgs84": null
+            },
+            "first_two_records_preview": [
+              {
+                "Sample_no": "18KS6-14.3",
+                "Sample_Type": "Las_Vegas_Formation_Sediments",
+                "Al_percent_xrf": "2.13",
+                "Ca_percent_xrf": "13.6",
+                "Fe_percent_xrf": "0.87",
+                "K_percent_xrf": "0.84",
+                "Mg_percent_xrf": "3.19",
+                "P_percent_xrf": "0.04",
+                "S_percent_xrf": "<0.1",
+                "Si_percent_xrf": "22.3",
+                "Ti_percent_xrf": "0.13",
+                "Ag_ppm_icp": "<1",
+                "As_ppm_icp": "<5",
+                "B_ppm_icp": "23",
+                "Ba_ppm_icp": "302",
+                "Be_ppm_icp": "<5",
+                "Bi_ppm_icp": "<0.1",
+                "Cd_ppm_icp": "0.2",
+                "Ce_ppm_icp": "33.6",
+                "Co_ppm_icp": "3.1",
+                "Cr_ppm_icp": "21",
+                "Cs_ppm_icp": "1.3",
+                "Cu_ppm_icp": "18",
+                "Dy_ppm_icp": "1.94",
+                "Er_ppm_icp": "1.22",
+                "Eu_ppm_icp": "0.43",
+                "Ga_ppm_icp": "6.41",
+                "Gd_ppm_icp": "2.35",
+                "Ge_ppm_icp": "<1",
+                "Hf_ppm_icp": "6",
+                "Ho_ppm_icp": "0.38",
+                "In_ppm_icp": "<0.2",
+                "La_ppm_icp": "16.5",
+                "Li_ppm_icp": "14",
+                "Lu_ppm_icp": "0.2",
+                "Mn_ppm_icp": "200",
+                "Mo_ppm_icp": "<2",
+                "Nb_ppm_icp": "5.4",
+                "Nd_ppm_icp": "14.7",
+                "Ni_ppm_icp": "<5",
+                "Pb_ppm_icp": "8",
+                "Pr_ppm_icp": "4.1",
+                "Rb_ppm_icp": "32.8",
+                "Sb_ppm_icp": "0.6",
+                "Sc_ppm_icp": "<5",
+                "Se_ppm_icp": "<5",
+                "Sm_ppm_icp": "2.7",
+                "Sn_ppm_icp": "<1",
+                "Sr_ppm_icp": "419",
+                "Ta_ppm_icp": "<0.5",
+                "Tb_ppm_icp": "0.36",
+                "Te_ppm_icp": "<0.5",
+                "Th_ppm_icp": "5.3",
+                "Tl_ppm_icp": "<0.5",
+                "Tm_ppm_icp": "0.18",
+                "U_ppm_icp": "1.68",
+                "V_ppm_icp": "28",
+                "W_ppm_icp": "<1",
+                "Y_ppm_icp": "11",
+                "Yb_ppm_icp": "1.2",
+                "Zn_ppm_icp": "18",
+                "Zr_ppm_icp": "222",
+                "": ""
+              },
+              {
+                "Sample_no": "LVV-X-5",
+                "Sample_Type": "Las_Vegas_Formation_Sediments",
+                "Al_percent_xrf": "2.2",
+                "Ca_percent_xrf": "22.9",
+                "Fe_percent_xrf": "0.97",
+                "K_percent_xrf": "0.88",
+                "Mg_percent_xrf": "3.95",
+                "P_percent_xrf": "0.08",
+                "S_percent_xrf": "0.4",
+                "Si_percent_xrf": "10.5",
+                "Ti_percent_xrf": "0.12",
+                "Ag_ppm_icp": "<1",
+                "As_ppm_icp": "<5",
+                "B_ppm_icp": "38",
+                "Ba_ppm_icp": "147",
+                "Be_ppm_icp": "<5",
+                "Bi_ppm_icp": "0.1",
+                "Cd_ppm_icp": "0.8",
+                "Ce_ppm_icp": "24.7",
+                "Co_ppm_icp": "4",
+                "Cr_ppm_icp": "39",
+                "Cs_ppm_icp": "1.9",
+                "Cu_ppm_icp": "12",
+                "Dy_ppm_icp": "2.01",
+                "Er_ppm_icp": "1.11",
+                "Eu_ppm_icp": "0.43",
+                "Ga_ppm_icp": "5.27",
+                "Gd_ppm_icp": "2.11",
+                "Ge_ppm_icp": "<1",
+                "Hf_ppm_icp": "1",
+                "Ho_ppm_icp": "0.4",
+                "In_ppm_icp": "<0.2",
+                "La_ppm_icp": "15.5",
+                "Li_ppm_icp": "22",
+                "Lu_ppm_icp": "0.16",
+                "Mn_ppm_icp": "268",
+                "Mo_ppm_icp": "<2",
+                "Nb_ppm_icp": "2.3",
+                "Nd_ppm_icp": "12.8",
+                "Ni_ppm_icp": "23",
+                "Pb_ppm_icp": "7",
+                "Pr_ppm_icp": "3.26",
+                "Rb_ppm_icp": "35.3",
+                "Sb_ppm_icp": "0.6",
+                "Sc_ppm_icp": "<5",
+                "Se_ppm_icp": "<5",
+                "Sm_ppm_icp": "2.2",
+                "Sn_ppm_icp": "8",
+                "Sr_ppm_icp": "286",
+                "Ta_ppm_icp": "<0.5",
+                "Tb_ppm_icp": "0.33",
+                "Te_ppm_icp": "<0.5",
+                "Th_ppm_icp": "3.6",
+                "Tl_ppm_icp": "<0.5",
+                "Tm_ppm_icp": "0.17",
+                "U_ppm_icp": "2.58",
+                "V_ppm_icp": "33",
+                "W_ppm_icp": "<1",
+                "Y_ppm_icp": "13",
+                "Yb_ppm_icp": "1.1",
+                "Zn_ppm_icp": "64",
+                "Zr_ppm_icp": "58.7",
+                "": ""
+              }
+            ],
+            "limitations": [
+              "CSV field names and values are reported as supplied; units and measurement semantics require the source metadata and cited publication.",
+              "A coordinate column or bounding box is not automatically a field-study polygon or instrument footprint.",
+              "Numeric values are not converted into ANALOG-X candidate labels or project field observations."
+            ]
+          }
+        }
+      ],
+      "benchmark_labels_created": 0,
+      "field_study_footprints_verified": 0,
+      "analogue_verdicts_created": 0
+    }
+  ],
+  "governance": {
+    "downloaded_source_files_are_external_research_data": true,
+    "counted_as_analogx_physical_field_observations": false,
+    "benchmark_labels_created": 0,
+    "verified_field_study_footprints": 0,
+    "candidate_window_intersections_performed": false,
+    "rover_suitability_claims": 0,
+    "rights_review_required_before_redistribution": true,
+    "repository_copy_policy": "The five selected USGS release pages explicitly mark their data releases CC0 1.0 Universal; publish the exact allowlisted CSV files with source attribution and preserve each item's author-contact advisory, metadata rights field, citation and checksum.",
+    "note": "The PAAD inventory is a published reference context. Colorado Plateau flux and Las Vegas paleowetland files are external USGS source datasets. These data can inform task-specific study design and evidence comparison, but are not new ANALOG-X field observations, independent Moon/Mars labels or proof of Earth-to-planet transferability."
+  }
+}
