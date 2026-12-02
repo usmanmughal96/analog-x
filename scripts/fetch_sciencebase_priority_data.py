@@ -51,7 +51,9 @@ PRIORITY_SOURCES: list[dict[str, Any]] = [
             "Prepare task-specific aeolian-process reference cases and inspect site "
             "attributes; do not use catalogue points as field-study polygons or automatic labels."
         ),
-        "rights_note": "USGS landing page identifies the release as CC0 1.0 Universal.",
+        "official_usgs_landing_page": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+        "official_license": "CC0 1.0 Universal",
+        "rights_note": "USGS landing page explicitly marks this release CC0 1.0 Universal.",
         "allowed_for_repository_redistribution": True,
     },
     {
@@ -69,11 +71,14 @@ PRIORITY_SOURCES: list[dict[str, Any]] = [
             "Inspect measured wind-driven sediment flux, sampler metadata, dates and "
             "site coordinates for an Earth aeolian process reference; not Mars ground truth."
         ),
+        "official_usgs_landing_page": "https://www.usgs.gov/data/aeolian-mass-flux-data-colorado-plateau",
+        "official_license": "CC0 1.0 Universal",
         "rights_note": (
-            "ScienceBase item requests that users contact the authors regarding intended "
-            "use and interpretation; downloaded only for internal inspection pending that review."
+            "The ScienceBase item requests author contact for intended use and interpretation; "
+            "the official USGS data-release page separately marks the release CC0 1.0 Universal. "
+            "Publish with attribution while retaining the contact request as an interpretation advisory."
         ),
-        "allowed_for_repository_redistribution": False,
+        "allowed_for_repository_redistribution": True,
     },
     {
         "source_id": "usgs_lees_ferry_aeolian_threshold_velocity_2022",
@@ -92,11 +97,14 @@ PRIORITY_SOURCES: list[dict[str, Any]] = [
             "and grain-size controls; this is a Colorado River sandbar/dune field study, not Mars "
             "ground truth or an ANALOG-X candidate observation."
         ),
+        "official_usgs_landing_page": "https://www.usgs.gov/data/threshold-friction-velocities-aeolian-transport-river-sourced-sand-related-moisture-content",
+        "official_license": "CC0 1.0 Universal",
         "rights_note": (
-            "ScienceBase rights text requests that users contact the authors regarding intended "
-            "use and interpretation; raw files remain in CI artifacts pending that contact."
+            "The ScienceBase item requests author contact for intended use and interpretation; "
+            "the official USGS data-release page separately marks the release CC0 1.0 Universal. "
+            "Publish with attribution while retaining the contact request as an interpretation advisory."
         ),
-        "allowed_for_repository_redistribution": False,
+        "allowed_for_repository_redistribution": True,
     },
     {
         "source_id": "usgs_lees_ferry_dune_topographic_change_2024",
@@ -114,11 +122,14 @@ PRIORITY_SOURCES: list[dict[str, Any]] = [
             "transport and dune mobility. The larger 4-minute wind CSV and raster assets are not "
             "included in this bounded intake."
         ),
+        "official_usgs_landing_page": "https://www.usgs.gov/data/compilation-topographic-data-aerial-imagery-and-land-cover-classification-collected-between",
+        "official_license": "CC0 1.0 Universal",
         "rights_note": (
-            "ScienceBase rights text requests that users contact the authors regarding intended "
-            "use and interpretation; selected summary CSVs remain in CI artifacts pending that contact."
+            "The ScienceBase item requests author contact for intended use and interpretation; "
+            "the official USGS data-release page separately marks the release CC0 1.0 Universal. "
+            "Publish with attribution while retaining the contact request as an interpretation advisory."
         ),
-        "allowed_for_repository_redistribution": False,
+        "allowed_for_repository_redistribution": True,
     },
     {
         "source_id": "usgs_las_vegas_paleowetland_aeolian_2021",
@@ -143,11 +154,14 @@ PRIORITY_SOURCES: list[dict[str, Any]] = [
             "Inspect material-property and sedimentological observations for task-specific "
             "Mars paleowetland/aeolian process rehearsal; no geological equivalence is inferred."
         ),
+        "official_usgs_landing_page": "https://www.usgs.gov/data/supporting-data-physical-and-chemical-evidence-aeolian-component-paleowetland-deposits",
+        "official_license": "CC0 1.0 Universal",
         "rights_note": (
-            "Rights text is not populated in the retrieved item summary; retain original "
-            "citation and metadata and do not redistribute raw files until rights are reviewed."
+            "The retrieved ScienceBase item detail did not populate a rights field; the official "
+            "USGS data-release page separately marks the release CC0 1.0 Universal. Publish with "
+            "attribution and preserve the original metadata omission in this audit."
         ),
-        "allowed_for_repository_redistribution": False,
+        "allowed_for_repository_redistribution": True,
     },
 ]
 
@@ -460,6 +474,8 @@ def fetch_priority_data(
                 "item_id": source["item_id"],
                 "title": source["expected_title"],
                 "doi": source["doi"],
+                "official_usgs_landing_page": source.get("official_usgs_landing_page"),
+                "official_license": source.get("official_license"),
                 "citation": source_item.get("citation"),
                 "publisher": source_item.get("publisher"),
                 "publication_date": source_item.get("dates"),
@@ -510,7 +526,7 @@ def fetch_priority_data(
                 "candidate_window_intersections_performed": False,
                 "rover_suitability_claims": 0,
                 "rights_review_required_before_redistribution": True,
-                "repository_copy_policy": "Only the CC0 PAAD CSV may be copied into the repository; Colorado Plateau and Las Vegas files stay in CI artifacts pending rights/use review.",
+                "repository_copy_policy": "The five selected USGS release pages explicitly mark their data releases CC0 1.0 Universal; publish the exact allowlisted CSV files with source attribution and preserve each item's author-contact advisory, metadata rights field, citation and checksum.",
                 "note": (
                     "The PAAD inventory is a published reference context. Colorado Plateau "
                     "flux and Las Vegas paleowetland files are external USGS source datasets. "
