@@ -28,6 +28,21 @@ Built for the **NASA Space Apps Challenge 2026** · Participant project · **Tea
 
 ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
 
+### First quantitative finding: terrain matches do not survive every environmental test
+
+The completed Copernicus GLO-90 scan evaluated **5,852,396 terrain windows**. A separate environmental-first pilot then examined only the **first 100 terrain-ranked candidates per target** (out of each 1,200-row shortlist), joining 2023 Sentinel-2-derived land-cover classes with NASA POWER climatology. It found a much narrower set of candidates suitable for specialist review:
+
+| Target | Eligible for review | Assessed | Unresolved | Screened out |
+|---|---:|---:|---:|---:|
+| Moon | **2** | 95 | 5 | 93 |
+| Mars | **1** | 43 | 57 | 42 |
+
+The five unresolved Moon cases exceed the 5% cloud-class threshold. The 57 unresolved Mars cases have no usable land-cover record in this sample. Missing or cloud-obscured evidence is not counted as a failure or a pass.
+
+**What survived:** two Moon-target surface-screening leads (centres at 33.12280°S, 70.25923°W and 39.47807°N, 74.47716°E) and one Mars-target lead (34.02690°N, 86.45055°E). Their land-cover estimates respectively contain 80.4%, 92.8% and 64.9% bare ground. NASA POWER precipitation / humidity values are contextual climatology, not field measurements.
+
+This is a **bounded pilot, not a global environmental leaderboard**: the sample is conditioned on the existing terrain ranks, the environmental layer covers only 1,238 / 2,400 retained windows overall, and its explicit thresholds are heuristic—not calibrated planetary-analog criteria. Global terrain support is about 925 m; none of these leads is field-validated or a rover-safety assessment. [Inspect the machine-readable results](data/global_discovery/environmental_screen.json) · [Read the method and limitations](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md#environmental-first-pilot-screen).
+
 ## Explore the platform
 
 | Workspace | What you can inspect |
@@ -109,7 +124,7 @@ The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/indepen
 
 See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md), [Operational Readiness & Validation Gates](docs/OPERATIONAL_READINESS_AND_VALIDATION.md) and [Independent Reviewer Guide](docs/INDEPENDENT_REVIEWER_GUIDE.md) for protocols, evidence requirements and next actions. The [feature-weight robustness and analog benchmark note](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) explains the new shortlist-level perturbation audit and the external reference registry; its literature cases are not independent model labels.
 
-## Evidence snapshot — 29 November 2026
+## Evidence snapshot — 2 December 2026
 
 <sub>Counts describe the committed research release. They are processing and evidence counts—not competition placements or independent scientific accuracy.</sub>
 
@@ -123,9 +138,10 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | Global GLO-90 inventory | **26,475 / 26,475 land tiles** | Complete enumerated land inventory; zero reported tile failures; 5,852,396 windows evaluated |
 | Moon shortlist | **1,200 candidates** | Target-specific core terrain shortlist passes schema, ordering and rank-integrity checks |
 | Mars shortlist | **1,200 candidates** | Separate target-specific core terrain shortlist passes schema, ordering and rank-integrity checks |
-| Rank-family sensitivity | **11 blends / target** | Median top-25 overlap: Moon 7, Mars 4; one candidate per target persists through all blends; diagnostic only |
+| Rank-family sensitivity | **11 blends / target** | Median top-25 overlap: Moon 7, Mars 4; diagnostic only; not independent validation |
+| Core-feature weight robustness | **10 scenarios / target · 1,200 candidates each** | Top-25 overlap min/median/max: Moon 1/20/25, Mars 3/17.5/25; 1 Moon candidate and 0 Mars candidates remain in every scenario; same GLO-90 source, diagnostic only |
 | Planetary archive discovery | **4 HiRISE DTM · 12 MOLA · 20 LOLA records** | Catalogue discovery remains metadata-only; the selected 1.01 m/pixel HiRISE DTM has a separate processed full-raster report with co-located MOLA 64 ppd context. The separate Diviner PRP thermal summary is processed |
-| 2023 land-cover context | **2,391 / 2,400 windows** | Shortlist enrichment; not geology or field truth |
+| 2023 land-cover context | **1,238 / 2,400 windows (51.583%)** | Partial shortlist enrichment; not geology or field truth |
 | NASA POWER global context | **200 / 200 points** | Top-100-per-target coordinate context; not field measurements |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
@@ -137,7 +153,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 
 ### What “ranking ready” means
 
-The latest quantitative-validation report records the ranking release as **ready**. Both target-specific shortlists pass the required schema, core-only ordering, sequential-rank and unique-ID checks. That is **release integrity**, not scientific accuracy. The corrected 11-weight rank-family sensitivity sweep finds median top-25 overlap with the core-only list of 7 for Moon and 4 for Mars; one candidate per target remains in the top 25 at every tested weight. The two score families are derived from the same GLO-90 source, so this is sensitivity analysis rather than independent validation. No independent reviewer labels, AUC or calibrated accuracy are available. These are terrain-screening ranks—not a NASA Space Apps competition leaderboard position.
+The latest quantitative-validation report records the terrain-ranking release as **ready**. Both target-specific 1,200-row shortlists pass schema, core-only ordering, sequential-rank and unique-ID checks. That is **release integrity**, not scientific accuracy or environmental eligibility. The additional ten-scenario core-feature audit reproduces the published equal-weight scores for both targets, but top-25 membership is weight-sensitive: Moon overlap ranges from 1 to 25 (median 20), while Mars ranges from 3 to 25 (median 17.5). Only one Moon candidate and no Mars candidate remain in the top 25 under every tested scenario. The scenarios use the same GLO-90 source; they are sensitivity diagnostics, not independent validation. No independent reviewer labels, AUC or calibrated accuracy are available. These remain terrain-screening ranks—not validated analog rankings or a NASA Space Apps competition leaderboard position.
 
 ### Lunar south-pole evidence
 
