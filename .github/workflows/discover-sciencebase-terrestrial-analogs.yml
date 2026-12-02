@@ -49,7 +49,7 @@ jobs:
         run: |
           python scripts/discover_sciencebase_terrestrial_analog_data.py \
             --page-size 20 \
-            --max-pages 2 \\
+            --max-pages 2 \
             --max-detail-items 30 \
             --output /tmp/sciencebase_terrestrial_analog_discovery.json
 
