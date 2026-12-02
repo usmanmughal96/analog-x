@@ -570,8 +570,16 @@ def build_report(
                     "selection_strategy",
                     "Legacy snapshot: original top-100 terrain candidates per target only."
                 ),
+                "nominal_source_grid_resolution": power_data.get("source", {}).get(
+                    "nominal_source_grid_resolution",
+                    {
+                        "meteorological": "0.5 degrees latitude x 0.625 degrees longitude",
+                        "radiation": "1.0 degree latitude x 1.0 degree longitude"
+                    }
+                ),
                 "limitations": [
                     "Gridded climatology, not weather-station data or a forecast.",
+                    "NASA POWER standard meteorological fields use a 0.5 degree latitude x 0.625 degree longitude source grid. Multiple 5.55 km candidate windows can share one climate cell, so per-candidate API records are not independent window-scale climate measurements.",
                     "Precipitation and humidity thresholds are heuristic screening proxies, not a formal UNEP aridity-index or Köppen classification.",
                     "Two-metre air temperature and climatological precipitation do not measure surface temperature, soil moisture, subsurface ice or mineralogy.",
                 ],
