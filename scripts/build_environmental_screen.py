@@ -322,6 +322,13 @@ def build_report(
                 elif valid_pct < RULES[target]["minimum_landcover_valid_pixel_percent"]:
                     counts["landcover_below_validity_threshold"] += 1
 
+            if outcome in {
+                "landcover_validity_missing_or_invalid", "landcover_fractions_missing",
+                "landcover_unknown_class", "landcover_fraction_invalid",
+                "landcover_fraction_total_inconsistent",
+            }:
+                counts["landcover_invalid_or_inconsistent"] += 1
+
             if outcome == "landcover_cloud_fraction_above_threshold":
                 counts["cloud_unresolved"] += 1
                 unresolved_reasons[outcome] = unresolved_reasons.get(outcome, 0) + 1
