@@ -1,0 +1,70 @@
+name: Verify environmental-first shortlist screen
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_environmental_screen.py"
+      - "tests/test_environmental_screen.py"
+      - "data/global_discovery/global_discovery.json"
+      - "data/global_discovery/global_landcover_enrichment.json"
+      - "data/global_discovery/global_power_enrichment.json"
+      - "data/global_discovery/environmental_screen.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build_environmental_screen.py"
+      - "tests/test_environmental_screen.py"
+      - "data/global_discovery/global_discovery.json"
+      - "data/global_discovery/global_landcover_enrichment.json"
+      - "data/global_discovery/global_power_enrichment.json"
+      - "data/global_discovery/environmental_screen.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and run environmental-screen contract tests
+        run: |
+          python -m py_compile scripts/build_environmental_screen.py
+          python -m unittest tests.test_environmental_screen
+      - name: Rebuild the bounded screen from committed source records
+        run: |
+          python scripts/build_environmental_screen.py --output /tmp/environmental_screen.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/environmental_screen.json").read_text(encoding="utf-8"))
+          if report.get("status") != "pilot_environmental_screen":
+              raise SystemExit("Unexpected environmental-screen status")
+          scope = report.get("scope", {})
+          if scope.get("environmental_screen_sample_per_target") != 100:
+              raise SystemExit("Unexpected environmental-screen sample scope")
+          if "not a filter-before-ranking pass" not in scope.get("explicit_boundary", ""):
+              raise SystemExit("The bounded-screen limitation must remain explicit")
+          for target in ("moon", "mars"):
+              result = report["targets"][target]
+              rows = result.get("candidates", [])
+              if result["counts"]["eligible"] != len(rows):
+                  raise SystemExit(f"{target}: eligible count does not match exported candidates")
+              if [row.get("screen_rank") for row in rows] != list(range(1, len(rows) + 1)):
+                  raise SystemExit(f"{target}: screened ranks are not sequential")
+              if rows != sorted(rows, key=lambda row: (-row["core_terrain_index"], row["id"])):
+                  raise SystemExit(f"{target}: survivors are not ordered by unchanged core terrain index")
+              if any(not all(row["eligibility_checks"].values()) for row in rows):
+                  raise SystemExit(f"{target}: an exported candidate failed an environmental filter")
+              print(f"{target}: {len(rows)} eligible; {result['counts']['fully_observed']} assessed; {result['counts']['unresolved']} unresolved")
+          print("Environmental-first pilot screen contract passed; no global-ranking claim made.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analog-x-environmental-screen
+          path: /tmp/environmental_screen.json
+          if-no-files-found: error
+          retention-days: 30
