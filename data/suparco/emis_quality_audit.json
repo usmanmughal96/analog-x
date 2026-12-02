@@ -1,7 +1,6 @@
 {
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-11-30T17:06:03Z",
   "source": {
     "publisher": "SUPARCO public EMIS WFS",
     "source_path": "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
@@ -9,8 +8,6 @@
     "sha256": "caff6546cefa39bf013c60f71f77c76d93e17b238dbfbf321ea35d897bb10dc2",
     "record_count": 2363,
     "field_count": 21,
-    "first_reading_date": "2015-01-18",
-    "last_reading_date": "2026-07-25",
     "csv_columns": [
       "feature_id",
       "longitude",
@@ -53,30 +50,190 @@
   "schema_provenance": {
     "feature_type": "emis:atmospheric_data",
     "element_count": 19,
+    "elements": [
+      {
+        "name": "reading_date",
+        "type": "xsd:date",
+        "min_occurs": "1",
+        "max_occurs": "1",
+        "nillable": false
+      },
+      {
+        "name": "city",
+        "type": "xsd:string",
+        "min_occurs": "1",
+        "max_occurs": "1",
+        "nillable": false
+      },
+      {
+        "name": "aod",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "no2",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "ch4",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "co2",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "so2",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "geom",
+        "type": "gml:PointPropertyType",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "o3",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "precipitation",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "temp",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "no2sc",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "so2sc",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "co",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "cosc",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "pm25",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "humidity",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "wind_speed",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      },
+      {
+        "name": "wind_direction",
+        "type": "xsd:decimal",
+        "min_occurs": "0",
+        "max_occurs": "1",
+        "nillable": true
+      }
+    ],
     "units_declared_in_xsd": false,
     "station_or_instrument_fields_declared": false,
     "source_or_method_fields_declared": false,
+    "note": "XSD field types and nullability do not specify measurement units, sensor/platform, station IDs, calibration, QA flags or uncertainty.",
+    "schema_fields_present_in_csv": [
+      "aod",
+      "ch4",
+      "city",
+      "co",
+      "co2",
+      "cosc",
+      "humidity",
+      "no2",
+      "no2sc",
+      "o3",
+      "pm25",
+      "precipitation",
+      "reading_date",
+      "so2",
+      "so2sc",
+      "temp",
+      "wind_direction",
+      "wind_speed"
+    ],
     "schema_fields_missing_from_csv": [
       "geom"
     ],
+    "csv_columns_not_declared_in_xsd": [],
     "station_id_present": false,
     "instrument_id_present": false,
     "calibration_field_present": false,
     "uncertainty_field_present": false,
     "qa_field_present": false,
-    "units_supplied_in_csv_or_xsd": false,
-    "note": "The exposed XSD/CSV does not identify units, sensor/platform, station ID, instrument ID, method, calibration, QA flags or uncertainty. Coordinates are one fixed point per city label, not verified station locations."
+    "units_supplied_in_csv_or_xsd": false
   },
   "temporal_and_spatial_coverage": {
     "first_reading_date": "2015-01-18",
     "last_reading_date": "2026-07-25",
-    "city_series_month_count_min": 139,
-    "city_series_month_count_max": 139,
-    "city_series_with_month_gaps": 0,
     "city_series": [
       {
         "city_label": "Bagh",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           33.9833,
           73.7667
@@ -85,6 +242,13 @@
       {
         "city_label": "Faisalabad",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           31.4504,
           73.135
@@ -93,6 +257,13 @@
       {
         "city_label": "Gawadar",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           25.1264,
           62.3225
@@ -101,6 +272,13 @@
       {
         "city_label": "Gilgit",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           35.9208,
           74.3087
@@ -109,6 +287,13 @@
       {
         "city_label": "Gujranwala",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           32.1877,
           74.1945
@@ -117,6 +302,13 @@
       {
         "city_label": "Hyderabad",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           25.396,
           68.3578
@@ -125,6 +317,13 @@
       {
         "city_label": "Islamabad",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           33.6844,
           73.0479
@@ -133,6 +332,13 @@
       {
         "city_label": "Karachi",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           24.8607,
           67.0011
@@ -141,6 +347,13 @@
       {
         "city_label": "Lahore",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           31.5497,
           74.3436
@@ -149,6 +362,13 @@
       {
         "city_label": "Mirpur",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           33.145,
           73.7503
@@ -157,6 +377,13 @@
       {
         "city_label": "Multan",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           30.1575,
           71.5249
@@ -165,6 +392,13 @@
       {
         "city_label": "Muzafarabad",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           34.37,
           73.47
@@ -173,6 +407,13 @@
       {
         "city_label": "Pakistan",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-25",
+        "last_reading_date": "2026-07-25",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           30.3753,
           69.3451
@@ -181,6 +422,13 @@
       {
         "city_label": "Peshawar",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           34.0151,
           71.5249
@@ -189,6 +437,13 @@
       {
         "city_label": "Quetta",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           30.1798,
           66.975
@@ -197,6 +452,13 @@
       {
         "city_label": "Skardu",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           35.2971,
           75.6371
@@ -205,12 +467,23 @@
       {
         "city_label": "Sukkur",
         "record_count": 139,
+        "distinct_reading_dates": 139,
+        "first_reading_date": "2015-01-18",
+        "last_reading_date": "2026-07-18",
+        "unique_month_count": 139,
+        "missing_months_within_observed_span": [],
+        "coordinate_count": 1,
+        "coordinate_fixed_within_export": true,
         "coordinates_lat_lon": [
           27.7052,
           68.8574
         ]
       }
     ],
+    "city_series_month_count_min": 139,
+    "city_series_month_count_max": 139,
+    "city_series_with_month_gaps": 0,
+    "cities_with_fixed_single_coordinate": 17,
     "candidate_site_proximity": [
       {
         "candidate_site_id": "chagai_small_playas",
@@ -229,7 +502,8 @@
             "distance_km": 599.496
           }
         ],
-        "nearest_portal_distance_km": 385.628
+        "nearest_portal_distance_km": 385.628,
+        "interpretation": "Geographic proximity to a fixed portal city coordinate; not evidence that EMIS measured the candidate site or a nearby field station."
       },
       {
         "candidate_site_id": "hamun_i_mashkel",
@@ -248,7 +522,8 @@
             "distance_km": 554.057
           }
         ],
-        "nearest_portal_distance_km": 352.307
+        "nearest_portal_distance_km": 352.307,
+        "interpretation": "Geographic proximity to a fixed portal city coordinate; not evidence that EMIS measured the candidate site or a nearby field station."
       },
       {
         "candidate_site_id": "koh_i_sultan",
@@ -267,7 +542,8 @@
             "distance_km": 612.352
           }
         ],
-        "nearest_portal_distance_km": 420.947
+        "nearest_portal_distance_km": 420.947,
+        "interpretation": "Geographic proximity to a fixed portal city coordinate; not evidence that EMIS measured the candidate site or a nearby field station."
       },
       {
         "candidate_site_id": "hispar_glacier",
@@ -286,7 +562,8 @@
             "distance_km": 250.786
           }
         ],
-        "nearest_portal_distance_km": 85.675
+        "nearest_portal_distance_km": 85.675,
+        "interpretation": "Geographic proximity to a fixed portal city coordinate; not evidence that EMIS measured the candidate site or a nearby field station."
       }
     ]
   },
@@ -295,97 +572,161 @@
       "present_count": 1732,
       "missing_or_non_numeric_count": 631,
       "missing_pct": 26.703,
-      "negative_value_count": 0
+      "minimum": 0.022439,
+      "median": 0.36,
+      "maximum": 2.3,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "ch4": {
       "present_count": 1145,
       "missing_or_non_numeric_count": 1218,
       "missing_pct": 51.545,
-      "negative_value_count": 0
+      "minimum": 1.862472,
+      "median": 1920.7993,
+      "maximum": 2010.54,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "co": {
       "present_count": 1547,
       "missing_or_non_numeric_count": 816,
       "missing_pct": 34.532,
-      "negative_value_count": 0
+      "minimum": 0.015543,
+      "median": 0.03503,
+      "maximum": 0.30033,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "co2": {
       "present_count": 1649,
       "missing_or_non_numeric_count": 714,
       "missing_pct": 30.216,
-      "negative_value_count": 0
+      "minimum": 403.771593,
+      "median": 414.61928,
+      "maximum": 4707.229,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "cosc": {
       "present_count": 1190,
       "missing_or_non_numeric_count": 1173,
       "missing_pct": 49.64,
-      "negative_value_count": 0
+      "minimum": 0.204971,
+      "median": 0.790813,
+      "maximum": 22.249146,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "humidity": {
       "present_count": 2342,
       "missing_or_non_numeric_count": 21,
       "missing_pct": 0.889,
-      "negative_value_count": 0
+      "minimum": 13.2130694,
+      "median": 57.94023582,
+      "maximum": 86.93054675,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "no2": {
       "present_count": 1631,
       "missing_or_non_numeric_count": 732,
       "missing_pct": 30.978,
-      "negative_value_count": 0
+      "minimum": 0.557217,
+      "median": 29.706,
+      "maximum": 207.124,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "no2sc": {
       "present_count": 1190,
       "missing_or_non_numeric_count": 1173,
       "missing_pct": 49.64,
-      "negative_value_count": 0
+      "minimum": 0.914816,
+      "median": 3.146806,
+      "maximum": 67.654125,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "o3": {
       "present_count": 1603,
       "missing_or_non_numeric_count": 760,
       "missing_pct": 32.163,
-      "negative_value_count": 0
+      "minimum": 0.105428,
+      "median": 0.127839,
+      "maximum": 0.160342,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "pm25": {
       "present_count": 1681,
       "missing_or_non_numeric_count": 682,
       "missing_pct": 28.862,
-      "negative_value_count": 0
+      "minimum": 3.498223,
+      "median": 37.754997,
+      "maximum": 312.51987,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "precipitation": {
       "present_count": 2346,
       "missing_or_non_numeric_count": 17,
       "missing_pct": 0.719,
-      "negative_value_count": 0
+      "minimum": 0.0,
+      "median": 24.07625,
+      "maximum": 551.25,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "so2": {
       "present_count": 1399,
       "missing_or_non_numeric_count": 964,
       "missing_pct": 40.796,
-      "negative_value_count": 1
+      "minimum": -13.597377,
+      "median": 80.247,
+      "maximum": 1810.19482,
+      "negative_value_count": 1,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "so2sc": {
       "present_count": 1156,
       "missing_or_non_numeric_count": 1207,
       "missing_pct": 51.079,
-      "negative_value_count": 4
+      "minimum": -1.492151,
+      "median": 3.7615945,
+      "maximum": 693.814953,
+      "negative_value_count": 4,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "temp": {
       "present_count": 2342,
       "missing_or_non_numeric_count": 21,
       "missing_pct": 0.889,
-      "negative_value_count": 152
+      "minimum": -16.4248,
+      "median": 21.48035,
+      "maximum": 36.5361,
+      "negative_value_count": 152,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "wind_direction": {
       "present_count": 2210,
       "missing_or_non_numeric_count": 153,
       "missing_pct": 6.475,
-      "negative_value_count": 0
+      "minimum": 0.74541424,
+      "median": 148.09026069,
+      "maximum": 359.55721133,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     },
     "wind_speed": {
       "present_count": 2342,
       "missing_or_non_numeric_count": 21,
       "missing_pct": 0.889,
-      "negative_value_count": 0
+      "minimum": 0.15402554,
+      "median": 1.46092906,
+      "maximum": 7.17887096,
+      "negative_value_count": 0,
+      "negative_values_are_review_flags_not_automatic_rejections": true
     }
   },
   "classification": {
@@ -396,12 +737,18 @@
     "rover_safety_evidence": false,
     "allow_in_physical_field_ledger": false,
     "allow_as_regional_environmental_context": true,
-    "note": "Use as regional environmental context only. Do not classify as validated field-station readings or physical measurements collected at ANALOG-X candidate sites. Negative and extreme values remain review flags; no clipping or imputation is applied."
+    "notes": [
+      "The WFS schema identifies city, date, numeric environmental fields and point geometry, but does not expose station IDs, instrument IDs, sensor/platform, method, units, calibration, QA flags or uncertainties.",
+      "Each city label uses one fixed coordinate in this export; those coordinates are not shown by the schema to be instrument locations.",
+      "A national 'Pakistan' aggregate coordinate is not a city or site measurement coordinate.",
+      "Negative values and extreme values are flagged for review only because units, processing semantics and valid ranges are not supplied; they are not silently clipped or discarded.",
+      "The portal series is suitable only as external atmospheric/environmental context until data origin, units and measurement provenance are confirmed."
+    ]
   },
   "candidate_site_match_summary": {
     "status": "no_direct_site_observation_link",
     "sites_with_portal_coordinate_within_50km": 0,
     "site_count": 4,
-    "interpretation": "Nearest fixed portal coordinates are not station observations or validated site matches."
+    "interpretation": "No nearest portal coordinate is treated as a station observation or a validated site match."
   }
 }
