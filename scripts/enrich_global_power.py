@@ -142,7 +142,9 @@ def select_power_candidates(
     outside the original top-100 terrain sample were left climate-pending.
     Screening uses the same explicit rules as build_environmental_screen.py.
     """
-    land_by_id = landcover_data.get("candidate_results") or {}
+    land_by_id = landcover_data.get("candidate_results")
+    if land_by_id is None:
+        land_by_id = {}
     if not isinstance(land_by_id, dict):
         raise ValueError("Land-cover candidate_results must be a JSON object")
 
