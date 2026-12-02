@@ -20,6 +20,8 @@ on:
       - "tests/test_usgs_analog_reference.py"
       - "tests/test_usgs_point_proximity.py"
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "scripts/fetch_sciencebase_priority_data.py"
+      - "tests/test_sciencebase_priority_data.py"
       - "tests/test_sciencebase_analog_discovery.py"
       - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
       - "tests/test_public_robustness_report.py"
@@ -108,6 +110,8 @@ jobs:
           python -m unittest tests.test_public_robustness_report
           python -m py_compile scripts/discover_sciencebase_terrestrial_analog_data.py
           python -m unittest tests.test_sciencebase_analog_discovery
+          python -m py_compile scripts/fetch_sciencebase_priority_data.py
+          python -m unittest tests.test_sciencebase_priority_data
           python -m py_compile scripts/discover_nili_patera_ctx_dtms.py
           python -m unittest tests.test_nili_ctx_dtm_discovery
           python -m py_compile scripts/process_nili_patera_ctx_dtms.py
@@ -166,6 +170,34 @@ jobs:
           path: /tmp/sciencebase_terrestrial_analog_discovery.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Download allowlisted USGS priority CSV datasets
+        run: |
+          python scripts/fetch_sciencebase_priority_data.py \
+            --discovery-json /tmp/sciencebase_terrestrial_analog_discovery.json \
+            --output-dir /tmp/sciencebase_priority_data \
+            --report /tmp/sciencebase_priority_data_inventory.json
+      - name: Preserve USGS priority source CSVs and audit as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sciencebase-priority-source-data-${{ github.run_id }}
+          path: |
+            /tmp/sciencebase_priority_data/
+            /tmp/sciencebase_priority_data_inventory.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish CC0 PAAD source CSV and compact provenance on main only
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p data/validation/sciencebase_priority_data
+          cp "/tmp/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv" \
+            data/validation/sciencebase_priority_data/paad_core_attributes.csv
+          cp /tmp/sciencebase_priority_data_inventory.json \
+            data/validation/sciencebase_priority_data_inventory.json
+          bash scripts/commit_generated_data.sh \
+            "Publish CC0 PAAD analog reference dataset and ScienceBase data audit" \
+            data/validation/sciencebase_priority_data/paad_core_attributes.csv \
+            data/validation/sciencebase_priority_data_inventory.json
 
       - name: Restore verified Site04 LOLA 5 m source cache
         uses: actions/cache@v4
