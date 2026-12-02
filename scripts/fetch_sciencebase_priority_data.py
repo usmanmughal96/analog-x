@@ -374,12 +374,34 @@ def fetch_priority_data(
                     "local_path": out_path.relative_to(output_dir).as_posix(),
                     "csv": csv_schema_summary(raw),
                 })
+            source_item = next(
+                row for row in discovery.get("items", [])
+                if isinstance(row, dict) and row.get("item_id") == source["item_id"]
+            )
+            expected = source.get("expected_records")
+            observed_counts = [row["csv"]["record_count"] for row in file_reports]
             source_reports.append({
                 "source_id": source["source_id"],
                 "item_id": source["item_id"],
                 "title": source["expected_title"],
                 "doi": source["doi"],
-                "expected_record_count": source["expected_records"],
+                "citation": source_item.get("citation"),
+                "publisher": source_item.get("publisher"),
+                "publication_date": source_item.get("dates"),
+                "source_summary": source_item.get("summary"),
+                "source_rights_text": source_item.get("rights"),
+                "source_contacts": source_item.get("contacts", []),
+                "source_spatial_metadata": source_item.get("spatial"),
+                "source_item_modified": source_item.get("item_modified"),
+                "expected_record_count": expected,
+                "observed_file_record_counts": observed_counts,
+                "expected_record_count_check": (
+                    "matches_expected"
+                    if expected is not None and observed_counts == [expected]
+                    else "not_applicable"
+                    if expected is None
+                    else "review_required_mismatch"
+                ),
                 "data_role": source["data_role"],
                 "intended_use": source["intended_use"],
                 "rights_note": source["rights_note"],
