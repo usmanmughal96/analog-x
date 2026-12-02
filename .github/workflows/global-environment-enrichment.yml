@@ -6,6 +6,8 @@ on:
     paths:
       - "scripts/enrich_global_landcover.py"
       - "tests/test_global_landcover.py"
+      - "tests/test_commit_generated_data.py"
+      - "scripts/commit_generated_data.sh"
       - ".github/workflows/global-environment-enrichment.yml"
   workflow_run:
     workflows: ["Build global Copernicus GLO-90 discovery and validation"]
@@ -45,7 +47,7 @@ jobs:
         run: |
           test -f data/global_discovery/global_discovery.json
           python -m py_compile scripts/enrich_global_landcover.py scripts/enrich_global_power.py scripts/enrich_global_lithology.py scripts/refresh_source_registry.py scripts/build_quantitative_validation.py
-          python -m unittest tests.test_global_landcover tests.test_global_power tests.test_global_lithology
+          python -m unittest tests.test_global_landcover tests.test_global_power tests.test_global_lithology tests.test_commit_generated_data
           python scripts/validate_field_observations.py
 
       - name: Enrich global terrain shortlist with annual land-cover classes
