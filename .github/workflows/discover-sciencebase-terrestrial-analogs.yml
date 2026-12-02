@@ -14,7 +14,11 @@ on:
     branches: [main]
     paths:
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "scripts/fetch_sciencebase_priority_data.py"
+      - "scripts/analyze_paad_aeolian_reference.py"
       - "tests/test_sciencebase_analog_discovery.py"
+      - "tests/test_sciencebase_priority_data.py"
+      - "tests/test_paad_aeolian_reference.py"
       - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
   schedule:
     - cron: "35 21 * * 0" # 02:35 Asia/Karachi Monday weekly
