@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build a bounded, coverage-aware environmental-first ANALOG-X pilot screen.
+"""Build a full-shortlist, coverage-aware ANALOG-X environmental-first screen.
 
-The cohort is the first 100 rows of each existing 1,200-candidate terrain
-shortlist. This script does not rescan the global inventory and must not be
-described as a global environmental ranking.
+All 1,200 retained terrain candidates per target are checked against the
+available land-cover enrichment. NASA POWER is joined where it exists.
+Missing evidence is unresolved, never silently interpreted as zero or pass.
 """
 from __future__ import annotations
 
@@ -20,17 +20,13 @@ GLOBAL = ROOT / "data/global_discovery/global_discovery.json"
 LANDCOVER = ROOT / "data/global_discovery/global_landcover_enrichment.json"
 POWER = ROOT / "data/global_discovery/global_power_enrichment.json"
 OUTPUT = ROOT / "data/global_discovery/environmental_screen.json"
-SAMPLE_SIZE = 100
 TARGETS = ("moon", "mars")
-KNOWN_LANDCOVER_CLASSES = {
+KNOWN_CLASSES = {
     "water", "trees", "flooded_vegetation", "crops", "built_area",
     "bare_ground", "snow_ice", "clouds", "rangeland",
 }
 EXCLUDED_COVER = ("trees", "crops", "built_area", "water", "flooded_vegetation")
 
-# Deliberately conservative triage thresholds, not calibrated scientific
-# boundaries. Rangeland is kept distinct from bare ground; it is not treated
-# as barren regolith or as a substitute for exposed substrate.
 RULES: dict[str, dict[str, Any]] = {
     "moon": {
         "screen_name": "Exposed, low-vegetation surface rehearsal",
@@ -43,10 +39,10 @@ RULES: dict[str, dict[str, Any]] = {
         "maximum_nasa_power_annual_relative_humidity_percent": 65.0,
         "minimum_landcover_valid_pixel_percent": 90.0,
         "rule": (
-            "bare ground >= 60%; rangeland <= 20%; snow/ice <= 10%; "
-            "cloud class <= 5%; trees + crops + built + water + flooded "
-            "vegetation <= 10%; NASA POWER annual precipitation <= 1.0 "
-            "mm/day; relative humidity <= 65%."
+            "Land cover: bare ground >= 60%; rangeland <= 20%; snow/ice <= 10%; "
+            "cloud class <= 5%; trees + crops + built + water + flooded vegetation "
+            "<= 10%. Where NASA POWER is available: annual precipitation <= 1.0 "
+            "mm/day and relative humidity <= 65%."
         ),
     },
     "mars": {
@@ -60,10 +56,10 @@ RULES: dict[str, dict[str, Any]] = {
         "maximum_nasa_power_annual_relative_humidity_percent": 65.0,
         "minimum_landcover_valid_pixel_percent": 90.0,
         "rule": (
-            "bare ground >= 50%; rangeland <= 40%; snow/ice <= 15%; "
-            "cloud class <= 5%; trees + crops + built + water + flooded "
-            "vegetation <= 10%; NASA POWER annual precipitation <= 1.0 "
-            "mm/day; relative humidity <= 65%."
+            "Land cover: bare ground >= 50%; rangeland <= 40%; snow/ice <= 15%; "
+            "cloud class <= 5%; trees + crops + built + water + flooded vegetation "
+            "<= 10%. Where NASA POWER is available: annual precipitation <= 1.0 "
+            "mm/day and relative humidity <= 65%."
         ),
     },
 }
@@ -78,9 +74,9 @@ def read_json(path: Path) -> dict[str, Any]:
 
 def records(value: Any) -> list[dict[str, Any]]:
     if isinstance(value, list):
-        return [row for row in value if isinstance(row, dict)]
+        return [item for item in value if isinstance(item, dict)]
     if isinstance(value, dict):
-        return [row for row in value.values() if isinstance(row, dict)]
+        return [item for item in value.values() if isinstance(item, dict)]
     return []
 
 
@@ -108,87 +104,61 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def evaluate_candidate(
-    target: str,
-    row: dict[str, Any],
-    land: dict[str, Any] | None,
-    power: dict[str, Any] | None,
-    terrain_rank: int,
-) -> tuple[dict[str, Any] | None, str]:
-    if target not in RULES:
-        raise ValueError(f"Unsupported target: {target}")
+def screen_landcover(
+    target: str, row: dict[str, Any], land: dict[str, Any] | None, terrain_rank: int
+) -> tuple[dict[str, Any] | None, str, dict[str, bool] | None]:
+    """Apply only evidence actually present in the land-cover record."""
     rule = RULES[target]
-
     if not land or land.get("state") != "processed":
-        return None, "landcover_unavailable"
+        return None, "landcover_unavailable", None
+
     valid_pct = finite_number(land.get("valid_pixel_percent"))
     if valid_pct is None or not 0 <= valid_pct <= 100:
-        return None, "landcover_validity_missing_or_invalid"
+        return None, "landcover_validity_missing_or_invalid", None
     if valid_pct < rule["minimum_landcover_valid_pixel_percent"]:
-        return None, "landcover_coverage_below_threshold"
+        return None, "landcover_coverage_below_threshold", None
 
-    fractions = land.get("class_fractions_percent")
-    if not isinstance(fractions, dict) or not fractions:
-        return None, "landcover_fractions_missing"
-    if set(fractions) - KNOWN_LANDCOVER_CLASSES:
-        return None, "landcover_unknown_class"
+    raw = land.get("class_fractions_percent")
+    if not isinstance(raw, dict) or not raw:
+        return None, "landcover_fractions_missing", None
+    if set(raw) - KNOWN_CLASSES:
+        return None, "landcover_unknown_class", None
 
-    parsed_fractions: dict[str, float] = {}
-    for name, raw_value in fractions.items():
+    fractions: dict[str, float] = {}
+    for name, raw_value in raw.items():
         value = finite_number(raw_value)
         if value is None or not 0 <= value <= 100:
-            return None, "landcover_fraction_invalid"
-        parsed_fractions[name] = value
+            return None, "landcover_fraction_invalid", None
+        fractions[name] = value
 
-    # The provider's class fractions are mutually exclusive and should sum to
-    # approximately 100%. Do not infer missing or malformed classes as zero.
-    fraction_total = sum(parsed_fractions.values())
-    if not 99.5 <= fraction_total <= 100.5:
-        return None, "landcover_fraction_total_inconsistent"
+    total = sum(fractions.values())
+    if not 99.5 <= total <= 100.5:
+        return None, "landcover_fraction_total_inconsistent", None
 
-    if not power:
-        return None, "nasa_power_missing"
-    annual = power.get("annual_metrics")
-    if not isinstance(annual, dict):
-        return None, "nasa_power_climate_value_missing"
-    precipitation = finite_number(annual.get("corrected_precipitation_mm_day"))
-    humidity = finite_number(annual.get("relative_humidity_2m_pct"))
-    if precipitation is None or precipitation < 0 or humidity is None or not 0 <= humidity <= 100:
-        return None, "nasa_power_climate_value_missing"
+    def frac(name: str) -> float:
+        # An omitted class is treated as zero only after the supplied class
+        # vector has passed the completeness/sum checks above.
+        return fractions.get(name, 0.0)
 
-    def fraction(name: str) -> float:
-        # Omitted classes are zero only after the complete class-fraction
-        # vector has passed the schema and 100% total checks above.
-        return parsed_fractions.get(name, 0.0)
-
-    bare = fraction("bare_ground")
-    rangeland = fraction("rangeland")
-    snow = fraction("snow_ice")
-    clouds = fraction("clouds")
-    excluded = sum(fraction(name) for name in EXCLUDED_COVER)
-
-    # Clouds obscure the surface classification. Keep these records unresolved
-    # rather than counting cloud-contaminated pixels as environmental failures.
+    clouds = frac("clouds")
     if clouds > rule["maximum_cloud_fraction_percent"]:
-        return None, "landcover_cloud_fraction_above_threshold"
+        return None, "landcover_cloud_fraction_above_threshold", None
 
+    bare = frac("bare_ground")
+    rangeland = frac("rangeland")
+    snow = frac("snow_ice")
+    excluded = sum(frac(name) for name in EXCLUDED_COVER)
     checks = {
         "bare_ground_pass": bare >= rule["minimum_bare_ground_percent"],
         "rangeland_limit_pass": rangeland <= rule["maximum_rangeland_percent"],
         "snow_ice_pass": snow <= rule["maximum_snow_ice_percent"],
         "cloud_fraction_pass": clouds <= rule["maximum_cloud_fraction_percent"],
-        "anthropogenic_or_wet_cover_pass": (
+        "other_cover_pass": (
             excluded <= rule["maximum_combined_trees_crops_built_water_flooded_percent"]
-        ),
-        "precipitation_proxy_pass": (
-            precipitation <= rule["maximum_nasa_power_annual_precipitation_mm_day"]
-        ),
-        "humidity_context_pass": (
-            humidity <= rule["maximum_nasa_power_annual_relative_humidity_percent"]
         ),
     }
     if not all(checks.values()):
-        return None, "environmental_filter_failed"
+        return None, "landcover_surface_filter_failed", checks
 
     latitude = finite_number(row.get("latitude"))
     longitude = finite_number(row.get("longitude"))
@@ -197,13 +167,14 @@ def evaluate_candidate(
         latitude is None or longitude is None or core_index is None
         or not -90 <= latitude <= 90 or not -180 <= longitude <= 180
     ):
-        return None, "candidate_terrain_record_invalid"
+        return None, "candidate_terrain_record_invalid", None
 
-    return {
+    candidate = {
         "id": row["id"],
         "latitude": latitude,
         "longitude": longitude,
         "terrain_rank_before_screen": terrain_rank,
+        "surface_screen_rank": None,
         "core_terrain_index": core_index,
         "analysis_support_m": row.get("analysis_support_m"),
         "window_footprint_km": row.get("window_footprint_km"),
@@ -211,20 +182,68 @@ def evaluate_candidate(
         "land_cover": {
             "source": "Impact Observatory / Esri / Microsoft Planetary Computer io-lulc-annual-v02, year 2023",
             "valid_pixel_percent": valid_pct,
-            "class_fractions_percent": parsed_fractions,
+            "class_fractions_percent": fractions,
         },
-        "nasa_power": {
-            "source": "NASA POWER RE climatology point",
-            "annual_precipitation_mm_day": precipitation,
-            "annual_relative_humidity_percent": humidity,
-            "annual_air_temperature_2m_c": annual.get("air_temperature_2m_c"),
-        },
-        "eligibility_checks": checks,
+        "surface_eligibility_checks": checks,
+        "climate_status": "pending_nasa_power_context",
+        "nasa_power": None,
+        "climate_eligibility_checks": None,
         "interpretation": (
-            "Eligible for specialist review and field-campaign prioritisation only; "
-            "not a validated planetary analog or rover-suitability decision."
+            "Passes the heuristic land-cover surface screen and is eligible for "
+            "climate-context review; not a validated planetary analog or rover "
+            "suitability decision."
         ),
-    }, "eligible"
+    }
+    return candidate, "surface_eligible", checks
+
+
+def apply_climate(
+    target: str, candidate: dict[str, Any], power: dict[str, Any] | None
+) -> str:
+    if not power:
+        candidate["climate_status"] = "pending_nasa_power_context"
+        return "climate_pending"
+    annual = power.get("annual_metrics")
+    if not isinstance(annual, dict):
+        candidate["climate_status"] = "nasa_power_values_missing"
+        return "climate_unresolved"
+
+    precipitation = finite_number(annual.get("corrected_precipitation_mm_day"))
+    humidity = finite_number(annual.get("relative_humidity_2m_pct"))
+    if (
+        precipitation is None or precipitation < 0
+        or humidity is None or not 0 <= humidity <= 100
+    ):
+        candidate["climate_status"] = "nasa_power_values_missing"
+        return "climate_unresolved"
+
+    rule = RULES[target]
+    checks = {
+        "precipitation_proxy_pass": (
+            precipitation <= rule["maximum_nasa_power_annual_precipitation_mm_day"]
+        ),
+        "humidity_context_pass": (
+            humidity <= rule["maximum_nasa_power_annual_relative_humidity_percent"]
+        ),
+    }
+    candidate["nasa_power"] = {
+        "source": "NASA POWER RE climatology point",
+        "annual_precipitation_mm_day": precipitation,
+        "annual_relative_humidity_percent": humidity,
+        "annual_air_temperature_2m_c": annual.get("air_temperature_2m_c"),
+    }
+    candidate["climate_eligibility_checks"] = checks
+    if not all(checks.values()):
+        candidate["climate_status"] = "climate_filter_failed"
+        return "climate_excluded"
+
+    candidate["climate_status"] = "climate_context_pass"
+    candidate["interpretation"] = (
+        "Passes the heuristic land-cover surface screen and the available NASA "
+        "POWER climatology proxy; eligible for specialist review only, not a "
+        "validated planetary analog or rover suitability decision."
+    )
+    return "climate_eligible"
 
 
 def build_report(
@@ -243,7 +262,9 @@ def build_report(
         if coordinate.get("latitude") is None or coordinate.get("longitude") is None:
             continue
         try:
-            power_by_coordinate[coordinate_key(coordinate["latitude"], coordinate["longitude"])] = record
+            power_by_coordinate[coordinate_key(
+                coordinate["latitude"], coordinate["longitude"]
+            )] = record
         except ValueError:
             continue
 
@@ -261,93 +282,142 @@ def build_report(
         and tile_failures == 0
     )
 
-    targets_data = global_data.get("targets") or {}
     target_reports: dict[str, Any] = {}
     shortlist_sizes: dict[str, int] = {}
-
     for target in TARGETS:
-        rows = (targets_data.get(target, {}).get("candidate_windows") or [])[:SAMPLE_SIZE]
-        shortlist_sizes[target] = len(targets_data.get(target, {}).get("candidate_windows") or [])
-        eligible: list[dict[str, Any]] = []
+        rows = (global_data.get("targets", {}).get(target, {}).get("candidate_windows") or [])
+        shortlist_sizes[target] = len(rows)
+        surface_candidates: list[dict[str, Any]] = []
         counts = {
-            "sample_size": len(rows),
-            "power_records_matched": 0,
+            "shortlist_candidate_count": len(rows),
             "landcover_processed": 0,
             "landcover_unavailable_or_missing": 0,
             "landcover_below_validity_threshold": 0,
-            "landcover_cloud_screened_unresolved": 0,
-            "fully_observed": 0,
-            "eligible": 0,
-            "excluded": 0,
-            "unresolved": 0,
+            "landcover_invalid_or_inconsistent": 0,
+            "cloud_unresolved": 0,
+            "surface_assessed": 0,
+            "surface_eligible": 0,
+            "surface_excluded": 0,
+            "power_points_matched": 0,
+            "climate_assessed": 0,
+            "climate_eligible": 0,
+            "climate_excluded": 0,
+            "climate_pending": 0,
+            "climate_unresolved": 0,
         }
+        surface_exclusion_reasons: dict[str, int] = {}
         unresolved_reasons: dict[str, int] = {}
 
         for index, row in enumerate(rows, start=1):
-            power = None
-            try:
-                power = power_by_coordinate.get(coordinate_key(row["latitude"], row["longitude"]))
-            except (KeyError, ValueError):
-                pass
             land = land_by_id.get(row.get("id"))
+            candidate, outcome, _checks = screen_landcover(target, row, land, index)
 
-            if power:
-                counts["power_records_matched"] += 1
             if not land or land.get("state") != "processed":
                 counts["landcover_unavailable_or_missing"] += 1
             else:
+                counts["landcover_processed"] += 1
                 valid_pct = finite_number(land.get("valid_pixel_percent"))
-                if valid_pct is None or valid_pct < RULES[target]["minimum_landcover_valid_pixel_percent"]:
+                if valid_pct is None or not 0 <= valid_pct <= 100:
+                    counts["landcover_invalid_or_inconsistent"] += 1
+                elif valid_pct < RULES[target]["minimum_landcover_valid_pixel_percent"]:
                     counts["landcover_below_validity_threshold"] += 1
-                else:
-                    counts["landcover_processed"] += 1
 
-            candidate, outcome = evaluate_candidate(target, row, land, power, index)
-            if outcome == "eligible" and candidate is not None:
-                counts["fully_observed"] += 1
-                eligible.append(candidate)
-            elif outcome.startswith("landcover_cloud_fraction"):
-                counts["landcover_cloud_screened_unresolved"] += 1
-                counts["unresolved"] += 1
+            if outcome == "landcover_cloud_fraction_above_threshold":
+                counts["cloud_unresolved"] += 1
                 unresolved_reasons[outcome] = unresolved_reasons.get(outcome, 0) + 1
-            elif outcome in {
-                "landcover_unavailable",
-                "landcover_validity_missing_or_invalid",
-                "landcover_coverage_below_threshold",
-                "landcover_fractions_missing",
-                "landcover_unknown_class",
-                "landcover_fraction_invalid",
-                "landcover_fraction_total_inconsistent",
-                "nasa_power_missing",
-                "nasa_power_climate_value_missing",
-                "candidate_terrain_record_invalid",
+                continue
+            if outcome in {
+                "landcover_unavailable", "landcover_validity_missing_or_invalid",
+                "landcover_coverage_below_threshold", "landcover_fractions_missing",
+                "landcover_unknown_class", "landcover_fraction_invalid",
+                "landcover_fraction_total_inconsistent", "candidate_terrain_record_invalid",
             }:
-                counts["unresolved"] += 1
                 unresolved_reasons[outcome] = unresolved_reasons.get(outcome, 0) + 1
+                continue
+            if outcome == "landcover_surface_filter_failed":
+                counts["surface_assessed"] += 1
+                counts["surface_excluded"] += 1
+                surface_exclusion_reasons[outcome] = surface_exclusion_reasons.get(outcome, 0) + 1
+                continue
+            if outcome != "surface_eligible" or candidate is None:
+                raise ValueError(f"Unexpected surface-screen outcome: {outcome}")
+
+            counts["surface_assessed"] += 1
+            counts["surface_eligible"] += 1
+            power = None
+            try:
+                key = coordinate_key(row.get("latitude"), row.get("longitude"))
+                power = power_by_coordinate.get(key)
+            except ValueError:
+                pass
+            if power:
+                counts["power_points_matched"] += 1
+
+            climate_outcome = apply_climate(target, candidate, power)
+            if climate_outcome == "climate_eligible":
+                counts["climate_assessed"] += 1
+                counts["climate_eligible"] += 1
+            elif climate_outcome == "climate_excluded":
+                counts["climate_assessed"] += 1
+                counts["climate_excluded"] += 1
+                surface_exclusion_reasons["climate_filter_failed"] = (
+                    surface_exclusion_reasons.get("climate_filter_failed", 0) + 1
+                )
+            elif climate_outcome == "climate_pending":
+                counts["climate_pending"] += 1
             else:
-                counts["fully_observed"] += 1
-                counts["excluded"] += 1
-                unresolved_reasons[outcome] = unresolved_reasons.get(outcome, 0) + 1
+                counts["climate_unresolved"] += 1
+                unresolved_reasons["nasa_power_values_missing"] = (
+                    unresolved_reasons.get("nasa_power_values_missing", 0) + 1
+                )
+            surface_candidates.append(candidate)
 
-        eligible.sort(key=lambda row: (-row["core_terrain_index"], row["id"]))
-        for rank, row in enumerate(eligible, start=1):
-            row["screen_rank"] = rank
+        surface_candidates.sort(
+            key=lambda item: (-item["core_terrain_index"], item["id"])
+        )
+        for rank, candidate in enumerate(surface_candidates, start=1):
+            candidate["surface_screen_rank"] = rank
+        final_candidates = [
+            candidate for candidate in surface_candidates
+            if candidate["climate_status"] == "climate_context_pass"
+        ]
+        final_candidates.sort(
+            key=lambda item: (-item["core_terrain_index"], item["id"])
+        )
+        for rank, candidate in enumerate(final_candidates, start=1):
+            candidate["screen_rank"] = rank
+        pending_candidates = [
+            candidate for candidate in surface_candidates
+            if candidate["climate_status"] == "pending_nasa_power_context"
+        ]
 
-        counts["eligible"] = len(eligible)
-        counts["screened_out"] = counts["excluded"]
+        counts["surface_unresolved"] = (
+            counts["shortlist_candidate_count"] - counts["surface_assessed"]
+        )
+        counts["climate_checked_surface_candidates"] = (
+            counts["climate_assessed"] + counts["climate_unresolved"]
+        )
+        coverage = (
+            100.0 * counts["landcover_processed"] / len(rows) if rows else 0.0
+        )
         target_reports[target] = {
             "status": (
-                "pilot_screen_complete_for_sample"
-                if counts["unresolved"] == 0 else "pilot_screen_partial_coverage"
+                "partial_landcover_coverage"
+                if counts["landcover_unavailable_or_missing"] > 0
+                or counts["cloud_unresolved"] > 0
+                or counts["surface_unresolved"] > 0
+                else "surface_screen_complete"
             ),
             "target": target,
             "screen_name": RULES[target]["screen_name"],
-            "sample_scope": (
-                f"First {SAMPLE_SIZE} rows of the published target-specific "
-                f"{shortlist_sizes[target]}-candidate terrain shortlist, selected "
-                "by the existing core-terrain order."
+            "scope": (
+                f"All {len(rows)} retained {target.upper()} terrain-shortlist candidates; "
+                "land-cover surface filtering is applied before survivor ordering. "
+                "NASA POWER climatology is attached only where a point record exists."
             ),
+            "landcover_coverage_percent_of_shortlist": round(coverage, 3),
             "counts": counts,
+            "surface_exclusion_reasons": surface_exclusion_reasons,
             "unresolved_reasons": unresolved_reasons,
             "screening_rule": RULES[target]["rule"],
             "thresholds": {
@@ -355,21 +425,25 @@ def build_report(
                 if key not in {"screen_name", "rule"}
             },
             "ranking_after_screen": (
-                "Environmental eligibility filters are applied first. Eligible "
-                "survivors are ordered by the unchanged core_terrain_index "
-                "(descending), then candidate ID. No composite score is added."
+                "All retained candidates are evaluated against available land cover. "
+                "Surface-screen survivors are ordered by the unchanged core_terrain_index "
+                "descending, then candidate ID. NASA POWER is a second-stage climate "
+                "context check where the point record exists; no new composite score is used."
             ),
-            "candidates": eligible,
+            "surface_candidates": surface_candidates,
+            "climate_verified_candidates": final_candidates,
+            "climate_pending_candidates": pending_candidates,
         }
 
     return {
-        "schema_version": "1.1.0",
+        "schema_version": "1.2.0",
         "project": "ANALOG-X",
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-        "status": "pilot_environmental_screen",
+        "status": "full_shortlist_environmental_screen_with_partial_coverage",
         "purpose": (
-            "Apply explicit environmental eligibility screens before ordering "
-            "survivors by the existing terrain-only index."
+            "Apply a land-cover eligibility screen to all retained terrain shortlist "
+            "rows before ordering surface-screen survivors; append NASA POWER climatology "
+            "only for candidates with matching point records."
         ),
         "scope": {
             "global_scan_status": global_data.get("status"),
@@ -379,16 +453,16 @@ def build_report(
             "global_tile_failures": tile_failures,
             "global_terrain_windows_evaluated": windows_evaluated,
             "published_shortlist_per_target": shortlist_sizes,
-            "environmental_screen_sample_per_target": SAMPLE_SIZE,
-            "source_shortlist_selection": (
-                f"First {SAMPLE_SIZE} rows in each published core-terrain shortlist, "
-                "not a random or spatially blocked sample."
+            "screening_scope": (
+                "All 1,200 retained terrain candidates per target are iterated. "
+                "Environmental results are coverage-aware: land-cover records are "
+                "present for only part of each shortlist and NASA POWER is available "
+                "for the retained top-100-per-target coordinate subset."
             ),
-            "explicit_boundary": (
-                "This is a pilot screen of the retained top-100 sample per target. "
-                "It is not an environmental re-ranking of all 1,200 candidates, "
-                "not a filter-before-ranking pass across all 5.85 million terrain "
-                "windows, and not a validated global leaderboard."
+            "not_a_global_research_inventory": (
+                "This is not a new environmental scan of all 5,852,396 terrain windows "
+                "or all global land. It filters only the retained 1,200-candidate "
+                "shortlists; missing enrichment remains unresolved."
             ),
         },
         "sources": {
@@ -402,14 +476,14 @@ def build_report(
                 "total_candidate_windows": land_data.get("shortlist_candidate_windows_unique"),
                 "processed_candidate_windows": land_data.get("processed_candidate_windows"),
                 "coverage_percent_of_2400_shortlist": land_data.get("coverage_percent_of_shortlist"),
-                "class_names": sorted(KNOWN_LANDCOVER_CLASSES),
+                "class_names": sorted(KNOWN_CLASSES),
                 "cloud_treatment": (
                     "Cloud-class fraction above 5% is unresolved; it is not interpreted "
                     "as land cover or as an environmental failure."
                 ),
                 "limitations": [
                     "Sentinel-2-derived thematic product; not field observations.",
-                    "The current 2,400-row enrichment is partial and especially incomplete in the Mars candidate inventory.",
+                    "The 2,400-row land-cover enrichment is partial: 1,238 processed windows overall.",
                     "Rangeland is not equivalent to barren ground, exposed substrate or regolith.",
                     "The 30 m sampling grid does not create 30 m native information from a 10 m thematic product.",
                 ],
@@ -418,21 +492,25 @@ def build_report(
                 "provider": "NASA Langley Research Center",
                 "product": "POWER RE climatology point API",
                 "parameters_used": ["PRECTOTCORR", "RH2M"],
-                "sampled_coordinates_per_target": SAMPLE_SIZE,
+                "coverage": (
+                    "200 point records across the first 100 terrain-ranked candidates "
+                    "per target; no matching NASA POWER climate layer for the remaining "
+                    "shortlist rows."
+                ),
                 "limitations": [
                     "Gridded climatology, not weather-station data or a forecast.",
                     "Precipitation and humidity thresholds are heuristic screening proxies, not a formal UNEP aridity-index or Köppen classification.",
-                    "The sample is conditioned on the existing terrain shortlist and is not an unbiased global climate sample.",
                     "Two-metre air temperature and climatological precipitation do not measure surface temperature, soil moisture, subsurface ice or mineralogy.",
                 ],
             },
         },
         "method": {
             "order": [
-                "join land-cover and NASA POWER data to candidate coordinates",
-                "exclude rows with missing, invalid, cloudy or inadequate environmental evidence as unresolved",
-                "apply target-specific bare-ground, rangeland, snow, land-cover and climate triage filters",
-                "sort eligible survivors by unchanged core_terrain_index descending",
+                "iterate all retained terrain-shortlist candidates for each target",
+                "join land-cover classes by candidate ID and leave missing or invalid vectors unresolved",
+                "apply explicit bare-ground, rangeland, snow, cloud and other-cover filters before survivor ordering",
+                "join NASA POWER RE climatology where coordinate-matched point data exists",
+                "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending",
             ],
             "excluded_cover_classes": list(EXCLUDED_COVER),
             "rangeland_is_not_bare_ground": True,
@@ -446,11 +524,11 @@ def build_report(
         },
         "targets": target_reports,
         "interpretation": [
-            "Terrain-only ranking can promote forest, crop, built, wet or snow/ice-covered places that are poor matches for an exposed-surface rehearsal.",
-            "Rangeland is not treated as barren ground. The stricter Mars rule therefore removes candidates that passed only because rangeland was added to bare ground.",
-            "The Mars survivors are dry, predominantly bare-surface screening leads only within the environmentally resolved part of the sampled top-100; unresolved rows must not be treated as failures or passes.",
-            "The Moon survivors are exposed-ground screening leads only within the sampled top-100; coarse regional terrain scores do not establish lunar regolith, radiation, vacuum, thermal, resource or mobility equivalence.",
-            "All land-cover and climate thresholds are explicit heuristic research-triage rules. They are not empirically calibrated planetary-analog criteria.",
+            "The land-cover pre-screen covers all retained 1,200-row target shortlists, but enrichment coverage is strongly uneven: nearly complete for Moon and sparse for Mars.",
+            "Where NASA POWER climate is available, it is used as a second-stage proxy. Other surface-screen survivors remain climate-pending rather than being treated as passes or failures.",
+            "Rangeland is never added to bare-ground fraction. This prevents vegetated steppe from passing as exposed ground merely because it is sparse.",
+            "The remaining candidates are research leads for specialist review only; they do not establish regolith, mineralogy, subsurface ice, radiation response, thermal safety, rover mobility or mission suitability.",
+            "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent.",
         ],
     }
 
@@ -480,11 +558,13 @@ def main() -> None:
     for target in TARGETS:
         counts = report["targets"][target]["counts"]
         print(
-            f"{target}: {counts['eligible']} eligible / "
-            f"{counts['fully_observed']} assessed / {counts['unresolved']} unresolved "
-            f"from {counts['sample_size']} sampled candidates"
+            f"{target}: {counts['surface_eligible']} surface leads; "
+            f"{counts['climate_eligible']} climate-verified; "
+            f"{counts['climate_pending']} climate pending; "
+            f"{counts['landcover_unavailable_or_missing']} land-cover missing "
+            f"of {counts['shortlist_candidate_count']}"
         )
-    print(f"Saved environmental pilot screen: {args.output}")
+    print(f"Saved environmental-first shortlist screen: {args.output}")
 
 
 if __name__ == "__main__":
