@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-02T12:57:59+00:00",
-  "repository_commit_before_manifest_commit": "372bd9b55ccc34a1da2ada44bad348170985e53c",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-02T13:45:40+00:00",
+  "repository_commit_before_manifest_commit": "a102c4d55b288142cf9579b7cda179fd8d7cf81e",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 405,
-  "source_registry_sha256": "7d37477aa66391b14fb2c386d2580db0751b53dde79904945bd6c7c846189fb1",
+  "file_count": 407,
+  "source_registry_sha256": "f2c42815c7629746117000f13a75eb84c318df0e338abf305eb5dbb7a981e127",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -768,10 +768,10 @@
         "data/validation/sciencebase_terrestrial_analog_discovery.json"
       ],
       "limitations": [
-        "Initial repository record is a pending placeholder until the bounded query workflow completes on main.",
-        "Search is limited to the named query terms and at most two result pages per term; it is not a complete TADP catalog crawl.",
+        "Search is limited to the 20 named query phrases and at most two 20-record pages per term; it is not a complete TADP catalog crawl.",
+        "Seven query result sets were truncated by the deliberate two-page bound; absence from the result is not evidence of absence.",
         "A textual match does not establish that a dataset covers an exact field-study site or experiment footprint.",
-        "No source data files are downloaded by this workflow; licences, CRS, methods, spatial support and provenance require item-level review.",
+        "The discovery layer contains catalogue metadata only; the five selected CC0 source bundles are represented separately by the priority payload ingestion record.",
         "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
       ]
     },
@@ -786,18 +786,142 @@
         "data/validation/paad_reference_inventory.json"
       ],
       "limitations": [
-        "USGS landing-page metadata describes 45 dune-field analog sites, but ANALOG-X has not yet retrieved or parsed the released dataset file.",
-        "The actual per-site geometry, site names, coordinate reference, attribute completeness, source citations and asset checksum remain unverified.",
-        "PAAD is specifically an aeolian/dune-field analog inventory; it is not a general Moon/Mars analog classifier or a field dataset for Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar by default.",
-        "No candidate-window matches, benchmark labels, physical observations, AUC or independent validation are inferred from the release description."
+        "The released core-attributes CSV was retrieved and schema-audited in CI; the 45 rows have valid representative WGS84 centre coordinates.",
+        "The source coordinates are representative site centres, not complete field-study polygons or experiment footprints.",
+        "PAAD is an aeolian/dune-field reference inventory, not a general Moon/Mars analog classifier.",
+        "No candidate-window intersections, benchmark labels, physical observations, AUC or independent validation are inferred from PAAD proximity.",
+        "The full CSV, point GeoJSON and derived proximity report are retained as a CI artifact; their guarded main-branch publication is pending."
+      ]
+    },
+    {
+      "id": "usgs_priority_aeolian_process_reference_bundle",
+      "state": "metadata_only",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "name": "USGS CC0 aeolian process reference bundle (five selected ScienceBase releases)",
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "doi_or_identifier": [
+        "10.5066/P9IFVZEX",
+        "10.5066/P9ZQNFMZ",
+        "10.5066/P91WBUYO",
+        "10.5066/P9UW0LR4",
+        "10.5066/P96578BP"
+      ],
+      "artifacts": [
+        "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md",
+        "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md"
+      ],
+      "limitations": [
+        "The 18 CSVs were downloaded and analyzed in a successful PR CI artifact; the main-branch generated-data publication workflow has not yet completed.",
+        "The source releases represent different campaigns, locations, sampling designs and supports; they are not pooled into a single physical model.",
+        "Source-column units are not inferred or converted unless verified in source documentation.",
+        "No ANALOG-X candidate-site observations, benchmark labels, candidate intersections, AUC or rover-suitability claims are created."
+      ]
+    },
+    {
+      "id": "usgs_kuchakki_hamun_field_geochemistry_1975",
+      "state": "reference_only",
+      "provider": "U.S. Geological Survey / Government of Pakistan cooperation",
+      "name": "Geochemical prospecting for soluble salts in Kuchakki Hamun, Chagai District",
+      "url": "https://doi.org/10.3133/ofr75165",
+      "doi_or_identifier": "USGS Open-File Report 75-165",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "limitations": [
+        "The report describes several hundred soil samples and qualitative spot-test values, not modern calibrated concentration measurements.",
+        "A machine-readable sample table and verified GNSS coordinates were not located.",
+        "Historical map contours, if digitized, require map georeferencing and scale uncertainty.",
+        "This is site-relevant historical context, not current ANALOG-X field validation or an independent benchmark label."
+      ]
+    },
+    {
+      "id": "gsp_chagai_hyperspectral_field_inspection_2024",
+      "state": "reference_only",
+      "provider": "Geological Survey of Pakistan / GEOLOGICA",
+      "name": "Mapping alteration minerals in the Chagai Belt using ZY1-02D hyperspectral data and field sampling",
+      "url": "https://geologica.gov.pk/volume8/29/04/2024/mapping-of-alteration-minerals-to-find-new-porphyry-copper-gold-targets-in-chagai-belt-balochistan-using-false-color-composite-spectr-alangle-mapper-field-sampling-and-spectral-measurement-technique/2245/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "limitations": [
+        "The article reports field inspections at three targets and Cu-Au mineralization confirmation; raw spectra, sample coordinates and laboratory assay tables were not located.",
+        "This is mineral exploration evidence, not aeolian sediment, soil strength, trafficability or rover mobility data.",
+        "It provides regional field-checked geological context, not ANALOG-X candidate-site ground truth."
+      ]
+    },
+    {
+      "id": "gsp_nokkundi_anomaly18_geophysics_2023",
+      "state": "reference_only",
+      "provider": "Geological Survey of Pakistan / GEOLOGICA",
+      "name": "Integrated geophysical exploration of Aeromagnetic Anomaly-18, Nokkundi",
+      "url": "https://geologica.gov.pk/volume9/25/07/2024/integrated-geophysical-exploration-on-aeromagnetic-anomaly-18-for-iron-and-copper-exploration-in-the-chagai-volcano-magmatic-arc-sw-pakistan/2674/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "limitations": [
+        "The public article summarizes the field survey but raw magnetic/IP station data and georeferenced grids were not located.",
+        "Subsurface mineral-exploration geophysics is not a surface mobility or soil-bearing-strength test.",
+        "Not a validated field observation at an ANALOG-X candidate window."
+      ]
+    },
+    {
+      "id": "icimod_karakoram_ablation_stakes_2018_19",
+      "state": "metadata_only",
+      "provider": "International Centre for Integrated Mountain Development (ICIMOD)",
+      "name": "Debris cover glacier melt in the Karakoram during 2018\u20132019",
+      "url": "https://rds.icimod.org/metadata/0d7e1b07-81e7-426f-89c9-fe9a32aecff1",
+      "doi_or_identifier": "DOI 10.26066/RDS.1972940",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "limitations": [
+        "Metadata and dataset licence are public, but the raw data payload has not been downloaded; access requires registration and data-use agreement acceptance.",
+        "The associated open paper describes daily ablation-stake measurements, eight debris treatments per glacier and a lower-ablation-zone study design.",
+        "Only two of twelve installed thermistors returned usable data, according to the associated paper.",
+        "Measurements are from Ghulkin, Hinarchi and Hoper, not Hispar; use only as regional Karakoram process reference.",
+        "No data are added to ANALOG-X's candidate-site field-observation ledger until the raw payload, stake coordinates, methods and uncertainty are inspected."
+      ]
+    },
+    {
+      "id": "pakistan_stratigraphy_dataset_v4_2_1",
+      "state": "reference_only",
+      "provider": "Pakistan Stratigraphy / Zenodo",
+      "name": "Pakistan Stratigraphy Dataset v4.2.1",
+      "url": "https://doi.org/10.5281/zenodo.21363991",
+      "doi_or_identifier": "DOI 10.5281/zenodo.21363991",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "limitations": [
+        "This is a curated stratigraphic compilation, not a new field campaign or raw geochemical assay database.",
+        "Only 205 of 405 units are geolocated; location precision and source-map scale must be checked per unit.",
+        "Use for geological context and source discovery, not candidate-site physical ground truth."
+      ]
+    },
+    {
+      "id": "gsp_geodata_portal_catalogue",
+      "state": "metadata_only",
+      "provider": "Geological Survey of Pakistan",
+      "name": "Geological Survey of Pakistan Geodata Portal",
+      "url": "https://geodata.gsp.gov.pk/en/discover/product-catalogue",
+      "doi_or_identifier": null,
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "limitations": [
+        "Each product requires individual review of download availability, licence, map scale, CRS, survey date and data type.",
+        "The catalogue itself is not a unified field-measurement dataset.",
+        "Some portal data are restricted or require formal requests; do not infer public access from catalogue visibility."
       ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 37322,
-      "sha256": "569663601ab58604ce345be864b37d70afd446aae919a16667666d5a2a0e3429",
+      "size_bytes": 37580,
+      "sha256": "0b97835a40ee2d6f4e2af275adfd9400085709b568aac4c2b403b0b90e085e77",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1408,8 +1532,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 62848,
-      "sha256": "7d37477aa66391b14fb2c386d2580db0751b53dde79904945bd6c7c846189fb1",
+      "size_bytes": 73490,
+      "sha256": "f2c42815c7629746117000f13a75eb84c318df0e338abf305eb5dbb7a981e127",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1817,7 +1941,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "795f0ef733bac83ac20a120dbc4fa7275693c1fcb3d151d60ff7025689888b5a",
+      "sha256": "cce5cf63763b71e6557eb3f98576635d960be1d2c548439bfa3fa9991e26aab3",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2122,8 +2246,8 @@
     },
     {
       "path": "scripts/commit_generated_data.sh",
-      "size_bytes": 1128,
-      "sha256": "fcba8b02b2e1b51cdc3b7597d06fa050828477841a155c0ebca30a0f08d5d8b2",
+      "size_bytes": 2148,
+      "sha256": "96d7511a6d68000e24cc9e22f1f12ac2e6399d58d19d42c7033e458782d78263",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2158,8 +2282,8 @@
     },
     {
       "path": "scripts/enrich_global_landcover.py",
-      "size_bytes": 11997,
-      "sha256": "3754672dab0f07abaab215926f5792c9bc5fa47fd88b3023b416ac764ea26588",
+      "size_bytes": 14725,
+      "sha256": "72ed40c30097d32af187fa546fb69a61f86ef27b9fd1791105a669c942a8ffd0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2553,6 +2677,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md",
+      "size_bytes": 8491,
+      "sha256": "cb76278c591ffeaac26e2f7f97037573a534ce18f79a9f5fdea7db254828314e",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/PLANETARY_TARGET_EXPANSION.md",
       "size_bytes": 2073,
       "sha256": "5414b24ce9c8770ce43a76c979e56770e787c3e7ac8ee358f0d620f9eaeaa7c1",
@@ -2704,8 +2834,8 @@
     },
     {
       "path": ".github/workflows/build-provenance-manifest.yml",
-      "size_bytes": 2952,
-      "sha256": "5e50ea1643ff57e8056839558c6dfed58f7fd02cb7e2fce369b32d2e52f081e9",
+      "size_bytes": 2985,
+      "sha256": "e81561e745b3d4ab45484291ae2344cc02c85bb8b3c29886f6b862da0468bb6d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2776,14 +2906,14 @@
     },
     {
       "path": ".github/workflows/global-discovery.yml",
-      "size_bytes": 5920,
-      "sha256": "6fbe41ca3163c4e688cb0c7639677a20705569360886615194f35c9f13db0ddc",
+      "size_bytes": 6273,
+      "sha256": "f665c99739a8e5be189b1f63bc34a29041c016903d2f2b74c49a5fe6f1464678",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": ".github/workflows/global-environment-enrichment.yml",
-      "size_bytes": 2834,
-      "sha256": "93f93a8a0cccdec73be5b016b6e63b80c37e1dc65e45fac4a09dd637a4a7748e",
+      "size_bytes": 3891,
+      "sha256": "99f3f8bb1e3a42a2b48bbd3176b454a1294ac5790dbac50bc69cbe7c7fe454d4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2877,6 +3007,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_commit_generated_data.py",
+      "size_bytes": 5270,
+      "sha256": "62cb0102d56159856ece509a13d8d2f00b7be4153fd8c79105dbb0ab2b56a090",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_ctx_dtm_dashboard_summary.py",
       "size_bytes": 10268,
       "sha256": "3a43f4ce9b183ab37f3a0d3f2a0766cf106447174794708b685f2612316e161a",
@@ -2914,8 +3050,8 @@
     },
     {
       "path": "tests/test_global_landcover.py",
-      "size_bytes": 1687,
-      "sha256": "2c7b13f4ce13ddf631f5f5995a217c48237a3c7cee474e4797e0d527f9f0fff2",
+      "size_bytes": 3381,
+      "sha256": "d125a8dc44c6d458ff068d8a6e8aa2db1c7caf14bcc685d21561168603808bc9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
