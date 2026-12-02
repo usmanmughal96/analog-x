@@ -890,19 +890,25 @@
       "state": "metadata_only",
       "data_type": "Bounded catalog metadata search for research datasets, spatial extent metadata, file assets and OGC service links",
       "resolution": "Varies by source record; not a geospatial layer itself",
-      "coverage": "16 query terms spanning NASA analog contexts and four Pakistan candidate research areas; maximum two 20-record pages per term",
+      "coverage": "20 bounded query phrases spanning NASA analog contexts and four Pakistan candidate research areas; 428 unique metadata records returned by 20/20 completed queries.",
       "artifacts": [
         "data/validation/sciencebase_terrestrial_analog_discovery.json"
       ],
       "url": "https://tadp.astrogeology.usgs.gov/",
       "doi_or_identifier": "ScienceBase Catalog REST API; query endpoint /catalog/items",
       "limitations": [
-        "Initial repository record is a pending placeholder until the bounded query workflow completes on main.",
-        "Search is limited to the named query terms and at most two result pages per term; it is not a complete TADP catalog crawl.",
+        "Search is limited to the 20 named query phrases and at most two 20-record pages per term; it is not a complete TADP catalog crawl.",
+        "Seven query result sets were truncated by the deliberate two-page bound; absence from the result is not evidence of absence.",
         "A textual match does not establish that a dataset covers an exact field-study site or experiment footprint.",
-        "No source data files are downloaded by this workflow; licences, CRS, methods, spatial support and provenance require item-level review.",
+        "The discovery layer contains catalogue metadata only; the five selected CC0 source bundles are represented separately by the priority payload ingestion record.",
         "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
-      ]
+      ],
+      "query_count": 20,
+      "unique_metadata_records": 428,
+      "completed_queries": 20,
+      "truncated_queries": 7,
+      "priority_detail_records": 30,
+      "retrieved_at_utc": "2026-12-02"
     },
     {
       "id": "usgs_paad_planetary_aeolian_analog_database",
@@ -925,13 +931,168 @@
         "Marc A. Hunter"
       ],
       "limitations": [
-        "USGS landing-page metadata describes 45 dune-field analog sites, but ANALOG-X has not yet retrieved or parsed the released dataset file.",
-        "The actual per-site geometry, site names, coordinate reference, attribute completeness, source citations and asset checksum remain unverified.",
-        "PAAD is specifically an aeolian/dune-field analog inventory; it is not a general Moon/Mars analog classifier or a field dataset for Chagai, Hamun-i-Mashkel, Koh-i-Sultan or Hispar by default.",
-        "No candidate-window matches, benchmark labels, physical observations, AUC or independent validation are inferred from the release description."
+        "The released core-attributes CSV was retrieved and schema-audited in CI; the 45 rows have valid representative WGS84 centre coordinates.",
+        "The source coordinates are representative site centres, not complete field-study polygons or experiment footprints.",
+        "PAAD is an aeolian/dune-field reference inventory, not a general Moon/Mars analog classifier.",
+        "No candidate-window intersections, benchmark labels, physical observations, AUC or independent validation are inferred from PAAD proximity.",
+        "The full CSV, point GeoJSON and derived proximity report are retained as a CI artifact; their guarded main-branch publication is pending."
       ],
       "retrieved_at_utc": "2026-11-30T00:00:00Z",
-      "retrieval_status": "landing_page_metadata_verified_asset_pending"
+      "retrieval_status": "CSV payload retrieved and parsed in integrated CI; 45 valid representative centre points across 12 countries; main-branch publication is still queued."
+    },
+    {
+      "id": "usgs_priority_aeolian_process_reference_bundle",
+      "name": "USGS CC0 aeolian process reference bundle (five selected ScienceBase releases)",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "state": "metadata_only",
+      "data_type": "18 allowlisted CSVs: PAAD, Colorado Plateau seasonal aeolian flux, Lees Ferry threshold/moisture/wind, Lees Ferry repeat topography, and Las Vegas Formation particle size/mineralogy/magnetic susceptibility/geochemistry",
+      "resolution": "Source-specific tables and field sampling designs; no cross-source unit normalization",
+      "coverage": "Five selected USGS data releases; 18 CSVs, 279,351 bytes in the successful integrated CI artifact",
+      "artifacts": [
+        "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md",
+        "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md"
+      ],
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "license": "CC0 1.0 Universal per the five USGS data-release landing pages",
+      "doi_or_identifier": [
+        "10.5066/P9IFVZEX",
+        "10.5066/P9ZQNFMZ",
+        "10.5066/P91WBUYO",
+        "10.5066/P9UW0LR4",
+        "10.5066/P96578BP"
+      ],
+      "ci_artifact_run": "46884356672",
+      "retrieval_status": "CI payload retrieval, SHA-256, CSV schema audit and process analysis passed; main-branch publication is queued",
+      "limitations": [
+        "The 18 CSVs were downloaded and analyzed in a successful PR CI artifact; the main-branch generated-data publication workflow has not yet completed.",
+        "The source releases represent different campaigns, locations, sampling designs and supports; they are not pooled into a single physical model.",
+        "Source-column units are not inferred or converted unless verified in source documentation.",
+        "No ANALOG-X candidate-site observations, benchmark labels, candidate intersections, AUC or rover-suitability claims are created."
+      ]
+    },
+    {
+      "id": "usgs_kuchakki_hamun_field_geochemistry_1975",
+      "name": "Geochemical prospecting for soluble salts in Kuchakki Hamun, Chagai District",
+      "provider": "U.S. Geological Survey / Government of Pakistan cooperation",
+      "state": "reference_only",
+      "data_type": "Historical field soil sampling and qualitative spot-test geochemistry; several hundred samples reported",
+      "resolution": "Comparative weighted-qualitative values and isohaline-style maps; sample-level coordinate table not verified",
+      "coverage": "Kuchakki Hamun dry lake, Chagai District, Pakistan",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "url": "https://doi.org/10.3133/ofr75165",
+      "doi_or_identifier": "USGS Open-File Report 75-165",
+      "publication_date": "1975",
+      "limitations": [
+        "The report describes several hundred soil samples and qualitative spot-test values, not modern calibrated concentration measurements.",
+        "A machine-readable sample table and verified GNSS coordinates were not located.",
+        "Historical map contours, if digitized, require map georeferencing and scale uncertainty.",
+        "This is site-relevant historical context, not current ANALOG-X field validation or an independent benchmark label."
+      ]
+    },
+    {
+      "id": "gsp_chagai_hyperspectral_field_inspection_2024",
+      "name": "Mapping alteration minerals in the Chagai Belt using ZY1-02D hyperspectral data and field sampling",
+      "provider": "Geological Survey of Pakistan / GEOLOGICA",
+      "state": "reference_only",
+      "data_type": "166-band hyperspectral alteration mapping with field inspections and mineralization confirmation",
+      "resolution": "0.4–2.5 μm spectral coverage reported; regional mapping over approximately 8,000 km²",
+      "coverage": "Western Chagai Belt, including field-inspected targets north of Saindak, Koh-i-Sultan and Durban Chah",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "url": "https://geologica.gov.pk/volume8/29/04/2024/mapping-of-alteration-minerals-to-find-new-porphyry-copper-gold-targets-in-chagai-belt-balochistan-using-false-color-composite-spectr-alangle-mapper-field-sampling-and-spectral-measurement-technique/2245/",
+      "publication_date": "2024-04-29",
+      "limitations": [
+        "The article reports field inspections at three targets and Cu-Au mineralization confirmation; raw spectra, sample coordinates and laboratory assay tables were not located.",
+        "This is mineral exploration evidence, not aeolian sediment, soil strength, trafficability or rover mobility data.",
+        "It provides regional field-checked geological context, not ANALOG-X candidate-site ground truth."
+      ]
+    },
+    {
+      "id": "gsp_nokkundi_anomaly18_geophysics_2023",
+      "name": "Integrated geophysical exploration of Aeromagnetic Anomaly-18, Nokkundi",
+      "provider": "Geological Survey of Pakistan / GEOLOGICA",
+      "state": "reference_only",
+      "data_type": "Field magnetic and induced-polarization / resistivity Wenner geophysical survey",
+      "resolution": "Station spacing, raw grids and survey uncertainty not verified from the public article page",
+      "coverage": "Nokkundi, Chagai District, Balochistan; investigation conducted in 2023",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "url": "https://geologica.gov.pk/volume9/25/07/2024/integrated-geophysical-exploration-on-aeromagnetic-anomaly-18-for-iron-and-copper-exploration-in-the-chagai-volcano-magmatic-arc-sw-pakistan/2674/",
+      "publication_date": "2024-07-25",
+      "limitations": [
+        "The public article summarizes the field survey but raw magnetic/IP station data and georeferenced grids were not located.",
+        "Subsurface mineral-exploration geophysics is not a surface mobility or soil-bearing-strength test.",
+        "Not a validated field observation at an ANALOG-X candidate window."
+      ]
+    },
+    {
+      "id": "icimod_karakoram_ablation_stakes_2018_19",
+      "name": "Debris cover glacier melt in the Karakoram during 2018–2019",
+      "provider": "International Centre for Integrated Mountain Development (ICIMOD)",
+      "state": "metadata_only",
+      "data_type": "Daily field ablation-stake measurements on clean and debris-covered glacier ice",
+      "resolution": "Eight ablation stakes per glacier across clean ice and 0.5, 1, 2, 5, 10, 20 and 40 cm debris treatments; daily readings; 12 thermistors installed, only two yielded usable data",
+      "coverage": "Ghulkin (east-facing), Hinarchi (south-facing) and Hoper (north-facing), lower ablation zones around 2,700–2,800 m; field campaigns September–October 2018 and July–August 2019; not Hispar",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "url": "https://rds.icimod.org/metadata/0d7e1b07-81e7-426f-89c9-fe9a32aecff1",
+      "doi_or_identifier": "DOI 10.26066/RDS.1972940",
+      "publication_date": "2021-04-15",
+      "license": "CC BY 4.0 per ICIMOD RDS metadata",
+      "access_requirement": "ICIMOD RDS registration and acceptance of the data-use agreement required before download",
+      "limitations": [
+        "Metadata and dataset licence are public, but the raw data payload has not been downloaded; access requires registration and data-use agreement acceptance.",
+        "The associated open paper describes daily ablation-stake measurements, eight debris treatments per glacier and a lower-ablation-zone study design.",
+        "Only two of twelve installed thermistors returned usable data, according to the associated paper.",
+        "Measurements are from Ghulkin, Hinarchi and Hoper, not Hispar; use only as regional Karakoram process reference.",
+        "No data are added to ANALOG-X's candidate-site field-observation ledger until the raw payload, stake coordinates, methods and uncertainty are inspected."
+      ],
+      "associated_publication": "https://doi.org/10.1016/j.scitotenv.2020.141119",
+      "publication_license": "CC BY-NC-ND 4.0 for associated article; dataset metadata declares CC BY 4.0"
+    },
+    {
+      "id": "pakistan_stratigraphy_dataset_v4_2_1",
+      "name": "Pakistan Stratigraphy Dataset v4.2.1",
+      "provider": "Pakistan Stratigraphy / Zenodo",
+      "state": "reference_only",
+      "data_type": "Machine-readable geological-unit compilation with per-field citations and revision provenance",
+      "resolution": "405 geological units; 205 geolocated units; 550 contact records",
+      "coverage": "Pakistan; 19 provinces and source-cited geological units",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "url": "https://doi.org/10.5281/zenodo.21363991",
+      "doi_or_identifier": "DOI 10.5281/zenodo.21363991",
+      "publication_date": "2026",
+      "license": "CC BY 4.0",
+      "limitations": [
+        "This is a curated stratigraphic compilation, not a new field campaign or raw geochemical assay database.",
+        "Only 205 of 405 units are geolocated; location precision and source-map scale must be checked per unit.",
+        "Use for geological context and source discovery, not candidate-site physical ground truth."
+      ]
+    },
+    {
+      "id": "gsp_geodata_portal_catalogue",
+      "name": "Geological Survey of Pakistan Geodata Portal",
+      "provider": "Geological Survey of Pakistan",
+      "state": "metadata_only",
+      "data_type": "Public catalogue of geological maps, geochemical products, scaled geology and survey reports",
+      "resolution": "Product-specific; catalogue lists 128 products",
+      "coverage": "Pakistan",
+      "artifacts": [
+        "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
+      ],
+      "url": "https://geodata.gsp.gov.pk/en/discover/product-catalogue",
+      "limitations": [
+        "Each product requires individual review of download availability, licence, map scale, CRS, survey date and data type.",
+        "The catalogue itself is not a unified field-measurement dataset.",
+        "Some portal data are restricted or require formal requests; do not infer public access from catalogue visibility."
+      ]
     }
   ]
 }
