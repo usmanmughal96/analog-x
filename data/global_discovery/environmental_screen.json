@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.4.0",
+  "schema_version": "1.5.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-02T14:33:24+00:00",
+  "generated_at_utc": "2026-12-02T15:02:27+00:00",
   "status": "full_shortlist_environmental_screen_with_partial_coverage",
-  "purpose": "Apply a land-cover eligibility screen to all retained terrain shortlist rows before ordering surface-screen survivors; append NASA POWER climatology for all observed surface survivors plus the original top-100 terrain sample.",
+  "purpose": "Apply a land-cover eligibility screen to all retained terrain shortlist rows before ordering surface-screen survivors; append NASA POWER climatology for all observed surface survivors plus the original top-100 terrain sample; compare proxy-pass window centres with curated site reference coordinates.",
   "scope": {
     "global_scan_status": "complete",
     "global_inventory_complete": true,
@@ -81,7 +81,8 @@
       "apply explicit bare-ground, rangeland, snow, cloud and other-cover filters before survivor ordering",
       "query NASA POWER RE climatology for all land-cover surface survivors plus the original top-100 terrain sample",
       "join NASA POWER records by candidate ID first, then validated coordinate fallback; keep request failures unresolved",
-      "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending"
+      "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending",
+      "compare climate-proxy-pass candidate-window centres with curated reference points using Haversine distances; report nearest candidates and radius counts, not spatial overlap or field observation matches"
     ],
     "excluded_cover_classes": [
       "trees",
@@ -101,9 +102,10 @@
     "no_calibrated_probability": true,
     "no_independent_validation": true,
     "input_sha256": {
-      "global_discovery": "c492f4ee9ee74667f8ab2997c4a2c18a8b994a5e262b19de72bfe6cdbe289e6a",
-      "global_landcover_enrichment": "25a891b4915a33602eaed5f38adc594b58f383728bcbc4dabaedd94ce6ddcc40",
-      "global_power_enrichment": "b1fb1c34e7086f5c43831bc29788924505880bf49aca8b6b2a6e7c73d33ef704"
+      "global_discovery": "b1ae54a384201f04fec03b10dfa7c3d181d747637bc4cadc86b15167fa27b62e",
+      "global_landcover_enrichment": "f2bd7cec118ab405c70cb508bdbe416f75a818e6796e46ace59d9acf6436a4ff",
+      "global_power_enrichment": "a928cff732e40bd02754699984c8edc6cc26f607d363237aaa0eb5b34a8511d2",
+      "curated_site_registry": "c42bf986de64732f471b63fd65c4d4659eaa0ccf720a91f9f46b93f444e90219"
     }
   },
   "targets": {
@@ -6192,11 +6194,1972 @@
       }
     }
   },
+  "curated_site_proximity": {
+    "status": "computed_proximity_only",
+    "candidate_population": "Only retained-shortlist candidates passing both the land-cover surface screen and NASA POWER precipitation/humidity proxy.",
+    "distance_method": "Haversine great-circle distance on WGS84 coordinates; mean spherical Earth radius 6371.0088 km.",
+    "radius_thresholds_km": [
+      25.0,
+      50.0,
+      100.0,
+      250.0,
+      500.0
+    ],
+    "sites": {
+      "atacama": {
+        "site": {
+          "name": "Atacama Desert",
+          "country": "Chile",
+          "environment": "Hyperarid desert",
+          "reference_coordinate": {
+            "latitude": -23.5,
+            "longitude": -68.2
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S25_00_W069_00_DEM_r48_c78",
+                "latitude": -24.42428,
+                "longitude": -68.26092,
+                "distance_km": 102.96,
+                "climate_proxy_screen_rank": 9,
+                "original_terrain_rank": 307,
+                "core_terrain_index": 93.7076,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.45,
+                  "annual_relative_humidity_percent": 29.03,
+                  "annual_air_temperature_2m_c": 4.34
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.046407699584961,
+                  "p90_slope_deg": 22.806133270263672,
+                  "p95_slope_deg": 23.83783721923828,
+                  "p90_local_relief_m": 950.651123046875,
+                  "elevation_iqr_m": 485.0333251953125,
+                  "detrended_roughness_rms_m": 149.55202252206678,
+                  "slope_under_5_deg_pct": 0.0,
+                  "slope_over_20_deg_pct": 16.666666666666664,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S26_00_W069_00_DEM_r78_c48",
+                "latitude": -25.67587,
+                "longitude": -68.5299,
+                "distance_km": 244.23,
+                "climate_proxy_screen_rank": 8,
+                "original_terrain_rank": 295,
+                "core_terrain_index": 93.8093,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.53,
+                  "annual_relative_humidity_percent": 30.42,
+                  "annual_air_temperature_2m_c": 2.85
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.441166877746582,
+                  "p90_slope_deg": 23.486291885375977,
+                  "p95_slope_deg": 24.169527053833008,
+                  "p90_local_relief_m": 948.456787109375,
+                  "elevation_iqr_m": 529.316162109375,
+                  "detrended_roughness_rms_m": 178.12800224739598,
+                  "slope_under_5_deg_pct": 0.0,
+                  "slope_over_20_deg_pct": 27.77777777777778,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S28_00_W068_00_DEM_r30_c0",
+                "latitude": -27.27541,
+                "longitude": -67.97853,
+                "distance_km": 420.4,
+                "climate_proxy_screen_rank": 19,
+                "original_terrain_rank": 949,
+                "core_terrain_index": 90.7984,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.68,
+                  "annual_relative_humidity_percent": 35.29,
+                  "annual_air_temperature_2m_c": 4.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.86378288269043,
+                  "p90_slope_deg": 24.6759033203125,
+                  "p95_slope_deg": 26.07900619506836,
+                  "p90_local_relief_m": 992.2633056640625,
+                  "elevation_iqr_m": 332.935791015625,
+                  "detrended_roughness_rms_m": 185.22917401084163,
+                  "slope_under_5_deg_pct": 3.3333333333333335,
+                  "slope_over_20_deg_pct": 16.666666666666664,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 2,
+              "500_km": 3
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+                "latitude": -18.67208,
+                "longitude": 12.59307,
+                "distance_km": 8287.81,
+                "climate_proxy_screen_rank": 31,
+                "original_terrain_rank": 1047,
+                "core_terrain_index": 99.509,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.56,
+                  "annual_relative_humidity_percent": 57.39,
+                  "annual_air_temperature_2m_c": 20.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3581507205963135,
+                  "p90_slope_deg": 2.349445343017578,
+                  "p95_slope_deg": 2.5381953716278076,
+                  "p90_local_relief_m": 96.80453491210938,
+                  "elevation_iqr_m": 63.543846130371094,
+                  "detrended_roughness_rms_m": 14.900361161370162,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S19_00_E013_00_DEM_r114_c0",
+                "latitude": -18.9701,
+                "longitude": 13.01506,
+                "distance_km": 8318.14,
+                "climate_proxy_screen_rank": 8,
+                "original_terrain_rank": 245,
+                "core_terrain_index": 99.6975,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.63,
+                  "annual_relative_humidity_percent": 47.25,
+                  "annual_air_temperature_2m_c": 22.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3581135272979736,
+                  "p90_slope_deg": 2.2441461086273193,
+                  "p95_slope_deg": 2.5189526081085205,
+                  "p90_local_relief_m": 93.51637268066406,
+                  "elevation_iqr_m": 52.0831298828125,
+                  "detrended_roughness_rms_m": 8.093780641884994,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 83.33333333333333
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+                "latitude": 29.27746,
+                "longitude": 7.25165,
+                "distance_km": 9969.76,
+                "climate_proxy_screen_rank": 24,
+                "original_terrain_rank": 855,
+                "core_terrain_index": 99.5386,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.09,
+                  "annual_relative_humidity_percent": 30.89,
+                  "annual_air_temperature_2m_c": 22.97
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.390631079673767,
+                  "p90_slope_deg": 2.3070220947265625,
+                  "p95_slope_deg": 2.437256336212158,
+                  "p90_local_relief_m": 93.13899230957031,
+                  "elevation_iqr_m": 37.14073181152344,
+                  "detrended_roughness_rms_m": 24.669683334267667,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "chagai_small_playas": {
+        "site": {
+          "name": "Chagai small salt playas near Nok Kundi",
+          "country": "Pakistan",
+          "environment": "Arid salt playa / evaporite and brine-process candidate",
+          "reference_coordinate": {
+            "latitude": 28.58333,
+            "longitude": 62.63333
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+                "latitude": 36.18619,
+                "longitude": 71.50364,
+                "distance_km": 1185.68,
+                "climate_proxy_screen_rank": 10,
+                "original_terrain_rank": 359,
+                "core_terrain_index": 93.3531,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.97,
+                  "annual_relative_humidity_percent": 61.86,
+                  "annual_air_temperature_2m_c": -3.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.635112762451172,
+                  "p90_slope_deg": 23.22909164428711,
+                  "p95_slope_deg": 24.487415313720703,
+                  "p90_local_relief_m": 944.66015625,
+                  "elevation_iqr_m": 274.753173828125,
+                  "detrended_roughness_rms_m": 225.67351226150748,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+                "latitude": 36.03792,
+                "longitude": 72.58364,
+                "distance_km": 1248.27,
+                "climate_proxy_screen_rank": 12,
+                "original_terrain_rank": 555,
+                "core_terrain_index": 92.2808,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.9,
+                  "annual_relative_humidity_percent": 58.88,
+                  "annual_air_temperature_2m_c": -2.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.362350463867188,
+                  "p90_slope_deg": 22.44400405883789,
+                  "p95_slope_deg": 24.331281661987305,
+                  "p90_local_relief_m": 917.0009765625,
+                  "elevation_iqr_m": 270.1114501953125,
+                  "detrended_roughness_rms_m": 198.4844523239221,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+                "latitude": 39.3274,
+                "longitude": 68.3495,
+                "distance_km": 1305.08,
+                "climate_proxy_screen_rank": 5,
+                "original_terrain_rank": 247,
+                "core_terrain_index": 94.1334,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 50.89,
+                  "annual_air_temperature_2m_c": 7.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.784820556640625,
+                  "p90_slope_deg": 21.970478057861328,
+                  "p95_slope_deg": 23.60418701171875,
+                  "p90_local_relief_m": 974.525634765625,
+                  "elevation_iqr_m": 451.8729248046875,
+                  "detrended_roughness_rms_m": 159.80125080795696,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E062_00_DEM_r102_c60",
+                "latitude": 29.12662,
+                "longitude": 62.59779,
+                "distance_km": 60.51,
+                "climate_proxy_screen_rank": 29,
+                "original_terrain_rank": 1011,
+                "core_terrain_index": 99.5139,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.2,
+                  "annual_relative_humidity_percent": 24.08,
+                  "annual_air_temperature_2m_c": 22.44
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3277812004089355,
+                  "p90_slope_deg": 2.2673821449279785,
+                  "p95_slope_deg": 2.7001566886901855,
+                  "p90_local_relief_m": 92.82421875,
+                  "elevation_iqr_m": 54.83502197265625,
+                  "detrended_roughness_rms_m": 15.244868529034319,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E063_00_DEM_r54_c6",
+                "latitude": 29.52793,
+                "longitude": 63.08591,
+                "distance_km": 113.87,
+                "climate_proxy_screen_rank": 14,
+                "original_terrain_rank": 341,
+                "core_terrain_index": 99.6607,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.19,
+                  "annual_relative_humidity_percent": 24.84,
+                  "annual_air_temperature_2m_c": 20.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3666422367095947,
+                  "p90_slope_deg": 2.2382631301879883,
+                  "p95_slope_deg": 2.980617046356201,
+                  "p90_local_relief_m": 92.6881103515625,
+                  "elevation_iqr_m": 32.270355224609375,
+                  "detrended_roughness_rms_m": 24.275023117675563,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N30_00_E062_00_DEM_r60_c72",
+                "latitude": 30.47772,
+                "longitude": 62.71792,
+                "distance_km": 210.81,
+                "climate_proxy_screen_rank": 25,
+                "original_terrain_rank": 940,
+                "core_terrain_index": 99.5239,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.15,
+                  "annual_relative_humidity_percent": 24.36,
+                  "annual_air_temperature_2m_c": 22.7
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3095946311950684,
+                  "p90_slope_deg": 2.2646751403808594,
+                  "p95_slope_deg": 2.83872652053833,
+                  "p90_local_relief_m": 94.40655517578125,
+                  "elevation_iqr_m": 55.191741943359375,
+                  "detrended_roughness_rms_m": 18.558447512521468,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 1,
+              "250_km": 3,
+              "500_km": 3
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "dallol": {
+        "site": {
+          "name": "Dallol / Danakil",
+          "country": "Ethiopia",
+          "environment": "Hydrothermal / evaporite",
+          "reference_coordinate": {
+            "latitude": 14.24,
+            "longitude": 40.3
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+                "latitude": 39.3274,
+                "longitude": 68.3495,
+                "distance_km": 3909.08,
+                "climate_proxy_screen_rank": 5,
+                "original_terrain_rank": 247,
+                "core_terrain_index": 94.1334,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 50.89,
+                  "annual_air_temperature_2m_c": 7.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.784820556640625,
+                  "p90_slope_deg": 21.970478057861328,
+                  "p95_slope_deg": 23.60418701171875,
+                  "p90_local_relief_m": 974.525634765625,
+                  "elevation_iqr_m": 451.8729248046875,
+                  "detrended_roughness_rms_m": 159.80125080795696,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+                "latitude": 36.18619,
+                "longitude": 71.50364,
+                "distance_km": 3944.74,
+                "climate_proxy_screen_rank": 10,
+                "original_terrain_rank": 359,
+                "core_terrain_index": 93.3531,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.97,
+                  "annual_relative_humidity_percent": 61.86,
+                  "annual_air_temperature_2m_c": -3.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.635112762451172,
+                  "p90_slope_deg": 23.22909164428711,
+                  "p95_slope_deg": 24.487415313720703,
+                  "p90_local_relief_m": 944.66015625,
+                  "elevation_iqr_m": 274.753173828125,
+                  "detrended_roughness_rms_m": 225.67351226150748,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+                "latitude": 36.03792,
+                "longitude": 72.58364,
+                "distance_km": 4021.19,
+                "climate_proxy_screen_rank": 12,
+                "original_terrain_rank": 555,
+                "core_terrain_index": 92.2808,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.9,
+                  "annual_relative_humidity_percent": 58.88,
+                  "annual_air_temperature_2m_c": -2.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.362350463867188,
+                  "p90_slope_deg": 22.44400405883789,
+                  "p95_slope_deg": 24.331281661987305,
+                  "p90_local_relief_m": 917.0009765625,
+                  "elevation_iqr_m": 270.1114501953125,
+                  "detrended_roughness_rms_m": 198.4844523239221,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N13_00_E046_00_DEM_r24_c102",
+                "latitude": 13.77511,
+                "longitude": 46.89729,
+                "distance_km": 713.62,
+                "climate_proxy_screen_rank": 35,
+                "original_terrain_rank": 1111,
+                "core_terrain_index": 99.4987,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.06,
+                  "annual_relative_humidity_percent": 53.16,
+                  "annual_air_temperature_2m_c": 25.82
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3351528644561768,
+                  "p90_slope_deg": 2.2361583709716797,
+                  "p95_slope_deg": 2.4021155834198,
+                  "p90_local_relief_m": 93.30262756347656,
+                  "elevation_iqr_m": 51.55134582519531,
+                  "detrended_roughness_rms_m": 13.654856413346218,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N21_00_E036_00_DEM_r108_c108",
+                "latitude": 21.08783,
+                "longitude": 36.98604,
+                "distance_km": 838.39,
+                "climate_proxy_screen_rank": 22,
+                "original_terrain_rank": 715,
+                "core_terrain_index": 99.5635,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.09,
+                  "annual_relative_humidity_percent": 44.12,
+                  "annual_air_temperature_2m_c": 28.01
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3860151767730713,
+                  "p90_slope_deg": 2.2093234062194824,
+                  "p95_slope_deg": 2.2644424438476562,
+                  "p90_local_relief_m": 93.84069061279297,
+                  "elevation_iqr_m": 47.37252998352051,
+                  "detrended_roughness_rms_m": 12.753579064582102,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 83.33333333333333
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N26_00_E038_00_DEM_r96_c30",
+                "latitude": 26.17502,
+                "longitude": 38.30396,
+                "distance_km": 1343.28,
+                "climate_proxy_screen_rank": 21,
+                "original_terrain_rank": 671,
+                "core_terrain_index": 99.5714,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.06,
+                  "annual_relative_humidity_percent": 24.44,
+                  "annual_air_temperature_2m_c": 26.59
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3997411727905273,
+                  "p90_slope_deg": 2.3134679794311523,
+                  "p95_slope_deg": 2.728569746017456,
+                  "p90_local_relief_m": 95.958251953125,
+                  "elevation_iqr_m": 56.32220458984375,
+                  "detrended_roughness_rms_m": 16.82879079606951,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "death": {
+        "site": {
+          "name": "Death Valley region",
+          "country": "United States",
+          "environment": "Arid basin / alluvial fans",
+          "reference_coordinate": {
+            "latitude": 36.24,
+            "longitude": -116.82
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S25_00_W069_00_DEM_r48_c78",
+                "latitude": -24.42428,
+                "longitude": -68.26092,
+                "distance_km": 8452.96,
+                "climate_proxy_screen_rank": 9,
+                "original_terrain_rank": 307,
+                "core_terrain_index": 93.7076,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.45,
+                  "annual_relative_humidity_percent": 29.03,
+                  "annual_air_temperature_2m_c": 4.34
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.046407699584961,
+                  "p90_slope_deg": 22.806133270263672,
+                  "p95_slope_deg": 23.83783721923828,
+                  "p90_local_relief_m": 950.651123046875,
+                  "elevation_iqr_m": 485.0333251953125,
+                  "detrended_roughness_rms_m": 149.55202252206678,
+                  "slope_under_5_deg_pct": 0.0,
+                  "slope_over_20_deg_pct": 16.666666666666664,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S26_00_W069_00_DEM_r78_c48",
+                "latitude": -25.67587,
+                "longitude": -68.5299,
+                "distance_km": 8545.26,
+                "climate_proxy_screen_rank": 8,
+                "original_terrain_rank": 295,
+                "core_terrain_index": 93.8093,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.53,
+                  "annual_relative_humidity_percent": 30.42,
+                  "annual_air_temperature_2m_c": 2.85
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.441166877746582,
+                  "p90_slope_deg": 23.486291885375977,
+                  "p95_slope_deg": 24.169527053833008,
+                  "p90_local_relief_m": 948.456787109375,
+                  "elevation_iqr_m": 529.316162109375,
+                  "detrended_roughness_rms_m": 178.12800224739598,
+                  "slope_under_5_deg_pct": 0.0,
+                  "slope_over_20_deg_pct": 27.77777777777778,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S28_00_W068_00_DEM_r30_c0",
+                "latitude": -27.27541,
+                "longitude": -67.97853,
+                "distance_km": 8718.91,
+                "climate_proxy_screen_rank": 19,
+                "original_terrain_rank": 949,
+                "core_terrain_index": 90.7984,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.68,
+                  "annual_relative_humidity_percent": 35.29,
+                  "annual_air_temperature_2m_c": 4.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.86378288269043,
+                  "p90_slope_deg": 24.6759033203125,
+                  "p95_slope_deg": 26.07900619506836,
+                  "p90_local_relief_m": 992.2633056640625,
+                  "elevation_iqr_m": 332.935791015625,
+                  "detrended_roughness_rms_m": 185.22917401084163,
+                  "slope_under_5_deg_pct": 3.3333333333333335,
+                  "slope_over_20_deg_pct": 16.666666666666664,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+                "latitude": 48.92556,
+                "longitude": 93.94709,
+                "distance_km": 10069.3,
+                "climate_proxy_screen_rank": 34,
+                "original_terrain_rank": 1109,
+                "core_terrain_index": 99.499,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.43,
+                  "annual_relative_humidity_percent": 54.58,
+                  "annual_air_temperature_2m_c": 2.39
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.4202570915222168,
+                  "p90_slope_deg": 2.2509429454803467,
+                  "p95_slope_deg": 2.374788522720337,
+                  "p90_local_relief_m": 94.0770263671875,
+                  "elevation_iqr_m": 44.00433349609375,
+                  "detrended_roughness_rms_m": 13.681523941939439,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c60",
+                "latitude": 48.9267,
+                "longitude": 93.79557,
+                "distance_km": 10073.74,
+                "climate_proxy_screen_rank": 15,
+                "original_terrain_rank": 436,
+                "core_terrain_index": 99.6333,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.43,
+                  "annual_relative_humidity_percent": 54.58,
+                  "annual_air_temperature_2m_c": 2.39
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3902604579925537,
+                  "p90_slope_deg": 2.2128758430480957,
+                  "p95_slope_deg": 2.43900203704834,
+                  "p90_local_relief_m": 94.81097412109375,
+                  "elevation_iqr_m": 61.74072265625,
+                  "detrended_roughness_rms_m": 10.492665959753642,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r72_c66",
+                "latitude": 48.377,
+                "longitude": 93.86192,
+                "distance_km": 10127.45,
+                "climate_proxy_screen_rank": 26,
+                "original_terrain_rank": 951,
+                "core_terrain_index": 99.5229,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.37,
+                  "annual_relative_humidity_percent": 50.32,
+                  "annual_air_temperature_2m_c": 3.42
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3636407852172852,
+                  "p90_slope_deg": 2.1742804050445557,
+                  "p95_slope_deg": 2.3096070289611816,
+                  "p90_local_relief_m": 93.82293701171875,
+                  "elevation_iqr_m": 50.01318359375,
+                  "detrended_roughness_rms_m": 22.383860947678066,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "hamun_i_mashkel": {
+        "site": {
+          "name": "Hamun-i-Mashkel playa / Kharan Basin",
+          "country": "Pakistan",
+          "environment": "Closed-basin playa / intermittent saline lake",
+          "reference_coordinate": {
+            "latitude": 28.25,
+            "longitude": 62.91667
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+                "latitude": 36.18619,
+                "longitude": 71.50364,
+                "distance_km": 1195.27,
+                "climate_proxy_screen_rank": 10,
+                "original_terrain_rank": 359,
+                "core_terrain_index": 93.3531,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.97,
+                  "annual_relative_humidity_percent": 61.86,
+                  "annual_air_temperature_2m_c": -3.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.635112762451172,
+                  "p90_slope_deg": 23.22909164428711,
+                  "p95_slope_deg": 24.487415313720703,
+                  "p90_local_relief_m": 944.66015625,
+                  "elevation_iqr_m": 274.753173828125,
+                  "detrended_roughness_rms_m": 225.67351226150748,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+                "latitude": 36.03792,
+                "longitude": 72.58364,
+                "distance_km": 1254.97,
+                "climate_proxy_screen_rank": 12,
+                "original_terrain_rank": 555,
+                "core_terrain_index": 92.2808,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.9,
+                  "annual_relative_humidity_percent": 58.88,
+                  "annual_air_temperature_2m_c": -2.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.362350463867188,
+                  "p90_slope_deg": 22.44400405883789,
+                  "p95_slope_deg": 24.331281661987305,
+                  "p90_local_relief_m": 917.0009765625,
+                  "elevation_iqr_m": 270.1114501953125,
+                  "detrended_roughness_rms_m": 198.4844523239221,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+                "latitude": 39.3274,
+                "longitude": 68.3495,
+                "distance_km": 1329.43,
+                "climate_proxy_screen_rank": 5,
+                "original_terrain_rank": 247,
+                "core_terrain_index": 94.1334,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 50.89,
+                  "annual_air_temperature_2m_c": 7.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.784820556640625,
+                  "p90_slope_deg": 21.970478057861328,
+                  "p95_slope_deg": 23.60418701171875,
+                  "p90_local_relief_m": 974.525634765625,
+                  "elevation_iqr_m": 451.8729248046875,
+                  "detrended_roughness_rms_m": 159.80125080795696,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E062_00_DEM_r102_c60",
+                "latitude": 29.12662,
+                "longitude": 62.59779,
+                "distance_km": 102.32,
+                "climate_proxy_screen_rank": 29,
+                "original_terrain_rank": 1011,
+                "core_terrain_index": 99.5139,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.2,
+                  "annual_relative_humidity_percent": 24.08,
+                  "annual_air_temperature_2m_c": 22.44
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3277812004089355,
+                  "p90_slope_deg": 2.2673821449279785,
+                  "p95_slope_deg": 2.7001566886901855,
+                  "p90_local_relief_m": 92.82421875,
+                  "elevation_iqr_m": 54.83502197265625,
+                  "detrended_roughness_rms_m": 15.244868529034319,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E063_00_DEM_r54_c6",
+                "latitude": 29.52793,
+                "longitude": 63.08591,
+                "distance_km": 143.05,
+                "climate_proxy_screen_rank": 14,
+                "original_terrain_rank": 341,
+                "core_terrain_index": 99.6607,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.19,
+                  "annual_relative_humidity_percent": 24.84,
+                  "annual_air_temperature_2m_c": 20.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3666422367095947,
+                  "p90_slope_deg": 2.2382631301879883,
+                  "p95_slope_deg": 2.980617046356201,
+                  "p90_local_relief_m": 92.6881103515625,
+                  "elevation_iqr_m": 32.270355224609375,
+                  "detrended_roughness_rms_m": 24.275023117675563,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N30_00_E062_00_DEM_r60_c72",
+                "latitude": 30.47772,
+                "longitude": 62.71792,
+                "distance_km": 248.46,
+                "climate_proxy_screen_rank": 25,
+                "original_terrain_rank": 940,
+                "core_terrain_index": 99.5239,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.15,
+                  "annual_relative_humidity_percent": 24.36,
+                  "annual_air_temperature_2m_c": 22.7
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3095946311950684,
+                  "p90_slope_deg": 2.2646751403808594,
+                  "p95_slope_deg": 2.83872652053833,
+                  "p90_local_relief_m": 94.40655517578125,
+                  "elevation_iqr_m": 55.191741943359375,
+                  "detrended_roughness_rms_m": 18.558447512521468,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 3,
+              "500_km": 3
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "haughton": {
+        "site": {
+          "name": "Haughton impact structure",
+          "country": "Canada",
+          "environment": "Impact crater / polar desert",
+          "reference_coordinate": {
+            "latitude": 75.37,
+            "longitude": -89.68
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+                "latitude": 39.3274,
+                "longitude": 68.3495,
+                "distance_km": 7161.46,
+                "climate_proxy_screen_rank": 5,
+                "original_terrain_rank": 247,
+                "core_terrain_index": 94.1334,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 50.89,
+                  "annual_air_temperature_2m_c": 7.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.784820556640625,
+                  "p90_slope_deg": 21.970478057861328,
+                  "p95_slope_deg": 23.60418701171875,
+                  "p90_local_relief_m": 974.525634765625,
+                  "elevation_iqr_m": 451.8729248046875,
+                  "detrended_roughness_rms_m": 159.80125080795696,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E073_00_DEM_r66_c66",
+                "latitude": 39.43524,
+                "longitude": 73.72919,
+                "distance_km": 7192.22,
+                "climate_proxy_screen_rank": 3,
+                "original_terrain_rank": 167,
+                "core_terrain_index": 94.739,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.33,
+                  "annual_relative_humidity_percent": 56.64,
+                  "annual_air_temperature_2m_c": -4.23
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.299042701721191,
+                  "p90_slope_deg": 23.406187057495117,
+                  "p95_slope_deg": 26.15671730041504,
+                  "p90_local_relief_m": 967.1279296875,
+                  "elevation_iqr_m": 532.391845703125,
+                  "detrended_roughness_rms_m": 167.429990258296,
+                  "slope_under_5_deg_pct": 2.7777777777777777,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E074_00_DEM_r60_c42",
+                "latitude": 39.47807,
+                "longitude": 74.47716,
+                "distance_km": 7192.48,
+                "climate_proxy_screen_rank": 2,
+                "original_terrain_rank": 71,
+                "core_terrain_index": 95.9028,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.29,
+                  "annual_relative_humidity_percent": 48.47,
+                  "annual_air_temperature_2m_c": -0.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.46755599975586,
+                  "p90_slope_deg": 22.648662567138672,
+                  "p95_slope_deg": 24.717578887939453,
+                  "p90_local_relief_m": 945.5205078125,
+                  "elevation_iqr_m": 502.87615966796875,
+                  "detrended_roughness_rms_m": 193.24151229402685,
+                  "slope_under_5_deg_pct": 2.7777777777777777,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+                "latitude": 48.92556,
+                "longitude": 93.94709,
+                "distance_km": 6191.5,
+                "climate_proxy_screen_rank": 34,
+                "original_terrain_rank": 1109,
+                "core_terrain_index": 99.499,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.43,
+                  "annual_relative_humidity_percent": 54.58,
+                  "annual_air_temperature_2m_c": 2.39
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.4202570915222168,
+                  "p90_slope_deg": 2.2509429454803467,
+                  "p95_slope_deg": 2.374788522720337,
+                  "p90_local_relief_m": 94.0770263671875,
+                  "elevation_iqr_m": 44.00433349609375,
+                  "detrended_roughness_rms_m": 13.681523941939439,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c60",
+                "latitude": 48.9267,
+                "longitude": 93.79557,
+                "distance_km": 6191.58,
+                "climate_proxy_screen_rank": 15,
+                "original_terrain_rank": 436,
+                "core_terrain_index": 99.6333,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.43,
+                  "annual_relative_humidity_percent": 54.58,
+                  "annual_air_temperature_2m_c": 2.39
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3902604579925537,
+                  "p90_slope_deg": 2.2128758430480957,
+                  "p95_slope_deg": 2.43900203704834,
+                  "p90_local_relief_m": 94.81097412109375,
+                  "elevation_iqr_m": 61.74072265625,
+                  "detrended_roughness_rms_m": 10.492665959753642,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r72_c66",
+                "latitude": 48.377,
+                "longitude": 93.86192,
+                "distance_km": 6252.6,
+                "climate_proxy_screen_rank": 26,
+                "original_terrain_rank": 951,
+                "core_terrain_index": 99.5229,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.37,
+                  "annual_relative_humidity_percent": 50.32,
+                  "annual_air_temperature_2m_c": 3.42
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3636407852172852,
+                  "p90_slope_deg": 2.1742804050445557,
+                  "p95_slope_deg": 2.3096070289611816,
+                  "p90_local_relief_m": 93.82293701171875,
+                  "elevation_iqr_m": 50.01318359375,
+                  "detrended_roughness_rms_m": 22.383860947678066,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "hispar_glacier": {
+        "site": {
+          "name": "Hispar Glacier / Karakoram",
+          "country": "Pakistan",
+          "environment": "Cold-region cryosphere",
+          "reference_coordinate": {
+            "latitude": 36.10572,
+            "longitude": 75.23341
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+                "latitude": 36.03792,
+                "longitude": 72.58364,
+                "distance_km": 238.26,
+                "climate_proxy_screen_rank": 12,
+                "original_terrain_rank": 555,
+                "core_terrain_index": 92.2808,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.9,
+                  "annual_relative_humidity_percent": 58.88,
+                  "annual_air_temperature_2m_c": -2.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.362350463867188,
+                  "p90_slope_deg": 22.44400405883789,
+                  "p95_slope_deg": 24.331281661987305,
+                  "p90_local_relief_m": 917.0009765625,
+                  "elevation_iqr_m": 270.1114501953125,
+                  "detrended_roughness_rms_m": 198.4844523239221,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E078_00_DEM_r48_c18",
+                "latitude": 36.57964,
+                "longitude": 78.19475,
+                "distance_km": 270.41,
+                "climate_proxy_screen_rank": 18,
+                "original_terrain_rank": 923,
+                "core_terrain_index": 90.8688,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.23,
+                  "annual_relative_humidity_percent": 47.29,
+                  "annual_air_temperature_2m_c": -4.79
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 12.867830276489258,
+                  "p90_slope_deg": 22.98819351196289,
+                  "p95_slope_deg": 25.20486831665039,
+                  "p90_local_relief_m": 936.47119140625,
+                  "elevation_iqr_m": 339.5498046875,
+                  "detrended_roughness_rms_m": 244.36675159800208,
+                  "slope_under_5_deg_pct": 11.11111111111111,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+                "latitude": 36.18619,
+                "longitude": 71.50364,
+                "distance_km": 335.0,
+                "climate_proxy_screen_rank": 10,
+                "original_terrain_rank": 359,
+                "core_terrain_index": 93.3531,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.97,
+                  "annual_relative_humidity_percent": 61.86,
+                  "annual_air_temperature_2m_c": -3.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.635112762451172,
+                  "p90_slope_deg": 23.22909164428711,
+                  "p95_slope_deg": 24.487415313720703,
+                  "p90_local_relief_m": 944.66015625,
+                  "elevation_iqr_m": 274.753173828125,
+                  "detrended_roughness_rms_m": 225.67351226150748,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 1,
+              "500_km": 6
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N37_00_E076_00_DEM_r12_c78",
+                "latitude": 37.87741,
+                "longitude": 76.85024,
+                "distance_km": 243.77,
+                "climate_proxy_screen_rank": 9,
+                "original_terrain_rank": 295,
+                "core_terrain_index": 99.6785,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.21,
+                  "annual_relative_humidity_percent": 32.52,
+                  "annual_air_temperature_2m_c": 11.27
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.362915277481079,
+                  "p90_slope_deg": 2.217068672180176,
+                  "p95_slope_deg": 2.3861918449401855,
+                  "p90_local_relief_m": 93.985595703125,
+                  "elevation_iqr_m": 47.401947021484375,
+                  "detrended_roughness_rms_m": 19.428473071035146,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E083_00_DEM_r108_c60",
+                "latitude": 36.08358,
+                "longitude": 83.62363,
+                "distance_km": 753.64,
+                "climate_proxy_screen_rank": 33,
+                "original_terrain_rank": 1097,
+                "core_terrain_index": 99.5008,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.18,
+                  "annual_relative_humidity_percent": 50.76,
+                  "annual_air_temperature_2m_c": -8.05
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.331376075744629,
+                  "p90_slope_deg": 2.278136730194092,
+                  "p95_slope_deg": 2.847417116165161,
+                  "p90_local_relief_m": 92.764404296875,
+                  "elevation_iqr_m": 44.891357421875,
+                  "detrended_roughness_rms_m": 22.491620148732906,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E085_00_DEM_r30_c36",
+                "latitude": 36.73073,
+                "longitude": 85.38517,
+                "distance_km": 910.6,
+                "climate_proxy_screen_rank": 20,
+                "original_terrain_rank": 583,
+                "core_terrain_index": 99.5924,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.13,
+                  "annual_relative_humidity_percent": 47.28,
+                  "annual_air_temperature_2m_c": -7.02
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3371258974075317,
+                  "p90_slope_deg": 2.21809720993042,
+                  "p95_slope_deg": 2.4237072467803955,
+                  "p90_local_relief_m": 95.490966796875,
+                  "elevation_iqr_m": 39.881103515625,
+                  "detrended_roughness_rms_m": 10.918359916615113,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 1,
+              "500_km": 1
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "iceland": {
+        "site": {
+          "name": "Icelandic volcanic fields",
+          "country": "Iceland",
+          "environment": "Basaltic volcanic terrain",
+          "reference_coordinate": {
+            "latitude": 63.88,
+            "longitude": -22.27
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+                "latitude": 39.3274,
+                "longitude": 68.3495,
+                "distance_km": 6179.52,
+                "climate_proxy_screen_rank": 5,
+                "original_terrain_rank": 247,
+                "core_terrain_index": 94.1334,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 50.89,
+                  "annual_air_temperature_2m_c": 7.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.784820556640625,
+                  "p90_slope_deg": 21.970478057861328,
+                  "p95_slope_deg": 23.60418701171875,
+                  "p90_local_relief_m": 974.525634765625,
+                  "elevation_iqr_m": 451.8729248046875,
+                  "detrended_roughness_rms_m": 159.80125080795696,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E073_00_DEM_r66_c66",
+                "latitude": 39.43524,
+                "longitude": 73.72919,
+                "distance_km": 6412.6,
+                "climate_proxy_screen_rank": 3,
+                "original_terrain_rank": 167,
+                "core_terrain_index": 94.739,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.33,
+                  "annual_relative_humidity_percent": 56.64,
+                  "annual_air_temperature_2m_c": -4.23
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.299042701721191,
+                  "p90_slope_deg": 23.406187057495117,
+                  "p95_slope_deg": 26.15671730041504,
+                  "p90_local_relief_m": 967.1279296875,
+                  "elevation_iqr_m": 532.391845703125,
+                  "detrended_roughness_rms_m": 167.429990258296,
+                  "slope_under_5_deg_pct": 2.7777777777777777,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E074_00_DEM_r60_c42",
+                "latitude": 39.47807,
+                "longitude": 74.47716,
+                "distance_km": 6441.73,
+                "climate_proxy_screen_rank": 2,
+                "original_terrain_rank": 71,
+                "core_terrain_index": 95.9028,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.29,
+                  "annual_relative_humidity_percent": 48.47,
+                  "annual_air_temperature_2m_c": -0.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.46755599975586,
+                  "p90_slope_deg": 22.648662567138672,
+                  "p95_slope_deg": 24.717578887939453,
+                  "p90_local_relief_m": 945.5205078125,
+                  "elevation_iqr_m": 502.87615966796875,
+                  "detrended_roughness_rms_m": 193.24151229402685,
+                  "slope_under_5_deg_pct": 2.7777777777777777,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+                "latitude": 29.27746,
+                "longitude": 7.25165,
+                "distance_km": 4375.86,
+                "climate_proxy_screen_rank": 24,
+                "original_terrain_rank": 855,
+                "core_terrain_index": 99.5386,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.09,
+                  "annual_relative_humidity_percent": 30.89,
+                  "annual_air_temperature_2m_c": 22.97
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.390631079673767,
+                  "p90_slope_deg": 2.3070220947265625,
+                  "p95_slope_deg": 2.437256336212158,
+                  "p90_local_relief_m": 93.13899230957031,
+                  "elevation_iqr_m": 37.14073181152344,
+                  "detrended_roughness_rms_m": 24.669683334267667,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N27_00_E011_00_DEM_r114_c90",
+                "latitude": 27.02686,
+                "longitude": 11.84927,
+                "distance_km": 4769.07,
+                "climate_proxy_screen_rank": 3,
+                "original_terrain_rank": 58,
+                "core_terrain_index": 99.8015,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.08,
+                  "annual_relative_humidity_percent": 29.35,
+                  "annual_air_temperature_2m_c": 22.46
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3476691246032715,
+                  "p90_slope_deg": 2.271932601928711,
+                  "p95_slope_deg": 2.354257583618164,
+                  "p90_local_relief_m": 94.69580078125,
+                  "elevation_iqr_m": 32.22734069824219,
+                  "detrended_roughness_rms_m": 23.073720985801078,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N27_00_E012_00_DEM_r102_c36",
+                "latitude": 27.1311,
+                "longitude": 12.36027,
+                "distance_km": 4776.74,
+                "climate_proxy_screen_rank": 19,
+                "original_terrain_rank": 581,
+                "core_terrain_index": 99.5935,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.09,
+                  "annual_relative_humidity_percent": 30.12,
+                  "annual_air_temperature_2m_c": 22.28
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3593237400054932,
+                  "p90_slope_deg": 2.2905759811401367,
+                  "p95_slope_deg": 2.522770404815674,
+                  "p90_local_relief_m": 92.19281005859375,
+                  "elevation_iqr_m": 33.00587463378906,
+                  "detrended_roughness_rms_m": 24.165555588462357,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "koh": {
+        "site": {
+          "name": "Koh-i-Sultan / Chagai",
+          "country": "Pakistan",
+          "environment": "Volcanic field",
+          "reference_coordinate": {
+            "latitude": 29.1,
+            "longitude": 62.8
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E071_00_DEM_r96_c48",
+                "latitude": 36.18619,
+                "longitude": 71.50364,
+                "distance_km": 1132.57,
+                "climate_proxy_screen_rank": 10,
+                "original_terrain_rank": 359,
+                "core_terrain_index": 93.3531,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.97,
+                  "annual_relative_humidity_percent": 61.86,
+                  "annual_air_temperature_2m_c": -3.03
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.635112762451172,
+                  "p90_slope_deg": 23.22909164428711,
+                  "p95_slope_deg": 24.487415313720703,
+                  "p90_local_relief_m": 944.66015625,
+                  "elevation_iqr_m": 274.753173828125,
+                  "detrended_roughness_rms_m": 225.67351226150748,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N36_00_E072_00_DEM_r114_c54",
+                "latitude": 36.03792,
+                "longitude": 72.58364,
+                "distance_km": 1197.01,
+                "climate_proxy_screen_rank": 12,
+                "original_terrain_rank": 555,
+                "core_terrain_index": 92.2808,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.9,
+                  "annual_relative_humidity_percent": 58.88,
+                  "annual_air_temperature_2m_c": -2.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.362350463867188,
+                  "p90_slope_deg": 22.44400405883789,
+                  "p95_slope_deg": 24.331281661987305,
+                  "p90_local_relief_m": 917.0009765625,
+                  "elevation_iqr_m": 270.1114501953125,
+                  "detrended_roughness_rms_m": 198.4844523239221,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N39_00_E068_00_DEM_r78_c30",
+                "latitude": 39.3274,
+                "longitude": 68.3495,
+                "distance_km": 1245.79,
+                "climate_proxy_screen_rank": 5,
+                "original_terrain_rank": 247,
+                "core_terrain_index": 94.1334,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 50.89,
+                  "annual_air_temperature_2m_c": 7.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.784820556640625,
+                  "p90_slope_deg": 21.970478057861328,
+                  "p95_slope_deg": 23.60418701171875,
+                  "p90_local_relief_m": 974.525634765625,
+                  "elevation_iqr_m": 451.8729248046875,
+                  "detrended_roughness_rms_m": 159.80125080795696,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 22.22222222222222,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E062_00_DEM_r102_c60",
+                "latitude": 29.12662,
+                "longitude": 62.59779,
+                "distance_km": 19.87,
+                "climate_proxy_screen_rank": 29,
+                "original_terrain_rank": 1011,
+                "core_terrain_index": 99.5139,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.2,
+                  "annual_relative_humidity_percent": 24.08,
+                  "annual_air_temperature_2m_c": 22.44
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3277812004089355,
+                  "p90_slope_deg": 2.2673821449279785,
+                  "p95_slope_deg": 2.7001566886901855,
+                  "p90_local_relief_m": 92.82421875,
+                  "elevation_iqr_m": 54.83502197265625,
+                  "detrended_roughness_rms_m": 15.244868529034319,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N29_00_E063_00_DEM_r54_c6",
+                "latitude": 29.52793,
+                "longitude": 63.08591,
+                "distance_km": 55.07,
+                "climate_proxy_screen_rank": 14,
+                "original_terrain_rank": 341,
+                "core_terrain_index": 99.6607,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.19,
+                  "annual_relative_humidity_percent": 24.84,
+                  "annual_air_temperature_2m_c": 20.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3666422367095947,
+                  "p90_slope_deg": 2.2382631301879883,
+                  "p95_slope_deg": 2.980617046356201,
+                  "p90_local_relief_m": 92.6881103515625,
+                  "elevation_iqr_m": 32.270355224609375,
+                  "detrended_roughness_rms_m": 24.275023117675563,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N30_00_E062_00_DEM_r60_c72",
+                "latitude": 30.47772,
+                "longitude": 62.71792,
+                "distance_km": 153.4,
+                "climate_proxy_screen_rank": 25,
+                "original_terrain_rank": 940,
+                "core_terrain_index": 99.5239,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.15,
+                  "annual_relative_humidity_percent": 24.36,
+                  "annual_air_temperature_2m_c": 22.7
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3095946311950684,
+                  "p90_slope_deg": 2.2646751403808594,
+                  "p95_slope_deg": 2.83872652053833,
+                  "p90_local_relief_m": 94.40655517578125,
+                  "elevation_iqr_m": 55.191741943359375,
+                  "detrended_roughness_rms_m": 18.558447512521468,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 1,
+              "50_km": 1,
+              "100_km": 2,
+              "250_km": 3,
+              "500_km": 3
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      },
+      "mcmurdo": {
+        "site": {
+          "name": "McMurdo Dry Valleys",
+          "country": "Antarctica",
+          "environment": "Cold polar desert",
+          "reference_coordinate": {
+            "latitude": -77.5,
+            "longitude": 161.8
+          }
+        },
+        "targets": {
+          "moon": {
+            "climate_proxy_pass_candidate_count": 22,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S35_00_W071_00_DEM_r54_c48",
+                "latitude": -34.47039,
+                "longitude": -70.49756,
+                "distance_km": 7080.51,
+                "climate_proxy_screen_rank": 11,
+                "original_terrain_rank": 438,
+                "core_terrain_index": 92.8642,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.89,
+                  "annual_relative_humidity_percent": 44.37,
+                  "annual_air_temperature_2m_c": 10.71
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.402008056640625,
+                  "p90_slope_deg": 23.525463104248047,
+                  "p95_slope_deg": 24.623626708984375,
+                  "p90_local_relief_m": 941.517822265625,
+                  "elevation_iqr_m": 384.87493896484375,
+                  "detrended_roughness_rms_m": 210.02115692452645,
+                  "slope_under_5_deg_pct": 22.22222222222222,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S34_00_W070_00_DEM_r48_c24",
+                "latitude": -33.42334,
+                "longitude": -69.7362,
+                "distance_km": 7208.12,
+                "climate_proxy_screen_rank": 17,
+                "original_terrain_rank": 888,
+                "core_terrain_index": 90.9919,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.73,
+                  "annual_relative_humidity_percent": 46.77,
+                  "annual_air_temperature_2m_c": 1.98
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 13.576560974121094,
+                  "p90_slope_deg": 22.119415283203125,
+                  "p95_slope_deg": 24.803482055664062,
+                  "p90_local_relief_m": 914.9803466796875,
+                  "elevation_iqr_m": 519.0767822265625,
+                  "detrended_roughness_rms_m": 194.64017450639426,
+                  "slope_under_5_deg_pct": 11.11111111111111,
+                  "slope_over_20_deg_pct": 19.444444444444446,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S34_00_W070_00_DEM_r30_c12",
+                "latitude": -33.27241,
+                "longitude": -69.85411,
+                "distance_km": 7222.55,
+                "climate_proxy_screen_rank": 4,
+                "original_terrain_rank": 209,
+                "core_terrain_index": 94.3792,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.73,
+                  "annual_relative_humidity_percent": 46.77,
+                  "annual_air_temperature_2m_c": 1.98
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 14.067132949829102,
+                  "p90_slope_deg": 22.814208984375,
+                  "p95_slope_deg": 25.53997802734375,
+                  "p90_local_relief_m": 973.3892822265625,
+                  "elevation_iqr_m": 418.39178466796875,
+                  "detrended_roughness_rms_m": 269.9275897078617,
+                  "slope_under_5_deg_pct": 5.555555555555555,
+                  "slope_over_20_deg_pct": 36.11111111111111,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          },
+          "mars": {
+            "climate_proxy_pass_candidate_count": 35,
+            "nearest_candidates": [
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S19_00_E013_00_DEM_r114_c0",
+                "latitude": -18.9701,
+                "longitude": 13.01506,
+                "distance_km": 9097.76,
+                "climate_proxy_screen_rank": 8,
+                "original_terrain_rank": 245,
+                "core_terrain_index": 99.6975,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.63,
+                  "annual_relative_humidity_percent": 47.25,
+                  "annual_air_temperature_2m_c": 22.24
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3581135272979736,
+                  "p90_slope_deg": 2.2441461086273193,
+                  "p95_slope_deg": 2.5189526081085205,
+                  "p90_local_relief_m": 93.51637268066406,
+                  "elevation_iqr_m": 52.0831298828125,
+                  "detrended_roughness_rms_m": 8.093780641884994,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 83.33333333333333
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+                "latitude": -18.67208,
+                "longitude": 12.59307,
+                "distance_km": 9135.69,
+                "climate_proxy_screen_rank": 31,
+                "original_terrain_rank": 1047,
+                "core_terrain_index": 99.509,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.56,
+                  "annual_relative_humidity_percent": 57.39,
+                  "annual_air_temperature_2m_c": 20.76
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3581507205963135,
+                  "p90_slope_deg": 2.349445343017578,
+                  "p95_slope_deg": 2.5381953716278076,
+                  "p90_local_relief_m": 96.80453491210938,
+                  "elevation_iqr_m": 63.543846130371094,
+                  "detrended_roughness_rms_m": 14.900361161370162,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              },
+              {
+                "candidate_id": "Copernicus_DSM_COG_30_N13_00_E046_00_DEM_r24_c102",
+                "latitude": 13.77511,
+                "longitude": 46.89729,
+                "distance_km": 12089.4,
+                "climate_proxy_screen_rank": 35,
+                "original_terrain_rank": 1111,
+                "core_terrain_index": 99.4987,
+                "climate_context": {
+                  "source": "NASA POWER RE climatology point",
+                  "annual_precipitation_mm_day": 0.06,
+                  "annual_relative_humidity_percent": 53.16,
+                  "annual_air_temperature_2m_c": 25.82
+                },
+                "regional_terrain": {
+                  "median_slope_deg": 1.3351528644561768,
+                  "p90_slope_deg": 2.2361583709716797,
+                  "p95_slope_deg": 2.4021155834198,
+                  "p90_local_relief_m": 93.30262756347656,
+                  "elevation_iqr_m": 51.55134582519531,
+                  "detrended_roughness_rms_m": 13.654856413346218,
+                  "slope_under_5_deg_pct": 100.0,
+                  "slope_over_20_deg_pct": 0.0,
+                  "valid_cell_pct": 100.0
+                }
+              }
+            ],
+            "candidate_count_within_radius": {
+              "25_km": 0,
+              "50_km": 0,
+              "100_km": 0,
+              "250_km": 0,
+              "500_km": 0
+            }
+          }
+        },
+        "interpretation_limit": "Nearest candidate-window centroid only. Proximity is not spatial overlap, field observation, geological match, sample provenance, terrain traversability or planetary-analog validation."
+      }
+    },
+    "limitations": [
+      "Distances are between a candidate-window centre and a curated reference coordinate; they are not a spatial overlap, footprint intersection or surveyed-boundary distances.",
+      "A nearby candidate is not an observation at the curated site and does not validate the site's geology, surface strength, hydrology or operations.",
+      "Candidate windows have regional (~925 m) terrain support and a 5.55 km footprint; the proximity calculation does not test footprint intersection.",
+      "The candidate population is a heuristic shortlist screen, not a global search over all terrain windows."
+    ]
+  },
   "interpretation": [
     "The land-cover pre-screen covers all retained 1,200-row target shortlists, but enrichment coverage is strongly uneven: nearly complete for Moon and sparse for Mars.",
     "NASA POWER is requested for every observed surface-screen survivor. A request failure or missing metric is unresolved, while a candidate without a request record remains pending; neither is treated as a pass or climate failure.",
     "Rangeland is never added to bare-ground fraction. This prevents vegetated steppe from passing as exposed ground merely because it is sparse.",
     "The remaining candidates are research leads for specialist review only; they do not establish regolith, mineralogy, subsurface ice, radiation response, thermal safety, rover mobility or mission suitability.",
-    "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent."
+    "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent.",
+    "Curated-site proximity is a regional follow-up aid only. It is not polygon overlap, a field-data join, or evidence that a candidate window has been sampled at the named site."
   ]
 }
