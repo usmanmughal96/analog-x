@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "scripts/fetch_sciencebase_priority_data.py"
+      - "tests/test_sciencebase_priority_data.py"
       - "tests/test_sciencebase_analog_discovery.py"
       - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
   push:
@@ -44,6 +46,8 @@ jobs:
         run: |
           python -m py_compile scripts/discover_sciencebase_terrestrial_analog_data.py
           python -m unittest tests.test_sciencebase_analog_discovery
+          python -m py_compile scripts/fetch_sciencebase_priority_data.py
+          python -m unittest tests.test_sciencebase_priority_data
 
       - name: Run bounded TADP / ScienceBase metadata searches
         run: |
@@ -102,6 +106,36 @@ jobs:
           path: /tmp/sciencebase_terrestrial_analog_discovery.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Download allowlisted USGS priority CSV datasets
+        run: |
+          python scripts/fetch_sciencebase_priority_data.py \
+            --discovery-json /tmp/sciencebase_terrestrial_analog_discovery.json \
+            --output-dir /tmp/sciencebase_priority_data \
+            --report /tmp/sciencebase_priority_data_inventory.json
+
+      - name: Preserve priority USGS CSV datasets and audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: sciencebase-priority-source-data-${{ github.run_id }}
+          path: |
+            /tmp/sciencebase_priority_data/
+            /tmp/sciencebase_priority_data_inventory.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish CC0 PAAD CSV and source audit on main only
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p data/validation/sciencebase_priority_data
+          cp "/tmp/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv" \
+            data/validation/sciencebase_priority_data/paad_core_attributes.csv
+          cp /tmp/sciencebase_priority_data_inventory.json \
+            data/validation/sciencebase_priority_data_inventory.json
+          bash scripts/commit_generated_data.sh \
+            "Publish CC0 PAAD dataset and ScienceBase priority data audit" \
+            data/validation/sciencebase_priority_data/paad_core_attributes.csv \
+            data/validation/sciencebase_priority_data_inventory.json
 
       - name: Publish discovery inventory on main only
         if: github.event_name != 'pull_request'
