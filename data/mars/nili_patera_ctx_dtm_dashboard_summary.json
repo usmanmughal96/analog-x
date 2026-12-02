@@ -1,18 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-30T17:05:48Z",
+  "project": "ANALOG-X",
+  "generated_at_utc": "2026-12-02T12:51:57+00:00",
   "source": {
-    "workflow_run_id": 46469317056,
-    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/46469317056",
-    "artifact_name": "nili-patera-ctx-dtm-processed",
-    "artifact_id": 15402487141,
-    "artifact_sha256": "aa76b54a5cb833869c1a22d65f413a6806922cebc12a9cfc38686603d05ef964",
-    "full_report": "CI artifact nili-patera-ctx-dtm-processed; retained separately from this compact UI projection"
+    "publisher": "U.S. Geological Survey, Astrogeology Science Center",
+    "collection": "mro_ctx_controlled_usgs_dtms",
+    "documentation": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+    "full_processing_report": "data/mars/nili_patera_ctx_dtm_processed.json",
+    "generator": "scripts/build_ctx_dtm_dashboard_summary.py",
+    "no_full_source_rasters_committed": true
   },
   "status": "processed_ctx_dtms_over_original_mola_aoi",
   "original_mola_aoi": {
     "name": "Original Nili Patera / Syrtis Major MOLA comparison window",
-    "bounds_wsen": [
+    "bbox_wsen": [
       66.74385693018546,
       8.646940927128272,
       67.25614306981454,
@@ -31,38 +32,79 @@
   "mola_coverage": {
     "total_cells": 1122,
     "observed_cells": 567,
-    "observed_cell_coverage_pct": 50.53,
-    "interpretation": "Only positive-return MOLA cells enter the paired comparison."
+    "observed_cell_coverage_pct": 50.5348,
+    "vertical_reference": {
+      "dataset_id": "MGS-M-MOLA-5-MEGDR-L3-V1.0",
+      "product_id": "MEGT90N000GB.IMG",
+      "product_version_id": "2.0",
+      "product_creation_time": "2003-03-21T01:00:00",
+      "instrument_id": "MOLA",
+      "target_name": "MARS",
+      "coordinate_system_type": "BODY-FIXED ROTATING",
+      "coordinate_system_name": "PLANETOCENTRIC",
+      "map_resolution_pixels_per_degree": "64.0 <PIXEL/DEGREE>",
+      "map_scale_km_per_pixel": "0.926 <KM/PIXEL>",
+      "sample_unit": "METER",
+      "sample_type": "MSB_INTEGER",
+      "sample_bits": "16",
+      "scaling_factor": 1.0,
+      "offset": 0.0,
+      "coordinate_reference_description": "Each sample represents median",
+      "topography_cell_semantics": "Median observed topography within a 0.015625° by 0.015625° cell; interpolated values are supplied where no observations lie in a cell.",
+      "reference_system": "IAU2000; GMM3 areoid, degree/order 50, according to the PDS label.",
+      "topography_definition": "Planetary radius minus areoid radius at each longitude and latitude.",
+      "observation_epoch": {
+        "start": "1997-09-15T19:10:00.000",
+        "stop": "2001-06-30T11:10:40.000"
+      },
+      "interpretation_limits": [
+        "ANALOG-X retains only cells with positive observation counts for paired CTX/MOLA comparison.",
+        "Positive-count cells still contain median shot topography, not an area-average terrain value.",
+        "The MOLA MEGDR product is not a withheld independent validation set for CTX DTMs controlled using MOLA."
+      ]
+    }
   },
   "quality_review": {
     "status": "selected_products_require_provider_qa_review",
     "products_with_large_difference_flag": 10,
     "catalogue_products_with_retrieved_qa": 10,
     "selected_products_with_large_difference_flag": 2,
-    "project_triage_flag_m": 50,
+    "project_triage_flag_m": 50.0,
     "official_usgs_numeric_acceptance_threshold": null,
-    "note": "50 m is an ANALOG-X triage flag informed by USGS qualitative guidance, not an official USGS acceptance criterion. Both selected products require vertical-reference, registration and control-data review."
+    "note": "The project-defined 50 m triage flag is informed by USGS qualitative guidance that many tens to hundreds of metres in mean/median/stddev may indicate large-scale quality issues. It is not an official USGS cutoff. Flagged products remain useful for diagnosis only until vertical reference, registration and control data are reviewed."
   },
   "products": [
     {
       "product_id": "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
       "catalogue_bbox_overlap_fraction": 0.5784398198832796,
-      "source_posting_m": 20.0312,
-      "analysis_support_m": 80,
+      "source_posting_m": 20.031204556009083,
+      "source_crs": "IAU_2015:49910",
+      "source_vertical_tags": {
+        "GEOID": "mola",
+        "AREA_OR_POINT": "Area"
+      },
       "project_quality_screen": {
         "status": "large_difference_review_required",
-        "project_triage_flag_m": 50,
+        "project_triage_flag_m": 50.0,
         "absolute_mean_difference_m": 122.521,
         "absolute_median_difference_m": 123.427,
         "standard_deviation_difference_m": 9.4654,
-        "official_usgs_numeric_acceptance_threshold": null
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
       },
       "qa_metrics": {
         "mean_difference_m": 122.521,
         "median_difference_m": 123.427,
         "standard_deviation_difference_m": 9.46535,
-        "minimum_difference_m": 6.80765,
-        "maximum_difference_m": 169.882
+        "source_text": {
+          "mean": "122.521 meters",
+          "median": "123.427 meters",
+          "standard_deviation": "9.46535 meters"
+        }
       },
       "original_mola_aoi_comparison": {
         "ctx_valid_cells_on_mola_grid": 398,
@@ -71,6 +113,7 @@
         "paired_coverage_pct_of_original_aoi_mola_grid": 22.7273,
         "paired_coverage_pct_of_observed_mola_cells": 44.9735,
         "paired_elevation_comparison_m": {
+          "paired_cell_count": 255,
           "bias_dtm_minus_mola_m": 122.3774,
           "mae_m": 122.3774,
           "rmse_m": 122.8888,
@@ -81,13 +124,137 @@
             "mean_bias_m": 122.3774,
             "rmse_after_mean_bias_removal_m": 11.1997,
             "paired_count": 255,
-            "note": "Sample-wide mean subtraction is diagnostic only; not a corrected DTM, uncertainty bound, independent validation or product acceptance."
+            "interpretation": "The residual spread is calculated after subtracting one sample-wide mean offset for diagnosis only. It is not a corrected DTM, datum transformation, uncertainty bound, independent validation or product acceptance."
           }
-        },
-        "mola_control_csv": {
-          "row_count": 7372,
-          "coordinate_rows_inside_original_aoi": 1070
         }
+      },
+      "spatial_block_residual_diagnostic": {
+        "status": "computed_spatial_block_bias_diagnostic_only",
+        "block_grid": [
+          3,
+          3
+        ],
+        "minimum_pairs_per_block": 5,
+        "total_paired_cells": 255,
+        "blocks_total": 9,
+        "blocks_with_summaries": 5,
+        "block_bias_range_m": {
+          "minimum": 115.6768,
+          "maximum": 125.1683,
+          "span": 9.4915
+        },
+        "blocks": [
+          {
+            "block_row": 0,
+            "block_column": 0,
+            "paired_cell_count": 0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 0,
+            "block_column": 1,
+            "paired_cell_count": 24,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 124.0624,
+            "median_difference_m": 122.3921,
+            "mae_m": 124.0624,
+            "rmse_m": 124.5724,
+            "difference_stddev_m": 11.2611
+          },
+          {
+            "block_row": 0,
+            "block_column": 2,
+            "paired_cell_count": 74,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 124.3126,
+            "median_difference_m": 124.6946,
+            "mae_m": 124.3126,
+            "rmse_m": 124.7062,
+            "difference_stddev_m": 9.9003
+          },
+          {
+            "block_row": 1,
+            "block_column": 0,
+            "paired_cell_count": 0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 1,
+            "block_column": 1,
+            "paired_cell_count": 12,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 115.6768,
+            "median_difference_m": 119.0903,
+            "mae_m": 115.6768,
+            "rmse_m": 116.0918,
+            "difference_stddev_m": 9.8079
+          },
+          {
+            "block_row": 1,
+            "block_column": 2,
+            "paired_cell_count": 64,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 125.1683,
+            "median_difference_m": 124.8939,
+            "mae_m": 125.1683,
+            "rmse_m": 125.4934,
+            "difference_stddev_m": 9.027
+          },
+          {
+            "block_row": 2,
+            "block_column": 0,
+            "paired_cell_count": 0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 2,
+            "block_column": 1,
+            "paired_cell_count": 0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 2,
+            "block_column": 2,
+            "paired_cell_count": 81,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 118.8977,
+            "median_difference_m": 117.6036,
+            "mae_m": 118.8977,
+            "rmse_m": 119.5684,
+            "difference_stddev_m": 12.6471
+          }
+        ],
+        "limitations": [
+          "This describes spatial variation in the observed CTX–MOLA cross-product difference; it does not identify its cause.",
+          "The selected CTX DTMs are MOLA-controlled. These block summaries are not independent validation.",
+          "Block standard deviation is within-block sample spread, not a measurement uncertainty or vertical-accuracy bound.",
+          "This is not a correction or datum transformation; do not apply block or global offsets to the source DTM without a documented transformation and independent validation.",
+          "Blocks with fewer than the minimum paired cells are withheld, not imputed."
+        ]
+      },
+      "mola_control_csv": {
+        "row_count": 7372,
+        "coordinate_rows_inside_original_aoi": 1070
       },
       "intersection_error_raster": {
         "status": "summarized_over_original_mola_aoi",
@@ -95,36 +262,49 @@
         "median": 1.8039,
         "p90": 2.7453,
         "maximum": 3.6205,
-        "units": "source units; not converted to a calibrated vertical-accuracy bound"
+        "units": "provider/source units; not a calibrated vertical-accuracy interval"
       }
     },
     {
       "product_id": "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W",
       "catalogue_bbox_overlap_fraction": 0.9733507743976048,
-      "source_posting_m": 20.0304,
-      "analysis_support_m": 80,
+      "source_posting_m": 20.030448026018487,
+      "source_crs": "IAU_2015:49910",
+      "source_vertical_tags": {
+        "GEOID": "mola",
+        "AREA_OR_POINT": "Area"
+      },
       "project_quality_screen": {
         "status": "large_difference_review_required",
-        "project_triage_flag_m": 50,
+        "project_triage_flag_m": 50.0,
         "absolute_mean_difference_m": 124.617,
         "absolute_median_difference_m": 125.253,
         "standard_deviation_difference_m": 12.7847,
-        "official_usgs_numeric_acceptance_threshold": null
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
       },
       "qa_metrics": {
         "mean_difference_m": 124.617,
         "median_difference_m": 125.253,
         "standard_deviation_difference_m": 12.7847,
-        "minimum_difference_m": -70.7225,
-        "maximum_difference_m": 283.744
+        "source_text": {
+          "mean": "124.617 meters",
+          "median": "125.253 meters",
+          "standard_deviation": "12.7847 meters"
+        }
       },
       "original_mola_aoi_comparison": {
         "ctx_valid_cells_on_mola_grid": 843,
         "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 75.1337,
         "paired_observed_ctx_mola_cells": 431,
-        "paired_coverage_pct_of_original_mola_aoi_grid": 38.4135,
+        "paired_coverage_pct_of_original_aoi_mola_grid": 38.4135,
         "paired_coverage_pct_of_observed_mola_cells": 76.0141,
         "paired_elevation_comparison_m": {
+          "paired_cell_count": 431,
           "bias_dtm_minus_mola_m": 126.2574,
           "mae_m": 126.2574,
           "rmse_m": 127.3073,
@@ -135,13 +315,137 @@
             "mean_bias_m": 126.2574,
             "rmse_after_mean_bias_removal_m": 16.3157,
             "paired_count": 431,
-            "note": "Sample-wide mean subtraction is diagnostic only; not a corrected DTM, uncertainty bound, independent validation or product acceptance."
+            "interpretation": "The residual spread is calculated after subtracting one sample-wide mean offset for diagnosis only. It is not a corrected DTM, datum transformation, uncertainty bound, independent validation or product acceptance."
           }
-        },
-        "mola_control_csv": {
-          "row_count": 6693,
-          "coordinate_rows_inside_original_aoi": 1708
         }
+      },
+      "spatial_block_residual_diagnostic": {
+        "status": "computed_spatial_block_bias_diagnostic_only",
+        "block_grid": [
+          3,
+          3
+        ],
+        "minimum_pairs_per_block": 5,
+        "total_paired_cells": 431,
+        "blocks_total": 9,
+        "blocks_with_summaries": 9,
+        "block_bias_range_m": {
+          "minimum": 108.6409,
+          "maximum": 148.9612,
+          "span": 40.3203
+        },
+        "blocks": [
+          {
+            "block_row": 0,
+            "block_column": 0,
+            "paired_cell_count": 5,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 108.6409,
+            "median_difference_m": 108.374,
+            "mae_m": 108.6409,
+            "rmse_m": 109.5183,
+            "difference_stddev_m": 13.835
+          },
+          {
+            "block_row": 0,
+            "block_column": 1,
+            "paired_cell_count": 66,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 121.6039,
+            "median_difference_m": 117.437,
+            "mae_m": 121.6039,
+            "rmse_m": 122.4137,
+            "difference_stddev_m": 14.0573
+          },
+          {
+            "block_row": 0,
+            "block_column": 2,
+            "paired_cell_count": 74,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 119.8711,
+            "median_difference_m": 119.0562,
+            "mae_m": 119.8711,
+            "rmse_m": 120.5792,
+            "difference_stddev_m": 13.0484
+          },
+          {
+            "block_row": 1,
+            "block_column": 0,
+            "paired_cell_count": 12,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 129.1899,
+            "median_difference_m": 130.3277,
+            "mae_m": 129.1899,
+            "rmse_m": 130.3494,
+            "difference_stddev_m": 17.3478
+          },
+          {
+            "block_row": 1,
+            "block_column": 1,
+            "paired_cell_count": 60,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 135.3953,
+            "median_difference_m": 135.164,
+            "mae_m": 135.3953,
+            "rmse_m": 135.8762,
+            "difference_stddev_m": 11.422
+          },
+          {
+            "block_row": 1,
+            "block_column": 2,
+            "paired_cell_count": 64,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 133.1925,
+            "median_difference_m": 132.2736,
+            "mae_m": 133.1925,
+            "rmse_m": 133.4236,
+            "difference_stddev_m": 7.8503
+          },
+          {
+            "block_row": 2,
+            "block_column": 0,
+            "paired_cell_count": 14,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 148.9612,
+            "median_difference_m": 149.334,
+            "mae_m": 148.9612,
+            "rmse_m": 153.1106,
+            "difference_stddev_m": 35.4039
+          },
+          {
+            "block_row": 2,
+            "block_column": 1,
+            "paired_cell_count": 55,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 126.3167,
+            "median_difference_m": 128.5496,
+            "mae_m": 126.3167,
+            "rmse_m": 127.5068,
+            "difference_stddev_m": 17.3804
+          },
+          {
+            "block_row": 2,
+            "block_column": 2,
+            "paired_cell_count": 81,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 120.3239,
+            "median_difference_m": 120.05,
+            "mae_m": 120.3239,
+            "rmse_m": 121.0569,
+            "difference_stddev_m": 13.301
+          }
+        ],
+        "limitations": [
+          "This describes spatial variation in the observed CTX–MOLA cross-product difference; it does not identify its cause.",
+          "The selected CTX DTMs are MOLA-controlled. These block summaries are not independent validation.",
+          "Block standard deviation is within-block sample spread, not a measurement uncertainty or vertical-accuracy bound.",
+          "This is not a correction or datum transformation; do not apply block or global offsets to the source DTM without a documented transformation and independent validation.",
+          "Blocks with fewer than the minimum paired cells are withheld, not imputed."
+        ]
+      },
+      "mola_control_csv": {
+        "row_count": 6693,
+        "coordinate_rows_inside_original_aoi": 1708
       },
       "intersection_error_raster": {
         "status": "summarized_over_original_mola_aoi",
@@ -149,7 +453,7 @@
         "median": 2.2001,
         "p90": 3.8943,
         "maximum": 6.064,
-        "units": "source units; not converted to a calibrated vertical-accuracy bound"
+        "units": "provider/source units; not a calibrated vertical-accuracy interval"
       }
     }
   ],
@@ -162,14 +466,23 @@
       "mae_m": 6.9147,
       "rmse_m": 9.2956
     },
-    "independence_limit": "Both CTX DTMs are MOLA-controlled; their mutual consistency is not independent validation."
+    "independence_limit": "Both CTX DTMs are MOLA-controlled products; their mutual consistency is not an independent validation set."
   },
-  "interpretation": [
-    "The first ten product footprints cover the original MOLA AOI in catalogue metadata; only two products were processed remotely.",
-    "Both selected products have large provider-reported CTX-MOLA mean/median differences and are flagged for review.",
-    "High correlation does not resolve the large absolute elevation bias.",
-    "Bias-removed residual RMSE is descriptive only and does not correct or validate either DTM.",
-    "MOLA control CSV rows are control inputs, not withheld validation points.",
-    "No rover-safety, mobility or Earth-to-Mars analog-transferability conclusion is established."
+  "interpretation": {
+    "source_control": "These are MOLA-controlled CTX stereo products. MOLA is a production control source, not a blind external check for the CTX elevation product.",
+    "not_independent_validation": "No withheld control points or independent altimetry are used. Cross-product agreement may share MOLA control and processing conventions.",
+    "not_rover_safety": "80 m terrain descriptors and coarse MOLA comparison do not provide rover-scale mobility or landing safety.",
+    "provider_qa_quality_concern": "The selected CTX products have large provider-published CTX–MOLA mean/median differences and are flagged for review; high cross-product correlation and low pairwise residual spread do not override this concern.",
+    "no_full_source_raster_download": true,
+    "no_raw_rasters_committed": true,
+    "global_analog_ranking_unchanged": true
+  },
+  "limitations": [
+    "CTX 20 m posting is not equivalent to 20 m true resolving power; provider documentation states effective resolution is product-dependent and coarser than posting.",
+    "The MOLA 64 ppd comparison grid is approximately 0.9 km at this latitude and MOLA observation counts are sparse; zero-return cells are excluded.",
+    "Area-averaging from CTX to MOLA bins changes spatial support and does not correct interpolation, registration or temporal differences.",
+    "A CTX DTM's MOLA control points are used in product generation; comparison to MOLA is not independent validation.",
+    "The intersection-error raster is reported in source units and is not converted to a calibrated accuracy interval.",
+    "The analysis is restricted to the original Nili Patera MOLA AOI and selected CTX products; it is not a global Mars terrain product or rover-safety analysis."
   ]
 }

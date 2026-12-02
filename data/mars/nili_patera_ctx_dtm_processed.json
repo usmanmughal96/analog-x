@@ -1,0 +1,1582 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "generated_at_utc": "2026-12-02T12:51:57+00:00",
+  "status": "processed_ctx_dtms_over_original_mola_aoi",
+  "original_mola_aoi": {
+    "name": "Original Nili Patera / Syrtis Major MOLA comparison window",
+    "bbox_wsen": [
+      66.74385693018546,
+      8.646940927128272,
+      67.25614306981454,
+      9.153059072871729
+    ]
+  },
+  "source": {
+    "publisher": "U.S. Geological Survey, Astrogeology Science Center",
+    "collection": "mro_ctx_controlled_usgs_dtms",
+    "collection_documentation": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+    "source_note": "USGS collection describes 20 m posting CTX stereo DTMs, MOLA control, QA metrics, MOLA shot CSV and intersection-error products."
+  },
+  "selection_method": "Among original-AOI catalogue matches with at least 50% bounding-box overlap and a parsed provider QA report, select the products with the smallest absolute published CTX\u2013MOLA mean difference, then the smallest standard deviation, then the largest AOI overlap. These QA values are product screening metadata, not independent validation.",
+  "catalogue_inventory": {
+    "items_returned_for_original_aoi": 10,
+    "items_in_wider_context": 3,
+    "selected_product_count": 2,
+    "selected_product_ids": [
+      "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W"
+    ]
+  },
+  "mola_source_artifacts": {
+    "mola_topography_lbl": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.lbl",
+      "path": "data/raw/mars/nili_hirise_mola/megt90n000gb.lbl",
+      "file_size_bytes": 4824,
+      "sha256": "d10e48825bd4c93310b838a0d6493815f78656637013a1e0e8dea81e83cd376c",
+      "size_verified": true
+    },
+    "mola_topography_img": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.img",
+      "path": "data/raw/mars/nili_hirise_mola/megt90n000gb.img",
+      "file_size_bytes": 132710400,
+      "sha256": "95b492b0670e0f572736820c13c3907a5294a04aa21cbbddd30e038bbd46f1b6",
+      "size_verified": true
+    },
+    "mola_counts_lbl": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megc90n000gb.lbl",
+      "path": "data/raw/mars/nili_hirise_mola/megc90n000gb.lbl",
+      "file_size_bytes": 3090,
+      "sha256": "0f463b50b0220cedfc83ca1b18166db2d27833944dba4327182fbd12c129f0ff",
+      "size_verified": true
+    },
+    "mola_counts_img": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megc90n000gb.img",
+      "path": "data/raw/mars/nili_hirise_mola/megc90n000gb.img",
+      "file_size_bytes": 66355200,
+      "sha256": "b30bf5913d4716f1c3d89b7fe55a1885b6511ab0b90d9e67e354c3934892c49b",
+      "size_verified": true
+    }
+  },
+  "catalogue_qa_inventory": [
+    {
+      "product_id": "J19_052139_1887_XN_08N292W__J19_052350_1888_XN_08N292W",
+      "catalogue_bbox_overlap_fraction": 0.17543061495837342,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/J19_052139_1887_XN_08N292W__J19_052350_1888_XN_08N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/J19_052139_1887_XN_08N292W__J19_052350_1888_XN_08N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "399",
+        "bytes_read": 399,
+        "sha256": "96065fe81060ea80f6470e99645d2c5423648cbc4cafdc7074ff90c97d5e3ea0"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 310.395,
+        "minimum_difference_m": -128.197,
+        "mean_difference_m": 107.175,
+        "median_difference_m": 122.501,
+        "standard_deviation_difference_m": 82.5687
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 107.175,
+        "absolute_median_difference_m": 122.501,
+        "standard_deviation_difference_m": 82.5687,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m",
+          "standard_deviation_difference_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "310.395 meters",
+          "Min difference": "-128.197 meters",
+          "Mean difference": "107.175 meters",
+          "StdDev of difference": "82.5687 meters",
+          "Median difference": "122.501 meters",
+          "Writing difference file": "aligned/J19_052139_1887_XN_08N292W__J19_052350_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       310.395 meters\nMin difference:       -128.197 meters\nMean difference:      107.175 meters\nStdDev of difference: 82.5687 meters\nMedian difference:    122.501 meters\nWriting difference file: aligned/J19_052139_1887_XN_08N292W__J19_052350_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "D21_035247_1891_XN_09N292W__D21_035537_1891_XN_09N292W",
+      "catalogue_bbox_overlap_fraction": 0.27810237546769,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/D21_035247_1891_XN_09N292W__D21_035537_1891_XN_09N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/D21_035247_1891_XN_09N292W__D21_035537_1891_XN_09N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "397",
+        "bytes_read": 397,
+        "sha256": "4c83cdbe2203f209a08548bb24882f904b2d589fbe4f0636342086aa1a69b1e0"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 166.875,
+        "minimum_difference_m": 14.8581,
+        "mean_difference_m": 120.746,
+        "median_difference_m": 121.042,
+        "standard_deviation_difference_m": 8.3085
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 120.746,
+        "absolute_median_difference_m": 121.042,
+        "standard_deviation_difference_m": 8.3085,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "166.875 meters",
+          "Min difference": "14.8581 meters",
+          "Mean difference": "120.746 meters",
+          "StdDev of difference": "8.3085 meters",
+          "Median difference": "121.042 meters",
+          "Writing difference file": "aligned/D21_035247_1891_XN_09N292W__D21_035537_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       166.875 meters\nMin difference:       14.8581 meters\nMean difference:      120.746 meters\nStdDev of difference: 8.3085 meters\nMedian difference:    121.042 meters\nWriting difference file: aligned/D21_035247_1891_XN_09N292W__D21_035537_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "catalogue_bbox_overlap_fraction": 0.5784398198832796,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "398",
+        "bytes_read": 398,
+        "sha256": "862df8e1f874a4ef523c45bcb0b8e80efe983b8480668b1102a3bf3a5cf96080"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 169.882,
+        "minimum_difference_m": 6.80765,
+        "mean_difference_m": 122.521,
+        "median_difference_m": 123.427,
+        "standard_deviation_difference_m": 9.46535
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 122.521,
+        "absolute_median_difference_m": 123.427,
+        "standard_deviation_difference_m": 9.4654,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "169.882 meters",
+          "Min difference": "6.80765 meters",
+          "Mean difference": "122.521 meters",
+          "StdDev of difference": "9.46535 meters",
+          "Median difference": "123.427 meters",
+          "Writing difference file": "aligned/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       169.882 meters\nMin difference:       6.80765 meters\nMean difference:      122.521 meters\nStdDev of difference: 9.46535 meters\nMedian difference:    123.427 meters\nWriting difference file: aligned/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "J16_051216_1891_XN_09N292W__J02_045612_1891_XN_09N292W",
+      "catalogue_bbox_overlap_fraction": 0.48663556237494315,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/J16_051216_1891_XN_09N292W__J02_045612_1891_XN_09N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/J16_051216_1891_XN_09N292W__J02_045612_1891_XN_09N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "398",
+        "bytes_read": 398,
+        "sha256": "25e331e4891a4af7f1e113978520d7100c56c56f8083b2a0d376ff4b5181cb0b"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 163.687,
+        "minimum_difference_m": 51.0629,
+        "mean_difference_m": 123.016,
+        "median_difference_m": 123.349,
+        "standard_deviation_difference_m": 8.98745
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 123.016,
+        "absolute_median_difference_m": 123.349,
+        "standard_deviation_difference_m": 8.9875,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "163.687 meters",
+          "Min difference": "51.0629 meters",
+          "Mean difference": "123.016 meters",
+          "StdDev of difference": "8.98745 meters",
+          "Median difference": "123.349 meters",
+          "Writing difference file": "aligned/J16_051216_1891_XN_09N292W__J02_045612_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       163.687 meters\nMin difference:       51.0629 meters\nMean difference:      123.016 meters\nStdDev of difference: 8.98745 meters\nMedian difference:    123.349 meters\nWriting difference file: aligned/J16_051216_1891_XN_09N292W__J02_045612_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "J14_050438_1903_XN_10N292W__J16_051071_1888_XN_08N292W",
+      "catalogue_bbox_overlap_fraction": 0.3740229779987534,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/J14_050438_1903_XN_10N292W__J16_051071_1888_XN_08N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/J14_050438_1903_XN_10N292W__J16_051071_1888_XN_08N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "397",
+        "bytes_read": 397,
+        "sha256": "034e606e840195db08e0f078e7c0ab6534b0e9bc82abfac32b4d33fa0cbc2ac2"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 206.956,
+        "minimum_difference_m": 69.8476,
+        "mean_difference_m": 124.09,
+        "median_difference_m": 123.878,
+        "standard_deviation_difference_m": 9.13957
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 124.09,
+        "absolute_median_difference_m": 123.878,
+        "standard_deviation_difference_m": 9.1396,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "206.956 meters",
+          "Min difference": "69.8476 meters",
+          "Mean difference": "124.09 meters",
+          "StdDev of difference": "9.13957 meters",
+          "Median difference": "123.878 meters",
+          "Writing difference file": "aligned/J14_050438_1903_XN_10N292W__J16_051071_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       206.956 meters\nMin difference:       69.8476 meters\nMean difference:      124.09 meters\nStdDev of difference: 9.13957 meters\nMedian difference:    123.878 meters\nWriting difference file: aligned/J14_050438_1903_XN_10N292W__J16_051071_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "F20_043779_1888_XN_08N292W__F19_043423_1888_XN_08N292W",
+      "catalogue_bbox_overlap_fraction": 0.39964213098350504,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F20_043779_1888_XN_08N292W__F19_043423_1888_XN_08N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F20_043779_1888_XN_08N292W__F19_043423_1888_XN_08N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "397",
+        "bytes_read": 397,
+        "sha256": "c0803a692306e40da11e567e087b95479db48a72c71a7ea1e15866c9fc64bf73"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 213.895,
+        "minimum_difference_m": 59.5487,
+        "mean_difference_m": 124.52,
+        "median_difference_m": 124.253,
+        "standard_deviation_difference_m": 13.0703
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 124.52,
+        "absolute_median_difference_m": 124.253,
+        "standard_deviation_difference_m": 13.0703,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "213.895 meters",
+          "Min difference": "59.5487 meters",
+          "Mean difference": "124.52 meters",
+          "StdDev of difference": "13.0703 meters",
+          "Median difference": "124.253 meters",
+          "Writing difference file": "aligned/F20_043779_1888_XN_08N292W__F19_043423_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       213.895 meters\nMin difference:       59.5487 meters\nMean difference:      124.52 meters\nStdDev of difference: 13.0703 meters\nMedian difference:    124.253 meters\nWriting difference file: aligned/F20_043779_1888_XN_08N292W__F19_043423_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W",
+      "catalogue_bbox_overlap_fraction": 0.9733507743976048,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "399",
+        "bytes_read": 399,
+        "sha256": "64215e7bbdeb3e4584a063cd3ecfa35d6ae8f8ba0da30cd8b0dbd3740844ce6b"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 283.744,
+        "minimum_difference_m": -70.7225,
+        "mean_difference_m": 124.617,
+        "median_difference_m": 125.253,
+        "standard_deviation_difference_m": 12.7847
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 124.617,
+        "absolute_median_difference_m": 125.253,
+        "standard_deviation_difference_m": 12.7847,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "283.744 meters",
+          "Min difference": "-70.7225 meters",
+          "Mean difference": "124.617 meters",
+          "StdDev of difference": "12.7847 meters",
+          "Median difference": "125.253 meters",
+          "Writing difference file": "aligned/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       283.744 meters\nMin difference:       -70.7225 meters\nMean difference:      124.617 meters\nStdDev of difference: 12.7847 meters\nMedian difference:    125.253 meters\nWriting difference file: aligned/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "F18_042790_1888_XN_08N292W__F16_042144_1888_XN_08N292W",
+      "catalogue_bbox_overlap_fraction": 0.6424577675788983,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F18_042790_1888_XN_08N292W__F16_042144_1888_XN_08N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F18_042790_1888_XN_08N292W__F16_042144_1888_XN_08N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "397",
+        "bytes_read": 397,
+        "sha256": "9df9716dface867fc01fcffe3b05aa8761382807871f9b156ee0ac8fd863b382"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 207.839,
+        "minimum_difference_m": 83.035,
+        "mean_difference_m": 125.364,
+        "median_difference_m": 124.724,
+        "standard_deviation_difference_m": 9.25069
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 125.364,
+        "absolute_median_difference_m": 124.724,
+        "standard_deviation_difference_m": 9.2507,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "207.839 meters",
+          "Min difference": "83.035 meters",
+          "Mean difference": "125.364 meters",
+          "StdDev of difference": "9.25069 meters",
+          "Median difference": "124.724 meters",
+          "Writing difference file": "aligned/F18_042790_1888_XN_08N292W__F16_042144_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       207.839 meters\nMin difference:       83.035 meters\nMean difference:      125.364 meters\nStdDev of difference: 9.25069 meters\nMedian difference:    124.724 meters\nWriting difference file: aligned/F18_042790_1888_XN_08N292W__F16_042144_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "F22_044346_1888_XN_08N292W__F21_043990_1888_XN_08N292W",
+      "catalogue_bbox_overlap_fraction": 0.8068838617842311,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F22_044346_1888_XN_08N292W__F21_043990_1888_XN_08N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F22_044346_1888_XN_08N292W__F21_043990_1888_XN_08N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "399",
+        "bytes_read": 399,
+        "sha256": "1f50a29d22d10647f30d5d84100ee1b6da7acdc22cfa716e6779151c2c313da3"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 254.378,
+        "minimum_difference_m": -61.7433,
+        "mean_difference_m": 126.322,
+        "median_difference_m": 125.918,
+        "standard_deviation_difference_m": 11.0404
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 126.322,
+        "absolute_median_difference_m": 125.918,
+        "standard_deviation_difference_m": 11.0404,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "254.378 meters",
+          "Min difference": "-61.7433 meters",
+          "Mean difference": "126.322 meters",
+          "StdDev of difference": "11.0404 meters",
+          "Median difference": "125.918 meters",
+          "Writing difference file": "aligned/F22_044346_1888_XN_08N292W__F21_043990_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       254.378 meters\nMin difference:       -61.7433 meters\nMean difference:      126.322 meters\nStdDev of difference: 11.0404 meters\nMedian difference:    125.918 meters\nWriting difference file: aligned/F22_044346_1888_XN_08N292W__F21_043990_1888_XN_08N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    },
+    {
+      "product_id": "F10_039599_1889_XN_08N293W__F10_039665_1880_XN_08N293W",
+      "catalogue_bbox_overlap_fraction": 0.9283543795376792,
+      "status": "retrieved",
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F10_039599_1889_XN_08N293W__F10_039665_1880_XN_08N293W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/F10_039599_1889_XN_08N293W__F10_039665_1880_XN_08N293W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "399",
+        "bytes_read": 399,
+        "sha256": "411ecc5e2d258dbf04ff3be6a99e01df8630d417fd0e733dabf0f32d6b2460df"
+      },
+      "published_qa_numeric_summary": {
+        "maximum_difference_m": 372.487,
+        "minimum_difference_m": -107.481,
+        "mean_difference_m": 128.692,
+        "median_difference_m": 126.418,
+        "standard_deviation_difference_m": 19.3516
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 128.692,
+        "absolute_median_difference_m": 126.418,
+        "standard_deviation_difference_m": 19.3516,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "372.487 meters",
+          "Min difference": "-107.481 meters",
+          "Mean difference": "128.692 meters",
+          "StdDev of difference": "19.3516 meters",
+          "Median difference": "126.418 meters",
+          "Writing difference file": "aligned/F10_039599_1889_XN_08N293W__F10_039665_1880_XN_08N293W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       372.487 meters\nMin difference:       -107.481 meters\nMean difference:      128.692 meters\nStdDev of difference: 19.3516 meters\nMedian difference:    126.418 meters\nWriting difference file: aligned/F10_039599_1889_XN_08N293W__F10_039665_1880_XN_08N293W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      }
+    }
+  ],
+  "quality_review": {
+    "status": "selected_products_require_provider_qa_review",
+    "products_with_large_difference_flag": 10,
+    "catalogue_products_with_retrieved_qa": 10,
+    "selected_products_with_large_difference_flag": 2,
+    "project_triage_flag_m": 50.0,
+    "official_usgs_numeric_acceptance_threshold": null,
+    "note": "The project-defined 50 m triage flag is informed by USGS qualitative guidance that many tens to hundreds of metres in mean/median/stddev may indicate large-scale quality issues. It is not an official USGS cutoff. Flagged products remain useful for diagnosis only until vertical reference, registration and control data are reviewed."
+  },
+  "products": [
+    {
+      "product_id": "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "catalogue_title": "DTM: B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "catalogue_description": "This is a digital terrain model (DTM) extracted from Context Camera (CTX) stereo images from the Mars Reconnaissance Orbiter mission. This data product is a DTM from stereo images acquired at approximately 6 meters/pixel resolution, which allows an output DTM resolution of 20 meters/pixel. The DTM was generated using the Ames Stereo Pipeline software (https://github.com/NeoGeographyToolkit/StereoPipeline)and using automated methods. All MRO CTX images were relatively controlled to one another before DTM generation. The final DTM is absolutely aligned to MOLA. Therefore,these are absolutely controlled DTMs and orthoimages. The isis_provenance and asp_provenance metadata files provide reproducible workflows for the generation of these DTM products. Input data were first relatively aligned and photogrammetrically controlled at the Mars quad level. Next, community sensor model (CSM) Image Support Data (ISDs) were created to support processing using the CSM in ASP. Low resolution, 100mpp DTMs were then generated for each stereopair and used to seed the generation of a high resolution DTM. This high resolution DTM was aligned to MOLA using a two step pc_align process. Fro the aligned point cloud the final DEM was extracted at the described post spacing and a final adjustment made to align with the Mars aeroid (geoid). All products for release were then converted to cloud optimized geotiffs (COGs) and appropriate metadata generated.",
+      "catalogue_datetime": "2023-04-18T12:00:00Z",
+      "catalogue_created": "2023-04-20T16:28:36.790Z",
+      "catalogue_bbox_wsen": [
+        66.9598163674788,
+        8.117059886002627,
+        67.63177653846599,
+        9.891681089127887
+      ],
+      "catalogue_reported_gsd_m": 20.031204556009083,
+      "catalogue_bbox_overlap_fraction_of_original_aoi": 0.5784398198832796,
+      "source_assets": {
+        "dtm": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W_dtm.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "title": "Digital Terrain Model"
+        },
+        "qa_metrics": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/qa_metrics.txt",
+          "type": "text/plain",
+          "title": "ASP Generated Quality Assurance Metrics"
+        },
+        "mola_csv": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W_mola_shots.csv",
+          "type": "text/plain",
+          "title": "MOLA Spot Observations Used for initial pc-align"
+        },
+        "intersection_error": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W_intersection_error.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "title": "Intersection Error"
+        }
+      },
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "398",
+        "bytes_read": 398,
+        "sha256": "862df8e1f874a4ef523c45bcb0b8e80efe983b8480668b1102a3bf3a5cf96080"
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "169.882 meters",
+          "Min difference": "6.80765 meters",
+          "Mean difference": "122.521 meters",
+          "StdDev of difference": "9.46535 meters",
+          "Median difference": "123.427 meters",
+          "Writing difference file": "aligned/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       169.882 meters\nMin difference:       6.80765 meters\nMean difference:      122.521 meters\nStdDev of difference: 9.46535 meters\nMedian difference:    123.427 meters\nWriting difference file: aligned/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 122.521,
+        "absolute_median_difference_m": 123.427,
+        "standard_deviation_difference_m": 9.4654,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "mola_control_csv_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W_mola_shots.csv",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W_mola_shots.csv",
+        "http_status": 200,
+        "content_type": "text/x-comma-separated-values",
+        "content_length_header": "287120",
+        "bytes_read": 287120,
+        "sha256": "7194182f588d692332e6fe2256147ff77593fc9304cb94d30f4f2ec76c0e2b3c"
+      },
+      "mola_control_csv": {
+        "row_count": 7372,
+        "column_count": 3,
+        "columns": [
+          "latitude",
+          "longitude",
+          "radius"
+        ],
+        "latitude_column": "latitude",
+        "longitude_column": "longitude",
+        "rows_with_valid_coordinates": 7372,
+        "coordinate_rows_inside_original_aoi": 1070,
+        "first_row_sample": {
+          "latitude": "9.68663910806",
+          "longitude": "66.9848391003",
+          "radius": "3397768.38"
+        },
+        "interpretation": "MOLA shot/control points supplied to the CTX DTM alignment workflow. These are processing control inputs, not an independent withheld validation set."
+      },
+      "remote_cog_access": {
+        "method": "GDAL /vsicurl COG windowed reads",
+        "full_dtm_raster_downloaded": false,
+        "status": "windowed_reads_succeeded",
+        "source_crs": "IAU_2015:49910",
+        "source_bounds_projected": [
+          3969712.12938968,
+          481657.12176048127,
+          4008672.822251118,
+          585358.6677469403
+        ],
+        "source_bounds_mars_east_lon_north_lat_deg": [
+          66.97144473540044,
+          8.125846978318169,
+          67.62873518966416,
+          9.875354783831382
+        ],
+        "source_pixel_size": [
+          20.031204556009083,
+          20.031204556009083
+        ],
+        "source_width_px": 1945,
+        "source_height_px": 5177,
+        "source_nodata": -32767.0,
+        "source_tags": {
+          "GEOID": "mola",
+          "AREA_OR_POINT": "Area"
+        },
+        "full_dtm_downloaded": false
+      },
+      "spatial_block_residual_diagnostic": {
+        "status": "computed_spatial_block_bias_diagnostic_only",
+        "method": "Partition the original MOLA AOI raster grid into a regular 3x3 array of row/column blocks. Summarize CTX area-mean minus positive-count MOLA-cell differences only where the original paired mask is true.",
+        "block_grid": [
+          3,
+          3
+        ],
+        "minimum_pairs_per_block": 5,
+        "total_paired_cells": 255,
+        "blocks_total": 9,
+        "blocks_with_summaries": 5,
+        "block_bias_range_m": {
+          "minimum": 115.6768,
+          "maximum": 125.1683,
+          "span": 9.4915
+        },
+        "blocks": [
+          {
+            "block_row": 0,
+            "block_column": 0,
+            "row_start_inclusive": 0,
+            "row_end_exclusive": 11,
+            "column_start_inclusive": 0,
+            "column_end_exclusive": 12,
+            "paired_cell_count": 0,
+            "grid_cell_count": 132,
+            "paired_cell_coverage_pct": 0.0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "minimum_pairs_required": 5,
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 0,
+            "block_column": 1,
+            "row_start_inclusive": 0,
+            "row_end_exclusive": 11,
+            "column_start_inclusive": 12,
+            "column_end_exclusive": 23,
+            "paired_cell_count": 24,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 19.8347,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 124.0624,
+            "median_difference_m": 122.3921,
+            "mae_m": 124.0624,
+            "rmse_m": 124.5724,
+            "difference_stddev_m": 11.2611
+          },
+          {
+            "block_row": 0,
+            "block_column": 2,
+            "row_start_inclusive": 0,
+            "row_end_exclusive": 11,
+            "column_start_inclusive": 23,
+            "column_end_exclusive": 34,
+            "paired_cell_count": 74,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 61.157,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 124.3126,
+            "median_difference_m": 124.6946,
+            "mae_m": 124.3126,
+            "rmse_m": 124.7062,
+            "difference_stddev_m": 9.9003
+          },
+          {
+            "block_row": 1,
+            "block_column": 0,
+            "row_start_inclusive": 11,
+            "row_end_exclusive": 22,
+            "column_start_inclusive": 0,
+            "column_end_exclusive": 12,
+            "paired_cell_count": 0,
+            "grid_cell_count": 132,
+            "paired_cell_coverage_pct": 0.0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "minimum_pairs_required": 5,
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 1,
+            "block_column": 1,
+            "row_start_inclusive": 11,
+            "row_end_exclusive": 22,
+            "column_start_inclusive": 12,
+            "column_end_exclusive": 23,
+            "paired_cell_count": 12,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 9.9174,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 115.6768,
+            "median_difference_m": 119.0903,
+            "mae_m": 115.6768,
+            "rmse_m": 116.0918,
+            "difference_stddev_m": 9.8079
+          },
+          {
+            "block_row": 1,
+            "block_column": 2,
+            "row_start_inclusive": 11,
+            "row_end_exclusive": 22,
+            "column_start_inclusive": 23,
+            "column_end_exclusive": 34,
+            "paired_cell_count": 64,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 52.8926,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 125.1683,
+            "median_difference_m": 124.8939,
+            "mae_m": 125.1683,
+            "rmse_m": 125.4934,
+            "difference_stddev_m": 9.027
+          },
+          {
+            "block_row": 2,
+            "block_column": 0,
+            "row_start_inclusive": 22,
+            "row_end_exclusive": 33,
+            "column_start_inclusive": 0,
+            "column_end_exclusive": 12,
+            "paired_cell_count": 0,
+            "grid_cell_count": 132,
+            "paired_cell_coverage_pct": 0.0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "minimum_pairs_required": 5,
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 2,
+            "block_column": 1,
+            "row_start_inclusive": 22,
+            "row_end_exclusive": 33,
+            "column_start_inclusive": 12,
+            "column_end_exclusive": 23,
+            "paired_cell_count": 0,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 0.0,
+            "status": "insufficient_paired_cells_for_block_summary",
+            "minimum_pairs_required": 5,
+            "bias_dtm_minus_mola_m": null,
+            "median_difference_m": null,
+            "mae_m": null,
+            "rmse_m": null,
+            "difference_stddev_m": null
+          },
+          {
+            "block_row": 2,
+            "block_column": 2,
+            "row_start_inclusive": 22,
+            "row_end_exclusive": 33,
+            "column_start_inclusive": 23,
+            "column_end_exclusive": 34,
+            "paired_cell_count": 81,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 66.9421,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 118.8977,
+            "median_difference_m": 117.6036,
+            "mae_m": 118.8977,
+            "rmse_m": 119.5684,
+            "difference_stddev_m": 12.6471
+          }
+        ],
+        "limitations": [
+          "This describes spatial variation in the observed CTX\u2013MOLA cross-product difference; it does not identify its cause.",
+          "The selected CTX DTMs are MOLA-controlled. These block summaries are not independent validation.",
+          "Block standard deviation is within-block sample spread, not a measurement uncertainty or vertical-accuracy bound.",
+          "This is not a correction or datum transformation; do not apply block or global offsets to the source DTM without a documented transformation and independent validation.",
+          "Blocks with fewer than the minimum paired cells are withheld, not imputed."
+        ]
+      },
+      "original_mola_aoi_comparison": {
+        "mola_grid": {
+          "rows": 33,
+          "columns": 34,
+          "total_cells": 1122,
+          "observed_cells": 567,
+          "observed_cell_coverage_pct": 50.5348,
+          "mola_window_bounds_lon_lat": [
+            66.734375,
+            8.640625,
+            67.265625,
+            9.15625
+          ],
+          "counts_distribution": {
+            "minimum_positive": 1,
+            "median_positive": 3.0,
+            "maximum_positive": 11
+          },
+          "vertical_reference": {
+            "dataset_id": "MGS-M-MOLA-5-MEGDR-L3-V1.0",
+            "product_id": "MEGT90N000GB.IMG",
+            "product_version_id": "2.0",
+            "product_creation_time": "2003-03-21T01:00:00",
+            "instrument_id": "MOLA",
+            "target_name": "MARS",
+            "coordinate_system_type": "BODY-FIXED ROTATING",
+            "coordinate_system_name": "PLANETOCENTRIC",
+            "map_resolution_pixels_per_degree": "64.0 <PIXEL/DEGREE>",
+            "map_scale_km_per_pixel": "0.926 <KM/PIXEL>",
+            "sample_unit": "METER",
+            "sample_type": "MSB_INTEGER",
+            "sample_bits": "16",
+            "scaling_factor": 1.0,
+            "offset": 0.0,
+            "coordinate_reference_description": "Each sample represents median",
+            "topography_cell_semantics": "Median observed topography within a 0.015625\u00b0 by 0.015625\u00b0 cell; interpolated values are supplied where no observations lie in a cell.",
+            "reference_system": "IAU2000; GMM3 areoid, degree/order 50, according to the PDS label.",
+            "topography_definition": "Planetary radius minus areoid radius at each longitude and latitude.",
+            "observation_epoch": {
+              "start": "1997-09-15T19:10:00.000",
+              "stop": "2001-06-30T11:10:40.000"
+            },
+            "interpretation_limits": [
+              "ANALOG-X retains only cells with positive observation counts for paired CTX/MOLA comparison.",
+              "Positive-count cells still contain median shot topography, not an area-average terrain value.",
+              "The MOLA MEGDR product is not a withheld independent validation set for CTX DTMs controlled using MOLA."
+            ]
+          }
+        },
+        "ctx_valid_cells_on_mola_grid": 398,
+        "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 35.4724,
+        "paired_observed_ctx_mola_cells": 255,
+        "paired_coverage_pct_of_original_aoi_mola_grid": 22.7273,
+        "paired_coverage_pct_of_observed_mola_cells": 44.9735,
+        "paired_elevation_comparison_m": {
+          "paired_cell_count": 255,
+          "bias_dtm_minus_mola_m": 122.3774,
+          "mae_m": 122.3774,
+          "rmse_m": 122.8888,
+          "pearson_r": 0.995345,
+          "spearman_rho": 0.99396,
+          "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product.",
+          "constant_bias_decomposition": {
+            "status": "descriptive_constant_bias_decomposition_only",
+            "mean_bias_m": 122.3774,
+            "rmse_after_mean_bias_removal_m": 11.1997,
+            "paired_count": 255,
+            "interpretation": "The residual spread is calculated after subtracting one sample-wide mean offset for diagnosis only. It is not a corrected DTM, datum transformation, uncertainty bound, independent validation or product acceptance."
+          }
+        },
+        "mola_observation_count_sensitivity": {
+          "paired_mola_observation_count_distribution": {
+            "1": 8,
+            "2": 21,
+            "3": 108,
+            "4": 12,
+            "5": 18,
+            "6": 52,
+            "7": 12,
+            "8": 3,
+            "9": 19,
+            "10": 1,
+            "11": 1
+          },
+          "paired_mola_observation_count_summary": {
+            "minimum": 1,
+            "median": 3.0,
+            "maximum": 11
+          },
+          "threshold_trials": [
+            {
+              "minimum_mola_observation_count": 1,
+              "paired_cell_count": 255,
+              "bias_dtm_minus_mola_m": 122.3774,
+              "mae_m": 122.3774,
+              "rmse_m": 122.8888,
+              "pearson_r": 0.995345,
+              "spearman_rho": 0.99396,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 2,
+              "paired_cell_count": 247,
+              "bias_dtm_minus_mola_m": 122.7382,
+              "mae_m": 122.7382,
+              "rmse_m": 123.217,
+              "pearson_r": 0.995637,
+              "spearman_rho": 0.994075,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 3,
+              "paired_cell_count": 226,
+              "bias_dtm_minus_mola_m": 122.8896,
+              "mae_m": 122.8896,
+              "rmse_m": 123.3469,
+              "pearson_r": 0.995934,
+              "spearman_rho": 0.994561,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 5,
+              "paired_cell_count": 106,
+              "bias_dtm_minus_mola_m": 124.2668,
+              "mae_m": 124.2668,
+              "rmse_m": 124.6481,
+              "pearson_r": 0.996111,
+              "spearman_rho": 0.99439,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 10,
+              "paired_cell_count": 2,
+              "bias_dtm_minus_mola_m": 125.0231,
+              "mae_m": 125.0231,
+              "rmse_m": 125.0311,
+              "pearson_r": null,
+              "spearman_rho": null,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            }
+          ],
+          "interpretation": "This is a support-sensitivity diagnostic, not a correction for MOLA sampling bias or a measurement-uncertainty model. Thresholding changes the spatial sample and can reduce coverage substantially."
+        },
+        "mola_sample_semantics": "Only MOLA cells with count >0 and a valid CTX area-mean cell are included; zero-return cells are excluded from paired metrics."
+      },
+      "intersection_error_raster": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W/B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W_intersection_error.tif",
+        "status": "summarized_over_original_mola_aoi",
+        "source_pixels_downloaded": false,
+        "crs": "IAU_2015:49910",
+        "source_resolution": [
+          20.031204556009083,
+          20.031204556009083
+        ],
+        "source_nodata": -32767.0,
+        "source_tags": {
+          "AREA_OR_POINT": "Area"
+        },
+        "valid_aoi_grid_cells": 398,
+        "valid_aoi_grid_coverage_pct": 35.4724,
+        "distribution": {
+          "minimum": 0.6963,
+          "median": 1.8039,
+          "p90": 2.7453,
+          "maximum": 3.6205
+        },
+        "interpretation": "Provider intersection-error values are reported in source units and have not been converted into a calibrated vertical-accuracy bound."
+      },
+      "interpretation": {
+        "source_control": "The USGS collection description states these CTX DTMs are absolutely aligned to MOLA, and the MOLA shot CSV contains control points used for initial pc_align. This comparison is therefore a controlled cross-product consistency check, not independent withheld validation.",
+        "not_rover_safety": "The ~80 m regional slope/relief summaries are not rover-scale hazards, vehicle mobility analysis or route safety.",
+        "not_global_analog_verdict": "A co-located Mars DTM does not itself establish Earth-to-Mars analog transferability or validate the global ranking."
+      }
+    },
+    {
+      "product_id": "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W",
+      "catalogue_title": "DTM: G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W",
+      "catalogue_description": "This is a digital terrain model (DTM) extracted from Context Camera (CTX) stereo images from the Mars Reconnaissance Orbiter mission. This data product is a DTM from stereo images acquired at approximately 6 meters/pixel resolution, which allows an output DTM resolution of 20 meters/pixel. The DTM was generated using the Ames Stereo Pipeline software (https://github.com/NeoGeographyToolkit/StereoPipeline)and using automated methods. All MRO CTX images were relatively controlled to one another before DTM generation. The final DTM is absolutely aligned to MOLA. Therefore,these are absolutely controlled DTMs and orthoimages. The isis_provenance and asp_provenance metadata files provide reproducible workflows for the generation of these DTM products. Input data were first relatively aligned and photogrammetrically controlled at the Mars quad level. Next, community sensor model (CSM) Image Support Data (ISDs) were created to support processing using the CSM in ASP. Low resolution, 100mpp DTMs were then generated for each stereopair and used to seed the generation of a high resolution DTM. This high resolution DTM was aligned to MOLA using a two step pc_align process. Fro the aligned point cloud the final DEM was extracted at the described post spacing and a final adjustment made to align with the Mars aeroid (geoid). All products for release were then converted to cloud optimized geotiffs (COGs) and appropriate metadata generated.",
+      "catalogue_datetime": "2023-04-18T12:00:00Z",
+      "catalogue_created": "2023-04-20T16:05:09.599Z",
+      "catalogue_bbox_wsen": [
+        66.75750895909341,
+        8.065503340261898,
+        67.42877770584907,
+        9.85852816099192
+      ],
+      "catalogue_reported_gsd_m": 20.030448026018487,
+      "catalogue_bbox_overlap_fraction_of_original_aoi": 0.9733507743976048,
+      "source_assets": {
+        "dtm": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W_dtm.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "title": "Digital Terrain Model"
+        },
+        "qa_metrics": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/qa_metrics.txt",
+          "type": "text/plain",
+          "title": "ASP Generated Quality Assurance Metrics"
+        },
+        "mola_csv": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W_mola_shots.csv",
+          "type": "text/plain",
+          "title": "MOLA Spot Observations Used for initial pc-align"
+        },
+        "intersection_error": {
+          "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W_intersection_error.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "title": "Intersection Error"
+        }
+      },
+      "qa_metrics_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/qa_metrics.txt",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/qa_metrics.txt",
+        "http_status": 200,
+        "content_type": "text/plain",
+        "content_length_header": "399",
+        "bytes_read": 399,
+        "sha256": "64215e7bbdeb3e4584a063cd3ecfa35d6ae8f8ba0da30cd8b0dbd3740844ce6b"
+      },
+      "qa_metrics": {
+        "line_count": 8,
+        "key_value_count": 8,
+        "key_values": {
+          "--> Setting number of processing threads to": "4",
+          "Found input nodata value for DEM": "-32767",
+          "Max difference": "283.744 meters",
+          "Min difference": "-70.7225 meters",
+          "Mean difference": "124.617 meters",
+          "StdDev of difference": "12.7847 meters",
+          "Median difference": "125.253 meters",
+          "Writing difference file": "aligned/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv"
+        },
+        "text_excerpt": "--> Setting number of processing threads to: 4\nFound input nodata value for DEM: -32767\nMax difference:       283.744 meters\nMin difference:       -70.7225 meters\nMean difference:      124.617 meters\nStdDev of difference: 12.7847 meters\nMedian difference:    125.253 meters\nWriting difference file: aligned/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W-QuadAligned_FINAL_geodiff-diff.csv",
+        "note": "QA text is preserved as source content; key-value parsing is best-effort and does not reinterpret provider metrics."
+      },
+      "project_quality_screen": {
+        "status": "large_difference_review_required",
+        "project_triage_flag_m": 50.0,
+        "absolute_mean_difference_m": 124.617,
+        "absolute_median_difference_m": 125.253,
+        "standard_deviation_difference_m": 12.7847,
+        "reasons": [
+          "absolute_mean_difference_m_at_or_above_50m",
+          "absolute_median_difference_m_at_or_above_50m"
+        ],
+        "official_usgs_numeric_acceptance_threshold": null,
+        "note": "The 50 m threshold is an ANALOG-X triage flag informed by USGS qualitative guidance; it is not a USGS pass/fail threshold. A flag requires review of vertical reference, registration, control data and local artifacts. Absence of a flag is not product acceptance or independent validation."
+      },
+      "mola_control_csv_asset": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W_mola_shots.csv",
+        "final_url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W_mola_shots.csv",
+        "http_status": 200,
+        "content_type": "text/x-comma-separated-values",
+        "content_length_header": "260096",
+        "bytes_read": 260096,
+        "sha256": "e095b255d6cbd4358d64485b020cc94c0748c55f6f70acf84b53782260ee2a1c"
+      },
+      "mola_control_csv": {
+        "row_count": 6693,
+        "column_count": 3,
+        "columns": [
+          "latitude",
+          "longitude",
+          "radius"
+        ],
+        "latitude_column": "latitude",
+        "longitude_column": "longitude",
+        "rows_with_valid_coordinates": 6693,
+        "coordinate_rows_inside_original_aoi": 1708,
+        "first_row_sample": {
+          "latitude": "9.84363897831",
+          "longitude": "67.1246809402",
+          "radius": "3397734.08425"
+        },
+        "interpretation": "MOLA shot/control points supplied to the CTX DTM alignment workflow. These are processing control inputs, not an independent withheld validation set."
+      },
+      "remote_cog_access": {
+        "method": "GDAL /vsicurl COG windowed reads",
+        "full_dtm_raster_downloaded": false,
+        "status": "windowed_reads_succeeded",
+        "source_crs": "IAU_2015:49910",
+        "source_bounds_projected": [
+          3957423.695223366,
+          478509.5038800251,
+          3996683.3733543623,
+          584089.9954251685
+        ],
+        "source_bounds_mars_east_lon_north_lat_deg": [
+          66.76413141825559,
+          8.072744760812654,
+          67.42646593486042,
+          9.853951514396343
+        ],
+        "source_pixel_size": [
+          20.030448026018487,
+          20.030448026018487
+        ],
+        "source_width_px": 1960,
+        "source_height_px": 5271,
+        "source_nodata": -32767.0,
+        "source_tags": {
+          "GEOID": "mola",
+          "AREA_OR_POINT": "Area"
+        },
+        "full_dtm_downloaded": false
+      },
+      "spatial_block_residual_diagnostic": {
+        "status": "computed_spatial_block_bias_diagnostic_only",
+        "method": "Partition the original MOLA AOI raster grid into a regular 3x3 array of row/column blocks. Summarize CTX area-mean minus positive-count MOLA-cell differences only where the original paired mask is true.",
+        "block_grid": [
+          3,
+          3
+        ],
+        "minimum_pairs_per_block": 5,
+        "total_paired_cells": 431,
+        "blocks_total": 9,
+        "blocks_with_summaries": 9,
+        "block_bias_range_m": {
+          "minimum": 108.6409,
+          "maximum": 148.9612,
+          "span": 40.3203
+        },
+        "blocks": [
+          {
+            "block_row": 0,
+            "block_column": 0,
+            "row_start_inclusive": 0,
+            "row_end_exclusive": 11,
+            "column_start_inclusive": 0,
+            "column_end_exclusive": 12,
+            "paired_cell_count": 5,
+            "grid_cell_count": 132,
+            "paired_cell_coverage_pct": 3.7879,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 108.6409,
+            "median_difference_m": 108.374,
+            "mae_m": 108.6409,
+            "rmse_m": 109.5183,
+            "difference_stddev_m": 13.835
+          },
+          {
+            "block_row": 0,
+            "block_column": 1,
+            "row_start_inclusive": 0,
+            "row_end_exclusive": 11,
+            "column_start_inclusive": 12,
+            "column_end_exclusive": 23,
+            "paired_cell_count": 66,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 54.5455,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 121.6039,
+            "median_difference_m": 117.437,
+            "mae_m": 121.6039,
+            "rmse_m": 122.4137,
+            "difference_stddev_m": 14.0573
+          },
+          {
+            "block_row": 0,
+            "block_column": 2,
+            "row_start_inclusive": 0,
+            "row_end_exclusive": 11,
+            "column_start_inclusive": 23,
+            "column_end_exclusive": 34,
+            "paired_cell_count": 74,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 61.157,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 119.8711,
+            "median_difference_m": 119.0562,
+            "mae_m": 119.8711,
+            "rmse_m": 120.5792,
+            "difference_stddev_m": 13.0484
+          },
+          {
+            "block_row": 1,
+            "block_column": 0,
+            "row_start_inclusive": 11,
+            "row_end_exclusive": 22,
+            "column_start_inclusive": 0,
+            "column_end_exclusive": 12,
+            "paired_cell_count": 12,
+            "grid_cell_count": 132,
+            "paired_cell_coverage_pct": 9.0909,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 129.1899,
+            "median_difference_m": 130.3277,
+            "mae_m": 129.1899,
+            "rmse_m": 130.3494,
+            "difference_stddev_m": 17.3478
+          },
+          {
+            "block_row": 1,
+            "block_column": 1,
+            "row_start_inclusive": 11,
+            "row_end_exclusive": 22,
+            "column_start_inclusive": 12,
+            "column_end_exclusive": 23,
+            "paired_cell_count": 60,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 49.5868,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 135.3953,
+            "median_difference_m": 135.164,
+            "mae_m": 135.3953,
+            "rmse_m": 135.8762,
+            "difference_stddev_m": 11.422
+          },
+          {
+            "block_row": 1,
+            "block_column": 2,
+            "row_start_inclusive": 11,
+            "row_end_exclusive": 22,
+            "column_start_inclusive": 23,
+            "column_end_exclusive": 34,
+            "paired_cell_count": 64,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 52.8926,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 133.1925,
+            "median_difference_m": 132.2736,
+            "mae_m": 133.1925,
+            "rmse_m": 133.4236,
+            "difference_stddev_m": 7.8503
+          },
+          {
+            "block_row": 2,
+            "block_column": 0,
+            "row_start_inclusive": 22,
+            "row_end_exclusive": 33,
+            "column_start_inclusive": 0,
+            "column_end_exclusive": 12,
+            "paired_cell_count": 14,
+            "grid_cell_count": 132,
+            "paired_cell_coverage_pct": 10.6061,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 148.9612,
+            "median_difference_m": 149.334,
+            "mae_m": 148.9612,
+            "rmse_m": 153.1106,
+            "difference_stddev_m": 35.4039
+          },
+          {
+            "block_row": 2,
+            "block_column": 1,
+            "row_start_inclusive": 22,
+            "row_end_exclusive": 33,
+            "column_start_inclusive": 12,
+            "column_end_exclusive": 23,
+            "paired_cell_count": 55,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 45.4545,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 126.3167,
+            "median_difference_m": 128.5496,
+            "mae_m": 126.3167,
+            "rmse_m": 127.5068,
+            "difference_stddev_m": 17.3804
+          },
+          {
+            "block_row": 2,
+            "block_column": 2,
+            "row_start_inclusive": 22,
+            "row_end_exclusive": 33,
+            "column_start_inclusive": 23,
+            "column_end_exclusive": 34,
+            "paired_cell_count": 81,
+            "grid_cell_count": 121,
+            "paired_cell_coverage_pct": 66.9421,
+            "status": "computed_descriptive_block_summary",
+            "bias_dtm_minus_mola_m": 120.3239,
+            "median_difference_m": 120.05,
+            "mae_m": 120.3239,
+            "rmse_m": 121.0569,
+            "difference_stddev_m": 13.301
+          }
+        ],
+        "limitations": [
+          "This describes spatial variation in the observed CTX\u2013MOLA cross-product difference; it does not identify its cause.",
+          "The selected CTX DTMs are MOLA-controlled. These block summaries are not independent validation.",
+          "Block standard deviation is within-block sample spread, not a measurement uncertainty or vertical-accuracy bound.",
+          "This is not a correction or datum transformation; do not apply block or global offsets to the source DTM without a documented transformation and independent validation.",
+          "Blocks with fewer than the minimum paired cells are withheld, not imputed."
+        ]
+      },
+      "original_mola_aoi_comparison": {
+        "mola_grid": {
+          "rows": 33,
+          "columns": 34,
+          "total_cells": 1122,
+          "observed_cells": 567,
+          "observed_cell_coverage_pct": 50.5348,
+          "mola_window_bounds_lon_lat": [
+            66.734375,
+            8.640625,
+            67.265625,
+            9.15625
+          ],
+          "counts_distribution": {
+            "minimum_positive": 1,
+            "median_positive": 3.0,
+            "maximum_positive": 11
+          },
+          "vertical_reference": {
+            "dataset_id": "MGS-M-MOLA-5-MEGDR-L3-V1.0",
+            "product_id": "MEGT90N000GB.IMG",
+            "product_version_id": "2.0",
+            "product_creation_time": "2003-03-21T01:00:00",
+            "instrument_id": "MOLA",
+            "target_name": "MARS",
+            "coordinate_system_type": "BODY-FIXED ROTATING",
+            "coordinate_system_name": "PLANETOCENTRIC",
+            "map_resolution_pixels_per_degree": "64.0 <PIXEL/DEGREE>",
+            "map_scale_km_per_pixel": "0.926 <KM/PIXEL>",
+            "sample_unit": "METER",
+            "sample_type": "MSB_INTEGER",
+            "sample_bits": "16",
+            "scaling_factor": 1.0,
+            "offset": 0.0,
+            "coordinate_reference_description": "Each sample represents median",
+            "topography_cell_semantics": "Median observed topography within a 0.015625\u00b0 by 0.015625\u00b0 cell; interpolated values are supplied where no observations lie in a cell.",
+            "reference_system": "IAU2000; GMM3 areoid, degree/order 50, according to the PDS label.",
+            "topography_definition": "Planetary radius minus areoid radius at each longitude and latitude.",
+            "observation_epoch": {
+              "start": "1997-09-15T19:10:00.000",
+              "stop": "2001-06-30T11:10:40.000"
+            },
+            "interpretation_limits": [
+              "ANALOG-X retains only cells with positive observation counts for paired CTX/MOLA comparison.",
+              "Positive-count cells still contain median shot topography, not an area-average terrain value.",
+              "The MOLA MEGDR product is not a withheld independent validation set for CTX DTMs controlled using MOLA."
+            ]
+          }
+        },
+        "ctx_valid_cells_on_mola_grid": 843,
+        "ctx_valid_coverage_pct_of_original_aoi_mola_grid": 75.1337,
+        "paired_observed_ctx_mola_cells": 431,
+        "paired_coverage_pct_of_original_aoi_mola_grid": 38.4135,
+        "paired_coverage_pct_of_observed_mola_cells": 76.0141,
+        "paired_elevation_comparison_m": {
+          "paired_cell_count": 431,
+          "bias_dtm_minus_mola_m": 126.2574,
+          "mae_m": 126.2574,
+          "rmse_m": 127.3073,
+          "pearson_r": 0.989228,
+          "spearman_rho": 0.989244,
+          "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product.",
+          "constant_bias_decomposition": {
+            "status": "descriptive_constant_bias_decomposition_only",
+            "mean_bias_m": 126.2574,
+            "rmse_after_mean_bias_removal_m": 16.3157,
+            "paired_count": 431,
+            "interpretation": "The residual spread is calculated after subtracting one sample-wide mean offset for diagnosis only. It is not a corrected DTM, datum transformation, uncertainty bound, independent validation or product acceptance."
+          }
+        },
+        "mola_observation_count_sensitivity": {
+          "paired_mola_observation_count_distribution": {
+            "1": 20,
+            "2": 42,
+            "3": 190,
+            "4": 25,
+            "5": 21,
+            "6": 80,
+            "7": 18,
+            "8": 5,
+            "9": 27,
+            "10": 2,
+            "11": 1
+          },
+          "paired_mola_observation_count_summary": {
+            "minimum": 1,
+            "median": 3.0,
+            "maximum": 11
+          },
+          "threshold_trials": [
+            {
+              "minimum_mola_observation_count": 1,
+              "paired_cell_count": 431,
+              "bias_dtm_minus_mola_m": 126.2574,
+              "mae_m": 126.2574,
+              "rmse_m": 127.3073,
+              "pearson_r": 0.989228,
+              "spearman_rho": 0.989244,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 2,
+              "paired_cell_count": 411,
+              "bias_dtm_minus_mola_m": 126.1573,
+              "mae_m": 126.1573,
+              "rmse_m": 127.1308,
+              "pearson_r": 0.990071,
+              "spearman_rho": 0.990121,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 3,
+              "paired_cell_count": 369,
+              "bias_dtm_minus_mola_m": 126.0429,
+              "mae_m": 126.0429,
+              "rmse_m": 126.9755,
+              "pearson_r": 0.990709,
+              "spearman_rho": 0.99069,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 5,
+              "paired_cell_count": 154,
+              "bias_dtm_minus_mola_m": 129.3137,
+              "mae_m": 129.3137,
+              "rmse_m": 129.9362,
+              "pearson_r": 0.993027,
+              "spearman_rho": 0.992507,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            },
+            {
+              "minimum_mola_observation_count": 10,
+              "paired_cell_count": 3,
+              "bias_dtm_minus_mola_m": 141.7353,
+              "mae_m": 141.7353,
+              "rmse_m": 142.1355,
+              "pearson_r": 0.986408,
+              "spearman_rho": 1.0,
+              "note": "Area-mean CTX 20 m-posting DTM elevations reprojected to MOLA 64 ppd grid cells, compared only where MOLA counts are positive and CTX data are valid. This is a controlled cross-product consistency check, not independent validation; the USGS QA file also documents CTX\u2013MOLA differences for the product."
+            }
+          ],
+          "interpretation": "This is a support-sensitivity diagnostic, not a correction for MOLA sampling bias or a measurement-uncertainty model. Thresholding changes the spatial sample and can reduce coverage substantially."
+        },
+        "mola_sample_semantics": "Only MOLA cells with count >0 and a valid CTX area-mean cell are included; zero-return cells are excluded from paired metrics."
+      },
+      "intersection_error_raster": {
+        "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W/G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W_intersection_error.tif",
+        "status": "summarized_over_original_mola_aoi",
+        "source_pixels_downloaded": false,
+        "crs": "IAU_2015:49910",
+        "source_resolution": [
+          20.030448026018487,
+          20.030448026018487
+        ],
+        "source_nodata": -32767.0,
+        "source_tags": {
+          "AREA_OR_POINT": "Area"
+        },
+        "valid_aoi_grid_cells": 843,
+        "valid_aoi_grid_coverage_pct": 75.1337,
+        "distribution": {
+          "minimum": 0.4895,
+          "median": 2.2001,
+          "p90": 3.8943,
+          "maximum": 6.064
+        },
+        "interpretation": "Provider intersection-error values are reported in source units and have not been converted into a calibrated vertical-accuracy bound."
+      },
+      "interpretation": {
+        "source_control": "The USGS collection description states these CTX DTMs are absolutely aligned to MOLA, and the MOLA shot CSV contains control points used for initial pc_align. This comparison is therefore a controlled cross-product consistency check, not independent withheld validation.",
+        "not_rover_safety": "The ~80 m regional slope/relief summaries are not rover-scale hazards, vehicle mobility analysis or route safety.",
+        "not_global_analog_verdict": "A co-located Mars DTM does not itself establish Earth-to-Mars analog transferability or validate the global ranking."
+      }
+    }
+  ],
+  "product_processing_errors": [],
+  "cross_product_consistency": {
+    "status": "computed_on_common_observed_mola_cells",
+    "product_ids": [
+      "B22_018039_1890_XN_09N292W__B21_017762_1891_XN_09N292W",
+      "G04_019740_1890_XN_09N293W__G04_019595_1890_XN_09N292W"
+    ],
+    "common_cells": 255,
+    "common_coverage_pct_of_original_aoi_grid": 22.7273,
+    "difference_product_2_minus_product_1_m": {
+      "bias_m": 1.8894,
+      "mae_m": 6.9147,
+      "rmse_m": 9.2956
+    },
+    "independence_limit": "Both CTX DTMs are MOLA-controlled products; their mutual consistency is not an independent validation set."
+  },
+  "interpretation": {
+    "source_control": "These are MOLA-controlled CTX stereo products. MOLA is a production control source, not a blind external check for the CTX elevation product.",
+    "not_independent_validation": "No withheld control points or independent altimetry are used. Cross-product agreement may share MOLA control and processing conventions.",
+    "not_rover_safety": "80 m terrain descriptors and coarse MOLA comparison do not provide rover-scale mobility or landing safety.",
+    "provider_qa_quality_concern": "The selected CTX products have large provider-published CTX\u2013MOLA mean/median differences and are flagged for review; high cross-product correlation and low pairwise residual spread do not override this concern.",
+    "no_full_source_raster_download": true,
+    "no_raw_rasters_committed": true,
+    "global_analog_ranking_unchanged": true
+  },
+  "limitations": [
+    "CTX 20 m posting is not equivalent to 20 m true resolving power; provider documentation states effective resolution is product-dependent and coarser than posting.",
+    "The MOLA 64 ppd comparison grid is approximately 0.9 km at this latitude and MOLA observation counts are sparse; zero-return cells are excluded.",
+    "Area-averaging from CTX to MOLA bins changes spatial support and does not correct interpolation, registration or temporal differences.",
+    "A CTX DTM's MOLA control points are used in product generation; comparison to MOLA is not independent validation.",
+    "The intersection-error raster is reported in source units and is not converted to a calibrated accuracy interval.",
+    "The analysis is restricted to the original Nili Patera MOLA AOI and selected CTX products; it is not a global Mars terrain product or rover-safety analysis."
+  ]
+}
