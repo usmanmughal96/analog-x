@@ -85,7 +85,12 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             build_fixture(root)
-            write_table(root, "paad", [{"Country": "USA", "Field_Site": "No coordinates"}])
+            folder, filename = FILES["paad"]
+            bad_path = root / folder / filename
+            with bad_path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=["Country", "Field_Site"])
+                writer.writeheader()
+                writer.writerow({"Country": "USA", "Field_Site": "No coordinates"})
             with self.assertRaisesRegex(ValueError, "missing required columns"):
                 build_report(root)
 
