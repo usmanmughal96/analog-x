@@ -131,6 +131,29 @@ class ScienceBasePriorityDataTests(unittest.TestCase):
         self.assertEqual(summary["coordinate_columns"]["coordinate_rows_valid"], 1)
         self.assertEqual(summary["coordinate_columns"]["coordinate_rows_invalid_or_missing"], 2)
 
+    def test_csv_schema_audit_recognizes_paads_center_coordinates(self):
+        data = (
+            b"Country,Field_Site,Center_Latitude,Center_Longitude,Dune_Type\n"
+            b"USA,Test Dune,32.9290,-115.0640,B\n"
+            b"Antarctica,Polar Dune,-77.5599,161.8502,MG\n"
+        )
+        summary = csv_schema_summary(data)
+        coords = summary["coordinate_columns"]
+        self.assertEqual(coords["latitude_column"], "Center_Latitude")
+        self.assertEqual(coords["longitude_column"], "Center_Longitude")
+        self.assertEqual(coords["coordinate_rows_valid"], 2)
+        self.assertEqual(coords["coordinate_rows_invalid_or_missing"], 0)
+        self.assertEqual(coords["extent_wgs84"], {
+            "west": -115.064, "south": -77.5599, "east": 161.8502, "north": 32.929
+        })
+
+    def test_csv_schema_audit_surfaces_blank_and_duplicate_headers(self):
+        data = b"Sample,Value,Value,\nA,1,2,\n"
+        summary = csv_schema_summary(data)
+        self.assertEqual(summary["blank_header_column_count"], 1)
+        self.assertEqual(summary["blank_header_column_positions_1_based"], [4])
+        self.assertEqual(summary["duplicate_named_headers"], ["Value"])
+
     def test_discovery_must_be_marked_bounded(self):
         discovery, payloads = make_discovery()
         discovery["search_policy"]["bounded_search"] = False
