@@ -61,6 +61,7 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertEqual(summary["colorado_plateau_flux"]["flux_records"], 1)
         self.assertEqual(summary["colorado_plateau_flux"]["flux_plot_ids_with_metadata"], 1)
         self.assertEqual(summary["lees_ferry_process"]["threshold_coordinate_records"], 1)
+        self.assertEqual(summary["lees_ferry_process"]["site_level_process_summaries"]["Sandbar"]["record_count"], 1)
         self.assertEqual(summary["las_vegas_paleowetland"]["wetland_sample_info_records"], 1)
         texture = summary["las_vegas_paleowetland"]["particle_size_by_sample_type"]
         self.assertEqual(texture["Las_Vegas_Formation_Sediments"]["texture_percentages"]["Silt_percent"]["mean_percent"], 60.0)
