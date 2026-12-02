@@ -371,7 +371,7 @@ def fetch_priority_data(
                 file_reports.append({
                     **asset,
                     "download": download_info,
-                    "local_path": str(out_path),
+                    "local_path": out_path.relative_to(output_dir).as_posix(),
                     "csv": csv_schema_summary(raw),
                 })
             source_reports.append({
@@ -384,6 +384,11 @@ def fetch_priority_data(
                 "intended_use": source["intended_use"],
                 "rights_note": source["rights_note"],
                 "allowed_for_repository_redistribution": source["allowed_for_repository_redistribution"],
+                "raw_file_repository_policy": (
+                    "Eligible for repository publication under CC0 after checksum and metadata review"
+                    if source["allowed_for_repository_redistribution"]
+                    else "Keep in CI artifact pending source-specific redistribution/rights review"
+                ),
                 "files_downloaded": len(file_reports),
                 "files": file_reports,
                 "benchmark_labels_created": 0,
@@ -408,6 +413,7 @@ def fetch_priority_data(
                 "candidate_window_intersections_performed": False,
                 "rover_suitability_claims": 0,
                 "rights_review_required_before_redistribution": True,
+                "repository_copy_policy": "Only the CC0 PAAD CSV may be copied into the repository; Colorado Plateau and Las Vegas files stay in CI artifacts pending rights/use review.",
                 "note": (
                     "The PAAD inventory is a published reference context. Colorado Plateau "
                     "flux and Las Vegas paleowetland files are external USGS source datasets. "
