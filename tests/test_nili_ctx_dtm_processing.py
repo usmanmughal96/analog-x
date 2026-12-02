@@ -13,6 +13,7 @@ from scripts.process_nili_patera_ctx_dtms import (
     trusted_asset_href,
     classify_published_qa,
     summarize_bias_removed_residuals,
+    summarize_spatial_block_residuals,
     summarize_mola_vertical_reference,
 )
 
@@ -247,6 +248,50 @@ class NiliCtxDtmProcessingTests(unittest.TestCase):
         self.assertEqual(empty["paired_count"], 0)
         with self.assertRaisesRegex(ValueError, "identical shapes"):
             summarize_bias_removed_residuals(np.zeros((2,)), np.zeros((3,)))
+
+    def test_spatial_block_residuals_detect_region_to_region_bias_variation(self):
+        reference = np.zeros((6, 6), dtype=np.float64)
+        candidate = np.zeros((6, 6), dtype=np.float64)
+        candidate[:3, :3] = 10.0
+        candidate[:3, 3:] = 20.0
+        candidate[3:, :3] = 30.0
+        candidate[3:, 3:] = 40.0
+        paired = np.ones((6, 6), dtype=bool)
+        report = summarize_spatial_block_residuals(
+            reference, candidate, paired,
+            block_rows=2, block_columns=2, minimum_pairs_per_block=5,
+        )
+        self.assertEqual(report["status"], "computed_spatial_block_bias_diagnostic_only")
+        self.assertEqual(report["total_paired_cells"], 36)
+        self.assertEqual(report["blocks_with_summaries"], 4)
+        self.assertEqual(report["block_bias_range_m"], {
+            "minimum": 10.0, "maximum": 40.0, "span": 30.0
+        })
+        self.assertEqual(
+            [row["bias_dtm_minus_mola_m"] for row in report["blocks"]],
+            [10.0, 20.0, 30.0, 40.0],
+        )
+        self.assertTrue(any("not a correction" in item.lower() for item in report["limitations"]))
+
+    def test_spatial_block_diagnostic_withholds_sparse_blocks_and_rejects_bad_shapes(self):
+        reference = np.zeros((6, 6), dtype=np.float64)
+        candidate = reference + 12.0
+        paired = np.zeros((6, 6), dtype=bool)
+        paired[0, 0] = True
+        paired[0, 1] = True
+        paired[1, 0] = True
+        paired[1, 1] = True
+        report = summarize_spatial_block_residuals(
+            reference, candidate, paired,
+            block_rows=2, block_columns=2, minimum_pairs_per_block=5,
+        )
+        self.assertEqual(report["status"], "insufficient_paired_support_for_spatial_block_diagnostic")
+        self.assertEqual(report["blocks_with_summaries"], 0)
+        self.assertEqual(report["blocks"][0]["status"], "insufficient_paired_cells_for_block_summary")
+        with self.assertRaisesRegex(ValueError, "identical shapes"):
+            summarize_spatial_block_residuals(reference, candidate[:3, :3], paired)
+        with self.assertRaisesRegex(ValueError, "cannot exceed"):
+            summarize_spatial_block_residuals(reference, candidate, paired, block_rows=7)
 
 
 if __name__ == "__main__":
