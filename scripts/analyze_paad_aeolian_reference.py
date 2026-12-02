@@ -231,7 +231,6 @@ def build_analysis(
     geojson = {
         "type": "FeatureCollection",
         "name": "USGS PAAD representative dune-field centre locations",
-        "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
         "features": features,
     }
     report = {
@@ -246,7 +245,7 @@ def build_analysis(
             "citation": CITATION,
             "landing_page": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
             "license": "CC0 1.0 Universal (official USGS data-release page)",
-            "source_csv_path": str(csv_path),
+            "source_csv_filename": csv_path.name,
             "source_csv_sha256": source_sha,
         },
         "inventory": {
