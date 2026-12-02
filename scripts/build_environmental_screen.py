@@ -2,7 +2,9 @@
 """Build a full-shortlist, coverage-aware ANALOG-X environmental-first screen.
 
 All 1,200 retained terrain candidates per target are checked against the
-available land-cover enrichment. NASA POWER is joined where it exists.
+available land-cover enrichment. NASA POWER is queried for every observed
+surface-screen survivor plus the original top-100 terrain sample. Curated-site
+proximity is a coordinate-distance diagnostic only, not a field-data join.
 Missing evidence is unresolved, never silently interpreted as zero or pass.
 """
 from __future__ import annotations
