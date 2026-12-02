@@ -47,6 +47,16 @@ fetch("./data/suparco/emis_quality_audit.json").then(r=>{if(!r.ok)throw Error("E
  const siteRows=coverage.candidate_site_proximity||[];
  const citySeries=coverage.city_series||[];
  const cards=[];
+ const numeric=report.numeric_field_quality||{};
+ const completenessOrder=["pm25","aod","no2","co2","so2","o3","co","ch4","temp","humidity","precipitation","wind_speed","wind_direction"];
+ const completenessRows=completenessOrder.filter(key=>numeric[key]).map(key=>{
+  const field=numeric[key];
+  const missing=Number(field.missing_pct);
+  return '<tr><td>'+esc(key.toUpperCase())+'</td><td>'+esc(field.present_count??"—")+'</td><td>'+esc(field.missing_or_non_numeric_count??"—")+'</td><td>'+esc(Number.isFinite(missing)?missing.toFixed(1)+"%":"—")+'</td></tr>';
+ }).join("");
+ if(completenessRows){
+  cards.push('<article class="card"><span class="tag">Value completeness</span><h3>Missing values by field</h3><div class="tablewrap"><table><thead><tr><th>Field</th><th>Present</th><th>Missing / non-numeric</th><th>Missing</th></tr></thead><tbody>'+completenessRows+'</tbody></table></div><p class="muted">Completeness is counted from the published CSV only. The XSD does not declare measurement units, so these are column-quality statistics—not calibrated concentration comparisons or validated environmental measurements. Negative/extreme values are retained and flagged for source review rather than clipped.</p></article>');
+ }
  cards.push('<article class="card"><span class="tag">Export integrity</span><h3>Record and time coverage</h3>'+metrics({
   records:report.source?.record_count,
   location_labels:integrity.unique_city_label_count,
