@@ -11,14 +11,13 @@ on:
     branches: [main]
     paths:
       - "scripts/build_environmental_screen.py"
+      - "scripts/enrich_global_power.py"
       - "tests/test_environmental_screen.py"
+      - "tests/test_global_power.py"
       - "data/global_discovery/global_discovery.json"
       - "data/global_discovery/global_landcover_enrichment.json"
       - "data/global_discovery/global_power_enrichment.json"
       - "data/global_discovery/environmental_screen.json"
-      - "scripts/build_environmental_screen.py"
-      - "scripts/enrich_global_power.py"
-      - "tests/test_global_power.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,10 +30,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile and run environmental-screen contract tests
+      - name: Compile and run environmental and NASA POWER contract tests
         run: |
-          python -m py_compile scripts/build_environmental_screen.py
-          python -m unittest tests.test_environmental_screen
+          python -m py_compile scripts/build_environmental_screen.py scripts/enrich_global_power.py
+          python -m unittest tests.test_environmental_screen tests.test_global_power
       - name: Rebuild and verify the full-shortlist screen from committed source records
         if: github.event_name != 'pull_request'
         run: |
