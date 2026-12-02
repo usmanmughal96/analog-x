@@ -119,7 +119,7 @@ class ScienceBasePriorityDataTests(unittest.TestCase):
                 self.assertEqual(source_report["source_contacts"][0]["email"], "curator@example.org")
                 self.assertIsNotNone(source_report["source_spatial_metadata"])
                 for file_report in source_report["files"]:
-                    self.assertTrue(Path(file_report["local_path"]).is_file())
+                    self.assertTrue((Path(temp) / file_report["local_path"]).is_file())
                     self.assertEqual(file_report["csv"]["record_count"], 2)
                     self.assertEqual(file_report["csv"]["coordinate_columns"]["coordinate_rows_valid"], 2)
                     self.assertEqual(len(file_report["download"]["sha256"]), 64)
