@@ -49,6 +49,29 @@ jobs:
           # including source SHA-256 hashes and candidate rows, must match.
           committed_for_compare["generated_at_utc"] = generated_for_compare.get("generated_at_utc")
           if generated_for_compare != committed_for_compare:
+              def differences(expected, actual, prefix=""):
+                  found = []
+                  if isinstance(expected, dict) and isinstance(actual, dict):
+                      for key in sorted(set(expected) | set(actual)):
+                          child = f"{prefix}.{key}" if prefix else key
+                          if key not in expected or key not in actual:
+                              found.append((child, "missing key", None))
+                          else:
+                              found.extend(differences(expected[key], actual[key], child))
+                          if len(found) >= 20:
+                              break
+                  elif isinstance(expected, list) and isinstance(actual, list):
+                      if len(expected) != len(actual):
+                          found.append((prefix + ".length", len(expected), len(actual)))
+                      for index, (left, right) in enumerate(zip(expected, actual)):
+                          found.extend(differences(left, right, f"{prefix}[{index}]"))
+                          if len(found) >= 20:
+                              break
+                  elif expected != actual:
+                      found.append((prefix, expected, actual))
+                  return found
+              for path, expected, actual in differences(generated_for_compare, committed_for_compare):
+                  print(f"REPORT_DIFF {path}: generated={str(expected)[:500]!r} committed={str(actual)[:500]!r}")
               raise SystemExit("Committed environmental-screen JSON is stale or differs from the reproducible rebuild")
           if report.get("status") != "full_shortlist_environmental_screen_with_partial_coverage":
               raise SystemExit("Unexpected environmental-screen status")
@@ -109,8 +132,9 @@ jobs:
           print("Full-shortlist environmental screen contract passed; no global-inventory ranking claim made.")
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: analog-x-environmental-screen
           path: /tmp/environmental_screen.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
