@@ -6,6 +6,8 @@ on:
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
       - "scripts/fetch_sciencebase_priority_data.py"
       - "tests/test_sciencebase_priority_data.py"
+      - "scripts/analyze_paad_aeolian_reference.py"
+      - "tests/test_paad_aeolian_reference.py"
       - "tests/test_sciencebase_analog_discovery.py"
       - ".github/workflows/discover-sciencebase-terrestrial-analogs.yml"
   push:
@@ -48,6 +50,8 @@ jobs:
           python -m unittest tests.test_sciencebase_analog_discovery
           python -m py_compile scripts/fetch_sciencebase_priority_data.py
           python -m unittest tests.test_sciencebase_priority_data
+          python -m py_compile scripts/analyze_paad_aeolian_reference.py
+          python -m unittest tests.test_paad_aeolian_reference
 
       - name: Run bounded TADP / ScienceBase metadata searches
         run: |
@@ -114,6 +118,14 @@ jobs:
             --output-dir /tmp/sciencebase_priority_data \
             --report /tmp/sciencebase_priority_data_inventory.json
 
+      - name: Build PAAD representative-point layer and shortlist proximity audit
+        run: |
+          python scripts/analyze_paad_aeolian_reference.py \
+            --csv "/tmp/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv" \
+            --global-discovery data/global_discovery/global_discovery.json \
+            --geojson /tmp/paad_aeolian_reference_sites.geojson \
+            --report /tmp/paad_aeolian_reference_analysis.json
+
       - name: Preserve priority USGS CSV datasets and audit
         uses: actions/upload-artifact@v4
         with:
@@ -121,6 +133,8 @@ jobs:
           path: |
             /tmp/sciencebase_priority_data/
             /tmp/sciencebase_priority_data_inventory.json
+            /tmp/paad_aeolian_reference_sites.geojson
+            /tmp/paad_aeolian_reference_analysis.json
           if-no-files-found: error
           retention-days: 30
 
@@ -131,6 +145,10 @@ jobs:
           cp -R /tmp/sciencebase_priority_data/. data/validation/sciencebase_priority_data/
           cp /tmp/sciencebase_priority_data_inventory.json \
             data/validation/sciencebase_priority_data_inventory.json
+            data/validation/paad_aeolian_reference_sites.geojson \
+            data/validation/paad_aeolian_reference_analysis.json
+          cp /tmp/paad_aeolian_reference_sites.geojson data/validation/paad_aeolian_reference_sites.geojson
+          cp /tmp/paad_aeolian_reference_analysis.json data/validation/paad_aeolian_reference_analysis.json
           bash scripts/commit_generated_data.sh \
             "Publish CC0 USGS aeolian reference CSVs and source audit" \
             data/validation/sciencebase_priority_data/ \
