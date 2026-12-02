@@ -415,9 +415,12 @@ def build_report(
                 counts["climate_pending"] += 1
             else:
                 counts["climate_unresolved"] += 1
-                unresolved_reasons["nasa_power_values_missing"] = (
-                    unresolved_reasons.get("nasa_power_values_missing", 0) + 1
+                reason = (
+                    "nasa_power_request_failed"
+                    if candidate.get("climate_status") == "nasa_power_request_failed"
+                    else "nasa_power_values_missing"
                 )
+                unresolved_reasons[reason] = unresolved_reasons.get(reason, 0) + 1
             surface_candidates.append(candidate)
 
         surface_candidates.sort(
