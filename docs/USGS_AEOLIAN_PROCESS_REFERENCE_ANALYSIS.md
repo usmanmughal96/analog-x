@@ -38,6 +38,21 @@ The analyzer requires all 18 allowlisted CSVs and fails closed if a source file 
 - Summarize reported mineral percentages by sample table and, for alluvial material, by source size fraction.
 - Crosswalk `Sample_no` values after trimming surrounding whitespace. Unmatched identifiers are reported explicitly rather than silently joined or discarded.
 
+## First real-data results
+
+The first integrated CI run of the analyzer used the downloaded USGS CSV payloads and produced these descriptive checks:
+
+- **PAAD:** 45/45 records have valid representative WGS84 centre coordinates across 12 countries.
+- **Colorado Plateau flux:** 751 seasonal flux records and 81 plot metadata records; all 81 distinct `PlotID` values in the flux table matched plot metadata.
+- **Lees Ferry process observations:** 40 threshold records (32 sandbar, 8 dunefield), all 40 with valid NAD83 coordinate pairs; 219 moisture-transect records and 1,711 wind records.
+- **Lees Ferry topographic change:** 24 DSM interval summaries and 68 TLS interval summaries.
+- **Las Vegas Formation:** 22 wetland and 24 alluvial sample-metadata records; 110 particle-size summary rows; 46 detailed grain-size distributions; 22 wetland mineralogy records; 46 alluvial mineralogy records; 145 magnetic-susceptibility records; 141 geochemistry records.
+- **Particle-size QA:** all 46 detailed distributions contain 51 size bins and sum to 99.95–100.04% (all within one percentage point of 100%).
+- **LVF sediment texture:** for 22 rows labelled `Las_Vegas_Formation_Sediments`, mean sand/silt/clay fractions are 26.297% / 63.448% / 10.255%. For 24 rows labelled `Alluvium_<2mm`, the corresponding means are 89.805% / 7.612% / 2.583%.
+- **Wetland mineralogy:** across 22 source samples, mean quartz, calcite and dolomite percentages are 9.828%, 38.554% and 38.397%, respectively.
+
+These are source-table summaries, not new interpretations of geological origin. The LVF source publication itself discusses mixed aeolian and groundwater-discharge deposits; the ANALOG-X report does not recast every sample as pure aeolian sediment. The sample crosswalk also preserves unmatched IDs rather than silently assigning them to a sample location.
+
 ## Scientific and governance limits
 
 - These are external USGS terrestrial research datasets, not measurements collected at ANALOG-X's Pakistan candidate sites.
