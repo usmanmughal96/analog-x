@@ -76,6 +76,51 @@ PRIORITY_SOURCES: list[dict[str, Any]] = [
         "allowed_for_repository_redistribution": False,
     },
     {
+        "source_id": "usgs_lees_ferry_aeolian_threshold_velocity_2022",
+        "item_id": "634d6e85d34e47431c14d371",
+        "expected_title": "Threshold friction velocities for aeolian transport of river-sourced sand, with related moisture content, grain size, topographic, and wind data from Lees Ferry, Arizona",
+        "doi": "10.5066/P91WBUYO",
+        "expected_filenames": [
+            "AeolianThresholdFrictionVelocity_Related_Data.csv",
+            "Moisture_Transect_Data.csv",
+            "Wind_Data.csv",
+        ],
+        "expected_records": None,
+        "data_role": "Observed and theoretical aeolian threshold friction velocities with sand grain-size, sediment moisture, roughness and wind measurements",
+        "intended_use": (
+            "Inspect task-relevant field data for wind-driven sediment initiation, moisture effects "
+            "and grain-size controls; this is a Colorado River sandbar/dune field study, not Mars "
+            "ground truth or an ANALOG-X candidate observation."
+        ),
+        "rights_note": (
+            "ScienceBase rights text requests that users contact the authors regarding intended "
+            "use and interpretation; raw files remain in CI artifacts pending that contact."
+        ),
+        "allowed_for_repository_redistribution": False,
+    },
+    {
+        "source_id": "usgs_lees_ferry_dune_topographic_change_2024",
+        "item_id": "658efe37d34e3265ab14d2c1",
+        "expected_title": "Aerial imagery analysis and topographic change detection (digital surface models), field observations and topographic change (terrestrial lidar surveys), and 4-minute wind speed record data for an aeolian dune field near Lees Ferry, AZ",
+        "doi": "10.5066/P9UW0LR4",
+        "expected_filenames": [
+            "DSM_ChangeSummary.csv",
+            "TLS_ChangeSummary.csv",
+        ],
+        "expected_records": None,
+        "data_role": "Repeat-survey DSM and terrestrial-lidar topographic change summary tables for an aeolian dune field",
+        "intended_use": (
+            "Inspect how repeat topographic change summaries relate to measured/modelled sediment "
+            "transport and dune mobility. The larger 4-minute wind CSV and raster assets are not "
+            "included in this bounded intake."
+        ),
+        "rights_note": (
+            "ScienceBase rights text requests that users contact the authors regarding intended "
+            "use and interpretation; selected summary CSVs remain in CI artifacts pending that contact."
+        ),
+        "allowed_for_repository_redistribution": False,
+    },
+    {
         "source_id": "usgs_las_vegas_paleowetland_aeolian_2021",
         "item_id": "6061e55ad34ec5fa65f12e77",
         "expected_title": "Supporting data for Aeolian sediments in paleowetland deposits of the Las Vegas Formation",
