@@ -80,6 +80,30 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
                         },
                     },
                 },
+                "spatial_block_residual_diagnostic": {
+                    "status": "computed_spatial_block_bias_diagnostic_only",
+                    "block_grid": [3, 3],
+                    "minimum_pairs_per_block": 5,
+                    "total_paired_cells": 255,
+                    "blocks_total": 9,
+                    "blocks_with_summaries": 8,
+                    "block_bias_range_m": {"minimum": 118.0, "maximum": 129.0, "span": 11.0},
+                    "blocks": [
+                        {
+                            "block_row": 0, "block_column": 0,
+                            "paired_cell_count": 22, "status": "computed_descriptive_block_summary",
+                            "bias_dtm_minus_mola_m": 118.0, "median_difference_m": 118.0,
+                            "mae_m": 118.0, "rmse_m": 118.0, "difference_stddev_m": 0.0,
+                        },
+                        {
+                            "block_row": 0, "block_column": 1,
+                            "paired_cell_count": 0, "status": "insufficient_paired_cells_for_block_summary",
+                            "bias_dtm_minus_mola_m": None, "median_difference_m": None,
+                            "mae_m": None, "rmse_m": None, "difference_stddev_m": None,
+                        },
+                    ],
+                    "limitations": ["Diagnostic only, not correction or independent validation."],
+                },
                 "mola_control_csv": {
                     "row_count": 7372,
                     "coordinate_rows_inside_original_aoi": 1070,
@@ -129,6 +153,11 @@ class CtxDtmDashboardSummaryTests(unittest.TestCase):
             product["original_mola_aoi_comparison"]["paired_elevation_comparison_m"]["constant_bias_decomposition"]["rmse_after_mean_bias_removal_m"],
             11.1997,
         )
+        spatial = product["spatial_block_residual_diagnostic"]
+        self.assertEqual(spatial["status"], "computed_spatial_block_bias_diagnostic_only")
+        self.assertEqual(spatial["blocks_with_summaries"], 8)
+        self.assertEqual(spatial["block_bias_range_m"]["span"], 11.0)
+        self.assertIsNone(spatial["blocks"][1]["bias_dtm_minus_mola_m"])
 
     def test_provider_qa_parser_handles_signs_decimals_and_scientific_notation(self):
         parsed = parse_provider_qa_numbers({
