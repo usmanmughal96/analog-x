@@ -114,6 +114,10 @@ class EnvironmentalScreenTests(unittest.TestCase):
         self.assertEqual(scope["global_terrain_windows_evaluated"], 5852396)
         self.assertEqual(scope["global_tile_failures"], 0)
         self.assertTrue(scope["global_inventory_complete"])
+        self.assertEqual(
+            report["sources"]["climate"]["nominal_source_grid_resolution"]["meteorological"],
+            "0.5 degrees latitude x 0.625 degrees longitude",
+        )
 
     def test_incomplete_global_scan_is_never_labelled_complete(self):
         payload = complete_global()
