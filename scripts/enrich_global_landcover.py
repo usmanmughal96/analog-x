@@ -15,6 +15,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import numpy as np
 import rasterio
@@ -61,9 +62,34 @@ def candidate_bbox(lat:float,lon:float)->list[float]:
     return [max(-180,lon-dlon),max(-90,lat-dlat),min(180,lon+dlon),min(90,lat+dlat)]
 
 
+SAS_QUERY_KEYS = {
+    "st", "se", "sp", "sv", "sr", "sig", "skoid", "sktid",
+    "skt", "ske", "sks", "skv", "sip", "spr", "si", "sdd",
+}
+
+
 def sign_href(href:str,token:str)->str:
-    if not token:return href
-    return href+("&" if "?" in href else "?")+token.lstrip("?&")
+    """Replace stale asset SAS credentials with a fresh collection token.
+
+    Planetary Computer STAC item links may already include a short-lived SAS
+    query. Appending a second SAS token leaves the old expiry/signature pair
+    in place and Azure can reject the request with HTTP 403.
+    """
+    parsed=urlsplit(href)
+    existing=parse_qsl(parsed.query,keep_blank_values=True)
+    retained=[(key,value) for key,value in existing if key.lower() not in SAS_QUERY_KEYS]
+    fresh=parse_qsl(token.lstrip("?&"),keep_blank_values=True)
+    if fresh:
+        retained.extend(fresh)
+    elif not token and any(key.lower() in SAS_QUERY_KEYS for key,_ in existing):
+        raise ValueError("Refusing to use an asset URL with an expired or unknown SAS token")
+    return urlunsplit((parsed.scheme,parsed.netloc,parsed.path,urlencode(retained,doseq=True),parsed.fragment))
+
+
+def public_asset_href(href:str)->str:
+    """Return a stable unsigned asset reference for provenance reports."""
+    parsed=urlsplit(href)
+    return urlunsplit((parsed.scheme,parsed.netloc,parsed.path,"",""))
 
 
 def find_items(bbox:list[float],sess:requests.Session)->list[dict[str,Any]]:
@@ -133,7 +159,7 @@ def enrich_one(candidate:dict[str,Any],token:str)->dict[str,Any]:
             fill=(grid==0)&(tile!=0)
             grid[fill]=tile[fill]
             if np.any(tile!=0):
-                used.append({"item_id":item.get("id"),"datetime":item.get("properties",{}).get("datetime"),"asset_href":href,"license":item.get("properties",{}).get("license","CC-BY-4.0")})
+                used.append({"item_id":item.get("id"),"datetime":item.get("properties",{}).get("datetime"),"asset_href":public_asset_href(href),"license":item.get("properties",{}).get("license","CC-BY-4.0")})
         except Exception as exc:
             errors.append({"item_id":item.get("id"),"error":str(exc)[:400]})
     valid=grid!=0
