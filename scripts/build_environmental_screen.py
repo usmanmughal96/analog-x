@@ -203,6 +203,9 @@ def apply_climate(
     if not power:
         candidate["climate_status"] = "pending_nasa_power_context"
         return "climate_pending"
+    if power.get("state") in {"unavailable", "error"}:
+        candidate["climate_status"] = "nasa_power_request_failed"
+        return "climate_unresolved"
     annual = power.get("annual_metrics")
     if not isinstance(annual, dict):
         candidate["climate_status"] = "nasa_power_values_missing"
@@ -256,17 +259,56 @@ def build_report(
     if not isinstance(land_by_id, dict):
         raise ValueError("Land-cover candidate_results must be a JSON object")
 
+    power_by_id: dict[str, dict[str, Any]] = {}
     power_by_coordinate: dict[tuple[float, float], dict[str, Any]] = {}
-    for record in records(power_data.get("candidate_results")):
-        coordinate = record.get("coordinate") or {}
-        if coordinate.get("latitude") is None or coordinate.get("longitude") is None:
-            continue
-        try:
-            power_by_coordinate[coordinate_key(
-                coordinate["latitude"], coordinate["longitude"]
-            )] = record
-        except ValueError:
-            continue
+    raw_power_results = power_data.get("candidate_results")
+    if isinstance(raw_power_results, dict):
+        for candidate_id, record in raw_power_results.items():
+            if not isinstance(record, dict):
+                continue
+            power_by_id[str(candidate_id)] = record
+            coordinate = record.get("coordinate") or {}
+            if coordinate.get("latitude") is None or coordinate.get("longitude") is None:
+                continue
+            try:
+                power_by_coordinate[coordinate_key(
+                    coordinate["latitude"], coordinate["longitude"]
+                )] = record
+            except ValueError:
+                continue
+    else:
+        # Backward compatibility for earlier list-shaped snapshots.
+        for record in records(raw_power_results):
+            coordinate = record.get("coordinate") or {}
+            if coordinate.get("latitude") is None or coordinate.get("longitude") is None:
+                continue
+            try:
+                power_by_coordinate[coordinate_key(
+                    coordinate["latitude"], coordinate["longitude"]
+                )] = record
+            except ValueError:
+                continue
+
+    land_total = (
+        land_data.get("shortlist_candidate_windows_unique")
+        or land_data.get("shortlist_count")
+        or 0
+    )
+    land_processed = (
+        land_data.get("processed_candidate_windows")
+        if land_data.get("processed_candidate_windows") is not None
+        else land_data.get("processed", 0)
+    )
+    land_coverage = (
+        land_data.get("coverage_percent_of_shortlist")
+        if land_data.get("coverage_percent_of_shortlist") is not None
+        else land_data.get("coverage")
+    )
+    land_state = land_data.get("state") or (
+        "processed" if land_total and land_processed == land_total
+        else "partially_processed" if land_processed else "unavailable"
+    )
+    power_scope = power_data.get("scope") or {}
 
     completion = global_data.get("completion_contract") or {}
     processed_tiles = completion.get("tiles_processed")
@@ -310,14 +352,15 @@ def build_report(
 
         for index, row in enumerate(rows, start=1):
             land = land_by_id.get(row.get("id"))
-            power = None
-            try:
-                power = power_by_coordinate.get(
-                    coordinate_key(row.get("latitude"), row.get("longitude"))
-                )
-            except ValueError:
-                pass
-            if power:
+            power = power_by_id.get(str(row.get("id")))
+            if power is None:
+                try:
+                    power = power_by_coordinate.get(
+                        coordinate_key(row.get("latitude"), row.get("longitude"))
+                    )
+                except ValueError:
+                    pass
+            if power and power.get("state", "processed") == "processed":
                 counts["power_points_matched"] += 1
             candidate, outcome, _checks = screen_landcover(target, row, land, index)
 
@@ -372,9 +415,12 @@ def build_report(
                 counts["climate_pending"] += 1
             else:
                 counts["climate_unresolved"] += 1
-                unresolved_reasons["nasa_power_values_missing"] = (
-                    unresolved_reasons.get("nasa_power_values_missing", 0) + 1
+                reason = (
+                    "nasa_power_request_failed"
+                    if candidate.get("climate_status") == "nasa_power_request_failed"
+                    else "nasa_power_values_missing"
                 )
+                unresolved_reasons[reason] = unresolved_reasons.get(reason, 0) + 1
             surface_candidates.append(candidate)
 
         surface_candidates.sort(
@@ -418,7 +464,7 @@ def build_report(
             "scope": (
                 f"All {len(rows)} retained {target.upper()} terrain-shortlist candidates; "
                 "land-cover surface filtering is applied before survivor ordering. "
-                "NASA POWER climatology is attached only where a point record exists."
+                "NASA POWER point climatology is attached to every observed land-cover surface survivor plus the original top-100 terrain sample; request failures remain unresolved."
             ),
             "landcover_coverage_percent_of_shortlist": round(coverage, 3),
             "counts": counts,
@@ -432,8 +478,8 @@ def build_report(
             "ranking_after_screen": (
                 "All retained candidates are evaluated against available land cover. "
                 "Surface-screen survivors are ordered by the unchanged core_terrain_index "
-                "descending, then candidate ID. NASA POWER is a second-stage climate "
-                "context check where the point record exists; no new composite score is used."
+                "descending, then candidate ID. NASA POWER is a second-stage context check "
+                "for every land-cover survivor; no new composite score is used."
             ),
             "surface_candidates": surface_candidates,
             "climate_verified_candidates": final_candidates,
@@ -441,14 +487,14 @@ def build_report(
         }
 
     return {
-        "schema_version": "1.2.0",
+        "schema_version": "1.3.0",
         "project": "ANALOG-X",
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "status": "full_shortlist_environmental_screen_with_partial_coverage",
         "purpose": (
             "Apply a land-cover eligibility screen to all retained terrain shortlist "
             "rows before ordering surface-screen survivors; append NASA POWER climatology "
-            "only for candidates with matching point records."
+            "for all observed surface survivors plus the original top-100 terrain sample."
         ),
         "scope": {
             "global_scan_status": global_data.get("status"),
@@ -459,10 +505,24 @@ def build_report(
             "global_terrain_windows_evaluated": windows_evaluated,
             "published_shortlist_per_target": shortlist_sizes,
             "screening_scope": (
-                "All 1,200 retained terrain candidates per target are iterated. "
-                "Environmental results are coverage-aware: land-cover records are "
-                "present for only part of each shortlist and NASA POWER is available "
-                "for the retained top-100-per-target coordinate subset."
+                "All retained terrain candidates per target are iterated. "
+                "Land-cover surface filtering is applied before survivor ordering. "
+                "NASA POWER point climatology is queried for every observed surface-screen "
+                "survivor plus the original top-100 terrain sample; request failures and "
+                "missing values remain unresolved."
+            ),
+            "nasa_power_selection_strategy": power_scope.get(
+                "selection_strategy",
+                "Legacy snapshot: original top-100 terrain candidates per target only."
+            ),
+            "nasa_power_coordinates_attempted": power_scope.get(
+                "unique_candidate_coordinates_attempted"
+            ),
+            "nasa_power_coordinates_processed": power_scope.get(
+                "unique_coordinates_processed"
+            ),
+            "nasa_power_coordinates_unavailable": power_scope.get(
+                "unavailable_or_failed"
             ),
             "not_a_global_research_inventory": (
                 "This is not a new environmental scan of all 5,852,396 terrain windows "
@@ -477,10 +537,10 @@ def build_report(
                 "year": land_data.get("source", {}).get("year", 2023),
                 "native_resolution_m": land_data.get("source", {}).get("native_resolution_m", 10),
                 "analysis_sampling_resolution_m": 30,
-                "current_enrichment_state": land_data.get("state"),
-                "total_candidate_windows": land_data.get("shortlist_candidate_windows_unique"),
-                "processed_candidate_windows": land_data.get("processed_candidate_windows"),
-                "coverage_percent_of_2400_shortlist": land_data.get("coverage_percent_of_shortlist"),
+                "current_enrichment_state": land_state,
+                "total_candidate_windows": land_total,
+                "processed_candidate_windows": land_processed,
+                "coverage_percent_of_2400_shortlist": land_coverage,
                 "class_names": sorted(KNOWN_CLASSES),
                 "cloud_treatment": (
                     "Cloud-class fraction above 5% is unresolved; it is not interpreted "
@@ -488,7 +548,8 @@ def build_report(
                 ),
                 "limitations": [
                     "Sentinel-2-derived thematic product; not field observations.",
-                    "The 2,400-row land-cover enrichment is partial: 1,238 processed windows overall.",
+                    f"The current land-cover snapshot processed {land_processed} of {land_total} retained windows"
+                    + (f" ({land_coverage}% coverage)." if land_coverage is not None else "."),
                     "Rangeland is not equivalent to barren ground, exposed substrate or regolith.",
                     "The 30 m sampling grid does not create 30 m native information from a 10 m thematic product.",
                 ],
@@ -498,12 +559,27 @@ def build_report(
                 "product": "POWER RE climatology point API",
                 "parameters_used": ["PRECTOTCORR", "RH2M"],
                 "coverage": (
-                    "200 point records across the first 100 terrain-ranked candidates "
-                    "per target; no matching NASA POWER climate layer for the remaining "
-                    "shortlist rows."
+                    f"{power_scope.get('unique_coordinates_processed', len(power_by_id))} processed NASA POWER point records "
+                    f"out of {power_scope.get('unique_candidate_coordinates_attempted', len(power_by_id))} attempted coordinates. "
+                    + str(power_scope.get(
+                        "coverage_note",
+                        "This is shortlist point context, not a global climate raster."
+                    ))
+                ),
+                "selection_strategy": power_scope.get(
+                    "selection_strategy",
+                    "Legacy snapshot: original top-100 terrain candidates per target only."
+                ),
+                "nominal_source_grid_resolution": power_data.get("source", {}).get(
+                    "nominal_source_grid_resolution",
+                    {
+                        "meteorological": "0.5 degrees latitude x 0.625 degrees longitude",
+                        "radiation": "1.0 degree latitude x 1.0 degree longitude"
+                    }
                 ),
                 "limitations": [
                     "Gridded climatology, not weather-station data or a forecast.",
+                    "NASA POWER standard meteorological fields use a 0.5 degree latitude x 0.625 degree longitude source grid. Multiple 5.55 km candidate windows can share one climate cell, so per-candidate API records are not independent window-scale climate measurements.",
                     "Precipitation and humidity thresholds are heuristic screening proxies, not a formal UNEP aridity-index or Köppen classification.",
                     "Two-metre air temperature and climatological precipitation do not measure surface temperature, soil moisture, subsurface ice or mineralogy.",
                 ],
@@ -514,7 +590,8 @@ def build_report(
                 "iterate all retained terrain-shortlist candidates for each target",
                 "join land-cover classes by candidate ID and leave missing or invalid vectors unresolved",
                 "apply explicit bare-ground, rangeland, snow, cloud and other-cover filters before survivor ordering",
-                "join NASA POWER RE climatology where coordinate-matched point data exists",
+                "query NASA POWER RE climatology for all land-cover surface survivors plus the original top-100 terrain sample",
+                "join NASA POWER records by candidate ID first, then validated coordinate fallback; keep request failures unresolved",
                 "sort surface survivors and climate-eligible survivors separately by unchanged core_terrain_index descending",
             ],
             "excluded_cover_classes": list(EXCLUDED_COVER),
@@ -530,7 +607,7 @@ def build_report(
         "targets": target_reports,
         "interpretation": [
             "The land-cover pre-screen covers all retained 1,200-row target shortlists, but enrichment coverage is strongly uneven: nearly complete for Moon and sparse for Mars.",
-            "Where NASA POWER climate is available, it is used as a second-stage proxy. Other surface-screen survivors remain climate-pending rather than being treated as passes or failures.",
+            "NASA POWER is requested for every observed surface-screen survivor. A request failure or missing metric is unresolved, while a candidate without a request record remains pending; neither is treated as a pass or climate failure.",
             "Rangeland is never added to bare-ground fraction. This prevents vegetated steppe from passing as exposed ground merely because it is sparse.",
             "The remaining candidates are research leads for specialist review only; they do not establish regolith, mineralogy, subsurface ice, radiation response, thermal safety, rover mobility or mission suitability.",
             "All filters are heuristic and uncalibrated; independent field observations and expert labels remain absent.",

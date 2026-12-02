@@ -114,6 +114,10 @@ class EnvironmentalScreenTests(unittest.TestCase):
         self.assertEqual(scope["global_terrain_windows_evaluated"], 5852396)
         self.assertEqual(scope["global_tile_failures"], 0)
         self.assertTrue(scope["global_inventory_complete"])
+        self.assertEqual(
+            report["sources"]["climate"]["nominal_source_grid_resolution"]["meteorological"],
+            "0.5 degrees latitude x 0.625 degrees longitude",
+        )
 
     def test_incomplete_global_scan_is_never_labelled_complete(self):
         payload = complete_global()
@@ -236,6 +240,32 @@ class EnvironmentalScreenTests(unittest.TestCase):
         self.assertIsNotNone(surface)
         outcome = screen.apply_climate("moon", surface, power)
         self.assertEqual(outcome, "climate_unresolved")
+
+
+    def test_power_request_failure_by_candidate_id_is_unresolved_not_pending(self):
+        row = candidate("power-timeout", 95, 13, 13)
+        report = screen.build_report(
+            complete_global([row], []),
+            {"candidate_results": {
+                "power-timeout": land_row({"bare_ground": 90, "rangeland": 10})
+            }},
+            {"candidate_results": {
+                "power-timeout": {
+                    "state": "unavailable",
+                    "error": "HTTP timeout",
+                }
+            }},
+        )
+        result = report["targets"]["moon"]
+        self.assertEqual(result["counts"]["surface_eligible"], 1)
+        self.assertEqual(result["counts"]["climate_pending"], 0)
+        self.assertEqual(result["counts"]["climate_unresolved"], 1)
+        self.assertEqual(result["counts"]["climate_eligible"], 0)
+        self.assertEqual(
+            result["surface_candidates"][0]["climate_status"],
+            "nasa_power_request_failed",
+        )
+
 
 
 if __name__ == "__main__":

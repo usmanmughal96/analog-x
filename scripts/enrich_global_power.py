@@ -18,8 +18,11 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from build_environmental_screen import screen_landcover
+
 ROOT=Path(__file__).resolve().parents[1]
 GLOBAL=ROOT/"data/global_discovery/global_discovery.json"
+LANDCOVER=ROOT/"data/global_discovery/global_landcover_enrichment.json"
 OUT=ROOT/"data/global_discovery/global_power_enrichment.json"
 BASE="https://power.larc.nasa.gov/api/temporal/climatology/point"
 COMMUNITY="RE"
@@ -113,6 +116,11 @@ def fetch_one(candidate:dict[str,Any])->dict[str,Any]:
             "request_url":request_url,
             "title":header.get("title"),
             "fetched_at_utc":utcnow(),
+            "nominal_source_grid_resolution":{
+                "meteorological":"0.5 degrees latitude x 0.625 degrees longitude",
+                "radiation":"1.0 degree latitude x 1.0 degree longitude",
+                "screening_parameters":"PRECTOTCORR and RH2M use meteorological source grids"
+            },
             "documentation":"https://power.larc.nasa.gov/docs/services/api/temporal/climatology/"
         },
         **parsed,
@@ -127,15 +135,66 @@ def fetch_one(candidate:dict[str,Any])->dict[str,Any]:
     }
 
 
+
+def select_power_candidates(
+    global_data: dict[str, Any],
+    landcover_data: dict[str, Any],
+    top_per_target: int = TOP_PER_TARGET,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Select the legacy terrain sample plus every land-cover surface survivor.
+
+    This closes the sampling gap in which environmentally eligible windows
+    outside the original top-100 terrain sample were left climate-pending.
+    Screening uses the same explicit rules as build_environmental_screen.py.
+    """
+    land_by_id = landcover_data.get("candidate_results")
+    if land_by_id is None:
+        land_by_id = {}
+    if not isinstance(land_by_id, dict):
+        raise ValueError("Land-cover candidate_results must be a JSON object")
+
+    selected: dict[str, dict[str, Any]] = {}
+    survivor_counts: dict[str, int] = {}
+
+    for target in ("moon", "mars"):
+        rows = (
+            global_data.get("targets", {})
+            .get(target, {})
+            .get("candidate_windows", [])
+        )
+        if not isinstance(rows, list):
+            raise ValueError(f"Global {target} candidate_windows must be a list")
+
+        # Keep the existing, comparable climate-context sample.
+        for row in rows[:top_per_target]:
+            if isinstance(row, dict) and row.get("id"):
+                selected.setdefault(str(row["id"]), row)
+
+        # Add all surface-screen survivors, including those outside the
+        # original terrain top-100. Missing/invalid land cover is never passed.
+        survivors = 0
+        for rank, row in enumerate(rows, start=1):
+            if not isinstance(row, dict):
+                continue
+            candidate, outcome, _ = screen_landcover(
+                target, row, land_by_id.get(row.get("id")), rank
+            )
+            if outcome == "surface_eligible" and candidate is not None:
+                selected.setdefault(str(row["id"]), row)
+                survivors += 1
+        survivor_counts[target] = survivors
+
+    return [selected[key] for key in sorted(selected)], survivor_counts
+
+
+
 def main()->None:
     if not GLOBAL.exists():raise SystemExit("Global discovery merged dataset not found.")
+    if not LANDCOVER.exists():
+        raise SystemExit("Land-cover enrichment is required before selecting environmental survivors.")
     data=json.loads(GLOBAL.read_text(encoding="utf-8"))
-    unique={}
-    for target in ("moon","mars"):
-        rows=data.get("targets",{}).get(target,{}).get("candidate_windows",[])
-        for row in rows[:TOP_PER_TARGET]:
-            unique[row["id"]]=row
-    candidates=list(unique.values())
+    landcover=json.loads(LANDCOVER.read_text(encoding="utf-8"))
+    candidates, surface_survivors = select_power_candidates(data, landcover)
     results={}
     failures=0
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -157,10 +216,10 @@ def main()->None:
         "schema_version":"1.0.0","project":"ANALOG-X Global Climate Context",
         "generated_at_utc":utcnow(),
         "state":"processed" if processed==len(candidates) and candidates else ("partially_processed" if processed else "unavailable"),
-        "source":{"provider":"NASA Langley Research Center POWER","product":"Global point Climatology API","community":COMMUNITY,"parameters":PARAMS,"documentation":"https://power.larc.nasa.gov/docs/services/api/temporal/climatology/"},
-        "scope":{"unique_candidate_coordinates_attempted":len(candidates),"top_candidates_per_target":TOP_PER_TARGET,"unique_coordinates_processed":processed,"unavailable_or_failed":len(candidates)-processed,"coverage_percent":round(100*processed/max(1,len(candidates)),3),"coverage_note":"Enrichment is limited to the retained top-100-per-target terrain shortlist, deduplicated by candidate window ID; it is not a global climate raster or all-window climate scan."},
+        "source":{"provider":"NASA Langley Research Center POWER","product":"Global point Climatology API","community":COMMUNITY,"parameters":PARAMS,"nominal_source_grid_resolution":{"meteorological":"0.5 degrees latitude x 0.625 degrees longitude","radiation":"1.0 degree latitude x 1.0 degree longitude","screening_parameters":"PRECTOTCORR and RH2M use meteorological source grids"},"documentation":"https://power.larc.nasa.gov/docs/methodology/"},
+        "scope":{"unique_candidate_coordinates_attempted":len(candidates),"top_candidates_per_target":TOP_PER_TARGET,"surface_screen_survivors_selected_by_target":surface_survivors,"unique_coordinates_processed":processed,"unavailable_or_failed":len(candidates)-processed,"coverage_percent":round(100*processed/max(1,len(candidates)),3),"selection_strategy":"Union of the original top-100 terrain candidates per target and every candidate that passes the explicit land-cover surface screen among all 1,200 retained candidates per target; deduplicated by candidate ID.","coverage_note":"NASA POWER point climatology is queried for every observed land-cover surface-screen survivor plus the original top-100 terrain sample. This remains a candidate shortlist sample, not a global climate raster or a scan of all 5,852,396 terrain windows."},
         "candidate_results":results,
-        "interpretation":"Climate context is an independent environmental data family from Copernicus terrain, but NASA POWER gridded climatology is not local station ground truth and does not establish planetary environment equivalence."
+        "interpretation":"Climate context is an independent environmental data family from Copernicus terrain, but NASA POWER gridded climatology is not local station ground truth and does not establish planetary environment equivalence. Its standard meteorological source grid is 0.5 degrees latitude x 0.625 degrees longitude, so multiple 5.55 km candidate windows can share the same underlying climate cell and are not independent local climate measurements."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(payload,indent=2)+"\n",encoding="utf-8")
