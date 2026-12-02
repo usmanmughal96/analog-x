@@ -48,6 +48,7 @@ jobs:
             scripts/enrich_global_power.py \
             scripts/enrich_global_lithology.py \
             scripts/build_environmental_screen.py \
+            scripts/sites.json \
             scripts/refresh_source_registry.py \
             scripts/build_reproducibility_manifest.py \
             scripts/build_quantitative_validation.py \
@@ -72,6 +73,7 @@ jobs:
           manifest_path = Path("data/provenance/reproducibility_manifest.json")
           required = [
               "scripts/build_environmental_screen.py",
+              "scripts/sites.json",
               "scripts/enrich_global_landcover.py",
               "scripts/enrich_global_power.py",
               "scripts/enrich_global_lithology.py",
