@@ -116,6 +116,11 @@ def fetch_one(candidate:dict[str,Any])->dict[str,Any]:
             "request_url":request_url,
             "title":header.get("title"),
             "fetched_at_utc":utcnow(),
+            "nominal_source_grid_resolution":{
+                "meteorological":"0.5 degrees latitude x 0.625 degrees longitude",
+                "radiation":"1.0 degree latitude x 1.0 degree longitude",
+                "screening_parameters":"PRECTOTCORR and RH2M use meteorological source grids"
+            },
             "documentation":"https://power.larc.nasa.gov/docs/services/api/temporal/climatology/"
         },
         **parsed,
@@ -211,10 +216,10 @@ def main()->None:
         "schema_version":"1.0.0","project":"ANALOG-X Global Climate Context",
         "generated_at_utc":utcnow(),
         "state":"processed" if processed==len(candidates) and candidates else ("partially_processed" if processed else "unavailable"),
-        "source":{"provider":"NASA Langley Research Center POWER","product":"Global point Climatology API","community":COMMUNITY,"parameters":PARAMS,"documentation":"https://power.larc.nasa.gov/docs/services/api/temporal/climatology/"},
+        "source":{"provider":"NASA Langley Research Center POWER","product":"Global point Climatology API","community":COMMUNITY,"parameters":PARAMS,"nominal_source_grid_resolution":{"meteorological":"0.5 degrees latitude x 0.625 degrees longitude","radiation":"1.0 degree latitude x 1.0 degree longitude","screening_parameters":"PRECTOTCORR and RH2M use meteorological source grids"},"documentation":"https://power.larc.nasa.gov/docs/methodology/"},
         "scope":{"unique_candidate_coordinates_attempted":len(candidates),"top_candidates_per_target":TOP_PER_TARGET,"surface_screen_survivors_selected_by_target":surface_survivors,"unique_coordinates_processed":processed,"unavailable_or_failed":len(candidates)-processed,"coverage_percent":round(100*processed/max(1,len(candidates)),3),"selection_strategy":"Union of the original top-100 terrain candidates per target and every candidate that passes the explicit land-cover surface screen among all 1,200 retained candidates per target; deduplicated by candidate ID.","coverage_note":"NASA POWER point climatology is queried for every observed land-cover surface-screen survivor plus the original top-100 terrain sample. This remains a candidate shortlist sample, not a global climate raster or a scan of all 5,852,396 terrain windows."},
         "candidate_results":results,
-        "interpretation":"Climate context is an independent environmental data family from Copernicus terrain, but NASA POWER gridded climatology is not local station ground truth and does not establish planetary environment equivalence."
+        "interpretation":"Climate context is an independent environmental data family from Copernicus terrain, but NASA POWER gridded climatology is not local station ground truth and does not establish planetary environment equivalence. Its standard meteorological source grid is 0.5 degrees latitude x 0.625 degrees longitude, so multiple 5.55 km candidate windows can share the same underlying climate cell and are not independent local climate measurements."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(payload,indent=2)+"\n",encoding="utf-8")
