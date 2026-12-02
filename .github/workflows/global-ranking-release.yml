@@ -205,16 +205,15 @@ jobs:
         run: |
           mkdir -p data/validation/sciencebase_priority_data
           cp -R /tmp/sciencebase_priority_data/. data/validation/sciencebase_priority_data/
-          cp /tmp/sciencebase_priority_data_inventory.json \
-            data/validation/sciencebase_priority_data_inventory.json
-            data/validation/paad_aeolian_reference_sites.geojson \
-            data/validation/paad_aeolian_reference_analysis.json
+          cp /tmp/sciencebase_priority_data_inventory.json data/validation/sciencebase_priority_data_inventory.json
           cp /tmp/paad_aeolian_reference_sites.geojson data/validation/paad_aeolian_reference_sites.geojson
           cp /tmp/paad_aeolian_reference_analysis.json data/validation/paad_aeolian_reference_analysis.json
           bash scripts/commit_generated_data.sh \
             "Publish CC0 USGS aeolian reference CSVs and source audit" \
             data/validation/sciencebase_priority_data/ \
-            data/validation/sciencebase_priority_data_inventory.json
+            data/validation/sciencebase_priority_data_inventory.json \
+            data/validation/paad_aeolian_reference_sites.geojson \
+            data/validation/paad_aeolian_reference_analysis.json
 
       - name: Restore verified Site04 LOLA 5 m source cache
         uses: actions/cache@v4
