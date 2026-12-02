@@ -145,8 +145,6 @@ jobs:
           cp -R /tmp/sciencebase_priority_data/. data/validation/sciencebase_priority_data/
           cp /tmp/sciencebase_priority_data_inventory.json \
             data/validation/sciencebase_priority_data_inventory.json
-            data/validation/paad_aeolian_reference_sites.geojson \
-            data/validation/paad_aeolian_reference_analysis.json
           cp /tmp/paad_aeolian_reference_sites.geojson data/validation/paad_aeolian_reference_sites.geojson
           cp /tmp/paad_aeolian_reference_analysis.json data/validation/paad_aeolian_reference_analysis.json
           bash scripts/commit_generated_data.sh \
