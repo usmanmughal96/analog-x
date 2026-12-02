@@ -169,6 +169,17 @@ def build_report(input_dir: Path) -> dict[str, Any]:
     plot_ids = {r["PlotID"].strip() for r in tables["plots"] if r.get("PlotID", "").strip()}
     threshold = tables["threshold"]
     sites = Counter((r.get("Site") or "UNSPECIFIED").strip() for r in threshold)
+    site_summaries = {}
+    for site in sorted(sites):
+        group = [row for row in threshold if (row.get("Site") or "UNSPECIFIED").strip() == site]
+        site_summaries[site] = {
+            "record_count": len(group),
+            "raw_column_summaries": {
+                column: numeric_summary(group, column)
+                for column in ("PI-SWERL_u*t", "Volumetric_Water", "Gravimetric_Water", "D50_Grain_Size", "Sand_Fraction", "Fine_Silt_Clay_Fraction")
+                if column in group[0]
+            },
+        }
     return {
         "schema_version": "1.0.0",
         "project": "ANALOG-X",
@@ -193,6 +204,7 @@ def build_report(input_dir: Path) -> dict[str, Any]:
             "lees_ferry_process": {
                 "threshold_observation_records": len(threshold),
                 "site_counts": dict(sorted(sites.items())),
+                "site_level_process_summaries": site_summaries,
                 "threshold_coordinate_records": sum(valid_wgs84(r.get("Latitude_NAD83"), r.get("Longitude _NAD83")) for r in threshold),
                 "threshold_pi_swerl": numeric_summary(threshold, "PI-SWERL_u*t"),
                 "threshold_volumetric_water": numeric_summary(threshold, "Volumetric_Water"),
