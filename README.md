@@ -28,24 +28,36 @@ Built for the **NASA Space Apps Challenge 2026** · Participant project · **Tea
 
 ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
 
-### First quantitative finding: climate testing is now complete for the observed surface survivors
+### Headline finding: the environmental screen rejects most assessed terrain-only leads
 
-The completed Copernicus GLO-90 scan evaluated **5,852,396 terrain windows** and retained 1,200 candidates per target. The 2023 land-cover screen was applied to all 2,400 retained candidates. The refreshed build processed **2,379 / 2,400 windows (99.125%)**. NASA POWER is now queried for the union of the original top-100 terrain candidates per target and **every observed land-cover surface-screen survivor**. All 62 surface survivors received a climate query; none remains climate-pending.
+The completed Copernicus GLO-90 inventory processed **26,475 / 26,475 land tiles** and evaluated **5,852,396 terrain windows**, retaining 1,200 candidates per target. The latest committed environmental-screen build (generated 2 December 2026) processed **2,391 / 2,400 retained candidate windows (99.625%)** with the 2023 Impact Observatory / Esri land-cover layer. The remaining nine have no usable land-cover record; cloud-obscured and low-validity observations are tracked separately as unresolved, not treated as failures.
 
-| Target | Land cover processed | Surface assessed | Surface-screen leads | NASA POWER proxy passes | Proxy exclusions | Surface unresolved |
-|---|---:|---:|---:|---:|---:|---:|
-| Moon | **1,187 / 1,200 (98.9%)** | 1,132 | **26** | **22** | 4 | 68 |
-| Mars | **1,192 / 1,200 (99.3%)** | 1,191 | **36** | **35** | 1 | 9 |
+| Target | Land cover processed | Surface assessed | Surface-screen leads | Surface exclusions | Surface unresolved | NASA POWER proxy passes | Proxy exclusions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Moon | **1,195 / 1,200 (99.6%)** | 1,140 | **26** | 1,114 | 60 | **22** | 4 |
+| Mars | **1,196 / 1,200 (99.7%)** | 1,195 | **36** | 1,159 | 5 | **35** | 1 |
 
-The Moon screen excludes 1,106 observed windows; 68 remain unresolved (54 cloud-obscured, 13 without usable land-cover records, and one below the valid-pixel threshold). The Mars screen excludes 1,155 observed windows; nine remain unresolved (one cloud-obscured and eight without usable land-cover records). Unresolved records are not counted as environmental failures or passes.
+**The central result:** within the surface-assessed shortlist, **1,114 / 1,140 Moon windows (97.7%)** and **1,159 / 1,195 Mars windows (97.0%)** fail the current exposed-surface screen. These are heuristic screening exclusions, not proof that the windows are false analogs or that the model has 97–98% error. The screen assesses bare ground, rangeland, snow/ice, cloud and other land-cover fractions. It does not test geology, mineralogy, subsurface ice, dust flux, trafficability or field truth.
 
-**What survived:** 26 Moon-target windows and 36 Mars-target windows pass the land-cover surface screen. Of these, 22 Moon and 35 Mars candidates also pass the precipitation/humidity proxy; four Moon and one Mars candidates do not. These are **screening outcomes**, not confirmed environmental analogs or site measurements. The unchanged core-terrain index orders survivors; no new calibrated composite score or probability is claimed.
+Across the two targets, 62 candidates pass the land-cover screen. All **62 / 62** received NASA POWER climatology context: **57 pass** the precipitation/humidity proxy and **5 fail** it; none remains climate-pending and no POWER request failed. The unresolved surface rows comprise **55 cloud-obscured**, **9 without usable land-cover records**, and **1 below the valid-pixel threshold** (65 total). Missing or cloud-obscured rows are not counted as environmental failures.
 
-**What the terrain profile reveals:** among the 22 Moon climate-proxy passes, the median of candidate median-slope values is **13.52°**, the median candidate P90 slope is **22.87°**, and the median candidate P90 local relief is **947 m**. Across the 35 Mars passes, the corresponding medians are **1.36°**, **2.27°** and **94.5 m**. These are regional GLO-90 descriptors at about **925 m analysis support**. The contrast is a useful operational warning: environmental screening does not imply traversability, and the Moon-side lead set remains regionally rugged. These summaries do not assess rover-scale hazards or route safety.
+**Terrain profile of the climate-proxy survivors:** among the 22 Moon candidates, the median candidate median slope is **13.52°**, median P90 slope **22.87°**, and median P90 local relief **947 m**. Among the 35 Mars candidates, the corresponding medians are **1.36°**, **2.27°** and **94.5 m**. These are regional GLO-90 descriptors at about **925 m analysis support**; they do not assess rover-scale hazards, route safety or mission suitability.
 
-**Pakistan proximity finding (candidate centres, not field observations):** the 35 Mars proxy-pass windows include three centres within **153.4 km** of the curated Koh-i-Sultan reference point (29.1°N, 62.8°E). The nearest is **19.9 km** away (29.12662°N, 62.59779°E; climate-screen rank 29, original terrain rank 1,011); the next two are 55.1 km and 153.4 km away. The nearest Mars proxy-pass centre is 60.5 km from the Chagai small-playas reference point and 102.3 km from the Hamun-i-Mashkel reference point. For the Moon target, the two nearest proxy-pass centres to Hispar Glacier are about **238.3 km** and **270.4 km** away. These distances identify useful regional follow-up areas—not site-level matches, footprint intersections, field verification or rover-safe terrain. The machine-readable report will include nearest candidate IDs, coordinates, ranks, distances and counts within 25/50/100/250/500 km radii for all ten curated site reference points.
+**Pakistan proximity finding (candidate centres, not field observations):** the 35 Mars proxy-pass windows include three centres within **153.4 km** of the curated Koh-i-Sultan reference point (nearest **19.9 km**, climate-screen rank 29 and original terrain rank 1,011). The nearest Mars proxy-pass centres are **60.5 km** from the Chagai small-playas reference and **102.3 km** from Hamun-i-Mashkel. The two nearest Moon proxy-pass centres to Hispar Glacier are about **238.3 km** and **270.4 km** away. These are regional follow-up leads, not site intersections or field matches.
 
-NASA POWER processed **256 candidate-point requests** with no request failures: the original top-100 terrain candidates per target plus all observed surface-screen survivors, deduplicated by candidate ID. Standard meteorological fields use a 0.5° latitude × 0.625° longitude source grid, so multiple 5.55 km windows can share a climate cell; the returned point records are not independent window-scale measurements. Land-cover enrichment is still partial at 99.125%, and 77 windows remain unresolved overall. This is **filter-before-ranking within the retained 1,200-candidate shortlists**, not an environmental scan of all 5.85 million windows. GLO-90 support is about 925 m and cannot establish rover-scale hazards, routes or mission safety. Thresholds are heuristic, uncalibrated and not field-validated.
+NASA POWER processed **256 / 256 candidate-point requests**: the original top-100 terrain candidates per target plus all observed surface-screen survivors, deduplicated by candidate ID. Meteorological parameters use a **0.5° × 0.625°** source grid, so multiple 5.55 km candidate windows can share a climate cell. These requests are contextual enrichment, not 256 independent window-scale observations. The environmental screen filters only the retained 1,200-candidate shortlists; it is **not** a surface/climate scan of all 5.85 million terrain windows.
+
+### External aeolian reference check: USGS PAAD
+
+The committed USGS Planetary Aeolian Analog Database (PAAD) core-attributes CSV contains **45 dune-field reference sites across 12 countries**, with 45 valid representative centre coordinates and a recorded SHA-256. A reproducible centre-to-centre proximity audit compares those points against the stored Mars shortlist and its environmental subsets:
+
+| Mars candidate set | Median nearest PAAD-centre distance | Nearest PAAD centre | PAAD centres within 5.55 km |
+|---|---:|---:|---:|
+| 1,200 terrain shortlist | **179.53 km** | **19.38 km** | 0 |
+| 36 surface-screen survivors | **4,309.71 km** | **112.09 km** | 0 |
+| 35 climate-proxy passes | **9,529.39 km** | **112.09 km** | 0 |
+
+This is a **reference-proximity diagnostic**, not a validation score. PAAD is specific to aeolian processes; a dune field is not automatically a positive label for a Nili Patera terrain screen. PAAD centre points are not field polygons, and a nearest-centre distance does not establish window intersection or process equivalence. No labels, AUC, precision or recall are inferred. See the [full PAAD proximity audit](docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md) and [machine-readable results](data/validation/paad_candidate_proximity_audit.json).
 
 ### Ranking sensitivity: a valid order is not a stable analog verdict
 
