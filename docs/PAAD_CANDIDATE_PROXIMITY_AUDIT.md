@@ -6,7 +6,7 @@
 
 ## What was checked
 
-The committed USGS PAAD core-attributes CSV contains **45 named dune-field reference records across 12 countries**. All 45 representative centre-coordinate pairs are finite and within WGS84 latitude/longitude bounds. The report preserves the source item's stable ID and the SHA-256 recorded by the existing ScienceBase ingestion audit.
+The committed USGS PAAD core-attributes CSV contains **45 named dune-field reference records across 12 countries**. All 45 representative centre-coordinate pairs are finite and within WGS84 latitude/longitude bounds. The ingestion inventory records **one CSV row with a field-count mismatch**; the proximity audit retains all 45 rows, records the anomaly, and verifies the on-disk file against the inventory SHA-256 and byte count before calculating distances. The report preserves the source item's stable ID and the source schema-audit summary.
 
 For each site, the audit finds the nearest candidate-window centre in three separate Mars candidate sets: the retained **1,200-window Nili Patera terrain shortlist**, the **36** retained candidates that pass the heuristic surface screen, and the **35** that also pass the NASA POWER precipitation/humidity proxy. It does not treat the three sets as interchangeable.
 
