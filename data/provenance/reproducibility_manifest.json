@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-03T20:34:25+00:00",
-  "repository_commit_before_manifest_commit": "3015eec28a468a9a7cc0881022e481af1f30a1c7",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-04T14:30:11+00:00",
+  "repository_commit_before_manifest_commit": "eade41873bcde4517e9f14bff859f2c3edd8f7f3",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 407,
-  "source_registry_sha256": "fc7039f2a36b0f0e973e23223f515aa3f4ba0668c5a9a536eeb672d4cec2907d",
+  "file_count": 412,
+  "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -777,25 +777,29 @@
     },
     {
       "id": "usgs_paad_planetary_aeolian_analog_database",
-      "state": "metadata_only",
+      "state": "reference_only",
       "provider": "U.S. Geological Survey Astrogeology Science Center",
       "name": "PAAD: The Planetary Aeolian Analog Database",
       "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
       "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
       "artifacts": [
-        "data/validation/paad_reference_inventory.json"
+        "data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+        "data/validation/sciencebase_priority_data_inventory.json",
+        "data/validation/paad_reference_inventory.json",
+        "data/validation/paad_candidate_proximity_audit.json",
+        "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md"
       ],
       "limitations": [
-        "The released core-attributes CSV was retrieved and schema-audited in CI; the 45 rows have valid representative WGS84 centre coordinates.",
-        "The source coordinates are representative site centres, not complete field-study polygons or experiment footprints.",
-        "PAAD is an aeolian/dune-field reference inventory, not a general Moon/Mars analog classifier.",
-        "No candidate-window intersections, benchmark labels, physical observations, AUC or independent validation are inferred from PAAD proximity.",
-        "The full CSV, point GeoJSON and derived proximity report are retained as a CI artifact; their guarded main-branch publication is pending."
+        "This is a task-specific aeolian/dune-field reference inventory, not a general Moon/Mars analog classifier.",
+        "Coordinates are representative site centres, not complete field-study polygons, traverse boundaries or instrument footprints.",
+        "Nearest-centre proximity to the stored Nili Patera Mars shortlist and its surface/climate subsets is a diagnostic only; it is not a spatial-intersection test, benchmark label or accuracy result.",
+        "No candidate-window labels, AUC, precision, recall, physical observations or independent validation are inferred from PAAD.",
+        "Use task-specific aeolian criteria and obtain independent specialist adjudication before any PAAD record is admitted as a labelled benchmark case."
       ]
     },
     {
       "id": "usgs_priority_aeolian_process_reference_bundle",
-      "state": "metadata_only",
+      "state": "reference_only",
       "provider": "U.S. Geological Survey / ScienceBase",
       "name": "USGS CC0 aeolian process reference bundle (five selected ScienceBase releases)",
       "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
@@ -807,14 +811,18 @@
         "10.5066/P96578BP"
       ],
       "artifacts": [
-        "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md",
-        "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md"
+        "data/validation/sciencebase_priority_data/",
+        "data/validation/sciencebase_priority_data_inventory.json",
+        "data/validation/paad_aeolian_reference_analysis.json",
+        "data/validation/usgs_aeolian_process_reference_analysis.json",
+        "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
+        "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md"
       ],
       "limitations": [
-        "The 18 CSVs were downloaded and analyzed in a successful PR CI artifact; the main-branch generated-data publication workflow has not yet completed.",
-        "The source releases represent different campaigns, locations, sampling designs and supports; they are not pooled into a single physical model.",
+        "The 18 CSVs represent different field campaigns, locations, sampling designs and spatial/temporal supports; they are not pooled into one normalized physical model.",
         "Source-column units are not inferred or converted unless verified in source documentation.",
-        "No ANALOG-X candidate-site observations, benchmark labels, candidate intersections, AUC or rover-suitability claims are created."
+        "PAAD site centres and approximate extents are not complete field-study polygons or experiment footprints.",
+        "No ANALOG-X candidate-site observations, benchmark labels, candidate intersections, AUC, precision/recall or rover-suitability claims are created."
       ]
     },
     {
@@ -920,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 41254,
-      "sha256": "a77286d3d5cf62f8229c897cb7a560e2d519bdc82dcaa1ef9042036d5bf7491f",
+      "size_bytes": 42178,
+      "sha256": "72693850981f4001925b0c546d3613ba5ded3670e5cb850cd983de89f3211727",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -932,8 +940,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 48668,
-      "sha256": "f027a04da7e04f9a8b965f772f446ce84953948d2d648b4feb2ec572567642a8",
+      "size_bytes": 48972,
+      "sha256": "6c8faf39bcea09f1f37023599f8941c072e1cea01d25458405d0862af23630e3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1178,14 +1186,14 @@
     },
     {
       "path": "data/nasa/epic_latest.json",
-      "size_bytes": 1004,
-      "sha256": "8973ae816011d2bf2c27efd911a1c4e6f5e730509647aefd18fd6974cc24ce3e",
+      "size_bytes": 1003,
+      "sha256": "e60f3f964761c11f0e9d2ebca67eb56e45d9d5898096f6957834f0759eb1a812",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3402153,
-      "sha256": "077439133145bb3d656cb32f21a961be71c6ed29cd3633a4e97d463c5dfaefdd",
+      "size_bytes": 3458511,
+      "sha256": "c6c2ecc0318bff6b92f2a1267eaaed5cf7e55acc752c726cccc3abe62c6dd40f",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1407,7 +1415,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 882569,
-      "sha256": "b0de790e13f1b973a6ca9d394d1469da7602a759fe710bfa416d7794f27c6d72",
+      "sha256": "bef9c80bf25a537a5f9a571767fe921d9322a3ca9c272539a3388991fde1e0f1",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1431,7 +1439,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "072d4cfd3ccb83577c0f5b9fca227e57e1286f73a86e90833e299fb2f3d58c30",
+      "sha256": "b1bd22daec8e7a904c05f7b91057e6c7d0e13d4e249d20f983a77b9c1a06010a",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1532,8 +1540,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 73721,
-      "sha256": "fc7039f2a36b0f0e973e23223f515aa3f4ba0668c5a9a536eeb672d4cec2907d",
+      "size_bytes": 74571,
+      "sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1796,8 +1804,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 85828,
-      "sha256": "81fd5e3cd6a6a1935789019f4fbb7f33df595063dbac422ef9eed6cbbd65be0c",
+      "size_bytes": 12288,
+      "sha256": "c0e11f0df3b35ba6d76a340b4e3b38400f06ec592411b94999e16cbe37354af2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1899,7 +1907,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "be9f8edc9617ac334b66d3d74d74208dfb4c90f27cc14f575a15671af04ce7ce",
+      "sha256": "6a78d7fef3e8b03adf23d1a8249dc618c6a5da296ff4d9a33c022328110275ef",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1933,9 +1941,15 @@
       "evidence_class_hint": "metadata_only"
     },
     {
+      "path": "data/validation/paad_candidate_proximity_audit.json",
+      "size_bytes": 63585,
+      "sha256": "1261144dbc05b9532d0c7a0282bc9317640a2853f52a96630535f441129f7952",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/paad_reference_inventory.json",
-      "size_bytes": 3107,
-      "sha256": "e3e3548a06e384c15e2d225a77cd24fcee5768d741bddb134ca47266d53460c4",
+      "size_bytes": 3616,
+      "sha256": "982c7c2555c49e65aa70fb9fd3f52034be1ee50c4c4e1d9543415b979e824c66",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2140,6 +2154,12 @@
       "path": "scripts/audit_nili_patera_hirise_dtms.py",
       "size_bytes": 11590,
       "sha256": "a078e7184d4f60cf800d67a98889b8662f45c3bc1d5e062261b5bd20c659d38f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/audit_paad_candidate_proximity.py",
+      "size_bytes": 11233,
+      "sha256": "ad558d834e248b541012ee1a0a7f01af6b2026a3064f76714b7f6984d6a4c1c1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2468,8 +2488,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 55366,
-      "sha256": "7038aca49a098b436fdd15a033ff77b39124c953a9657e3322b48fff2d209182",
+      "size_bytes": 56351,
+      "sha256": "55eaee5df88c7858deac3e18e472bfaea88635f9efe15270fb36cca4485f89d6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2594,14 +2614,14 @@
     },
     {
       "path": "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md",
-      "size_bytes": 14440,
-      "sha256": "89b2e16fb6695aa30ea8ee18cff228f1c0004e423601cc8b185327d76add824d",
+      "size_bytes": 14903,
+      "sha256": "4549094ac69d7574fb3b4ea30d66f2acf2e22028ca157c64210103570f56e7d3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md",
-      "size_bytes": 23660,
-      "sha256": "463cd78e7c9af02144a153af21e3b1f788b6d3b3930af340b4c019676a6f8f6a",
+      "size_bytes": 24268,
+      "sha256": "4a83cd56037bac6ab04dba086bf7c88a330952e36b58be32fc7f4495a11c8fbe",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2620,6 +2640,12 @@
       "path": "docs/INDEPENDENT_REVIEWER_GUIDE.md",
       "size_bytes": 7159,
       "sha256": "26d397bf1f52b2d6e9a9caa2630935607567ce07b70c173f0ca49e5e0f260f7b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/INDEPENDENT_REVIEWER_INVITATION.md",
+      "size_bytes": 3785,
+      "sha256": "a53505a170286495d2c6fe07018eb28e3c3937c4c7f51d27c0e00210a0ab5361",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2668,6 +2694,12 @@
       "path": "docs/OPERATIONAL_READINESS_AND_VALIDATION.md",
       "size_bytes": 23726,
       "sha256": "0bf4ce304e578fc01b2c8e8a7485eae71c85015001c33fcb43c5d66f22b0c7e7",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md",
+      "size_bytes": 3605,
+      "sha256": "d2b8ffc512c109b35d90b13e90a14b9431e84d085c0e636f57ecaeca65d334f9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2732,8 +2764,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 41318,
-      "sha256": "d954a68916ca41d566f8e4fce633b74b01de1a6d48e2aaf8f6903cd0e5208c66",
+      "size_bytes": 41613,
+      "sha256": "d67a6c59cee6728bb69b047fc58b1133cfe909d09ace5235875e97ca5e42ccd2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2918,8 +2950,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 32658,
-      "sha256": "6db8d7d22cfbf44e3c6b6e5f4db143af35c165c871627eed46846b46f9dd3032",
+      "size_bytes": 36724,
+      "sha256": "3cc5b477a33c7cfb8e3074301c2294a80602b19ec65e2c5a348dab1aae58cbaf",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3142,6 +3174,12 @@
       "path": "tests/test_paad_aeolian_reference.py",
       "size_bytes": 6515,
       "sha256": "a49440559ae8323cb25023608f0a690c636fe4ae7aad3a24822c4554ad925397",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_paad_candidate_proximity_audit.py",
+      "size_bytes": 5499,
+      "sha256": "dda1fb7aa3a706f482233b8ed609439635e7ea991f479fc093ea73b36e00cd9b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
