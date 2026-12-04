@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import tempfile
@@ -74,7 +75,7 @@ class PaadCandidateProximityAuditTests(unittest.TestCase):
                     "item_id": "fixture-item",
                     "files": [{
                         "filename": "paad.csv",
-                        "download": {"sha256": "a" * 64, "bytes_read": csv_path.stat().st_size},
+                        "download": {"sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest(), "bytes_read": csv_path.stat().st_size},
                     }],
                 }]
             }
