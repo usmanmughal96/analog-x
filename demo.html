@@ -235,33 +235,33 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
   <div class="dataCard"><div class="dataTitle">Planetary references</div><div class="dataMetric">729 Moon · 21 Mars</div><p>Shackleton Rim LOLA and Nili Patera MOLA regional windows. MOLA observed-cell coverage is 50.53% (567/1,122 cells), with 87 complete 3×3 neighbourhoods.</p></div>
   <div class="dataCard"><div class="dataTitle">Lunar terrain + environment</div><div class="dataMetric">5 m LOLA · 100 m WAC</div><p>Site04 has 10.24M terrain pixels (100% interpolated; 9.154% direct-return support). Historical WAC mean illumination is 24.86%; Diviner median annual average at 2 cm is 103.786 K. These are historical products, not mission-date forecasts.</p></div>
   <div class="dataCard"><div class="dataTitle">Global GLO-90 discovery</div><div class="dataMetric">26,475 / 26,475 tiles</div><p>24/24 shards complete; zero reported tile failures; 5,852,396 terrain windows evaluated. Separate Moon and Mars shortlists retain 1,200 candidates each. The two terrain metric families disagree (Spearman ρ = 0.0291 Moon; −0.0146 Mars; shared top-25 only 1/25 each). Ranking-file integrity passes; independent accuracy is not established.</p></div>
-  <div class="dataCard"><div class="dataTitle">Independent validation</div><div class="dataMetric">96 + 41 cases · 0 decisions</div><p>The terrain packet contains 48 Moon and 48 Mars cases; a separate ATFA packet has 41 site–experiment cases. Neither has external decisions yet. ANALOG-X has 0 project-specific site observations in its ledger. Separately, SUPARCO/APSCO document 5 field-activity types; raw site records are not available for auditable import.</p></div>
+  <div class="dataCard"><div class="dataTitle">Independent validation</div><div class="dataMetric">96 + 41 cases · 0 decisions</div><p>The terrain packet contains 48 Moon and 48 Mars cases; a separate ATFA packet has 41 site–experiment cases. Neither has external decisions yet. USGS PAAD adds 45 aeolian reference centres across 12 countries; a new proximity audit is published, but no labels or AUC are inferred. ANALOG-X has 0 project-owned site observations. SUPARCO/APSCO document five field-activity types, but raw site-level records are not available for auditable import.</p></div>
  </div>
  <div class="environmentScreen">
-  <div class="screenHeading"><span>ALL 1,200 RETAINED WINDOWS PER TARGET</span><b>SURFACE SCREEN · CLIMATE PROXY · RANK SURVIVORS</b></div>
+  <div class="screenHeading"><span>ALL 1,200 RETAINED WINDOWS PER TARGET</span><b>97.7% MOON · 97.0% MARS ASSESSED WINDOWS FAIL THE SURFACE SCREEN</b></div>
   <div class="screenPanels">
    <div class="screenPanel">
     <div class="screenTarget">MOON · LAND-COVER SURFACE SCREEN</div>
     <div class="screenMetric"><strong>26</strong><span>surface-screen leads</span></div>
-    <div class="screenBar" role="img" aria-label="Moon: 26 surface-screen leads, 1106 excluded, 68 unresolved out of 1200">
-     <span class="eligible" style="width:2.1667%"></span><span class="excluded" style="width:92.1667%"></span><span class="unresolved" style="width:5.6667%"></span>
+    <div class="screenBar" role="img" aria-label="Moon: 26 surface-screen leads, 1114 excluded, 60 unresolved out of 1200">
+     <span class="eligible" style="width:2.1667%"></span><span class="excluded" style="width:92.8333%"></span><span class="unresolved" style="width:5%"></span>
     </div>
-    <div class="screenLegend"><span><i class="legendEligible"></i>26 surface pass</span><span><i class="legendExcluded"></i>1,106 excluded</span><span><i class="legendUnresolved"></i>68 unresolved</span></div>
-    <p>1,187 / 1,200 land-cover records · 22 POWER proxy passes · 4 excluded · 0 climate pending</p>
+    <div class="screenLegend"><span><i class="legendEligible"></i>26 surface pass</span><span><i class="legendExcluded"></i>1,114 excluded</span><span><i class="legendUnresolved"></i>60 unresolved</span></div>
+    <p>1,195 / 1,200 land-cover records · 22 POWER proxy passes · 4 excluded · 0 climate pending</p>
     <p>Climate-pass regional profile (n=22, ~925 m support): median slope 13.52° · median P90 slope 22.87° · median P90 local relief 947 m.</p>
    </div>
    <div class="screenPanel">
     <div class="screenTarget">MARS · DRY, BARE-SURFACE SCREEN</div>
     <div class="screenMetric"><strong>36</strong><span>surface-screen leads</span></div>
-    <div class="screenBar" role="img" aria-label="Mars: 36 surface-screen leads, 1155 excluded, 9 unresolved out of 1200">
-     <span class="eligible" style="width:3%"></span><span class="excluded" style="width:96.25%"></span><span class="unresolved" style="width:0.75%"></span>
+    <div class="screenBar" role="img" aria-label="Mars: 36 surface-screen leads, 1159 excluded, 5 unresolved out of 1200">
+     <span class="eligible" style="width:3%"></span><span class="excluded" style="width:96.5833%"></span><span class="unresolved" style="width:0.4167%"></span>
     </div>
-    <div class="screenLegend"><span><i class="legendEligible"></i>36 surface pass</span><span><i class="legendExcluded"></i>1,155 excluded</span><span><i class="legendUnresolved"></i>9 unresolved</span></div>
-    <p>1,192 / 1,200 land-cover records · 35 POWER proxy passes · 1 excluded · 0 climate pending</p>
+    <div class="screenLegend"><span><i class="legendEligible"></i>36 surface pass</span><span><i class="legendExcluded"></i>1,159 excluded</span><span><i class="legendUnresolved"></i>5 unresolved</span></div>
+    <p>1,196 / 1,200 land-cover records · 35 POWER proxy passes · 1 excluded · 0 climate pending</p>
     <p>Climate-pass regional profile (n=35, ~925 m support): median slope 1.36° · median P90 slope 2.27° · median P90 local relief 94.5 m.</p>
    </div>
   </div>
-  <div class="screenCaveat"><b>Evidence boundary:</b> 2,379 / 2,400 land-cover records are processed (99.125%); 77 remain unresolved due to missing, low-validity or cloud-obscured data. All 62 observed surface-screen survivors received NASA POWER queries: 57 pass and 5 fail the precipitation/humidity proxy, with no request failures or climate-pending survivors. The standard meteorological source grid is 0.5° × 0.625°, so nearby 5.55 km windows can share one climate cell. These are heuristic screening leads—not validated planetary analogs. The profile contrast is regional (~925 m GLO-90 support), not rover-scale mobility, route or safety evidence.</div>
+  <div class="screenCaveat"><b>Evidence boundary:</b> 2,391 / 2,400 land-cover records are processed (99.625%); 65 surface rows remain unresolved (55 cloud-obscured, 9 with no usable record, 1 below the valid-pixel threshold). Of the assessed windows, 1,114 / 1,140 Moon (97.7%) and 1,159 / 1,195 Mars (97.0%) fail the heuristic exposed-surface screen. All 62 surface survivors received NASA POWER context: 57 pass and 5 fail the precipitation/humidity proxy. The 0.5° × 0.625° meteorological grid means nearby 5.55 km windows can share one climate cell. These are shortlist screening outcomes, not validated analogs. GLO-90 support is ~925 m, not rover-scale mobility, route or safety evidence.</div>
  </div>
  <div class="foot"><span>Sources include NASA POWER, NASA PDS, MOLA, LOLA, Diviner, Copernicus DEM / Sentinel-2, GLiM and NASA Earthdata CMR.</span><span>03 / 07</span></div>
 </section>
@@ -378,7 +378,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
   <div class="storyPanel breakthrough"><div class="storyLabel">WHY THIS IS DIFFERENT</div><h3>From “Mars-like place” to “testable mission rehearsal.”</h3><p>ANALOG-X does not hide uncertainty behind one score. It connects a named task to evidence, failure boundaries and the next measurement a researcher should collect.</p></div>
   <div class="storyPanel problem"><div class="storyLabel">SCIENTIFIC BOUNDARIES · DONE / OPEN / NEXT</div><h3>The strongest result is a better-scoped question—not a safety claim.</h3><ul class="gateBullets">
    <li><b>Done:</b> global terrain inventory, bounded environmental pilot, lunar PSR geometry and Diviner data-accounting QA.</li>
-   <li><b>Open:</b> 96 terrain cases and 41 ATFA cases have zero external decisions; the project field ledger has zero physical observations. AUC remains withheld.</li>
+   <li><b>Open:</b> 96 terrain cases and 41 ATFA cases have zero external decisions; the project field ledger has zero physical observations. PAAD proximity is not a labelled benchmark; AUC remains withheld.</li>
    <li><b>AUC gate:</b> Withheld until the spatial holdout has at least five groups and at least two groups supporting each class.</li>
    <li><b>Scale:</b> ~925 m global terrain cannot establish rover-scale hazards; lunar model uncertainty and Mars CTX–MOLA vertical offsets still need specialist review.</li>
    <li><b>Next:</b> independent reviewers, calibrated field measurements and declared mission-date illumination tests.</li>
