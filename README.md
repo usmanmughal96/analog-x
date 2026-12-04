@@ -87,6 +87,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [SUPARCO public evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) | Five public climate portals, dated satellite-monitoring summaries and field-activity documentation—with limits preserved |
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
+| [Independent reviewer invitation](docs/INDEPENDENT_REVIEWER_INVITATION.md) | Reviewer qualifications, blinded-review protocol, permitted decisions and reporting safeguards |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
 | [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
 | [ATFA reviewer guide](docs/ATFA_EXTERNAL_REVIEW_GUIDE.md) | Review scope, independence rules, decision categories and return instructions |
@@ -169,7 +170,7 @@ See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGI
 | Rank-family sensitivity | **11 blends / target** | Median top-25 overlap: Moon 7, Mars 4; diagnostic only; not independent validation |
 | Core-feature weight robustness | **10 scenarios / target · 1,200 candidates each** | Top-25 overlap min/median/max: Moon 1/20/25, Mars 3/17.5/25; 1 Moon candidate and 0 Mars candidates remain in every scenario; same GLO-90 source, diagnostic only |
 | Planetary archive discovery | **4 HiRISE DTM · 12 MOLA · 20 LOLA records** | Catalogue discovery remains metadata-only; the selected 1.01 m/pixel HiRISE DTM has a separate processed full-raster report with co-located MOLA 64 ppd context. The separate Diviner PRP thermal summary is processed |
-| 2023 land-cover context | **2,379 / 2,400 windows (99.125%)** | Partial shortlist enrichment; 77 unresolved; not geology or field truth |
+| 2023 land-cover context | **2,391 / 2,400 windows (99.625%)** | 62 observed surface leads; all received NASA POWER context; 57 proxy passes, 5 exclusions; 65 surface unresolved; not geology or field truth |
 | NASA POWER global context | **256 / 256 candidate-point requests** | Top-100-per-target plus all observed surface survivors; native meteorological grid is coarse; not field measurements |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 labels** | 48 Moon and 48 Mars cases await external review |
