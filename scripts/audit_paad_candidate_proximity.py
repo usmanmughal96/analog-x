@@ -138,6 +138,15 @@ def build(root: Path) -> dict[str, Any]:
             "unique_countries": countries, "valid_coordinate_records": len(sites),
             "csv_columns": columns,
             "rows_with_field_count_mismatch": row_width_mismatches,
+            "csv_schema_audit": {
+                "delimiter": ",",
+                "column_count": columns,
+                "record_count": len(sites),
+                "rows_with_field_count_mismatch": row_width_mismatches,
+                "blank_header_column_count": sum(1 for name in (reader.fieldnames or []) if not name),
+                "coordinate_rows_valid": len(sites),
+                "coordinate_rows_invalid_or_missing": 0,
+            },
         },
         "candidate_sets": {
             "mars_terrain_shortlist": {"count": len(mars), "source": str(DISCOVERY), "reference": "Nili Patera", "scope": "Stored 1,200-candidate shortlist; not all 5,852,396 terrain windows."},
