@@ -17,3 +17,12 @@ Use the on-screen Previous / Next controls or the left/right arrow keys. On desk
 The presentation separates ranking-file integrity from scientific validation. The Moon and Mars shortlists pass schema, ordering and rank-integrity checks; external review labels have not been returned and the Pakistan field-observation ledger is empty. No calibrated accuracy, field validation, rover trial or operational safety certification is claimed.
 
 The NASA Space Apps Challenge mark on the title slide links to the official brand guidance. It identifies the project as a participant-built challenge submission, not as an award, NASA product or NASA endorsement.
+
+
+## Evidence snapshot (reviewed 4 December 2026)
+
+The committed environmental-screen artifact was generated on 2 December 2026 and is the latest available screen snapshot. Across the two retained 1,200-candidate shortlists, **2,391 / 2,400** land-cover records were processed (99.625%). The heuristic exposed-surface screen retained **26 Moon** and **36 Mars** leads. All 62 received NASA POWER context: **57 / 62** passed the precipitation/humidity proxy (22 Moon + 35 Mars), five were excluded, and none remains climate-pending. A further 65 rows are unresolved (55 cloud-obscured, nine without usable land-cover records, and one below the valid-pixel threshold). These are shortlist screens, not validated analog labels; the global terrain support is approximately 925 m, not rover-scale hazard evidence.
+
+The merged USGS PAAD audit compares 45 aeolian reference centres across 12 countries with the stored Mars candidate sets. Median nearest-centre distance is 179.53 km to the terrain shortlist, 4,309.71 km to the 36 surface-screen survivors, and 9,529.39 km to the 35 climate-proxy passes. No PAAD centre is within one 5.55 km candidate-window width. These are proximity diagnostics only: no field polygons, positive/negative labels, AUC, precision, recall or model-accuracy claims are inferred.
+
+The 96-case terrain review packet and the 41-case ATFA review packet are prepared, but both have **zero returned external decisions**. The project field-observation ledger remains empty. See the [independent reviewer invitation and protocol](../docs/INDEPENDENT_REVIEWER_INVITATION.md), [PAAD proximity audit](../docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md), and [scientific validation gap register](../docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) for reproducible details and remaining evidence gates.
