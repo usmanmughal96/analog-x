@@ -103,6 +103,8 @@ class PaadCandidateProximityAuditTests(unittest.TestCase):
             self.assertEqual(report["source"]["observed_records"], 45)
             self.assertEqual(report["source"]["unique_countries"], 1)
             self.assertEqual(report["source"]["rows_with_field_count_mismatch"], 1)
+            self.assertEqual(report["source"]["csv_schema_audit"]["coordinate_rows_valid"], 45)
+            self.assertEqual(report["source"]["csv_schema_audit"]["rows_with_field_count_mismatch"], 1)
             self.assertEqual(len(report["results"]), 45)
             self.assertEqual(report["candidate_sets"]["mars_terrain_shortlist"]["count"], 1200)
             self.assertEqual(report["candidate_sets"]["mars_surface_screen"]["count"], 36)
