@@ -288,7 +288,18 @@ assert(sourceRegistry.sources.some((source) => source.id === "suparco_emis_wfs_a
 assert(sourceRegistry.sources.some((source) => source.id === "suparco_glacial_lake_satellite_area_84_cohort" && source.state === "reference_only"), "SUPARCO lake-area transcriptions must retain satellite/reference-only status");
 const suparcoPortalAudit = JSON.parse(read("data/suparco/portal_access_audit.json"));
 assert.equal(suparcoPortalAudit.pages.length, 11, "All five legacy and five current SUPARCO pages plus updates must be audited");
-assert(suparcoPortalAudit.pages.every((page) => page.status === "accessible" && page.http_status === 200), "All SUPARCO portal crawl pages must remain publicly retrievable");
+const currentSuparcoPages = suparcoPortalAudit.pages.filter((page) => !page.id.startsWith("legacy_"));
+const legacySuparcoPages = suparcoPortalAudit.pages.filter((page) => page.id.startsWith("legacy_"));
+assert.equal(currentSuparcoPages.length, 6, "Five current theme pages plus the updates page must be audited");
+assert(currentSuparcoPages.every((page) => page.status === "accessible" && page.http_status === 200), "All current SUPARCO / Space 4 Climate pages must remain publicly retrievable");
+assert(legacySuparcoPages.every((page) => (
+  (page.status === "accessible" && page.http_status === 200)
+  || (page.status === "unavailable" && /certificate has expired/i.test(page.error || ""))
+)), "Legacy SUPARCO pages may be flagged unavailable only for the documented expired-certificate condition; other failures require review");
+const expiredLegacyCount = legacySuparcoPages.filter((page) => page.status === "unavailable").length;
+if (expiredLegacyCount > 0) {
+  console.warn(`SUPARCO legacy portal TLS warning: ${expiredLegacyCount}/5 old portal pages have expired certificates; the archived data and newer public portal remain separately verified.`);
+}
 assert(read("suparco-evidence.html").includes("atmosCity"), "SUPARCO atmospheric data explorer must be present");
 assert(read("suparco-evidence.html").includes("emis_atmospheric_data_2363.csv"), "SUPARCO atmospheric explorer must load the archived CSV");
 assert(read("data/suparco/api_responses/emis_atmospheric_data_2363.csv").startsWith("feature_id,longitude,latitude"), "SUPARCO atmospheric CSV export is missing");
