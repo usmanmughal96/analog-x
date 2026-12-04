@@ -62,7 +62,7 @@ class PaadCandidateProximityAuditTests(unittest.TestCase):
                 for index in range(45):
                     row = [
                         "Testland", f"Test dune {index:02d}", "Test location", "B",
-                        "Test sand source", "Test composition", 0.0, index * 0.01,
+                        "Test sand source", "Test composition", 0.0, index * 0.001,  # All 45 fixture centres remain within 5.55 km of the origin.
                         100, "n/a", "Hot arid desert", "Test reference",
                     ]
                     if index == 0:
