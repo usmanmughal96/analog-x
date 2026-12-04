@@ -1,6 +1,6 @@
 # Global Discovery, Quantitative Validation & Field Evidence
 
-**Last evidence review:** 2 December 2026 · release status: global ranking contract verified and released without a new DEM scan  
+**Last evidence review:** 4 December 2026 · global ranking contract remains verified from the existing inventory; no new DEM scan was performed. This review adds the PAAD centre-proximity audit and blinded external-review protocol.  
 **Project:** ANALOG-X · NASA Space Apps Challenge 2026
 
 This document distinguishes completed processing, robustness diagnostics, generalized map context, browse/metadata-only inputs, field plans and evidence that does not yet exist.
