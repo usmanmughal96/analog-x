@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce the PAAD centre-to-centre proximity audit (no labels, no AUC)."""
 from __future__ import annotations
-import argparse, csv, json, math
+import argparse, csv, hashlib, json, math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -95,6 +95,14 @@ def build(root: Path) -> dict[str, Any]:
     screen = read_json(root / SCREEN)
     source = next(s for s in inventory["sources"] if s["source_id"] == "usgs_paad_2023")
     file_record = source["files"][0]
+    actual_csv_bytes = (root / PAAD_CSV).read_bytes()
+    actual_csv_sha256 = hashlib.sha256(actual_csv_bytes).hexdigest()
+    expected_csv_sha256 = file_record["download"]["sha256"]
+    expected_csv_bytes = file_record["download"]["bytes_read"]
+    if actual_csv_sha256 != expected_csv_sha256:
+        raise ValueError(f"PAAD CSV SHA-256 mismatch: expected {expected_csv_sha256}, got {actual_csv_sha256}")
+    if len(actual_csv_bytes) != expected_csv_bytes:
+        raise ValueError(f"PAAD CSV byte-count mismatch: expected {expected_csv_bytes}, got {len(actual_csv_bytes)}")
     mars = discovery["targets"]["mars"]["candidate_windows"]
     surface = screen["targets"]["mars"]["surface_candidates"]
     climate = [c for c in surface if c.get("climate_status") == "climate_context_pass"]
@@ -122,8 +130,10 @@ def build(root: Path) -> dict[str, Any]:
             "title": "PAAD: The Planetary Aeolian Analog Database",
             "doi": "10.5066/P9IFVZEX", "license": "CC0 1.0 Universal",
             "source_item_id": source["item_id"], "file_name": file_record["filename"],
-            "file_sha256": file_record["download"]["sha256"],
-            "file_bytes": file_record["download"]["bytes_read"],
+            "file_sha256": actual_csv_sha256,
+            "file_hash_verified": True,
+            "file_bytes": len(actual_csv_bytes),
+            "file_bytes_verified": True,
             "observed_records": len(sites), "unique_field_sites": len(sites),
             "unique_countries": countries, "valid_coordinate_records": len(sites),
             "csv_columns": columns,
