@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
-  "status": "awaiting_paad_asset_retrieval",
-  "generated_at_utc": null,
+  "status": "payload_ingested_and_schema_audited_reference_only",
+  "generated_at_utc": "2026-12-04T00:00:00Z",
   "source": {
     "publisher": "U.S. Geological Survey Astrogeology Science Center",
     "title": "PAAD: The Planetary Aeolian Analog Database",
@@ -29,36 +29,43 @@
       "average elevation",
       "approximate areal coverage"
     ],
-    "source_scope": "The USGS release describes version 1 of the database; exact payload contents and schema have not yet been ingested by ANALOG-X."
+    "source_scope": "USGS PAAD version 1 core-attributes CSV ingested from ScienceBase and inspected; 45 named reference records are present."
   },
   "retrieval": {
-    "status": "landing_page_metadata_verified_asset_pending",
-    "data_asset_url": null,
-    "downloaded": false,
-    "checksum": null,
-    "file_format": null,
-    "coordinate_reference_system": null,
-    "feature_or_record_count": null,
-    "schema_inspected": false,
-    "spatial_footprints_verified": false
+    "status": "downloaded_checksumming_and_schema_audit_recorded",
+    "data_asset_url": "https://www.sciencebase.gov/catalog/file/get/64d418c3d34ef477cf3ced10?f=__disk__5d%2Fc9%2Fe5%2F5dc9e5cddd850a6b67d000ee0523b770f969e49a",
+    "downloaded": true,
+    "checksum": "5be67b4da584987d9ce5207f2ee3c90b5b3b5849469461847111eaab5aafcecd",
+    "file_bytes": 33976,
+    "file_format": "CSV",
+    "coordinate_reference_system": "WGS84 latitude/longitude representative centre columns; no validated field-study polygons supplied in this CSV",
+    "feature_or_record_count": 45,
+    "schema_inspected": true,
+    "csv_column_count": 12,
+    "coordinate_rows_valid": 45,
+    "coordinate_rows_invalid_or_missing": 0,
+    "unique_field_site_names": 45,
+    "unique_countries": 12,
+    "spatial_footprints_verified": false,
+    "source_inventory": "data/validation/sciencebase_priority_data_inventory.json",
+    "committed_payload": "data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+    "proximity_audit": "data/validation/paad_candidate_proximity_audit.json"
   },
   "benchmark_policy": {
     "positive_or_negative_labels_created": 0,
     "auc_eligible_labels": 0,
     "candidate_window_intersections_performed": false,
-    "interpretation": "PAAD is an external aeolian analog reference inventory. Its dune sites are not automatically positive Moon/Mars labels; target task, field study footprint, material/process evidence and independent adjudication are required before benchmark use."
+    "interpretation": "PAAD is an external aeolian reference inventory. Its site centres are useful for process-specific proximity diagnostics but are not automatic positive labels for Nili Patera or general Moon/Mars terrain screens. Task-specific criteria, reliable field footprints and independent adjudication are required before benchmark labels or accuracy metrics."
   },
   "next_steps": [
-    "Resolve DOI 10.5066/P9IFVZEX through the USGS/ScienceBase catalog and identify the canonical downloadable file or WFS endpoint.",
-    "Retrieve the released file only after confirming the asset URL, format and CC0 licence; record SHA-256 and original metadata.",
-    "Inspect CRS, geometry, site identifiers, exact site names, coordinate precision and approximate area attributes.",
-    "Compare PAAD coverage with the 13 NASA contexts and the four USGS analog points; deduplicate only with documented source identifiers.",
-    "Spatially intersect true site footprints/areas with candidate windows only when the underlying data supports that operation; do not infer polygons from site centroids.",
-    "Use a task-specific dune-process criterion and obtain independent reviewer decisions before any positive/negative label or accuracy statistic is considered."
+    "Obtain defensible dune-field polygons or source-supported spatial footprints where available.",
+    "Predeclare a specific aeolian-process comparison before examining model ranks.",
+    "Compare bedform type, sediment composition, wind threshold and repeat-topography at compatible spatial and temporal scales.",
+    "Obtain independent aeolian-geomorphology review before any PAAD case is admitted to a labelled benchmark."
   ],
   "interpretation": [
-    "This is a pending metadata record, not the PAAD payload or 45 ingested site features.",
-    "The reported 45-site count is sourced from the USGS landing page and has not been independently counted from the released file.",
-    "No ANALOG-X field observations, candidate matches, benchmark labels or model-accuracy claims are created."
+    "The 45 source records are ingested and coordinate-checked; this replaces the earlier pending metadata-only record.",
+    "The centre-proximity audit is a diagnostic, not a spatial-intersection or model-accuracy test.",
+    "No ANALOG-X field observations, candidate labels, benchmark labels, AUC results or rover-suitability claims are created."
   ]
 }

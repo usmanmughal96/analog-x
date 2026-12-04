@@ -5,6 +5,18 @@ on:
     paths:
       - "scripts/verify_global_ranking_release.py"
       - ".github/workflows/global-ranking-release.yml"
+      - "scripts/audit_paad_candidate_proximity.py"
+      - "tests/test_paad_candidate_proximity_audit.py"
+      - "data/validation/paad_candidate_proximity_audit.json"
+      - "data/validation/paad_reference_inventory.json"
+      - "data/source_registry.json"
+      - "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md"
+      - "docs/INDEPENDENT_REVIEWER_INVITATION.md"
+      - "README.md"
+      - "demo.html"
+      - "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md"
+      - "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md"
+      - "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
       - "scripts/build_independent_review_pack.py"
       - "scripts/import_independent_review_labels.py"
       - "scripts/validate_analog_labels.py"
@@ -53,6 +65,13 @@ on:
       - "tests/test_ctx_dtm_dashboard_summary.py"
       - "scripts/audit_suparco_emis_quality.py"
       - "tests/test_suparco_emis_quality_audit.py"
+      - "scripts/audit_paad_candidate_proximity.py"
+      - "tests/test_paad_candidate_proximity_audit.py"
+      - "data/validation/paad_candidate_proximity_audit.json"
+      - "data/validation/paad_reference_inventory.json"
+      - "data/source_registry.json"
+      - "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md"
+      - "docs/INDEPENDENT_REVIEWER_INVITATION.md"
   pull_request:
     paths:
       - "scripts/build_independent_review_pack.py"
@@ -81,6 +100,18 @@ on:
       - "scripts/audit_suparco_emis_quality.py"
       - "tests/test_suparco_emis_quality_audit.py"
       - ".github/workflows/global-ranking-release.yml"
+      - "scripts/audit_paad_candidate_proximity.py"
+      - "tests/test_paad_candidate_proximity_audit.py"
+      - "data/validation/paad_candidate_proximity_audit.json"
+      - "data/validation/paad_reference_inventory.json"
+      - "data/source_registry.json"
+      - "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md"
+      - "docs/INDEPENDENT_REVIEWER_INVITATION.md"
+      - "README.md"
+      - "demo.html"
+      - "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md"
+      - "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md"
+      - "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
   workflow_dispatch:
 permissions:
   contents: write
@@ -360,6 +391,52 @@ jobs:
               raise SystemExit("Public report site count differs from full USGS proximity report")
           print("Compact dashboard report matches the full quantitative report.")
           PY
+
+      - name: Verify PAAD reference proximity audit without creating labels
+        run: |
+          python -m py_compile scripts/audit_paad_candidate_proximity.py
+          python -m unittest tests.test_paad_candidate_proximity_audit
+          python scripts/audit_paad_candidate_proximity.py --output /tmp/paad_candidate_proximity_audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/paad_candidate_proximity_audit.json").read_text(encoding="utf-8"))
+          if report.get("status") != "reference_proximity_audit_only_no_benchmark_labels":
+              raise SystemExit("PAAD audit has an unexpected status")
+          source = report["source"]
+          if source.get("observed_records") != 45 or source.get("valid_coordinate_records") != 45:
+              raise SystemExit("PAAD source must contain 45 valid representative centre coordinates")
+          expected = {
+              "mars_terrain_shortlist": 1200,
+              "mars_surface_screen": 36,
+              "mars_climate_proxy_pass": 35,
+          }
+          for key, count in expected.items():
+              if report["candidate_sets"][key]["count"] != count:
+                  raise SystemExit(f"{key}: expected {count} candidates")
+              summary = report["summary"]["distance_to_nearest_candidate_km"][key]
+              if summary["n"] != 45:
+                  raise SystemExit(f"{key}: expected 45 PAAD site comparisons")
+              if summary["within_5_55_km"] != 0:
+                  raise SystemExit(f"{key}: a PAAD centre moved within one candidate-window width; inspect the new source join")
+          if report["method"]["labels_created"] != 0 or report["method"]["auc_computed"] is not False:
+              raise SystemExit("PAAD proximity must not create labels or an AUC")
+          print(json.dumps({
+              "paad_sites": source["observed_records"],
+              "countries": source["unique_countries"],
+              "distance_summaries": report["summary"]["distance_to_nearest_candidate_km"],
+              "labels_created": report["method"]["labels_created"],
+              "auc_computed": report["method"]["auc_computed"],
+          }, indent=2))
+          PY
+      - name: Preserve PAAD candidate proximity audit as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: paad-candidate-proximity-audit-${{ github.run_id }}
+          path: /tmp/paad_candidate_proximity_audit.json
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Preserve quantitative validation report for dashboard publication
         uses: actions/upload-artifact@v4
