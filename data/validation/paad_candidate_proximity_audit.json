@@ -1,0 +1,1826 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "reference_proximity_audit_only_no_benchmark_labels",
+  "generated_at_utc": "2026-12-04T00:00:00Z",
+  "source": {
+    "publisher": "U.S. Geological Survey Astrogeology Science Center",
+    "title": "PAAD: The Planetary Aeolian Analog Database",
+    "doi": "10.5066/P9IFVZEX",
+    "license": "CC0 1.0 Universal",
+    "source_item_id": "64d418c3d34ef477cf3ced10",
+    "file_name": "Planetary Aeolian Analog Database_core attributes.csv",
+    "file_sha256": "5be67b4da584987d9ce5207f2ee3c90b5b3b5849469461847111eaab5aafcecd",
+    "file_bytes": 33976,
+    "observed_records": 45,
+    "unique_field_sites": 45,
+    "unique_countries": 12,
+    "valid_coordinate_records": 45,
+    "csv_columns": 12,
+    "row_width_counts": {
+      "12": 45
+    }
+  },
+  "candidate_sets": {
+    "mars_terrain_shortlist": {
+      "count": 1200,
+      "source": "data/global_discovery/global_discovery.json",
+      "reference": "Nili Patera",
+      "scope": "Stored 1,200-candidate shortlist; not all 5,852,396 terrain windows."
+    },
+    "mars_surface_screen": {
+      "count": 36,
+      "source": "data/global_discovery/environmental_screen.json",
+      "scope": "36 retained candidates passing the heuristic land-cover surface screen."
+    },
+    "mars_climate_proxy_pass": {
+      "count": 35,
+      "source": "data/global_discovery/environmental_screen.json",
+      "scope": "35 retained candidates passing both heuristic surface and NASA POWER precipitation/humidity proxy screens."
+    }
+  },
+  "method": {
+    "distance": "Great-circle Haversine distance between each PAAD representative centre coordinate and the nearest candidate-window centre.",
+    "unit": "kilometres",
+    "thresholds_km": [
+      5.55,
+      25,
+      50,
+      100,
+      250,
+      500
+    ],
+    "window_width_km": 5.55,
+    "spatial_intersection": false,
+    "geometry_used": "PAAD representative centre coordinates only; verified dune polygons or complete field-study footprints are not used.",
+    "labels_created": 0,
+    "auc_computed": false
+  },
+  "summary": {
+    "paad_site_count": 45,
+    "unique_countries": 12,
+    "distance_to_nearest_candidate_km": {
+      "mars_terrain_shortlist": {
+        "n": 45,
+        "min_km": 19.38,
+        "p25_km": 107.12,
+        "median_km": 179.53,
+        "p75_km": 239.3,
+        "max_km": 4138.68,
+        "within_5_55_km": 0,
+        "within_25_km": 1,
+        "within_50_km": 4,
+        "within_100_km": 10,
+        "within_250_km": 35,
+        "within_500_km": 42
+      },
+      "mars_surface_screen": {
+        "n": 45,
+        "min_km": 112.09,
+        "p25_km": 3572.98,
+        "median_km": 4309.71,
+        "p75_km": 4784.7,
+        "max_km": 10976.59,
+        "within_5_55_km": 0,
+        "within_25_km": 0,
+        "within_50_km": 0,
+        "within_100_km": 0,
+        "within_250_km": 2,
+        "within_500_km": 4
+      },
+      "mars_climate_proxy_pass": {
+        "n": 45,
+        "min_km": 112.09,
+        "p25_km": 8159.61,
+        "median_km": 9529.39,
+        "p75_km": 10139.83,
+        "max_km": 10976.59,
+        "within_5_55_km": 0,
+        "within_25_km": 0,
+        "within_50_km": 0,
+        "within_100_km": 0,
+        "within_250_km": 2,
+        "within_500_km": 4
+      }
+    }
+  },
+  "results": [
+    {
+      "country": "USA",
+      "field_site": "Algodones Dunes",
+      "latitude": 32.929,
+      "longitude": -115.064,
+      "dune_type": "B",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 184.244,
+        "candidate_id": "Copernicus_DSM_COG_30_N31_00_W116_00_DEM_r84_c78",
+        "latitude": 31.27738,
+        "longitude": -115.22069,
+        "core_terrain_index": 99.7691,
+        "shortlist_rank": 108,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4693.704,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10469.78,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Mexico",
+      "field_site": "Gran Desierto",
+      "latitude": 32,
+      "longitude": -114.3,
+      "dune_type": "S, L, P, SS",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 118.545,
+        "candidate_id": "Copernicus_DSM_COG_30_N31_00_W116_00_DEM_r84_c78",
+        "latitude": 31.27738,
+        "longitude": -115.22069,
+        "core_terrain_index": 99.7691,
+        "shortlist_rank": 108,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4784.7,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10590.431,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Salton Sea",
+      "latitude": 33.1837,
+      "longitude": -115.8542,
+      "dune_type": "B",
+      "climate_class": "Hot arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 220.188,
+        "candidate_id": "Copernicus_DSM_COG_30_N31_00_W116_00_DEM_r84_c78",
+        "latitude": 31.27738,
+        "longitude": -115.22069,
+        "core_terrain_index": 99.7691,
+        "shortlist_rank": 108,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4677.615,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10419.167,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Bristol/Palen",
+      "latitude": 33.7564,
+      "longitude": -115.2434,
+      "dune_type": "SS, TR",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 205.565,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4605.553,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10377.286,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Cactus Plain",
+      "latitude": 34.0513,
+      "longitude": -113.9807,
+      "dune_type": "TR, P, SS",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 107.48,
+        "candidate_id": "Copernicus_DSM_COG_30_N34_00_W114_00_DEM_r12_c60",
+        "latitude": 34.88839,
+        "longitude": -113.39445,
+        "core_terrain_index": 99.8,
+        "shortlist_rank": 60,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4554.735,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10382.826,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Cady Mtns./Kelso",
+      "latitude": 34.9101,
+      "longitude": -115.7325,
+      "dune_type": "TR",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 70.431,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4486.459,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10241.371,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Dumont",
+      "latitude": 35.6861,
+      "longitude": -116.2168,
+      "dune_type": "TR, S, SS, B",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 36.909,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4409.004,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10145.443,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Ibex",
+      "latitude": 35.6966,
+      "longitude": -116.3679,
+      "dune_type": "C",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 49.88,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4410.246,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10139.825,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Eureka",
+      "latitude": 37.0843,
+      "longitude": -119.6784,
+      "dune_type": "C",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 383.56,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4314.771,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9892.101,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Big Dune",
+      "latitude": 36.6471,
+      "longitude": -116.5842,
+      "dune_type": "S, B, TR",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 139.957,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4309.709,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10033.696,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Clayton Valley",
+      "latitude": 37.6583,
+      "longitude": -117.6272,
+      "dune_type": "TR, S",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 284.226,
+        "candidate_id": "Copernicus_DSM_COG_30_N35_00_W116_00_DEM_r54_c12",
+        "latitude": 35.53584,
+        "longitude": -115.85275,
+        "core_terrain_index": 99.7641,
+        "shortlist_rank": 115,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4216.449,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9896.584,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Sand Mtn.",
+      "latitude": 39.3124,
+      "longitude": -118.3982,
+      "dune_type": "TR",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 391.241,
+        "candidate_id": "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+        "latitude": 42.796,
+        "longitude": -119.0542,
+        "core_terrain_index": 99.8831,
+        "shortlist_rank": 6,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4049.444,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9700.802,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Winnemucca",
+      "latitude": 41.0974,
+      "longitude": -117.9092,
+      "dune_type": "P,SS",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 211.279,
+        "candidate_id": "Copernicus_DSM_COG_30_N42_00_W120_00_DEM_r24_c84",
+        "latitude": 42.796,
+        "longitude": -119.0542,
+        "core_terrain_index": 99.8831,
+        "shortlist_rank": 6,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3846.665,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9529.388,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Little Sahara",
+      "latitude": 39.699,
+      "longitude": -112.3902,
+      "dune_type": "TR",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 78.28,
+        "candidate_id": "Copernicus_DSM_COG_30_N39_00_W112_00_DEM_r60_c42",
+        "latitude": 39.47807,
+        "longitude": -111.52284,
+        "core_terrain_index": 99.6379,
+        "shortlist_rank": 422,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3912.271,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9826.125,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Coral Pink",
+      "latitude": 37.052,
+      "longitude": -112.7092,
+      "dune_type": "B, SS, TR, P",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 127.302,
+        "candidate_id": "Copernicus_DSM_COG_30_N36_00_W112_00_DEM_r36_c60",
+        "latitude": 36.67847,
+        "longitude": -111.35651,
+        "core_terrain_index": 99.6272,
+        "shortlist_rank": 458,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4207.274,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10099.374,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Navajo",
+      "latitude": 36.5692,
+      "longitude": -109.7416,
+      "dune_type": "L, B, P",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 74.316,
+        "candidate_id": "Copernicus_DSM_COG_30_N37_00_W111_00_DEM_r96_c84",
+        "latitude": 37.17537,
+        "longitude": -110.09347,
+        "core_terrain_index": 99.5547,
+        "shortlist_rank": 765,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4222.314,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10177.042,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+        "latitude": 29.27746,
+        "longitude": 7.25165,
+        "core_terrain_index": 99.5386,
+        "shortlist_rank": 855,
+        "surface_screen_rank": 24,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "White Sands",
+      "latitude": 32.9027,
+      "longitude": -106.2674,
+      "dune_type": "B, P",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 244.248,
+        "candidate_id": "Copernicus_DSM_COG_30_N34_00_W108_00_DEM_r24_c36",
+        "latitude": 34.78337,
+        "longitude": -107.63398,
+        "core_terrain_index": 99.4883,
+        "shortlist_rank": 1178,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4590.721,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10176.984,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+        "latitude": 29.27746,
+        "longitude": 7.25165,
+        "core_terrain_index": 99.5386,
+        "shortlist_rank": 855,
+        "surface_screen_rank": 24,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Great Sand Dunes",
+      "latitude": 37.7767,
+      "longitude": -105.5447,
+      "dune_type": "C, S, TR, B, P, SS",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 159.853,
+        "candidate_id": "Copernicus_DSM_COG_30_N39_00_W106_00_DEM_r96_c0",
+        "latitude": 39.17514,
+        "longitude": -105.97035,
+        "core_terrain_index": 99.6385,
+        "shortlist_rank": 415,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4044.91,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9800.765,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+        "latitude": 29.27746,
+        "longitude": 7.25165,
+        "core_terrain_index": 99.5386,
+        "shortlist_rank": 855,
+        "surface_screen_rank": 24,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Killpecker",
+      "latitude": 41.9744,
+      "longitude": -109.0833,
+      "dune_type": "B, TR, P",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 138.744,
+        "candidate_id": "Copernicus_DSM_COG_30_N42_00_W108_00_DEM_r90_c48",
+        "latitude": 42.23867,
+        "longitude": -107.43959,
+        "core_terrain_index": 99.69,
+        "shortlist_rank": 266,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3619.25,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9659.265,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "St. Anthony dune field",
+      "latitude": 44,
+      "longitude": -111.8,
+      "dune_type": "P, TR, B, TIB, C",
+      "climate_class": "Snow, fully humid, warm summer",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 257.305,
+        "candidate_id": "Copernicus_DSM_COG_30_N44_00_W109_00_DEM_r114_c36",
+        "latitude": 44.03952,
+        "longitude": -108.58236,
+        "core_terrain_index": 99.5073,
+        "shortlist_rank": 1054,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3432.687,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9382.428,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Bruneau",
+      "latitude": 42.8888,
+      "longitude": -115.6943,
+      "dune_type": "C, R, TR",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 107.124,
+        "candidate_id": "Copernicus_DSM_COG_30_N43_00_W117_00_DEM_r30_c54",
+        "latitude": 43.72766,
+        "longitude": -116.34536,
+        "core_terrain_index": 99.4905,
+        "shortlist_rank": 1168,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3613.96,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9403.574,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Shifting Sands dune field/Christmas Valley sand dunes",
+      "latitude": 43.3297,
+      "longitude": -120.3784,
+      "dune_type": "P, B, TR, L",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 64.781,
+        "candidate_id": "Copernicus_DSM_COG_30_N43_00_W120_00_DEM_r30_c18",
+        "latitude": 43.73038,
+        "longitude": -119.79506,
+        "core_terrain_index": 99.5495,
+        "shortlist_rank": 796,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3650.449,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9224.577,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Moses Lake dune field",
+      "latitude": 47.0498,
+      "longitude": -119.3099,
+      "dune_type": "P",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 170.727,
+        "candidate_id": "Copernicus_DSM_COG_30_N45_00_W121_00_DEM_r18_c24",
+        "latitude": 45.84108,
+        "longitude": -120.68408,
+        "core_terrain_index": 99.5646,
+        "shortlist_rank": 707,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3228.98,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8871.169,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Iran",
+      "field_site": "Lut desert",
+      "latitude": 30.4246,
+      "longitude": 58.8358,
+      "dune_type": "TR, B, S, SS",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 188.827,
+        "candidate_id": "Copernicus_DSM_COG_30_N31_00_E057_00_DEM_r36_c48",
+        "latitude": 31.6775,
+        "longitude": 57.49771,
+        "core_terrain_index": 99.5861,
+        "shortlist_rank": 609,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 301.907,
+        "candidate_id": "Copernicus_DSM_COG_30_N30_00_E055_00_DEM_r24_c72",
+        "latitude": 30.7837,
+        "longitude": 55.70888,
+        "core_terrain_index": 99.5976,
+        "shortlist_rank": 570,
+        "surface_screen_rank": 18,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 301.907,
+        "candidate_id": "Copernicus_DSM_COG_30_N30_00_E055_00_DEM_r24_c72",
+        "latitude": 30.7837,
+        "longitude": 55.70888,
+        "core_terrain_index": 99.5976,
+        "shortlist_rank": 570,
+        "surface_screen_rank": 18,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Argentina",
+      "field_site": "Campo Piedra Pomez (CPP)",
+      "latitude": -26.6049,
+      "longitude": -67.581,
+      "dune_type": "MG",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 252.956,
+        "candidate_id": "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+        "latitude": -25.62393,
+        "longitude": -69.86694,
+        "core_terrain_index": 99.7058,
+        "shortlist_rank": 220,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8146.801,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8146.801,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Argentina",
+      "field_site": "Laguna Purulla (LP) field",
+      "latitude": -26.6629,
+      "longitude": -67.816,
+      "dune_type": "MG",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 235.065,
+        "candidate_id": "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+        "latitude": -25.62393,
+        "longitude": -69.86694,
+        "core_terrain_index": 99.7058,
+        "shortlist_rank": 220,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8168.122,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8168.122,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Argentina",
+      "field_site": "Campo Purulla (CP) field",
+      "latitude": -26.6199,
+      "longitude": -67.767,
+      "dune_type": "MG",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 237.1,
+        "candidate_id": "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+        "latitude": -25.62393,
+        "longitude": -69.86694,
+        "core_terrain_index": 99.7058,
+        "shortlist_rank": 220,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8164.45,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8164.45,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Argentina",
+      "field_site": "Salar de Incahuasi (SI) field",
+      "latitude": -26.5309,
+      "longitude": -67.6941,
+      "dune_type": "MG",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 239.296,
+        "candidate_id": "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+        "latitude": -25.62393,
+        "longitude": -69.86694,
+        "core_terrain_index": 99.7058,
+        "shortlist_rank": 220,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8159.606,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8159.606,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Argentina",
+      "field_site": "White Barchan field",
+      "latitude": -26.5588,
+      "longitude": -67.4461,
+      "dune_type": "B",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 263.148,
+        "candidate_id": "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+        "latitude": -25.62393,
+        "longitude": -69.86694,
+        "core_terrain_index": 99.7058,
+        "shortlist_rank": 220,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8134.867,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8134.867,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Fiji",
+      "field_site": "Sigatoka Dune",
+      "latitude": -18.17,
+      "longitude": 177.5,
+      "dune_type": "P",
+      "climate_class": "Equatorial monsoonal",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 2081.334,
+        "candidate_id": "Copernicus_DSM_COG_30_S10_00_E160_00_DEM_r60_c42",
+        "latitude": -9.52573,
+        "longitude": 160.37778,
+        "core_terrain_index": 99.5399,
+        "shortlist_rank": 845,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 10976.588,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10976.588,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Antarctica",
+      "field_site": "Wright Valley",
+      "latitude": -77.5599,
+      "longitude": 161.8502,
+      "dune_type": "MG, RP",
+      "climate_class": "Polar frost",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 215.88,
+        "candidate_id": "Copernicus_DSM_COG_30_S80_00_E156_00_DEM_r12_c0",
+        "latitude": -79.11725,
+        "longitude": 156.09988,
+        "core_terrain_index": 99.5704,
+        "shortlist_rank": 679,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 9092.56,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E013_00_DEM_r114_c0",
+        "latitude": -18.9701,
+        "longitude": 13.01506,
+        "core_terrain_index": 99.6975,
+        "shortlist_rank": 245,
+        "surface_screen_rank": 8,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9092.56,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E013_00_DEM_r114_c0",
+        "latitude": -18.9701,
+        "longitude": 13.01506,
+        "core_terrain_index": 99.6975,
+        "shortlist_rank": 245,
+        "surface_screen_rank": 8,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Israel",
+      "field_site": "Nahal Kasuy mega-ripple field",
+      "latitude": 29.9767,
+      "longitude": 34.9855,
+      "dune_type": "MG, RP",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 36.61,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E034_00_DEM_r36_c84",
+        "latitude": 29.67701,
+        "longitude": 34.82836,
+        "core_terrain_index": 99.6124,
+        "shortlist_rank": 519,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 329.276,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E031_00_DEM_r36_c60",
+        "latitude": 29.68211,
+        "longitude": 31.5888,
+        "core_terrain_index": 99.5042,
+        "shortlist_rank": 1074,
+        "surface_screen_rank": 32,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 329.276,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E031_00_DEM_r36_c60",
+        "latitude": 29.68211,
+        "longitude": 31.5888,
+        "core_terrain_index": 99.5042,
+        "shortlist_rank": 1074,
+        "surface_screen_rank": 32,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "China",
+      "field_site": "Kumtagh Desert",
+      "latitude": 40.0605,
+      "longitude": 92.4302,
+      "dune_type": "L, S, C",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 122.423,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 122.423,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 122.423,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "China",
+      "field_site": "Sanlongsha dune field",
+      "latitude": 40.5214,
+      "longitude": 92.903,
+      "dune_type": "B, L, TIB, G",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 112.092,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 112.092,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 112.092,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "China",
+      "field_site": "Northern Alxa Plateau dune field",
+      "latitude": 40.603,
+      "longitude": 104.6394,
+      "dune_type": "TR, B",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 179.527,
+        "candidate_id": "Copernicus_DSM_COG_30_N40_00_E102_00_DEM_r24_c48",
+        "latitude": 40.7875,
+        "longitude": 102.52385,
+        "core_terrain_index": 99.5314,
+        "shortlist_rank": 896,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 1084.028,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 1084.028,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Grand Falls dune field",
+      "latitude": 35.4316,
+      "longitude": -111.1673,
+      "dune_type": "B",
+      "climate_class": "Snow steppe, warm summer",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 139.685,
+        "candidate_id": "Copernicus_DSM_COG_30_N36_00_W112_00_DEM_r36_c60",
+        "latitude": 36.67847,
+        "longitude": -111.35651,
+        "core_terrain_index": 99.6272,
+        "shortlist_rank": 458,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 4365.09,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 10311.652,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Qatar",
+      "field_site": "Barchan dune field",
+      "latitude": 24.91,
+      "longitude": 51.3696,
+      "dune_type": "B",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 348.832,
+        "candidate_id": "Copernicus_DSM_COG_30_N22_00_E053_00_DEM_r30_c90",
+        "latitude": 22.72756,
+        "longitude": 53.83323,
+        "core_terrain_index": 99.6131,
+        "shortlist_rank": 513,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 700.95,
+        "candidate_id": "Copernicus_DSM_COG_30_N30_00_E054_00_DEM_r48_c48",
+        "latitude": 30.58466,
+        "longitude": 54.47389,
+        "core_terrain_index": 99.7787,
+        "shortlist_rank": 88,
+        "surface_screen_rank": 4,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 700.95,
+        "candidate_id": "Copernicus_DSM_COG_30_N30_00_E054_00_DEM_r48_c48",
+        "latitude": 30.58466,
+        "longitude": 54.47389,
+        "core_terrain_index": 99.7787,
+        "shortlist_rank": 88,
+        "surface_screen_rank": 4,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Antarctica",
+      "field_site": "Victoria Valley dune field",
+      "latitude": -77.3705,
+      "longitude": 162.2057,
+      "dune_type": "B, TIB, WB, SS, TR",
+      "climate_class": "Polar frost",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 217.401,
+        "candidate_id": "Copernicus_DSM_COG_30_S76_00_E158_00_DEM_r72_c12",
+        "latitude": -75.62115,
+        "longitude": 158.45836,
+        "core_terrain_index": 99.5616,
+        "shortlist_rank": 727,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 9115.116,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E013_00_DEM_r114_c0",
+        "latitude": -18.9701,
+        "longitude": 13.01506,
+        "core_terrain_index": 99.6975,
+        "shortlist_rank": 245,
+        "surface_screen_rank": 8,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9115.116,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E013_00_DEM_r114_c0",
+        "latitude": -18.9701,
+        "longitude": 13.01506,
+        "core_terrain_index": 99.6975,
+        "shortlist_rank": 245,
+        "surface_screen_rank": 8,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Ferris dune field",
+      "latitude": 42.2002,
+      "longitude": -107.2101,
+      "dune_type": "P",
+      "climate_class": "Cold arid steppe",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 19.376,
+        "candidate_id": "Copernicus_DSM_COG_30_N42_00_W108_00_DEM_r90_c48",
+        "latitude": 42.23867,
+        "longitude": -107.43959,
+        "core_terrain_index": 99.69,
+        "shortlist_rank": 266,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 3572.984,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9619.131,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+        "latitude": 29.27746,
+        "longitude": 7.25165,
+        "core_terrain_index": 99.5386,
+        "shortlist_rank": 855,
+        "surface_screen_rank": 24,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Australia",
+      "field_site": "Simpson dune field",
+      "latitude": -25.7029,
+      "longitude": 138.866,
+      "dune_type": "L",
+      "climate_class": "Hot arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 569.256,
+        "candidate_id": "Copernicus_DSM_COG_30_S21_00_E139_00_DEM_r78_c102",
+        "latitude": -20.67651,
+        "longitude": 139.92355,
+        "core_terrain_index": 99.5239,
+        "shortlist_rank": 941,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8641.437,
+        "candidate_id": "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+        "latitude": 34.0269,
+        "longitude": 86.45055,
+        "core_terrain_index": 99.8462,
+        "shortlist_rank": 21,
+        "surface_screen_rank": 1,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8641.437,
+        "candidate_id": "Copernicus_DSM_COG_30_N34_00_E086_00_DEM_r114_c42",
+        "latitude": 34.0269,
+        "longitude": 86.45055,
+        "core_terrain_index": 99.8462,
+        "shortlist_rank": 21,
+        "surface_screen_rank": 1,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Iceland",
+      "field_site": "Dyngjusandur",
+      "latitude": 64.9405,
+      "longitude": -16.6893,
+      "dune_type": "SS",
+      "climate_class": "Snow, fully humid, cool summer",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 80.945,
+        "candidate_id": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM_r42_c42",
+        "latitude": 65.64032,
+        "longitude": -17.16881,
+        "core_terrain_index": 99.7468,
+        "shortlist_rank": 141,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 2908.759,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 4300.766,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+        "latitude": 29.27746,
+        "longitude": 7.25165,
+        "core_terrain_index": 99.5386,
+        "shortlist_rank": 855,
+        "surface_screen_rank": 24,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Iceland",
+      "field_site": "Lambahraun",
+      "latitude": 64.4418,
+      "longitude": -20.4442,
+      "dune_type": "SS",
+      "climate_class": "Snow, fully humid, cool summer",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 102.624,
+        "candidate_id": "Copernicus_DSM_COG_30_N65_00_W020_00_DEM_r96_c42",
+        "latitude": 65.17988,
+        "longitude": -19.14216,
+        "core_terrain_index": 99.7781,
+        "shortlist_rank": 91,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 2841.116,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 4364.45,
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E007_00_DEM_r84_c24",
+        "latitude": 29.27746,
+        "longitude": 7.25165,
+        "core_terrain_index": 99.5386,
+        "shortlist_rank": 855,
+        "surface_screen_rank": 24,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "China",
+      "field_site": "Badain Jaran Sand Sea",
+      "latitude": 40.4295,
+      "longitude": 102.0982,
+      "dune_type": "MG, SS",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 53.626,
+        "candidate_id": "Copernicus_DSM_COG_30_N40_00_E102_00_DEM_r24_c48",
+        "latitude": 40.7875,
+        "longitude": 102.52385,
+        "core_terrain_index": 99.5314,
+        "shortlist_rank": 896,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 873.332,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 873.332,
+        "candidate_id": "Copernicus_DSM_COG_30_N41_00_E091_00_DEM_r114_c66",
+        "latitude": 41.03591,
+        "longitude": 91.75819,
+        "core_terrain_index": 99.6046,
+        "shortlist_rank": 553,
+        "surface_screen_rank": 17,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "Chile-Argentina border",
+      "field_site": "Ojos del Salado inactive volcano",
+      "latitude": -27.1085,
+      "longitude": -68.539,
+      "dune_type": "MG",
+      "climate_class": "Cold arid desert",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 211.546,
+        "candidate_id": "Copernicus_DSM_COG_30_S26_00_W070_00_DEM_r72_c12",
+        "latitude": -25.62393,
+        "longitude": -69.86694,
+        "core_terrain_index": 99.7058,
+        "shortlist_rank": 220,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 8226.78,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 8226.78,
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "core_terrain_index": 99.509,
+        "shortlist_rank": 1047,
+        "surface_screen_rank": 31,
+        "climate_status": "climate_context_pass"
+      }
+    },
+    {
+      "country": "USA",
+      "field_site": "Ka'u Desert",
+      "latitude": 19.353,
+      "longitude": -155.3238,
+      "dune_type": "SS, P, TIB",
+      "climate_class": "Equatorial, fully humid. ",
+      "nearest_mars_terrain_shortlist": {
+        "distance_km": 4138.682,
+        "candidate_id": "Copernicus_DSM_COG_30_N43_00_W122_00_DEM_r102_c72",
+        "latitude": 43.1282,
+        "longitude": -121.16142,
+        "core_terrain_index": 99.7907,
+        "shortlist_rank": 68,
+        "surface_screen_rank": null,
+        "climate_status": null
+      },
+      "nearest_mars_surface_screen": {
+        "distance_km": 7097.079,
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "core_terrain_index": 99.6121,
+        "shortlist_rank": 520,
+        "surface_screen_rank": null,
+        "climate_status": "climate_filter_failed"
+      },
+      "nearest_mars_climate_proxy_pass": {
+        "distance_km": 9813.833,
+        "candidate_id": "Copernicus_DSM_COG_30_N48_00_E093_00_DEM_r6_c72",
+        "latitude": 48.92556,
+        "longitude": 93.94709,
+        "core_terrain_index": 99.499,
+        "shortlist_rank": 1109,
+        "surface_screen_rank": 34,
+        "climate_status": "climate_context_pass"
+      }
+    }
+  ],
+  "interpretation": [
+    "PAAD is an external inventory of aeolian analog field-site contexts, not a set of interchangeable positive labels for every Mars terrain criterion.",
+    "Nearest-centre distance is a proximity diagnostic only. It does not establish candidate-window intersection, identical dune morphology, process equivalence, site coverage or field validation.",
+    "The compared Mars candidates are only the stored 1,200-window shortlist and its 36/35 environmental-screen subsets, not all 5,852,396 terrain windows.",
+    "PAAD representative coordinates and approximate areal-coverage fields do not provide verified site polygons in this audit.",
+    "No positive/negative labels, AUC, precision, recall or model-accuracy claims are produced."
+  ]
+}
