@@ -68,9 +68,11 @@ def build(root: Path) -> dict[str, Any]:
             raise ValueError(f"PAAD CSV missing required columns: {sorted(required - set(reader.fieldnames or []))}")
         columns = len(reader.fieldnames or [])
         sites = []
+        row_width_mismatches = 0
         for line, row in enumerate(reader, start=2):
-            if row.get(None):
-                raise ValueError(f"Unexpected extra CSV fields on line {line}")
+            extra_fields = row.get(None) or []
+            if extra_fields:
+                row_width_mismatches += 1
             try:
                 lat, lon = float(row["Center_Latitude"]), float(row["Center_Longitude"])
             except (TypeError, ValueError) as exc:
@@ -80,7 +82,8 @@ def build(root: Path) -> dict[str, Any]:
             sites.append({
                 "country": row["Country"], "field_site": row["Field_Site"],
                 "latitude": lat, "longitude": lon, "dune_type": row["Dune_Type"],
-                "climate_class": row["Köppen_Geiger_Climate_Classification"],
+                "climate_class": row.get("Köppen_Geiger_Climate_Classification"),
+                "csv_extra_fields": extra_fields,
             })
     if len(sites) != 45 or len({s["field_site"] for s in sites}) != 45:
         raise ValueError(f"Expected 45 unique PAAD sites; found {len(sites)}")
@@ -122,6 +125,8 @@ def build(root: Path) -> dict[str, Any]:
             "observed_records": len(sites), "unique_field_sites": len(sites),
             "unique_countries": countries, "valid_coordinate_records": len(sites),
             "csv_columns": columns,
+            "rows_with_extra_fields": row_width_mismatches,
+            "rows_with_missing_climate_class": sum(1 for site in sites if site.get("climate_class") is None),
         },
         "candidate_sets": {
             "mars_terrain_shortlist": {"count": len(mars), "source": str(DISCOVERY), "reference": "Nili Patera", "scope": "Stored 1,200-candidate shortlist; not all 5,852,396 terrain windows."},
