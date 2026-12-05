@@ -36,6 +36,10 @@ MAX_FILE_BYTES = 15 * 1024 * 1024
 MAX_TOTAL_BYTES = 15 * 1024 * 1024
 MAX_ZIP_ENTRIES = 2000
 MAX_ZIP_UNCOMPRESSED_BYTES = 250 * 1024 * 1024
+KM_PER_MILE = 1.609344
+GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES = 15.85
+COLORADO_RIVER_MILE_SYSTEM_DOI = "10.5066/P9L1XEZO"
+COLORADO_RIVER_MILE_SYSTEM_URL = "https://www.usgs.gov/data/colorado-river-milage-system-and-ancillary-attribute-data-connecting-hydrodynamic-model-output"
 ALLOWED_HOST_SUFFIXES = (".sciencebase.gov", ".usgs.gov")
 USER_AGENT = "ANALOG-X/1.0 (USGS Grand Canyon aeolian data integrity review)"
 
@@ -276,6 +280,20 @@ def environmental_table_qa(raw: bytes) -> dict[str, Any]:
         field: sum(not str(row.get(field) or "").strip() for row in rows)
         for field in fields
     }
+    river_chainage_records = []
+    for row in rows:
+        raw_mile = str(row.get("TENTH_MILE") or "").strip()
+        try:
+            river_mile = float(raw_mile)
+        except ValueError:
+            raise ValueError(f"Invalid TENTH_MILE chainage for Dune Atlas ID {row.get('DunefieldI')}: {raw_mile!r}") from None
+        if not math.isfinite(river_mile):
+            raise ValueError(f"Non-finite TENTH_MILE chainage for Dune Atlas ID {row.get('DunefieldI')}")
+        river_chainage_records.append({
+            "dunefield_id": str(row["DunefieldI"]).strip(),
+            "dunefield": str(row["Dunefield"]).strip(),
+            "river_mile_from_lees_ferry": river_mile,
+        })
     return {
         "record_count": len(rows),
         "column_count": len(fields),
@@ -284,7 +302,9 @@ def environmental_table_qa(raw: bytes) -> dict[str, Any]:
         "unique_dunefield_names": len(set(names)),
         "missing_values_per_column": missing,
         "all_columns_complete": all(value == 0 for value in missing.values()),
-        "interpretation": "58 site-level environmental records; identifiers are source-defined Dune Atlas IDs, not ANALOG-X benchmark labels.",
+        "river_chainage_record_count": len(river_chainage_records),
+        "river_chainage_records": sorted(river_chainage_records, key=lambda row: row["river_mile_from_lees_ferry"]),
+        "interpretation": "58 site-level environmental records; TENTH_MILE values are source-defined Lees Ferry river-mile chainages, not ANALOG-X benchmark labels.",
     }
 
 
@@ -461,6 +481,23 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             raise ValueError(f"Expected 88 topographic-change rows, found {len(rows)}")
         site_interval_record_count = validate_site_interval_uniqueness(rows)
         sites = sorted({int(row["Site_No"]) for row in rows})
+        km_by_site: dict[int, float] = {}
+        for row in rows:
+            site_id = int(row["Site_No"])
+            raw_km = str(row.get("KM") or "").strip()
+            try:
+                km_value = float(raw_km)
+            except ValueError:
+                raise ValueError(f"Invalid KM linear-reference value for Site_No {site_id}: {raw_km!r}") from None
+            if not math.isfinite(km_value) or km_value <= 0:
+                raise ValueError(f"Non-finite or non-positive KM linear-reference value for Site_No {site_id}: {raw_km!r}")
+            previous = km_by_site.setdefault(site_id, km_value)
+            if not math.isclose(previous, km_value, rel_tol=0, abs_tol=1e-9):
+                raise ValueError(f"KM chainage changes across intervals for Site_No {site_id}: {previous} vs {km_value}")
+        site_chainage_records = [
+            {"site_no": site_id, "km_from_glen_canyon_dam": km_by_site[site_id]}
+            for site_id in sorted(km_by_site)
+        ]
         intervals: dict[str, int] = {}
         for row in rows:
             interval = str(row.get("Surv_Int") or "").strip()
@@ -517,6 +554,8 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "site_interval_record_count": site_interval_record_count,
             "unique_site_ids": len(sites),
             "site_ids": sites,
+            "site_chainage_record_count": len(site_chainage_records),
+            "site_chainage_records": site_chainage_records,
             "survey_interval_counts": intervals,
             "survey_interval_definitions": interval_metadata["attribute"],
             "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
@@ -672,9 +711,10 @@ def inspect_asset(raw: bytes, filename: str) -> dict[str, Any]:
 
 def build_linear_reference_crosswalk_gate(
     environmental_metadata: dict[str, Any],
+    environmental_table_qa_report: dict[str, Any],
     tabular_qa: dict[str, Any],
 ) -> dict[str, Any]:
-    """Preserve different river-chainage origins; do not infer a direct numeric join."""
+    """Normalize two source-defined chainages while keeping site identity unverified."""
     env_attributes = environmental_metadata.get("attributes") or []
     tenth_mile = next(
         (row for row in env_attributes if row.get("name") == "TENTH_MILE"),
@@ -685,25 +725,81 @@ def build_linear_reference_crosswalk_gate(
         raise ValueError("Required river-distance metadata is missing for crosswalk assessment")
 
     tenth_definition = str(tenth_mile.get("definition") or "")
-    tenth_unit = str(tenth_mile.get("source_attrunit") or "").strip()
+    tenth_numeric_domains = tenth_mile.get("numeric_domains") or []
+    tenth_units = sorted({
+        str(row.get("unit") or "").strip()
+        for row in tenth_numeric_domains
+        if row.get("unit")
+    })
     km_definition = str(km_reference.get("definition") or "")
     km_domains = km_reference.get("numeric_domains") or []
-    km_units = sorted({str(row.get("unit") or "").strip() for row in km_domains if row.get("unit")})
+    km_units = sorted({
+        str(row.get("unit") or "").strip()
+        for row in km_domains
+        if row.get("unit")
+    })
     if "river mile zero" not in tenth_definition.lower() or "lees ferry" not in tenth_definition.lower():
         raise ValueError("TENTH_MILE origin is not verified as the Lees Ferry gage in source metadata")
+    if "river miles" not in {unit.lower() for unit in tenth_units}:
+        raise ValueError("TENTH_MILE units are not verified as river miles in FGDC numeric metadata")
     if "glen canyon dam" not in km_definition.lower() or "kilometers" not in {unit.lower() for unit in km_units}:
         raise ValueError("KM origin/unit is not verified as Glen Canyon Dam / kilometers")
 
-    numeric_domains = tenth_mile.get("numeric_domains") or []
-    tenth_units = sorted({str(row.get("unit") or "").strip() for row in numeric_domains if row.get("unit")})
+    env_chainage = environmental_table_qa_report.get("river_chainage_records") or []
+    site_chainage = tabular_qa.get("site_chainage_records") or []
+    if len(env_chainage) != 58 or len(site_chainage) != 24:
+        raise ValueError(
+            "Expected 58 environmental and 24 topographic chainage records before normalized proximity analysis"
+        )
+
+    env_ids = [str(row.get("dunefield_id") or "") for row in env_chainage]
+    if len(set(env_ids)) != len(env_ids) or any(not value for value in env_ids):
+        raise ValueError("Environmental river-chainage IDs are missing or duplicated")
+
+    normalized_sites = []
+    for row in site_chainage:
+        try:
+            site_no = int(row["site_no"])
+            km_from_dam = float(row["km_from_glen_canyon_dam"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed topographic site-chainage record: {row!r}") from None
+        if not math.isfinite(km_from_dam) or km_from_dam <= 0:
+            raise ValueError(f"Invalid KM chainage for Site_No {site_no}: {km_from_dam!r}")
+        # USGS standard river-mile coordinates place Glen Canyon Dam at RM -15.85
+        # when Lees Ferry is RM 0. KM is distance downstream from the dam.
+        normalized_rm = km_from_dam / KM_PER_MILE - GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES
+        nearest = min(
+            env_chainage,
+            key=lambda candidate: abs(
+                normalized_rm - float(candidate["river_mile_from_lees_ferry"])
+            ),
+        )
+        nearest_rm = float(nearest["river_mile_from_lees_ferry"])
+        normalized_sites.append({
+            "site_no": site_no,
+            "km_from_glen_canyon_dam": km_from_dam,
+            "normalized_river_mile_from_lees_ferry": normalized_rm,
+            "nearest_environmental_reference_by_chainage_only": {
+                "dunefield_id": str(nearest["dunefield_id"]),
+                "dunefield": str(nearest["dunefield"]),
+                "river_mile_from_lees_ferry": nearest_rm,
+            },
+            "absolute_chainage_difference_miles": abs(normalized_rm - nearest_rm),
+        })
+
+    differences = [row["absolute_chainage_difference_miles"] for row in normalized_sites]
+    normalized_sites.sort(key=lambda row: row["site_no"])
     return {
-        "status": "blocked_distinct_linear_reference_origins",
-        "direct_numeric_join_permitted": False,
+        "status": "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
+        "direct_raw_numeric_join_permitted": False,
+        "normalized_chainage_comparison_permitted": True,
+        "site_identity_crosswalk_created": False,
+        "confirmed_site_matches_created": 0,
         "environmental_dataset_field": {
             "name": "TENTH_MILE",
             "definition": tenth_definition,
-            "units": tenth_units or ([tenth_unit] if tenth_unit else []),
-            "numeric_domains": numeric_domains,
+            "units": tenth_units,
+            "numeric_domains": tenth_numeric_domains,
             "reference_origin": "GCMRC river-mile zero at the USGS Colorado River at Lees Ferry, Arizona gage 09380000",
         },
         "topographic_dataset_field": {
@@ -713,13 +809,34 @@ def build_linear_reference_crosswalk_gate(
             "numeric_domains": km_domains,
             "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River",
         },
-        "required_before_crosswalk": [
-            "Verify an authoritative along-channel distance between the two zero points, not a straight-line distance.",
-            "Confirm chainage conventions and measurement support for each dune-field footprint.",
-            "Use source coordinates or mapped study footprints to validate any proposed site match independently of chainage.",
-            "Preserve the original source identifiers; do not equate DunefieldI and Site_No.",
+        "reference_conversion": {
+            "source_title": "Colorado River milage system and ancillary attribute data for connecting to hydrodynamic model output in Glen Canyon, AZ",
+            "source_doi": COLORADO_RIVER_MILE_SYSTEM_DOI,
+            "source_url": COLORADO_RIVER_MILE_SYSTEM_URL,
+            "lees_ferry_river_mile": 0.0,
+            "glen_canyon_dam_river_mile": -GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES,
+            "glen_canyon_dam_to_lees_ferry_along_channel_miles": GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES,
+            "km_per_mile": KM_PER_MILE,
+            "formula": "Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 - 15.85",
+            "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam.",
+        },
+        "normalized_chainage_proximity_diagnostic": {
+            "status": "computed_nearest_chainage_context_only_not_site_matches",
+            "environmental_reference_site_count": len(env_chainage),
+            "topographic_site_count": len(normalized_sites),
+            "nearest_chainage_difference_min_miles": min(differences) if differences else None,
+            "nearest_chainage_difference_median_miles": statistics.median(differences) if differences else None,
+            "nearest_chainage_difference_max_miles": max(differences) if differences else None,
+            "topographic_sites": normalized_sites,
+            "interpretation_limit": "One-dimensional chainage proximity is a candidate-screening diagnostic only. It does not establish that two records describe the same physical dunefield, prove polygon overlap, or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation.",
+        },
+        "required_before_site_crosswalk": [
+            "Confirm source-centerline conventions and measurement support are compatible for both releases.",
+            "Obtain or validate georeferenced field-study footprints for the 58-site and 24-site products.",
+            "Use polygon/coordinate overlap and source-author review to confirm candidate site correspondences.",
+            "Preserve the original source identifiers and all unmatched/ambiguous records.",
         ],
-        "interpretation_limit": "These are source-defined river-chainage fields with different zero points. Their values must not be joined directly or treated as a shared site identifier; a calibrated offset and independent spatial validation are required.",
+        "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but this is not a validated site-identity crosswalk.",
     }
 
 
@@ -788,7 +905,16 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
             for file in topographic_source_report["files"]
             if file["filename"] == "Tabular_datasets.zip"
         )
-        crosswalk_gate = build_linear_reference_crosswalk_gate(environmental_metadata, tabular_qa)
+        environmental_table_qa_report = next(
+            file["inspection"]["environmental_table_qa"]
+            for file in environmental_source_report["files"]
+            if file["filename"] == "GC_Dune_Atlas_Environmental_Variables.csv"
+        )
+        crosswalk_gate = build_linear_reference_crosswalk_gate(
+            environmental_metadata,
+            environmental_table_qa_report,
+            tabular_qa,
+        )
         return {
             "schema_version": "1.0.0",
             "project": "ANALOG-X",
