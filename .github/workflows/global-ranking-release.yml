@@ -125,8 +125,9 @@ permissions:
   contents: write
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('analogx-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || 'analogx-repository-data-publish' }}
-  queue: max
-  cancel-in-progress: false
+  # PR validation is side-effect-free and should run only for the newest revision.
+  # Main-branch generated-data publication remains serialized and is never cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   scientific-tests:
     if: github.event_name == 'pull_request'
