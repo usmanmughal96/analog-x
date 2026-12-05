@@ -1,3 +1,5 @@
+> **Current benchmark:** the 5 December 2026 competitor and method review is maintained in [COMPETITIVE_BENCHMARK_2026-12-05.md](COMPETITIVE_BENCHMARK_2026-12-05.md). This November document is retained as a historical design snapshot; its older counts and capability framing are superseded by the dated refresh.
+
 # 2026 challenge benchmark and ANALOG-X differentiation
 
 **Reviewed:** 15 November 2026  
