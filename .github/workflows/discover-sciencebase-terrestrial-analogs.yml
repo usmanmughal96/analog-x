@@ -138,6 +138,15 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Publish Grand Canyon benchmark audit report on main
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p data/validation
+          cp /tmp/grand_canyon_aeolian_benchmark_report.json data/validation/grand_canyon_aeolian_benchmark_report.json
+          bash scripts/commit_generated_data.sh \
+            "Publish Grand Canyon 2026 aeolian benchmark audit" \
+            data/validation/grand_canyon_aeolian_benchmark_report.json
+
       - name: Download allowlisted USGS priority CSV datasets
         run: |
           python scripts/fetch_sciencebase_priority_data.py \
