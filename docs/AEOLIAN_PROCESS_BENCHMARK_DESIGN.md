@@ -130,7 +130,7 @@ A new source-grounded Earth-process benchmark is now in the intake pipeline. It 
 
 ### Intake and reproducibility findings
 
-The bounded intake verifies the exact ScienceBase item IDs, titles, DOI citations, CC0 statements, file names, source byte counts, HTTPS USGS hosts and SHA-256 digests. The 449 MB raster archive is excluded from this first pass; the smaller environmental CSV, metadata XML, tabular ZIP and shapefile ZIP are preserved as a CI artifact for review.
+The bounded intake verifies the exact ScienceBase item IDs, titles, DOI citations, CC0 statements, file names, source byte counts, HTTPS USGS hosts and SHA-256 digests. The 449 MB raster archive is excluded from this first pass; the smaller environmental CSV, metadata XML, tabular ZIP and shapefile ZIP are preserved as a CI artifact for review. The workflow is configured to persist the machine-readable audit at data/validation/grand_canyon_aeolian_benchmark_report.json on main; the raw payloads remain external/CI-artifact data rather than being added to Git history.
 
 - The environmental table has 58 rows, 17 columns, 58 unique Dune Atlas IDs and names, and no missing values.
 - The topographic-change table has 88 rows across 24 sites: T1 has 16 sites (1984–2002); T2, T3 and T4 each have 24 sites (2002–2013, 2013–2021 and 2002–2021 respectively).
