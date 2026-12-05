@@ -116,6 +116,24 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate Site_No 1"):
             paired_landcover_change_diagnostic(rows + [rows[0]], "T3")
 
+        malformed_site_row = {
+            "Site_No": "not-a-site-id",
+            "Surv_Int": "T3",
+            "Dune_Act_Ztot": "5",
+            "Dune_Inact_Ztot": "2",
+        }
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
+            paired_landcover_change_diagnostic(rows + [malformed_site_row], "T3")
+
+        missing_site_row = {
+            "Site_No": "",
+            "Surv_Int": "T3",
+            "Dune_Act_Ztot": "5",
+            "Dune_Inact_Ztot": "2",
+        }
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
+            paired_landcover_change_diagnostic(rows + [missing_site_row], "T3")
+
     def test_source_identity_requires_exact_doi_detail_and_cc0(self):
         source = SOURCES[0]
         item = {
