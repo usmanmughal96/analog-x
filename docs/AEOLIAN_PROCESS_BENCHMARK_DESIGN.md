@@ -24,7 +24,9 @@ The global-ranking-release workflow downloads allowlisted USGS CC0 source files,
 | Grand Canyon source-bordering dunefields (2026 USGS releases) | 58 environmental predictor records; 24 mapped dunefields; 88 survey-interval rows; 331 land-cover polygons | Source-published environmental context, repeated topographic-change measurements and 2021 field-mapped active/inactive land-cover categories | Not independent planetary labels; 78/331 raw polygons have ring self-intersection flags; no polygon intersection or Earth–Mars transfer claim until geometry/source review |
 | Las Vegas Formation paleowetland | 22 wetland and 24 alluvial sample-info rows; 110 particle-size summaries; 46 detailed distributions; 22 wetland and 46 alluvial mineralogy rows; 69 non-empty magnetic-susceptibility and 69 non-empty geochemistry rows | Grain-size, sediment texture, mineralogy and geochemical context, with sample-ID crosswalks | A pure dune-field label: source context includes mixed aeolian and groundwater-discharge deposits |
 
-### Existing data-quality checks\n\nThe report excludes all-empty CSV records rather than counting them as measurements. It retains `csv_row_accounting` (records retained and empty rows excluded) for every input table; the source inventory separately preserves the raw-file empty-row counts for audit.
+### Existing data-quality checks
+
+The report excludes all-empty CSV records rather than counting them as measurements. It retains `csv_row_accounting` (records retained and empty rows excluded) for every input table; the source inventory separately preserves the raw-file empty-row counts for audit.
 
 - All 46 detailed grain-size distributions contain 51 source bins and sum to 99.95–100.04%; every row is within one percentage point of 100%.
 - The sample join preserves unmatched Sample_no identifiers rather than silently dropping or guessing a match.
