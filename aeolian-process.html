@@ -75,6 +75,7 @@ footer{border-top:1px solid var(--line);padding:17px 0;margin-top:35px;color:var
  <div class="sources">
   <a class="source" href="https://doi.org/10.5066/P91WBUYO" target="_blank" rel="noopener">USGS Lees Ferry data release ↗</a>
   <a class="source" href="https://doi.org/10.1029/2022JF006816" target="_blank" rel="noopener">Sankey et al. (2022) study ↗</a>
+  <a class="source" href="./data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv">Original threshold CSV ↗</a>
   <a class="source" href="./data/validation/usgs_aeolian_process_reference_analysis.json">Generated JSON evidence ↗</a>
   <a class="source" href="./docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md">Benchmark protocol ↗</a>
  </div>
@@ -120,10 +121,10 @@ function render(report){
  const sites=paired.summary_by_site||{};
  if(!sites.Sandbar||!sites.Dunefield)throw Error("Expected source settings missing");
  $("stats").innerHTML=[
-  ["12","same-coordinate paired locations"],
+  [String(paired.eligible_paired_locations),"same-coordinate paired locations"],
   [String(sites.Sandbar.eligible_paired_locations),"Sandbar · Day 1–4"],
   [String(sites.Dunefield.eligible_paired_locations),"Dunefield · Day 0–2"],
-  ["0","ANALOG-X field observations or benchmark labels created"]
+  [String(report.governance.analogx_physical_field_observations_created)+" / "+String(report.governance.benchmark_labels_created),"ANALOG-X field observations / benchmark labels"]
  ].map(item=>'<article class="stat"><b>'+esc(item[0])+'</b><span>'+esc(item[1])+'</span></article>').join("");
  $("groupCards").innerHTML=groupCard("Sandbar",sites.Sandbar)+groupCard("Dunefield",sites.Dunefield);
  const rows=paired.paired_location_details||[];
