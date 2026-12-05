@@ -703,12 +703,14 @@ def build_linear_reference_crosswalk_gate(
             "name": "TENTH_MILE",
             "definition": tenth_definition,
             "units": tenth_units or ([tenth_unit] if tenth_unit else []),
+            "numeric_domains": numeric_domains,
             "reference_origin": "GCMRC river-mile zero at the USGS Colorado River at Lees Ferry, Arizona gage 09380000",
         },
         "topographic_dataset_field": {
             "name": "KM",
             "definition": km_definition,
             "units": km_units,
+            "numeric_domains": km_domains,
             "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River",
         },
         "required_before_crosswalk": [
