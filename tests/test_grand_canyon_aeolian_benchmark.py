@@ -95,20 +95,28 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
 
         env_qa = environmental_metadata_qa(environmental_xml)
         km_qa = parse_fgdc_domains(topographic_xml, "KM")["attribute"]
-        env_table_qa = {
-            "river_chainage_records": [
-                {"dunefield_id": "1", "dunefield": "LeesFerry", "river_mile_from_lees_ferry": 0.7},
-                {"dunefield_id": "2", "dunefield": "BadgerRight", "river_mile_from_lees_ferry": 8.1},
-                {"dunefield_id": "3", "dunefield": "SoapCreek", "river_mile_from_lees_ferry": 11.5},
-            ]
-        }
+        env_records = [
+            {"dunefield_id": "1", "dunefield": "LeesFerry", "river_mile_from_lees_ferry": 0.7},
+            {"dunefield_id": "2", "dunefield": "BadgerRight", "river_mile_from_lees_ferry": 8.1},
+            {"dunefield_id": "3", "dunefield": "SoapCreek", "river_mile_from_lees_ferry": 11.5},
+        ]
+        env_records.extend(
+            {"dunefield_id": str(i), "dunefield": f"Reference{i}", "river_mile_from_lees_ferry": 50.0 + i}
+            for i in range(4, 59)
+        )
+        env_table_qa = {"river_chainage_records": env_records}
         km_for_rm_10_0 = (10.0 + 15.85) * 1.609344
+        site_records = [
+            {"site_no": 1, "km_from_glen_canyon_dam": 24.1},
+            {"site_no": 2, "km_from_glen_canyon_dam": km_for_rm_10_0},
+        ]
+        site_records.extend(
+            {"site_no": site_no, "km_from_glen_canyon_dam": 140.0 + site_no}
+            for site_no in range(3, 25)
+        )
         tabular_qa = {
             "distance_reference_field": km_qa,
-            "site_chainage_records": [
-                {"site_no": 1, "km_from_glen_canyon_dam": 24.1},
-                {"site_no": 2, "km_from_glen_canyon_dam": km_for_rm_10_0},
-            ],
+            "site_chainage_records": site_records,
         }
         gate = build_linear_reference_crosswalk_gate(env_qa, env_table_qa, tabular_qa)
 
@@ -310,11 +318,13 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.environmental_table_qa", return_value={
                  "record_count": 58,
                  "river_chainage_records": [
-                     {"dunefield_id": "1", "dunefield": "LeesFerry", "river_mile_from_lees_ferry": 0.7},
+                     {"dunefield_id": str(i), "dunefield": f"Reference{i}", "river_mile_from_lees_ferry": float(i)}
+                     for i in range(1, 59)
                  ],
              }), \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.tabular_archive_qa", return_value={
                  "record_count": 88,
+                 "unique_site_ids": 24,
                  "distance_reference_field": {
                      "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
                      "numeric_domains": [{"minimum": "24.1", "maximum": "382.9", "unit": "kilometers", "resolution": "0.1"}],
