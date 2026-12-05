@@ -1,0 +1,154 @@
+import io
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from scripts.fetch_grand_canyon_aeolian_benchmark import (
+    SOURCES,
+    build_report,
+    csv_summary,
+    safe_zip_inventory,
+    select_source_item,
+)
+
+
+class FakeResponse:
+    def __init__(self, url, raw):
+        self.url = url
+        self.raw = raw
+        self.status_code = 200
+        self.headers = {"Content-Length": str(len(raw)), "Content-Type": "application/octet-stream"}
+
+    def raise_for_status(self):
+        return None
+
+    def iter_content(self, chunk_size=65536):
+        yield self.raw
+
+    def close(self):
+        return None
+
+
+class FakeSession:
+    def __init__(self, payloads):
+        self.payloads = payloads
+        self.calls = []
+
+    def get(self, url, stream=True, timeout=(20, 120)):
+        self.calls.append(url)
+        if url not in self.payloads:
+            raise AssertionError(f"Unexpected URL: {url}")
+        return FakeResponse(url, self.payloads[url])
+
+
+def make_zip(files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
+    return stream.getvalue()
+
+
+class GrandCanyonAeolianIntakeTests(unittest.TestCase):
+    def test_csv_summary_counts_nonempty_rows_and_preserves_headers(self):
+        raw = b"Site_ID,Area_m2\n1,100\n2,200\n,\n"
+        summary = csv_summary(raw)
+        self.assertEqual(summary["record_count"], 2)
+        self.assertEqual(summary["empty_rows"], 1)
+        self.assertEqual(summary["header"], ["Site_ID", "Area_m2"])
+
+    def test_zip_inventory_reports_shapefile_components_and_csv_tables(self):
+        raw = make_zip({
+            "site_a/site_a.shp": b"shape",
+            "site_a/site_a.shx": b"index",
+            "site_a/site_a.dbf": b"table",
+            "site_a/site_a.prj": b"WKT",
+            "tables/change.csv": b"Site_ID,Rate\n1,2.5\n",
+        })
+        report = safe_zip_inventory(raw, "test.zip")
+        self.assertEqual(report["member_count"], 5)
+        self.assertEqual(len(report["shapefile_groups"]), 1)
+        self.assertTrue(report["shapefile_groups"][0]["has_shp_shx_dbf"])
+        self.assertTrue(report["shapefile_groups"][0]["has_prj"])
+        self.assertEqual(report["csv_tables"][0]["record_count"], 1)
+
+    def test_zip_inventory_rejects_path_traversal(self):
+        raw = make_zip({"../outside.txt": b"bad"})
+        with self.assertRaisesRegex(ValueError, "Unsafe ZIP member"):
+            safe_zip_inventory(raw, "unsafe.zip")
+
+    def test_source_identity_requires_exact_doi_detail_and_cc0(self):
+        source = SOURCES[0]
+        item = {
+            "item_id": source["item_id"],
+            "title": source["expected_title"],
+            "item_detail_status": "retrieved",
+            "citation": f"USGS release DOI {source['doi']}",
+            "rights": "Creative Commons Zero v1.0 Universal (CC0-1.0)",
+            "files": [],
+        }
+        discovery = {"items": [item]}
+        self.assertEqual(select_source_item(discovery, source)["item_id"], source["item_id"])
+        item["citation"] = "wrong DOI"
+        with self.assertRaisesRegex(ValueError, "DOI mismatch"):
+            select_source_item(discovery, source)
+
+    def test_bounded_download_builds_checksums_and_zero_label_report(self):
+        csv_58 = b"Site_ID,Area_m2\n1,100\n2,200\n"
+        xml_58 = b"<metadata><title>test</title></metadata>"
+        tabular_zip = make_zip({"change.csv": b"Site_ID,Rate\n1,2.5\n"})
+        polygon_zip = make_zip({
+            "site_a/site_a.shp": b"shape",
+            "site_a/site_a.shx": b"index",
+            "site_a/site_a.dbf": b"table",
+            "site_a/site_a.prj": b"WKT",
+        })
+        xml_24 = b"<metadata><title>test</title></metadata>"
+        payload_by_name = {
+            "GC_Dune_Atlas_Environmental_Variables.csv": csv_58,
+            "Metadata_EnvironmentalAttributesForSBDs.xml": xml_58,
+            "Tabular_datasets.zip": tabular_zip,
+            "Shapefile_datasets.zip": polygon_zip,
+            "FluvialAeolianGeomorph_Metadata.xml": xml_24,
+        }
+        items = []
+        payloads = {}
+        for source in SOURCES:
+            files = []
+            for filename in source["expected_files"]:
+                raw = payload_by_name[filename]
+                url = f"https://www.sciencebase.gov/catalog/file/{source['item_id']}/{filename}"
+                payloads[url] = raw
+                files.append({
+                    "name": filename,
+                    "url": url,
+                    "size": len(raw),
+                    "content_type": "text/csv" if filename.endswith(".csv") else "application/zip" if filename.endswith(".zip") else "application/fgdc+xml",
+                })
+            items.append({
+                "item_id": source["item_id"],
+                "title": source["expected_title"],
+                "item_detail_status": "retrieved",
+                "citation": f"USGS release DOI {source['doi']}",
+                "rights": "Creative Commons Zero v1.0 Universal (CC0-1.0)",
+                "files": files,
+                "spatial": {"boundingBox": {}},
+                "contacts": [],
+            })
+        discovery = {"search_policy": {"bounded_search": True}, "items": items}
+        session = FakeSession(payloads)
+        with tempfile.TemporaryDirectory() as temp:
+            report = build_report(discovery, Path(temp), session=session)
+            self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
+            self.assertEqual(report["total_files_downloaded"], 5)
+            self.assertGreater(report["total_bytes_downloaded"], 0)
+            self.assertEqual(report["governance"]["benchmark_labels_created"], 0)
+            self.assertEqual(report["governance"]["field_study_footprints_verified"], 0)
+            self.assertEqual(len(session.calls), 5)
+            self.assertTrue(all(file["download"]["sha256"] for source in report["sources"] for file in source["files"]))
+            self.assertTrue(all((Path(temp) / source["source_id"]).exists() for source in report["sources"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
