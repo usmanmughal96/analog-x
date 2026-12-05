@@ -86,6 +86,16 @@ jobs:
           )
           if report.get("status") != "usgs_aeolian_process_reference_descriptives_computed":
               raise SystemExit("USGS source analysis did not complete")
+          metadata = report.get("measurement_metadata", {}).get("lees_ferry_2021", {})
+          if metadata.get("study_design", {}).get("unique_site_coordinate_locations") != 12:
+              raise SystemExit("Expected 12 source-verified Lees Ferry Site+coordinate locations")
+          variables = metadata.get("variables", {})
+          if variables.get("Volumetric_Water", {}).get("unit") != "percent by volume":
+              raise SystemExit("Lees Ferry volumetric-water unit metadata is missing or changed")
+          if variables.get("PI-SWERL_u*t", {}).get("unit") != "m s-1":
+              raise SystemExit("Lees Ferry PI-SWERL threshold unit metadata is missing or changed")
+          if "not a surveyed field polygon" not in metadata.get("catalog_spatial_extent", {}).get("extent_type", ""):
+              raise SystemExit("Catalog bounding extent must not be presented as a field polygon")
           process = report["source_release_summary"]["lees_ferry_process"]
           paired = process["paired_location_drying_response"]
           sites = paired["summary_by_site"]
