@@ -1,6 +1,6 @@
 # Global Discovery, Quantitative Validation & Field Evidence
 
-**Last evidence review:** 4 December 2026 · global ranking contract remains verified from the existing inventory; no new DEM scan was performed. This review adds the PAAD centre-proximity audit and blinded external-review protocol.  
+**Last evidence review:** 5 December 2026 · global ranking contract remains verified from the existing inventory; no new DEM scan was performed. This review adds the PAAD centre-proximity audit and blinded external-review protocol.  
 **Project:** ANALOG-X · NASA Space Apps Challenge 2026
 
 This document distinguishes completed processing, robustness diagnostics, generalized map context, browse/metadata-only inputs, field plans and evidence that does not yet exist.
@@ -102,6 +102,14 @@ ANALOG-X now includes the actual USGS PAAD v1 core-attributes CSV: **45 dune-fie
 | Climate-proxy passes | 35 | **9,529.39 km** | 112.09 km | 0 |
 
 This does not mean the filtered candidates are invalid. PAAD is an aeolian-process reference inventory, while the Nili Patera shortlist is generated from regional terrain morphology and then filtered by broad land-cover and climate proxies. The audit only compares representative centres; it does not have verified dune-field polygons, exact campaign footprints or an aeolian-specific candidate score. No PAAD records are converted into positive/negative labels, and AUC/precision/recall remain withheld. See [the audit methodology and interpretation](PAAD_CANDIDATE_PROXIMITY_AUDIT.md), [machine-readable output](../data/validation/paad_candidate_proximity_audit.json), and [reproduction script](../scripts/audit_paad_candidate_proximity.py).
+
+### USGS aeolian process reference data — source audit complete, task benchmark open
+
+A separate USGS ScienceBase workflow now retrieves and verifies **18 CSV files across five CC0 releases**. The data cover Colorado Plateau flux (751 rows and 81/81 PlotID-to-plot-metadata matches); Lees Ferry threshold-related observations (40 rows), moisture transects (219) and wind (1,711); repeat dune topographic-change summaries (24 DSM and 61 non-empty TLS intervals); and Las Vegas Formation sediment sample tables (particle-size, mineralogy, magnetic susceptibility and geochemistry). All 46 detailed grain-size distributions have 51 bins and pass a ±1 percentage-point sum-to-100 QA check.
+
+These are external source datasets, not ANALOG-X field measurements. The source families have different sampling designs and spatial/temporal supports. Some values are estimates, some are observations, and some variables lack verified units in the retrieved tables; no unit conversion is inferred. The Las Vegas Formation sample set includes mixed aeolian and groundwater-discharge context. No PAAD polygon geometry, site-task labels, positive/negative benchmark cases or AUC are produced by this ingestion.
+
+The next step is a narrow Mars aeolian-process benchmark, not a new universal score. It requires verified study footprints / CRS, source-backed measurement definitions, an explicit planetary target and experiment, independent process-expert decisions, hard negatives and site-grouped held-out evaluation. The exact case schema and gates are in [Aeolian Process Benchmark Design](AEOLIAN_PROCESS_BENCHMARK_DESIGN.md), while the source-data method and files are described in [USGS aeolian process reference analysis](USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md).
 
 ### Release-state reconciliation
 

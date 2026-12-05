@@ -1,3 +1,5 @@
+> **Current benchmark:** see [Competitive Benchmark — 5 December 2026](COMPETITIVE_BENCHMARK_2026-12-05.md) for the current five-project comparison, published validation caveats and updated ANALOG-X evidence position. This 22 November text is retained as a historical capability note.
+
 # Competitive capability response: ANALOG-X
 
 **Benchmark review date:** 22 November 2026  

@@ -54,7 +54,11 @@ REQUIRED = {
 }
 
 
-def read_table(root: Path, key: str) -> list[dict[str, str]]:
+def read_table(
+    root: Path,
+    key: str,
+    row_accounting: dict[str, dict[str, int]] | None = None,
+) -> list[dict[str, str]]:
     folder, filename = FILES[key]
     path = root / folder / filename
     if not path.is_file():
@@ -65,9 +69,23 @@ def read_table(root: Path, key: str) -> list[dict[str, str]]:
         missing = sorted(set(REQUIRED[key]) - set(headers))
         if missing:
             raise ValueError(f"{key} CSV is missing required columns: {missing}")
-        rows = list(reader)
+        rows: list[dict[str, str]] = []
+        empty_rows_excluded = 0
+        for row in reader:
+            # Some USGS source CSVs contain intentionally empty separator rows.
+            # They must not inflate record counts or numeric summaries.
+            has_data = any((row.get(header) or "").strip() for header in headers if header)
+            if has_data:
+                rows.append(row)
+            else:
+                empty_rows_excluded += 1
     if not rows:
         raise ValueError(f"{key} CSV contains no data rows")
+    if row_accounting is not None:
+        row_accounting[key] = {
+            "records_retained": len(rows),
+            "empty_rows_excluded": empty_rows_excluded,
+        }
     return rows
 
 
@@ -229,7 +247,8 @@ def crosswalk(tables: dict[str, list[dict[str, str]]]) -> dict[str, Any]:
 
 
 def build_report(input_dir: Path) -> dict[str, Any]:
-    tables = {key: read_table(input_dir, key) for key in FILES}
+    csv_row_accounting: dict[str, dict[str, int]] = {}
+    tables = {key: read_table(input_dir, key, csv_row_accounting) for key in FILES}
     flux_ids = {r["PlotID"].strip() for r in tables["flux"] if r.get("PlotID", "").strip()}
     plot_ids = {r["PlotID"].strip() for r in tables["plots"] if r.get("PlotID", "").strip()}
     threshold = tables["threshold"]
@@ -251,6 +270,7 @@ def build_report(input_dir: Path) -> dict[str, Any]:
         "status": "usgs_aeolian_process_reference_descriptives_computed",
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "scope": "Descriptive audit of selected CC0 USGS aeolian datasets; no planetary transferability model.",
+        "csv_row_accounting": csv_row_accounting,
         "source_release_summary": {
             "paad": {
                 "records": len(tables["paad"]),

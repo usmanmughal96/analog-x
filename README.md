@@ -59,6 +59,12 @@ The committed USGS Planetary Aeolian Analog Database (PAAD) core-attributes CSV 
 
 This is a **reference-proximity diagnostic**, not a validation score. PAAD is specific to aeolian processes; a dune field is not automatically a positive label for a Nili Patera terrain screen. PAAD centre points are not field polygons, and a nearest-centre distance does not establish window intersection or process equivalence. No labels, AUC, precision or recall are inferred. See the [full PAAD proximity audit](docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md) and [machine-readable results](data/validation/paad_candidate_proximity_audit.json).
 
+### USGS aeolian process evidence: from catalogue points to measurable experiments
+
+A second USGS evidence stream now preserves **18 source CSVs from five CC0 releases**. The descriptive audit covers **751 Colorado Plateau flux records** (all 81 flux PlotIDs matched plot metadata), **40 Lees Ferry threshold records**, **219 moisture transects**, **1,711 wind records**, **24 DSM and 61 non-empty TLS topographic-change intervals**, and Las Vegas Formation particle-size, mineralogy and geochemistry tables. All 46 detailed grain-size distributions pass the ±1 percentage-point sum-to-100 QA check across 51 bins. The sources support experiment planning and process-specific review; they are not ANALOG-X field measurements or automatic planetary truth labels. Units are not inferred from column names, and mixed aeolian/groundwater-discharge context is retained.
+
+The next benchmark gate is now explicit: acquire source-backed footprints and CRS definitions, resolve variable units and measurement methods, then ask an independent aeolian specialist to pre-register a Mars-specific process task and classify positive / hard-negative cases by site group. The full protocol is in [Aeolian Process Benchmark Design](docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md). For current public-project comparisons, see [Competitive Benchmark — 5 December 2026](docs/COMPETITIVE_BENCHMARK_2026-12-05.md).
+
 ### Ranking sensitivity: a valid order is not a stable analog verdict
 
 The release passes its **data-integrity contract**: 1,200 unique candidates per target, sequential core ranks and a complete, failure-free GLO-90 inventory. A separate diagnostic compares the two terrain descriptor families over those same retained candidates. Their agreement is very weak: Moon Spearman ρ = **0.0291** (top-25 overlap **1/25**; top-100 overlap **11/100**); Mars ρ = **−0.0146** (top-25 overlap **1/25**; top-100 overlap **5/100**). The secondary family is calculated from the same DEM, so this is an internal metric-family disagreement—not an independent validation test.
@@ -99,6 +105,8 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [USGS point metadata and QA](data/validation/usgs_terrestrial_analog_sites_metadata.json) | Source fields, completeness, SHA-256 and geometry-vs-attribute coordinate checks |
 | [USGS PAAD and CC0 aeolian reference bundle](docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md) | 45 PAAD site centres across 12 countries; 18 CSVs from five CC0 releases retrieved and checksummed; no field footprints or benchmark labels inferred |
 | [USGS aeolian process evidence analysis](docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md) | Colorado Plateau flux, Lees Ferry threshold/moisture/wind and repeat-topography records, plus Las Vegas particle-size/mineralogy/geochemistry; sample crosswalk and QA |
+| [Aeolian process benchmark design](docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md) | Pre-registered process-task scope, data compatibility gates, reviewer labels and spatial-holdout design; no benchmark claims created |
+| [Competitive benchmark — 5 Dec 2026](docs/COMPETITIVE_BENCHMARK_2026-12-05.md) | Current public-project methods and validation caveats; no leaderboard claims or copied code |
 | [ScienceBase / TADP discovery](docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md) | Bounded 20-query metadata discovery plus allowlisted source-payload retrieval; source CSVs are descriptive references, not candidate-site ground truth |
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
