@@ -74,6 +74,14 @@ on:
       - "docs/INDEPENDENT_REVIEWER_INVITATION.md"
   pull_request:
     paths:
+      - "README.md"
+      - "demo.html"
+      - "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md"
+      - "docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md"
+      - "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md"
+      - "presentation/README.md"
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
       - "scripts/build_independent_review_pack.py"
       - "scripts/import_independent_review_labels.py"
       - "scripts/validate_analog_labels.py"
@@ -234,6 +242,39 @@ jobs:
           python scripts/analyze_usgs_aeolian_process_data.py \
             --input-dir /tmp/sciencebase_priority_data \
             --output /tmp/usgs_aeolian_process_reference_analysis.json
+      - name: Verify paired-location dry-down analysis and no-label safeguards
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(
+              Path("/tmp/usgs_aeolian_process_reference_analysis.json").read_text(encoding="utf-8")
+          )
+          process = report["source_release_summary"]["lees_ferry_process"]
+          paired = process["paired_location_drying_response"]
+          if paired.get("status") != "computed_exploratory_paired_location_diagnostic":
+              raise SystemExit("Paired-location dry-down analysis did not complete")
+          if paired.get("eligible_paired_locations", 0) < 1:
+              raise SystemExit("No repeated coordinate locations were paired")
+          if not {"Sandbar", "Dunefield"}.issubset(paired.get("summary_by_site", {})):
+              raise SystemExit("Expected source site categories are missing from the paired analysis")
+          excluded = set(paired.get("theoretical_estimate_columns_excluded", []))
+          if not {"Fecan_u*td", "Bagnold_u*t", "ShaoLu_u*t"}.issubset(excluded):
+              raise SystemExit("Theoretical threshold estimates were not explicitly excluded")
+          governance = report.get("governance", {})
+          if governance.get("benchmark_labels_created") != 0 or governance.get("auc_eligible_labels") != 0:
+              raise SystemExit("Source process measurements must not create benchmark labels")
+          if governance.get("analogx_physical_field_observations_created") != 0:
+              raise SystemExit("External USGS data must not enter the ANALOG-X field ledger")
+          print(json.dumps({
+              "paired_locations": paired["eligible_paired_locations"],
+              "locations_with_multiple_complete_days": paired["coordinate_locations_with_multiple_complete_days"],
+              "site_summaries": paired["summary_by_site"],
+              "benchmark_labels_created": governance["benchmark_labels_created"],
+              "project_field_observations_created": governance["analogx_physical_field_observations_created"],
+          }, indent=2))
+          PY
 
       - name: Preserve USGS priority source CSVs and audit as CI evidence
         uses: actions/upload-artifact@v4

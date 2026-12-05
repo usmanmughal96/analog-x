@@ -246,6 +246,175 @@ def crosswalk(tables: dict[str, list[dict[str, str]]]) -> dict[str, Any]:
     return result
 
 
+def _finite_number(value: Any) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def paired_drying_response(rows: list[dict[str, str]]) -> dict[str, Any]:
+    """Compare repeated Lees Ferry observations at identical NAD83 coordinates.
+
+    Location_ID suffixes vary between survey days for some dune-field rows, so
+    the pairing key is Site + published coordinate pair, not Location_ID.
+    Within-day replicate rows are reduced to medians before endpoint differences
+    are computed. Only rows with both moisture and empirical PI-SWERL threshold
+    values contribute to a paired day.
+    """
+    grouped: dict[tuple[str, float, float], dict[int, list[tuple[float, float, str]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    excluded_invalid_coordinate = 0
+    excluded_invalid_day = 0
+    excluded_missing_pair_metric = 0
+
+    for row in rows:
+        lat = _finite_number(row.get("Latitude_NAD83"))
+        lon = _finite_number(row.get("Longitude _NAD83"))
+        if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            excluded_invalid_coordinate += 1
+            continue
+        day_value = _finite_number(row.get("Day"))
+        if day_value is None or not day_value.is_integer():
+            excluded_invalid_day += 1
+            continue
+        moisture = _finite_number(row.get("Volumetric_Water"))
+        threshold = _finite_number(row.get("PI-SWERL_u*t"))
+        if moisture is None or threshold is None:
+            excluded_missing_pair_metric += 1
+            continue
+        site = (row.get("Site") or "UNSPECIFIED").strip() or "UNSPECIFIED"
+        # Source coordinates are published to eight decimal places. Rounding
+        # only canonicalises floating-point representations; it is not a spatial
+        # buffer, relocation or coordinate transformation.
+        key = (site, round(lat, 8), round(lon, 8))
+        grouped[key][int(day_value)].append(
+            (moisture, threshold, (row.get("Location_ID") or "").strip())
+        )
+
+    location_results: list[dict[str, Any]] = []
+    daily_by_site: dict[str, dict[int, list[dict[str, float]]]] = defaultdict(lambda: defaultdict(list))
+    coordinate_locations_by_site: dict[str, set[tuple[float, float]]] = defaultdict(set)
+    locations_with_multiple_days = 0
+    for (site, lat, lon), day_records in sorted(grouped.items()):
+        daily_values: dict[int, tuple[float, float]] = {}
+        source_ids: set[str] = set()
+        for day, records in sorted(day_records.items()):
+            daily_values[day] = (
+                statistics.median(record[0] for record in records),
+                statistics.median(record[1] for record in records),
+            )
+            source_ids.update(record[2] for record in records if record[2])
+
+        coordinate_locations_by_site[site].add((lat, lon))
+        for day, (moisture, threshold) in daily_values.items():
+            daily_by_site[site][day].append({"moisture": moisture, "threshold": threshold})
+
+        days = sorted(daily_values)
+        if len(days) < 2:
+            continue
+        locations_with_multiple_days += 1
+        first_day, last_day = days[0], days[-1]
+        first_moisture, first_threshold = daily_values[first_day]
+        last_moisture, last_threshold = daily_values[last_day]
+        delta_moisture = last_moisture - first_moisture
+        delta_threshold = last_threshold - first_threshold
+        location_results.append({
+            "site": site,
+            "latitude_nad83": lat,
+            "longitude_nad83": lon,
+            "source_location_ids": sorted(source_ids),
+            "first_day_index": first_day,
+            "last_day_index": last_day,
+            "first_day_median_volumetric_water_raw": round(first_moisture, 8),
+            "last_day_median_volumetric_water_raw": round(last_moisture, 8),
+            "delta_volumetric_water_raw": round(delta_moisture, 8),
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": round(first_threshold, 8),
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": round(last_threshold, 8),
+            "delta_empirical_pi_swerl_u_star_t_raw": round(delta_threshold, 8),
+            "volumetric_water_decreased": delta_moisture < 0,
+            "empirical_pi_swerl_threshold_decreased": delta_threshold < 0,
+            "both_decreased": delta_moisture < 0 and delta_threshold < 0,
+            "both_increased": delta_moisture > 0 and delta_threshold > 0,
+        })
+
+    summary_by_site: dict[str, Any] = {}
+    sites = sorted({site for site, _, _ in grouped})
+    for site in sites:
+        location_group = [item for item in location_results if item["site"] == site]
+        moisture_deltas = [item["delta_volumetric_water_raw"] for item in location_group]
+        threshold_deltas = [item["delta_empirical_pi_swerl_u_star_t_raw"] for item in location_group]
+        daily_series = []
+        for day, location_values in sorted(daily_by_site[site].items()):
+            daily_series.append({
+                "day_index": day,
+                "coordinate_locations_with_paired_measurements": len(location_values),
+                "median_volumetric_water_raw_across_location_medians": round(
+                    statistics.median(item["moisture"] for item in location_values), 8
+                ),
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": round(
+                    statistics.median(item["threshold"] for item in location_values), 8
+                ),
+            })
+        summary_by_site[site] = {
+            "coordinate_locations_with_any_paired_day": len(coordinate_locations_by_site[site]),
+            "eligible_paired_locations": len(location_group),
+            "locations_with_volumetric_water_decreased": sum(
+                item["volumetric_water_decreased"] for item in location_group
+            ),
+            "locations_with_empirical_pi_swerl_threshold_decreased": sum(
+                item["empirical_pi_swerl_threshold_decreased"] for item in location_group
+            ),
+            "locations_with_both_decreased": sum(item["both_decreased"] for item in location_group),
+            "locations_with_both_increased": sum(item["both_increased"] for item in location_group),
+            "median_endpoint_delta_volumetric_water_raw": round(
+                statistics.median(moisture_deltas), 8
+            ) if moisture_deltas else None,
+            "median_endpoint_delta_empirical_pi_swerl_u_star_t_raw": round(
+                statistics.median(threshold_deltas), 8
+            ) if threshold_deltas else None,
+            "daily_series": daily_series,
+        }
+
+    return {
+        "status": "computed_exploratory_paired_location_diagnostic",
+        "pairing_unit": "same Site and published NAD83 latitude/longitude pair",
+        "pairing_note": (
+            "Location_ID is retained as source metadata but is not the pairing key: "
+            "some dune-field IDs carry survey-day suffixes even when coordinates are identical."
+        ),
+        "endpoint_method": (
+            "Within each coordinate location and Day index, take the median of rows "
+            "with both Volumetric_Water and PI-SWERL_u*t; compare the earliest and "
+            "latest days with complete paired values."
+        ),
+        "empirical_measurement_column": "PI-SWERL_u*t",
+        "theoretical_estimate_columns_excluded": [
+            "Fecan_u*td",
+            "Bagnold_u*t",
+            "FecanBagnold_u*tw",
+            "ShaoLu_u*t",
+            "FecanShaoLu_u*tw",
+        ],
+        "units": "Source-native values only; no unit conversion or unit inference is performed.",
+        "input_rows": len(rows),
+        "rows_excluded_invalid_coordinate": excluded_invalid_coordinate,
+        "rows_excluded_invalid_day": excluded_invalid_day,
+        "rows_excluded_missing_moisture_or_empirical_threshold": excluded_missing_pair_metric,
+        "coordinate_locations_with_multiple_complete_days": locations_with_multiple_days,
+        "eligible_paired_locations": len(location_results),
+        "summary_by_site": summary_by_site,
+        "paired_location_details": location_results,
+        "interpretation": (
+            "A repeated-location descriptive check of the published Lees Ferry dry-down "
+            "experiment. Endpoint differences are not independent samples, a causal "
+            "effect estimate, a transferable threshold model or an Earth-Mars validation."
+        ),
+    }
+
+
 def build_report(input_dir: Path) -> dict[str, Any]:
     csv_row_accounting: dict[str, dict[str, int]] = {}
     tables = {key: read_table(input_dir, key, csv_row_accounting) for key in FILES}
@@ -292,6 +461,7 @@ def build_report(input_dir: Path) -> dict[str, Any]:
                 "site_level_process_summaries": site_summaries,
                 "threshold_coordinate_records": sum(valid_wgs84(r.get("Latitude_NAD83"), r.get("Longitude _NAD83")) for r in threshold),
                 "threshold_pi_swerl": numeric_summary(threshold, "PI-SWERL_u*t"),
+                "paired_location_drying_response": paired_drying_response(threshold),
                 "threshold_volumetric_water": numeric_summary(threshold, "Volumetric_Water"),
                 "moisture_transect_records": len(tables["moisture"]),
                 "moisture_volumetric_water": numeric_summary(tables["moisture"], "Volumetric_Water"),

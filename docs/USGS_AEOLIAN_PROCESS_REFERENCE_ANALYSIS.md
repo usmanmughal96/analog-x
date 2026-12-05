@@ -53,6 +53,23 @@ The first integrated CI run of the analyzer used the downloaded USGS CSV payload
 
 These are source-table summaries, not new interpretations of geological origin. The LVF source publication itself discusses mixed aeolian and groundwater-discharge deposits; the ANALOG-X report does not recast every sample as pure aeolian sediment. The sample crosswalk also preserves unmatched IDs rather than silently assigning them to a sample location.
 
+## Paired-location dry-down diagnostic
+
+A follow-on analysis was added to the same standard-library analyzer and executed by the scientific CI workflow against the downloaded USGS CSV payload. It uses the 40-row Lees Ferry threshold table and asks a narrower, testable question: **at the same published field coordinate, how did the paired moisture and empirical PI-SWERL threshold fields change between the first and last survey days available for that location?**
+
+Pairing is by source `Site` plus the published NAD83 latitude/longitude pair, rounded only to the eight decimal places present in the source. This avoids splitting one location into multiple samples where its `Location_ID` suffix changes with the survey day (for example, `LFD1.0` and `LFD1.2`). Where a coordinate has multiple rows on one day, the analyzer takes the within-day median for each metric, then compares the earliest and latest days with both measures present. Sandbar and Dunefield results remain separate.
+
+| Setting | Same-coordinate pairs | Moisture decreased | Empirical PI-SWERL threshold decreased | Both decreased | Median endpoint Δ moisture (raw) | Median endpoint Δ PI-SWERL (raw) |
+|---|---:|---:|---:|---:|---:|---:|
+| Sandbar (Day 1 → Day 4) | 8 | 8/8 | 8/8 | 8/8 | −3.95343812 | −0.46483292 |
+| Dunefield (Day 0 → Day 2) | 4 | 0/4 | 3/4 | 0/4 | +2.16445216 | −0.02395744 |
+
+The daily Sandbar medians across the eight coordinate-location medians show the same broad direction: source `Volumetric_Water` fell from 32.35256229 on Day 1 to 24.28003919 on Day 4; empirical `PI-SWERL_u*t` fell from 1.04467433 to 0.55435635. The Dunefield observations span a different interval and move differently: the four-location median moisture rose from 3.69565746 (Day 0) to 4.97665975 (Day 2), while the median empirical PI-SWERL field moved from 0.55844997 to 0.56749831. Do not compare those setting medians as if they came from the same dates or experimental interval.
+
+**Measurement separation:** `PI-SWERL_u*t` is the empirical source column used for the paired comparison. The theoretical Fécan, Bagnold and Shao–Lu estimate columns are explicitly excluded. No unit conversion or unit inference is performed; all deltas are reported in source-native raw units. The USGS paper describes the field campaign as measuring threshold friction velocity under different moisture conditions and reports that empirical threshold declined as sandbar sediment dried (Sankey et al., 2022, [DOI: 10.1029/2022JF006816](https://doi.org/10.1029/2022JF006816)). The ANALOG-X calculation is a descriptive re-analysis of that same campaign, not an independent replication.
+
+**Interpretation boundary:** these 12 coordinate pairs are not 12 independent study sites, the paired endpoints are not a causal estimate, and the observation window is short. The result supports process-aware experiment design and demonstrates why surface setting and time interval must remain explicit. It creates no planetary labels, Earth–Mars process-transfer score, independent validation sample, or ANALOG-X field observations. Reproducible output is nested at `source_release_summary.lees_ferry_process.paired_location_drying_response` in `data/validation/usgs_aeolian_process_reference_analysis.json`.
+
 ## Corrected source-row accounting (5 December 2026)\n\nThe source inventory records intentionally empty comma-delimited rows in three tables. The earlier descriptive analyzer counted those rows as records. The parser now excludes all-empty rows and emits a per-table retained/empty-row accounting object in the generated JSON report. Correct populated-record counts are **61 TLS** (7 all-empty rows excluded), **69 magnetic-susceptibility** (76 excluded) and **69 geochemistry** (72 excluded). The DSM table remains 24. This changes descriptive row counts only; it does not change source bytes, checksums, sample labels or scientific interpretation.\n\n## Scientific and governance limits
 
 - These are external USGS terrestrial research datasets, not measurements collected at ANALOG-X's Pakistan candidate sites.

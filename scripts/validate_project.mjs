@@ -155,6 +155,14 @@ const sourceRegistry = JSON.parse(read("data/source_registry.json"));
 const fieldLedger = JSON.parse(read("data/field_validation/observations.json"));
 const fieldProtocol = JSON.parse(read("science/field_validation_protocol.json"));
 assert(html.includes('href="./global-discovery.html"'), "Main portal is missing the Global Discovery Engine CTA");
+const aeolianPage = read("aeolian-process.html");
+assert(html.includes('href="./aeolian-process.html"'), "Main portal is missing the Aeolian Process Evidence CTA");
+assert(globalPage.includes('href="./aeolian-process.html"'), "Global discovery page is missing the Aeolian Process Evidence link");
+assert(aeolianPage.includes("data/validation/usgs_aeolian_process_reference_analysis.json"), "Aeolian evidence page does not load the generated USGS process report");
+assert(aeolianPage.includes("paired_location_drying_response") && aeolianPage.includes("PI-SWERL_u*t"), "Aeolian evidence page must expose the paired empirical process diagnostic");
+assert(aeolianPage.includes("GENERATED REPORT UNAVAILABLE") && aeolianPage.includes("NO FIGURES SHOWN"), "Aeolian evidence page must fail closed when its generated report is unavailable");
+assert(read("service-worker.js").includes('"./aeolian-process.html"') && read("service-worker.js").includes('"./data/validation/usgs_aeolian_process_reference_analysis.json"'), "Offline cache must include the aeolian process page and report");
+
 assert(html.includes('class="global-featured"'), "Main portal is missing persistent Global Discovery Engine link");
 assert(globalPage.includes("data/global_discovery/global_discovery.json"), "Global discovery page does not load the merged global dataset");
 assert(globalPage.includes("complete" ) && globalPage.includes("partial"), "Global discovery page must distinguish complete from partial scans");

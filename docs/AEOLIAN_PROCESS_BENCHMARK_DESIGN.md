@@ -1,6 +1,6 @@
 # Aeolian process benchmark design
 
-**Design status:** source ingestion and descriptive QA implemented; the task-specific benchmark is designed but not yet labelled or evaluated  
+**Design status:** source ingestion, descriptive QA and paired-location Lees Ferry dry-down diagnostic implemented; the task-specific benchmark remains unlabelled and unevaluated  
 **Snapshot:** 5 December 2026
 
 ## 1. Scope: a process experiment, not a universal analog score
@@ -39,7 +39,7 @@ Exact descriptive outputs are generated during CI and retained as workflow artif
 
 For every source table, preserve its release DOI, item ID, licence, file name, file checksum, CSV headers, row count, record key, coordinate reference, method, and known temporal or spatial support. Compute only source-faithful QA and summaries.
 
-A dossier may say “751 source flux records” or “46 particle-size distributions passed the percentage-sum check”. It may not say “751 independent sites”, “46 independent geological samples” without sample-level reconciliation, or “field-confirmed Mars analog”.
+A dossier may say “751 source flux records” or “46 particle-size distributions passed the percentage-sum check”. It may also report the within-campaign paired result: 8/8 Sandbar locations had lower moisture and empirical PI-SWERL threshold from Day 1 to Day 4; the four Dunefield locations had a different day window and mixed threshold response. It may not say “12 independent study sites”, “46 independent geological samples” without sample-level reconciliation, or “field-confirmed Mars analog”.
 
 ### Level B — Spatial and measurement compatibility (not complete)
 
@@ -105,7 +105,7 @@ For a first release, ANALOG-X should prioritise transfer of measurement protocol
 
 | Priority | Work package | Exit evidence |
 |---|---|---|
-| P0 | Preserve the existing 18-file USGS ingestion, checksums, schema audit, source-table QA and fail-closed tests | CI success and artifact/source inventory |
+| P0 | Preserve the existing 18-file USGS ingestion, checksums, schema audit, source-table QA, paired-location Lees Ferry dry-down diagnostic and fail-closed tests | Scientific CI pass and generated JSON artifact (completed on PR #53) |
 | P0 | Obtain source-backed field extents / survey footprints for PAAD and Lees Ferry / Colorado Plateau records | Cited geometry, CRS, spatial support and curator/source confirmation |
 | P0 | Resolve threshold / flux / topographic-change unit and measurement definitions from source dictionaries and publications | Reviewed variable dictionary with source citations; raw columns preserved |
 | P1 | Co-register Earth process footprints with an explicitly selected Mars aeolian target ROI and its own DEM / geomorphology data | Reproducible geometry/coverage report; no inferred labels |
@@ -114,7 +114,7 @@ For a first release, ANALOG-X should prioritise transfer of measurement protocol
 
 ## 8. Current claim boundary
 
-As of 5 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data and built descriptive process summaries. It has **not** completed PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, a labelled aeolian benchmark, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and QA-audited; task-specific benchmark design prepared”, not “aeolian analogs validated”.
+As of 5 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data, built descriptive process summaries, and computed a paired-location dry-down diagnostic from the Lees Ferry threshold table. It has **not** completed PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, a labelled aeolian benchmark, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and QA-audited, with one within-campaign process diagnostic”, not “aeolian analogs validated”.
 
 ## Sources
 

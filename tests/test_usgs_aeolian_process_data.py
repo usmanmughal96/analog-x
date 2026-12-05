@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.analyze_usgs_aeolian_process_data import FILES, REQUIRED, build_report
+from scripts.analyze_usgs_aeolian_process_data import FILES, REQUIRED, build_report, paired_drying_response
 
 
 def write_table(root, key, rows):
@@ -71,6 +71,7 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertEqual(summary["colorado_plateau_flux"]["flux_records"], 1)
         self.assertEqual(summary["colorado_plateau_flux"]["flux_plot_ids_with_metadata"], 1)
         self.assertEqual(summary["lees_ferry_process"]["threshold_coordinate_records"], 1)
+        self.assertEqual(summary["lees_ferry_process"]["paired_location_drying_response"]["eligible_paired_locations"], 0)
         self.assertEqual(summary["lees_ferry_process"]["site_level_process_summaries"]["Sandbar"]["record_count"], 1)
         self.assertEqual(summary["las_vegas_paleowetland"]["wetland_sample_info_records"], 1)
         texture = summary["las_vegas_paleowetland"]["particle_size_by_sample_type"]
@@ -91,6 +92,45 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertEqual(report["csv_row_accounting"]["magnetic"]["empty_rows_excluded"], 2)
         self.assertEqual(report["csv_row_accounting"]["geochemistry"]["empty_rows_excluded"], 2)
         self.assertTrue(report["interpretation_limits"])
+
+    def test_pairs_repeated_coordinates_when_location_ids_change_by_day(self):
+        rows = [
+            {
+                "Location_ID": "LFD1.0", "Latitude_NAD83": "36.86146798",
+                "Longitude _NAD83": "-111.5971766", "Day": "0", "Site": "Dunefield",
+                "Volumetric_Water": "5", "PI-SWERL_u*t": "0.6",
+            },
+            {
+                "Location_ID": "LFD1.2", "Latitude_NAD83": "36.86146798",
+                "Longitude _NAD83": "-111.5971766", "Day": "2", "Site": "Dunefield",
+                "Volumetric_Water": "3", "PI-SWERL_u*t": "0.5",
+            },
+        ]
+        report = paired_drying_response(rows)
+        self.assertEqual(report["eligible_paired_locations"], 1)
+        self.assertEqual(report["summary_by_site"]["Dunefield"]["locations_with_both_decreased"], 1)
+        detail = report["paired_location_details"][0]
+        self.assertEqual(detail["source_location_ids"], ["LFD1.0", "LFD1.2"])
+        self.assertEqual(detail["first_day_index"], 0)
+        self.assertEqual(detail["last_day_index"], 2)
+        self.assertAlmostEqual(detail["delta_volumetric_water_raw"], -2.0)
+        self.assertAlmostEqual(detail["delta_empirical_pi_swerl_u_star_t_raw"], -0.1)
+        self.assertIn("Fecan_u*td", report["theoretical_estimate_columns_excluded"])
+
+    def test_endpoint_deltas_are_summarized_by_site_not_pooled(self):
+        rows = [
+            {"Location_ID":"A.1","Latitude_NAD83":"36.8","Longitude _NAD83":"-111.6","Day":"1","Site":"Sandbar","Volumetric_Water":"12","PI-SWERL_u*t":"0.5"},
+            {"Location_ID":"A.4","Latitude_NAD83":"36.8","Longitude _NAD83":"-111.6","Day":"4","Site":"Sandbar","Volumetric_Water":"6","PI-SWERL_u*t":"0.3"},
+            {"Location_ID":"B.1","Latitude_NAD83":"36.81","Longitude _NAD83":"-111.61","Day":"1","Site":"Sandbar","Volumetric_Water":"10","PI-SWERL_u*t":"0.4"},
+            {"Location_ID":"B.4","Latitude_NAD83":"36.81","Longitude _NAD83":"-111.61","Day":"4","Site":"Sandbar","Volumetric_Water":"11","PI-SWERL_u*t":"0.5"},
+        ]
+        report = paired_drying_response(rows)
+        sandbar = report["summary_by_site"]["Sandbar"]
+        self.assertEqual(sandbar["eligible_paired_locations"], 2)
+        self.assertEqual(sandbar["locations_with_both_decreased"], 1)
+        self.assertEqual(sandbar["locations_with_both_increased"], 1)
+        self.assertAlmostEqual(sandbar["median_endpoint_delta_volumetric_water_raw"], -2.5)
+        self.assertAlmostEqual(sandbar["median_endpoint_delta_empirical_pi_swerl_u_star_t_raw"], -0.05)
 
     def test_missing_source_file_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:

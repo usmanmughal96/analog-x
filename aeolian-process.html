@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aeolian Process Evidence | ANALOG-X</title>
+<meta name="description" content="A reproducible, source-traceable paired-location analysis of USGS Lees Ferry moisture and empirical aeolian threshold observations.">
+<style>
+:root{color-scheme:light;--bg:#f7f8f6;--paper:#fff;--ink:#14221f;--muted:#66746e;--line:#e1e7e2;--teal:#176a59;--teal-soft:#eaf4f0;--gold:#8a6421;--gold-soft:#f7f1e4;--red:#8b3d3a;--shadow:0 10px 30px rgba(24,43,35,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0 17px;border-bottom:1px solid var(--line)}
+.brand{font-size:12px;font-weight:900;letter-spacing:.13em}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.09em;margin-top:3px}
+.links{display:flex;gap:8px;flex-wrap:wrap}.links a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 10px;font-size:11px;color:#40534b}
+.hero{padding:38px 0 24px;max-width:880px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.15em;color:var(--teal);text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,57px);line-height:1.04;letter-spacing:-.045em;margin:10px 0 14px;max-width:800px}
+.hero p{color:var(--muted);font-size:15px;max-width:800px;margin:0}
+.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #b9d8cd;background:var(--teal-soft);color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.08em;padding:6px 9px;border-radius:99px;margin-top:15px}
+.status.warn{border-color:#e5d1a7;background:var(--gold-soft);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.stat{padding:15px}.stat b{display:block;font-size:27px;letter-spacing:-.03em}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+section{margin:27px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}h2{font-size:21px;letter-spacing:-.025em;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.panel{padding:17px}.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grouphead{display:flex;justify-content:space-between;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:13px}
+.grouphead h3{font-size:16px;margin:0}.grouphead p{margin:3px 0 0;color:var(--muted);font-size:11px}.tag{border-radius:99px;padding:4px 8px;font-size:9px;font-weight:800;white-space:nowrap;background:var(--teal-soft);color:var(--teal)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chartbox{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.charttitle{font-size:11px;font-weight:800}.chartnote{font-size:9px;color:var(--muted);margin-top:1px}.chart{width:100%;height:auto;display:block;margin-top:8px}.chart text{font-size:10px;fill:#76847d}.chart .axis{stroke:#dce4de;stroke-width:1}.chart .line{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.chart .dot{fill:#fff;stroke:var(--teal);stroke-width:2}.chart.gold .line{stroke:#a47a31}.chart.gold .dot{stroke:#a47a31}
+.summaryrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.summary{border:1px solid var(--line);border-radius:8px;padding:9px 10px}.summary b{display:block;font-size:17px}.summary span{font-size:10px;color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff}table{border-collapse:collapse;width:100%;min-width:780px;font-size:11px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f3f6f3;color:#526158;font-size:9px;text-transform:uppercase;letter-spacing:.06em}tbody tr:last-child td{border-bottom:0}td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.method{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.method p{margin:5px 0;color:var(--muted);font-size:12px}.callout{background:#f4f6f3;border-left:3px solid var(--gold);border-radius:8px;padding:13px 15px;color:#536058;font-size:12px}
+.sources{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}.source{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px}
+.note{font-size:11px;color:var(--muted)}.empty{border:1px dashed #c8d4cc;background:#fff;padding:20px;border-radius:10px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:17px 0;margin-top:35px;color:var(--muted);font-size:10px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.groups,.method{grid-template-columns:1fr}}@media(max-width:580px){.wrap{padding:15px}.charts,.summaryrow{grid-template-columns:1fr}.links{gap:5px}.links a{font-size:10px;padding:6px 8px}.hero{padding-top:27px}.grid{gap:7px}.stat{padding:12px}.stat b{font-size:23px}.sectionhead{display:block}}
+</style>
+<script defer src="./assets/analogx-analytics.js?v=20261128"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand">ANALOG-X<small>AEOLIAN PROCESS EVIDENCE</small></div>
+ <nav class="links" aria-label="Research navigation">
+  <a href="./index.html">Evidence operations</a><a href="./global-discovery.html">Global discovery</a><a href="./suparco-evidence.html">SUPARCO</a>
+ </nav>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow">External USGS data · Lees Ferry · March 2021</div>
+ <h1>A field-process check, not a planetary similarity score.</h1>
+ <p>At repeated coordinates, compare the published moisture field with the empirical PI-SWERL threshold field. Keep Sandbar and Dunefield observations separate, preserve the source-day windows, and make the measurement limits visible.</p>
+ <div id="reportStatus" class="status warn">LOADING WORKFLOW-GENERATED REPORT</div>
+</section>
+<div id="reportUnavailable" class="empty" hidden>
+ <b>The generated process report is not available in this build.</b>
+ <p>Open the analysis documentation or inspect the scientific workflow artifact. No figures are estimated from partial data.</p>
+ <p><a href="./docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md">Read the reproducible analysis ↗</a> · <a href="https://github.com/usmanmughal96/analog-x/actions/workflows/global-ranking-release.yml">Open scientific workflow ↗</a></p>
+</div>
+<div id="reportContent" hidden>
+<div class="grid" id="stats"></div>
+<section>
+ <div class="sectionhead"><div><h2>Two settings, two observation windows</h2><p>Each chart is scaled within its own setting and metric. Raw source values are shown without unit conversion.</p></div></div>
+ <div class="groups" id="groupCards"></div>
+</section>
+<section>
+ <div class="sectionhead"><div><h2>Coordinate-level paired endpoints</h2><p>One row per repeated coordinate; the source Location_ID values are retained for traceability.</p></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Setting</th><th>Source IDs</th><th>Coordinate · NAD83</th><th>Day window</th><th>Δ moisture · raw</th><th>Δ empirical PI-SWERL · raw</th><th>Both fell?</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+ <p class="note">The paired locations are within one USGS campaign, not independent study sites. Endpoint deltas have unequal observation windows between settings.</p>
+</section>
+<section>
+ <div class="sectionhead"><div><h2>Method and claim boundary</h2><p>What the analyzer does and what this result cannot establish.</p></div></div>
+ <div class="method">
+  <article class="panel"><h3 style="font-size:14px;margin:0">Pairing rule</h3><p>Group by source Site plus identical published NAD83 latitude/longitude values. Location_ID is not the join key because day-suffixed IDs can refer to the same coordinate. For each location and Day, take the median of rows with both Volumetric_Water and PI-SWERL_u*t. Compare its earliest and latest complete days.</p><p><b>Empirical field:</b> <code>PI-SWERL_u*t</code>.</p><p><b>Excluded:</b> Fécan, Bagnold and Shao–Lu theoretical estimate columns. No unit conversion or unit inference is performed.</p></article>
+  <aside class="callout"><b>Interpretation:</b> a within-campaign descriptive check of one short field study. It is not a causal effect estimate, independent replication, Mars analogue label, Earth–Mars process-transfer score, field validation at an ANALOG-X Pakistan site, or rover/mission-safety assessment.</aside>
+ </div>
+</section>
+<section>
+ <div class="sectionhead"><div><h2>Source record and publication</h2><p>Original release and peer-reviewed study provide the context for the re-analysis.</p></div></div>
+ <div class="sources">
+  <a class="source" href="https://doi.org/10.5066/P91WBUYO" target="_blank" rel="noopener">USGS Lees Ferry data release ↗</a>
+  <a class="source" href="https://doi.org/10.1029/2022JF006816" target="_blank" rel="noopener">Sankey et al. (2022) study ↗</a>
+  <a class="source" href="./data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv">Original threshold CSV ↗</a>
+  <a class="source" href="./data/validation/usgs_aeolian_process_reference_analysis.json">Generated JSON evidence ↗</a>
+  <a class="source" href="./docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md">Benchmark protocol ↗</a>
+ </div>
+ <p class="note" id="generatedAt" style="margin-top:10px"></p>
+</section>
+</div>
+</main>
+<footer>ANALOG-X · External research data · Independent research prototype · No NASA endorsement implied · <a href="https://github.com/usmanmughal96/analog-x">Source repository</a></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=value=>Number(value).toFixed(5);
+function lineChart(values,key,title,klass){
+ const vals=values.map(x=>Number(x[key]));
+ const min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=max-min||1;
+ const width=620,height=205,left=50,right=16,top=16,bottom=38;
+ const x=i=>left+(values.length<2?0:i*(width-left-right)/(values.length-1));
+ const y=v=>top+(max-v)*(height-top-bottom)/range;
+ const points=vals.map((v,i)=>x(i)+","+y(v)).join(" ");
+ const low=min,high=max;
+ const ticks=[0,1,2].map(i=>low+(high-low)*i/2);
+ const axes=ticks.map(v=>'<line class="axis" x1="'+left+'" x2="'+(width-right)+'" y1="'+y(v)+'" y2="'+y(v)+'"></line><text x="'+(left-8)+'" y="'+(y(v)+3)+'" text-anchor="end">'+esc(v.toFixed(3))+'</text>').join("");
+ const dots=vals.map((v,i)=>'<circle class="dot" cx="'+x(i)+'" cy="'+y(v)+'" r="4"></circle>'+'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle">D'+esc(values[i].day_index)+'</text>').join("");
+ return '<div class="chartbox"><div class="charttitle">'+esc(title)+'</div><div class="chartnote">Median across coordinate-location medians · raw field values</div><svg class="chart '+klass+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(title)+' trend chart">'+axes+'<polyline class="line" points="'+points+'"></polyline>'+dots+'</svg></div>';
+}
+function groupCard(site,summary){
+ const isSand=site==="Sandbar";
+ const rows=summary.daily_series||[];
+ const moisture="median_volumetric_water_raw_across_location_medians";
+ const pi="median_empirical_pi_swerl_u_star_t_raw_across_location_medians";
+ const start=rows.length?rows[0].day_index:"—",end=rows.length?rows[rows.length-1].day_index:"—";
+ const both=summary.locations_with_both_decreased||0;
+ const tag=isSand?'<span class="tag">SAND BAR</span>':'<span class="tag gold">DUNE FIELD</span>';
+ const interval=isSand?"Day 1 → Day 4 · 16–19 Mar 2021":"Day 0 → Day 2 · 15–17 Mar 2021";
+ return '<article class="panel"><div class="grouphead"><div><h3>'+esc(site)+'</h3><p>'+esc(interval)+'</p></div>'+tag+'</div><div class="charts">'+lineChart(rows,moisture,"Moisture field","") + lineChart(rows,pi,"Empirical PI-SWERL threshold","gold")+'</div><div class="summaryrow"><div class="summary"><b>'+summary.eligible_paired_locations+'/'+summary.coordinate_locations_with_any_paired_day+'</b><span>repeated coordinate pairs / locations</span></div><div class="summary"><b>'+both+'/'+summary.eligible_paired_locations+'</b><span>locations where both endpoint values fell</span></div></div></article>';
+}
+function render(report){
+ const paired=report.source_release_summary.lees_ferry_process.paired_location_drying_response;
+ if(!paired||paired.status!=="computed_exploratory_paired_location_diagnostic")throw Error("Paired-location diagnostic missing");
+ const sites=paired.summary_by_site||{};
+ if(!sites.Sandbar||!sites.Dunefield)throw Error("Expected source settings missing");
+ $("stats").innerHTML=[
+  [String(paired.eligible_paired_locations),"same-coordinate paired locations"],
+  [String(sites.Sandbar.eligible_paired_locations),"Sandbar · Day 1–4"],
+  [String(sites.Dunefield.eligible_paired_locations),"Dunefield · Day 0–2"],
+  [String(report.governance.analogx_physical_field_observations_created)+" / "+String(report.governance.benchmark_labels_created),"ANALOG-X field observations / benchmark labels"]
+ ].map(item=>'<article class="stat"><b>'+esc(item[0])+'</b><span>'+esc(item[1])+'</span></article>').join("");
+ $("groupCards").innerHTML=groupCard("Sandbar",sites.Sandbar)+groupCard("Dunefield",sites.Dunefield);
+ const rows=paired.paired_location_details||[];
+ $("pairRows").innerHTML=rows.map(item=>{
+  const deltaBoth=item.both_decreased?"Yes":"No";
+  return "<tr><td>"+esc(item.site)+"</td><td>"+esc((item.source_location_ids||[]).join(", "))+"</td><td class='num'>"+esc(Number(item.latitude_nad83).toFixed(8))+"<br>"+esc(Number(item.longitude_nad83).toFixed(8))+"</td><td class='num'>D"+esc(item.first_day_index)+" → D"+esc(item.last_day_index)+"</td><td class='num'>"+esc(fmt(item.delta_volumetric_water_raw))+"</td><td class='num'>"+esc(fmt(item.delta_empirical_pi_swerl_u_star_t_raw))+"</td><td>"+esc(deltaBoth)+"</td></tr>";
+ }).join("");
+ $("generatedAt").textContent="Analyzer generated at "+String(report.generated_at_utc||"timestamp unavailable")+". Source file counts and governance are preserved in the JSON report.";
+ $("reportContent").hidden=false;
+ $("reportStatus").classList.remove("warn");
+ $("reportStatus").textContent="REPORT LOADED · "+paired.eligible_paired_locations+" PAIRED LOCATIONS";
+}
+fetch("./data/validation/usgs_aeolian_process_reference_analysis.json",{cache:"no-cache"})
+ .then(response=>{if(!response.ok)throw new Error("Report HTTP "+response.status);return response.json();})
+ .then(render)
+ .catch(error=>{
+  $("reportUnavailable").hidden=false;
+  $("reportStatus").textContent="GENERATED REPORT UNAVAILABLE · NO FIGURES SHOWN";
+  $("reportStatus").classList.add("warn");
+  console.warn("ANALOG-X aeolian evidence report unavailable",error);
+ });
+})();
+</script>
+</body>
+</html>
