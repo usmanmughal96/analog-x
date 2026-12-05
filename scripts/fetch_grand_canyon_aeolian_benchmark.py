@@ -14,6 +14,7 @@ import io
 import json
 import math
 import re
+import statistics
 import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
