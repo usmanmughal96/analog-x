@@ -338,12 +338,14 @@ def paired_landcover_change_diagnostic(
 ) -> dict[str, Any]:
     """Summarise paired active/inactive change metrics within the same source site."""
     interval_rows = [row for row in rows if str(row.get("Surv_Int") or "").strip() == interval_code]
-    by_site: dict[int, dict[str, dict[str, float]]] = {}
+    by_site: dict[int, dict[str, float]] = {}
     for row in interval_rows:
         try:
             site_id = int(row["Site_No"])
         except (KeyError, TypeError, ValueError):
             continue
+        if site_id in by_site:
+            raise ValueError(f"Duplicate Site_No {site_id} in survey interval {interval_code}")
         values = by_site.setdefault(site_id, {})
         for state, field in (
             ("active", "Dune_Act_Ztot"),
