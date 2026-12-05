@@ -199,6 +199,40 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(enriched["summary"]["items_with_detail_retrieved"], 1)
         self.assertEqual(enriched["summary"]["downloaded_source_datasets"], 0)
 
+    def test_new_grand_canyon_aeolian_releases_are_prioritized_for_detail(self):
+        atlas = summarize_item({
+            "id": "6a8de9511ba49bbf954e505e",
+            "title": "Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas",
+            "summary": "58 source-bordering dunefields.",
+        }, "Aeolian")
+        change = summarize_item({
+            "id": "6924db3fd4be022d9b2fdf26",
+            "title": "Imagery, topography, and landscape change derived from data collected between 1984 and 2021 for Colorado River-sourced aeolian dunefields within Grand Canyon National Park, Arizona",
+            "summary": "24 mapped dunefields with polygon and topographic change data.",
+        }, "Aeolian")
+        ordinary = summarize_item({
+            "id": "ordinary-dune",
+            "title": "Generic aeolian dune metadata",
+            "summary": "A general dune dataset.",
+        }, "Aeolian")
+        inventory = build_inventory([{
+            "query": "Aeolian",
+            "items": [ordinary, change, atlas],
+        }])
+        payloads = [
+            {"id": atlas["item_id"], "title": atlas["title"], "files": [{"name": "environmental.csv", "url": "https://example.org/environmental.csv"}]},
+            {"id": change["item_id"], "title": change["title"], "files": [{"name": "spatial-data.zip", "url": "https://example.org/spatial-data.zip"}]},
+        ]
+        session = FakeSession(payloads)
+        enriched = enrich_inventory_items(session, inventory, max_detail_items=2)
+        self.assertEqual([call["url"].rsplit("/", 1)[-1] for call in session.calls], [
+            "6a8de9511ba49bbf954e505e",
+            "6924db3fd4be022d9b2fdf26",
+        ])
+        self.assertEqual(enriched["summary"]["items_with_files"], 2)
+        self.assertEqual(enriched["summary"]["items_with_detail_retrieved"], 2)
+        self.assertTrue(all(item["benchmark_label"] is None for item in enriched["items"]))
+
     def test_item_detail_limit_is_enforced(self):
         inventory = build_inventory([{
             "query": "PAAD",
