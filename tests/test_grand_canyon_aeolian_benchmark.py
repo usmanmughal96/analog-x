@@ -9,6 +9,7 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     SOURCES,
     build_report,
     csv_summary,
+    environmental_metadata_qa,
     safe_zip_inventory,
     select_source_item,
 )
@@ -58,6 +59,19 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(summary["record_count"], 2)
         self.assertEqual(summary["empty_rows"], 1)
         self.assertEqual(summary["header"], ["Site_ID", "Area_m2"])
+
+    def test_environmental_metadata_does_not_infer_unspecified_units(self):
+        raw = b"""<metadata><idinfo><citation><citeinfo><title>Environmental table</title></citeinfo></citation></idinfo><eainfo><detailed>
+        <attr><attrlabl>Area_m2</attrlabl><attrdef>Area of each dune in square meters.</attrdef></attr>
+        <attr><attrlabl>DistRivCen</attrlabl><attrdef>Distance to the center of the river channel.</attrdef></attr>
+        <attr><attrlabl>DASTD</attrlabl><attrdef>Dominant aeolian sand transport direction.</attrdef></attr>
+        </detailed></eainfo></metadata>"""
+        report = environmental_metadata_qa(raw)
+        self.assertEqual(report["attribute_count"], 3)
+        self.assertEqual(report["attributes"][0]["unit_interpretation"], "square metres")
+        self.assertIn("DistRivCen", report["fields_with_unspecified_units"])
+        self.assertIn("do not infer", report["attributes"][1]["unit_interpretation"])
+        self.assertIn("not applicable", report["attributes"][2]["unit_interpretation"])
 
     def test_zip_inventory_reports_shapefile_components_and_csv_tables(self):
         raw = make_zip({
