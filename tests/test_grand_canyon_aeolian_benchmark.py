@@ -12,6 +12,7 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     environmental_metadata_qa,
     safe_zip_inventory,
     select_source_item,
+    validate_site_interval_uniqueness,
 )
 
 
@@ -133,6 +134,35 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
             paired_landcover_change_diagnostic(rows + [missing_site_row], "T3")
+
+        malformed_measurement_row = {
+            "Site_No": "5",
+            "Surv_Int": "T3",
+            "Dune_Act_Ztot": "not-a-number",
+            "Dune_Inact_Ztot": "2",
+        }
+        with self.assertRaisesRegex(ValueError, "Invalid numeric value for Dune_Act_Ztot"):
+            paired_landcover_change_diagnostic(rows + [malformed_measurement_row], "T3")
+
+    def test_site_interval_integrity_rejects_duplicates_and_bad_keys_across_all_intervals(self):
+        valid_rows = [
+            {"Site_No": "1", "Surv_Int": "T1"},
+            {"Site_No": "1", "Surv_Int": "T2"},
+            {"Site_No": "2", "Surv_Int": "T3"},
+        ]
+        self.assertEqual(validate_site_interval_uniqueness(valid_rows), 3)
+
+        duplicate_t2 = valid_rows + [{"Site_No": "1", "Surv_Int": "T2"}]
+        with self.assertRaisesRegex(ValueError, "Duplicate \(Site_No, Surv_Int\)"):
+            validate_site_interval_uniqueness(duplicate_t2)
+
+        malformed_site = valid_rows + [{"Site_No": "", "Surv_Int": "T4"}]
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
+            validate_site_interval_uniqueness(malformed_site)
+
+        missing_interval = valid_rows + [{"Site_No": "3", "Surv_Int": ""}]
+        with self.assertRaisesRegex(ValueError, "Missing Surv_Int"):
+            validate_site_interval_uniqueness(missing_interval)
 
     def test_source_identity_requires_exact_doi_detail_and_cc0(self):
         source = SOURCES[0]
