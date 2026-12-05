@@ -229,6 +229,230 @@ def safe_zip_inventory(raw: bytes, filename: str) -> dict[str, Any]:
         }
 
 
+def parse_fgdc_domains(raw: bytes, attribute_name: str) -> dict[str, Any]:
+    root = ET.fromstring(raw)
+    result = {
+        "title": root.findtext(".//idinfo/citation/citeinfo/title"),
+        "abstract": root.findtext(".//idinfo/descript/abstract"),
+        "attribute": None,
+    }
+    for attr in root.findall(".//attr"):
+        if (attr.findtext("attrlabl") or "").strip() == attribute_name:
+            result["attribute"] = {
+                "definition": (attr.findtext("attrdef") or "").strip(),
+                "domains": [
+                    {
+                        "value": (domain.findtext("edomv") or "").strip(),
+                        "definition": (domain.findtext("edomvd") or "").strip(),
+                    }
+                    for domain in attr.findall(".//edom")
+                ],
+            }
+            break
+    return result
+
+
+def environmental_table_qa(raw: bytes) -> dict[str, Any]:
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    rows = list(reader)
+    fields = list(reader.fieldnames or [])
+    if len(rows) != 58:
+        raise ValueError(f"Expected 58 Grand Canyon Dune Atlas rows, found {len(rows)}")
+    ids = [str(row.get("DunefieldI") or "").strip() for row in rows]
+    names = [str(row.get("Dunefield") or "").strip() for row in rows]
+    if len(set(ids)) != 58 or len(set(names)) != 58 or any(not x for x in ids + names):
+        raise ValueError("Grand Canyon Dune Atlas IDs/names are missing or duplicated")
+    missing = {
+        field: sum(not str(row.get(field) or "").strip() for row in rows)
+        for field in fields
+    }
+    return {
+        "record_count": len(rows),
+        "column_count": len(fields),
+        "columns": fields,
+        "unique_dunefield_ids": len(set(ids)),
+        "unique_dunefield_names": len(set(names)),
+        "missing_values_per_column": missing,
+        "all_columns_complete": all(value == 0 for value in missing.values()),
+        "interpretation": "58 site-level environmental records; identifiers are source-defined Dune Atlas IDs, not ANALOG-X benchmark labels.",
+    }
+
+
+def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
+        xml_names = [name for name in archive.namelist() if name.lower().endswith(".xml")]
+        if len(csv_names) != 1 or len(xml_names) != 1:
+            raise ValueError("Unexpected Grand Canyon tabular archive contents")
+        rows = list(csv.DictReader(io.StringIO(archive.read(csv_names[0]).decode("utf-8-sig"))))
+        if len(rows) != 88:
+            raise ValueError(f"Expected 88 topographic-change rows, found {len(rows)}")
+        sites = sorted({int(row["Site_No"]) for row in rows})
+        intervals: dict[str, int] = {}
+        for row in rows:
+            interval = str(row.get("Surv_Int") or "").strip()
+            intervals[interval] = intervals.get(interval, 0) + 1
+        if len(sites) != 24 or intervals != {"T1": 16, "T2": 24, "T3": 24, "T4": 24}:
+            raise ValueError(f"Unexpected site/interval structure: sites={len(sites)}, intervals={intervals}")
+        t3 = [row for row in rows if row["Surv_Int"] == "T3"]
+
+        def mean(field: str) -> dict[str, Any]:
+            values = []
+            for row in t3:
+                raw_value = str(row.get(field) or "").strip()
+                if raw_value.upper() in {"", "NA", "N/A", "NULL"}:
+                    continue
+                value = float(raw_value)
+                if math.isfinite(value):
+                    values.append(value)
+            return {"n": len(values), "mean": sum(values) / len(values) if values else None}
+
+        reproduced = {
+            "Dune_Ztot": {"computed": mean("Dune_Ztot"), "published_mean_mm_per_year": 4.8},
+            "Dune_Act_Ztot": {"computed": mean("Dune_Act_Ztot"), "published_mean_mm_per_year": 6.56},
+            "Dune_Inact_Ztot": {"computed": mean("Dune_Inact_Ztot"), "published_mean_mm_per_year": 1.51},
+            "Dune_Act_Znet": {"computed": mean("Dune_Act_Znet"), "published_mean_mm_per_year": -1.98},
+            "Dune_Inact_Znet": {"computed": mean("Dune_Inact_Znet"), "published_mean_mm_per_year": 0.05},
+        }
+        for name, values in reproduced.items():
+            observed = values["computed"]["mean"]
+            if observed is None or abs(observed - values["published_mean_mm_per_year"]) > 0.05:
+                raise ValueError(f"Downloaded topographic table does not reproduce published T3 mean for {name}")
+        interval_metadata = parse_fgdc_domains(archive.read(xml_names[0]), "Surv_Int")
+        return {
+            "csv_member": csv_names[0],
+            "metadata_member": xml_names[0],
+            "record_count": len(rows),
+            "unique_site_ids": len(sites),
+            "site_ids": sites,
+            "survey_interval_counts": intervals,
+            "survey_interval_definitions": interval_metadata["attribute"],
+            "t3_2013_2021_published_summary_reproduction": reproduced,
+            "published_units": "mm yr-1, as defined in the peer-reviewed paper",
+            "publication_doi": "10.1029/2025JF009087",
+            "publication_reproduction_passed": True,
+            "interpretation_limit": "This reproduces published Earth-study summaries; it is not an Earth-to-Mars transferability test.",
+        }
+
+
+def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        safe_zip_inventory(raw, "Shapefile_datasets.zip")
+        shp_names = [info.filename for info in infos if info.filename.lower().endswith(".shp")]
+        csv_names = [info.filename for info in infos if info.filename.lower().endswith(".csv")]
+        xml_names = [info.filename for info in infos if info.filename.lower().endswith("_metadata.xml")]
+        if len(shp_names) != 1 or len(csv_names) != 1 or not xml_names:
+            raise ValueError("Unexpected 2021 land-cover shapefile archive structure")
+        with tempfile.TemporaryDirectory() as temp:
+            archive.extractall(temp)
+            shp_path = Path(temp) / shp_names[0]
+            reader = shapefile.Reader(str(shp_path))
+            fields = [field[0] for field in reader.fields[1:]]
+            if not {"Class", "Zone", "SiteNo"}.issubset(fields):
+                raise ValueError(f"Unexpected land-cover shapefile fields: {fields}")
+            records = reader.records()
+            shapes = reader.shapes()
+            if len(records) != 331 or len(shapes) != 331:
+                raise ValueError(f"Expected 331 land-cover features, found {len(shapes)}")
+            prj_path = shp_path.with_suffix(".prj")
+            if not prj_path.exists():
+                raise ValueError("Land-cover shapefile is missing its .prj")
+            crs = CRS.from_wkt(prj_path.read_text(encoding="utf-8"))
+            raw_geometries = []
+            fixed_geometries = []
+            invalid_reasons: dict[str, int] = {}
+            class_counts: dict[str, int] = {}
+            zone_counts: dict[str, int] = {}
+            site_ids = set()
+            shapefile_attributes = []
+            area_delta = 0.0
+            for shp, record in zip(shapes, records):
+                props = dict(zip(fields, record))
+                site_ids.add(int(props["SiteNo"]))
+                class_name = str(props["Class"])
+                zone_name = str(props["Zone"])
+                class_counts[class_name] = class_counts.get(class_name, 0) + 1
+                zone_counts[zone_name] = zone_counts.get(zone_name, 0) + 1
+                shapefile_attributes.append((class_name, zone_name, int(props["SiteNo"])))
+                geom = shapely_shape(shp.__geo_interface__)
+                raw_geometries.append(geom)
+                if not geom.is_valid:
+                    reason = explain_validity(geom).split("[")[0]
+                    invalid_reasons[reason] = invalid_reasons.get(reason, 0) + 1
+                fixed = make_valid(geom)
+                fixed_geometries.append(fixed)
+                area_delta += abs(fixed.area - geom.area)
+            sidecar = list(csv.DictReader(io.StringIO(archive.read(csv_names[0]).decode("utf-8-sig"))))
+            sidecar_attributes = [
+                (str(row["Class"]), str(row["Zone"]), int(row["SiteNo"]))
+                for row in sidecar
+            ]
+            from collections import Counter
+            attribute_match = Counter(shapefile_attributes) == Counter(sidecar_attributes)
+            if not attribute_match:
+                raise ValueError("Land-cover CSV sidecar does not match shapefile attributes")
+            groups: dict[tuple[int, str], list[tuple[str, Any]]] = {}
+            for class_name, zone_name, site_no in shapefile_attributes:
+                index = len([1 for _ in []])  # placeholder replaced below
+            groups = {}
+            for index, (class_name, zone_name, site_no) in enumerate(shapefile_attributes):
+                groups.setdefault((site_no, zone_name), []).append((class_name, fixed_geometries[index]))
+            overlap_pairs = 0
+            overlap_area = 0.0
+            max_overlap = 0.0
+            for group in groups.values():
+                for i in range(len(group)):
+                    for j in range(i + 1, len(group)):
+                        if group[i][0] == group[j][0]:
+                            continue
+                        area = group[i][1].intersection(group[j][1]).area
+                        if area > 0.1:
+                            overlap_pairs += 1
+                            overlap_area += area
+                            max_overlap = max(max_overlap, area)
+            xml_root = ET.fromstring(archive.read(xml_names[0]))
+            class_definitions = {}
+            zone_definitions = {}
+            for attr in xml_root.findall(".//attr"):
+                label = (attr.findtext("attrlabl") or "").strip()
+                if label in {"Class", "Zone"}:
+                    target = class_definitions if label == "Class" else zone_definitions
+                    target["definition"] = (attr.findtext("attrdef") or "").strip()
+                    target["domains"] = {
+                        (domain.findtext("edomv") or "").strip(): (domain.findtext("edomvd") or "").strip()
+                        for domain in attr.findall(".//edom")
+                    }
+            authority = crs.to_authority()
+            return {
+                "shapefile_member": shp_names[0],
+                "feature_count": len(shapes),
+                "geometry_type": sorted({geom.geom_type for geom in raw_geometries}),
+                "field_names": fields,
+                "crs_name": crs.name,
+                "crs_authority": authority,
+                "axis_units": [axis.unit_name for axis in crs.axis_info],
+                "site_count": len(site_ids),
+                "site_ids": sorted(site_ids),
+                "class_counts": class_counts,
+                "zone_counts": zone_counts,
+                "csv_sidecar_member": csv_names[0],
+                "csv_sidecar_record_count": len(sidecar),
+                "csv_sidecar_matches_shapefile_attributes": attribute_match,
+                "valid_geometry_count": sum(geom.is_valid for geom in raw_geometries),
+                "invalid_geometry_count": sum(not geom.is_valid for geom in raw_geometries),
+                "invalid_geometry_reasons": invalid_reasons,
+                "make_valid_area_delta_total_m2_diagnostic_only": area_delta,
+                "same_site_zone_cross_class_overlap_pairs_over_0_1_m2_after_in_memory_make_valid": overlap_pairs,
+                "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": overlap_area,
+                "same_site_zone_max_cross_class_overlap_m2_pairwise_diagnostic": max_overlap,
+                "published_class_definitions": class_definitions,
+                "published_zone_definitions": zone_definitions,
+                "raw_geometries_modified_or_rewritten": False,
+                "interpretation_limit": "78 raw features are flagged for ring self-intersections by Shapely. make_valid is used only in memory for diagnostic area/overlap checks; original geometries remain unchanged. Source-author review is required before polygon-area or candidate-intersection use.",
+            }
+
+
 def inspect_asset(raw: bytes, filename: str) -> dict[str, Any]:
     lower = filename.lower()
     if lower.endswith(".csv"):
