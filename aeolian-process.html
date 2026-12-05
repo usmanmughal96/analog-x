@@ -55,12 +55,12 @@ footer{border-top:1px solid var(--line);padding:17px 0;margin-top:35px;color:var
 <div id="reportContent" hidden>
 <div class="grid" id="stats"></div>
 <section>
- <div class="sectionhead"><div><h2>Two settings, two observation windows</h2><p>Each chart is scaled within its own setting and metric. Raw source values are shown without unit conversion.</p></div></div>
+ <div class="sectionhead"><div><h2>Two settings, two observation windows</h2><p>Each chart is scaled within its own setting and metric. Values remain in source units; units are identified from the original study.</p></div></div>
  <div class="groups" id="groupCards"></div>
 </section>
 <section>
  <div class="sectionhead"><div><h2>Coordinate-level paired endpoints</h2><p>One row per repeated coordinate; the source Location_ID values are retained for traceability.</p></div></div>
- <div class="tablewrap"><table><thead><tr><th>Setting</th><th>Source IDs</th><th>Coordinate · NAD83</th><th>Day window</th><th>Δ moisture · raw</th><th>Δ empirical PI-SWERL · raw</th><th>Both fell?</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+ <div class="tablewrap"><table><thead><tr><th>Setting</th><th>Source IDs</th><th>Coordinate · NAD83</th><th>Day window</th><th id="moistureDeltaHeader">Δ moisture</th><th id="thresholdDeltaHeader">Δ empirical PI-SWERL</th><th>Both fell?</th></tr></thead><tbody id="pairRows"></tbody></table></div>
  <p class="note">The paired locations are within one USGS campaign, not independent study sites. Endpoint deltas have unequal observation windows between settings.</p>
 </section>
 <section>
@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:17px 0;margin-top:35px;color:var
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=value=>Number(value).toFixed(5);
-function lineChart(values,key,title,klass){
+function lineChart(values,key,title,unit,klass){
  const vals=values.map(x=>Number(x[key]));
  const min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=max-min||1;
  const width=620,height=205,left=50,right=16,top=16,bottom=38;
@@ -102,9 +102,9 @@ function lineChart(values,key,title,klass){
  const ticks=[0,1,2].map(i=>low+(high-low)*i/2);
  const axes=ticks.map(v=>'<line class="axis" x1="'+left+'" x2="'+(width-right)+'" y1="'+y(v)+'" y2="'+y(v)+'"></line><text x="'+(left-8)+'" y="'+(y(v)+3)+'" text-anchor="end">'+esc(v.toFixed(3))+'</text>').join("");
  const dots=vals.map((v,i)=>'<circle class="dot" cx="'+x(i)+'" cy="'+y(v)+'" r="4"></circle>'+'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle">D'+esc(values[i].day_index)+'</text>').join("");
- return '<div class="chartbox"><div class="charttitle">'+esc(title)+'</div><div class="chartnote">Median across coordinate-location medians · raw field values</div><svg class="chart '+klass+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(title)+' trend chart">'+axes+'<polyline class="line" points="'+points+'"></polyline>'+dots+'</svg></div>';
+ return '<div class="chartbox"><div class="charttitle">'+esc(title)+'</div><div class="chartnote">Median across coordinate-location medians · ${esc(unit)}</div><svg class="chart '+klass+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(title)+' trend chart">'+axes+'<polyline class="line" points="'+points+'"></polyline>'+dots+'</svg></div>';
 }
-function groupCard(site,summary){
+function groupCard(site,summary,units){
  const isSand=site==="Sandbar";
  const rows=summary.daily_series||[];
  const moisture="median_volumetric_water_raw_across_location_medians";
@@ -113,9 +113,14 @@ function groupCard(site,summary){
  const both=summary.locations_with_both_decreased||0;
  const tag=isSand?'<span class="tag">SAND BAR</span>':'<span class="tag gold">DUNE FIELD</span>';
  const interval=isSand?"Day 1 → Day 4 · 16–19 Mar 2021":"Day 0 → Day 2 · 15–17 Mar 2021";
- return '<article class="panel"><div class="grouphead"><div><h3>'+esc(site)+'</h3><p>'+esc(interval)+'</p></div>'+tag+'</div><div class="charts">'+lineChart(rows,moisture,"Moisture field","") + lineChart(rows,pi,"Empirical PI-SWERL threshold","gold")+'</div><div class="summaryrow"><div class="summary"><b>'+summary.eligible_paired_locations+'/'+summary.coordinate_locations_with_any_paired_day+'</b><span>repeated coordinate pairs / locations</span></div><div class="summary"><b>'+both+'/'+summary.eligible_paired_locations+'</b><span>locations where both endpoint values fell</span></div></div></article>';
+ return '<article class="panel"><div class="grouphead"><div><h3>'+esc(site)+'</h3><p>'+esc(interval)+'</p></div>'+tag+'</div><div class="charts">'+lineChart(rows,moisture,"Moisture field",units.Volumetric_Water.unit,"") + lineChart(rows,pi,"Empirical PI-SWERL threshold",units["PI-SWERL_u*t"].unit,"gold")+'</div><div class="summaryrow"><div class="summary"><b>'+summary.eligible_paired_locations+'/'+summary.coordinate_locations_with_any_paired_day+'</b><span>repeated coordinate pairs / locations</span></div><div class="summary"><b>'+both+'/'+summary.eligible_paired_locations+'</b><span>locations where both endpoint values fell</span></div></div></article>';
 }
 function render(report){
+ const measurementMetadata=report.measurement_metadata&&report.measurement_metadata.lees_ferry_2021;
+ const units=measurementMetadata&&measurementMetadata.variables;
+ if(!units||!units.Volumetric_Water||!units["PI-SWERL_u*t"])throw Error("Source-verified measurement units missing");
+ $("moistureDeltaHeader").textContent="Δ moisture ("+units.Volumetric_Water.unit+")";
+ $("thresholdDeltaHeader").textContent="Δ empirical PI-SWERL ("+units["PI-SWERL_u*t"].unit+")";
  const paired=report.source_release_summary.lees_ferry_process.paired_location_drying_response;
  if(!paired||paired.status!=="computed_exploratory_paired_location_diagnostic")throw Error("Paired-location diagnostic missing");
  const sites=paired.summary_by_site||{};
@@ -126,7 +131,7 @@ function render(report){
   [String(sites.Dunefield.eligible_paired_locations),"Dunefield · Day 0–2"],
   [String(report.governance.analogx_physical_field_observations_created)+" / "+String(report.governance.benchmark_labels_created),"ANALOG-X field observations / benchmark labels"]
  ].map(item=>'<article class="stat"><b>'+esc(item[0])+'</b><span>'+esc(item[1])+'</span></article>').join("");
- $("groupCards").innerHTML=groupCard("Sandbar",sites.Sandbar)+groupCard("Dunefield",sites.Dunefield);
+ $("groupCards").innerHTML=groupCard("Sandbar",sites.Sandbar,units)+groupCard("Dunefield",sites.Dunefield,units);
  const rows=paired.paired_location_details||[];
  $("pairRows").innerHTML=rows.map(item=>{
   const deltaBoth=item.both_decreased?"Yes":"No";
