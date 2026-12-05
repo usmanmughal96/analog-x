@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-05T02:27:41+00:00",
-  "repository_commit_before_manifest_commit": "d9dc06f8bb6f5ef0a0b5c747d9c0d199b9f64095",
+  "generated_at_utc": "2026-12-05T12:47:09+00:00",
+  "repository_commit_before_manifest_commit": "ab352d778834ca6f51ce2bb0db19d9a05630e843",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 412,
+  "file_count": 414,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 42178,
-      "sha256": "72693850981f4001925b0c546d3613ba5ded3670e5cb850cd983de89f3211727",
+      "size_bytes": 43964,
+      "sha256": "f99958cb632a78cd9d6276431e1340a5bcfc090a8c6b7adb9541b5ee0a841808",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -940,8 +940,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 48972,
-      "sha256": "6c8faf39bcea09f1f37023599f8941c072e1cea01d25458405d0862af23630e3",
+      "size_bytes": 49162,
+      "sha256": "12590218c504b843db97d95592b45c9ca9dac4c972b240ebe40c8994cbd6ce28",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1187,13 +1187,13 @@
     {
       "path": "data/nasa/epic_latest.json",
       "size_bytes": 1003,
-      "sha256": "e60f3f964761c11f0e9d2ebca67eb56e45d9d5898096f6957834f0759eb1a812",
+      "sha256": "242539e068f6aa45fafc5d989d2c00eac38f866e6c3001cd226b9642b8de95bb",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3458511,
-      "sha256": "c6c2ecc0318bff6b92f2a1267eaaed5cf7e55acc752c726cccc3abe62c6dd40f",
+      "size_bytes": 3444479,
+      "sha256": "1b3d90cefc22a7b88af5a529dc8d17afa80af6962dacd638929b52aee2d881d0",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1415,7 +1415,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 882569,
-      "sha256": "bef9c80bf25a537a5f9a571767fe921d9322a3ca9c272539a3388991fde1e0f1",
+      "sha256": "345a37e75846000b128164985bfb592da1a7f9a8cefec5a832702451738caab9",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1439,7 +1439,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "b1bd22daec8e7a904c05f7b91057e6c7d0e13d4e249d20f983a77b9c1a06010a",
+      "sha256": "a6a2a117c37cfb3dfacf5a8e06ef7cb4c67894336c474d6bb51c298cd4360758",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1805,7 +1805,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 12288,
-      "sha256": "c0e11f0df3b35ba6d76a340b4e3b38400f06ec592411b94999e16cbe37354af2",
+      "sha256": "af0cc4add520fe3c903eb1f12ad321e3042b42f2869eda50acb92d9da3c2cade",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2146,8 +2146,8 @@
     },
     {
       "path": "scripts/analyze_usgs_aeolian_process_data.py",
-      "size_bytes": 17721,
-      "sha256": "25159f06caeb941c0c209000b3642a4401caebedc52a0a621196ef98feb6a368",
+      "size_bytes": 18526,
+      "sha256": "77f17631f42f8a135f5c912823a162969d12c8db7c14bd978e8454e9a643cddf",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2511,6 +2511,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md",
+      "size_bytes": 14939,
+      "sha256": "dc15ea2a19c4a6e5f28280bff3ee9e1439564f4909fdb7d34310ee39a0b8d67d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/AGENCY_DATA_AUDIT.md",
       "size_bytes": 16046,
       "sha256": "69f6a99d5f0ec6364ffa74eb324a7393dbbe6f9ddb7ae4e62a047667fbe238cc",
@@ -2566,8 +2572,8 @@
     },
     {
       "path": "docs/BENCHMARK_AND_DIFFERENTIATION.md",
-      "size_bytes": 7628,
-      "sha256": "255377dcc32ae1d3583493205dec73e9adc4589b3d9cd6b1caff4a7d9f25a752",
+      "size_bytes": 7941,
+      "sha256": "ed9ae1487d87fde99e05150a22b828f1ed34e1b071f2c6a26137f324c8318577",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2577,15 +2583,21 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/COMPETITIVE_BENCHMARK_2026-12-05.md",
+      "size_bytes": 12912,
+      "sha256": "b7c1677b88aa779d8f6ef2a7c1cfee7e5bd5d2bb960c6357e72fe319322b7bd1",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/COMPETITIVE_CAPABILITY_RESPONSE.md",
-      "size_bytes": 11302,
-      "sha256": "ef9d67bd1f18f7bcfea313921ad7ec2b93b3fc1da3ad7b09f3976aa5a328410c",
+      "size_bytes": 11590,
+      "sha256": "c92348072d7a53a6f50a1ce3e8d5f91d8abc0313033a07fb99f4152ef0879d05",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/COMPETITOR_METHOD_NOTES.md",
-      "size_bytes": 11090,
-      "sha256": "048c4c3444a00c880781097e820288481baff01e461d5ce8786718a42de3f37c",
+      "size_bytes": 12235,
+      "sha256": "da46c098187431b2999856a1c4b11071efb5e8019936e6b647778d9bf800a632",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2620,8 +2632,8 @@
     },
     {
       "path": "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md",
-      "size_bytes": 24268,
-      "sha256": "4a83cd56037bac6ab04dba086bf7c88a330952e36b58be32fc7f4495a11c8fbe",
+      "size_bytes": 26028,
+      "sha256": "d11d732ba3d368d24296c9247481ac9616fcd0fae1b2c51b7bd5894b47429fd4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2764,8 +2776,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 41705,
-      "sha256": "b2610b34ffb627682f313ecd0d35304acf24c9b150583172189dcccb01309782",
+      "size_bytes": 44662,
+      "sha256": "f561b223af3f9f8389253bd242acbb5c453040ff1a56a6e15ee06efec8551dae",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2794,8 +2806,8 @@
     },
     {
       "path": "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md",
-      "size_bytes": 5630,
-      "sha256": "1f2b11efad2f0093c8a8fe73764c9867c85a544cb45661fef3fffa1ff21239ef",
+      "size_bytes": 6312,
+      "sha256": "bd6c9e491a5055fe4d1bad308e688f4d6197609dada20a4769a3eac02f9a7c6b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3274,8 +3286,8 @@
     },
     {
       "path": "tests/test_usgs_aeolian_process_data.py",
-      "size_bytes": 5858,
-      "sha256": "1acb7916e524912eb94f60a3c18a478f5e48e7424742dc2ccff3078c68a15e73",
+      "size_bytes": 6929,
+      "sha256": "46d9af82db1984d018cba96aaf3701ac5dac60bac6eaa34d46957244c5a652b6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
