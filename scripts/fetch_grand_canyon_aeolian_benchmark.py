@@ -364,9 +364,14 @@ def paired_landcover_change_diagnostic(
             try:
                 value = float(raw_value)
             except ValueError:
-                continue
-            if math.isfinite(value):
-                values[state] = value
+                raise ValueError(
+                    f"Invalid numeric value for {field} at Site_No {site_id} in {interval_code}: {raw_value!r}"
+                ) from None
+            if not math.isfinite(value):
+                raise ValueError(
+                    f"Non-finite value for {field} at Site_No {site_id} in {interval_code}: {raw_value!r}"
+                )
+            values[state] = value
 
     total_pairs = [
         (site, values["active"], values["inactive"])
@@ -406,6 +411,27 @@ def paired_landcover_change_diagnostic(
     }
 
 
+def validate_site_interval_uniqueness(rows: list[dict[str, Any]]) -> int:
+    """Reject malformed identifiers and duplicate (site, survey-interval) records."""
+    seen: set[tuple[int, str]] = set()
+    for row in rows:
+        raw_site_id = str(row.get("Site_No") or "").strip()
+        interval = str(row.get("Surv_Int") or "").strip()
+        try:
+            if not raw_site_id:
+                raise ValueError
+            site_id = int(raw_site_id)
+        except (TypeError, ValueError):
+            raise ValueError(f"Missing or invalid Site_No {raw_site_id!r} in source table") from None
+        if not interval:
+            raise ValueError(f"Missing Surv_Int for Site_No {site_id} in source table")
+        key = (site_id, interval)
+        if key in seen:
+            raise ValueError(f"Duplicate (Site_No, Surv_Int) record: {key!r}")
+        seen.add(key)
+    return len(seen)
+
+
 def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
@@ -415,6 +441,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
         rows = list(csv.DictReader(io.StringIO(archive.read(csv_names[0]).decode("utf-8-sig"))))
         if len(rows) != 88:
             raise ValueError(f"Expected 88 topographic-change rows, found {len(rows)}")
+        site_interval_record_count = validate_site_interval_uniqueness(rows)
         sites = sorted({int(row["Site_No"]) for row in rows})
         intervals: dict[str, int] = {}
         for row in rows:
@@ -462,6 +489,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "csv_member": csv_names[0],
             "metadata_member": xml_names[0],
             "record_count": len(rows),
+            "site_interval_record_count": site_interval_record_count,
             "unique_site_ids": len(sites),
             "site_ids": sites,
             "survey_interval_counts": intervals,
