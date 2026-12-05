@@ -755,6 +755,31 @@ def build_linear_reference_crosswalk_gate(
     env_ids = [str(row.get("dunefield_id") or "") for row in env_chainage]
     if len(set(env_ids)) != len(env_ids) or any(not value for value in env_ids):
         raise ValueError("Environmental river-chainage IDs are missing or duplicated")
+    site_ids = [str(row.get("site_no") or "") for row in site_chainage]
+    if len(set(site_ids)) != len(site_ids) or any(not value for value in site_ids):
+        raise ValueError("Topographic Site_No chainage records are missing or duplicated")
+
+    def numeric_bounds(domains: list[dict[str, Any]], field_name: str) -> tuple[float, float]:
+        if not domains:
+            raise ValueError(f"Missing FGDC numeric domain for {field_name}")
+        try:
+            lower = float(domains[0]["minimum"])
+            upper = float(domains[0]["maximum"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed FGDC numeric domain for {field_name}") from None
+        if not math.isfinite(lower) or not math.isfinite(upper) or lower > upper:
+            raise ValueError(f"Invalid FGDC numeric range for {field_name}: {lower!r}..{upper!r}")
+        return lower, upper
+
+    env_lower, env_upper = numeric_bounds(tenth_numeric_domains, "TENTH_MILE")
+    km_lower, km_upper = numeric_bounds(km_domains, "KM")
+    for row in env_chainage:
+        try:
+            value = float(row["river_mile_from_lees_ferry"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed TENTH_MILE chainage row: {row!r}") from None
+        if not math.isfinite(value) or value < env_lower or value > env_upper:
+            raise ValueError(f"TENTH_MILE value outside FGDC domain: {value!r}")
 
     normalized_sites = []
     for row in site_chainage:
@@ -763,8 +788,8 @@ def build_linear_reference_crosswalk_gate(
             km_from_dam = float(row["km_from_glen_canyon_dam"])
         except (KeyError, TypeError, ValueError):
             raise ValueError(f"Malformed topographic site-chainage record: {row!r}") from None
-        if not math.isfinite(km_from_dam) or km_from_dam <= 0:
-            raise ValueError(f"Invalid KM chainage for Site_No {site_no}: {km_from_dam!r}")
+        if not math.isfinite(km_from_dam) or km_from_dam < km_lower or km_from_dam > km_upper:
+            raise ValueError(f"KM chainage outside FGDC domain for Site_No {site_no}: {km_from_dam!r}")
         # USGS standard river-mile coordinates place Glen Canyon Dam at RM -15.85
         # when Lees Ferry is RM 0. KM is distance downstream from the dam.
         normalized_rm = km_from_dam / KM_PER_MILE - GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES
