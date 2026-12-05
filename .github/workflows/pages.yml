@@ -41,6 +41,16 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re
+          html = Path("aeolian-process.html").read_text(encoding="utf-8")
+          scripts = [part for part in re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.S | re.I) if part.strip()]
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline aeolian evidence script; found {len(scripts)}")
+          Path("/tmp/aeolian-process-inline.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/aeolian-process-inline.js
+          python - <<'PY'
+          from pathlib import Path
+          import re
           js=Path("assets/analogx-field-passport.js").read_text(encoding="utf-8")
           html=Path("index.html").read_text(encoding="utf-8")
           refs=set(re.findall(r'\$\("([^"]+)"\)', js))
