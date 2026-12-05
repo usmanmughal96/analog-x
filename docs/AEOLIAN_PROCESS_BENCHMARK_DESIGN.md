@@ -46,8 +46,10 @@ A dossier may say “751 source flux records” or “46 particle-size distribut
 Before spatial joins or numerical comparisons, acquire and verify:
 
 1. PAAD dune-field polygons or source-published study extents, not a buffer invented around a centre point.
-2. Lees Ferry / Colorado Plateau survey geometries and the coordinate reference / datum for each file. For UTM coordinates, determine the correct zone, hemisphere, datum and units from authoritative metadata.
-3. Instrument, measurement method, acquisition time, sampling interval, replicate structure and uncertainty for every process variable.
+2. **Lees Ferry spatial support is now better specified, but not polygon-resolved.** The USGS Science Data Catalog publishes a longitude/latitude bounding extent (west −111.605023, south 36.85446746, east −111.5971766, north 36.86146798) and the threshold CSV contains repeated NAD83-labelled measurement coordinates. The 40 rows represent 12 unique Site+coordinate locations, not 40 independent sites or full surface coverage. The catalog extent is a bounding box, not a surveyed sandbar/dunefield polygon; this report does not assign an EPSG code to the coordinate columns. Obtain actual survey footprints before polygon intersection or area-based claims. See the [USGS catalog record](https://data.usgs.gov/datacatalog/data/USGS%3A634d6e85d34e47431c14d371) and [USGS data release](https://doi.org/10.5066/P91WBUYO).
+3. Colorado Plateau survey geometries and the coordinate reference / datum for each file. For UTM coordinates, determine the correct zone, hemisphere, datum and units from authoritative metadata.
+4. **Lees Ferry measurement semantics are now source-verified for the paired variables.** The publication describes Volumetric_Water as surface volumetric water content measured coincident with PI-SWERL using an SM150 sensor and calibrated against laboratory samples; report it as percent by volume. PI-SWERL_u*t is an empirical threshold friction velocity derived from PI-SWERL rotation speed with a surface-roughness correction; the threshold is identified from PM10 response, with optical-gate sensors corroborating saltation. Its unit is m s−1. Keep the values source-native and do not treat them as natural-wind transport rates or Mars thresholds. See [Sankey et al. (2022)](https://doi.org/10.1029/2022JF006816).
+5. Instrument, measurement method, acquisition time, sampling interval, replicate structure and uncertainty for every other process variable.
 4. Whether each value is a direct measurement, derived estimate, model output or categorical literature description.
 5. Spatial and temporal support for Earth process records and planetary target measurements. A point sample, 5 km ROI, 5.55 km candidate window and gridded global context cannot be mixed as equivalent observations.
 
@@ -106,8 +108,8 @@ For a first release, ANALOG-X should prioritise transfer of measurement protocol
 | Priority | Work package | Exit evidence |
 |---|---|---|
 | P0 | Preserve the existing 18-file USGS ingestion, checksums, schema audit, source-table QA, paired-location Lees Ferry dry-down diagnostic and fail-closed tests | Scientific CI pass and generated JSON artifact (completed on PR #53) |
-| P0 | Obtain source-backed field extents / survey footprints for PAAD and Lees Ferry / Colorado Plateau records | Cited geometry, CRS, spatial support and curator/source confirmation |
-| P0 | Resolve threshold / flux / topographic-change unit and measurement definitions from source dictionaries and publications | Reviewed variable dictionary with source citations; raw columns preserved |
+| P0 | Obtain source-backed field extents / survey footprints for PAAD and Colorado Plateau records; preserve Lees Ferry's catalog bounding extent and 12 repeated point locations without upgrading them to polygons | Cited geometry, CRS, spatial support and curator/source confirmation |
+| P0 | Resolve remaining flux / topographic-change unit and measurement definitions; Lees Ferry paired-variable definitions and units are now source-verified | Reviewed variable dictionary with source citations; raw columns preserved |
 | P1 | Co-register Earth process footprints with an explicitly selected Mars aeolian target ROI and its own DEM / geomorphology data | Reproducible geometry/coverage report; no inferred labels |
 | P1 | Ask an independent aeolian geomorphology reviewer to pre-register task criteria and classify reference cases | Reviewer-attributed case ledger with evidence links |
 | P2 | Run spatially blocked evaluation only when both classes and enough independent study groups exist | Per-target metrics, confidence interval, holdout manifest and failure analysis |
