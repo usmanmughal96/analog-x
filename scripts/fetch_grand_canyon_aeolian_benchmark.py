@@ -393,8 +393,6 @@ def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
             if not attribute_match:
                 raise ValueError("Land-cover CSV sidecar does not match shapefile attributes")
             groups: dict[tuple[int, str], list[tuple[str, Any]]] = {}
-            for class_name, zone_name, site_no in shapefile_attributes:
-                index = len([1 for _ in []])  # placeholder replaced below
             groups = {}
             for index, (class_name, zone_name, site_no) in enumerate(shapefile_attributes):
                 groups.setdefault((site_no, zone_name), []).append((class_name, fixed_geometries[index]))
@@ -456,9 +454,17 @@ def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
 def inspect_asset(raw: bytes, filename: str) -> dict[str, Any]:
     lower = filename.lower()
     if lower.endswith(".csv"):
-        return {"kind": "csv", **csv_summary(raw)}
+        result = {"kind": "csv", **csv_summary(raw)}
+        if filename == "GC_Dune_Atlas_Environmental_Variables.csv":
+            result["environmental_table_qa"] = environmental_table_qa(raw)
+        return result
     if lower.endswith(".zip"):
-        return {"kind": "zip", **safe_zip_inventory(raw, filename)}
+        result = {"kind": "zip", **safe_zip_inventory(raw, filename)}
+        if filename == "Tabular_datasets.zip":
+            result["tabular_qa"] = tabular_archive_qa(raw)
+        elif filename == "Shapefile_datasets.zip":
+            result["shapefile_qa"] = shapefile_archive_qa(raw)
+        return result
     if lower.endswith(".xml"):
         ET.fromstring(raw)
         return {"kind": "xml", "well_formed": True, "bytes": len(raw)}
