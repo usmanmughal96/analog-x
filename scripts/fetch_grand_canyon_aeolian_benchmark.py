@@ -248,6 +248,15 @@ def parse_fgdc_domains(raw: bytes, attribute_name: str) -> dict[str, Any]:
                     }
                     for domain in attr.findall(".//edom")
                 ],
+                "numeric_domains": [
+                    {
+                        "minimum": (domain.findtext("rdommin") or "").strip() or None,
+                        "maximum": (domain.findtext("rdommax") or "").strip() or None,
+                        "unit": (domain.findtext(".//attrunit") or "").strip() or None,
+                        "resolution": (domain.findtext("attrmres") or "").strip() or None,
+                    }
+                    for domain in attr.findall(".//rdom")
+                ],
             }
             break
     return result
@@ -286,7 +295,7 @@ def environmental_metadata_qa(raw: bytes) -> dict[str, Any]:
     for attr in root.findall(".//attr"):
         label = (attr.findtext("attrlabl") or "").strip()
         definition = (attr.findtext("attrdef") or "").strip()
-        source_unit = (attr.findtext("attrunit") or "").strip() or None
+        source_unit = (attr.findtext(".//attrunit") or "").strip() or None
         if source_unit:
             unit_interpretation = source_unit
             unit_basis = "FGDC attrunit"
@@ -321,6 +330,15 @@ def environmental_metadata_qa(raw: bytes) -> dict[str, Any]:
                     "definition": (domain.findtext("edomvd") or "").strip(),
                 }
                 for domain in attr.findall(".//edom")
+            ],
+            "numeric_domains": [
+                {
+                    "minimum": (domain.findtext("rdommin") or "").strip() or None,
+                    "maximum": (domain.findtext("rdommax") or "").strip() or None,
+                    "unit": (domain.findtext(".//attrunit") or "").strip() or None,
+                    "resolution": (domain.findtext("attrmres") or "").strip() or None,
+                }
+                for domain in attr.findall(".//rdom")
             ],
         })
     return {
@@ -485,6 +503,13 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             raise ValueError(f"Source metadata does not verify T3 as 2013-2021: {t3_definition!r}")
         paired_t3["interval_definition"] = t3_definition
         inactive_cover_metadata = parse_fgdc_domains(tabular_metadata, "Dune_Inact_Cover")
+        km_reference_metadata = parse_fgdc_domains(tabular_metadata, "KM")
+        km_reference = km_reference_metadata.get("attribute") or {}
+        km_definition = str(km_reference.get("definition") or "")
+        km_numeric_domains = km_reference.get("numeric_domains") or []
+        km_units = {str(domain.get("unit") or "").strip().lower() for domain in km_numeric_domains}
+        if "glen canyon dam" not in km_definition.lower() or "kilometers" not in km_units:
+            raise ValueError("KM linear-reference origin/unit not verified from tabular FGDC metadata")
         return {
             "csv_member": csv_names[0],
             "metadata_member": xml_names[0],
@@ -495,6 +520,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "survey_interval_counts": intervals,
             "survey_interval_definitions": interval_metadata["attribute"],
             "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
+            "distance_reference_field": km_reference,
             "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
             "t3_2013_2021_published_summary_reproduction": reproduced,
             "t3_paired_site_diagnostic": paired_t3,
@@ -644,6 +670,57 @@ def inspect_asset(raw: bytes, filename: str) -> dict[str, Any]:
     raise ValueError(f"Unexpected allowlisted asset type: {filename}")
 
 
+def build_linear_reference_crosswalk_gate(
+    environmental_metadata: dict[str, Any],
+    tabular_qa: dict[str, Any],
+) -> dict[str, Any]:
+    """Preserve different river-chainage origins; do not infer a direct numeric join."""
+    env_attributes = environmental_metadata.get("attributes") or []
+    tenth_mile = next(
+        (row for row in env_attributes if row.get("name") == "TENTH_MILE"),
+        None,
+    )
+    km_reference = tabular_qa.get("distance_reference_field") or {}
+    if tenth_mile is None or not km_reference:
+        raise ValueError("Required river-distance metadata is missing for crosswalk assessment")
+
+    tenth_definition = str(tenth_mile.get("definition") or "")
+    tenth_unit = str(tenth_mile.get("source_attrunit") or "").strip()
+    km_definition = str(km_reference.get("definition") or "")
+    km_domains = km_reference.get("numeric_domains") or []
+    km_units = sorted({str(row.get("unit") or "").strip() for row in km_domains if row.get("unit")})
+    if "river mile zero" not in tenth_definition.lower() or "lees ferry" not in tenth_definition.lower():
+        raise ValueError("TENTH_MILE origin is not verified as the Lees Ferry gage in source metadata")
+    if "glen canyon dam" not in km_definition.lower() or "kilometers" not in {unit.lower() for unit in km_units}:
+        raise ValueError("KM origin/unit is not verified as Glen Canyon Dam / kilometers")
+
+    numeric_domains = tenth_mile.get("numeric_domains") or []
+    tenth_units = sorted({str(row.get("unit") or "").strip() for row in numeric_domains if row.get("unit")})
+    return {
+        "status": "blocked_distinct_linear_reference_origins",
+        "direct_numeric_join_permitted": False,
+        "environmental_dataset_field": {
+            "name": "TENTH_MILE",
+            "definition": tenth_definition,
+            "units": tenth_units or ([tenth_unit] if tenth_unit else []),
+            "reference_origin": "GCMRC river-mile zero at the USGS Colorado River at Lees Ferry, Arizona gage 09380000",
+        },
+        "topographic_dataset_field": {
+            "name": "KM",
+            "definition": km_definition,
+            "units": km_units,
+            "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River",
+        },
+        "required_before_crosswalk": [
+            "Verify an authoritative along-channel distance between the two zero points, not a straight-line distance.",
+            "Confirm chainage conventions and measurement support for each dune-field footprint.",
+            "Use source coordinates or mapped study footprints to validate any proposed site match independently of chainage.",
+            "Preserve the original source identifiers; do not equate DunefieldI and Site_No.",
+        ],
+        "interpretation_limit": "These are source-defined river-chainage fields with different zero points. Their values must not be joined directly or treated as a shared site identifier; a calibrated offset and independent spatial validation are required.",
+    }
+
+
 def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.Session | None = None) -> dict[str, Any]:
     if discovery.get("search_policy", {}).get("bounded_search") is not True:
         raise ValueError("ScienceBase discovery input is not marked bounded")
@@ -691,10 +768,30 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
                 "files": files,
                 "excluded_files": excluded,
             })
+        environmental_source_report = next(
+            row for row in source_reports
+            if row["source_id"] == "usgs_grand_canyon_58_sbd_environmental_2026"
+        )
+        topographic_source_report = next(
+            row for row in source_reports
+            if row["source_id"] == "usgs_grand_canyon_24_dunefield_change_2026"
+        )
+        environmental_metadata = next(
+            file["inspection"]["environmental_metadata_qa"]
+            for file in environmental_source_report["files"]
+            if file["filename"] == "Metadata_EnvironmentalAttributesForSBDs.xml"
+        )
+        tabular_qa = next(
+            file["inspection"]["tabular_qa"]
+            for file in topographic_source_report["files"]
+            if file["filename"] == "Tabular_datasets.zip"
+        )
+        crosswalk_gate = build_linear_reference_crosswalk_gate(environmental_metadata, tabular_qa)
         return {
             "schema_version": "1.0.0",
             "project": "ANALOG-X",
             "status": "downloaded_for_integrity_review_not_scientifically_validated",
+            "linear_reference_crosswalk": crosswalk_gate,
             "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "total_files_downloaded": sum(row["files_downloaded"] for row in source_reports),
             "total_bytes_downloaded": total_bytes,
