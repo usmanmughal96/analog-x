@@ -14,6 +14,7 @@ import io
 import json
 import math
 import re
+import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -22,6 +23,11 @@ from typing import Any
 from urllib.parse import urlparse
 
 import requests
+import shapefile
+from pyproj import CRS
+from shapely import make_valid
+from shapely.geometry import shape as shapely_shape
+from shapely.validation import explain_validity
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
