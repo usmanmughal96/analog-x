@@ -1,0 +1,1862 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "usgs_aeolian_process_reference_descriptives_computed",
+  "generated_at_utc": "2026-12-05T19:07:35+00:00",
+  "scope": "Descriptive audit of selected CC0 USGS aeolian datasets; no planetary transferability model.",
+  "csv_row_accounting": {
+    "paad": {
+      "records_retained": 45,
+      "empty_rows_excluded": 0
+    },
+    "flux": {
+      "records_retained": 751,
+      "empty_rows_excluded": 0
+    },
+    "plots": {
+      "records_retained": 81,
+      "empty_rows_excluded": 0
+    },
+    "threshold": {
+      "records_retained": 40,
+      "empty_rows_excluded": 0
+    },
+    "moisture": {
+      "records_retained": 219,
+      "empty_rows_excluded": 0
+    },
+    "wind": {
+      "records_retained": 1711,
+      "empty_rows_excluded": 0
+    },
+    "dsm": {
+      "records_retained": 24,
+      "empty_rows_excluded": 0
+    },
+    "tls": {
+      "records_retained": 61,
+      "empty_rows_excluded": 7
+    },
+    "dictionary": {
+      "records_retained": 171,
+      "empty_rows_excluded": 0
+    },
+    "wetland": {
+      "records_retained": 22,
+      "empty_rows_excluded": 0
+    },
+    "alluvial": {
+      "records_retained": 24,
+      "empty_rows_excluded": 0
+    },
+    "dust_traps": {
+      "records_retained": 4,
+      "empty_rows_excluded": 0
+    },
+    "particle": {
+      "records_retained": 110,
+      "empty_rows_excluded": 0
+    },
+    "particle_detail": {
+      "records_retained": 46,
+      "empty_rows_excluded": 0
+    },
+    "mineral_wetland": {
+      "records_retained": 22,
+      "empty_rows_excluded": 0
+    },
+    "mineral_alluvial": {
+      "records_retained": 46,
+      "empty_rows_excluded": 0
+    },
+    "magnetic": {
+      "records_retained": 69,
+      "empty_rows_excluded": 76
+    },
+    "geochemistry": {
+      "records_retained": 69,
+      "empty_rows_excluded": 72
+    }
+  },
+  "source_release_summary": {
+    "paad": {
+      "records": 45,
+      "unique_countries": 12,
+      "valid_center_coordinate_rows": 45
+    },
+    "colorado_plateau_flux": {
+      "flux_records": 751,
+      "plot_metadata_records": 81,
+      "unique_flux_plot_ids": 81,
+      "flux_plot_ids_with_metadata": 81,
+      "flux_plot_ids_without_metadata": [],
+      "flux_100cm": {
+        "source_column": "Flux_100cm",
+        "numeric_count": 751,
+        "missing_count": 0,
+        "non_numeric_or_censored_count": 0,
+        "minimum": 0.0,
+        "median": 1.86953123,
+        "mean": 3.79360339,
+        "maximum": 255.1573925,
+        "unit_interpretation": "not inferred; retain source metadata and original column definition"
+      },
+      "note": "Flux_100cm is summarized as a raw source column; no unit is inferred or converted."
+    },
+    "lees_ferry_process": {
+      "threshold_observation_records": 40,
+      "site_counts": {
+        "Dunefield": 8,
+        "Sandbar": 32
+      },
+      "site_level_process_summaries": {
+        "Dunefield": {
+          "record_count": 8,
+          "raw_column_summaries": {
+            "PI-SWERL_u*t": {
+              "source_column": "PI-SWERL_u*t",
+              "numeric_count": 8,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.4802908,
+              "median": 0.55844997,
+              "mean": 0.58012048,
+              "maximum": 0.69292886,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Volumetric_Water": {
+              "source_column": "Volumetric_Water",
+              "numeric_count": 8,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 1.92875774,
+              "median": 4.26989987,
+              "mean": 5.12022036,
+              "maximum": 12.44181107,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Gravimetric_Water": {
+              "source_column": "Gravimetric_Water",
+              "numeric_count": 8,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.63159181,
+              "median": 1.78530665,
+              "mean": 2.20434459,
+              "maximum": 5.8124245,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "D50_Grain_Size": {
+              "source_column": "D50_Grain_Size",
+              "numeric_count": 8,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.131,
+              "median": 0.2375,
+              "mean": 0.259,
+              "maximum": 0.43,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Sand_Fraction": {
+              "source_column": "Sand_Fraction",
+              "numeric_count": 8,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 85.63,
+              "median": 96.75,
+              "mean": 94.375,
+              "maximum": 98.37,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Fine_Silt_Clay_Fraction": {
+              "source_column": "Fine_Silt_Clay_Fraction",
+              "numeric_count": 8,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.26,
+              "median": 0.745,
+              "mean": 2.1475,
+              "maximum": 6.84,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            }
+          }
+        },
+        "Sandbar": {
+          "record_count": 32,
+          "raw_column_summaries": {
+            "PI-SWERL_u*t": {
+              "source_column": "PI-SWERL_u*t",
+              "numeric_count": 32,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.41722414,
+              "median": 0.65796687,
+              "mean": 0.71636392,
+              "maximum": 1.11177077,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Volumetric_Water": {
+              "source_column": "Volumetric_Water",
+              "numeric_count": 32,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 4.35824485,
+              "median": 29.32674651,
+              "mean": 24.43185453,
+              "maximum": 42.03738138,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Gravimetric_Water": {
+              "source_column": "Gravimetric_Water",
+              "numeric_count": 32,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 1.879654,
+              "median": 13.8753895,
+              "mean": 11.52371336,
+              "maximum": 19.98202,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "D50_Grain_Size": {
+              "source_column": "D50_Grain_Size",
+              "numeric_count": 32,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.102,
+              "median": 0.187,
+              "mean": 0.179625,
+              "maximum": 0.29,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Sand_Fraction": {
+              "source_column": "Sand_Fraction",
+              "numeric_count": 32,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 83.061,
+              "median": 98.8548,
+              "mean": 95.432225,
+              "maximum": 99.916,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            },
+            "Fine_Silt_Clay_Fraction": {
+              "source_column": "Fine_Silt_Clay_Fraction",
+              "numeric_count": 32,
+              "missing_count": 0,
+              "non_numeric_or_censored_count": 0,
+              "minimum": 0.004,
+              "median": 0.117,
+              "mean": 0.6793125,
+              "maximum": 3.369,
+              "unit_interpretation": "not inferred; retain source metadata and original column definition"
+            }
+          }
+        }
+      },
+      "threshold_coordinate_records": 40,
+      "threshold_pi_swerl": {
+        "source_column": "PI-SWERL_u*t",
+        "numeric_count": 40,
+        "missing_count": 0,
+        "non_numeric_or_censored_count": 0,
+        "minimum": 0.41722414,
+        "median": 0.64524354,
+        "mean": 0.68911523,
+        "maximum": 1.11177077,
+        "unit_interpretation": "not inferred; retain source metadata and original column definition"
+      },
+      "paired_location_drying_response": {
+        "status": "computed_exploratory_paired_location_diagnostic",
+        "pairing_unit": "same Site and published NAD83 latitude/longitude pair",
+        "pairing_note": "Location_ID is retained as source metadata but is not the pairing key: some dune-field IDs carry survey-day suffixes even when coordinates are identical.",
+        "endpoint_method": "Within each coordinate location and Day index, take the median of rows with both Volumetric_Water and PI-SWERL_u*t; compare the earliest and latest days with complete paired values.",
+        "empirical_measurement_column": "PI-SWERL_u*t",
+        "theoretical_estimate_columns_excluded": [
+          "Fecan_u*td",
+          "Bagnold_u*t",
+          "FecanBagnold_u*tw",
+          "ShaoLu_u*t",
+          "FecanShaoLu_u*tw"
+        ],
+        "units": "Source-native values only; no unit conversion or unit inference is performed.",
+        "input_rows": 40,
+        "rows_excluded_invalid_coordinate": 0,
+        "rows_excluded_invalid_day": 0,
+        "rows_excluded_missing_moisture_or_empirical_threshold": 0,
+        "coordinate_locations_with_multiple_complete_days": 12,
+        "eligible_paired_locations": 12,
+        "summary_by_site": {
+          "Dunefield": {
+            "coordinate_locations_with_any_paired_day": 4,
+            "eligible_paired_locations": 4,
+            "locations_with_volumetric_water_decreased": 0,
+            "locations_with_empirical_pi_swerl_threshold_decreased": 3,
+            "locations_with_both_decreased": 0,
+            "locations_with_both_increased": 1,
+            "median_endpoint_delta_volumetric_water_raw": 2.16445216,
+            "median_endpoint_delta_empirical_pi_swerl_u_star_t_raw": -0.02395744,
+            "daily_series": [
+              {
+                "day_index": 0,
+                "coordinate_locations_with_paired_measurements": 4,
+                "median_volumetric_water_raw_across_location_medians": 3.69565746,
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": 0.55844997
+              },
+              {
+                "day_index": 2,
+                "coordinate_locations_with_paired_measurements": 4,
+                "median_volumetric_water_raw_across_location_medians": 4.97665975,
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": 0.56749831
+              }
+            ]
+          },
+          "Sandbar": {
+            "coordinate_locations_with_any_paired_day": 8,
+            "eligible_paired_locations": 8,
+            "locations_with_volumetric_water_decreased": 8,
+            "locations_with_empirical_pi_swerl_threshold_decreased": 8,
+            "locations_with_both_decreased": 8,
+            "locations_with_both_increased": 0,
+            "median_endpoint_delta_volumetric_water_raw": -3.95343812,
+            "median_endpoint_delta_empirical_pi_swerl_u_star_t_raw": -0.46483292,
+            "daily_series": [
+              {
+                "day_index": 1,
+                "coordinate_locations_with_paired_measurements": 8,
+                "median_volumetric_water_raw_across_location_medians": 32.35256229,
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": 1.04467433
+              },
+              {
+                "day_index": 2,
+                "coordinate_locations_with_paired_measurements": 8,
+                "median_volumetric_water_raw_across_location_medians": 28.47642603,
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": 0.81731675
+              },
+              {
+                "day_index": 3,
+                "coordinate_locations_with_paired_measurements": 8,
+                "median_volumetric_water_raw_across_location_medians": 28.61998663,
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": 0.60748384
+              },
+              {
+                "day_index": 4,
+                "coordinate_locations_with_paired_measurements": 8,
+                "median_volumetric_water_raw_across_location_medians": 24.28003919,
+                "median_empirical_pi_swerl_u_star_t_raw_across_location_medians": 0.55435635
+              }
+            ]
+          }
+        },
+        "paired_location_details": [
+          {
+            "site": "Dunefield",
+            "latitude_nad83": 36.86094447,
+            "longitude_nad83": -111.5980799,
+            "source_location_ids": [
+              "LFD4.0",
+              "LFD4.2"
+            ],
+            "first_day_index": 0,
+            "last_day_index": 2,
+            "first_day_median_volumetric_water_raw": 1.92875774,
+            "last_day_median_volumetric_water_raw": 5.37421219,
+            "delta_volumetric_water_raw": 3.44545445,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.57175954,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.54458634,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.0271732,
+            "volumetric_water_decreased": false,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": false,
+            "both_increased": false
+          },
+          {
+            "site": "Dunefield",
+            "latitude_nad83": 36.8611765,
+            "longitude_nad83": -111.5976894,
+            "source_location_ids": [
+              "LFD3.0",
+              "LFD3.2"
+            ],
+            "first_day_index": 0,
+            "last_day_index": 2,
+            "first_day_median_volumetric_water_raw": 3.69565746,
+            "last_day_median_volumetric_water_raw": 3.96069241,
+            "delta_volumetric_water_raw": 0.26503496,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.54366041,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.4802908,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.06336961,
+            "volumetric_water_decreased": false,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": false,
+            "both_increased": false
+          },
+          {
+            "site": "Dunefield",
+            "latitude_nad83": 36.86131244,
+            "longitude_nad83": -111.5974776,
+            "source_location_ids": [
+              "LFD2.0",
+              "LFD2.2"
+            ],
+            "first_day_index": 0,
+            "last_day_index": 2,
+            "first_day_median_volumetric_water_raw": 5.2858672,
+            "last_day_median_volumetric_water_raw": 12.44181107,
+            "delta_volumetric_water_raw": 7.15594387,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.54514039,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.59041027,
+            "delta_empirical_pi_swerl_u_star_t_raw": 0.04526988,
+            "volumetric_water_decreased": false,
+            "empirical_pi_swerl_threshold_decreased": false,
+            "both_decreased": false,
+            "both_increased": true
+          },
+          {
+            "site": "Dunefield",
+            "latitude_nad83": 36.86146798,
+            "longitude_nad83": -111.5971766,
+            "source_location_ids": [
+              "LFD1.0",
+              "LFD1.2"
+            ],
+            "first_day_index": 0,
+            "last_day_index": 2,
+            "first_day_median_volumetric_water_raw": 3.69565746,
+            "last_day_median_volumetric_water_raw": 4.57910732,
+            "delta_volumetric_water_raw": 0.88344986,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.69292886,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.67218718,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.02074168,
+            "volumetric_water_decreased": false,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": false,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85446746,
+            "longitude_nad83": -111.605023,
+            "source_location_ids": [
+              "RX7.1",
+              "RX7.2",
+              "RX7.3",
+              "RX7.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 4.51196513,
+            "last_day_median_volumetric_water_raw": 4.35824485,
+            "delta_volumetric_water_raw": -0.15372028,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.80342089,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.61565511,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.18776579,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85489509,
+            "longitude_nad83": -111.6046516,
+            "source_location_ids": [
+              "RX1.1",
+              "RX1.2",
+              "RX1.3",
+              "RX1.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 7.47240561,
+            "last_day_median_volumetric_water_raw": 5.10917723,
+            "delta_volumetric_water_raw": -2.36322838,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.48919615,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.41722414,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.07197201,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85507814,
+            "longitude_nad83": -111.6044772,
+            "source_location_ids": [
+              "RX2.1",
+              "RX2.2",
+              "RX2.3",
+              "RX2.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 30.35375698,
+            "last_day_median_volumetric_water_raw": 19.86278989,
+            "delta_volumetric_water_raw": -10.49096709,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 1.06028019,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.50397929,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.5563009,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85542892,
+            "longitude_nad83": -111.604395,
+            "source_location_ids": [
+              "RX3.1",
+              "RX3.2",
+              "RX3.3",
+              "RX3.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 16.19647298,
+            "last_day_median_volumetric_water_raw": 10.93994631,
+            "delta_volumetric_water_raw": -5.25652667,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 1.06314982,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.5901456,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.47300422,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85555995,
+            "longitude_nad83": -111.603627,
+            "source_location_ids": [
+              "TX2.1",
+              "TX2.2",
+              "TX2.3",
+              "TX2.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 42.03738138,
+            "last_day_median_volumetric_water_raw": 39.3870318,
+            "delta_volumetric_water_raw": -2.65034958,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 1.11177077,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.65510914,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.45666163,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85564683,
+            "longitude_nad83": -111.6037259,
+            "source_location_ids": [
+              "TX3.1",
+              "TX3.2",
+              "TX3.3",
+              "TX3.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 40.71220659,
+            "last_day_median_volumetric_water_raw": 40.16005043,
+            "delta_volumetric_water_raw": -0.55215616,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 1.09277109,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.5744444,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.51832669,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85572699,
+            "longitude_nad83": -111.6038234,
+            "source_location_ids": [
+              "TX4.1",
+              "TX4.2",
+              "TX4.3",
+              "TX4.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 38.41523695,
+            "last_day_median_volumetric_water_raw": 32.67281286,
+            "delta_volumetric_water_raw": -5.74242409,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 1.02906846,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.51984123,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.50922724,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          },
+          {
+            "site": "Sandbar",
+            "latitude_nad83": 36.85580464,
+            "longitude_nad83": -111.6039097,
+            "source_location_ids": [
+              "TX5.1",
+              "TX5.2",
+              "TX5.3",
+              "TX5.4"
+            ],
+            "first_day_index": 1,
+            "last_day_index": 4,
+            "first_day_median_volumetric_water_raw": 34.3513676,
+            "last_day_median_volumetric_water_raw": 28.69728849,
+            "delta_volumetric_water_raw": -5.65407911,
+            "first_day_median_empirical_pi_swerl_u_star_t_raw": 0.7979953,
+            "last_day_median_empirical_pi_swerl_u_star_t_raw": 0.5342683,
+            "delta_empirical_pi_swerl_u_star_t_raw": -0.263727,
+            "volumetric_water_decreased": true,
+            "empirical_pi_swerl_threshold_decreased": true,
+            "both_decreased": true,
+            "both_increased": false
+          }
+        ],
+        "interpretation": "A repeated-location descriptive check of the published Lees Ferry dry-down experiment. Endpoint differences are not independent samples, a causal effect estimate, a transferable threshold model or an Earth-Mars validation."
+      },
+      "threshold_volumetric_water": {
+        "source_column": "Volumetric_Water",
+        "numeric_count": 40,
+        "missing_count": 0,
+        "non_numeric_or_censored_count": 0,
+        "minimum": 1.92875774,
+        "median": 18.02963143,
+        "mean": 20.5695277,
+        "maximum": 42.03738138,
+        "unit_interpretation": "not inferred; retain source metadata and original column definition"
+      },
+      "moisture_transect_records": 219,
+      "moisture_volumetric_water": {
+        "source_column": "Volumetric_Water",
+        "numeric_count": 219,
+        "missing_count": 0,
+        "non_numeric_or_censored_count": 0,
+        "minimum": 14.82712575,
+        "median": 38.85696204,
+        "mean": 37.44061845,
+        "maximum": 47.33808073,
+        "unit_interpretation": "not inferred; retain source metadata and original column definition"
+      },
+      "wind_records": 1711,
+      "wind_speed": {
+        "source_column": "Wind_Speed",
+        "numeric_count": 1711,
+        "missing_count": 0,
+        "non_numeric_or_censored_count": 0,
+        "minimum": 0.178816,
+        "median": 1.251712,
+        "mean": 1.61723448,
+        "maximum": 8.136128,
+        "unit_interpretation": "not inferred; retain source metadata and original column definition"
+      },
+      "note": "Raw source columns are summarized without unit conversion or conflating theoretical estimates with observed measurements."
+    },
+    "lees_ferry_topographic_change": {
+      "dsm_interval_records": 24,
+      "tls_interval_records": 61,
+      "dsm_intervals": [
+        "2002-1984",
+        "2009-2002",
+        "2013-2009",
+        "2021-2013"
+      ],
+      "tls_intervals": [
+        "Apr14_May14",
+        "Aug18_Sep16",
+        "Feb11_Mar19",
+        "Jul21_Aug18",
+        "Jun15_Jul21",
+        "Mar19_Apr14",
+        "May14_Jun15",
+        "Nov18_Dec15",
+        "Oct14_Nov18",
+        "Sep16_Oct14"
+      ],
+      "note": "Interval summaries are retained without inferring units from column names."
+    },
+    "las_vegas_paleowetland": {
+      "data_dictionary_rows": 171,
+      "wetland_sample_info_records": 22,
+      "alluvial_sample_info_records": 24,
+      "dust_trap_metadata_records": 4,
+      "particle_size_summary_records": 110,
+      "particle_size_detail_records": 46,
+      "particle_size_detail_qa": {
+        "record_count": 46,
+        "size_bin_count": 51,
+        "rows_with_numeric_bins": 46,
+        "row_percentage_total_minimum": 99.95,
+        "row_percentage_total_median": 100.0,
+        "row_percentage_total_maximum": 100.04,
+        "rows_total_within_1_percent_of_100": 46,
+        "interpretation": "Each bin is a source percentage by particle-size interval; no bin remapping or grain-size conversion is performed."
+      },
+      "particle_size_by_sample_type": {
+        "Alluvium_<2mm": {
+          "record_count": 24,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 89.805,
+              "median_percent": 92.96,
+              "n": 24
+            },
+            "Silt_percent": {
+              "mean_percent": 7.612,
+              "median_percent": 5.44,
+              "n": 24
+            },
+            "Clay_percent": {
+              "mean_percent": 2.583,
+              "median_percent": 1.305,
+              "n": 24
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 24,
+          "rows_with_three_numeric_texture_fractions": 24
+        },
+        "Las_Vegas_Formation_Sediments": {
+          "record_count": 22,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 26.297,
+              "median_percent": 19.52,
+              "n": 22
+            },
+            "Silt_percent": {
+              "mean_percent": 63.448,
+              "median_percent": 71.875,
+              "n": 22
+            },
+            "Clay_percent": {
+              "mean_percent": 10.255,
+              "median_percent": 8.36,
+              "n": 22
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 22,
+          "rows_with_three_numeric_texture_fractions": 22
+        },
+        "Modern_Dust_1984-19851": {
+          "record_count": 3,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 13.0,
+              "median_percent": 4.6,
+              "n": 3
+            },
+            "Silt_percent": {
+              "mean_percent": 49.1,
+              "median_percent": 50.8,
+              "n": 3
+            },
+            "Clay_percent": {
+              "mean_percent": 37.867,
+              "median_percent": 38.0,
+              "n": 3
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 3,
+          "rows_with_three_numeric_texture_fractions": 3
+        },
+        "Modern_Dust_1985-19861": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 13.81,
+              "median_percent": 13.81,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 34.04,
+              "median_percent": 34.04,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 52.15,
+              "median_percent": 52.15,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_1986-19871": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 6.1,
+              "median_percent": 6.1,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 64.48,
+              "median_percent": 64.48,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 29.42,
+              "median_percent": 29.42,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_1987-19881": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 9.915,
+              "median_percent": 9.915,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 62.62,
+              "median_percent": 62.62,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 27.465,
+              "median_percent": 27.465,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_1988-19891": {
+          "record_count": 3,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 9.463,
+              "median_percent": 7.94,
+              "n": 3
+            },
+            "Silt_percent": {
+              "mean_percent": 71.07,
+              "median_percent": 75.85,
+              "n": 3
+            },
+            "Clay_percent": {
+              "mean_percent": 19.467,
+              "median_percent": 18.42,
+              "n": 3
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 3,
+          "rows_with_three_numeric_texture_fractions": 3
+        },
+        "Modern_Dust_1989-19911": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 7.85,
+              "median_percent": 7.85,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 74.025,
+              "median_percent": 74.025,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 18.13,
+              "median_percent": 18.13,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_1991-19931": {
+          "record_count": 3,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 15.68,
+              "median_percent": 9.59,
+              "n": 3
+            },
+            "Silt_percent": {
+              "mean_percent": 69.933,
+              "median_percent": 73.18,
+              "n": 3
+            },
+            "Clay_percent": {
+              "mean_percent": 14.383,
+              "median_percent": 13.22,
+              "n": 3
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 3,
+          "rows_with_three_numeric_texture_fractions": 3
+        },
+        "Modern_Dust_1993-19951": {
+          "record_count": 3,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 25.443,
+              "median_percent": 17.38,
+              "n": 3
+            },
+            "Silt_percent": {
+              "mean_percent": 62.06,
+              "median_percent": 68.99,
+              "n": 3
+            },
+            "Clay_percent": {
+              "mean_percent": 12.497,
+              "median_percent": 13.46,
+              "n": 3
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 3,
+          "rows_with_three_numeric_texture_fractions": 3
+        },
+        "Modern_Dust_1995-19971": {
+          "record_count": 3,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 13.6,
+              "median_percent": 11.0,
+              "n": 3
+            },
+            "Silt_percent": {
+              "mean_percent": 70.667,
+              "median_percent": 71.21,
+              "n": 3
+            },
+            "Clay_percent": {
+              "mean_percent": 15.733,
+              "median_percent": 17.12,
+              "n": 3
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 3,
+          "rows_with_three_numeric_texture_fractions": 3
+        },
+        "Modern_Dust_1997-19991": {
+          "record_count": 3,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 13.907,
+              "median_percent": 10.39,
+              "n": 3
+            },
+            "Silt_percent": {
+              "mean_percent": 68.107,
+              "median_percent": 69.38,
+              "n": 3
+            },
+            "Clay_percent": {
+              "mean_percent": 17.99,
+              "median_percent": 17.73,
+              "n": 3
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 3,
+          "rows_with_three_numeric_texture_fractions": 3
+        },
+        "Modern_Dust_Fall_05": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 11.81,
+              "median_percent": 11.81,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 71.81,
+              "median_percent": 71.81,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 16.38,
+              "median_percent": 16.38,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_06": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 11.62,
+              "median_percent": 11.62,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 74.82,
+              "median_percent": 74.82,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 13.56,
+              "median_percent": 13.56,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_07": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.49,
+              "median_percent": 14.49,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 77.52,
+              "median_percent": 77.52,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 7.98,
+              "median_percent": 7.98,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_08": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 25.75,
+              "median_percent": 25.75,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 66.48,
+              "median_percent": 66.48,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 7.77,
+              "median_percent": 7.77,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_09": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 16.26,
+              "median_percent": 16.26,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 75.68,
+              "median_percent": 75.68,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 8.06,
+              "median_percent": 8.06,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_10": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.04,
+              "median_percent": 14.04,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 78.53,
+              "median_percent": 78.53,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 7.43,
+              "median_percent": 7.43,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_11": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.04,
+              "median_percent": 14.04,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 78.53,
+              "median_percent": 78.53,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 7.43,
+              "median_percent": 7.43,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_2005": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 9.63,
+              "median_percent": 9.63,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 78.9,
+              "median_percent": 78.9,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 11.48,
+              "median_percent": 11.48,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Fall_2006": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 17.385,
+              "median_percent": 17.385,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 73.85,
+              "median_percent": 73.85,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.76,
+              "median_percent": 8.76,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Fall_2007": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 16.79,
+              "median_percent": 16.79,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 74.5,
+              "median_percent": 74.5,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.71,
+              "median_percent": 8.71,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Fall_2008": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 17.97,
+              "median_percent": 17.97,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 73.555,
+              "median_percent": 73.555,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.475,
+              "median_percent": 8.475,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Fall_2009": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 13.965,
+              "median_percent": 13.965,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 77.035,
+              "median_percent": 77.035,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 9.0,
+              "median_percent": 9.0,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Fall_2010": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 10.265,
+              "median_percent": 10.265,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 81.235,
+              "median_percent": 81.235,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.5,
+              "median_percent": 8.5,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Fall_2011": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 10.265,
+              "median_percent": 10.265,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 81.235,
+              "median_percent": 81.235,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.5,
+              "median_percent": 8.5,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Spring_05": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 16.44,
+              "median_percent": 16.44,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 68.26,
+              "median_percent": 68.26,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 15.31,
+              "median_percent": 15.31,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_06": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 15.77,
+              "median_percent": 15.77,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 73.79,
+              "median_percent": 73.79,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 10.44,
+              "median_percent": 10.44,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_07": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.85,
+              "median_percent": 14.85,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 74.93,
+              "median_percent": 74.93,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 10.23,
+              "median_percent": 10.23,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_08": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 5.88,
+              "median_percent": 5.88,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 71.28,
+              "median_percent": 71.28,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 22.84,
+              "median_percent": 22.84,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_09": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 21.23,
+              "median_percent": 21.23,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 72.18,
+              "median_percent": 72.18,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 6.59,
+              "median_percent": 6.59,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_10": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 13.48,
+              "median_percent": 13.48,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 76.89,
+              "median_percent": 76.89,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 9.63,
+              "median_percent": 9.63,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_11": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 17.59,
+              "median_percent": 17.59,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 73.14,
+              "median_percent": 73.14,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 9.27,
+              "median_percent": 9.27,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_2005": {
+          "record_count": 1,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.1,
+              "median_percent": 14.1,
+              "n": 1
+            },
+            "Silt_percent": {
+              "mean_percent": 69.14,
+              "median_percent": 69.14,
+              "n": 1
+            },
+            "Clay_percent": {
+              "mean_percent": 16.77,
+              "median_percent": 16.77,
+              "n": 1
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 1,
+          "rows_with_three_numeric_texture_fractions": 1
+        },
+        "Modern_Dust_Spring_2006": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.815,
+              "median_percent": 14.815,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 77.485,
+              "median_percent": 77.485,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 7.705,
+              "median_percent": 7.705,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Spring_2007": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 14.045,
+              "median_percent": 14.045,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 76.31,
+              "median_percent": 76.31,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 9.645,
+              "median_percent": 9.645,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Spring_2008": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 8.895,
+              "median_percent": 8.895,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 74.025,
+              "median_percent": 74.025,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 17.085,
+              "median_percent": 17.085,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Spring_2009": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 19.35,
+              "median_percent": 19.35,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 72.4,
+              "median_percent": 72.4,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.24,
+              "median_percent": 8.24,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Spring_2010": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 17.64,
+              "median_percent": 17.64,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 73.96,
+              "median_percent": 73.96,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.4,
+              "median_percent": 8.4,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        },
+        "Modern_Dust_Spring_2011": {
+          "record_count": 2,
+          "texture_percentages": {
+            "Sand_percent": {
+              "mean_percent": 22.28,
+              "median_percent": 22.28,
+              "n": 2
+            },
+            "Silt_percent": {
+              "mean_percent": 69.615,
+              "median_percent": 69.615,
+              "n": 2
+            },
+            "Clay_percent": {
+              "mean_percent": 8.11,
+              "median_percent": 8.11,
+              "n": 2
+            }
+          },
+          "rows_texture_sum_within_1_percent_of_100": 2,
+          "rows_with_three_numeric_texture_fractions": 2
+        }
+      },
+      "wetland_mineralogy_records": 22,
+      "wetland_mineralogy_summary": {
+        "all_records": {
+          "record_count": 22,
+          "mineral_percentages": {
+            "Quartz_percent": {
+              "mean_percent": 9.828,
+              "median_percent": 7.76,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Calcite_percent": {
+              "mean_percent": 38.554,
+              "median_percent": 38.11,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Dolomite_percent": {
+              "mean_percent": 38.397,
+              "median_percent": 38.57,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Plagioclase_percent": {
+              "mean_percent": 6.954,
+              "median_percent": 4.63,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "K-Feldspar_percent": {
+              "mean_percent": 4.373,
+              "median_percent": 3.2,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Mica_percent": {
+              "mean_percent": 0.704,
+              "median_percent": 0.545,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Amphibole_percent": {
+              "mean_percent": 0.265,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Gypsum_percent": {
+              "mean_percent": 0.346,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Montmorillonite_percent": {
+              "mean_percent": 0.0,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            }
+          }
+        }
+      },
+      "alluvial_mineralogy_records": 46,
+      "alluvial_mineralogy_by_size_fraction": {
+        "<2mm": {
+          "record_count": 24,
+          "mineral_percentages": {
+            "Quartz_percent": {
+              "mean_percent": 7.475,
+              "median_percent": 6.6,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Calcite_percent": {
+              "mean_percent": 37.812,
+              "median_percent": 38.35,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Dolomite_percent": {
+              "mean_percent": 50.908,
+              "median_percent": 53.3,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Plagioclase_percent": {
+              "mean_percent": 2.054,
+              "median_percent": 1.15,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "K-Feldspar_percent": {
+              "mean_percent": 1.354,
+              "median_percent": 1.2,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Mica_percent": {
+              "mean_percent": 0.158,
+              "median_percent": 0.0,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Amphibole_percent": {
+              "mean_percent": 0.246,
+              "median_percent": 0.0,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Gypsum_percent": {
+              "mean_percent": 0.0,
+              "median_percent": 0.0,
+              "n": 24,
+              "missing": 0,
+              "non_numeric": 0
+            }
+          }
+        },
+        ">2mm": {
+          "record_count": 22,
+          "mineral_percentages": {
+            "Quartz_percent": {
+              "mean_percent": 2.955,
+              "median_percent": 2.5,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Calcite_percent": {
+              "mean_percent": 37.668,
+              "median_percent": 34.95,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Dolomite_percent": {
+              "mean_percent": 58.377,
+              "median_percent": 58.9,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Plagioclase_percent": {
+              "mean_percent": 0.332,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "K-Feldspar_percent": {
+              "mean_percent": 0.614,
+              "median_percent": 0.45,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Mica_percent": {
+              "mean_percent": 0.0,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Amphibole_percent": {
+              "mean_percent": 0.027,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            },
+            "Gypsum_percent": {
+              "mean_percent": 0.018,
+              "median_percent": 0.0,
+              "n": 22,
+              "missing": 0,
+              "non_numeric": 0
+            }
+          }
+        }
+      },
+      "magnetic_susceptibility_records": 69,
+      "geochemistry_records": 69,
+      "sample_id_crosswalk": {
+        "particle": {
+          "unique_sample_ids": 52,
+          "matches_wetland_sample_info": 21,
+          "matches_alluvial_sample_info": 20,
+          "unmatched_sample_ids": [
+            "13MS3-11.1(U)",
+            "HG-1",
+            "HG-2",
+            "HG-4",
+            "HG-5",
+            "T-16",
+            "T-16,17,18*",
+            "T-18",
+            "T-18, 18A*",
+            "T-18A",
+            "T-19"
+          ]
+        },
+        "mineral_wetland": {
+          "unique_sample_ids": 22,
+          "matches_wetland_sample_info": 22,
+          "matches_alluvial_sample_info": 0,
+          "unmatched_sample_ids": []
+        },
+        "mineral_alluvial": {
+          "unique_sample_ids": 28,
+          "matches_wetland_sample_info": 0,
+          "matches_alluvial_sample_info": 24,
+          "unmatched_sample_ids": [
+            "HG-1",
+            "HG-2",
+            "HG-4",
+            "HG-5"
+          ]
+        },
+        "magnetic": {
+          "unique_sample_ids": 51,
+          "matches_wetland_sample_info": 21,
+          "matches_alluvial_sample_info": 24,
+          "unmatched_sample_ids": [
+            "1",
+            "13MS3-11.1(U)",
+            "HG-1",
+            "HG-2",
+            "HG-4",
+            "HG-5"
+          ]
+        },
+        "geochemistry": {
+          "unique_sample_ids": 51,
+          "matches_wetland_sample_info": 21,
+          "matches_alluvial_sample_info": 24,
+          "unmatched_sample_ids": [
+            "1",
+            "13MS3-11.1(U)",
+            "HG-1",
+            "HG-2",
+            "HG-4",
+            "HG-5"
+          ]
+        }
+      },
+      "note": "Sample joins use trimmed Sample_no identifiers; mismatches remain explicit. Percentages are summarized only for columns explicitly named as percentages."
+    }
+  },
+  "governance": {
+    "external_usgs_research_data": true,
+    "analogx_physical_field_observations_created": 0,
+    "independent_review_labels_created": 0,
+    "benchmark_labels_created": 0,
+    "auc_eligible_labels": 0,
+    "candidate_window_intersections_created": 0,
+    "rover_suitability_claims_created": 0
+  },
+  "interpretation_limits": [
+    "These are published terrestrial reference datasets, not measurements collected at ANALOG-X candidate sites.",
+    "The releases represent different environments, campaigns, sampling designs and spatial/temporal supports; they are not pooled into one normalized physical model.",
+    "Source columns without an explicit verified unit are summarized as raw numeric fields only; no unit conversion is performed.",
+    "Lees Ferry theoretical threshold estimates are not conflated with observed field measurements.",
+    "PAAD coordinates are representative site centres, not field-study polygons or complete dune-field boundaries.",
+    "No result validates an Earth-to-Moon/Mars analogy, candidate ranking, rover route or mission safety envelope."
+  ]
+}
