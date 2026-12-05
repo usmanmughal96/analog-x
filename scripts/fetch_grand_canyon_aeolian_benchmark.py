@@ -397,7 +397,7 @@ def paired_landcover_change_diagnostic(
         "interval_code": interval_code,
         "paired_total_change": summarize(total_pairs, ratio=True),
         "paired_net_change": summarize(net_pairs, ratio=False),
-        "interpretation_limit": "Within-site descriptive comparison of source-published land-cover classes; not an independent label set or Earth-to-Mars validation.",
+        "interpretation_limit": "Within-site descriptive comparison of source-published land-cover classes; Ztot is total vertical surface change (deposition plus erosion), not direct aeolian mass flux, and runoff or other geomorphic agents can contribute. This is not an independent label set or Earth-to-Mars validation.",
     }
 
 
