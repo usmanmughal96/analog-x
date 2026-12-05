@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-05T19:14:09+00:00",
-  "repository_commit_before_manifest_commit": "613e428f1b04ee1475ce76e6e9925f844de0e0c8",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-05T19:16:53+00:00",
+  "repository_commit_before_manifest_commit": "6faabe78e65d329ce1ec0e9625c1fbd9d64ba4a6",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -1955,7 +1955,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "d0664b97fd1b338a36049fbb72076a484972cbf9a103cfba190e8d4615b9629d",
+      "sha256": "637024b583fa45a4a1ed6a83af3ee1665f8ddba6cbac4068a260bfbe066089f9",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2075,13 +2075,13 @@
     {
       "path": "data/validation/sciencebase_priority_data_inventory.json",
       "size_bytes": 113630,
-      "sha256": "39aab7d391fb56c034b7ba8c07ec4d8c276098cd5340cbefbe4cc37f232eb9e4",
+      "sha256": "c40a286bdf5216bead9973c36f1addd76aa3a269cb4910872f6175ef050b98b7",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/sciencebase_terrestrial_analog_discovery.json",
-      "size_bytes": 1277966,
-      "sha256": "731826dfa32a8d4652b7fbf3f0d82f217a9645e7e4b8c07a34483fc9645d87f1",
+      "size_bytes": 1275446,
+      "sha256": "99726d7f9d6c5c5f5d870e72573aa39e8be494b4755a69d75dd4a8d602f5ea1d",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2302,8 +2302,8 @@
     },
     {
       "path": "scripts/discover_sciencebase_terrestrial_analog_data.py",
-      "size_bytes": 22800,
-      "sha256": "138729560a7c1fd9bae69903d646b218b590a32074c73d909b776e0a9ac88744",
+      "size_bytes": 23265,
+      "sha256": "00480f62293a6002c7e92b174350c2a60c52c2f399e7666e31ac0856a64a7a5a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3262,8 +3262,8 @@
     },
     {
       "path": "tests/test_sciencebase_analog_discovery.py",
-      "size_bytes": 13220,
-      "sha256": "978c6f1f8904f41be3546d593c651d945504e3ea0f55e7edcafc3b902346b2ce",
+      "size_bytes": 15709,
+      "sha256": "89edba0947aabd735c1dfbb85f9b61a63da664314d9f8048b69d9d94bec28da4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
