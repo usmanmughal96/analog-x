@@ -118,8 +118,13 @@ As of 5 December 2026, ANALOG-X has imported and audited USGS terrestrial refere
 
 ## Sources
 
+All five source releases below are identified as CC0 1.0 Universal on their official USGS landing pages. The USGS source inventory preserves the authors' request to contact data owners where stated for intended-use and interpretation assistance.
+
 - USGS, [PAAD: The Planetary Aeolian Analog Database](https://doi.org/10.5066/P9IFVZEX), CC0 1.0.
-- USGS, [Aeolian mass flux data for the Colorado Plateau](https://doi.org/10.5066/P9ZQNFMZ), CC0 1.0.
-- USGS ScienceBase releases and source inventory: data/validation/sciencebase_priority_data_inventory.json.
+- USGS, [Aeolian mass flux data for the Colorado Plateau](https://doi.org/10.5066/P9ZQNFMZ), CC0 1.0. The USGS describes the records as seasonal cumulative horizontal mass flux measured using passive-aspirated BSNE sediment traps.
+- USGS, [Threshold friction velocities and related moisture, grain-size, topographic and wind data from Lees Ferry](https://doi.org/10.5066/P91WBUYO), CC0 1.0. The release includes observed and theoretical threshold-friction-velocity values; preserve this distinction.
+- USGS, [Aerial imagery / DSM and terrestrial-lidar topographic change data for the Lees Ferry aeolian dune field](https://doi.org/10.5066/P9UW0LR4), CC0 1.0.
+- USGS, [Supporting data for aeolian sediments in paleowetland deposits of the Las Vegas Formation](https://doi.org/10.5066/P96578BP), CC0 1.0. This is mixed paleowetland/alluvial context, not a pure aeolian-site label.
+- Full USGS ScienceBase source inventory, file checksums and source-record notes: data/validation/sciencebase_priority_data_inventory.json.
 - ANALOG-X source analysis: [USGS aeolian process reference analysis](USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md).
 - ANALOG-X label governance: [Independent label validation protocol](INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md) and data/validation/independent_analog_label_validation.json.
