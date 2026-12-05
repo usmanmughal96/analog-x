@@ -11,7 +11,6 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     build_linear_reference_crosswalk_gate,
     csv_summary,
     environmental_metadata_qa,
-    build_linear_reference_crosswalk_gate,
     parse_fgdc_domains,
     safe_zip_inventory,
     select_source_item,
