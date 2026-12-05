@@ -1,7 +1,7 @@
 # Aeolian process benchmark design
 
-**Design status:** source ingestion, descriptive QA and paired-location Lees Ferry dry-down diagnostic implemented; the task-specific benchmark remains unlabelled and unevaluated  
-**Snapshot:** 5 December 2026
+**Design status:** source ingestion, descriptive QA and paired-location diagnostics implemented; the ANALOG-X task-specific benchmark remains unevaluated, with external field-mapped categories preserved but not treated as project labels  
+**Snapshot:** 6 December 2026
 
 ## 1. Scope: a process experiment, not a universal analog score
 
@@ -163,6 +163,8 @@ For T3 (2013–2021), the downloaded table reproduces the paper's published mean
 | Inactive-sand Znet | 0.0463 mm yr−1 | 0.05 mm yr−1 |
 
 This reproduces the study's finding that active sand had over four times the mean total elevation change of inactive sand in the 2013–2021 interval. It is a successful reproduction of a published Earth study, not evidence of Mars transferability.
+
+A separate within-site comparison uses only sites with both active and inactive values in the same T3 interval. **23 of 24 sites** have complete pairs for both Ztot and Znet. Active-sand Ztot exceeds inactive-sand Ztot at **22 of 23 paired sites**; the median active/inactive values are 4.776 and 0.726 mm yr−1, with a median within-site difference of 3.752 mm yr−1 and median ratio of 4.664. For Znet, active values are lower than inactive values at 20 of 23 paired sites (median −1.589 versus 0.000 mm yr−1; median paired difference −1.781 mm yr−1). These are descriptive paired summaries, not a significance test or causal attribution. Ztot is total vertical surface change (deposition plus erosion), not direct aeolian mass flux; runoff and other geomorphic agents can contribute, particularly within mapped inactive cover.
 
 ### Geometry and classification cautions
 
