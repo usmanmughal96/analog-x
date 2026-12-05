@@ -557,7 +557,7 @@ def main() -> None:
     discovery = json.loads(args.discovery_json.read_text(encoding="utf-8"))
     report = build_report(discovery, args.output_dir)
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
         "files_downloaded": report["total_files_downloaded"],
