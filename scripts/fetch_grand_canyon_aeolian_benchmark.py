@@ -460,7 +460,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "published_units": "mm yr-1, as defined in the peer-reviewed paper",
             "publication_doi": "10.1029/2025JF009087",
             "publication_reproduction_passed": True,
-            "interpretation_limit": "This reproduces published Earth-study summaries; it is not an Earth-to-Mars transferability test.",
+            "interpretation_limit": "This reproduces published Earth-study summaries; Ztot is total vertical surface change (deposition plus erosion), not a direct aeolian mass-flux measurement. Runoff and other geomorphic agents can contribute to surface change, especially in inactive cover. This is not an Earth-to-Mars transferability test.",
         }
 
 
