@@ -118,6 +118,56 @@ For a first release, ANALOG-X should prioritise transfer of measurement protocol
 
 As of 5 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data, built descriptive process summaries, and computed a paired-location dry-down diagnostic from the Lees Ferry threshold table. It has **not** completed PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, a labelled aeolian benchmark, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and QA-audited, with one within-campaign process diagnostic”, not “aeolian analogs validated”.
 
+## 9. 2026 Grand Canyon Dune Atlas benchmark candidate
+
+A new source-grounded Earth-process benchmark is now in the intake pipeline. It is stronger than representative-point metadata because it combines field-mapped land-cover classes, actual polygon geometry, site-level environmental attributes and multi-period topographic-change measurements.
+
+### Source releases
+
+- USGS, [Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas](https://doi.org/10.5066/P14VEMDV), 58 dune fields and 17 environmental attributes.
+- USGS, [Imagery, topography and landscape change for 24 Colorado River-sourced aeolian dunefields](https://doi.org/10.5066/P133VS88), including 2021 land-cover polygons and tabular topographic-change results.
+- Peer-reviewed study: [Caster et al. (2026), Fluvially Sourced Sediment Supply and Climate Modulate Morphodynamics and State Transitions in Bistable Aeolian Dunefields](https://doi.org/10.1029/2025JF009087).
+
+### Intake and reproducibility findings
+
+The bounded intake verifies the exact ScienceBase item IDs, titles, DOI citations, CC0 statements, file names, source byte counts, HTTPS USGS hosts and SHA-256 digests. The 449 MB raster archive is excluded from this first pass; the smaller environmental CSV, metadata XML, tabular ZIP and shapefile ZIP are preserved as a CI artifact for review.
+
+- The environmental table has 58 rows, 17 columns, 58 unique Dune Atlas IDs and names, and no missing values.
+- The topographic-change table has 88 rows across 24 sites: T1 has 16 sites (1984–2002); T2, T3 and T4 each have 24 sites (2002–2013, 2013–2021 and 2002–2021 respectively).
+- The 2021 land-cover shapefile has 331 features across 24 site IDs, five classes and three geomorphic zones. Its .prj identifies EPSG:6404, NAD83(2011) / Arizona Central, with metre axes. The 331-row CSV attribute sidecar matches the shapefile attributes exactly.
+- The published class definitions distinguish ActiveSand (less than 20% vegetation/biocrust with visible aeolian indicators) and InactiveSand (20% or more vegetation/biocrust). These are external Earth-study classes, not ANALOG-X labels.
+
+### Published-result reproduction
+
+For T3 (2013–2021), the downloaded table reproduces the paper's published mean values within rounding tolerance:
+
+| Metric | Recomputed from source table | Published |
+|---|---:|---:|
+| Whole-dunefield Ztot | 4.8225 mm yr−1 | 4.8 mm yr−1 |
+| Active-sand Ztot | 6.558 mm yr−1 | 6.56 mm yr−1 |
+| Inactive-sand Ztot | 1.506 mm yr−1 | 1.51 mm yr−1 |
+| Active-sand Znet | −1.9847 mm yr−1 | −1.98 mm yr−1 |
+| Inactive-sand Znet | 0.0463 mm yr−1 | 0.05 mm yr−1 |
+
+This reproduces the study's finding that active sand had over four times the mean total elevation change of inactive sand in the 2013–2021 interval. It is a successful reproduction of a published Earth study, not evidence of Mars transferability.
+
+### Geometry and classification cautions
+
+The raw shapefile has 253 valid and 78 invalid features under Shapely validity checks; all 78 invalid features are flagged for ring self-intersections. An in-memory make_valid diagnostic changes total area by approximately 5.7×10−10 m², but no repaired geometry is saved. A pairwise overlay diagnostic finds 23 same-site/same-zone cross-class overlaps above 0.1 m² (53.15 m² summed pairwise area; maximum 11.19 m²). Source-author review is required before polygon-area or candidate-window intersection work.
+
+The shapefile class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve the published categories and do not reclassify the exact 20% boundary without clarification. The 58-table DunefieldI identifiers and 24-site Site_No identifiers are not assumed to share a namespace; no crosswalk has been created.
+
+### Permitted use and next gates
+
+Use this as an external, field-mapped Earth aeolian-process reference for testing whether active/inactive surface indicators correspond to measured topographic change. Do not use it as a direct Moon/Mars analogue label set, a rover-safety dataset or proof of cross-planet transferability. The Earth-specific vegetation and biocrust controls are not transferable as Mars surface variables.
+
+Before integrating it into a candidate-ranking model:
+1. Obtain source-author review of the 78 geometry validity flags and the small class-boundary overlaps.
+2. Establish any 58-to-24 site crosswalk only from authoritative spatial or tabular keys.
+3. Pre-register a site/region-blocked evaluation using the 24 site groups; do not randomly split polygon rows.
+4. Keep the paper's published summary reproduction separate from any new model evaluation.
+5. Do not report ROC-AUC until the target task, independent labels, spatial holdout and class balance are defensible.
+
 ## Sources
 
 All five source releases below are identified as CC0 1.0 Universal on their official USGS landing pages. The USGS source inventory preserves the authors' request to contact data owners where stated for intended-use and interpretation assistance.
