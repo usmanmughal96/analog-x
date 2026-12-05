@@ -102,7 +102,11 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(gate["status"], "blocked_distinct_linear_reference_origins")
         self.assertFalse(gate["direct_numeric_join_permitted"])
         self.assertEqual(gate["environmental_dataset_field"]["units"], ["river miles"])
+        self.assertEqual(gate["environmental_dataset_field"]["numeric_domains"][0]["minimum"], "0.7")
+        self.assertEqual(gate["environmental_dataset_field"]["numeric_domains"][0]["maximum"], "223.5")
         self.assertEqual(gate["topographic_dataset_field"]["units"], ["kilometers"])
+        self.assertEqual(gate["topographic_dataset_field"]["numeric_domains"][0]["minimum"], "24.1")
+        self.assertEqual(gate["topographic_dataset_field"]["numeric_domains"][0]["maximum"], "382.9")
         self.assertIn("Lees Ferry", gate["environmental_dataset_field"]["reference_origin"])
         self.assertIn("Glen Canyon Dam", gate["topographic_dataset_field"]["reference_origin"])
 
