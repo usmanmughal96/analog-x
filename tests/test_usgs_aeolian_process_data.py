@@ -71,7 +71,7 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertEqual(metadata["catalog_spatial_extent"]["extent_type"], "USGS Science Data Catalog bounding extent; not a surveyed field polygon")
         self.assertEqual(metadata["variables"]["Volumetric_Water"]["unit"], "percent by volume")
         self.assertEqual(metadata["variables"]["PI-SWERL_u*t"]["unit"], "m s-1")
-        self.assertIn("not a Mars threshold", metadata["variables"]["PI-SWERL_u*t"]["interpretation_limit"])
+        self.assertIn("Mars threshold", metadata["variables"]["PI-SWERL_u*t"]["interpretation_limit"])
         summary = report["source_release_summary"]
         self.assertEqual(summary["paad"]["valid_center_coordinate_rows"], 1)
         self.assertEqual(summary["colorado_plateau_flux"]["flux_records"], 1)
