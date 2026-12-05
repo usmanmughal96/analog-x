@@ -278,6 +278,59 @@ def environmental_table_qa(raw: bytes) -> dict[str, Any]:
     }
 
 
+def environmental_metadata_qa(raw: bytes) -> dict[str, Any]:
+    root = ET.fromstring(raw)
+    attributes = []
+    missing_unit_fields = []
+    for attr in root.findall(".//attr"):
+        label = (attr.findtext("attrlabl") or "").strip()
+        definition = (attr.findtext("attrdef") or "").strip()
+        source_unit = (attr.findtext("attrunit") or "").strip() or None
+        if source_unit:
+            unit_interpretation = source_unit
+            unit_basis = "FGDC attrunit"
+        elif label == "Area_m2" and "square meters" in definition.lower():
+            unit_interpretation = "square metres"
+            unit_basis = "explicitly stated in source definition"
+        elif label == "TENTH_MILE" and "river mile" in definition.lower():
+            unit_interpretation = "river miles in the GCMRC river-mile system"
+            unit_basis = "explicitly stated in source definition"
+        elif label == "RiverFlowDirection" and "degrees" in definition.lower():
+            unit_interpretation = "degrees"
+            unit_basis = "explicitly stated in source definition"
+        elif label in {"RiverFlowDirection_sine", "RiverFlowDirection_cosine"}:
+            unit_interpretation = "unitless trigonometric component"
+            unit_basis = "mathematical definition in source metadata"
+        elif label in {"DunefieldI", "Dunefield", "DASTD", "RFDirectionCat", "RF_DASTD_cat", "GeomorphGroup", "Climate"}:
+            unit_interpretation = "not applicable (identifier, name or categorical field)"
+            unit_basis = "source field definition/domain"
+        else:
+            unit_interpretation = "not specified by source metadata; do not infer"
+            unit_basis = "no FGDC attrunit or explicit unit in definition"
+            missing_unit_fields.append(label)
+        attributes.append({
+            "name": label,
+            "definition": definition,
+            "source_attrunit": source_unit,
+            "unit_interpretation": unit_interpretation,
+            "unit_basis": unit_basis,
+            "domains": [
+                {
+                    "value": (domain.findtext("edomv") or "").strip(),
+                    "definition": (domain.findtext("edomvd") or "").strip(),
+                }
+                for domain in attr.findall(".//edom")
+            ],
+        })
+    return {
+        "title": root.findtext(".//idinfo/citation/citeinfo/title"),
+        "attribute_count": len(attributes),
+        "attributes": attributes,
+        "fields_with_unspecified_units": missing_unit_fields,
+        "unit_policy": "Units are recorded only when explicit in FGDC metadata or the source field definition; column-name suffixes are not treated as proof.",
+    }
+
+
 def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
@@ -471,7 +524,10 @@ def inspect_asset(raw: bytes, filename: str) -> dict[str, Any]:
         return result
     if lower.endswith(".xml"):
         ET.fromstring(raw)
-        return {"kind": "xml", "well_formed": True, "bytes": len(raw)}
+        result = {"kind": "xml", "well_formed": True, "bytes": len(raw)}
+        if filename == "Metadata_EnvironmentalAttributesForSBDs.xml":
+            result["environmental_metadata_qa"] = environmental_metadata_qa(raw)
+        return result
     raise ValueError(f"Unexpected allowlisted asset type: {filename}")
 
 
