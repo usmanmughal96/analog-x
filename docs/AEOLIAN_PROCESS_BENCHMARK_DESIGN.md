@@ -21,6 +21,7 @@ The global-ranking-release workflow downloads allowlisted USGS CC0 source files,
 | Colorado Plateau aeolian mass flux | 751 seasonal flux rows; 81 plot metadata rows; 81/81 flux PlotIDs matched metadata | Seasonal flux evidence linked to plot metadata | Unit interpretation or direct comparability until source definitions/method are applied |
 | Lees Ferry threshold / moisture / wind | 40 threshold rows (32 sandbar, 8 dunefield); 219 moisture transect rows; 1,711 wind rows | Process context across wind, moisture and threshold-related fields; threshold values can be separated by source measurement type | An interchangeable set of direct field observations; no assumed unit conversion |
 | Lees Ferry dune topographic change | 24 DSM interval summaries; 61 non-empty TLS interval summaries | Repeat surface-change evidence and interval metadata | A common vertical-change unit or direct comparison before source methods and coordinate/registration details are resolved |
+| Grand Canyon source-bordering dunefields (2026 USGS releases) | 58 environmental predictor records; 24 mapped dunefields; 88 survey-interval rows; 331 land-cover polygons | Source-published environmental context, repeated topographic-change measurements and 2021 field-mapped active/inactive land-cover categories | Not independent planetary labels; 78/331 raw polygons have ring self-intersection flags; no polygon intersection or Earth–Mars transfer claim until geometry/source review |
 | Las Vegas Formation paleowetland | 22 wetland and 24 alluvial sample-info rows; 110 particle-size summaries; 46 detailed distributions; 22 wetland and 46 alluvial mineralogy rows; 69 non-empty magnetic-susceptibility and 69 non-empty geochemistry rows | Grain-size, sediment texture, mineralogy and geochemical context, with sample-ID crosswalks | A pure dune-field label: source context includes mixed aeolian and groundwater-discharge deposits |
 
 ### Existing data-quality checks\n\nThe report excludes all-empty CSV records rather than counting them as measurements. It retains `csv_row_accounting` (records retained and empty rows excluded) for every input table; the source inventory separately preserves the raw-file empty-row counts for audit.
@@ -32,6 +33,16 @@ The global-ranking-release workflow downloads allowlisted USGS CC0 source files,
 - Lees Ferry theoretical threshold estimates are not described as direct field observations unless the source table explicitly identifies them as such.
 
 Exact descriptive outputs are generated during CI and retained as workflow artifacts / published generated-data commits. See [USGS aeolian process reference analysis](USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md).
+
+### Grand Canyon external process reference: bounded first intake
+
+A separate bounded intake now audits two recent USGS releases: the 58-site environmental predictor table (DOI [10.5066/P14VEMDV](https://doi.org/10.5066/P14VEMDV)) and the 24-dunefield imagery/topography/landscape-change release (DOI [10.5066/P133VS88](https://doi.org/10.5066/P133VS88)). The intake downloaded five allowlisted source files (12,239,211 bytes in the first successful run), checked declared byte counts and SHA-256, validated source item identity and CC0 rights, and preserved the resulting source payloads and audit as a GitHub Actions artifact. The 449 MB raster archive is intentionally excluded.
+
+The tabular QA checks 88 survey-interval rows across 24 sites and reproduces the publication's 2013–2021 mean total and net topographic-change summaries for active and inactive sand. The report also computes paired active/inactive comparisons within the same site and survey interval, so the descriptive contrast cannot be driven by unmatched site sets. This is a source-reproduction diagnostic, not a new inferential test and not a Mars transferability result. It must not be presented as an independently labelled analogue benchmark.
+
+The 2021 land-cover archive contains 331 polygons. Its projection is read from the source .prj as NAD83(2011) / Arizona Central (EPSG:6404; metres). Seventy-eight raw geometries are flagged for ring self-intersections. In-memory `make_valid` output is used only for diagnostic overlap/area checks; source geometries are not rewritten. The audit found cross-class overlap pairs above 0.1 m² after that diagnostic repair, so polygon-level intersection and area-based ranking remain blocked pending source-author review. The source metadata also contains a classification-boundary wording difference at exactly 20% vegetation/biocrust; preserve source categories and do not silently reclassify the boundary.
+
+The 58-site environmental table and 24-site topographic/land-cover dataset are separate source products. Their identifiers are not crosswalked by assumption. The source inventory, archive checksums and report are retained as CI evidence rather than copied into the repository as unreviewed raw geometry.
 
 ## 3. Three evidence maturity levels
 
