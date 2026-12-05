@@ -49,8 +49,14 @@ def build_fixture(root):
         write_table(root, key, rows)
     for key in ("tls", "magnetic", "geochemistry"):
         folder, filename = FILES[key]
-        with (root / folder / filename).open("a", encoding="utf-8", newline="") as stream:
-            stream.write("\n\n")
+        path = root / folder / filename
+        with path.open("r", encoding="utf-8", newline="") as stream:
+            headers = next(csv.reader(stream))
+        # Match source files that contain comma-delimited all-empty records,
+        # not merely blank physical lines that DictReader skips automatically.
+        blank_record = ",".join([""] * len(headers)) + "\n"
+        with path.open("a", encoding="utf-8", newline="") as stream:
+            stream.write(blank_record * 2)
 
 
 class USGSAeolianProcessAnalysisTests(unittest.TestCase):
