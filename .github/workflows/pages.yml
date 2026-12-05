@@ -9,6 +9,7 @@ on:
     workflows:
       - Build source provenance and quantitative readiness report
       - Verify and release completed global ranking
+      - Publish USGS aeolian process analysis
       - Audit public SUPARCO portal endpoints
       - Refresh global and Pakistan Earth-observation evidence
     types: [completed]
