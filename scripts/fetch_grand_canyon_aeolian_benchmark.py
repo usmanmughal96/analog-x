@@ -331,6 +331,73 @@ def environmental_metadata_qa(raw: bytes) -> dict[str, Any]:
     }
 
 
+def paired_landcover_change_diagnostic(
+    rows: list[dict[str, Any]],
+    interval_code: str,
+) -> dict[str, Any]:
+    """Summarise paired active/inactive change metrics within the same source site."""
+    interval_rows = [row for row in rows if str(row.get("Surv_Int") or "").strip() == interval_code]
+    by_site: dict[int, dict[str, dict[str, float]]] = {}
+    for row in interval_rows:
+        try:
+            site_id = int(row["Site_No"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        values = by_site.setdefault(site_id, {})
+        for state, field in (
+            ("active", "Dune_Act_Ztot"),
+            ("inactive", "Dune_Inact_Ztot"),
+            ("active_net", "Dune_Act_Znet"),
+            ("inactive_net", "Dune_Inact_Znet"),
+        ):
+            raw_value = str(row.get(field) or "").strip()
+            if raw_value.upper() in {"", "NA", "N/A", "NULL"}:
+                continue
+            try:
+                value = float(raw_value)
+            except ValueError:
+                continue
+            if math.isfinite(value):
+                values[state] = value
+
+    total_pairs = [
+        (site, values["active"], values["inactive"])
+        for site, values in sorted(by_site.items())
+        if "active" in values and "inactive" in values
+    ]
+    net_pairs = [
+        (site, values["active_net"], values["inactive_net"])
+        for site, values in sorted(by_site.items())
+        if "active_net" in values and "inactive_net" in values
+    ]
+
+    def summarize(pairs: list[tuple[int, float, float]], ratio: bool = False) -> dict[str, Any]:
+        differences = [active - inactive for _, active, inactive in pairs]
+        ratios = [active / inactive for _, active, inactive in pairs if ratio and inactive > 0]
+        active_greater = sum(active > inactive for _, active, inactive in pairs)
+        inactive_greater = sum(active < inactive for _, active, inactive in pairs)
+        equal = len(pairs) - active_greater - inactive_greater
+        return {
+            "paired_site_count": len(pairs),
+            "active_greater_site_count": active_greater,
+            "inactive_greater_site_count": inactive_greater,
+            "equal_site_count": equal,
+            "median_active": statistics.median([active for _, active, _ in pairs]) if pairs else None,
+            "median_inactive": statistics.median([inactive for _, _, inactive in pairs]) if pairs else None,
+            "median_active_minus_inactive": statistics.median(differences) if differences else None,
+            "positive_denominator_ratio_site_count": len(ratios),
+            "median_active_to_inactive_ratio": statistics.median(ratios) if ratios else None,
+            "site_ids": [site for site, _, _ in pairs],
+        }
+
+    return {
+        "interval_code": interval_code,
+        "paired_total_change": summarize(total_pairs, ratio=True),
+        "paired_net_change": summarize(net_pairs, ratio=False),
+        "interpretation_limit": "Within-site descriptive comparison of source-published land-cover classes; not an independent label set or Earth-to-Mars validation.",
+    }
+
+
 def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
@@ -348,6 +415,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
         if len(sites) != 24 or intervals != {"T1": 16, "T2": 24, "T3": 24, "T4": 24}:
             raise ValueError(f"Unexpected site/interval structure: sites={len(sites)}, intervals={intervals}")
         t3 = [row for row in rows if row["Surv_Int"] == "T3"]
+        paired_t3 = paired_landcover_change_diagnostic(rows, "T3")
 
         def mean(field: str) -> dict[str, Any]:
             values = []
@@ -385,6 +453,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
             "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
             "t3_2013_2021_published_summary_reproduction": reproduced,
+            "t3_paired_site_diagnostic": paired_t3,
             "published_units": "mm yr-1, as defined in the peer-reviewed paper",
             "publication_doi": "10.1029/2025JF009087",
             "publication_reproduction_passed": True,
