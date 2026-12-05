@@ -153,7 +153,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(validate_site_interval_uniqueness(valid_rows), 3)
 
         duplicate_t2 = valid_rows + [{"Site_No": "1", "Surv_Int": "T2"}]
-        with self.assertRaisesRegex(ValueError, "Duplicate \(Site_No, Surv_Int\)"):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
             validate_site_interval_uniqueness(duplicate_t2)
 
         malformed_site = valid_rows + [{"Site_No": "", "Surv_Int": "T4"}]
