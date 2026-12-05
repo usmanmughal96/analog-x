@@ -296,6 +296,7 @@ def paired_drying_response(rows: list[dict[str, str]]) -> dict[str, Any]:
 
     location_results: list[dict[str, Any]] = []
     daily_by_site: dict[str, dict[int, list[dict[str, float]]]] = defaultdict(lambda: defaultdict(list))
+    coordinate_locations_by_site: dict[str, set[tuple[float, float]]] = defaultdict(set)
     locations_with_multiple_days = 0
     for (site, lat, lon), day_records in sorted(grouped.items()):
         daily_values: dict[int, tuple[float, float]] = {}
@@ -307,6 +308,7 @@ def paired_drying_response(rows: list[dict[str, str]]) -> dict[str, Any]:
             )
             source_ids.update(record[2] for record in records if record[2])
 
+        coordinate_locations_by_site[site].add((lat, lon))
         for day, (moisture, threshold) in daily_values.items():
             daily_by_site[site][day].append({"moisture": moisture, "threshold": threshold})
 
@@ -357,7 +359,7 @@ def paired_drying_response(rows: list[dict[str, str]]) -> dict[str, Any]:
                 ),
             })
         summary_by_site[site] = {
-            "coordinate_locations_with_any_paired_day": len(daily_by_site[site]),
+            "coordinate_locations_with_any_paired_day": len(coordinate_locations_by_site[site]),
             "eligible_paired_locations": len(location_group),
             "locations_with_volumetric_water_decreased": sum(
                 item["volumetric_water_decreased"] for item in location_group
