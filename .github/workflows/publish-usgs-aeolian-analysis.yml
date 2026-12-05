@@ -73,7 +73,7 @@ jobs:
         run: |
           python scripts/analyze_usgs_aeolian_process_data.py \
             --input-dir data/validation/sciencebase_priority_data \
-            --output /tmp/usgs_aeolian_process_reference_analysis.json
+            --output data/validation/usgs_aeolian_process_reference_analysis.json
 
       - name: Gate process result, measurement separation and no-label safeguards
         run: |
@@ -82,7 +82,7 @@ jobs:
           from pathlib import Path
 
           report = json.loads(
-              Path("/tmp/usgs_aeolian_process_reference_analysis.json").read_text(encoding="utf-8")
+              Path("data/validation/usgs_aeolian_process_reference_analysis.json").read_text(encoding="utf-8")
           )
           if report.get("status") != "usgs_aeolian_process_reference_descriptives_computed":
               raise SystemExit("USGS source analysis did not complete")
