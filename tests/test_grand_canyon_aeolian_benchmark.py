@@ -2,6 +2,7 @@ import io
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.fetch_grand_canyon_aeolian_benchmark import (
@@ -138,7 +139,10 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
             })
         discovery = {"search_policy": {"bounded_search": True}, "items": items}
         session = FakeSession(payloads)
-        with tempfile.TemporaryDirectory() as temp:
+        with tempfile.TemporaryDirectory() as temp, \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.environmental_table_qa", return_value={"record_count": 58}), \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.tabular_archive_qa", return_value={"record_count": 88}), \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={"feature_count": 331}):
             report = build_report(discovery, Path(temp), session=session)
             self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
             self.assertEqual(report["total_files_downloaded"], 5)
