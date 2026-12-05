@@ -226,7 +226,10 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
 
     def test_bounded_download_builds_checksums_and_zero_label_report(self):
         csv_58 = b"Site_ID,Area_m2\n1,100\n2,200\n"
-        xml_58 = b"<metadata><title>test</title></metadata>"
+        xml_58 = b"""<metadata><idinfo><citation><citeinfo><title>Environmental metadata</title></citeinfo></citation></idinfo><eainfo><detailed>
+        <attr><attrlabl>TENTH_MILE</attrlabl><attrdef>River mile zero is at USGS Colorado River at Lees Ferry, Arizona river gage 09380000.</attrdef>
+        <attrdomv><rdom><rdommin>0.7</rdommin><rdommax>223.5</rdommax><attrunit>river miles</attrunit></rdom></attrdomv></attr>
+        </detailed></eainfo></metadata>"""
         tabular_zip = make_zip({"change.csv": b"Site_ID,Rate\n1,2.5\n"})
         polygon_zip = make_zip({
             "site_a/site_a.shp": b"shape",
@@ -270,7 +273,13 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         session = FakeSession(payloads)
         with tempfile.TemporaryDirectory() as temp, \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.environmental_table_qa", return_value={"record_count": 58}), \
-             patch("scripts.fetch_grand_canyon_aeolian_benchmark.tabular_archive_qa", return_value={"record_count": 88}), \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.tabular_archive_qa", return_value={
+                 "record_count": 88,
+                 "distance_reference_field": {
+                     "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
+                     "numeric_domains": [{"minimum": "24.1", "maximum": "382.9", "unit": "kilometers", "resolution": "0.1"}],
+                 },
+             }), \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={"feature_count": 331}):
             report = build_report(discovery, Path(temp), session=session)
             self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
@@ -278,6 +287,11 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
             self.assertGreater(report["total_bytes_downloaded"], 0)
             self.assertEqual(report["governance"]["benchmark_labels_created"], 0)
             self.assertEqual(report["governance"]["field_study_footprints_verified"], 0)
+            self.assertEqual(
+                report["linear_reference_crosswalk"]["status"],
+                "blocked_distinct_linear_reference_origins",
+            )
+            self.assertFalse(report["linear_reference_crosswalk"]["direct_numeric_join_permitted"])
             self.assertEqual(len(session.calls), 5)
             self.assertTrue(all(file["download"]["sha256"] for source in report["sources"] for file in source["files"]))
             self.assertTrue(all((Path(temp) / source["source_id"]).exists() for source in report["sources"]))
