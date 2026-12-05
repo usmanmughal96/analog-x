@@ -1,0 +1,131 @@
+name: Publish USGS aeolian process analysis
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-usgs-aeolian-analysis.yml"
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
+      - "data/validation/sciencebase_priority_data_inventory.json"
+      - "data/validation/sciencebase_priority_data/**"
+permissions:
+  contents: write
+concurrency:
+  group: analogx-usgs-aeolian-process-publish
+  queue: max
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Test and compile the source analyzer
+        run: |
+          python -m py_compile scripts/analyze_usgs_aeolian_process_data.py
+          python -m unittest tests.test_usgs_aeolian_process_data
+
+      - name: Verify all 18 committed USGS CSVs against the source inventory
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path("data/validation/sciencebase_priority_data")
+          inventory_path = Path("data/validation/sciencebase_priority_data_inventory.json")
+          inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+          files = [
+              (source["source_id"], item)
+              for source in inventory["sources"]
+              for item in source.get("files", [])
+          ]
+          if inventory.get("total_files_downloaded") != 18 or len(files) != 18:
+              raise SystemExit(f"Expected 18 inventory files; found {len(files)}")
+          checked = []
+          for source_id, item in files:
+              relative = item.get("local_path")
+              expected = item.get("download", {}).get("sha256")
+              if not relative or not expected:
+                  raise SystemExit(f"Missing local path or SHA-256 in source inventory: {source_id}")
+              path = root / relative
+              if not path.is_file():
+                  raise SystemExit(f"Committed USGS source file is missing: {path}")
+              actual = hashlib.sha256(path.read_bytes()).hexdigest()
+              if actual != expected:
+                  raise SystemExit(f"SHA-256 mismatch for {path}: {actual} != {expected}")
+              checked.append({"source_id": source_id, "path": str(path), "sha256": actual})
+          print(json.dumps({
+              "verified_source_csvs": len(checked),
+              "unique_source_releases": len({source_id for source_id, _ in files}),
+              "inventory_sha256": hashlib.sha256(inventory_path.read_bytes()).hexdigest(),
+              "source_files": checked,
+          }, indent=2))
+          PY
+
+      - name: Generate paired USGS process analysis from committed source files
+        run: |
+          python scripts/analyze_usgs_aeolian_process_data.py \
+            --input-dir data/validation/sciencebase_priority_data \
+            --output /tmp/usgs_aeolian_process_reference_analysis.json
+
+      - name: Gate process result, measurement separation and no-label safeguards
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(
+              Path("/tmp/usgs_aeolian_process_reference_analysis.json").read_text(encoding="utf-8")
+          )
+          if report.get("status") != "usgs_aeolian_process_reference_descriptives_computed":
+              raise SystemExit("USGS source analysis did not complete")
+          process = report["source_release_summary"]["lees_ferry_process"]
+          paired = process["paired_location_drying_response"]
+          sites = paired["summary_by_site"]
+          if paired.get("eligible_paired_locations") != 12:
+              raise SystemExit("Expected 12 same-coordinate repeated Lees Ferry locations")
+          if sites.get("Sandbar", {}).get("eligible_paired_locations") != 8:
+              raise SystemExit("Expected eight eligible Sandbar coordinate pairs")
+          if sites["Sandbar"].get("locations_with_both_decreased") != 8:
+              raise SystemExit("Sandbar paired moisture / empirical threshold pattern changed")
+          if sites.get("Dunefield", {}).get("eligible_paired_locations") != 4:
+              raise SystemExit("Expected four eligible Dunefield coordinate pairs")
+          if sites["Dunefield"].get("locations_with_volumetric_water_decreased") != 0:
+              raise SystemExit("Dunefield moisture endpoint pattern changed")
+          if sites["Dunefield"].get("locations_with_empirical_pi_swerl_threshold_decreased") != 3:
+              raise SystemExit("Dunefield empirical threshold endpoint pattern changed")
+          excluded = set(paired.get("theoretical_estimate_columns_excluded", []))
+          if not {"Fecan_u*td", "Bagnold_u*t", "ShaoLu_u*t"}.issubset(excluded):
+              raise SystemExit("Theoretical estimates were not kept separate from empirical PI-SWERL data")
+          governance = report.get("governance", {})
+          for key in (
+              "analogx_physical_field_observations_created",
+              "independent_review_labels_created",
+              "benchmark_labels_created",
+              "auc_eligible_labels",
+              "candidate_window_intersections_created",
+              "rover_suitability_claims_created",
+          ):
+              if governance.get(key) != 0:
+                  raise SystemExit(f"External USGS process data must not create {key}")
+          print(json.dumps({
+              "source_csv_files": 18,
+              "paired_locations": paired["eligible_paired_locations"],
+              "sandbar": sites["Sandbar"],
+              "dunefield": sites["Dunefield"],
+              "governance": governance,
+          }, indent=2))
+          PY
+
+      - name: Publish generated report JSON
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Publish USGS aeolian process analysis" \
+            data/validation/usgs_aeolian_process_reference_analysis.json

@@ -107,6 +107,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [USGS point metadata and QA](data/validation/usgs_terrestrial_analog_sites_metadata.json) | Source fields, completeness, SHA-256 and geometry-vs-attribute coordinate checks |
 | [USGS PAAD and CC0 aeolian reference bundle](docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md) | 45 PAAD site centres across 12 countries; 18 CSVs from five CC0 releases retrieved and checksummed; no field footprints or benchmark labels inferred |
 | [Interactive aeolian process evidence](aeolian-process.html) | Paired-location Lees Ferry moisture / empirical PI-SWERL results, separated by surface setting |
+| [Machine-readable aeolian process report](data/validation/usgs_aeolian_process_reference_analysis.json) | Generated on `main` from all 18 SHA-256-verified, committed USGS source CSVs |
 | [USGS aeolian process evidence analysis](docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md) | Colorado Plateau flux, Lees Ferry threshold/moisture/wind and repeat-topography records, plus Las Vegas particle-size/mineralogy/geochemistry; sample crosswalk and QA |
 | [Aeolian process benchmark design](docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md) | Pre-registered process-task scope, data compatibility gates, reviewer labels and spatial-holdout design; no benchmark claims created |
 | [Competitive benchmark — 5 Dec 2026](docs/COMPETITIVE_BENCHMARK_2026-12-05.md) | Current public-project methods and validation caveats; no leaderboard claims or copied code |

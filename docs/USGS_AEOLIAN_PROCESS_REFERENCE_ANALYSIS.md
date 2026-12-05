@@ -7,10 +7,12 @@
 - Analyzer: `scripts/analyze_usgs_aeolian_process_data.py`
 - Tests: `tests/test_usgs_aeolian_process_data.py`
 - Integrated workflow: `.github/workflows/global-ranking-release.yml`
+- Main-branch report publisher: `.github/workflows/publish-usgs-aeolian-analysis.yml`
 - Generated report: `data/validation/usgs_aeolian_process_reference_analysis.json`
 - Raw source inventory and CSVs: `data/validation/sciencebase_priority_data/`
 
 The analyzer requires all 18 allowlisted CSVs and fails closed if a source file or required column is missing. It uses only Python's standard library.
+The main-branch publisher first verifies the SHA-256 of every committed CSV against `data/validation/sciencebase_priority_data_inventory.json`, then runs the analyzer over those exact committed bytes. It publishes the report JSON through the guarded generated-data commit script. GitHub Pages is triggered again after the publisher workflow succeeds, so the interactive page receives the committed report rather than relying on a CI-only artifact.
 
 ## Analyses performed
 
@@ -70,7 +72,11 @@ The daily Sandbar medians across the eight coordinate-location medians show the 
 
 **Interpretation boundary:** these 12 coordinate pairs are not 12 independent study sites, the paired endpoints are not a causal estimate, and the observation window is short. The result supports process-aware experiment design and demonstrates why surface setting and time interval must remain explicit. It creates no planetary labels, Earth–Mars process-transfer score, independent validation sample, or ANALOG-X field observations. Reproducible output is nested at `source_release_summary.lees_ferry_process.paired_location_drying_response` in `data/validation/usgs_aeolian_process_reference_analysis.json`.
 
-## Corrected source-row accounting (5 December 2026)\n\nThe source inventory records intentionally empty comma-delimited rows in three tables. The earlier descriptive analyzer counted those rows as records. The parser now excludes all-empty rows and emits a per-table retained/empty-row accounting object in the generated JSON report. Correct populated-record counts are **61 TLS** (7 all-empty rows excluded), **69 magnetic-susceptibility** (76 excluded) and **69 geochemistry** (72 excluded). The DSM table remains 24. This changes descriptive row counts only; it does not change source bytes, checksums, sample labels or scientific interpretation.\n\n## Scientific and governance limits
+## Corrected source-row accounting (5 December 2026)
+
+The source inventory records intentionally empty comma-delimited rows in three tables. The earlier descriptive analyzer counted those rows as records. The parser now excludes all-empty rows and emits a per-table retained/empty-row accounting object in the generated JSON report. Correct populated-record counts are **61 TLS** (7 all-empty rows excluded), **69 magnetic-susceptibility** (76 excluded) and **69 geochemistry** (72 excluded). The DSM table remains 24. This changes descriptive row counts only; it does not change source bytes, checksums, sample labels or scientific interpretation.
+
+## Scientific and governance limits
 
 - These are external USGS terrestrial research datasets, not measurements collected at ANALOG-X's Pakistan candidate sites.
 - The datasets represent different field campaigns, environments, sampling designs and temporal/spatial supports. They are not pooled into a single normalized physical model.
@@ -81,4 +87,4 @@ The daily Sandbar medians across the eight coordinate-location medians show the 
 
 ## Reproducibility
 
-The workflow downloads only the exact allowlisted CC0 CSV filenames from the verified USGS ScienceBase item IDs, records SHA-256 checksums and CSV schema audits, then runs the descriptive analyzer over those downloaded bytes. The JSON report preserves counts, numeric summaries, source-column names, sample crosswalks and governance limits. The original CSVs and report are retained as a CI artifact and published on `main` by the guarded generated-data commit step.
+The source-fetch workflow downloads only the exact allowlisted CC0 CSV filenames from the verified USGS ScienceBase item IDs, records SHA-256 checksums and CSV schema audits, and retains the source bytes in the repository. The main-branch publisher checks every committed source CSV against that inventory before running the descriptive analyzer. The JSON report preserves counts, numeric summaries, source-column names, sample crosswalks and governance limits; it is published on `main` through the guarded generated-data commit step and triggers a Pages redeploy.
