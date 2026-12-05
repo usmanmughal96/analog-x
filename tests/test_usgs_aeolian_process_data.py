@@ -66,6 +66,12 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
             build_fixture(root)
             report = build_report(root)
         self.assertEqual(report["status"], "usgs_aeolian_process_reference_descriptives_computed")
+        metadata = report["measurement_metadata"]["lees_ferry_2021"]
+        self.assertEqual(metadata["study_design"]["unique_site_coordinate_locations"], 1)
+        self.assertEqual(metadata["catalog_spatial_extent"]["extent_type"], "USGS Science Data Catalog bounding extent; not a surveyed field polygon")
+        self.assertEqual(metadata["variables"]["Volumetric_Water"]["unit"], "percent by volume")
+        self.assertEqual(metadata["variables"]["PI-SWERL_u*t"]["unit"], "m s-1")
+        self.assertIn("not a Mars threshold", metadata["variables"]["PI-SWERL_u*t"]["interpretation_limit"])
         summary = report["source_release_summary"]
         self.assertEqual(summary["paad"]["valid_center_coordinate_rows"], 1)
         self.assertEqual(summary["colorado_plateau_flux"]["flux_records"], 1)
