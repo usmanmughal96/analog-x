@@ -8,6 +8,7 @@ on:
   workflow_run:
     workflows:
       - Build source provenance and quantitative readiness report
+      - Verify and release completed global ranking
       - Audit public SUPARCO portal endpoints
       - Refresh global and Pakistan Earth-observation evidence
     types: [completed]
