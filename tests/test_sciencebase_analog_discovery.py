@@ -199,38 +199,38 @@ class ScienceBaseDiscoveryTests(unittest.TestCase):
         self.assertEqual(enriched["summary"]["items_with_detail_retrieved"], 1)
         self.assertEqual(enriched["summary"]["downloaded_source_datasets"], 0)
 
-    def test_new_grand_canyon_aeolian_releases_are_prioritized_for_detail(self):
-        atlas = summarize_item({
-            "id": "6a8de9511ba49bbf954e505e",
-            "title": "Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas",
-            "summary": "58 source-bordering dunefields.",
-        }, "Aeolian")
-        change = summarize_item({
-            "id": "6924db3fd4be022d9b2fdf26",
-            "title": "Imagery, topography, and landscape change derived from data collected between 1984 and 2021 for Colorado River-sourced aeolian dunefields within Grand Canyon National Park, Arizona",
-            "summary": "24 mapped dunefields with polygon and topographic change data.",
-        }, "Aeolian")
+    def test_existing_and_new_usgs_aeolian_releases_are_prioritized_for_detail(self):
+        releases = [
+            ("64d418c3d34ef477cf3ced10", "PAAD: The Planetary Aeolian Analog Database"),
+            ("638f657dd34ed907bf7cb46f", "Aeolian mass flux data for the Colorado Plateau"),
+            ("634d6e85d34e47431c14d371", "Threshold friction velocities for aeolian transport of river-sourced sand, with related moisture content, grain size, topographic, and wind data from Lees Ferry, Arizona"),
+            ("658efe37d34e3265ab14d2c1", "Aerial imagery analysis and topographic change detection (digital surface models), field observations and topographic change (terrestrial lidar surveys), and 4-minute wind speed record data for an aeolian dune field near Lees Ferry, AZ"),
+            ("6061e55ad34ec5fa65f12e77", "Supporting data for Aeolian sediments in paleowetland deposits of the Las Vegas Formation"),
+            ("6a8de9511ba49bbf954e505e", "Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas"),
+            ("6924db3fd4be022d9b2fdf26", "Imagery, topography, and landscape change derived from data collected between 1984 and 2021 for Colorado River-sourced aeolian dunefields within Grand Canyon National Park, Arizona"),
+        ]
+        items = [
+            summarize_item({"id": item_id, "title": title, "summary": "CC0 USGS source release."}, "Aeolian")
+            for item_id, title in releases
+        ]
         ordinary = summarize_item({
             "id": "ordinary-dune",
             "title": "Generic aeolian dune metadata",
             "summary": "A general dune dataset.",
         }, "Aeolian")
-        inventory = build_inventory([{
-            "query": "Aeolian",
-            "items": [ordinary, change, atlas],
-        }])
+        inventory = build_inventory([{"query": "Aeolian", "items": [ordinary] + list(reversed(items))}])
         payloads = [
-            {"id": atlas["item_id"], "title": atlas["title"], "files": [{"name": "environmental.csv", "url": "https://example.org/environmental.csv"}]},
-            {"id": change["item_id"], "title": change["title"], "files": [{"name": "spatial-data.zip", "url": "https://example.org/spatial-data.zip"}]},
+            {"id": item_id, "title": title, "files": [{"name": "source.csv", "url": "https://example.org/source.csv"}]}
+            for item_id, title in releases
         ]
         session = FakeSession(payloads)
-        enriched = enrich_inventory_items(session, inventory, max_detail_items=2)
-        self.assertEqual([call["url"].rsplit("/", 1)[-1] for call in session.calls], [
-            "6a8de9511ba49bbf954e505e",
-            "6924db3fd4be022d9b2fdf26",
-        ])
-        self.assertEqual(enriched["summary"]["items_with_files"], 2)
-        self.assertEqual(enriched["summary"]["items_with_detail_retrieved"], 2)
+        enriched = enrich_inventory_items(session, inventory, max_detail_items=7)
+        self.assertEqual(
+            [call["url"].rsplit("/", 1)[-1] for call in session.calls],
+            [item_id for item_id, _ in releases],
+        )
+        self.assertEqual(enriched["summary"]["items_with_files"], 7)
+        self.assertEqual(enriched["summary"]["items_with_detail_retrieved"], 7)
         self.assertTrue(all(item["benchmark_label"] is None for item in enriched["items"]))
 
     def test_item_detail_limit_is_enforced(self):
