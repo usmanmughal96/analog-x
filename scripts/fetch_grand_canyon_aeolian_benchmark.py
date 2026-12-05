@@ -340,10 +340,15 @@ def paired_landcover_change_diagnostic(
     interval_rows = [row for row in rows if str(row.get("Surv_Int") or "").strip() == interval_code]
     by_site: dict[int, dict[str, float]] = {}
     for row in interval_rows:
+        raw_site_id = str(row.get("Site_No") or "").strip()
         try:
-            site_id = int(row["Site_No"])
-        except (KeyError, TypeError, ValueError):
-            continue
+            if not raw_site_id:
+                raise ValueError
+            site_id = int(raw_site_id)
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"Missing or invalid Site_No {raw_site_id!r} in survey interval {interval_code}"
+            ) from None
         if site_id in by_site:
             raise ValueError(f"Duplicate Site_No {site_id} in survey interval {interval_code}")
         values = by_site.setdefault(site_id, {})
