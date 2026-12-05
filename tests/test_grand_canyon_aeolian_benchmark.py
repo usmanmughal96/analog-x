@@ -8,8 +8,10 @@ from pathlib import Path
 from scripts.fetch_grand_canyon_aeolian_benchmark import (
     SOURCES,
     build_report,
+    build_linear_reference_crosswalk_gate,
     csv_summary,
     environmental_metadata_qa,
+    parse_fgdc_domains,
     safe_zip_inventory,
     select_source_item,
     validate_site_interval_uniqueness,
@@ -73,6 +75,44 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertIn("DistRivCen", report["fields_with_unspecified_units"])
         self.assertIn("do not infer", report["attributes"][1]["unit_interpretation"])
         self.assertIn("not applicable", report["attributes"][2]["unit_interpretation"])
+
+    def test_different_grand_canyon_river_chainage_origins_block_direct_crosswalk(self):
+        environmental_xml = b"""<metadata><eainfo><detailed>
+        <attr>
+          <attrlabl>TENTH_MILE</attrlabl>
+          <attrdef>River mile zero is at USGS Colorado River at Lees Ferry, Arizona river gage 09380000.</attrdef>
+          <attrdomv><rdom><rdommin>0.7</rdommin><rdommax>223.5</rdommax><attrunit>river miles</attrunit></rdom></attrdomv>
+        </attr>
+        </detailed></eainfo></metadata>"""
+        topographic_xml = b"""<metadata><eainfo><detailed>
+        <attr>
+          <attrlabl>KM</attrlabl>
+          <attrdef>Downstream distance from Glen Canyon dam to each study site along the Colorado River.</attrdef>
+          <attrdomv><rdom><rdommin>24.1</rdommin><rdommax>382.9</rdommax><attrunit>kilometers</attrunit><attrmres>0.1</attrmres></rdom></attrdomv>
+        </attr>
+        </detailed></eainfo></metadata>"""
+
+        env_qa = environmental_metadata_qa(environmental_xml)
+        km_qa = parse_fgdc_domains(topographic_xml, "KM")["attribute"]
+        gate = build_linear_reference_crosswalk_gate(
+            env_qa,
+            {"distance_reference_field": km_qa},
+        )
+
+        self.assertEqual(gate["status"], "blocked_distinct_linear_reference_origins")
+        self.assertFalse(gate["direct_numeric_join_permitted"])
+        self.assertEqual(gate["environmental_dataset_field"]["units"], ["river miles"])
+        self.assertEqual(gate["topographic_dataset_field"]["units"], ["kilometers"])
+        self.assertIn("Lees Ferry", gate["environmental_dataset_field"]["reference_origin"])
+        self.assertIn("Glen Canyon Dam", gate["topographic_dataset_field"]["reference_origin"])
+
+        wrong_origin = dict(km_qa)
+        wrong_origin["definition"] = "Downstream distance from Lees Ferry gage along the Colorado River."
+        with self.assertRaisesRegex(ValueError, "KM origin/unit is not verified"):
+            build_linear_reference_crosswalk_gate(
+                env_qa,
+                {"distance_reference_field": wrong_origin},
+            )
 
     def test_zip_inventory_reports_shapefile_components_and_csv_tables(self):
         raw = make_zip({
