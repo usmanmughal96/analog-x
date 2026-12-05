@@ -11,6 +11,7 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     build_linear_reference_crosswalk_gate,
     csv_summary,
     environmental_metadata_qa,
+    build_linear_reference_crosswalk_gate,
     parse_fgdc_domains,
     safe_zip_inventory,
     select_source_item,
@@ -76,7 +77,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertIn("do not infer", report["attributes"][1]["unit_interpretation"])
         self.assertIn("not applicable", report["attributes"][2]["unit_interpretation"])
 
-    def test_different_grand_canyon_river_chainage_origins_block_direct_crosswalk(self):
+    def test_different_grand_canyon_river_chainage_origins_are_normalized_but_not_joined(self):
         environmental_xml = b"""<metadata><eainfo><detailed>
         <attr>
           <attrlabl>TENTH_MILE</attrlabl>
@@ -94,29 +95,63 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
 
         env_qa = environmental_metadata_qa(environmental_xml)
         km_qa = parse_fgdc_domains(topographic_xml, "KM")["attribute"]
-        gate = build_linear_reference_crosswalk_gate(
-            env_qa,
-            {"distance_reference_field": km_qa},
-        )
+        env_table_qa = {
+            "river_chainage_records": [
+                {"dunefield_id": "1", "dunefield": "LeesFerry", "river_mile_from_lees_ferry": 0.7},
+                {"dunefield_id": "2", "dunefield": "BadgerRight", "river_mile_from_lees_ferry": 8.1},
+                {"dunefield_id": "3", "dunefield": "SoapCreek", "river_mile_from_lees_ferry": 11.5},
+            ]
+        }
+        km_for_rm_10_0 = (10.0 + 15.85) * 1.609344
+        tabular_qa = {
+            "distance_reference_field": km_qa,
+            "site_chainage_records": [
+                {"site_no": 1, "km_from_glen_canyon_dam": 24.1},
+                {"site_no": 2, "km_from_glen_canyon_dam": km_for_rm_10_0},
+            ],
+        }
+        gate = build_linear_reference_crosswalk_gate(env_qa, env_table_qa, tabular_qa)
 
-        self.assertEqual(gate["status"], "blocked_distinct_linear_reference_origins")
-        self.assertFalse(gate["direct_numeric_join_permitted"])
+        self.assertEqual(
+            gate["status"],
+            "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
+        )
+        self.assertFalse(gate["direct_raw_numeric_join_permitted"])
+        self.assertTrue(gate["normalized_chainage_comparison_permitted"])
+        self.assertFalse(gate["site_identity_crosswalk_created"])
+        self.assertEqual(gate["confirmed_site_matches_created"], 0)
         self.assertEqual(gate["environmental_dataset_field"]["units"], ["river miles"])
         self.assertEqual(gate["environmental_dataset_field"]["numeric_domains"][0]["minimum"], "0.7")
         self.assertEqual(gate["environmental_dataset_field"]["numeric_domains"][0]["maximum"], "223.5")
         self.assertEqual(gate["topographic_dataset_field"]["units"], ["kilometers"])
         self.assertEqual(gate["topographic_dataset_field"]["numeric_domains"][0]["minimum"], "24.1")
         self.assertEqual(gate["topographic_dataset_field"]["numeric_domains"][0]["maximum"], "382.9")
+        self.assertAlmostEqual(
+            gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["normalized_river_mile_from_lees_ferry"],
+            10.0,
+            places=8,
+        )
+        self.assertEqual(
+            gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["nearest_environmental_reference_by_chainage_only"]["dunefield"],
+            "SoapCreek",
+        )
+        self.assertAlmostEqual(
+            gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["absolute_chainage_difference_miles"],
+            1.5,
+            places=8,
+        )
         self.assertIn("Lees Ferry", gate["environmental_dataset_field"]["reference_origin"])
         self.assertIn("Glen Canyon Dam", gate["topographic_dataset_field"]["reference_origin"])
+        self.assertEqual(gate["reference_conversion"]["source_doi"], "10.5066/P9L1XEZO")
+        self.assertAlmostEqual(gate["reference_conversion"]["glen_canyon_dam_river_mile"], -15.85)
 
         wrong_origin = dict(km_qa)
         wrong_origin["definition"] = "Downstream distance from Lees Ferry gage along the Colorado River."
         with self.assertRaisesRegex(ValueError, "KM origin/unit is not verified"):
-            build_linear_reference_crosswalk_gate(
-                env_qa,
-                {"distance_reference_field": wrong_origin},
-            )
+            build_linear_reference_crosswalk_gate(env_qa, env_table_qa, {
+                "distance_reference_field": wrong_origin,
+                "site_chainage_records": tabular_qa["site_chainage_records"],
+            })
 
     def test_zip_inventory_reports_shapefile_components_and_csv_tables(self):
         raw = make_zip({
@@ -272,13 +307,22 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         discovery = {"search_policy": {"bounded_search": True}, "items": items}
         session = FakeSession(payloads)
         with tempfile.TemporaryDirectory() as temp, \
-             patch("scripts.fetch_grand_canyon_aeolian_benchmark.environmental_table_qa", return_value={"record_count": 58}), \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.environmental_table_qa", return_value={
+                 "record_count": 58,
+                 "river_chainage_records": [
+                     {"dunefield_id": "1", "dunefield": "LeesFerry", "river_mile_from_lees_ferry": 0.7},
+                 ],
+             }), \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.tabular_archive_qa", return_value={
                  "record_count": 88,
                  "distance_reference_field": {
                      "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
                      "numeric_domains": [{"minimum": "24.1", "maximum": "382.9", "unit": "kilometers", "resolution": "0.1"}],
                  },
+                 "site_chainage_records": [
+                     {"site_no": site_no, "km_from_glen_canyon_dam": 24.1 + site_no}
+                     for site_no in range(1, 25)
+                 ],
              }), \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={"feature_count": 331}):
             report = build_report(discovery, Path(temp), session=session)
@@ -289,9 +333,11 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
             self.assertEqual(report["governance"]["field_study_footprints_verified"], 0)
             self.assertEqual(
                 report["linear_reference_crosswalk"]["status"],
-                "blocked_distinct_linear_reference_origins",
+                "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
             )
-            self.assertFalse(report["linear_reference_crosswalk"]["direct_numeric_join_permitted"])
+            self.assertFalse(report["linear_reference_crosswalk"]["direct_raw_numeric_join_permitted"])
+            self.assertTrue(report["linear_reference_crosswalk"]["normalized_chainage_comparison_permitted"])
+            self.assertFalse(report["linear_reference_crosswalk"]["site_identity_crosswalk_created"])
             self.assertEqual(len(session.calls), 5)
             self.assertTrue(all(file["download"]["sha256"] for source in report["sources"] for file in source["files"]))
             self.assertTrue(all((Path(temp) / source["source_id"]).exists() for source in report["sources"]))
