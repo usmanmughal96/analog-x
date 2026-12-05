@@ -1,3 +1,9 @@
+## 5 December 2026 — current benchmark pointer
+
+The canonical refresh is now [Competitive Benchmark — 5 December 2026](COMPETITIVE_BENCHMARK_2026-12-05.md). It inspects public Team Shoemaker result files, TwinWorlds' two model cards, TerraNova's validation description, Analog Twin's published terrain benchmark, and Earth Analog Explorer's disclosed terrain-reader geometry caveat. The refresh separates grid scales and validation tasks instead of treating AUC, recall@top-5%, cluster stability, percentile ranks and candidate counts as interchangeable.
+
+The research action arising from this comparison is to finish the evidence chain rather than add another generic feature: develop the USGS source bundle into a pre-registered, task-specific aeolian process benchmark. The current state is described in [Aeolian Process Benchmark Design](AEOLIAN_PROCESS_BENCHMARK_DESIGN.md). Source data and descriptive QA are implemented; verified study footprints, fully interpreted measurement semantics, independent process-expert labels and spatially held-out metrics remain open. No competitor metrics or labels have been imported into ANALOG-X.
+
 # Competitor method review and reuse record
 
 **Reviewed:** 18 November 2026  
