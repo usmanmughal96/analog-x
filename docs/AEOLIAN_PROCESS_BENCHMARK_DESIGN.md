@@ -116,7 +116,7 @@ For a first release, ANALOG-X should prioritise transfer of measurement protocol
 
 ## 8. Current claim boundary
 
-As of 5 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data, built descriptive process summaries, and computed a paired-location dry-down diagnostic from the Lees Ferry threshold table. It has **not** completed PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, a labelled aeolian benchmark, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and QA-audited, with one within-campaign process diagnostic”, not “aeolian analogs validated”.
+As of 6 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data, built descriptive process summaries, computed a paired-location dry-down diagnostic from the Lees Ferry threshold table, and reproduced published summary statistics from a new 24-site Grand Canyon aeolian dataset. That 2026 source contains external field-mapped ActiveSand/InactiveSand categories, but ANALOG-X has not yet completed a spatially blocked evaluation of those categories, PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and source results reproduced”, not “Earth–Mars analogs validated”.
 
 ## 9. 2026 Grand Canyon Dune Atlas benchmark candidate
 
