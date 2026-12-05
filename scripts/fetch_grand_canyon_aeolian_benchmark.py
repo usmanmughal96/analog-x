@@ -318,7 +318,9 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             observed = values["computed"]["mean"]
             if observed is None or abs(observed - values["published_mean_mm_per_year"]) > 0.05:
                 raise ValueError(f"Downloaded topographic table does not reproduce published T3 mean for {name}")
-        interval_metadata = parse_fgdc_domains(archive.read(xml_names[0]), "Surv_Int")
+        tabular_metadata = archive.read(xml_names[0])
+        interval_metadata = parse_fgdc_domains(tabular_metadata, "Surv_Int")
+        inactive_cover_metadata = parse_fgdc_domains(tabular_metadata, "Dune_Inact_Cover")
         return {
             "csv_member": csv_names[0],
             "metadata_member": xml_names[0],
@@ -327,6 +329,8 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "site_ids": sites,
             "survey_interval_counts": intervals,
             "survey_interval_definitions": interval_metadata["attribute"],
+            "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
+            "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
             "t3_2013_2021_published_summary_reproduction": reproduced,
             "published_units": "mm yr-1, as defined in the peer-reviewed paper",
             "publication_doi": "10.1029/2025JF009087",
@@ -538,9 +542,10 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
             },
             "interpretation_limits": [
                 "The 58-row table is a published site-level environmental dataset, not a project-created sample or independent Mars analogue label set.",
-                "The 24-site ZIP archive is inventoried without claiming valid polygon topology or a verified CRS.",
+                "The 2021 land-cover shapefile CRS is verified from its .prj as EPSG:6404 (NAD83(2011) / Arizona Central, metres); 78 of 331 raw features are flagged for ring self-intersections. No geometry repair is persisted, and source-author review is required before polygon-area or candidate-intersection use.",
+                "The 58-table DunefieldI identifiers and 24-site table Site_No identifiers are not assumed to share a namespace; no crosswalk is created.",
                 "The 449 MB raster archive is intentionally excluded from this first intake.",
-                "No source field categories are converted into ANALOG-X benchmark labels.",
+                "Source-published ActiveSand/InactiveSand classes are preserved as external reference categories, not converted into ANALOG-X benchmark labels.",
             ],
         }
     finally:
