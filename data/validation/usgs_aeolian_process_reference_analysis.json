@@ -2,8 +2,60 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
   "status": "usgs_aeolian_process_reference_descriptives_computed",
-  "generated_at_utc": "2026-12-05T19:07:35+00:00",
+  "generated_at_utc": "2026-12-05T19:13:26+00:00",
   "scope": "Descriptive audit of selected CC0 USGS aeolian datasets; no planetary transferability model.",
+  "measurement_metadata": {
+    "lees_ferry_2021": {
+      "study_period": {
+        "start": "2021-03-15T15:00:00",
+        "end": "2021-03-20T09:00:00",
+        "timezone": "Local study time, as described by the publication"
+      },
+      "study_design": {
+        "context": "Five-day low steady Colorado River flow experiment exposing a sandbar and adjacent aeolian dunefield",
+        "sandbar_area_m2": 18000,
+        "sandbar_measurements": "Eight repeated PI-SWERL locations, measured on Days 1-4",
+        "dunefield_measurements": "Four repeated PI-SWERL locations, measured on Days 0 and 2",
+        "threshold_table_rows": 40,
+        "unique_site_coordinate_locations": 12
+      },
+      "catalog_spatial_extent": {
+        "west_longitude": -111.605023,
+        "south_latitude": 36.85446746,
+        "east_longitude": -111.5971766,
+        "north_latitude": 36.86146798,
+        "extent_type": "USGS Science Data Catalog bounding extent; not a surveyed field polygon",
+        "source_url": "https://data.usgs.gov/datacatalog/data/USGS%3A634d6e85d34e47431c14d371"
+      },
+      "coordinate_fields": {
+        "latitude_column": "Latitude_NAD83",
+        "longitude_column": "Longitude _NAD83",
+        "crs_interpretation": "Source columns are labelled NAD83; no EPSG code is assigned by this report.",
+        "support": "Repeated PI-SWERL measurement points, not complete sandbar or dune-field coverage."
+      },
+      "variables": {
+        "Volumetric_Water": {
+          "definition": "Volumetric water content of the sand surface measured coincident with PI-SWERL using an SM150 sensor; calibrated against laboratory samples using an empirical linear regression.",
+          "unit": "percent by volume",
+          "source_url": "https://doi.org/10.1029/2022JF006816"
+        },
+        "PI-SWERL_u*t": {
+          "definition": "Empirical threshold friction velocity derived from PI-SWERL rotational speed and surface-roughness correction; the threshold was identified when PM10 vertical flux exceeded the pre-rotation background. Optical gate sensors corroborated saltation at the threshold.",
+          "unit": "m s-1",
+          "source_url": "https://doi.org/10.1029/2022JF006816",
+          "interpretation_limit": "Instrument-derived threshold under the campaign's test conditions; not a direct natural-wind transport rate or a Mars threshold."
+        },
+        "Day": {
+          "definition": "Study day index; Day 0 began at 15:00 on 15 March 2021, with subsequent days indexed from that start.",
+          "unit": "day index",
+          "source_url": "https://doi.org/10.1029/2022JF006816"
+        }
+      },
+      "source_release_url": "https://doi.org/10.5066/P91WBUYO",
+      "publication_url": "https://doi.org/10.1029/2022JF006816",
+      "metadata_limit": "Published catalog extent and repeated measurement points do not define a complete surveyed field polygon; no polygon intersection is inferred."
+    }
+  },
   "csv_row_accounting": {
     "paad": {
       "records_retained": 45,
