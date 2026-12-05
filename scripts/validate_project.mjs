@@ -162,6 +162,13 @@ assert(aeolianPage.includes("data/validation/usgs_aeolian_process_reference_anal
 assert(aeolianPage.includes("paired_location_drying_response") && aeolianPage.includes("PI-SWERL_u*t"), "Aeolian evidence page must expose the paired empirical process diagnostic");
 assert(aeolianPage.includes("GENERATED REPORT UNAVAILABLE") && aeolianPage.includes("NO FIGURES SHOWN"), "Aeolian evidence page must fail closed when its generated report is unavailable");
 assert(read("service-worker.js").includes('"./aeolian-process.html"') && read("service-worker.js").includes('"./data/validation/usgs_aeolian_process_reference_analysis.json"'), "Offline cache must include the aeolian process page and report");
+const aeolianPublisher = read(".github/workflows/publish-usgs-aeolian-analysis.yml");
+const pagesWorkflow = read(".github/workflows/pages.yml");
+assert(aeolianPublisher.includes("sciencebase_priority_data_inventory.json") && aeolianPublisher.includes("hashlib.sha256"), "USGS process publisher must verify committed source CSVs against inventory checksums");
+assert(aeolianPublisher.includes("scripts/analyze_usgs_aeolian_process_data.py") && aeolianPublisher.includes("usgs_aeolian_process_reference_analysis.json"), "USGS process publisher must build the report consumed by the evidence page");
+assert(aeolianPublisher.includes("scripts/commit_generated_data.sh"), "USGS process report must be published through the guarded generated-data commit script");
+assert(pagesWorkflow.includes("- Publish USGS aeolian process analysis"), "Pages must redeploy after successful USGS process report publication");
+
 
 assert(html.includes('class="global-featured"'), "Main portal is missing persistent Global Discovery Engine link");
 assert(globalPage.includes("data/global_discovery/global_discovery.json"), "Global discovery page does not load the merged global dataset");
