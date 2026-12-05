@@ -93,6 +93,26 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsafe ZIP member"):
             safe_zip_inventory(raw, "unsafe.zip")
 
+    def test_paired_landcover_change_diagnostic_uses_same_site_and_interval(self):
+        from scripts.fetch_grand_canyon_aeolian_benchmark import paired_landcover_change_diagnostic
+
+        rows = [
+            {"Site_No": "1", "Surv_Int": "T3", "Dune_Act_Ztot": "8", "Dune_Inact_Ztot": "2",
+             "Dune_Act_Znet": "-3", "Dune_Inact_Znet": "1"},
+            {"Site_No": "2", "Surv_Int": "T3", "Dune_Act_Ztot": "6", "Dune_Inact_Ztot": "3",
+             "Dune_Act_Znet": "-2", "Dune_Inact_Znet": "0"},
+            {"Site_No": "3", "Surv_Int": "T3", "Dune_Act_Ztot": "4", "Dune_Inact_Ztot": ""},
+            {"Site_No": "4", "Surv_Int": "T2", "Dune_Act_Ztot": "100", "Dune_Inact_Ztot": "1"},
+        ]
+        result = paired_landcover_change_diagnostic(rows, "T3")
+        total = result["paired_total_change"]
+        self.assertEqual(total["paired_site_count"], 2)
+        self.assertEqual(total["active_greater_site_count"], 2)
+        self.assertEqual(total["site_ids"], [1, 2])
+        self.assertEqual(total["median_active_minus_inactive"], 4.5)
+        self.assertEqual(total["median_active_to_inactive_ratio"], 3.5)
+        self.assertEqual(result["paired_net_change"]["paired_site_count"], 2)
+
     def test_source_identity_requires_exact_doi_detail_and_cc0(self):
         source = SOURCES[0]
         item = {
