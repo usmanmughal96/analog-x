@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "scripts/fetch_grand_canyon_aeolian_benchmark.py"
+      - "tests/test_grand_canyon_aeolian_benchmark.py"
       - "scripts/fetch_sciencebase_priority_data.py"
       - "tests/test_sciencebase_priority_data.py"
       - "scripts/analyze_paad_aeolian_reference.py"
@@ -112,6 +114,25 @@ jobs:
         with:
           name: sciencebase-terrestrial-analog-discovery-${{ github.run_id }}
           path: /tmp/sciencebase_terrestrial_analog_discovery.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Fetch and integrity-audit 2026 Grand Canyon aeolian benchmark inputs
+        run: |
+          python -m py_compile scripts/fetch_grand_canyon_aeolian_benchmark.py
+          python -m unittest tests.test_grand_canyon_aeolian_benchmark
+          python scripts/fetch_grand_canyon_aeolian_benchmark.py \
+            --discovery-json /tmp/sciencebase_terrestrial_analog_discovery.json \
+            --output-dir /tmp/grand_canyon_aeolian_benchmark \
+            --report /tmp/grand_canyon_aeolian_benchmark_report.json
+
+      - name: Preserve 2026 Grand Canyon aeolian benchmark inputs as CI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: grand-canyon-aeolian-benchmark-${{ github.run_id }}
+          path: |
+            /tmp/grand_canyon_aeolian_benchmark/
+            /tmp/grand_canyon_aeolian_benchmark_report.json
           if-no-files-found: error
           retention-days: 30
 
