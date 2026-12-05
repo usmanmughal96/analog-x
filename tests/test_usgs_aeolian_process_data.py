@@ -47,6 +47,10 @@ def build_fixture(root):
     }
     for key, rows in values.items():
         write_table(root, key, rows)
+    for key in ("tls", "magnetic", "geochemistry"):
+        folder, filename = FILES[key]
+        with (root / folder / filename).open("a", encoding="utf-8", newline="") as stream:
+            stream.write("\n\n")
 
 
 class USGSAeolianProcessAnalysisTests(unittest.TestCase):
@@ -74,6 +78,12 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertEqual(report["governance"]["benchmark_labels_created"], 0)
         self.assertEqual(report["governance"]["analogx_physical_field_observations_created"], 0)
         self.assertIn("not inferred", summary["colorado_plateau_flux"]["flux_100cm"]["unit_interpretation"])
+        self.assertEqual(summary["lees_ferry_topographic_change"]["tls_interval_records"], 1)
+        self.assertEqual(lvf["magnetic_susceptibility_records"], 1)
+        self.assertEqual(lvf["geochemistry_records"], 1)
+        self.assertEqual(report["csv_row_accounting"]["tls"]["empty_rows_excluded"], 2)
+        self.assertEqual(report["csv_row_accounting"]["magnetic"]["empty_rows_excluded"], 2)
+        self.assertEqual(report["csv_row_accounting"]["geochemistry"]["empty_rows_excluded"], 2)
         self.assertTrue(report["interpretation_limits"])
 
     def test_missing_source_file_fails_closed(self):
