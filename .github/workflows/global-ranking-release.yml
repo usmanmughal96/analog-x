@@ -74,6 +74,8 @@ on:
       - "docs/INDEPENDENT_REVIEWER_INVITATION.md"
   pull_request:
     paths:
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
       - "scripts/build_independent_review_pack.py"
       - "scripts/import_independent_review_labels.py"
       - "scripts/validate_analog_labels.py"
