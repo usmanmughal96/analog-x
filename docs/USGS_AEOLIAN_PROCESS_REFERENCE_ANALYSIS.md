@@ -88,3 +88,14 @@ The source inventory records intentionally empty comma-delimited rows in three t
 ## Reproducibility
 
 The source-fetch workflow downloads only the exact allowlisted CC0 CSV filenames from the verified USGS ScienceBase item IDs, records SHA-256 checksums and CSV schema audits, and retains the source bytes in the repository. The main-branch publisher checks every committed source CSV against that inventory before running the descriptive analyzer. The JSON report preserves counts, numeric summaries, source-column names, sample crosswalks and governance limits; it is published on `main` through the guarded generated-data commit step and triggers a Pages redeploy.
+
+
+## Source-verified Lees Ferry measurement metadata
+
+The generated JSON now carries a dedicated measurement_metadata.lees_ferry_2021 object so a reviewer can inspect the source interpretation alongside the raw summaries. It records the study window, sampling design, official catalog bounding extent, the source coordinate-field labels and the limits of the spatial support.
+
+For the two variables used in the paired diagnostic, the original study specifies that surface volumetric water content was measured with an SM150 sensor and calibrated against laboratory samples, while the empirical PI-SWERL threshold friction velocity was derived from instrument rotation speed with a surface-roughness correction. The threshold was identified from PM10 response, with optical-gate observations corroborating saltation. The verified units are percent by volume and m s−1, respectively. No conversion is applied to the stored values. These definitions describe the instrument and campaign conditions; they do not establish a natural-wind transport rate or a Mars-equivalent threshold.
+
+The official USGS catalog publishes a bounding extent, not a field-survey polygon. The CSV contains 40 threshold rows across 12 repeated Site+coordinate locations. Those points support the paired-location diagnostic but do not define complete surface coverage. The report therefore does not generate a polygon, EPSG assignment, candidate-window intersection or area-based overlap from the bounding box.
+
+Sources: [USGS data release](https://doi.org/10.5066/P91WBUYO), [USGS Science Data Catalog spatial metadata](https://data.usgs.gov/datacatalog/data/USGS%3A634d6e85d34e47431c14d371), and [Sankey et al. (2022)](https://doi.org/10.1029/2022JF006816).
