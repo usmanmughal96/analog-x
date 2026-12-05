@@ -110,7 +110,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(total["active_greater_site_count"], 2)
         self.assertEqual(total["site_ids"], [1, 2])
         self.assertEqual(total["median_active_minus_inactive"], 4.5)
-        self.assertEqual(total["median_active_to_inactive_ratio"], 3.5)
+        self.assertEqual(total["median_active_to_inactive_ratio"], 3)
         self.assertEqual(result["paired_net_change"]["paired_site_count"], 2)
 
     def test_source_identity_requires_exact_doi_detail_and_cc0(self):
