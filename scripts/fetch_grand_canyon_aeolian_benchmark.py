@@ -444,6 +444,14 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
                 raise ValueError(f"Downloaded topographic table does not reproduce published T3 mean for {name}")
         tabular_metadata = archive.read(xml_names[0])
         interval_metadata = parse_fgdc_domains(tabular_metadata, "Surv_Int")
+        interval_domains = (interval_metadata.get("attribute") or {}).get("domains", [])
+        t3_definition = next(
+            (domain.get("definition") for domain in interval_domains if domain.get("value") == "T3"),
+            None,
+        )
+        if not t3_definition or "2013" not in t3_definition or "2021" not in t3_definition:
+            raise ValueError(f"Source metadata does not verify T3 as 2013-2021: {t3_definition!r}")
+        paired_t3["interval_definition"] = t3_definition
         inactive_cover_metadata = parse_fgdc_domains(tabular_metadata, "Dune_Inact_Cover")
         return {
             "csv_member": csv_names[0],
