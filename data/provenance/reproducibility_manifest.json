@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-05T18:31:51+00:00",
-  "repository_commit_before_manifest_commit": "947090599c94d12bec19997f30fb7fb948a514e7",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-05T19:03:42+00:00",
+  "repository_commit_before_manifest_commit": "b3aa34e5a222b50513d149a18ea17551099e288f",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 414,
+  "file_count": 415,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 45161,
-      "sha256": "960e36fc29cdbf203a7a25d8b7e897fbb672678b7594ce07d1b27b7ecefa60e6",
+      "size_bytes": 45348,
+      "sha256": "66ac1188ce28a331ac5f4b6327b48c2983bdae0ad99c84981e10abd74aa31844",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1955,7 +1955,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "e95bfad9f28ceba4e3bec7615a731726bfe2abac6c98ebca65c6b43e88e55e9e",
+      "sha256": "6106922c571c81aef099d74fef89793b8a31ae9184e4f85696de8c56c702790c",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2488,8 +2488,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 57431,
-      "sha256": "3c9b2ab44ddf1ce46255955e2affedb29bd187550d974ce13c17e85276504e15",
+      "size_bytes": 58337,
+      "sha256": "e6a47d00d668d4cc30897150451652ac98663fe1e018155599f98add03138157",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2806,8 +2806,8 @@
     },
     {
       "path": "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md",
-      "size_bytes": 9582,
-      "sha256": "ce7ab0474c0bdad469fed08f37a7ceee195a8e2b4487122b4fc190b5f2aa5bb0",
+      "size_bytes": 10211,
+      "sha256": "e2654deca2036c2f99b8943b2e60b9df2b564c1f712051679724631ce88f628d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2992,8 +2992,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 15145,
-      "sha256": "4a71c8a180ca343c31eb4240a88397c33240b34150aa85e0fc9a08909e1e345c",
+      "size_bytes": 15191,
+      "sha256": "140f174934333be8941c7e89e3ca2c3d25e3b091a252147104cad332bb3a4f8e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3018,6 +3018,12 @@
       "path": ".github/workflows/process-sentinel-evidence.yml",
       "size_bytes": 1157,
       "sha256": "4785c4850cfffbc76e80c85eab3380431146f61b4f600d43cdf5588f495c4411",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/publish-usgs-aeolian-analysis.yml",
+      "size_bytes": 6118,
+      "sha256": "1ea806bd4b1ddf7b09a40b0a164d4dad084a64d1862d515ab790f97a1410db71",
       "evidence_class_hint": "method_or_documentation"
     },
     {
