@@ -16,6 +16,8 @@ on:
     branches: [main]
     paths:
       - "scripts/discover_sciencebase_terrestrial_analog_data.py"
+      - "scripts/fetch_grand_canyon_aeolian_benchmark.py"
+      - "tests/test_grand_canyon_aeolian_benchmark.py"
       - "scripts/fetch_sciencebase_priority_data.py"
       - "scripts/analyze_paad_aeolian_reference.py"
       - "tests/test_sciencebase_analog_discovery.py"
