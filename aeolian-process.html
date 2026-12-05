@@ -102,7 +102,7 @@ function lineChart(values,key,title,unit,klass){
  const ticks=[0,1,2].map(i=>low+(high-low)*i/2);
  const axes=ticks.map(v=>'<line class="axis" x1="'+left+'" x2="'+(width-right)+'" y1="'+y(v)+'" y2="'+y(v)+'"></line><text x="'+(left-8)+'" y="'+(y(v)+3)+'" text-anchor="end">'+esc(v.toFixed(3))+'</text>').join("");
  const dots=vals.map((v,i)=>'<circle class="dot" cx="'+x(i)+'" cy="'+y(v)+'" r="4"></circle>'+'<text x="'+x(i)+'" y="'+(height-12)+'" text-anchor="middle">D'+esc(values[i].day_index)+'</text>').join("");
- return '<div class="chartbox"><div class="charttitle">'+esc(title)+'</div><div class="chartnote">Median across coordinate-location medians · ${esc(unit)}</div><svg class="chart '+klass+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(title)+' trend chart">'+axes+'<polyline class="line" points="'+points+'"></polyline>'+dots+'</svg></div>';
+ return '<div class="chartbox"><div class="charttitle">'+esc(title)+'</div><div class="chartnote">Median across coordinate-location medians · '+esc(unit)+'</div><svg class="chart '+klass+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(title)+' trend chart">'+axes+'<polyline class="line" points="'+points+'"></polyline>'+dots+'</svg></div>';
 }
 function groupCard(site,summary,units){
  const isSand=site==="Sandbar";
