@@ -112,6 +112,8 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(total["median_active_minus_inactive"], 4.5)
         self.assertEqual(total["median_active_to_inactive_ratio"], 3)
         self.assertEqual(result["paired_net_change"]["paired_site_count"], 2)
+        with self.assertRaisesRegex(ValueError, "Duplicate Site_No 1"):
+            paired_landcover_change_diagnostic(rows + [rows[0]], "T3")
 
     def test_source_identity_requires_exact_doi_detail_and_cc0(self):
         source = SOURCES[0]
