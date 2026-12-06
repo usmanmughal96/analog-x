@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.3.0",
   "project": "ANALOG-X",
   "status": "downloaded_for_integrity_review_not_scientifically_validated",
   "linear_reference_crosswalk": {
@@ -789,7 +789,194 @@
         }
       ],
       "is_polygon_level_vegetation_or_biocrust_cover": false,
-      "interpretation_limit": "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class."
+      "interpretation_limit": "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class.",
+      "published_table1_crosscheck": {
+        "status": "all_24_site_values_reproduce_published_table1_within_one_decimal_rounding",
+        "source_field": "Dune_Inact_Cover",
+        "published_comparison": {
+          "citation": "Caster et al. (2026), Journal of Geophysical Research: Earth Surface, Table 1",
+          "doi": "10.1029/2025JF009087",
+          "url": "https://doi.org/10.1029/2025JF009087",
+          "published_column": "Inactive sand cover (%)",
+          "published_precision_decimal_places": 1,
+          "tolerance_percentage_points": 0.051
+        },
+        "site_count_compared": 24,
+        "sites_within_tolerance": 24,
+        "maximum_absolute_difference_percentage_points": 0.05000000000000071,
+        "mean_absolute_difference_percentage_points": 0.022916666666666252,
+        "site_comparisons": [
+          {
+            "site_no": 1,
+            "source_dunefield_inactive_area_percent": 8.05,
+            "published_table1_inactive_sand_cover_percent_1dp": 8.1,
+            "source_minus_published_percentage_points": -0.049999999999998934,
+            "absolute_difference_percentage_points": 0.049999999999998934
+          },
+          {
+            "site_no": 2,
+            "source_dunefield_inactive_area_percent": 0.0,
+            "published_table1_inactive_sand_cover_percent_1dp": 0.0,
+            "source_minus_published_percentage_points": 0.0,
+            "absolute_difference_percentage_points": 0.0
+          },
+          {
+            "site_no": 3,
+            "source_dunefield_inactive_area_percent": 15.4,
+            "published_table1_inactive_sand_cover_percent_1dp": 15.4,
+            "source_minus_published_percentage_points": 0.0,
+            "absolute_difference_percentage_points": 0.0
+          },
+          {
+            "site_no": 4,
+            "source_dunefield_inactive_area_percent": 58.53,
+            "published_table1_inactive_sand_cover_percent_1dp": 58.5,
+            "source_minus_published_percentage_points": 0.030000000000001137,
+            "absolute_difference_percentage_points": 0.030000000000001137
+          },
+          {
+            "site_no": 5,
+            "source_dunefield_inactive_area_percent": 57.65,
+            "published_table1_inactive_sand_cover_percent_1dp": 57.6,
+            "source_minus_published_percentage_points": 0.04999999999999716,
+            "absolute_difference_percentage_points": 0.04999999999999716
+          },
+          {
+            "site_no": 6,
+            "source_dunefield_inactive_area_percent": 12.5,
+            "published_table1_inactive_sand_cover_percent_1dp": 12.5,
+            "source_minus_published_percentage_points": 0.0,
+            "absolute_difference_percentage_points": 0.0
+          },
+          {
+            "site_no": 7,
+            "source_dunefield_inactive_area_percent": 77.68,
+            "published_table1_inactive_sand_cover_percent_1dp": 77.7,
+            "source_minus_published_percentage_points": -0.01999999999999602,
+            "absolute_difference_percentage_points": 0.01999999999999602
+          },
+          {
+            "site_no": 8,
+            "source_dunefield_inactive_area_percent": 22.15,
+            "published_table1_inactive_sand_cover_percent_1dp": 22.2,
+            "source_minus_published_percentage_points": -0.05000000000000071,
+            "absolute_difference_percentage_points": 0.05000000000000071
+          },
+          {
+            "site_no": 9,
+            "source_dunefield_inactive_area_percent": 79.48,
+            "published_table1_inactive_sand_cover_percent_1dp": 79.5,
+            "source_minus_published_percentage_points": -0.01999999999999602,
+            "absolute_difference_percentage_points": 0.01999999999999602
+          },
+          {
+            "site_no": 10,
+            "source_dunefield_inactive_area_percent": 43.82,
+            "published_table1_inactive_sand_cover_percent_1dp": 43.8,
+            "source_minus_published_percentage_points": 0.020000000000003126,
+            "absolute_difference_percentage_points": 0.020000000000003126
+          },
+          {
+            "site_no": 11,
+            "source_dunefield_inactive_area_percent": 15.14,
+            "published_table1_inactive_sand_cover_percent_1dp": 15.1,
+            "source_minus_published_percentage_points": 0.040000000000000924,
+            "absolute_difference_percentage_points": 0.040000000000000924
+          },
+          {
+            "site_no": 12,
+            "source_dunefield_inactive_area_percent": 39.41,
+            "published_table1_inactive_sand_cover_percent_1dp": 39.4,
+            "source_minus_published_percentage_points": 0.00999999999999801,
+            "absolute_difference_percentage_points": 0.00999999999999801
+          },
+          {
+            "site_no": 13,
+            "source_dunefield_inactive_area_percent": 34.8,
+            "published_table1_inactive_sand_cover_percent_1dp": 34.8,
+            "source_minus_published_percentage_points": 0.0,
+            "absolute_difference_percentage_points": 0.0
+          },
+          {
+            "site_no": 14,
+            "source_dunefield_inactive_area_percent": 20.88,
+            "published_table1_inactive_sand_cover_percent_1dp": 20.9,
+            "source_minus_published_percentage_points": -0.019999999999999574,
+            "absolute_difference_percentage_points": 0.019999999999999574
+          },
+          {
+            "site_no": 15,
+            "source_dunefield_inactive_area_percent": 10.32,
+            "published_table1_inactive_sand_cover_percent_1dp": 10.3,
+            "source_minus_published_percentage_points": 0.019999999999999574,
+            "absolute_difference_percentage_points": 0.019999999999999574
+          },
+          {
+            "site_no": 16,
+            "source_dunefield_inactive_area_percent": 60.42,
+            "published_table1_inactive_sand_cover_percent_1dp": 60.4,
+            "source_minus_published_percentage_points": 0.020000000000003126,
+            "absolute_difference_percentage_points": 0.020000000000003126
+          },
+          {
+            "site_no": 17,
+            "source_dunefield_inactive_area_percent": 69.95,
+            "published_table1_inactive_sand_cover_percent_1dp": 69.9,
+            "source_minus_published_percentage_points": 0.04999999999999716,
+            "absolute_difference_percentage_points": 0.04999999999999716
+          },
+          {
+            "site_no": 18,
+            "source_dunefield_inactive_area_percent": 42.58,
+            "published_table1_inactive_sand_cover_percent_1dp": 42.6,
+            "source_minus_published_percentage_points": -0.020000000000003126,
+            "absolute_difference_percentage_points": 0.020000000000003126
+          },
+          {
+            "site_no": 19,
+            "source_dunefield_inactive_area_percent": 52.0,
+            "published_table1_inactive_sand_cover_percent_1dp": 52.0,
+            "source_minus_published_percentage_points": 0.0,
+            "absolute_difference_percentage_points": 0.0
+          },
+          {
+            "site_no": 20,
+            "source_dunefield_inactive_area_percent": 72.28,
+            "published_table1_inactive_sand_cover_percent_1dp": 72.3,
+            "source_minus_published_percentage_points": -0.01999999999999602,
+            "absolute_difference_percentage_points": 0.01999999999999602
+          },
+          {
+            "site_no": 21,
+            "source_dunefield_inactive_area_percent": 56.26,
+            "published_table1_inactive_sand_cover_percent_1dp": 56.3,
+            "source_minus_published_percentage_points": -0.03999999999999915,
+            "absolute_difference_percentage_points": 0.03999999999999915
+          },
+          {
+            "site_no": 22,
+            "source_dunefield_inactive_area_percent": 50.82,
+            "published_table1_inactive_sand_cover_percent_1dp": 50.8,
+            "source_minus_published_percentage_points": 0.020000000000003126,
+            "absolute_difference_percentage_points": 0.020000000000003126
+          },
+          {
+            "site_no": 23,
+            "source_dunefield_inactive_area_percent": 39.59,
+            "published_table1_inactive_sand_cover_percent_1dp": 39.6,
+            "source_minus_published_percentage_points": -0.00999999999999801,
+            "absolute_difference_percentage_points": 0.00999999999999801
+          },
+          {
+            "site_no": 24,
+            "source_dunefield_inactive_area_percent": 40.64,
+            "published_table1_inactive_sand_cover_percent_1dp": 40.6,
+            "source_minus_published_percentage_points": 0.03999999999999915,
+            "absolute_difference_percentage_points": 0.03999999999999915
+          }
+        ],
+        "interpretation_limit": "This reproduces the paper's rounded whole-dunefield inactive-sand area shares from the source CSV. It does not compare or validate polygon-level vegetation/biocrust percentages and does not resolve the exact-20% polygon classification boundary."
+      }
     },
     "why_the_site_field_cannot_resolve_the_boundary": "Dune_Inact_Cover measures the share of each whole dunefield mapped as InactiveSand, based on the shapefile classes. It is not the percentage of vegetation/biocrust cover within an individual polygon. An absence of site-level values exactly equal to 20% is therefore not evidence that no polygon has exactly 20% vegetation/biocrust cover.",
     "required_before_numeric_class_reinterpretation": [
@@ -800,7 +987,7 @@
     ],
     "interpretation_limit": "This is a source-definition consistency audit, not evidence that any polygon is misclassified. It does not create a project benchmark label set or validate Earth-Mars transferability."
   },
-  "generated_at_utc": "2026-12-06T12:57:46+00:00",
+  "generated_at_utc": "2026-12-06T13:04:44+00:00",
   "total_files_downloaded": 5,
   "total_bytes_downloaded": 12239211,
   "sources": [
@@ -2115,7 +2302,194 @@
                   }
                 ],
                 "is_polygon_level_vegetation_or_biocrust_cover": false,
-                "interpretation_limit": "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class."
+                "interpretation_limit": "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class.",
+                "published_table1_crosscheck": {
+                  "status": "all_24_site_values_reproduce_published_table1_within_one_decimal_rounding",
+                  "source_field": "Dune_Inact_Cover",
+                  "published_comparison": {
+                    "citation": "Caster et al. (2026), Journal of Geophysical Research: Earth Surface, Table 1",
+                    "doi": "10.1029/2025JF009087",
+                    "url": "https://doi.org/10.1029/2025JF009087",
+                    "published_column": "Inactive sand cover (%)",
+                    "published_precision_decimal_places": 1,
+                    "tolerance_percentage_points": 0.051
+                  },
+                  "site_count_compared": 24,
+                  "sites_within_tolerance": 24,
+                  "maximum_absolute_difference_percentage_points": 0.05000000000000071,
+                  "mean_absolute_difference_percentage_points": 0.022916666666666252,
+                  "site_comparisons": [
+                    {
+                      "site_no": 1,
+                      "source_dunefield_inactive_area_percent": 8.05,
+                      "published_table1_inactive_sand_cover_percent_1dp": 8.1,
+                      "source_minus_published_percentage_points": -0.049999999999998934,
+                      "absolute_difference_percentage_points": 0.049999999999998934
+                    },
+                    {
+                      "site_no": 2,
+                      "source_dunefield_inactive_area_percent": 0.0,
+                      "published_table1_inactive_sand_cover_percent_1dp": 0.0,
+                      "source_minus_published_percentage_points": 0.0,
+                      "absolute_difference_percentage_points": 0.0
+                    },
+                    {
+                      "site_no": 3,
+                      "source_dunefield_inactive_area_percent": 15.4,
+                      "published_table1_inactive_sand_cover_percent_1dp": 15.4,
+                      "source_minus_published_percentage_points": 0.0,
+                      "absolute_difference_percentage_points": 0.0
+                    },
+                    {
+                      "site_no": 4,
+                      "source_dunefield_inactive_area_percent": 58.53,
+                      "published_table1_inactive_sand_cover_percent_1dp": 58.5,
+                      "source_minus_published_percentage_points": 0.030000000000001137,
+                      "absolute_difference_percentage_points": 0.030000000000001137
+                    },
+                    {
+                      "site_no": 5,
+                      "source_dunefield_inactive_area_percent": 57.65,
+                      "published_table1_inactive_sand_cover_percent_1dp": 57.6,
+                      "source_minus_published_percentage_points": 0.04999999999999716,
+                      "absolute_difference_percentage_points": 0.04999999999999716
+                    },
+                    {
+                      "site_no": 6,
+                      "source_dunefield_inactive_area_percent": 12.5,
+                      "published_table1_inactive_sand_cover_percent_1dp": 12.5,
+                      "source_minus_published_percentage_points": 0.0,
+                      "absolute_difference_percentage_points": 0.0
+                    },
+                    {
+                      "site_no": 7,
+                      "source_dunefield_inactive_area_percent": 77.68,
+                      "published_table1_inactive_sand_cover_percent_1dp": 77.7,
+                      "source_minus_published_percentage_points": -0.01999999999999602,
+                      "absolute_difference_percentage_points": 0.01999999999999602
+                    },
+                    {
+                      "site_no": 8,
+                      "source_dunefield_inactive_area_percent": 22.15,
+                      "published_table1_inactive_sand_cover_percent_1dp": 22.2,
+                      "source_minus_published_percentage_points": -0.05000000000000071,
+                      "absolute_difference_percentage_points": 0.05000000000000071
+                    },
+                    {
+                      "site_no": 9,
+                      "source_dunefield_inactive_area_percent": 79.48,
+                      "published_table1_inactive_sand_cover_percent_1dp": 79.5,
+                      "source_minus_published_percentage_points": -0.01999999999999602,
+                      "absolute_difference_percentage_points": 0.01999999999999602
+                    },
+                    {
+                      "site_no": 10,
+                      "source_dunefield_inactive_area_percent": 43.82,
+                      "published_table1_inactive_sand_cover_percent_1dp": 43.8,
+                      "source_minus_published_percentage_points": 0.020000000000003126,
+                      "absolute_difference_percentage_points": 0.020000000000003126
+                    },
+                    {
+                      "site_no": 11,
+                      "source_dunefield_inactive_area_percent": 15.14,
+                      "published_table1_inactive_sand_cover_percent_1dp": 15.1,
+                      "source_minus_published_percentage_points": 0.040000000000000924,
+                      "absolute_difference_percentage_points": 0.040000000000000924
+                    },
+                    {
+                      "site_no": 12,
+                      "source_dunefield_inactive_area_percent": 39.41,
+                      "published_table1_inactive_sand_cover_percent_1dp": 39.4,
+                      "source_minus_published_percentage_points": 0.00999999999999801,
+                      "absolute_difference_percentage_points": 0.00999999999999801
+                    },
+                    {
+                      "site_no": 13,
+                      "source_dunefield_inactive_area_percent": 34.8,
+                      "published_table1_inactive_sand_cover_percent_1dp": 34.8,
+                      "source_minus_published_percentage_points": 0.0,
+                      "absolute_difference_percentage_points": 0.0
+                    },
+                    {
+                      "site_no": 14,
+                      "source_dunefield_inactive_area_percent": 20.88,
+                      "published_table1_inactive_sand_cover_percent_1dp": 20.9,
+                      "source_minus_published_percentage_points": -0.019999999999999574,
+                      "absolute_difference_percentage_points": 0.019999999999999574
+                    },
+                    {
+                      "site_no": 15,
+                      "source_dunefield_inactive_area_percent": 10.32,
+                      "published_table1_inactive_sand_cover_percent_1dp": 10.3,
+                      "source_minus_published_percentage_points": 0.019999999999999574,
+                      "absolute_difference_percentage_points": 0.019999999999999574
+                    },
+                    {
+                      "site_no": 16,
+                      "source_dunefield_inactive_area_percent": 60.42,
+                      "published_table1_inactive_sand_cover_percent_1dp": 60.4,
+                      "source_minus_published_percentage_points": 0.020000000000003126,
+                      "absolute_difference_percentage_points": 0.020000000000003126
+                    },
+                    {
+                      "site_no": 17,
+                      "source_dunefield_inactive_area_percent": 69.95,
+                      "published_table1_inactive_sand_cover_percent_1dp": 69.9,
+                      "source_minus_published_percentage_points": 0.04999999999999716,
+                      "absolute_difference_percentage_points": 0.04999999999999716
+                    },
+                    {
+                      "site_no": 18,
+                      "source_dunefield_inactive_area_percent": 42.58,
+                      "published_table1_inactive_sand_cover_percent_1dp": 42.6,
+                      "source_minus_published_percentage_points": -0.020000000000003126,
+                      "absolute_difference_percentage_points": 0.020000000000003126
+                    },
+                    {
+                      "site_no": 19,
+                      "source_dunefield_inactive_area_percent": 52.0,
+                      "published_table1_inactive_sand_cover_percent_1dp": 52.0,
+                      "source_minus_published_percentage_points": 0.0,
+                      "absolute_difference_percentage_points": 0.0
+                    },
+                    {
+                      "site_no": 20,
+                      "source_dunefield_inactive_area_percent": 72.28,
+                      "published_table1_inactive_sand_cover_percent_1dp": 72.3,
+                      "source_minus_published_percentage_points": -0.01999999999999602,
+                      "absolute_difference_percentage_points": 0.01999999999999602
+                    },
+                    {
+                      "site_no": 21,
+                      "source_dunefield_inactive_area_percent": 56.26,
+                      "published_table1_inactive_sand_cover_percent_1dp": 56.3,
+                      "source_minus_published_percentage_points": -0.03999999999999915,
+                      "absolute_difference_percentage_points": 0.03999999999999915
+                    },
+                    {
+                      "site_no": 22,
+                      "source_dunefield_inactive_area_percent": 50.82,
+                      "published_table1_inactive_sand_cover_percent_1dp": 50.8,
+                      "source_minus_published_percentage_points": 0.020000000000003126,
+                      "absolute_difference_percentage_points": 0.020000000000003126
+                    },
+                    {
+                      "site_no": 23,
+                      "source_dunefield_inactive_area_percent": 39.59,
+                      "published_table1_inactive_sand_cover_percent_1dp": 39.6,
+                      "source_minus_published_percentage_points": -0.00999999999999801,
+                      "absolute_difference_percentage_points": 0.00999999999999801
+                    },
+                    {
+                      "site_no": 24,
+                      "source_dunefield_inactive_area_percent": 40.64,
+                      "published_table1_inactive_sand_cover_percent_1dp": 40.6,
+                      "source_minus_published_percentage_points": 0.03999999999999915,
+                      "absolute_difference_percentage_points": 0.03999999999999915
+                    }
+                  ],
+                  "interpretation_limit": "This reproduces the paper's rounded whole-dunefield inactive-sand area shares from the source CSV. It does not compare or validate polygon-level vegetation/biocrust percentages and does not resolve the exact-20% polygon classification boundary."
+                }
               },
               "distance_reference_field": {
                 "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
