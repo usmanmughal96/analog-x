@@ -642,7 +642,7 @@
     ],
     "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but nearest/second-nearest proximity and reuse counts do not validate site identity."
   },
-  "generated_at_utc": "2026-12-06T12:32:21+00:00",
+  "generated_at_utc": "2026-12-06T12:41:21+00:00",
   "total_files_downloaded": 5,
   "total_bytes_downloaded": 12239211,
   "sources": [
@@ -2099,14 +2099,1179 @@
               "csv_sidecar_member": "FluvAeolianShapefileData/LandCoverClass_2021.csv",
               "csv_sidecar_record_count": 331,
               "csv_sidecar_matches_shapefile_attributes": true,
+              "csv_sidecar_row_order_matches_shapefile": true,
               "valid_geometry_count": 253,
               "invalid_geometry_count": 78,
               "invalid_geometry_reasons": {
                 "Ring Self-intersection": 78
               },
+              "invalid_geometry_counts_by_site": [
+                {
+                  "site_no": 1,
+                  "invalid_feature_count": 7
+                },
+                {
+                  "site_no": 2,
+                  "invalid_feature_count": 12
+                },
+                {
+                  "site_no": 3,
+                  "invalid_feature_count": 5
+                },
+                {
+                  "site_no": 4,
+                  "invalid_feature_count": 11
+                },
+                {
+                  "site_no": 5,
+                  "invalid_feature_count": 7
+                },
+                {
+                  "site_no": 6,
+                  "invalid_feature_count": 11
+                },
+                {
+                  "site_no": 7,
+                  "invalid_feature_count": 8
+                },
+                {
+                  "site_no": 8,
+                  "invalid_feature_count": 4
+                },
+                {
+                  "site_no": 13,
+                  "invalid_feature_count": 5
+                },
+                {
+                  "site_no": 14,
+                  "invalid_feature_count": 2
+                },
+                {
+                  "site_no": 15,
+                  "invalid_feature_count": 2
+                },
+                {
+                  "site_no": 16,
+                  "invalid_feature_count": 1
+                },
+                {
+                  "site_no": 20,
+                  "invalid_feature_count": 2
+                },
+                {
+                  "site_no": 21,
+                  "invalid_feature_count": 1
+                }
+              ],
+              "invalid_geometry_counts_by_class": [
+                {
+                  "class": "ActiveSand",
+                  "invalid_feature_count": 15
+                },
+                {
+                  "class": "BasalMaterial",
+                  "invalid_feature_count": 12
+                },
+                {
+                  "class": "InactiveSand",
+                  "invalid_feature_count": 24
+                },
+                {
+                  "class": "Rock",
+                  "invalid_feature_count": 7
+                },
+                {
+                  "class": "WoodyVeg",
+                  "invalid_feature_count": 20
+                }
+              ],
+              "invalid_geometry_counts_by_zone": [
+                {
+                  "zone": "Adjacent",
+                  "invalid_feature_count": 37
+                },
+                {
+                  "zone": "Dunefield",
+                  "invalid_feature_count": 21
+                },
+                {
+                  "zone": "SourceArea",
+                  "invalid_feature_count": 20
+                }
+              ],
+              "invalid_feature_ledger": [
+                {
+                  "source_feature_index_0_based": 0,
+                  "source_record_number_1_based": 1,
+                  "site_no": 1,
+                  "class": "ActiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241925.768500001 650141.3915]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 1,
+                  "source_record_number_1_based": 2,
+                  "site_no": 1,
+                  "class": "ActiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241900.968399999 650159.591499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 3,
+                  "source_record_number_1_based": 4,
+                  "site_no": 1,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241900.168400001 650107.591499998]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 4,
+                  "source_record_number_1_based": 5,
+                  "site_no": 1,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241807.568499999 650153.591499998]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 5,
+                  "source_record_number_1_based": 6,
+                  "site_no": 1,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241813.3685 650057.391499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 6,
+                  "source_record_number_1_based": 7,
+                  "site_no": 1,
+                  "class": "WoodyVeg",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241714.7685 650050.391499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 7,
+                  "source_record_number_1_based": 8,
+                  "site_no": 1,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[241876.5685 650100.9915]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 8,
+                  "source_record_number_1_based": 9,
+                  "site_no": 2,
+                  "class": "ActiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233200.636500001 636376.4761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 9,
+                  "source_record_number_1_based": 10,
+                  "site_no": 2,
+                  "class": "Rock",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233188.2365 636441.6761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 11,
+                  "source_record_number_1_based": 12,
+                  "site_no": 2,
+                  "class": "WoodyVeg",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233199.0365 636358.276100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 12,
+                  "source_record_number_1_based": 13,
+                  "site_no": 2,
+                  "class": "ActiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233144.836499999 636484.676100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 13,
+                  "source_record_number_1_based": 14,
+                  "site_no": 2,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233196.436499999 636336.6761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 14,
+                  "source_record_number_1_based": 15,
+                  "site_no": 2,
+                  "class": "Rock",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233216.236499999 636423.676100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 16,
+                  "source_record_number_1_based": 17,
+                  "site_no": 2,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233210.4365 636425.676100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 17,
+                  "source_record_number_1_based": 18,
+                  "site_no": 2,
+                  "class": "ActiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233218.0365 636327.076099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 18,
+                  "source_record_number_1_based": 19,
+                  "site_no": 2,
+                  "class": "BasalMaterial",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233197.0365 636292.8761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 19,
+                  "source_record_number_1_based": 20,
+                  "site_no": 2,
+                  "class": "Rock",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233181.8365 636289.676100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 20,
+                  "source_record_number_1_based": 21,
+                  "site_no": 2,
+                  "class": "BasalMaterial",
+                  "zone": "SourceArea",
+                  "geometry_type": "Polygon",
+                  "validity_reason": "Ring Self-intersection[233147.0365 636243.8761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 21,
+                  "source_record_number_1_based": 22,
+                  "site_no": 2,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[233200.4365 636354.2761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 23,
+                  "source_record_number_1_based": 24,
+                  "site_no": 3,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[225025.5755 618998.4125]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 28,
+                  "source_record_number_1_based": 29,
+                  "site_no": 3,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[224971.289300001 619056.403300001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 29,
+                  "source_record_number_1_based": 30,
+                  "site_no": 3,
+                  "class": "Rock",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[224942.0182 618989.6276]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 31,
+                  "source_record_number_1_based": 32,
+                  "site_no": 3,
+                  "class": "ActiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[224916.3755 618982.8125]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 35,
+                  "source_record_number_1_based": 36,
+                  "site_no": 3,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[224904.3755 618988.012499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 36,
+                  "source_record_number_1_based": 37,
+                  "site_no": 4,
+                  "class": "ActiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218238.148199999 591960.5611]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 38,
+                  "source_record_number_1_based": 39,
+                  "site_no": 4,
+                  "class": "ActiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218307.7482 591991.561100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 39,
+                  "source_record_number_1_based": 40,
+                  "site_no": 4,
+                  "class": "BasalMaterial",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218238.5482 591996.5611]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 40,
+                  "source_record_number_1_based": 41,
+                  "site_no": 4,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218225.9482 591997.561100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 41,
+                  "source_record_number_1_based": 42,
+                  "site_no": 4,
+                  "class": "BasalMaterial",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218255.5482 592014.561100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 42,
+                  "source_record_number_1_based": 43,
+                  "site_no": 4,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218284.948200001 591982.761100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 43,
+                  "source_record_number_1_based": 44,
+                  "site_no": 4,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218340.348199999 591918.5611]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 44,
+                  "source_record_number_1_based": 45,
+                  "site_no": 4,
+                  "class": "InactiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218267.5482 592033.361099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 45,
+                  "source_record_number_1_based": 46,
+                  "site_no": 4,
+                  "class": "WoodyVeg",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218300.1482 591971.9611]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 46,
+                  "source_record_number_1_based": 47,
+                  "site_no": 4,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218341.5482 591920.961100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 47,
+                  "source_record_number_1_based": 48,
+                  "site_no": 4,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[218320.9482 591980.361099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 50,
+                  "source_record_number_1_based": 51,
+                  "site_no": 5,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221516.676300001 581558.676100002]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 53,
+                  "source_record_number_1_based": 54,
+                  "site_no": 5,
+                  "class": "ActiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221548.676300001 581389.2761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 54,
+                  "source_record_number_1_based": 55,
+                  "site_no": 5,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221574.3879 581524.180400001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 55,
+                  "source_record_number_1_based": 56,
+                  "site_no": 5,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221547.876299999 581480.676100002]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 56,
+                  "source_record_number_1_based": 57,
+                  "site_no": 5,
+                  "class": "Rock",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221517.476299999 581581.276100001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 60,
+                  "source_record_number_1_based": 61,
+                  "site_no": 5,
+                  "class": "InactiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221609.2763 581402.0761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 62,
+                  "source_record_number_1_based": 63,
+                  "site_no": 5,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221621.063100001 581517.0761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 63,
+                  "source_record_number_1_based": 64,
+                  "site_no": 6,
+                  "class": "ActiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222993.036500001 578236.0761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 66,
+                  "source_record_number_1_based": 67,
+                  "site_no": 6,
+                  "class": "Rock",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222986.036500001 578232.276099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 68,
+                  "source_record_number_1_based": 69,
+                  "site_no": 6,
+                  "class": "ActiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222989.2365 578244.4761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 69,
+                  "source_record_number_1_based": 70,
+                  "site_no": 6,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222975.2365 578272.8761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 70,
+                  "source_record_number_1_based": 71,
+                  "site_no": 6,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222962.036500001 578250.2761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 71,
+                  "source_record_number_1_based": 72,
+                  "site_no": 6,
+                  "class": "Rock",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222946.0365 578249.276099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 72,
+                  "source_record_number_1_based": 73,
+                  "site_no": 6,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[222953.0365 578275.476099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 73,
+                  "source_record_number_1_based": 74,
+                  "site_no": 6,
+                  "class": "ActiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[223005.8365 578259.076099999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 74,
+                  "source_record_number_1_based": 75,
+                  "site_no": 6,
+                  "class": "BasalMaterial",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[223000.0365 578221.4761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 75,
+                  "source_record_number_1_based": 76,
+                  "site_no": 6,
+                  "class": "InactiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[223002.2365 578232.4761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 77,
+                  "source_record_number_1_based": 78,
+                  "site_no": 6,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[223003.2365 578245.4761]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 78,
+                  "source_record_number_1_based": 79,
+                  "site_no": 7,
+                  "class": "ActiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221309.277800001 567125.616199999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 82,
+                  "source_record_number_1_based": 83,
+                  "site_no": 7,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221646.7778 566490.616200001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 84,
+                  "source_record_number_1_based": 85,
+                  "site_no": 7,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221617.277800001 566593.616199999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 85,
+                  "source_record_number_1_based": 86,
+                  "site_no": 7,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221613.777799999 566635.1162]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 86,
+                  "source_record_number_1_based": 87,
+                  "site_no": 7,
+                  "class": "InactiveSand",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221572.7778 566546.1162]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 89,
+                  "source_record_number_1_based": 90,
+                  "site_no": 7,
+                  "class": "WoodyVeg",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221584.777799999 566650.116200001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 90,
+                  "source_record_number_1_based": 91,
+                  "site_no": 7,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221632.777800001 566497.616200001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 91,
+                  "source_record_number_1_based": 92,
+                  "site_no": 7,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[221558.7778 566568.6162]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 105,
+                  "source_record_number_1_based": 106,
+                  "site_no": 8,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[220183.625500001 565157.2908]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 106,
+                  "source_record_number_1_based": 107,
+                  "site_no": 8,
+                  "class": "WoodyVeg",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[220189.6255 565114.890799998]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 109,
+                  "source_record_number_1_based": 110,
+                  "site_no": 8,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[220134.060399999 565262.488800001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 110,
+                  "source_record_number_1_based": 111,
+                  "site_no": 8,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[220226.025500001 565232.890799999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 143,
+                  "source_record_number_1_based": 144,
+                  "site_no": 13,
+                  "class": "ActiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[159991.646400001 581615.236400001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 146,
+                  "source_record_number_1_based": 147,
+                  "site_no": 13,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[160068.1143 581703.756300001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 149,
+                  "source_record_number_1_based": 150,
+                  "site_no": 13,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[160040.046400001 581681.236400001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 155,
+                  "source_record_number_1_based": 156,
+                  "site_no": 13,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[159992.8464 581738.836400001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 156,
+                  "source_record_number_1_based": 157,
+                  "site_no": 13,
+                  "class": "WoodyVeg",
+                  "zone": "SourceArea",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[159824.0464 581690.8364]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 176,
+                  "source_record_number_1_based": 177,
+                  "site_no": 14,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[159139.0531 581989.268599999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 177,
+                  "source_record_number_1_based": 178,
+                  "site_no": 14,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[159046.056700001 582032.2059]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 190,
+                  "source_record_number_1_based": 191,
+                  "site_no": 15,
+                  "class": "ActiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[158858.4618 585097.391499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 191,
+                  "source_record_number_1_based": 192,
+                  "site_no": 15,
+                  "class": "BasalMaterial",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[158854.382099999 585104.375499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 206,
+                  "source_record_number_1_based": 207,
+                  "site_no": 16,
+                  "class": "InactiveSand",
+                  "zone": "Dunefield",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[156165.8322 599195.484499999]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 266,
+                  "source_record_number_1_based": 267,
+                  "site_no": 20,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[86324.1639000004 553112.8283]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 268,
+                  "source_record_number_1_based": 269,
+                  "site_no": 20,
+                  "class": "WoodyVeg",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[86279.9639999996 553121.038200001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                },
+                {
+                  "source_feature_index_0_based": 280,
+                  "source_record_number_1_based": 281,
+                  "site_no": 21,
+                  "class": "InactiveSand",
+                  "zone": "Adjacent",
+                  "geometry_type": "MultiPolygon",
+                  "validity_reason": "Ring Self-intersection[86352.7505000012 548619.415400001]",
+                  "validity_reason_type": "Ring Self-intersection"
+                }
+              ],
               "make_valid_area_delta_total_m2_diagnostic_only": 5.721609852571419e-10,
+              "cross_class_overlap_pair_count_over_0_1_m2": 23,
+              "cross_class_overlap_pair_counts_by_site": [
+                {
+                  "site_no": 1,
+                  "overlap_pair_count": 3
+                },
+                {
+                  "site_no": 3,
+                  "overlap_pair_count": 7
+                },
+                {
+                  "site_no": 5,
+                  "overlap_pair_count": 13
+                }
+              ],
+              "cross_class_overlap_pair_counts_by_zone": [
+                {
+                  "zone": "Adjacent",
+                  "overlap_pair_count": 12
+                },
+                {
+                  "zone": "Dunefield",
+                  "overlap_pair_count": 6
+                },
+                {
+                  "zone": "SourceArea",
+                  "overlap_pair_count": 5
+                }
+              ],
+              "cross_class_overlap_area_sum_m2_pairwise_diagnostic": 53.1514936941193,
+              "cross_class_overlap_max_area_m2_pairwise_diagnostic": 11.193460479407864,
+              "cross_class_overlap_pair_ledger": [
+                {
+                  "site_no": 1,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 1,
+                  "left_source_record_number_1_based": 2,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 3,
+                  "right_source_record_number_1_based": 4,
+                  "right_class": "BasalMaterial",
+                  "overlap_area_m2_after_in_memory_make_valid": 11.193460479407864
+                },
+                {
+                  "site_no": 1,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 3,
+                  "left_source_record_number_1_based": 4,
+                  "left_class": "BasalMaterial",
+                  "right_source_feature_index_0_based": 5,
+                  "right_source_record_number_1_based": 6,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 3.3950792251837343
+                },
+                {
+                  "site_no": 1,
+                  "zone": "Dunefield",
+                  "left_source_feature_index_0_based": 0,
+                  "left_source_record_number_1_based": 1,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 2,
+                  "right_source_record_number_1_based": 3,
+                  "right_class": "BasalMaterial",
+                  "overlap_area_m2_after_in_memory_make_valid": 8.332509249784083
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 26,
+                  "left_source_record_number_1_based": 27,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 28,
+                  "right_source_record_number_1_based": 29,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.7343166766873133
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 26,
+                  "left_source_record_number_1_based": 27,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 29,
+                  "right_source_record_number_1_based": 30,
+                  "right_class": "Rock",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.5197842527104305
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 28,
+                  "left_source_record_number_1_based": 29,
+                  "left_class": "InactiveSand",
+                  "right_source_feature_index_0_based": 29,
+                  "right_source_record_number_1_based": 30,
+                  "right_class": "Rock",
+                  "overlap_area_m2_after_in_memory_make_valid": 1.4218387141656963
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 28,
+                  "left_source_record_number_1_based": 29,
+                  "left_class": "InactiveSand",
+                  "right_source_feature_index_0_based": 30,
+                  "right_source_record_number_1_based": 31,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.3318798060731666
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Dunefield",
+                  "left_source_feature_index_0_based": 22,
+                  "left_source_record_number_1_based": 23,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 23,
+                  "right_source_record_number_1_based": 24,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 1.3771419995562708
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Dunefield",
+                  "left_source_feature_index_0_based": 22,
+                  "left_source_record_number_1_based": 23,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 24,
+                  "right_source_record_number_1_based": 25,
+                  "right_class": "Rock",
+                  "overlap_area_m2_after_in_memory_make_valid": 1.582847963132671
+                },
+                {
+                  "site_no": 3,
+                  "zone": "Dunefield",
+                  "left_source_feature_index_0_based": 22,
+                  "left_source_record_number_1_based": 23,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 25,
+                  "right_source_record_number_1_based": 26,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.6266800320861781
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 53,
+                  "left_source_record_number_1_based": 54,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 55,
+                  "right_source_record_number_1_based": 56,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.25325424060541557
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 53,
+                  "left_source_record_number_1_based": 54,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 57,
+                  "right_source_record_number_1_based": 58,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.16993768493564135
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 54,
+                  "left_source_record_number_1_based": 55,
+                  "left_class": "BasalMaterial",
+                  "right_source_feature_index_0_based": 55,
+                  "right_source_record_number_1_based": 56,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 4.517671230039296
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 54,
+                  "left_source_record_number_1_based": 55,
+                  "left_class": "BasalMaterial",
+                  "right_source_feature_index_0_based": 57,
+                  "right_source_record_number_1_based": 58,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 2.408971172377498
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 55,
+                  "left_source_record_number_1_based": 56,
+                  "left_class": "InactiveSand",
+                  "right_source_feature_index_0_based": 57,
+                  "right_source_record_number_1_based": 58,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 5.810959879786376
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Adjacent",
+                  "left_source_feature_index_0_based": 56,
+                  "left_source_record_number_1_based": 57,
+                  "left_class": "Rock",
+                  "right_source_feature_index_0_based": 57,
+                  "right_source_record_number_1_based": 58,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.14124835537216782
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Dunefield",
+                  "left_source_feature_index_0_based": 48,
+                  "left_source_record_number_1_based": 49,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 52,
+                  "right_source_record_number_1_based": 53,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 1.6350217050463585
+                },
+                {
+                  "site_no": 5,
+                  "zone": "Dunefield",
+                  "left_source_feature_index_0_based": 50,
+                  "left_source_record_number_1_based": 51,
+                  "left_class": "InactiveSand",
+                  "right_source_feature_index_0_based": 52,
+                  "right_source_record_number_1_based": 53,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 4.333273807261355
+                },
+                {
+                  "site_no": 5,
+                  "zone": "SourceArea",
+                  "left_source_feature_index_0_based": 58,
+                  "left_source_record_number_1_based": 59,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 60,
+                  "right_source_record_number_1_based": 61,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.23202960434473907
+                },
+                {
+                  "site_no": 5,
+                  "zone": "SourceArea",
+                  "left_source_feature_index_0_based": 58,
+                  "left_source_record_number_1_based": 59,
+                  "left_class": "ActiveSand",
+                  "right_source_feature_index_0_based": 62,
+                  "right_source_record_number_1_based": 63,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.6074716582565562
+                },
+                {
+                  "site_no": 5,
+                  "zone": "SourceArea",
+                  "left_source_feature_index_0_based": 59,
+                  "left_source_record_number_1_based": 60,
+                  "left_class": "BasalMaterial",
+                  "right_source_feature_index_0_based": 60,
+                  "right_source_record_number_1_based": 61,
+                  "right_class": "InactiveSand",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.15018811970654003
+                },
+                {
+                  "site_no": 5,
+                  "zone": "SourceArea",
+                  "left_source_feature_index_0_based": 59,
+                  "left_source_record_number_1_based": 60,
+                  "left_class": "BasalMaterial",
+                  "right_source_feature_index_0_based": 62,
+                  "right_source_record_number_1_based": 63,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 0.7508152326716175
+                },
+                {
+                  "site_no": 5,
+                  "zone": "SourceArea",
+                  "left_source_feature_index_0_based": 60,
+                  "left_source_record_number_1_based": 61,
+                  "left_class": "InactiveSand",
+                  "right_source_feature_index_0_based": 62,
+                  "right_source_record_number_1_based": 63,
+                  "right_class": "WoodyVeg",
+                  "overlap_area_m2_after_in_memory_make_valid": 2.625112604928336
+                }
+              ],
+              "raw_geometries_modified_or_rewritten": false,
+              "feature_identifier_note": "The source shapefile has no persistent feature-ID attribute. The zero-based feature index and one-based shapefile record number identify row order within the supplied source archive; SiteNo, Class and Zone are retained as the source attributes. In-memory make_valid output is used only for diagnostic overlap calculations and is never written back.",
               "same_site_zone_cross_class_overlap_pairs_over_0_1_m2_after_in_memory_make_valid": 23,
-              "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": 53.15149369411931,
+              "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": 53.1514936941193,
               "same_site_zone_max_cross_class_overlap_m2_pairwise_diagnostic": 11.193460479407864,
               "published_class_definitions": {
                 "definition": "This attribute represents land cover based on field and remote sensing classifications representative of condition documented in 2021.",
@@ -2126,8 +3291,7 @@
                   "SourceArea": "Upwind sediment source for the dunefield that is 1) influenced by fluvial processes and 2) contains sediment that is potentially mobile by wind."
                 }
               },
-              "raw_geometries_modified_or_rewritten": false,
-              "interpretation_limit": "78 raw features are flagged for ring self-intersections by Shapely. make_valid is used only in memory for diagnostic area/overlap checks; original geometries remain unchanged. Source-author review is required before polygon-area or candidate-intersection use."
+              "interpretation_limit": "Invalid raw feature records and diagnostic cross-class overlaps are listed by source feature index, one-based shapefile record number, SiteNo, Class and Zone. The source archive has no persistent polygon feature ID. make_valid is used only in memory for diagnostic area/overlap checks; original geometries remain unchanged. CSV sidecar attribute order is checked separately. Source-author review is required before polygon-area ranking or candidate-window intersection."
             }
           }
         },
