@@ -714,7 +714,7 @@ def build_linear_reference_crosswalk_gate(
     environmental_table_qa_report: dict[str, Any],
     tabular_qa: dict[str, Any],
 ) -> dict[str, Any]:
-    """Normalize two source-defined chainages while keeping site identity unverified."""
+    """Normalize source-defined chainages and quantify ambiguity without asserting identity."""
     env_attributes = environmental_metadata.get("attributes") or []
     tenth_mile = next(
         (row for row in env_attributes if row.get("name") == "TENTH_MILE"),
@@ -752,10 +752,10 @@ def build_linear_reference_crosswalk_gate(
             "Expected 58 environmental and 24 topographic chainage records before normalized proximity analysis"
         )
 
-    env_ids = [str(row.get("dunefield_id") or "") for row in env_chainage]
+    env_ids = [str(row.get("dunefield_id") or "").strip() for row in env_chainage]
     if len(set(env_ids)) != len(env_ids) or any(not value for value in env_ids):
         raise ValueError("Environmental river-chainage IDs are missing or duplicated")
-    site_ids = [str(row.get("site_no") or "") for row in site_chainage]
+    site_ids = [str(row.get("site_no") or "").strip() for row in site_chainage]
     if len(set(site_ids)) != len(site_ids) or any(not value for value in site_ids):
         raise ValueError("Topographic Site_No chainage records are missing or duplicated")
 
@@ -773,13 +773,23 @@ def build_linear_reference_crosswalk_gate(
 
     env_lower, env_upper = numeric_bounds(tenth_numeric_domains, "TENTH_MILE")
     km_lower, km_upper = numeric_bounds(km_domains, "KM")
+
+    environmental_reference_sites = []
     for row in env_chainage:
         try:
-            value = float(row["river_mile_from_lees_ferry"])
+            chainage = float(row["river_mile_from_lees_ferry"])
         except (KeyError, TypeError, ValueError):
             raise ValueError(f"Malformed TENTH_MILE chainage row: {row!r}") from None
-        if not math.isfinite(value) or value < env_lower or value > env_upper:
-            raise ValueError(f"TENTH_MILE value outside FGDC domain: {value!r}")
+        if not math.isfinite(chainage) or chainage < env_lower or chainage > env_upper:
+            raise ValueError(f"TENTH_MILE value outside FGDC domain: {chainage!r}")
+        name = str(row.get("dunefield") or "").strip()
+        if not name:
+            raise ValueError(f"Missing Dunefield name for environmental ID {row.get('dunefield_id')!r}")
+        environmental_reference_sites.append({
+            "dunefield_id": str(row["dunefield_id"]).strip(),
+            "dunefield": name,
+            "river_mile_from_lees_ferry": chainage,
+        })
 
     normalized_sites = []
     for row in site_chainage:
@@ -790,30 +800,81 @@ def build_linear_reference_crosswalk_gate(
             raise ValueError(f"Malformed topographic site-chainage record: {row!r}") from None
         if not math.isfinite(km_from_dam) or km_from_dam < km_lower or km_from_dam > km_upper:
             raise ValueError(f"KM chainage outside FGDC domain for Site_No {site_no}: {km_from_dam!r}")
+
         # USGS standard river-mile coordinates place Glen Canyon Dam at RM -15.85
         # when Lees Ferry is RM 0. KM is distance downstream from the dam.
         normalized_rm = km_from_dam / KM_PER_MILE - GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES
-        nearest = min(
-            env_chainage,
-            key=lambda candidate: abs(
-                normalized_rm - float(candidate["river_mile_from_lees_ferry"])
+        ranked_references = sorted(
+            environmental_reference_sites,
+            key=lambda candidate: (
+                abs(normalized_rm - candidate["river_mile_from_lees_ferry"]),
+                candidate["dunefield_id"],
             ),
         )
-        nearest_rm = float(nearest["river_mile_from_lees_ferry"])
+        if len(ranked_references) < 2:
+            raise ValueError("At least two environmental chainage references are required for ambiguity analysis")
+        nearest = ranked_references[0]
+        second_nearest = ranked_references[1]
+        nearest_difference = abs(normalized_rm - nearest["river_mile_from_lees_ferry"])
+        second_difference = abs(normalized_rm - second_nearest["river_mile_from_lees_ferry"])
         normalized_sites.append({
             "site_no": site_no,
             "km_from_glen_canyon_dam": km_from_dam,
             "normalized_river_mile_from_lees_ferry": normalized_rm,
-            "nearest_environmental_reference_by_chainage_only": {
-                "dunefield_id": str(nearest["dunefield_id"]),
-                "dunefield": str(nearest["dunefield"]),
-                "river_mile_from_lees_ferry": nearest_rm,
-            },
-            "absolute_chainage_difference_miles": abs(normalized_rm - nearest_rm),
+            "nearest_environmental_reference_by_chainage_only": nearest,
+            "absolute_chainage_difference_miles": nearest_difference,
+            "second_nearest_environmental_reference_by_chainage_only": second_nearest,
+            "second_nearest_absolute_chainage_difference_miles": second_difference,
+            "nearest_candidate_margin_miles": second_difference - nearest_difference,
         })
 
+    # A nearest reference reused by multiple topographic records is not a one-to-one match.
+    sites_by_nearest_reference: dict[str, list[int]] = {}
+    reference_by_id: dict[str, dict[str, Any]] = {}
+    for row in normalized_sites:
+        nearest = row["nearest_environmental_reference_by_chainage_only"]
+        reference_id = nearest["dunefield_id"]
+        sites_by_nearest_reference.setdefault(reference_id, []).append(row["site_no"])
+        reference_by_id[reference_id] = nearest
+
+    reused_nearest_references = []
+    for reference_id, assigned_sites in sorted(sites_by_nearest_reference.items()):
+        assigned_sites.sort()
+        if len(assigned_sites) > 1:
+            reused_nearest_references.append({
+                "dunefield_id": reference_id,
+                "dunefield": reference_by_id[reference_id]["dunefield"],
+                "topographic_site_nos": assigned_sites,
+                "topographic_site_count": len(assigned_sites),
+            })
+
+    for row in normalized_sites:
+        reference_id = row["nearest_environmental_reference_by_chainage_only"]["dunefield_id"]
+        row["nearest_reference_topographic_site_count"] = len(sites_by_nearest_reference[reference_id])
+        row["nearest_reference_reused"] = len(sites_by_nearest_reference[reference_id]) > 1
+
+    # Repeated KM values can arise from the source field's 0.1-km resolution;
+    # preserve them as a warning rather than treating equal chainage as site identity.
+    sites_by_km: dict[float, list[int]] = {}
+    for row in normalized_sites:
+        sites_by_km.setdefault(row["km_from_glen_canyon_dam"], []).append(row["site_no"])
+    duplicate_site_chainages = [
+        {"km_from_glen_canyon_dam": km, "site_nos": sorted(site_nos)}
+        for km, site_nos in sorted(sites_by_km.items())
+        if len(site_nos) > 1
+    ]
+
     differences = [row["absolute_chainage_difference_miles"] for row in normalized_sites]
+    candidate_margins = [row["nearest_candidate_margin_miles"] for row in normalized_sites]
     normalized_sites.sort(key=lambda row: row["site_no"])
+
+    def range_summary(values: list[float]) -> dict[str, Any]:
+        return {
+            "minimum_miles": min(values) if values else None,
+            "median_miles": statistics.median(values) if values else None,
+            "maximum_miles": max(values) if values else None,
+        }
+
     return {
         "status": "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
         "direct_raw_numeric_join_permitted": False,
@@ -844,16 +905,25 @@ def build_linear_reference_crosswalk_gate(
             "km_per_mile": KM_PER_MILE,
             "formula": "Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 - 15.85",
             "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam.",
+            "topographic_km_source_resolution": km_domains[0].get("resolution"),
+            "environmental_tenth_mile_source_resolution": tenth_numeric_domains[0].get("resolution"),
+            "precision_note": "The topographic FGDC metadata records KM resolution as 0.1 km; no TENTH_MILE attrmres is supplied in the environmental FGDC metadata. Computed differences and nearest-candidate margins are arithmetic comparisons of source-recorded values, not positional-error estimates or confidence intervals.",
         },
         "normalized_chainage_proximity_diagnostic": {
-            "status": "computed_nearest_chainage_context_only_not_site_matches",
-            "environmental_reference_site_count": len(env_chainage),
+            "status": "computed_nearest_and_second_nearest_chainage_context_only_not_site_matches",
+            "environmental_reference_site_count": len(environmental_reference_sites),
             "topographic_site_count": len(normalized_sites),
-            "nearest_chainage_difference_min_miles": min(differences) if differences else None,
-            "nearest_chainage_difference_median_miles": statistics.median(differences) if differences else None,
-            "nearest_chainage_difference_max_miles": max(differences) if differences else None,
+            "nearest_chainage_difference_miles": range_summary(differences),
+            "nearest_candidate_margin_miles": range_summary(candidate_margins),
+            "unique_nearest_environmental_reference_count": len(sites_by_nearest_reference),
+            "reused_nearest_environmental_reference_count": len(reused_nearest_references),
+            "topographic_sites_assigned_to_reused_reference_count": sum(
+                len(row["topographic_site_nos"]) for row in reused_nearest_references
+            ),
+            "reused_nearest_references": reused_nearest_references,
+            "duplicate_topographic_chainage_groups": duplicate_site_chainages,
             "topographic_sites": normalized_sites,
-            "interpretation_limit": "One-dimensional chainage proximity is a candidate-screening diagnostic only. It does not establish that two records describe the same physical dunefield, prove polygon overlap, or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation.",
+            "interpretation_limit": "One-dimensional chainage proximity, second-nearest margins and reference-reuse counts are screening diagnostics only. They do not establish that two records describe the same physical dunefield, prove polygon overlap, quantify positional uncertainty or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation.",
         },
         "required_before_site_crosswalk": [
             "Confirm source-centerline conventions and measurement support are compatible for both releases.",
@@ -861,7 +931,7 @@ def build_linear_reference_crosswalk_gate(
             "Use polygon/coordinate overlap and source-author review to confirm candidate site correspondences.",
             "Preserve the original source identifiers and all unmatched/ambiguous records.",
         ],
-        "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but this is not a validated site-identity crosswalk.",
+        "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but nearest/second-nearest proximity and reuse counts do not validate site identity.",
     }
 
 
