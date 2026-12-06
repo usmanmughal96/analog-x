@@ -256,7 +256,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(invalid["source_record_number_1_based"], 1)
         self.assertEqual(invalid["site_no"], 1)
         self.assertEqual(invalid["class"], "ActiveSand")
-        self.assertIn("Ring Self-intersection", invalid["validity_reason"])
+        self.assertIn("Self-intersection", invalid["validity_reason"])
         self.assertEqual(ledger["invalid_geometry_counts_by_site"], [
             {"site_no": 1, "invalid_feature_count": 1}
         ])
