@@ -576,11 +576,14 @@ def build_landcover_classification_semantics_audit(
             "doi": "10.1029/2025JF009087",
             "url": "https://doi.org/10.1029/2025JF009087",
             "method_summary": (
-                "The paper describes active sand using recent aeolian-transport indicators and vegetation "
-                "cover below 20%. Its inactive mapping includes sand with vegetation/biocrust above 20%, "
-                "surfaces without recent transport indicators, and sand surrounding active patches within "
-                "a defined dunefield. The paper therefore describes a multi-criterion field interpretation, "
-                "not a universal binary threshold based only on vegetation percentage."
+                "The paper mapped active aeolian sand as highly reflective sand with unvegetated, "
+                "non-biocrusted dune morphology and/or field evidence of recent aeolian transport "
+                "(including wind ripples, lee sand shadows, or observed transport); vegetation within the "
+                "active portion was below 20%. Inactive sand was mapped where the dominant substrate was "
+                "sand and one of the paper's inactivity cues applied: vegetation/biocrust cover above 20%; "
+                "dune morphology without evidence of recent aeolian transport; or sand surrounding active "
+                "patches within a defined dunefield. The paper therefore describes a multi-criterion field "
+                "interpretation, not a universal binary threshold based only on vegetation percentage."
             ),
             "method_is_single_threshold_only": False,
         },
