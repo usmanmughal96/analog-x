@@ -570,6 +570,104 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
         }
 
 
+def build_geometry_issue_ledger(feature_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Create a reviewer-facing issue ledger without changing source geometries."""
+    from collections import Counter, defaultdict
+
+    invalid_features = []
+    invalid_reason_counts: Counter[str] = Counter()
+    invalid_by_site: Counter[int] = Counter()
+    invalid_by_class: Counter[str] = Counter()
+    invalid_by_zone: Counter[str] = Counter()
+    repaired_rows = []
+    area_delta = 0.0
+
+    for feature in feature_rows:
+        geometry = feature["geometry"]
+        repaired = make_valid(geometry)
+        repaired_rows.append((feature, repaired))
+        area_delta += abs(repaired.area - geometry.area)
+        if not geometry.is_valid:
+            full_reason = explain_validity(geometry)
+            reason_type = full_reason.split("[")[0]
+            invalid_reason_counts[reason_type] += 1
+            invalid_by_site[feature["site_no"]] += 1
+            invalid_by_class[feature["class"]] += 1
+            invalid_by_zone[feature["zone"]] += 1
+            invalid_features.append({
+                "source_feature_index_0_based": feature["source_feature_index_0_based"],
+                "source_record_number_1_based": feature["source_record_number_1_based"],
+                "site_no": feature["site_no"],
+                "class": feature["class"],
+                "zone": feature["zone"],
+                "geometry_type": geometry.geom_type,
+                "validity_reason": full_reason,
+                "validity_reason_type": reason_type,
+            })
+
+    grouped: dict[tuple[int, str], list[tuple[dict[str, Any], Any]]] = defaultdict(list)
+    for feature, repaired in repaired_rows:
+        grouped[(feature["site_no"], feature["zone"])].append((feature, repaired))
+
+    overlap_pairs = []
+    overlap_area_sum = 0.0
+    max_overlap_area = 0.0
+    for (site_no, zone), rows in sorted(grouped.items()):
+        rows.sort(key=lambda item: item[0]["source_feature_index_0_based"])
+        for i in range(len(rows)):
+            left_feature, left_geometry = rows[i]
+            for j in range(i + 1, len(rows)):
+                right_feature, right_geometry = rows[j]
+                if left_feature["class"] == right_feature["class"]:
+                    continue
+                overlap_area = left_geometry.intersection(right_geometry).area
+                if overlap_area <= 0.1:
+                    continue
+                overlap_pairs.append({
+                    "site_no": site_no,
+                    "zone": zone,
+                    "left_source_feature_index_0_based": left_feature["source_feature_index_0_based"],
+                    "left_source_record_number_1_based": left_feature["source_record_number_1_based"],
+                    "left_class": left_feature["class"],
+                    "right_source_feature_index_0_based": right_feature["source_feature_index_0_based"],
+                    "right_source_record_number_1_based": right_feature["source_record_number_1_based"],
+                    "right_class": right_feature["class"],
+                    "overlap_area_m2_after_in_memory_make_valid": overlap_area,
+                })
+                overlap_area_sum += overlap_area
+                max_overlap_area = max(max_overlap_area, overlap_area)
+
+    def counts_as_rows(counter: Counter[Any], key: str) -> list[dict[str, Any]]:
+        return [
+            {key: value, "invalid_feature_count": count}
+            for value, count in sorted(counter.items(), key=lambda item: item[0])
+        ]
+
+    return {
+        "invalid_geometry_count": len(invalid_features),
+        "invalid_geometry_reasons": dict(sorted(invalid_reason_counts.items())),
+        "invalid_geometry_counts_by_site": counts_as_rows(invalid_by_site, "site_no"),
+        "invalid_geometry_counts_by_class": counts_as_rows(invalid_by_class, "class"),
+        "invalid_geometry_counts_by_zone": counts_as_rows(invalid_by_zone, "zone"),
+        "invalid_feature_ledger": sorted(
+            invalid_features,
+            key=lambda row: row["source_feature_index_0_based"],
+        ),
+        "make_valid_area_delta_total_m2_diagnostic_only": area_delta,
+        "cross_class_overlap_pair_count_over_0_1_m2": len(overlap_pairs),
+        "cross_class_overlap_area_sum_m2_pairwise_diagnostic": overlap_area_sum,
+        "cross_class_overlap_max_area_m2_pairwise_diagnostic": max_overlap_area,
+        "cross_class_overlap_pair_ledger": overlap_pairs,
+        "raw_geometries_modified_or_rewritten": False,
+        "feature_identifier_note": (
+            "The source shapefile has no persistent feature-ID attribute. The zero-based feature index "
+            "and one-based shapefile record number identify row order within the supplied source archive; "
+            "SiteNo, Class and Zone are retained as the source attributes. In-memory make_valid output "
+            "is used only for diagnostic overlap calculations and is never written back."
+        ),
+    }
+
+
 def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         infos = [info for info in archive.infolist() if not info.is_dir()]
@@ -594,30 +692,32 @@ def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
             if not prj_path.exists():
                 raise ValueError("Land-cover shapefile is missing its .prj")
             crs = CRS.from_wkt(prj_path.read_text(encoding="utf-8"))
-            raw_geometries = []
-            fixed_geometries = []
-            invalid_reasons: dict[str, int] = {}
             class_counts: dict[str, int] = {}
             zone_counts: dict[str, int] = {}
             site_ids = set()
             shapefile_attributes = []
-            area_delta = 0.0
-            for shp, record in zip(shapes, records):
+            feature_rows = []
+            raw_geometries = []
+            for index, (shp, record) in enumerate(zip(shapes, records)):
                 props = dict(zip(fields, record))
-                site_ids.add(int(props["SiteNo"]))
+                site_no = int(props["SiteNo"])
                 class_name = str(props["Class"])
                 zone_name = str(props["Zone"])
+                site_ids.add(site_no)
                 class_counts[class_name] = class_counts.get(class_name, 0) + 1
                 zone_counts[zone_name] = zone_counts.get(zone_name, 0) + 1
-                shapefile_attributes.append((class_name, zone_name, int(props["SiteNo"])))
-                geom = shapely_shape(shp.__geo_interface__)
-                raw_geometries.append(geom)
-                if not geom.is_valid:
-                    reason = explain_validity(geom).split("[")[0]
-                    invalid_reasons[reason] = invalid_reasons.get(reason, 0) + 1
-                fixed = make_valid(geom)
-                fixed_geometries.append(fixed)
-                area_delta += abs(fixed.area - geom.area)
+                shapefile_attributes.append((class_name, zone_name, site_no))
+                geometry = shapely_shape(shp.__geo_interface__)
+                raw_geometries.append(geometry)
+                feature_rows.append({
+                    "source_feature_index_0_based": index,
+                    "source_record_number_1_based": index + 1,
+                    "site_no": site_no,
+                    "class": class_name,
+                    "zone": zone_name,
+                    "geometry": geometry,
+                })
+
             sidecar = list(csv.DictReader(io.StringIO(archive.read(csv_names[0]).decode("utf-8-sig"))))
             sidecar_attributes = [
                 (str(row["Class"]), str(row["Zone"]), int(row["SiteNo"]))
@@ -627,23 +727,9 @@ def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
             attribute_match = Counter(shapefile_attributes) == Counter(sidecar_attributes)
             if not attribute_match:
                 raise ValueError("Land-cover CSV sidecar does not match shapefile attributes")
-            groups: dict[tuple[int, str], list[tuple[str, Any]]] = {}
-            groups = {}
-            for index, (class_name, zone_name, site_no) in enumerate(shapefile_attributes):
-                groups.setdefault((site_no, zone_name), []).append((class_name, fixed_geometries[index]))
-            overlap_pairs = 0
-            overlap_area = 0.0
-            max_overlap = 0.0
-            for group in groups.values():
-                for i in range(len(group)):
-                    for j in range(i + 1, len(group)):
-                        if group[i][0] == group[j][0]:
-                            continue
-                        area = group[i][1].intersection(group[j][1]).area
-                        if area > 0.1:
-                            overlap_pairs += 1
-                            overlap_area += area
-                            max_overlap = max(max_overlap, area)
+            sidecar_row_order_match = shapefile_attributes == sidecar_attributes
+
+            geometry_ledger = build_geometry_issue_ledger(feature_rows)
             xml_root = ET.fromstring(archive.read(xml_names[0]))
             class_definitions = {}
             zone_definitions = {}
@@ -672,17 +758,28 @@ def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
                 "csv_sidecar_member": csv_names[0],
                 "csv_sidecar_record_count": len(sidecar),
                 "csv_sidecar_matches_shapefile_attributes": attribute_match,
-                "valid_geometry_count": sum(geom.is_valid for geom in raw_geometries),
-                "invalid_geometry_count": sum(not geom.is_valid for geom in raw_geometries),
-                "invalid_geometry_reasons": invalid_reasons,
-                "make_valid_area_delta_total_m2_diagnostic_only": area_delta,
-                "same_site_zone_cross_class_overlap_pairs_over_0_1_m2_after_in_memory_make_valid": overlap_pairs,
-                "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": overlap_area,
-                "same_site_zone_max_cross_class_overlap_m2_pairwise_diagnostic": max_overlap,
+                "csv_sidecar_row_order_matches_shapefile": sidecar_row_order_match,
+                "valid_geometry_count": len(shapes) - geometry_ledger["invalid_geometry_count"],
+                **geometry_ledger,
+                "same_site_zone_cross_class_overlap_pairs_over_0_1_m2_after_in_memory_make_valid": (
+                    geometry_ledger["cross_class_overlap_pair_count_over_0_1_m2"]
+                ),
+                "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": (
+                    geometry_ledger["cross_class_overlap_area_sum_m2_pairwise_diagnostic"]
+                ),
+                "same_site_zone_max_cross_class_overlap_m2_pairwise_diagnostic": (
+                    geometry_ledger["cross_class_overlap_max_area_m2_pairwise_diagnostic"]
+                ),
                 "published_class_definitions": class_definitions,
                 "published_zone_definitions": zone_definitions,
-                "raw_geometries_modified_or_rewritten": False,
-                "interpretation_limit": "78 raw features are flagged for ring self-intersections by Shapely. make_valid is used only in memory for diagnostic area/overlap checks; original geometries remain unchanged. Source-author review is required before polygon-area or candidate-intersection use.",
+                "interpretation_limit": (
+                    "Invalid raw feature records and diagnostic cross-class overlaps are listed by source "
+                    "feature index, one-based shapefile record number, SiteNo, Class and Zone. The source "
+                    "archive has no persistent polygon feature ID. make_valid is used only in memory for "
+                    "diagnostic area/overlap checks; original geometries remain unchanged. CSV sidecar "
+                    "attribute order is checked separately. Source-author review is required before "
+                    "polygon-area ranking or candidate-window intersection."
+                ),
             }
 
 
