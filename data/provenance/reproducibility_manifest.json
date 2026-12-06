@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-06T12:58:13+00:00",
-  "repository_commit_before_manifest_commit": "27944c621949fff8f7d2a2501a4d18d0d610cf92",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-06T13:05:15+00:00",
+  "repository_commit_before_manifest_commit": "c44cc4d76a402e8536691be19c77ba1d8b7f9c84",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 50963,
-      "sha256": "c6439660b43f7c80f77d66d5cae5e9be059e8a7f786704b544086cd9e9ea1e63",
+      "size_bytes": 51440,
+      "sha256": "d8d5bbf1725cfd25b6039136f12e7b23350f467a11640eb14b18d2f143c5994c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -940,8 +940,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 50598,
-      "sha256": "17f6d46e21e101ea592fba5d5235786416c97b270505d5d34aceac244a105ec4",
+      "size_bytes": 50801,
+      "sha256": "01a4066037b09d189292c2b71989f745dbb0325c9a2bf8584127d9418cc5d9fa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1906,8 +1906,8 @@
     },
     {
       "path": "data/validation/grand_canyon_aeolian_benchmark_report.json",
-      "size_bytes": 158127,
-      "sha256": "e69f8b0b67c46ecac823f4df0f6676dec13f3d32836b7e7313f8e6610b5280cf",
+      "size_bytes": 177947,
+      "sha256": "ba6cf36aee0217064585d96c962e81234b8d34fd0ed15867a79ab1f567ead375",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1961,7 +1961,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "2d7f4b9dc692c36384b00eae3d60c1f955d9fff8fc39e0186e334d0d8dccc534",
+      "sha256": "1a46edc9dbea6ab68cb08e4193b1c2760845e006a420fd819a171bfd2cf8fce2",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2081,13 +2081,13 @@
     {
       "path": "data/validation/sciencebase_priority_data_inventory.json",
       "size_bytes": 113630,
-      "sha256": "f008ee00b1af3783e3c26d6d101e5bd8895bcb7006dee8f73d1b4975030d3f39",
+      "sha256": "7a6a27ef595788474cfaeb8616d0772641a9b840cecee8b96b8709e18b4e89d9",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/sciencebase_terrestrial_analog_discovery.json",
       "size_bytes": 1275446,
-      "sha256": "ab7a2915624a95728631a2713ecff92a929d19fc5d37d5569e36004cf3351841",
+      "sha256": "1bccab53e75cc19ef96f8220e6d5984d3e1e64da793dcbcf1569fed98aeceb62",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2332,8 +2332,8 @@
     },
     {
       "path": "scripts/fetch_grand_canyon_aeolian_benchmark.py",
-      "size_bytes": 71681,
-      "sha256": "543fd6c5ca7b2a0a20ee973e512189702c28cb54759945af7f80e733071b2f64",
+      "size_bytes": 75352,
+      "sha256": "4a78eccca1451cd039e49ef0176ca57728359d8e8f66b360579d5c727e279f29",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2530,8 +2530,8 @@
     },
     {
       "path": "docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md",
-      "size_bytes": 31077,
-      "sha256": "97b47dcba0a0f9411799e0f2ca1bda2ea974027e77edc793a1e1f24f203444d7",
+      "size_bytes": 31382,
+      "sha256": "7294d59b461bcc25f4e250ef5ff539b86a3a423eaa313d8346a7fa0c53d68199",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2794,8 +2794,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 48021,
-      "sha256": "c6bbdbe07a87109173915ed52802273276722596c13870c9de0b7b29eb705e26",
+      "size_bytes": 48272,
+      "sha256": "1406645f93f593fc4e0c5e9b628c04f305d5f7a0c640b8d3d817ca60ee53182c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3136,8 +3136,8 @@
     },
     {
       "path": "tests/test_grand_canyon_aeolian_benchmark.py",
-      "size_bytes": 27911,
-      "sha256": "b5243ab885d4f2869e568dc2f50d14b4af23df6aefc5c75fbbfdedaf38af0b18",
+      "size_bytes": 30202,
+      "sha256": "e5500f5e6d0fc590939f71ae8e16e07517af9a7456b46188996d804b16914495",
       "evidence_class_hint": "method_or_documentation"
     },
     {
