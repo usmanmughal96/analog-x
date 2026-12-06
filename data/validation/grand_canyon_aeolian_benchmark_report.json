@@ -49,15 +49,83 @@
       "glen_canyon_dam_to_lees_ferry_along_channel_miles": 15.85,
       "km_per_mile": 1.609344,
       "formula": "Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 - 15.85",
-      "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam."
+      "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam.",
+      "topographic_km_source_resolution_km": 0.1,
+      "topographic_km_source_resolution_miles": 0.0621371192237334,
+      "environmental_tenth_mile_source_resolution": null,
+      "precision_note": "The topographic FGDC metadata records KM resolution as 0.1 km (converted to miles for the threshold diagnostic); no TENTH_MILE attrmres is supplied in the environmental FGDC metadata. A nearest-versus-second-nearest margin at or below one converted KM reporting increment is flagged as resolution-scale ambiguity only. This threshold is not a positional-error estimate, accuracy bound, or confidence interval."
     },
     "normalized_chainage_proximity_diagnostic": {
-      "status": "computed_nearest_chainage_context_only_not_site_matches",
+      "status": "computed_nearest_and_second_nearest_chainage_context_only_not_site_matches",
       "environmental_reference_site_count": 58,
       "topographic_site_count": 24,
-      "nearest_chainage_difference_min_miles": 0.026970492324835504,
-      "nearest_chainage_difference_median_miles": 1.0133798616082146,
-      "nearest_chainage_difference_max_miles": 6.23282032927699,
+      "nearest_chainage_difference_miles": {
+        "minimum_miles": 0.026970492324835504,
+        "median_miles": 1.0133798616082146,
+        "maximum_miles": 6.23282032927699
+      },
+      "nearest_candidate_margin_miles": {
+        "minimum_miles": 0.007158196134597006,
+        "median_miles": 0.4004970969537993,
+        "maximum_miles": 14.877014236856766
+      },
+      "topographic_km_source_resolution_miles": 0.0621371192237334,
+      "sites_with_margin_at_or_below_one_km_source_resolution_count": 2,
+      "site_nos_with_margin_at_or_below_one_km_source_resolution": [
+        3,
+        8
+      ],
+      "unique_nearest_environmental_reference_count": 19,
+      "reused_nearest_environmental_reference_count": 4,
+      "topographic_sites_assigned_to_reused_reference_count": 9,
+      "reused_nearest_references": [
+        {
+          "dunefield_id": "107",
+          "dunefield": "Mile211_5",
+          "topographic_site_nos": [
+            21,
+            22
+          ],
+          "topographic_site_count": 2
+        },
+        {
+          "dunefield_id": "113",
+          "dunefield": "Mile222Opp",
+          "topographic_site_nos": [
+            23,
+            24
+          ],
+          "topographic_site_count": 2
+        },
+        {
+          "dunefield_id": "40",
+          "dunefield": "TannerLower",
+          "topographic_site_nos": [
+            8,
+            9
+          ],
+          "topographic_site_count": 2
+        },
+        {
+          "dunefield_id": "60",
+          "dunefield": "M_123",
+          "topographic_site_nos": [
+            12,
+            13,
+            14
+          ],
+          "topographic_site_count": 3
+        }
+      ],
+      "duplicate_topographic_chainage_groups": [
+        {
+          "km_from_glen_canyon_dam": 220.4,
+          "site_nos": [
+            12,
+            13
+          ]
+        }
+      ],
       "topographic_sites": [
         {
           "site_no": 1,
@@ -68,7 +136,17 @@
             "dunefield": "LeesFerry",
             "river_mile_from_lees_ferry": 0.7
           },
-          "absolute_chainage_difference_miles": 1.5749542670802519
+          "absolute_chainage_difference_miles": 1.5749542670802519,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "2",
+            "dunefield": "BadgerRight",
+            "river_mile_from_lees_ferry": 8.1
+          },
+          "second_nearest_absolute_chainage_difference_miles": 8.974954267080252,
+          "nearest_candidate_margin_miles": 7.3999999999999995,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 2,
@@ -79,7 +157,17 @@
             "dunefield": "SoapCreek",
             "river_mile_from_lees_ferry": 11.5
           },
-          "absolute_chainage_difference_miles": 1.3766841644794443
+          "absolute_chainage_difference_miles": 1.3766841644794443,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "2",
+            "dunefield": "BadgerRight",
+            "river_mile_from_lees_ferry": 8.1
+          },
+          "second_nearest_absolute_chainage_difference_miles": 2.023315835520556,
+          "nearest_candidate_margin_miles": 0.6466316710411117,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 3,
@@ -90,7 +178,17 @@
             "dunefield": "Mile22_5",
             "river_mile_from_lees_ferry": 22.7
           },
-          "absolute_chainage_difference_miles": 0.9692078262944399
+          "absolute_chainage_difference_miles": 0.9692078262944399,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "6",
+            "dunefield": "Mile24_5",
+            "river_mile_from_lees_ferry": 24.7
+          },
+          "second_nearest_absolute_chainage_difference_miles": 1.03079217370556,
+          "nearest_candidate_margin_miles": 0.06158434741112018,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": true,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 4,
@@ -101,7 +199,17 @@
             "dunefield": "LittleNankoweap",
             "river_mile_from_lees_ferry": 52.2
           },
-          "absolute_chainage_difference_miles": 3.054573291974883
+          "absolute_chainage_difference_miles": 3.054573291974883,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "17",
+            "dunefield": "Nankoweap",
+            "river_mile_from_lees_ferry": 53.1
+          },
+          "second_nearest_absolute_chainage_difference_miles": 3.9545732919748815,
+          "nearest_candidate_margin_miles": 0.8999999999999986,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 5,
@@ -112,7 +220,17 @@
             "dunefield": "Malgosa",
             "river_mile_from_lees_ferry": 57.9
           },
-          "absolute_chainage_difference_miles": 0.7388849121132637
+          "absolute_chainage_difference_miles": 0.7388849121132637,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "26",
+            "dunefield": "Awatubi",
+            "river_mile_from_lees_ferry": 58.6
+          },
+          "second_nearest_absolute_chainage_difference_miles": 1.4388849121132665,
+          "nearest_candidate_margin_miles": 0.7000000000000028,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 6,
@@ -123,7 +241,17 @@
             "dunefield": "Awatubi",
             "river_mile_from_lees_ferry": 58.6
           },
-          "absolute_chainage_difference_miles": 0.5495029030462035
+          "absolute_chainage_difference_miles": 0.5495029030462035,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "30",
+            "dunefield": "Mile60",
+            "river_mile_from_lees_ferry": 60.1
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.9504970969537965,
+          "nearest_candidate_margin_miles": 0.40099419390759294,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 7,
@@ -134,7 +262,17 @@
             "dunefield": "EspejoAbove",
             "river_mile_from_lees_ferry": 66.7
           },
-          "absolute_chainage_difference_miles": 0.4030541636840752
+          "absolute_chainage_difference_miles": 0.4030541636840752,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "38",
+            "dunefield": "Comanche",
+            "river_mile_from_lees_ferry": 67.7
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.5969458363159248,
+          "nearest_candidate_margin_miles": 0.1938916726318496,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 8,
@@ -145,7 +283,17 @@
             "dunefield": "TannerLower",
             "river_mile_from_lees_ferry": 69.6
           },
-          "absolute_chainage_difference_miles": 0.44642090193269723
+          "absolute_chainage_difference_miles": 0.44642090193269723,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "39",
+            "dunefield": "TannerUpper",
+            "river_mile_from_lees_ferry": 68.7
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.45357909806729424,
+          "nearest_candidate_margin_miles": 0.007158196134597006,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": true,
+          "nearest_reference_topographic_site_count": 2,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 9,
@@ -156,7 +304,17 @@
             "dunefield": "TannerLower",
             "river_mile_from_lees_ferry": 69.6
           },
-          "absolute_chainage_difference_miles": 0.050676051857152515
+          "absolute_chainage_difference_miles": 0.050676051857152515,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "41",
+            "dunefield": "Basalt",
+            "river_mile_from_lees_ferry": 70.0
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.34932394814285317,
+          "nearest_candidate_margin_miles": 0.29864789628570065,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 2,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 10,
@@ -167,7 +325,17 @@
             "dunefield": "Hance",
             "river_mile_from_lees_ferry": 77.3
           },
-          "absolute_chainage_difference_miles": 1.1870635488745762
+          "absolute_chainage_difference_miles": 1.1870635488745762,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "47",
+            "dunefield": "UnkarBelowOpp",
+            "river_mile_from_lees_ferry": 73.7
+          },
+          "second_nearest_absolute_chainage_difference_miles": 2.412936451125418,
+          "nearest_candidate_margin_miles": 1.225872902250842,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 11,
@@ -178,7 +346,17 @@
             "dunefield": "Granite",
             "river_mile_from_lees_ferry": 94.1
           },
-          "absolute_chainage_difference_miles": 0.9614928815716155
+          "absolute_chainage_difference_miles": 0.9614928815716155,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "50",
+            "dunefield": "Hance",
+            "river_mile_from_lees_ferry": 77.3
+          },
+          "second_nearest_absolute_chainage_difference_miles": 15.838507118428382,
+          "nearest_candidate_margin_miles": 14.877014236856766,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 12,
@@ -189,7 +367,17 @@
             "dunefield": "M_123",
             "river_mile_from_lees_ferry": 123.1
           },
-          "absolute_chainage_difference_miles": 1.9997892308915937
+          "absolute_chainage_difference_miles": 1.9997892308915937,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "61",
+            "dunefield": "Forster",
+            "river_mile_from_lees_ferry": 123.4
+          },
+          "second_nearest_absolute_chainage_difference_miles": 2.299789230891605,
+          "nearest_candidate_margin_miles": 0.30000000000001137,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 3,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 13,
@@ -200,7 +388,17 @@
             "dunefield": "M_123",
             "river_mile_from_lees_ferry": 123.1
           },
-          "absolute_chainage_difference_miles": 1.9997892308915937
+          "absolute_chainage_difference_miles": 1.9997892308915937,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "61",
+            "dunefield": "Forster",
+            "river_mile_from_lees_ferry": 123.4
+          },
+          "second_nearest_absolute_chainage_difference_miles": 2.299789230891605,
+          "nearest_candidate_margin_miles": 0.30000000000001137,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 3,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 14,
@@ -211,7 +409,17 @@
             "dunefield": "M_123",
             "river_mile_from_lees_ferry": 123.1
           },
-          "absolute_chainage_difference_miles": 1.0055953233118657
+          "absolute_chainage_difference_miles": 1.0055953233118657,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "61",
+            "dunefield": "Forster",
+            "river_mile_from_lees_ferry": 123.4
+          },
+          "second_nearest_absolute_chainage_difference_miles": 1.305595323311877,
+          "nearest_candidate_margin_miles": 0.30000000000001137,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 3,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 15,
@@ -222,7 +430,17 @@
             "dunefield": "Enfilade",
             "river_mile_from_lees_ferry": 124.1
           },
-          "absolute_chainage_difference_miles": 0.04492961107135329
+          "absolute_chainage_difference_miles": 0.04492961107135329,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "63",
+            "dunefield": "EnfiladeBelow",
+            "river_mile_from_lees_ferry": 124.6
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.4550703889286467,
+          "nearest_candidate_margin_miles": 0.4101407778572934,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 16,
@@ -233,7 +451,17 @@
             "dunefield": "OwlEyesBelowRight",
             "river_mile_from_lees_ferry": 135.6
           },
-          "absolute_chainage_difference_miles": 1.5315875288316079
+          "absolute_chainage_difference_miles": 1.5315875288316079,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "69",
+            "dunefield": "OwlEyes",
+            "river_mile_from_lees_ferry": 135.5
+          },
+          "second_nearest_absolute_chainage_difference_miles": 1.6315875288316022,
+          "nearest_candidate_margin_miles": 0.09999999999999432,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 17,
@@ -244,7 +472,17 @@
             "dunefield": "Mohawk",
             "river_mile_from_lees_ferry": 172.0
           },
-          "absolute_chainage_difference_miles": 0.8794082557862168
+          "absolute_chainage_difference_miles": 0.8794082557862168,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "79",
+            "dunefield": "Cove",
+            "river_mile_from_lees_ferry": 174.9
+          },
+          "second_nearest_absolute_chainage_difference_miles": 3.7794082557862225,
+          "nearest_candidate_margin_miles": 2.9000000000000057,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 18,
@@ -255,7 +493,17 @@
             "dunefield": "GraniteIslandAbove",
             "river_mile_from_lees_ferry": 190.1
           },
-          "absolute_chainage_difference_miles": 1.0217808001272601
+          "absolute_chainage_difference_miles": 1.0217808001272601,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "89",
+            "dunefield": "Mile186_4",
+            "river_mile_from_lees_ferry": 186.5
+          },
+          "second_nearest_absolute_chainage_difference_miles": 2.578219199872734,
+          "nearest_candidate_margin_miles": 1.556438399745474,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 19,
@@ -266,7 +514,17 @@
             "dunefield": "Mile195",
             "river_mile_from_lees_ferry": 194.9
           },
-          "absolute_chainage_difference_miles": 6.23282032927699
+          "absolute_chainage_difference_miles": 6.23282032927699,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "101",
+            "dunefield": "Mile208",
+            "river_mile_from_lees_ferry": 208.3
+          },
+          "second_nearest_absolute_chainage_difference_miles": 7.167179670723016,
+          "nearest_candidate_margin_miles": 0.9343593414460258,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 20,
@@ -277,7 +535,17 @@
             "dunefield": "Mile208",
             "river_mile_from_lees_ferry": 208.3
           },
-          "absolute_chainage_difference_miles": 1.2020162252445914
+          "absolute_chainage_difference_miles": 1.2020162252445914,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "107",
+            "dunefield": "Mile211_5",
+            "river_mile_from_lees_ferry": 211.6
+          },
+          "second_nearest_absolute_chainage_difference_miles": 4.502016225244574,
+          "nearest_candidate_margin_miles": 3.299999999999983,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 1,
+          "nearest_reference_reused": false
         },
         {
           "site_no": 21,
@@ -288,7 +556,17 @@
             "dunefield": "Mile211_5",
             "river_mile_from_lees_ferry": 211.6
           },
-          "absolute_chainage_difference_miles": 1.0223375487155124
+          "absolute_chainage_difference_miles": 1.0223375487155124,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "108",
+            "dunefield": "FallCanyon",
+            "river_mile_from_lees_ferry": 212.0
+          },
+          "second_nearest_absolute_chainage_difference_miles": 1.422337548715518,
+          "nearest_candidate_margin_miles": 0.4000000000000057,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 2,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 22,
@@ -299,7 +577,17 @@
             "dunefield": "Mile211_5",
             "river_mile_from_lees_ferry": 211.6
           },
-          "absolute_chainage_difference_miles": 0.5252405949256342
+          "absolute_chainage_difference_miles": 0.5252405949256342,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "108",
+            "dunefield": "FallCanyon",
+            "river_mile_from_lees_ferry": 212.0
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.9252405949256399,
+          "nearest_candidate_margin_miles": 0.4000000000000057,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 2,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 23,
@@ -310,7 +598,17 @@
             "dunefield": "Mile222Opp",
             "river_mile_from_lees_ferry": 222.1
           },
-          "absolute_chainage_difference_miles": 1.0211643999045634
+          "absolute_chainage_difference_miles": 1.0211643999045634,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "114",
+            "dunefield": "Mile222_2",
+            "river_mile_from_lees_ferry": 222.2
+          },
+          "second_nearest_absolute_chainage_difference_miles": 1.1211643999045577,
+          "nearest_candidate_margin_miles": 0.09999999999999432,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 2,
+          "nearest_reference_reused": true
         },
         {
           "site_no": 24,
@@ -321,10 +619,20 @@
             "dunefield": "Mile222Opp",
             "river_mile_from_lees_ferry": 222.1
           },
-          "absolute_chainage_difference_miles": 0.026970492324835504
+          "absolute_chainage_difference_miles": 0.026970492324835504,
+          "second_nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "114",
+            "dunefield": "Mile222_2",
+            "river_mile_from_lees_ferry": 222.2
+          },
+          "second_nearest_absolute_chainage_difference_miles": 0.12697049232482982,
+          "nearest_candidate_margin_miles": 0.09999999999999432,
+          "nearest_candidate_margin_at_or_below_one_km_source_resolution": false,
+          "nearest_reference_topographic_site_count": 2,
+          "nearest_reference_reused": true
         }
       ],
-      "interpretation_limit": "One-dimensional chainage proximity is a candidate-screening diagnostic only. It does not establish that two records describe the same physical dunefield, prove polygon overlap, or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation."
+      "interpretation_limit": "One-dimensional chainage proximity, second-nearest margins and reference-reuse counts are screening diagnostics only. They do not establish that two records describe the same physical dunefield, prove polygon overlap, quantify positional uncertainty or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation."
     },
     "required_before_site_crosswalk": [
       "Confirm source-centerline conventions and measurement support are compatible for both releases.",
@@ -332,9 +640,9 @@
       "Use polygon/coordinate overlap and source-author review to confirm candidate site correspondences.",
       "Preserve the original source identifiers and all unmatched/ambiguous records."
     ],
-    "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but this is not a validated site-identity crosswalk."
+    "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but nearest/second-nearest proximity and reuse counts do not validate site identity."
   },
-  "generated_at_utc": "2026-12-06T12:20:21+00:00",
+  "generated_at_utc": "2026-12-06T12:32:21+00:00",
   "total_files_downloaded": 5,
   "total_bytes_downloaded": 12239211,
   "sources": [
