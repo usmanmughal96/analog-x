@@ -10,6 +10,7 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     build_report,
     build_geometry_issue_ledger,
     crosscheck_inactive_cover_against_published_table1,
+    crosscheck_river_km_against_published_table1,
     build_landcover_classification_semantics_audit,
     build_linear_reference_crosswalk_gate,
     csv_summary,
@@ -387,6 +388,56 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "site IDs do not match"):
             crosscheck_inactive_cover_against_published_table1(missing_site)
 
+    def test_river_km_field_is_compared_with_published_table1_without_silent_correction(self):
+        source_values = [
+            24.1, 41.8, 63.6, 104.6, 117.5, 120.7,
+            133.5, 136.8, 137.6, 148.0, 175.4, 220.4,
+            220.4, 222.0, 225.3, 246.2, 300.9, 329.8,
+            349.2, 358.8, 364.4, 365.2, 381.3, 382.9,
+        ]
+        site_records = [
+            {"site_no": site_no, "km_from_glen_canyon_dam": value}
+            for site_no, value in enumerate(source_values, start=1)
+        ]
+        metadata = {
+            "definition": "Downstream distance from Glen Canyon Dam to each study site along the Colorado River.",
+            "numeric_domains": [
+                {"minimum": "24.1", "maximum": "382.9", "unit": "kilometers", "resolution": "0.1"}
+            ],
+        }
+
+        result = crosscheck_river_km_against_published_table1(site_records, metadata)
+        self.assertEqual(result["site_count_compared"], 24)
+        self.assertEqual(result["site_count_within_tolerance"], 22)
+        self.assertEqual(result["site_count_outside_tolerance"], 2)
+        self.assertEqual(
+            [row["site_no"] for row in result["sites_outside_tolerance"]],
+            [13, 16],
+        )
+        self.assertAlmostEqual(result["comparison_tolerance_km"], 0.55, places=8)
+        self.assertAlmostEqual(result["maximum_absolute_difference_km"], 1.8, places=8)
+        self.assertAlmostEqual(result["mean_absolute_difference_km"], 0.3416666667, places=8)
+        duplicate = result["duplicate_source_chainage_groups"]
+        self.assertEqual(len(duplicate), 1)
+        self.assertEqual(duplicate[0]["source_km_from_glen_canyon_dam"], 220.4)
+        self.assertEqual(duplicate[0]["site_nos"], [12, 13])
+        self.assertEqual(
+            duplicate[0]["published_table1_river_km_by_site"],
+            [
+                {"site_no": 12, "published_table1_river_km_integer": 220},
+                {"site_no": 13, "published_table1_river_km_integer": 221},
+            ],
+        )
+        self.assertIn("not silently corrected", result["interpretation_limit"])
+
+        with self.assertRaisesRegex(ValueError, "site IDs do not match"):
+            crosscheck_river_km_against_published_table1(site_records[:-1], metadata)
+        with self.assertRaisesRegex(ValueError, "Duplicate Site_No 1"):
+            crosscheck_river_km_against_published_table1(site_records + [site_records[0]], metadata)
+        bad_metadata = dict(metadata, definition="Downstream distance from an unspecified point")
+        with self.assertRaisesRegex(ValueError, "origin/units are not confirmed"):
+            crosscheck_river_km_against_published_table1(site_records, bad_metadata)
+
     def test_dune_inactive_cover_summary_is_site_area_share_not_polygon_cover(self):
         rows = [
             {"Site_No": "1", "Dune_Inact_Cover": "20.88"},
@@ -550,6 +601,13 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
                      {"site_no": site_no, "km_from_glen_canyon_dam": 24.1 + site_no}
                      for site_no in range(1, 25)
                  ],
+                 "river_km_published_table1_crosscheck": {
+                     "status": "two_site_values_differ_beyond_integer_table_and_source_resolution",
+                     "site_count_compared": 24,
+                     "site_count_within_tolerance": 22,
+                     "site_count_outside_tolerance": 2,
+                     "sites_outside_tolerance": [{"site_no": 13}, {"site_no": 16}]
+                 },
              }), \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={
                  "feature_count": 331,
@@ -561,7 +619,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
                  },
              }):
             report = build_report(discovery, Path(temp), session=session)
-            self.assertEqual(report["schema_version"], "1.3.0")
+            self.assertEqual(report["schema_version"], "1.4.0")
             self.assertEqual(
                 report["landcover_classification_semantics_audit"]["analogue_or_benchmark_labels_created"],
                 0,
@@ -569,6 +627,10 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
             self.assertEqual(
                 report["landcover_classification_semantics_audit"]["dune_inactive_cover_site_summary"]["published_table1_crosscheck"]["site_count_compared"],
                 24,
+            )
+            self.assertEqual(
+                report["linear_reference_crosswalk"]["published_table1_chainage_comparison"]["site_count_outside_tolerance"],
+                2,
             )
             self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
             self.assertEqual(report["total_files_downloaded"], 5)
