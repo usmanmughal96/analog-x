@@ -182,7 +182,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
             None,
         )
         self.assertIn(
-            "not positional-error estimates",
+            "not a positional-error estimate",
             gate["reference_conversion"]["precision_note"],
         )
         self.assertIn("Lees Ferry", gate["environmental_dataset_field"]["reference_origin"])
