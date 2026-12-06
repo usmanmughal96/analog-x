@@ -101,18 +101,24 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         ]
         env_records.extend(
             {"dunefield_id": str(i), "dunefield": f"Reference{i}", "river_mile_from_lees_ferry": 50.0 + i}
-            for i in range(4, 59)
+            for i in range(4, 57)
         )
+        env_records.extend([
+            {"dunefield_id": "57", "dunefield": "NearTieA", "river_mile_from_lees_ferry": 20.0},
+            {"dunefield_id": "58", "dunefield": "NearTieB", "river_mile_from_lees_ferry": 20.02},
+        ])
         env_table_qa = {"river_chainage_records": env_records}
         km_for_rm_10_0 = (10.0 + 15.85) * 1.609344
+        km_for_rm_20_005 = (20.005 + 15.85) * 1.609344
         site_records = [
             {"site_no": 1, "km_from_glen_canyon_dam": 24.1},
             {"site_no": 2, "km_from_glen_canyon_dam": km_for_rm_10_0},
             {"site_no": 3, "km_from_glen_canyon_dam": km_for_rm_10_0},
+            {"site_no": 4, "km_from_glen_canyon_dam": km_for_rm_20_005},
         ]
         site_records.extend(
             {"site_no": site_no, "km_from_glen_canyon_dam": 140.0 + site_no}
-            for site_no in range(4, 25)
+            for site_no in range(5, 25)
         )
         tabular_qa = {
             "distance_reference_field": km_qa,
@@ -164,6 +170,13 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         )
         self.assertGreater(diagnostic["reused_nearest_environmental_reference_count"], 0)
         self.assertGreater(diagnostic["topographic_sites_assigned_to_reused_reference_count"], 0)
+        self.assertAlmostEqual(diagnostic["topographic_km_source_resolution_miles"], 0.1 / 1.609344)
+        self.assertEqual(
+            diagnostic["site_nos_with_margin_at_or_below_one_km_source_resolution"],
+            [4],
+        )
+        site_four = next(row for row in diagnostic["topographic_sites"] if row["site_no"] == 4)
+        self.assertTrue(site_four["nearest_candidate_margin_at_or_below_one_km_source_resolution"])
         self.assertEqual(
             gate["reference_conversion"]["environmental_tenth_mile_source_resolution"],
             None,
