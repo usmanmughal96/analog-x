@@ -470,6 +470,128 @@ def validate_site_interval_uniqueness(rows: list[dict[str, Any]]) -> int:
     return len(seen)
 
 
+PUBLISHED_RIVER_KM_TABLE1: dict[int, int] = {
+    1: 24, 2: 42, 3: 64, 4: 105, 5: 117, 6: 121,
+    7: 134, 8: 137, 9: 138, 10: 148, 11: 175, 12: 220,
+    13: 221, 14: 222, 15: 225, 16: 248, 17: 301, 18: 330,
+    19: 349, 20: 359, 21: 364, 22: 365, 23: 381, 24: 383,
+}
+
+
+def crosscheck_river_km_against_published_table1(
+    site_chainage_records: list[dict[str, Any]],
+    distance_reference_field: dict[str, Any],
+) -> dict[str, Any]:
+    """Compare source KM with integer River KM in the paper, preserving discrepancies."""
+    definition = str(distance_reference_field.get("definition") or "")
+    domains = distance_reference_field.get("numeric_domains") or []
+    units = {str(domain.get("unit") or "").strip().lower() for domain in domains}
+    if "glen canyon dam" not in definition.lower() or "kilometers" not in units:
+        raise ValueError("KM comparison origin/units are not confirmed by the USGS FGDC metadata")
+    try:
+        source_resolution_km = float(domains[0].get("resolution"))
+    except (IndexError, TypeError, ValueError):
+        raise ValueError("KM source resolution is missing or non-numeric") from None
+    if not math.isfinite(source_resolution_km) or source_resolution_km <= 0:
+        raise ValueError(f"Invalid KM source resolution: {source_resolution_km!r}")
+
+    observed: dict[int, float] = {}
+    for row in site_chainage_records:
+        try:
+            site_no = int(row["site_no"])
+            value = float(row["km_from_glen_canyon_dam"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed source KM record: {row!r}") from None
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"Invalid source KM value for Site_No {site_no}: {value!r}")
+        if site_no in observed:
+            raise ValueError(f"Duplicate Site_No {site_no} in source KM comparison input")
+        observed[site_no] = value
+
+    expected_sites = set(PUBLISHED_RIVER_KM_TABLE1)
+    observed_sites = set(observed)
+    if observed_sites != expected_sites:
+        raise ValueError(
+            "Source KM site IDs do not match peer-reviewed Table 1: "
+            f"missing={sorted(expected_sites - observed_sites)}, unexpected={sorted(observed_sites - expected_sites)}"
+        )
+
+    comparisons = []
+    for site_no in sorted(expected_sites):
+        source_value = observed[site_no]
+        published_value = float(PUBLISHED_RIVER_KM_TABLE1[site_no])
+        difference = source_value - published_value
+        comparisons.append({
+            "site_no": site_no,
+            "source_km_from_glen_canyon_dam": source_value,
+            "published_table1_river_km_integer": int(published_value),
+            "source_minus_published_km": difference,
+            "absolute_difference_km": abs(difference),
+        })
+
+    # Table 1 is integer-km; the USGS FGDC field is reported to 0.1 km.
+    tolerance_km = 0.5 + source_resolution_km / 2.0
+    outside_tolerance = [
+        row for row in comparisons
+        if row["absolute_difference_km"] > tolerance_km
+    ]
+
+    by_source_km: dict[float, list[int]] = {}
+    for row in comparisons:
+        by_source_km.setdefault(row["source_km_from_glen_canyon_dam"], []).append(row["site_no"])
+    duplicate_source_km_groups = []
+    for source_km, site_nos in sorted(by_source_km.items()):
+        if len(site_nos) > 1:
+            duplicate_source_km_groups.append({
+                "source_km_from_glen_canyon_dam": source_km,
+                "site_nos": sorted(site_nos),
+                "published_table1_river_km_by_site": [
+                    {
+                        "site_no": site_no,
+                        "published_table1_river_km_integer": PUBLISHED_RIVER_KM_TABLE1[site_no],
+                    }
+                    for site_no in sorted(site_nos)
+                ],
+            })
+
+    return {
+        "status": (
+            "two_site_values_differ_beyond_integer_table_and_source_resolution"
+            if outside_tolerance
+            else "all_site_values_within_integer_table_and_source_resolution"
+        ),
+        "source_field": "KM",
+        "published_comparison": {
+            "citation": "Caster et al. (2026), Journal of Geophysical Research: Earth Surface, Table 1",
+            "doi": "10.1029/2025JF009087",
+            "url": "https://doi.org/10.1029/2025JF009087",
+            "published_column": "River KM",
+            "published_units": "kilometers downstream from Glen Canyon Dam",
+            "published_precision_decimal_places": 0,
+        },
+        "source_definition": definition,
+        "source_resolution_km": source_resolution_km,
+        "comparison_tolerance_km": tolerance_km,
+        "tolerance_rule": "0.5 km half-width for integer Table 1 values plus half the 0.1 km USGS source resolution",
+        "site_count_compared": len(comparisons),
+        "site_count_within_tolerance": len(comparisons) - len(outside_tolerance),
+        "site_count_outside_tolerance": len(outside_tolerance),
+        "maximum_absolute_difference_km": max(row["absolute_difference_km"] for row in comparisons),
+        "mean_absolute_difference_km": statistics.mean(row["absolute_difference_km"] for row in comparisons),
+        "sites_outside_tolerance": outside_tolerance,
+        "duplicate_source_chainage_groups": duplicate_source_km_groups,
+        "site_comparisons": comparisons,
+        "interpretation_limit": (
+            "Both sources define downstream distance from Glen Canyon Dam, but their rounded site values do not "
+            "fully reproduce one another. The deviations at Sites 13 and 16 are retained as source-to-paper "
+            "consistency flags, not silently corrected or attributed to a specific cause. The source KM field "
+            "also assigns 220.4 km to both Sites 12 and 13 while Table 1 lists 220 and 221 km. This audit does "
+            "not decide which published/source value is more accurate, establish site-position uncertainty, or "
+            "create a new site-identity crosswalk."
+        ),
+    }
+
+
 PUBLISHED_INACTIVE_COVER_TABLE1_PERCENT: dict[int, float] = {
     1: 8.1, 2: 0.0, 3: 15.4, 4: 58.5, 5: 57.6, 6: 12.5,
     7: 77.7, 8: 22.2, 9: 79.5, 10: 43.8, 11: 15.1, 12: 39.4,
@@ -761,6 +883,10 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
         )
         km_reference_metadata = parse_fgdc_domains(tabular_metadata, "KM")
         km_reference = km_reference_metadata.get("attribute") or {}
+        river_km_table1_crosscheck = crosscheck_river_km_against_published_table1(
+            site_chainage_records,
+            km_reference,
+        )
         km_definition = str(km_reference.get("definition") or "")
         km_numeric_domains = km_reference.get("numeric_domains") or []
         km_units = {str(domain.get("unit") or "").strip().lower() for domain in km_numeric_domains}
@@ -775,6 +901,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "site_ids": sites,
             "site_chainage_record_count": len(site_chainage_records),
             "site_chainage_records": site_chainage_records,
+            "river_km_published_table1_crosscheck": river_km_table1_crosscheck,
             "survey_interval_counts": intervals,
             "survey_interval_definitions": interval_metadata["attribute"],
             "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
@@ -1231,6 +1358,9 @@ def build_linear_reference_crosswalk_gate(
             "numeric_domains": km_domains,
             "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River",
         },
+        "published_table1_chainage_comparison": (
+            tabular_qa.get("river_km_published_table1_crosscheck")
+        ),
         "reference_conversion": {
             "source_title": "Colorado River milage system and ancillary attribute data for connecting to hydrodynamic model output in Glen Canyon, AZ",
             "source_doi": COLORADO_RIVER_MILE_SYSTEM_DOI,
@@ -1367,7 +1497,7 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
             tabular_qa,
         )
         return {
-            "schema_version": "1.3.0",
+            "schema_version": "1.4.0",
             "project": "ANALOG-X",
             "status": "downloaded_for_integrity_review_not_scientifically_validated",
             "linear_reference_crosswalk": crosswalk_gate,
