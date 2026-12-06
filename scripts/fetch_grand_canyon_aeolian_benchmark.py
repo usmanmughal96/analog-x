@@ -773,6 +773,13 @@ def build_linear_reference_crosswalk_gate(
 
     env_lower, env_upper = numeric_bounds(tenth_numeric_domains, "TENTH_MILE")
     km_lower, km_upper = numeric_bounds(km_domains, "KM")
+    try:
+        km_resolution_km = float(km_domains[0].get("resolution"))
+    except (TypeError, ValueError):
+        raise ValueError("KM source resolution is missing or non-numeric in FGDC metadata") from None
+    if not math.isfinite(km_resolution_km) or km_resolution_km <= 0:
+        raise ValueError(f"Invalid KM source resolution: {km_resolution_km!r}")
+    km_resolution_miles = km_resolution_km / KM_PER_MILE
 
     environmental_reference_sites = []
     for row in env_chainage:
@@ -826,6 +833,9 @@ def build_linear_reference_crosswalk_gate(
             "second_nearest_environmental_reference_by_chainage_only": second_nearest,
             "second_nearest_absolute_chainage_difference_miles": second_difference,
             "nearest_candidate_margin_miles": second_difference - nearest_difference,
+            "nearest_candidate_margin_at_or_below_one_km_source_resolution": (
+                second_difference - nearest_difference
+            ) <= km_resolution_miles,
         })
 
     # A nearest reference reused by multiple topographic records is not a one-to-one match.
@@ -905,9 +915,10 @@ def build_linear_reference_crosswalk_gate(
             "km_per_mile": KM_PER_MILE,
             "formula": "Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 - 15.85",
             "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam.",
-            "topographic_km_source_resolution": km_domains[0].get("resolution"),
+            "topographic_km_source_resolution_km": km_resolution_km,
+            "topographic_km_source_resolution_miles": km_resolution_miles,
             "environmental_tenth_mile_source_resolution": tenth_numeric_domains[0].get("resolution"),
-            "precision_note": "The topographic FGDC metadata records KM resolution as 0.1 km; no TENTH_MILE attrmres is supplied in the environmental FGDC metadata. Computed differences and nearest-candidate margins are arithmetic comparisons of source-recorded values, not positional-error estimates or confidence intervals.",
+            "precision_note": "The topographic FGDC metadata records KM resolution as 0.1 km (converted to miles for the threshold diagnostic); no TENTH_MILE attrmres is supplied in the environmental FGDC metadata. A nearest-versus-second-nearest margin at or below one converted KM reporting increment is flagged as resolution-scale ambiguity only. This threshold is not a positional-error estimate, accuracy bound, or confidence interval.",
         },
         "normalized_chainage_proximity_diagnostic": {
             "status": "computed_nearest_and_second_nearest_chainage_context_only_not_site_matches",
@@ -915,6 +926,16 @@ def build_linear_reference_crosswalk_gate(
             "topographic_site_count": len(normalized_sites),
             "nearest_chainage_difference_miles": range_summary(differences),
             "nearest_candidate_margin_miles": range_summary(candidate_margins),
+            "topographic_km_source_resolution_miles": km_resolution_miles,
+            "sites_with_margin_at_or_below_one_km_source_resolution_count": sum(
+                row["nearest_candidate_margin_at_or_below_one_km_source_resolution"]
+                for row in normalized_sites
+            ),
+            "site_nos_with_margin_at_or_below_one_km_source_resolution": [
+                row["site_no"]
+                for row in normalized_sites
+                if row["nearest_candidate_margin_at_or_below_one_km_source_resolution"]
+            ],
             "unique_nearest_environmental_reference_count": len(sites_by_nearest_reference),
             "reused_nearest_environmental_reference_count": len(reused_nearest_references),
             "topographic_sites_assigned_to_reused_reference_count": sum(
