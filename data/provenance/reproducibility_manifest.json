@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-06T13:14:50+00:00",
-  "repository_commit_before_manifest_commit": "b4a4991ee9b1ca602cd70db934d280526f9ab3ed",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-06T13:16:08+00:00",
+  "repository_commit_before_manifest_commit": "f04cd8725da56afac48fdbaa0144d5d88d449897",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -1906,8 +1906,8 @@
     },
     {
       "path": "data/validation/grand_canyon_aeolian_benchmark_report.json",
-      "size_bytes": 177947,
-      "sha256": "ba6cf36aee0217064585d96c962e81234b8d34fd0ed15867a79ab1f567ead375",
+      "size_bytes": 198135,
+      "sha256": "d49b66064e8d08a8eaad9ffabe19dc145962d65ffd91d873e895bd272081d15d",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -1961,7 +1961,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "f98a6b50cb26586167acc36afed656aa9071db56be16f588d6324afd84f96873",
+      "sha256": "ecfe8e18ff3fe6404a8edf777786fa8826e76e82a506cc4b84870b34a1b751ed",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2081,13 +2081,13 @@
     {
       "path": "data/validation/sciencebase_priority_data_inventory.json",
       "size_bytes": 113630,
-      "sha256": "7a6a27ef595788474cfaeb8616d0772641a9b840cecee8b96b8709e18b4e89d9",
+      "sha256": "42f262b10e68aa015d328d1f22dd006d0450f40fa75bbfebcbdfe3aeff86793a",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/sciencebase_terrestrial_analog_discovery.json",
       "size_bytes": 1275446,
-      "sha256": "1bccab53e75cc19ef96f8220e6d5984d3e1e64da793dcbcf1569fed98aeceb62",
+      "sha256": "3aa5c46ec943c437862b34d774ce5dc624825ce0aee9f70e0c1d547e5b6b6636",
       "evidence_class_hint": "processed_or_derived"
     },
     {
