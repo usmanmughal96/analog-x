@@ -1138,7 +1138,7 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
             tabular_qa,
         )
         return {
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
             "project": "ANALOG-X",
             "status": "downloaded_for_integrity_review_not_scientifically_validated",
             "linear_reference_crosswalk": crosswalk_gate,
