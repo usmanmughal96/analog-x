@@ -9,12 +9,14 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     SOURCES,
     build_report,
     build_geometry_issue_ledger,
+    build_landcover_classification_semantics_audit,
     build_linear_reference_crosswalk_gate,
     csv_summary,
     environmental_metadata_qa,
     parse_fgdc_domains,
     safe_zip_inventory,
     select_source_item,
+    summarize_inactive_cover_by_site,
     validate_site_interval_uniqueness,
 )
 
@@ -353,6 +355,70 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing Surv_Int"):
             validate_site_interval_uniqueness(missing_interval)
 
+    def test_dune_inactive_cover_summary_is_site_area_share_not_polygon_cover(self):
+        rows = [
+            {"Site_No": "1", "Dune_Inact_Cover": "20.88"},
+            {"Site_No": "1", "Dune_Inact_Cover": "20.88"},
+            {"Site_No": "2", "Dune_Inact_Cover": "0"},
+            {"Site_No": "3", "Dune_Inact_Cover": "40.64"},
+        ]
+        summary = summarize_inactive_cover_by_site(rows)
+        self.assertEqual(summary["source_record_count"], 4)
+        self.assertEqual(summary["unique_site_count"], 3)
+        self.assertEqual(summary["site_count_exactly_20_percent"], 0)
+        self.assertEqual(summary["site_nos_exactly_20_percent"], [])
+        self.assertEqual(summary["closest_sites_to_20_percent"][0]["site_no"], 1)
+        self.assertAlmostEqual(
+            summary["closest_sites_to_20_percent"][0]["absolute_difference_from_20_percentage_points"],
+            0.88,
+            places=8,
+        )
+        self.assertFalse(summary["is_polygon_level_vegetation_or_biocrust_cover"])
+        self.assertIn("not the vegetation/biocrust cover percentage", summary["interpretation_limit"])
+
+        inconsistent = rows + [{"Site_No": "1", "Dune_Inact_Cover": "21.0"}]
+        with self.assertRaisesRegex(ValueError, "changes across survey intervals"):
+            summarize_inactive_cover_by_site(inconsistent)
+
+    def test_landcover_classification_semantics_audit_preserves_boundary_and_multi_criterion_method(self):
+        tabular_qa = {
+            "inactive_sand_cover_definition": {
+                "definition": (
+                    "Percentage of dunefield classified as inactive sand. Inactive sand represents river sourced "
+                    "sand with annual grass and/or biocrust cover greater than 20% and no visible indicators "
+                    "of aeolian transport."
+                )
+            },
+            "inactive_cover_site_summary": {
+                "site_count_exactly_20_percent": 0,
+                "is_polygon_level_vegetation_or_biocrust_cover": False,
+            },
+        }
+        shapefile_qa = {
+            "published_class_definitions": {
+                "domains": {
+                    "ActiveSand": "Sand with less than 20% vegetative or biocrust cover with visible indicators of aeolian transport",
+                    "InactiveSand": "20% or more vegetation or biocrust cover",
+                }
+            }
+        }
+        audit = build_landcover_classification_semantics_audit(tabular_qa, shapefile_qa)
+        self.assertEqual(
+            audit["status"],
+            "source_metadata_threshold_wording_mismatch_multi_criterion_paper_method_preserved_no_reclassification",
+        )
+        comparison = audit["threshold_wording_comparison"]
+        self.assertEqual(comparison["shapefile_threshold_interpretation"], "20% or more (>=20%)")
+        self.assertEqual(comparison["tabular_threshold_interpretation"], "greater than 20% (>20%) plus no visible indicators of aeolian transport")
+        self.assertTrue(comparison["wording_differs_at_exactly_20_percent"])
+        self.assertEqual(comparison["boundary_status"], "unresolved_in_source_metadata; exact-20 polygon-level cover observations are not supplied")
+        method = audit["published_peer_reviewed_method"]
+        self.assertFalse(method["method_is_single_threshold_only"])
+        self.assertIn("surrounding active patches", method["method_summary"])
+        self.assertTrue(audit["source_classes_preserved_without_reclassification"])
+        self.assertEqual(audit["analogue_or_benchmark_labels_created"], 0)
+        self.assertIn("not the percentage of vegetation/biocrust cover", audit["why_the_site_field_cannot_resolve_the_boundary"])
+
     def test_source_identity_requires_exact_doi_detail_and_cc0(self):
         source = SOURCES[0]
         item = {
@@ -431,14 +497,36 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
                      "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
                      "numeric_domains": [{"minimum": "24.1", "maximum": "382.9", "unit": "kilometers", "resolution": "0.1"}],
                  },
+                 "inactive_sand_cover_definition": {
+                     "definition": "Percentage of dunefield classified as inactive sand. Inactive sand cover is greater than 20%."
+                 },
+                 "inactive_cover_site_summary": {
+                     "source_record_count": 88,
+                     "unique_site_count": 24,
+                     "site_count_exactly_20_percent": 0,
+                     "is_polygon_level_vegetation_or_biocrust_cover": False,
+                     "interpretation_limit": "Whole-dunefield inactive-area share, not polygon vegetation cover."
+                 },
                  "site_chainage_records": [
                      {"site_no": site_no, "km_from_glen_canyon_dam": 24.1 + site_no}
                      for site_no in range(1, 25)
                  ],
              }), \
-             patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={"feature_count": 331}):
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={
+                 "feature_count": 331,
+                 "published_class_definitions": {
+                     "domains": {
+                         "ActiveSand": "Sand with less than 20% vegetative or biocrust cover with visible indicators of aeolian transport",
+                         "InactiveSand": "20% or more vegetation or biocrust cover",
+                     }
+                 },
+             }):
             report = build_report(discovery, Path(temp), session=session)
-            self.assertEqual(report["schema_version"], "1.1.0")
+            self.assertEqual(report["schema_version"], "1.2.0")
+            self.assertEqual(
+                report["landcover_classification_semantics_audit"]["analogue_or_benchmark_labels_created"],
+                0,
+            )
             self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
             self.assertEqual(report["total_files_downloaded"], 5)
             self.assertGreater(report["total_bytes_downloaded"], 0)
