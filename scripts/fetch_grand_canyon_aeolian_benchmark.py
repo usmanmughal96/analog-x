@@ -470,6 +470,140 @@ def validate_site_interval_uniqueness(rows: list[dict[str, Any]]) -> int:
     return len(seen)
 
 
+def summarize_inactive_cover_by_site(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize Dune_Inact_Cover without confusing it with polygon vegetation cover."""
+    values_by_site: dict[int, float] = {}
+    for row in rows:
+        try:
+            site_no = int(row["Site_No"])
+            value = float(row["Dune_Inact_Cover"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Missing or invalid Dune_Inact_Cover value in row: {row!r}") from None
+        if not math.isfinite(value) or value < 0 or value > 100:
+            raise ValueError(f"Dune_Inact_Cover outside 0-100 percent for Site_No {site_no}: {value!r}")
+        previous = values_by_site.setdefault(site_no, value)
+        if not math.isclose(previous, value, rel_tol=0, abs_tol=1e-9):
+            raise ValueError(
+                f"Dune_Inact_Cover changes across survey intervals for Site_No {site_no}: {previous} vs {value}"
+            )
+
+    site_values = [
+        {"site_no": site_no, "dunefield_inactive_area_percent": value}
+        for site_no, value in sorted(values_by_site.items())
+    ]
+    numeric_values = [row["dunefield_inactive_area_percent"] for row in site_values]
+    exact_twenty = [
+        row["site_no"] for row in site_values
+        if math.isclose(row["dunefield_inactive_area_percent"], 20.0, rel_tol=0, abs_tol=1e-9)
+    ]
+    nearest = sorted(
+        site_values,
+        key=lambda row: (
+            abs(row["dunefield_inactive_area_percent"] - 20.0),
+            row["site_no"],
+        ),
+    )
+    return {
+        "source_field": "Dune_Inact_Cover",
+        "source_record_count": len(rows),
+        "unique_site_count": len(site_values),
+        "site_value_count": len(numeric_values),
+        "minimum_percent": min(numeric_values) if numeric_values else None,
+        "median_percent": statistics.median(numeric_values) if numeric_values else None,
+        "maximum_percent": max(numeric_values) if numeric_values else None,
+        "site_count_exactly_20_percent": len(exact_twenty),
+        "site_nos_exactly_20_percent": exact_twenty,
+        "closest_sites_to_20_percent": [
+            {
+                **row,
+                "absolute_difference_from_20_percentage_points": abs(
+                    row["dunefield_inactive_area_percent"] - 20.0
+                ),
+            }
+            for row in nearest[:3]
+        ],
+        "site_values": site_values,
+        "is_polygon_level_vegetation_or_biocrust_cover": False,
+        "interpretation_limit": (
+            "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. "
+            "It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve "
+            "whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class."
+        ),
+    }
+
+
+def build_landcover_classification_semantics_audit(
+    tabular_qa: dict[str, Any],
+    shapefile_qa: dict[str, Any],
+) -> dict[str, Any]:
+    """Cross-reference source metadata and the published method without recoding source classes."""
+    class_domains = (
+        shapefile_qa.get("published_class_definitions") or {}
+    ).get("domains") or {}
+    active_definition = str(class_domains.get("ActiveSand") or "")
+    inactive_definition = str(class_domains.get("InactiveSand") or "")
+    inactive_cover = tabular_qa.get("inactive_sand_cover_definition") or {}
+    tabular_definition = str(inactive_cover.get("definition") or "")
+    inactive_area_summary = tabular_qa.get("inactive_cover_site_summary") or {}
+
+    if not active_definition or not inactive_definition or not tabular_definition:
+        raise ValueError("Required ActiveSand/InactiveSand class definitions are missing from source metadata")
+
+    shapefile_says_ge = "20% or more" in inactive_definition.lower()
+    tabular_says_gt = "greater than 20%" in tabular_definition.lower()
+    if not shapefile_says_ge or not tabular_says_gt:
+        raise ValueError(
+            "Expected source threshold wording was not found: shapefile should state '20% or more' "
+            "and Dune_Inact_Cover metadata should state 'greater than 20%'"
+        )
+
+    return {
+        "status": "source_metadata_threshold_wording_mismatch_multi_criterion_paper_method_preserved_no_reclassification",
+        "source_classes_preserved_without_reclassification": True,
+        "analogue_or_benchmark_labels_created": 0,
+        "threshold_wording_comparison": {
+            "shapefile_class_field": "Class",
+            "shapefile_inactive_sand_domain": inactive_definition,
+            "shapefile_threshold_interpretation": "20% or more (>=20%)",
+            "tabular_field": "Dune_Inact_Cover",
+            "tabular_field_definition": tabular_definition,
+            "tabular_threshold_interpretation": "greater than 20% (>20%) plus no visible indicators of aeolian transport",
+            "wording_differs_at_exactly_20_percent": True,
+            "boundary_status": "unresolved_in_source_metadata; exact-20 polygon-level cover observations are not supplied",
+        },
+        "published_peer_reviewed_method": {
+            "title": "Fluvially Sourced Sediment Supply and Climate Modulate Morphodynamics and State Transitions in Bistable Aeolian Dunefields",
+            "doi": "10.1029/2025JF009087",
+            "url": "https://doi.org/10.1029/2025JF009087",
+            "method_summary": (
+                "The paper describes active sand using recent aeolian-transport indicators and vegetation "
+                "cover below 20%. Its inactive mapping includes sand with vegetation/biocrust above 20%, "
+                "surfaces without recent transport indicators, and sand surrounding active patches within "
+                "a defined dunefield. The paper therefore describes a multi-criterion field interpretation, "
+                "not a universal binary threshold based only on vegetation percentage."
+            ),
+            "method_is_single_threshold_only": False,
+        },
+        "dune_inactive_cover_site_summary": inactive_area_summary,
+        "why_the_site_field_cannot_resolve_the_boundary": (
+            "Dune_Inact_Cover measures the share of each whole dunefield mapped as InactiveSand, based on "
+            "the shapefile classes. It is not the percentage of vegetation/biocrust cover within an individual "
+            "polygon. An absence of site-level values exactly equal to 20% is therefore not evidence that no "
+            "polygon has exactly 20% vegetation/biocrust cover."
+        ),
+        "required_before_numeric_class_reinterpretation": [
+            "Obtain source-author clarification of the >=20% versus >20% metadata wording.",
+            "Obtain polygon-level vegetation/biocrust cover observations or an authoritative per-polygon decision rule.",
+            "Preserve the published ActiveSand/InactiveSand feature labels as external source categories until clarification.",
+            "Do not infer a binary label from Dune_Inact_Cover or silently change the exact-20% boundary.",
+        ],
+        "interpretation_limit": (
+            "This is a source-definition consistency audit, not evidence that any polygon is misclassified. "
+            "It does not create a project benchmark label set or validate Earth-Mars transferability."
+        ),
+    }
+
+
 def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
