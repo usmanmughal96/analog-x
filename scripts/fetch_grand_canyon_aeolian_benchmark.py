@@ -1,0 +1,995 @@
+#!/usr/bin/env python3
+"""Download a narrowly allowlisted set of 2026 USGS Grand Canyon aeolian files for review.
+
+The 58-site environmental CSV and the 24-site tabular/polygon archives are fetched
+with source identity, CC0, byte-count and SHA-256 checks. The 449 MB raster archive
+is deliberately excluded. No labels or analogue verdicts are created.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import statistics
+import tempfile
+import zipfile
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+from typing import Any
+from urllib.parse import urlparse
+
+import requests
+import shapefile
+from pyproj import CRS
+from shapely import make_valid
+from shapely.geometry import shape as shapely_shape
+from shapely.validation import explain_validity
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+MAX_FILE_BYTES = 15 * 1024 * 1024
+MAX_TOTAL_BYTES = 15 * 1024 * 1024
+MAX_ZIP_ENTRIES = 2000
+MAX_ZIP_UNCOMPRESSED_BYTES = 250 * 1024 * 1024
+KM_PER_MILE = 1.609344
+GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES = 15.85
+COLORADO_RIVER_MILE_SYSTEM_DOI = "10.5066/P9L1XEZO"
+COLORADO_RIVER_MILE_SYSTEM_URL = "https://www.usgs.gov/data/colorado-river-milage-system-and-ancillary-attribute-data-connecting-hydrodynamic-model-output"
+ALLOWED_HOST_SUFFIXES = (".sciencebase.gov", ".usgs.gov")
+USER_AGENT = "ANALOG-X/1.0 (USGS Grand Canyon aeolian data integrity review)"
+
+SOURCES: list[dict[str, Any]] = [
+    {
+        "source_id": "usgs_grand_canyon_58_sbd_environmental_2026",
+        "item_id": "6a8de9511ba49bbf954e505e",
+        "expected_title": "Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas",
+        "doi": "10.5066/P14VEMDV",
+        "expected_files": [
+            "GC_Dune_Atlas_Environmental_Variables.csv",
+            "Metadata_EnvironmentalAttributesForSBDs.xml",
+        ],
+        "role": "58-row environmental predictor table for source-bordering aeolian dunefields",
+        "official_landing_page": "https://www.usgs.gov/data/environmental-data-source-bordering-aeolian-dunefields-grand-canyon-dune-atlas",
+    },
+    {
+        "source_id": "usgs_grand_canyon_24_dunefield_change_2026",
+        "item_id": "6924db3fd4be022d9b2fdf26",
+        "expected_title": "Imagery, topography, and landscape change derived from data collected between 1984 and 2021 for Colorado River-sourced aeolian dunefields within Grand Canyon National Park, Arizona",
+        "doi": "10.5066/P133VS88",
+        "expected_files": [
+            "Tabular_datasets.zip",
+            "Shapefile_datasets.zip",
+            "FluvialAeolianGeomorph_Metadata.xml",
+        ],
+        "role": "24-site topographic-change tables and 2021 land-cover polygon archive",
+        "official_landing_page": "https://www.usgs.gov/data/imagery-topography-and-landscape-change-derived-data-collected-between-1984-and-2021-colorado",
+        "deliberately_excluded_large_files": ["Raster_datasets.zip"],
+    },
+]
+
+
+def make_session() -> requests.Session:
+    session = requests.Session()
+    retry = Retry(
+        total=4,
+        connect=4,
+        read=4,
+        backoff_factor=0.6,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset(["GET"]),
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("https://", adapter)
+    session.headers.update({"User-Agent": USER_AGENT})
+    return session
+
+
+def allowed_url(url: str) -> bool:
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    return parsed.scheme == "https" and any(
+        host == suffix.lstrip(".") or host.endswith(suffix)
+        for suffix in ALLOWED_HOST_SUFFIXES
+    )
+
+
+def select_source_item(discovery: dict[str, Any], source: dict[str, Any]) -> dict[str, Any]:
+    item = next(
+        (row for row in discovery.get("items", []) if isinstance(row, dict) and row.get("item_id") == source["item_id"]),
+        None,
+    )
+    if item is None:
+        raise ValueError(f"Required ScienceBase item missing: {source['item_id']}")
+    if item.get("title") != source["expected_title"]:
+        raise ValueError(f"ScienceBase title mismatch for {source['source_id']}")
+    if item.get("item_detail_status") != "retrieved":
+        raise ValueError(f"Full ScienceBase item details missing for {source['source_id']}")
+    if source["doi"].lower() not in str(item.get("citation") or "").lower():
+        raise ValueError(f"ScienceBase citation DOI mismatch for {source['source_id']}")
+    rights = str(item.get("rights") or "").lower()
+    if "creative commons zero" not in rights and "cc0" not in rights:
+        raise ValueError(f"CC0 rights evidence missing for {source['source_id']}")
+    files = item.get("files")
+    if not isinstance(files, list):
+        raise ValueError(f"ScienceBase files array missing for {source['source_id']}")
+    return item
+
+
+def select_asset(item: dict[str, Any], filename: str) -> dict[str, Any]:
+    matches = [row for row in item["files"] if isinstance(row, dict) and row.get("name") == filename]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one allowlisted file {filename}; found {len(matches)}")
+    row = matches[0]
+    url = row.get("url")
+    size = row.get("size")
+    if not isinstance(url, str) or not allowed_url(url):
+        raise ValueError(f"Refusing non-USGS or invalid file URL for {filename}")
+    if not isinstance(size, int) or isinstance(size, bool) or size < 1 or size > MAX_FILE_BYTES:
+        raise ValueError(f"File size outside approved safety range for {filename}: {size}")
+    return {
+        "filename": filename,
+        "url": url,
+        "content_type": str(row.get("content_type") or ""),
+        "declared_size_bytes": size,
+        "original_metadata": bool(row.get("original_metadata")),
+    }
+
+
+def download_asset(session: requests.Session, asset: dict[str, Any], max_bytes: int) -> tuple[bytes, dict[str, Any]]:
+    response = session.get(asset["url"], stream=True, timeout=(20, 120))
+    try:
+        response.raise_for_status()
+        final_url = response.url
+        if not allowed_url(final_url):
+            raise ValueError(f"Redirect left approved USGS domains: {final_url}")
+        header_size = response.headers.get("Content-Length")
+        if header_size and int(header_size) > max_bytes:
+            raise ValueError(f"HTTP Content-Length exceeds safety cap for {asset['filename']}")
+        payload = bytearray()
+        for chunk in response.iter_content(chunk_size=65536):
+            if chunk:
+                payload.extend(chunk)
+                if len(payload) > max_bytes:
+                    raise ValueError(f"Downloaded asset exceeds safety cap: {asset['filename']}")
+        raw = bytes(payload)
+        if len(raw) != asset["declared_size_bytes"]:
+            raise ValueError(
+                f"Byte-count mismatch for {asset['filename']}: {len(raw)} != {asset['declared_size_bytes']}"
+            )
+        return raw, {
+            "url": asset["url"],
+            "final_url": final_url,
+            "http_status": response.status_code,
+            "content_type": response.headers.get("Content-Type"),
+            "content_length_header": header_size,
+            "bytes_read": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+        }
+    finally:
+        response.close()
+
+
+def csv_summary(raw: bytes) -> dict[str, Any]:
+    text = raw.decode("utf-8-sig")
+    reader = csv.DictReader(io.StringIO(text))
+    if not reader.fieldnames:
+        raise ValueError("CSV header missing")
+    rows = list(reader)
+    nonempty = [row for row in rows if any(str(v or "").strip() for v in row.values())]
+    headers = [str(h).strip() for h in reader.fieldnames]
+    duplicates = sorted({h for h in headers if headers.count(h) > 1})
+    return {
+        "header": headers,
+        "record_count": len(nonempty),
+        "empty_rows": len(rows) - len(nonempty),
+        "duplicate_headers": duplicates,
+        "first_two_records_preview": nonempty[:2],
+    }
+
+
+def safe_zip_inventory(raw: bytes, filename: str) -> dict[str, Any]:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        if len(infos) > MAX_ZIP_ENTRIES:
+            raise ValueError(f"ZIP contains too many files: {filename}")
+        total_uncompressed = sum(info.file_size for info in infos)
+        if total_uncompressed > MAX_ZIP_UNCOMPRESSED_BYTES:
+            raise ValueError(f"ZIP uncompressed size exceeds cap: {filename}")
+        names = []
+        shapefile_parts: dict[str, set[str]] = {}
+        csv_tables = []
+        for info in infos:
+            name = info.filename
+            path = PurePosixPath(name)
+            mode = (info.external_attr >> 16) & 0o170000
+            if path.is_absolute() or ".." in path.parts or "\\" in name or mode == 0o120000:
+                raise ValueError(f"Unsafe ZIP member path or link: {name}")
+            names.append(name)
+            suffix = path.suffix.lower()
+            if suffix in {".shp", ".shx", ".dbf", ".prj"}:
+                shapefile_parts.setdefault(str(path.with_suffix("")), set()).add(suffix)
+            if suffix == ".csv":
+                raw_csv = archive.read(info)
+                csv_tables.append({"member": name, **csv_summary(raw_csv)})
+        shapefiles = []
+        for stem, parts in sorted(shapefile_parts.items()):
+            shapefiles.append({
+                "stem": stem,
+                "components": sorted(parts),
+                "has_shp_shx_dbf": {".shp", ".shx", ".dbf"}.issubset(parts),
+                "has_prj": ".prj" in parts,
+            })
+        return {
+            "member_count": len(infos),
+            "uncompressed_bytes": total_uncompressed,
+            "members": sorted(names),
+            "shapefile_groups": shapefiles,
+            "csv_tables": csv_tables,
+            "interpretation_limit": "Archive member inventory only; polygon topology, CRS semantics and field-label validity require separate review.",
+        }
+
+
+def parse_fgdc_domains(raw: bytes, attribute_name: str) -> dict[str, Any]:
+    root = ET.fromstring(raw)
+    result = {
+        "title": root.findtext(".//idinfo/citation/citeinfo/title"),
+        "abstract": root.findtext(".//idinfo/descript/abstract"),
+        "attribute": None,
+    }
+    for attr in root.findall(".//attr"):
+        if (attr.findtext("attrlabl") or "").strip() == attribute_name:
+            result["attribute"] = {
+                "definition": (attr.findtext("attrdef") or "").strip(),
+                "domains": [
+                    {
+                        "value": (domain.findtext("edomv") or "").strip(),
+                        "definition": (domain.findtext("edomvd") or "").strip(),
+                    }
+                    for domain in attr.findall(".//edom")
+                ],
+                "numeric_domains": [
+                    {
+                        "minimum": (domain.findtext("rdommin") or "").strip() or None,
+                        "maximum": (domain.findtext("rdommax") or "").strip() or None,
+                        "unit": (domain.findtext(".//attrunit") or "").strip() or None,
+                        "resolution": (domain.findtext("attrmres") or "").strip() or None,
+                    }
+                    for domain in attr.findall(".//rdom")
+                ],
+            }
+            break
+    return result
+
+
+def environmental_table_qa(raw: bytes) -> dict[str, Any]:
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    rows = list(reader)
+    fields = list(reader.fieldnames or [])
+    if len(rows) != 58:
+        raise ValueError(f"Expected 58 Grand Canyon Dune Atlas rows, found {len(rows)}")
+    ids = [str(row.get("DunefieldI") or "").strip() for row in rows]
+    names = [str(row.get("Dunefield") or "").strip() for row in rows]
+    if len(set(ids)) != 58 or len(set(names)) != 58 or any(not x for x in ids + names):
+        raise ValueError("Grand Canyon Dune Atlas IDs/names are missing or duplicated")
+    missing = {
+        field: sum(not str(row.get(field) or "").strip() for row in rows)
+        for field in fields
+    }
+    river_chainage_records = []
+    for row in rows:
+        raw_mile = str(row.get("TENTH_MILE") or "").strip()
+        try:
+            river_mile = float(raw_mile)
+        except ValueError:
+            raise ValueError(f"Invalid TENTH_MILE chainage for Dune Atlas ID {row.get('DunefieldI')}: {raw_mile!r}") from None
+        if not math.isfinite(river_mile):
+            raise ValueError(f"Non-finite TENTH_MILE chainage for Dune Atlas ID {row.get('DunefieldI')}")
+        river_chainage_records.append({
+            "dunefield_id": str(row["DunefieldI"]).strip(),
+            "dunefield": str(row["Dunefield"]).strip(),
+            "river_mile_from_lees_ferry": river_mile,
+        })
+    return {
+        "record_count": len(rows),
+        "column_count": len(fields),
+        "columns": fields,
+        "unique_dunefield_ids": len(set(ids)),
+        "unique_dunefield_names": len(set(names)),
+        "missing_values_per_column": missing,
+        "all_columns_complete": all(value == 0 for value in missing.values()),
+        "river_chainage_record_count": len(river_chainage_records),
+        "river_chainage_records": sorted(river_chainage_records, key=lambda row: row["river_mile_from_lees_ferry"]),
+        "interpretation": "58 site-level environmental records; TENTH_MILE values are source-defined Lees Ferry river-mile chainages, not ANALOG-X benchmark labels.",
+    }
+
+
+def environmental_metadata_qa(raw: bytes) -> dict[str, Any]:
+    root = ET.fromstring(raw)
+    attributes = []
+    missing_unit_fields = []
+    for attr in root.findall(".//attr"):
+        label = (attr.findtext("attrlabl") or "").strip()
+        definition = (attr.findtext("attrdef") or "").strip()
+        source_unit = (attr.findtext(".//attrunit") or "").strip() or None
+        if source_unit:
+            unit_interpretation = source_unit
+            unit_basis = "FGDC attrunit"
+        elif label == "Area_m2" and "square meters" in definition.lower():
+            unit_interpretation = "square metres"
+            unit_basis = "explicitly stated in source definition"
+        elif label == "TENTH_MILE" and "river mile" in definition.lower():
+            unit_interpretation = "river miles in the GCMRC river-mile system"
+            unit_basis = "explicitly stated in source definition"
+        elif label == "RiverFlowDirection" and "degrees" in definition.lower():
+            unit_interpretation = "degrees"
+            unit_basis = "explicitly stated in source definition"
+        elif label in {"RiverFlowDirection_sine", "RiverFlowDirection_cosine"}:
+            unit_interpretation = "unitless trigonometric component"
+            unit_basis = "mathematical definition in source metadata"
+        elif label in {"DunefieldI", "Dunefield", "DASTD", "RFDirectionCat", "RF_DASTD_cat", "GeomorphGroup", "Climate"}:
+            unit_interpretation = "not applicable (identifier, name or categorical field)"
+            unit_basis = "source field definition/domain"
+        else:
+            unit_interpretation = "not specified by source metadata; do not infer"
+            unit_basis = "no FGDC attrunit or explicit unit in definition"
+            missing_unit_fields.append(label)
+        attributes.append({
+            "name": label,
+            "definition": definition,
+            "source_attrunit": source_unit,
+            "unit_interpretation": unit_interpretation,
+            "unit_basis": unit_basis,
+            "domains": [
+                {
+                    "value": (domain.findtext("edomv") or "").strip(),
+                    "definition": (domain.findtext("edomvd") or "").strip(),
+                }
+                for domain in attr.findall(".//edom")
+            ],
+            "numeric_domains": [
+                {
+                    "minimum": (domain.findtext("rdommin") or "").strip() or None,
+                    "maximum": (domain.findtext("rdommax") or "").strip() or None,
+                    "unit": (domain.findtext(".//attrunit") or "").strip() or None,
+                    "resolution": (domain.findtext("attrmres") or "").strip() or None,
+                }
+                for domain in attr.findall(".//rdom")
+            ],
+        })
+    return {
+        "title": root.findtext(".//idinfo/citation/citeinfo/title"),
+        "attribute_count": len(attributes),
+        "attributes": attributes,
+        "fields_with_unspecified_units": missing_unit_fields,
+        "unit_policy": "Units are recorded only when explicit in FGDC metadata or the source field definition; column-name suffixes are not treated as proof.",
+    }
+
+
+def paired_landcover_change_diagnostic(
+    rows: list[dict[str, Any]],
+    interval_code: str,
+) -> dict[str, Any]:
+    """Summarise paired active/inactive change metrics within the same source site."""
+    interval_rows = [row for row in rows if str(row.get("Surv_Int") or "").strip() == interval_code]
+    by_site: dict[int, dict[str, float]] = {}
+    for row in interval_rows:
+        raw_site_id = str(row.get("Site_No") or "").strip()
+        try:
+            if not raw_site_id:
+                raise ValueError
+            site_id = int(raw_site_id)
+        except (TypeError, ValueError):
+            raise ValueError(
+                f"Missing or invalid Site_No {raw_site_id!r} in survey interval {interval_code}"
+            ) from None
+        if site_id in by_site:
+            raise ValueError(f"Duplicate Site_No {site_id} in survey interval {interval_code}")
+        values = by_site.setdefault(site_id, {})
+        for state, field in (
+            ("active", "Dune_Act_Ztot"),
+            ("inactive", "Dune_Inact_Ztot"),
+            ("active_net", "Dune_Act_Znet"),
+            ("inactive_net", "Dune_Inact_Znet"),
+        ):
+            raw_value = str(row.get(field) or "").strip()
+            if raw_value.upper() in {"", "NA", "N/A", "NULL"}:
+                continue
+            try:
+                value = float(raw_value)
+            except ValueError:
+                raise ValueError(
+                    f"Invalid numeric value for {field} at Site_No {site_id} in {interval_code}: {raw_value!r}"
+                ) from None
+            if not math.isfinite(value):
+                raise ValueError(
+                    f"Non-finite value for {field} at Site_No {site_id} in {interval_code}: {raw_value!r}"
+                )
+            values[state] = value
+
+    total_pairs = [
+        (site, values["active"], values["inactive"])
+        for site, values in sorted(by_site.items())
+        if "active" in values and "inactive" in values
+    ]
+    net_pairs = [
+        (site, values["active_net"], values["inactive_net"])
+        for site, values in sorted(by_site.items())
+        if "active_net" in values and "inactive_net" in values
+    ]
+
+    def summarize(pairs: list[tuple[int, float, float]], ratio: bool = False) -> dict[str, Any]:
+        differences = [active - inactive for _, active, inactive in pairs]
+        ratios = [active / inactive for _, active, inactive in pairs if ratio and inactive > 0]
+        active_greater = sum(active > inactive for _, active, inactive in pairs)
+        inactive_greater = sum(active < inactive for _, active, inactive in pairs)
+        equal = len(pairs) - active_greater - inactive_greater
+        return {
+            "paired_site_count": len(pairs),
+            "active_greater_site_count": active_greater,
+            "inactive_greater_site_count": inactive_greater,
+            "equal_site_count": equal,
+            "median_active": statistics.median([active for _, active, _ in pairs]) if pairs else None,
+            "median_inactive": statistics.median([inactive for _, _, inactive in pairs]) if pairs else None,
+            "median_active_minus_inactive": statistics.median(differences) if differences else None,
+            "positive_denominator_ratio_site_count": len(ratios),
+            "median_active_to_inactive_ratio": statistics.median(ratios) if ratios else None,
+            "site_ids": [site for site, _, _ in pairs],
+        }
+
+    return {
+        "interval_code": interval_code,
+        "paired_total_change": summarize(total_pairs, ratio=True),
+        "paired_net_change": summarize(net_pairs, ratio=False),
+        "interpretation_limit": "Within-site descriptive comparison of source-published land-cover classes; Ztot is total vertical surface change (deposition plus erosion), not direct aeolian mass flux, and runoff or other geomorphic agents can contribute. This is not an independent label set or Earth-to-Mars validation.",
+    }
+
+
+def validate_site_interval_uniqueness(rows: list[dict[str, Any]]) -> int:
+    """Reject malformed identifiers and duplicate (site, survey-interval) records."""
+    seen: set[tuple[int, str]] = set()
+    for row in rows:
+        raw_site_id = str(row.get("Site_No") or "").strip()
+        interval = str(row.get("Surv_Int") or "").strip()
+        try:
+            if not raw_site_id:
+                raise ValueError
+            site_id = int(raw_site_id)
+        except (TypeError, ValueError):
+            raise ValueError(f"Missing or invalid Site_No {raw_site_id!r} in source table") from None
+        if not interval:
+            raise ValueError(f"Missing Surv_Int for Site_No {site_id} in source table")
+        key = (site_id, interval)
+        if key in seen:
+            raise ValueError(f"Duplicate (Site_No, Surv_Int) record: {key!r}")
+        seen.add(key)
+    return len(seen)
+
+
+def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        csv_names = [name for name in archive.namelist() if name.lower().endswith(".csv")]
+        xml_names = [name for name in archive.namelist() if name.lower().endswith(".xml")]
+        if len(csv_names) != 1 or len(xml_names) != 1:
+            raise ValueError("Unexpected Grand Canyon tabular archive contents")
+        rows = list(csv.DictReader(io.StringIO(archive.read(csv_names[0]).decode("utf-8-sig"))))
+        if len(rows) != 88:
+            raise ValueError(f"Expected 88 topographic-change rows, found {len(rows)}")
+        site_interval_record_count = validate_site_interval_uniqueness(rows)
+        sites = sorted({int(row["Site_No"]) for row in rows})
+        km_by_site: dict[int, float] = {}
+        for row in rows:
+            site_id = int(row["Site_No"])
+            raw_km = str(row.get("KM") or "").strip()
+            try:
+                km_value = float(raw_km)
+            except ValueError:
+                raise ValueError(f"Invalid KM linear-reference value for Site_No {site_id}: {raw_km!r}") from None
+            if not math.isfinite(km_value) or km_value <= 0:
+                raise ValueError(f"Non-finite or non-positive KM linear-reference value for Site_No {site_id}: {raw_km!r}")
+            previous = km_by_site.setdefault(site_id, km_value)
+            if not math.isclose(previous, km_value, rel_tol=0, abs_tol=1e-9):
+                raise ValueError(f"KM chainage changes across intervals for Site_No {site_id}: {previous} vs {km_value}")
+        site_chainage_records = [
+            {"site_no": site_id, "km_from_glen_canyon_dam": km_by_site[site_id]}
+            for site_id in sorted(km_by_site)
+        ]
+        intervals: dict[str, int] = {}
+        for row in rows:
+            interval = str(row.get("Surv_Int") or "").strip()
+            intervals[interval] = intervals.get(interval, 0) + 1
+        if len(sites) != 24 or intervals != {"T1": 16, "T2": 24, "T3": 24, "T4": 24}:
+            raise ValueError(f"Unexpected site/interval structure: sites={len(sites)}, intervals={intervals}")
+        t3 = [row for row in rows if row["Surv_Int"] == "T3"]
+        paired_t3 = paired_landcover_change_diagnostic(rows, "T3")
+
+        def mean(field: str) -> dict[str, Any]:
+            values = []
+            for row in t3:
+                raw_value = str(row.get(field) or "").strip()
+                if raw_value.upper() in {"", "NA", "N/A", "NULL"}:
+                    continue
+                value = float(raw_value)
+                if math.isfinite(value):
+                    values.append(value)
+            return {"n": len(values), "mean": sum(values) / len(values) if values else None}
+
+        reproduced = {
+            "Dune_Ztot": {"computed": mean("Dune_Ztot"), "published_mean_mm_per_year": 4.8},
+            "Dune_Act_Ztot": {"computed": mean("Dune_Act_Ztot"), "published_mean_mm_per_year": 6.56},
+            "Dune_Inact_Ztot": {"computed": mean("Dune_Inact_Ztot"), "published_mean_mm_per_year": 1.51},
+            "Dune_Act_Znet": {"computed": mean("Dune_Act_Znet"), "published_mean_mm_per_year": -1.98},
+            "Dune_Inact_Znet": {"computed": mean("Dune_Inact_Znet"), "published_mean_mm_per_year": 0.05},
+        }
+        for name, values in reproduced.items():
+            observed = values["computed"]["mean"]
+            if observed is None or abs(observed - values["published_mean_mm_per_year"]) > 0.05:
+                raise ValueError(f"Downloaded topographic table does not reproduce published T3 mean for {name}")
+        tabular_metadata = archive.read(xml_names[0])
+        interval_metadata = parse_fgdc_domains(tabular_metadata, "Surv_Int")
+        interval_domains = (interval_metadata.get("attribute") or {}).get("domains", [])
+        t3_definition = next(
+            (domain.get("definition") for domain in interval_domains if domain.get("value") == "T3"),
+            None,
+        )
+        if not t3_definition or "2013" not in t3_definition or "2021" not in t3_definition:
+            raise ValueError(f"Source metadata does not verify T3 as 2013-2021: {t3_definition!r}")
+        paired_t3["interval_definition"] = t3_definition
+        inactive_cover_metadata = parse_fgdc_domains(tabular_metadata, "Dune_Inact_Cover")
+        km_reference_metadata = parse_fgdc_domains(tabular_metadata, "KM")
+        km_reference = km_reference_metadata.get("attribute") or {}
+        km_definition = str(km_reference.get("definition") or "")
+        km_numeric_domains = km_reference.get("numeric_domains") or []
+        km_units = {str(domain.get("unit") or "").strip().lower() for domain in km_numeric_domains}
+        if "glen canyon dam" not in km_definition.lower() or "kilometers" not in km_units:
+            raise ValueError("KM linear-reference origin/unit not verified from tabular FGDC metadata")
+        return {
+            "csv_member": csv_names[0],
+            "metadata_member": xml_names[0],
+            "record_count": len(rows),
+            "site_interval_record_count": site_interval_record_count,
+            "unique_site_ids": len(sites),
+            "site_ids": sites,
+            "site_chainage_record_count": len(site_chainage_records),
+            "site_chainage_records": site_chainage_records,
+            "survey_interval_counts": intervals,
+            "survey_interval_definitions": interval_metadata["attribute"],
+            "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
+            "distance_reference_field": km_reference,
+            "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
+            "t3_2013_2021_published_summary_reproduction": reproduced,
+            "t3_paired_site_diagnostic": paired_t3,
+            "published_units": "mm yr-1, as defined in the peer-reviewed paper",
+            "publication_doi": "10.1029/2025JF009087",
+            "publication_reproduction_passed": True,
+            "interpretation_limit": "This reproduces published Earth-study summaries; Ztot is total vertical surface change (deposition plus erosion), not a direct aeolian mass-flux measurement. Runoff and other geomorphic agents can contribute to surface change, especially in inactive cover. This is not an Earth-to-Mars transferability test.",
+        }
+
+
+def shapefile_archive_qa(raw: bytes) -> dict[str, Any]:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = [info for info in archive.infolist() if not info.is_dir()]
+        safe_zip_inventory(raw, "Shapefile_datasets.zip")
+        shp_names = [info.filename for info in infos if info.filename.lower().endswith(".shp")]
+        csv_names = [info.filename for info in infos if info.filename.lower().endswith(".csv")]
+        xml_names = [info.filename for info in infos if info.filename.lower().endswith("_metadata.xml")]
+        if len(shp_names) != 1 or len(csv_names) != 1 or not xml_names:
+            raise ValueError("Unexpected 2021 land-cover shapefile archive structure")
+        with tempfile.TemporaryDirectory() as temp:
+            archive.extractall(temp)
+            shp_path = Path(temp) / shp_names[0]
+            reader = shapefile.Reader(str(shp_path))
+            fields = [field[0] for field in reader.fields[1:]]
+            if not {"Class", "Zone", "SiteNo"}.issubset(fields):
+                raise ValueError(f"Unexpected land-cover shapefile fields: {fields}")
+            records = reader.records()
+            shapes = reader.shapes()
+            if len(records) != 331 or len(shapes) != 331:
+                raise ValueError(f"Expected 331 land-cover features, found {len(shapes)}")
+            prj_path = shp_path.with_suffix(".prj")
+            if not prj_path.exists():
+                raise ValueError("Land-cover shapefile is missing its .prj")
+            crs = CRS.from_wkt(prj_path.read_text(encoding="utf-8"))
+            raw_geometries = []
+            fixed_geometries = []
+            invalid_reasons: dict[str, int] = {}
+            class_counts: dict[str, int] = {}
+            zone_counts: dict[str, int] = {}
+            site_ids = set()
+            shapefile_attributes = []
+            area_delta = 0.0
+            for shp, record in zip(shapes, records):
+                props = dict(zip(fields, record))
+                site_ids.add(int(props["SiteNo"]))
+                class_name = str(props["Class"])
+                zone_name = str(props["Zone"])
+                class_counts[class_name] = class_counts.get(class_name, 0) + 1
+                zone_counts[zone_name] = zone_counts.get(zone_name, 0) + 1
+                shapefile_attributes.append((class_name, zone_name, int(props["SiteNo"])))
+                geom = shapely_shape(shp.__geo_interface__)
+                raw_geometries.append(geom)
+                if not geom.is_valid:
+                    reason = explain_validity(geom).split("[")[0]
+                    invalid_reasons[reason] = invalid_reasons.get(reason, 0) + 1
+                fixed = make_valid(geom)
+                fixed_geometries.append(fixed)
+                area_delta += abs(fixed.area - geom.area)
+            sidecar = list(csv.DictReader(io.StringIO(archive.read(csv_names[0]).decode("utf-8-sig"))))
+            sidecar_attributes = [
+                (str(row["Class"]), str(row["Zone"]), int(row["SiteNo"]))
+                for row in sidecar
+            ]
+            from collections import Counter
+            attribute_match = Counter(shapefile_attributes) == Counter(sidecar_attributes)
+            if not attribute_match:
+                raise ValueError("Land-cover CSV sidecar does not match shapefile attributes")
+            groups: dict[tuple[int, str], list[tuple[str, Any]]] = {}
+            groups = {}
+            for index, (class_name, zone_name, site_no) in enumerate(shapefile_attributes):
+                groups.setdefault((site_no, zone_name), []).append((class_name, fixed_geometries[index]))
+            overlap_pairs = 0
+            overlap_area = 0.0
+            max_overlap = 0.0
+            for group in groups.values():
+                for i in range(len(group)):
+                    for j in range(i + 1, len(group)):
+                        if group[i][0] == group[j][0]:
+                            continue
+                        area = group[i][1].intersection(group[j][1]).area
+                        if area > 0.1:
+                            overlap_pairs += 1
+                            overlap_area += area
+                            max_overlap = max(max_overlap, area)
+            xml_root = ET.fromstring(archive.read(xml_names[0]))
+            class_definitions = {}
+            zone_definitions = {}
+            for attr in xml_root.findall(".//attr"):
+                label = (attr.findtext("attrlabl") or "").strip()
+                if label in {"Class", "Zone"}:
+                    target = class_definitions if label == "Class" else zone_definitions
+                    target["definition"] = (attr.findtext("attrdef") or "").strip()
+                    target["domains"] = {
+                        (domain.findtext("edomv") or "").strip(): (domain.findtext("edomvd") or "").strip()
+                        for domain in attr.findall(".//edom")
+                    }
+            authority = crs.to_authority()
+            return {
+                "shapefile_member": shp_names[0],
+                "feature_count": len(shapes),
+                "geometry_type": sorted({geom.geom_type for geom in raw_geometries}),
+                "field_names": fields,
+                "crs_name": crs.name,
+                "crs_authority": authority,
+                "axis_units": [axis.unit_name for axis in crs.axis_info],
+                "site_count": len(site_ids),
+                "site_ids": sorted(site_ids),
+                "class_counts": class_counts,
+                "zone_counts": zone_counts,
+                "csv_sidecar_member": csv_names[0],
+                "csv_sidecar_record_count": len(sidecar),
+                "csv_sidecar_matches_shapefile_attributes": attribute_match,
+                "valid_geometry_count": sum(geom.is_valid for geom in raw_geometries),
+                "invalid_geometry_count": sum(not geom.is_valid for geom in raw_geometries),
+                "invalid_geometry_reasons": invalid_reasons,
+                "make_valid_area_delta_total_m2_diagnostic_only": area_delta,
+                "same_site_zone_cross_class_overlap_pairs_over_0_1_m2_after_in_memory_make_valid": overlap_pairs,
+                "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": overlap_area,
+                "same_site_zone_max_cross_class_overlap_m2_pairwise_diagnostic": max_overlap,
+                "published_class_definitions": class_definitions,
+                "published_zone_definitions": zone_definitions,
+                "raw_geometries_modified_or_rewritten": False,
+                "interpretation_limit": "78 raw features are flagged for ring self-intersections by Shapely. make_valid is used only in memory for diagnostic area/overlap checks; original geometries remain unchanged. Source-author review is required before polygon-area or candidate-intersection use.",
+            }
+
+
+def inspect_asset(raw: bytes, filename: str) -> dict[str, Any]:
+    lower = filename.lower()
+    if lower.endswith(".csv"):
+        result = {"kind": "csv", **csv_summary(raw)}
+        if filename == "GC_Dune_Atlas_Environmental_Variables.csv":
+            result["environmental_table_qa"] = environmental_table_qa(raw)
+        return result
+    if lower.endswith(".zip"):
+        result = {"kind": "zip", **safe_zip_inventory(raw, filename)}
+        if filename == "Tabular_datasets.zip":
+            result["tabular_qa"] = tabular_archive_qa(raw)
+        elif filename == "Shapefile_datasets.zip":
+            result["shapefile_qa"] = shapefile_archive_qa(raw)
+        return result
+    if lower.endswith(".xml"):
+        ET.fromstring(raw)
+        result = {"kind": "xml", "well_formed": True, "bytes": len(raw)}
+        if filename == "Metadata_EnvironmentalAttributesForSBDs.xml":
+            result["environmental_metadata_qa"] = environmental_metadata_qa(raw)
+        return result
+    raise ValueError(f"Unexpected allowlisted asset type: {filename}")
+
+
+def build_linear_reference_crosswalk_gate(
+    environmental_metadata: dict[str, Any],
+    environmental_table_qa_report: dict[str, Any],
+    tabular_qa: dict[str, Any],
+) -> dict[str, Any]:
+    """Normalize two source-defined chainages while keeping site identity unverified."""
+    env_attributes = environmental_metadata.get("attributes") or []
+    tenth_mile = next(
+        (row for row in env_attributes if row.get("name") == "TENTH_MILE"),
+        None,
+    )
+    km_reference = tabular_qa.get("distance_reference_field") or {}
+    if tenth_mile is None or not km_reference:
+        raise ValueError("Required river-distance metadata is missing for crosswalk assessment")
+
+    tenth_definition = str(tenth_mile.get("definition") or "")
+    tenth_numeric_domains = tenth_mile.get("numeric_domains") or []
+    tenth_units = sorted({
+        str(row.get("unit") or "").strip()
+        for row in tenth_numeric_domains
+        if row.get("unit")
+    })
+    km_definition = str(km_reference.get("definition") or "")
+    km_domains = km_reference.get("numeric_domains") or []
+    km_units = sorted({
+        str(row.get("unit") or "").strip()
+        for row in km_domains
+        if row.get("unit")
+    })
+    if "river mile zero" not in tenth_definition.lower() or "lees ferry" not in tenth_definition.lower():
+        raise ValueError("TENTH_MILE origin is not verified as the Lees Ferry gage in source metadata")
+    if "river miles" not in {unit.lower() for unit in tenth_units}:
+        raise ValueError("TENTH_MILE units are not verified as river miles in FGDC numeric metadata")
+    if "glen canyon dam" not in km_definition.lower() or "kilometers" not in {unit.lower() for unit in km_units}:
+        raise ValueError("KM origin/unit is not verified as Glen Canyon Dam / kilometers")
+
+    env_chainage = environmental_table_qa_report.get("river_chainage_records") or []
+    site_chainage = tabular_qa.get("site_chainage_records") or []
+    if len(env_chainage) != 58 or len(site_chainage) != 24:
+        raise ValueError(
+            "Expected 58 environmental and 24 topographic chainage records before normalized proximity analysis"
+        )
+
+    env_ids = [str(row.get("dunefield_id") or "") for row in env_chainage]
+    if len(set(env_ids)) != len(env_ids) or any(not value for value in env_ids):
+        raise ValueError("Environmental river-chainage IDs are missing or duplicated")
+    site_ids = [str(row.get("site_no") or "") for row in site_chainage]
+    if len(set(site_ids)) != len(site_ids) or any(not value for value in site_ids):
+        raise ValueError("Topographic Site_No chainage records are missing or duplicated")
+
+    def numeric_bounds(domains: list[dict[str, Any]], field_name: str) -> tuple[float, float]:
+        if not domains:
+            raise ValueError(f"Missing FGDC numeric domain for {field_name}")
+        try:
+            lower = float(domains[0]["minimum"])
+            upper = float(domains[0]["maximum"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed FGDC numeric domain for {field_name}") from None
+        if not math.isfinite(lower) or not math.isfinite(upper) or lower > upper:
+            raise ValueError(f"Invalid FGDC numeric range for {field_name}: {lower!r}..{upper!r}")
+        return lower, upper
+
+    env_lower, env_upper = numeric_bounds(tenth_numeric_domains, "TENTH_MILE")
+    km_lower, km_upper = numeric_bounds(km_domains, "KM")
+    for row in env_chainage:
+        try:
+            value = float(row["river_mile_from_lees_ferry"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed TENTH_MILE chainage row: {row!r}") from None
+        if not math.isfinite(value) or value < env_lower or value > env_upper:
+            raise ValueError(f"TENTH_MILE value outside FGDC domain: {value!r}")
+
+    normalized_sites = []
+    for row in site_chainage:
+        try:
+            site_no = int(row["site_no"])
+            km_from_dam = float(row["km_from_glen_canyon_dam"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError(f"Malformed topographic site-chainage record: {row!r}") from None
+        if not math.isfinite(km_from_dam) or km_from_dam < km_lower or km_from_dam > km_upper:
+            raise ValueError(f"KM chainage outside FGDC domain for Site_No {site_no}: {km_from_dam!r}")
+        # USGS standard river-mile coordinates place Glen Canyon Dam at RM -15.85
+        # when Lees Ferry is RM 0. KM is distance downstream from the dam.
+        normalized_rm = km_from_dam / KM_PER_MILE - GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES
+        nearest = min(
+            env_chainage,
+            key=lambda candidate: abs(
+                normalized_rm - float(candidate["river_mile_from_lees_ferry"])
+            ),
+        )
+        nearest_rm = float(nearest["river_mile_from_lees_ferry"])
+        normalized_sites.append({
+            "site_no": site_no,
+            "km_from_glen_canyon_dam": km_from_dam,
+            "normalized_river_mile_from_lees_ferry": normalized_rm,
+            "nearest_environmental_reference_by_chainage_only": {
+                "dunefield_id": str(nearest["dunefield_id"]),
+                "dunefield": str(nearest["dunefield"]),
+                "river_mile_from_lees_ferry": nearest_rm,
+            },
+            "absolute_chainage_difference_miles": abs(normalized_rm - nearest_rm),
+        })
+
+    differences = [row["absolute_chainage_difference_miles"] for row in normalized_sites]
+    normalized_sites.sort(key=lambda row: row["site_no"])
+    return {
+        "status": "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
+        "direct_raw_numeric_join_permitted": False,
+        "normalized_chainage_comparison_permitted": True,
+        "site_identity_crosswalk_created": False,
+        "confirmed_site_matches_created": 0,
+        "environmental_dataset_field": {
+            "name": "TENTH_MILE",
+            "definition": tenth_definition,
+            "units": tenth_units,
+            "numeric_domains": tenth_numeric_domains,
+            "reference_origin": "GCMRC river-mile zero at the USGS Colorado River at Lees Ferry, Arizona gage 09380000",
+        },
+        "topographic_dataset_field": {
+            "name": "KM",
+            "definition": km_definition,
+            "units": km_units,
+            "numeric_domains": km_domains,
+            "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River",
+        },
+        "reference_conversion": {
+            "source_title": "Colorado River milage system and ancillary attribute data for connecting to hydrodynamic model output in Glen Canyon, AZ",
+            "source_doi": COLORADO_RIVER_MILE_SYSTEM_DOI,
+            "source_url": COLORADO_RIVER_MILE_SYSTEM_URL,
+            "lees_ferry_river_mile": 0.0,
+            "glen_canyon_dam_river_mile": -GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES,
+            "glen_canyon_dam_to_lees_ferry_along_channel_miles": GLEN_CANYON_DAM_LEES_FERRY_RM_OFFSET_MILES,
+            "km_per_mile": KM_PER_MILE,
+            "formula": "Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 - 15.85",
+            "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam.",
+        },
+        "normalized_chainage_proximity_diagnostic": {
+            "status": "computed_nearest_chainage_context_only_not_site_matches",
+            "environmental_reference_site_count": len(env_chainage),
+            "topographic_site_count": len(normalized_sites),
+            "nearest_chainage_difference_min_miles": min(differences) if differences else None,
+            "nearest_chainage_difference_median_miles": statistics.median(differences) if differences else None,
+            "nearest_chainage_difference_max_miles": max(differences) if differences else None,
+            "topographic_sites": normalized_sites,
+            "interpretation_limit": "One-dimensional chainage proximity is a candidate-screening diagnostic only. It does not establish that two records describe the same physical dunefield, prove polygon overlap, or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation.",
+        },
+        "required_before_site_crosswalk": [
+            "Confirm source-centerline conventions and measurement support are compatible for both releases.",
+            "Obtain or validate georeferenced field-study footprints for the 58-site and 24-site products.",
+            "Use polygon/coordinate overlap and source-author review to confirm candidate site correspondences.",
+            "Preserve the original source identifiers and all unmatched/ambiguous records.",
+        ],
+        "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but this is not a validated site-identity crosswalk.",
+    }
+
+
+def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.Session | None = None) -> dict[str, Any]:
+    if discovery.get("search_policy", {}).get("bounded_search") is not True:
+        raise ValueError("ScienceBase discovery input is not marked bounded")
+    own_session = session is None
+    session = session or make_session()
+    total_bytes = 0
+    source_reports = []
+    try:
+        for source in SOURCES:
+            item = select_source_item(discovery, source)
+            source_dir = output_dir / source["source_id"]
+            source_dir.mkdir(parents=True, exist_ok=True)
+            files = []
+            for filename in source["expected_files"]:
+                asset = select_asset(item, filename)
+                remaining = MAX_TOTAL_BYTES - total_bytes
+                if remaining <= 0:
+                    raise ValueError("Total source-data safety cap exhausted")
+                raw, download = download_asset(session, asset, min(MAX_FILE_BYTES, remaining))
+                total_bytes += len(raw)
+                (source_dir / filename).write_bytes(raw)
+                files.append({
+                    **asset,
+                    "download": download,
+                    "local_path": (Path(source["source_id"]) / filename).as_posix(),
+                    "inspection": inspect_asset(raw, filename),
+                })
+            excluded = []
+            for filename in source.get("deliberately_excluded_large_files", []):
+                matches = [row for row in item["files"] if isinstance(row, dict) and row.get("name") == filename]
+                if matches:
+                    excluded.append({"filename": filename, "declared_size_bytes": matches[0].get("size"), "reason": "Large raster archive excluded from this bounded first intake."})
+            source_reports.append({
+                "source_id": source["source_id"],
+                "item_id": source["item_id"],
+                "title": source["expected_title"],
+                "doi": source["doi"],
+                "official_landing_page": source["official_landing_page"],
+                "source_citation": item.get("citation"),
+                "source_rights": item.get("rights"),
+                "source_spatial_metadata": item.get("spatial"),
+                "source_contacts": item.get("contacts", []),
+                "data_role": source["role"],
+                "files_downloaded": len(files),
+                "files": files,
+                "excluded_files": excluded,
+            })
+        environmental_source_report = next(
+            row for row in source_reports
+            if row["source_id"] == "usgs_grand_canyon_58_sbd_environmental_2026"
+        )
+        topographic_source_report = next(
+            row for row in source_reports
+            if row["source_id"] == "usgs_grand_canyon_24_dunefield_change_2026"
+        )
+        environmental_metadata = next(
+            file["inspection"]["environmental_metadata_qa"]
+            for file in environmental_source_report["files"]
+            if file["filename"] == "Metadata_EnvironmentalAttributesForSBDs.xml"
+        )
+        tabular_qa = next(
+            file["inspection"]["tabular_qa"]
+            for file in topographic_source_report["files"]
+            if file["filename"] == "Tabular_datasets.zip"
+        )
+        environmental_table_qa_report = next(
+            file["inspection"]["environmental_table_qa"]
+            for file in environmental_source_report["files"]
+            if file["filename"] == "GC_Dune_Atlas_Environmental_Variables.csv"
+        )
+        crosswalk_gate = build_linear_reference_crosswalk_gate(
+            environmental_metadata,
+            environmental_table_qa_report,
+            tabular_qa,
+        )
+        return {
+            "schema_version": "1.0.0",
+            "project": "ANALOG-X",
+            "status": "downloaded_for_integrity_review_not_scientifically_validated",
+            "linear_reference_crosswalk": crosswalk_gate,
+            "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "total_files_downloaded": sum(row["files_downloaded"] for row in source_reports),
+            "total_bytes_downloaded": total_bytes,
+            "sources": source_reports,
+            "governance": {
+                "external_usgs_research_data": True,
+                "benchmark_labels_created": 0,
+                "independent_review_labels_created": 0,
+                "analogx_physical_field_observations_created": 0,
+                "field_study_footprints_verified": 0,
+                "candidate_window_intersections_created": 0,
+                "earth_mars_transferability_claims_created": 0,
+                "rover_suitability_claims_created": 0,
+            },
+            "interpretation_limits": [
+                "The 58-row table is a published site-level environmental dataset, not a project-created sample or independent Mars analogue label set.",
+                "The 2021 land-cover shapefile CRS is verified from its .prj as EPSG:6404 (NAD83(2011) / Arizona Central, metres); 78 of 331 raw features are flagged for ring self-intersections. No geometry repair is persisted, and source-author review is required before polygon-area or candidate-intersection use.",
+                "The 58-table DunefieldI identifiers and 24-site table Site_No identifiers are not assumed to share a namespace; no crosswalk is created.",
+                "The 449 MB raster archive is intentionally excluded from this first intake.",
+                "Source-published ActiveSand/InactiveSand classes are preserved as external reference categories, not converted into ANALOG-X benchmark labels.",
+            ],
+        }
+    finally:
+        if own_session:
+            session.close()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--discovery-json", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    discovery = json.loads(args.discovery_json.read_text(encoding="utf-8"))
+    report = build_report(discovery, args.output_dir)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "status": report["status"],
+        "files_downloaded": report["total_files_downloaded"],
+        "bytes_downloaded": report["total_bytes_downloaded"],
+        "sources": [{"source_id": s["source_id"], "files": s["files_downloaded"]} for s in report["sources"]],
+        "benchmark_labels_created": report["governance"]["benchmark_labels_created"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
