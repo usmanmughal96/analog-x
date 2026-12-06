@@ -1,0 +1,1875 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "downloaded_for_integrity_review_not_scientifically_validated",
+  "linear_reference_crosswalk": {
+    "status": "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
+    "direct_raw_numeric_join_permitted": false,
+    "normalized_chainage_comparison_permitted": true,
+    "site_identity_crosswalk_created": false,
+    "confirmed_site_matches_created": 0,
+    "environmental_dataset_field": {
+      "name": "TENTH_MILE",
+      "definition": "This attribute in the data table represents a numeric value for the river mile based on the Grand Canyon Monitoring & Research Center river mile system. River mile zero is at USGS Colorado River at Lees Ferry, Arizona river gage 09380000 (Latitude 36°51'51.60\", Longitude 111°35'16.34\", NAD83).",
+      "units": [
+        "river miles"
+      ],
+      "numeric_domains": [
+        {
+          "minimum": "0.7",
+          "maximum": "223.5",
+          "unit": "river miles",
+          "resolution": null
+        }
+      ],
+      "reference_origin": "GCMRC river-mile zero at the USGS Colorado River at Lees Ferry, Arizona gage 09380000"
+    },
+    "topographic_dataset_field": {
+      "name": "KM",
+      "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
+      "units": [
+        "kilometers"
+      ],
+      "numeric_domains": [
+        {
+          "minimum": "24.1",
+          "maximum": "382.9",
+          "unit": "kilometers",
+          "resolution": "0.1"
+        }
+      ],
+      "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River"
+    },
+    "reference_conversion": {
+      "source_title": "Colorado River milage system and ancillary attribute data for connecting to hydrodynamic model output in Glen Canyon, AZ",
+      "source_doi": "10.5066/P9L1XEZO",
+      "source_url": "https://www.usgs.gov/data/colorado-river-milage-system-and-ancillary-attribute-data-connecting-hydrodynamic-model-output",
+      "lees_ferry_river_mile": 0.0,
+      "glen_canyon_dam_river_mile": -15.85,
+      "glen_canyon_dam_to_lees_ferry_along_channel_miles": 15.85,
+      "km_per_mile": 1.609344,
+      "formula": "Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 - 15.85",
+      "evidence": "USGS 2024 release documents the standard Colorado River mileage system from Lees Ferry RM 0 to Glen Canyon Dam RM -15.85. The topographic source defines KM as downstream distance from Glen Canyon Dam."
+    },
+    "normalized_chainage_proximity_diagnostic": {
+      "status": "computed_nearest_chainage_context_only_not_site_matches",
+      "environmental_reference_site_count": 58,
+      "topographic_site_count": 24,
+      "nearest_chainage_difference_min_miles": 0.026970492324835504,
+      "nearest_chainage_difference_median_miles": 1.0133798616082146,
+      "nearest_chainage_difference_max_miles": 6.23282032927699,
+      "topographic_sites": [
+        {
+          "site_no": 1,
+          "km_from_glen_canyon_dam": 24.1,
+          "normalized_river_mile_from_lees_ferry": -0.8749542670802519,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "1",
+            "dunefield": "LeesFerry",
+            "river_mile_from_lees_ferry": 0.7
+          },
+          "absolute_chainage_difference_miles": 1.5749542670802519
+        },
+        {
+          "site_no": 2,
+          "km_from_glen_canyon_dam": 41.8,
+          "normalized_river_mile_from_lees_ferry": 10.123315835520556,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "4",
+            "dunefield": "SoapCreek",
+            "river_mile_from_lees_ferry": 11.5
+          },
+          "absolute_chainage_difference_miles": 1.3766841644794443
+        },
+        {
+          "site_no": 3,
+          "km_from_glen_canyon_dam": 63.6,
+          "normalized_river_mile_from_lees_ferry": 23.66920782629444,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "5",
+            "dunefield": "Mile22_5",
+            "river_mile_from_lees_ferry": 22.7
+          },
+          "absolute_chainage_difference_miles": 0.9692078262944399
+        },
+        {
+          "site_no": 4,
+          "km_from_glen_canyon_dam": 104.6,
+          "normalized_river_mile_from_lees_ferry": 49.14542670802512,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "16",
+            "dunefield": "LittleNankoweap",
+            "river_mile_from_lees_ferry": 52.2
+          },
+          "absolute_chainage_difference_miles": 3.054573291974883
+        },
+        {
+          "site_no": 5,
+          "km_from_glen_canyon_dam": 117.5,
+          "normalized_river_mile_from_lees_ferry": 57.161115087886735,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "24",
+            "dunefield": "Malgosa",
+            "river_mile_from_lees_ferry": 57.9
+          },
+          "absolute_chainage_difference_miles": 0.7388849121132637
+        },
+        {
+          "site_no": 6,
+          "km_from_glen_canyon_dam": 120.7,
+          "normalized_river_mile_from_lees_ferry": 59.149502903046205,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "26",
+            "dunefield": "Awatubi",
+            "river_mile_from_lees_ferry": 58.6
+          },
+          "absolute_chainage_difference_miles": 0.5495029030462035
+        },
+        {
+          "site_no": 7,
+          "km_from_glen_canyon_dam": 133.5,
+          "normalized_river_mile_from_lees_ferry": 67.10305416368408,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "36",
+            "dunefield": "EspejoAbove",
+            "river_mile_from_lees_ferry": 66.7
+          },
+          "absolute_chainage_difference_miles": 0.4030541636840752
+        },
+        {
+          "site_no": 8,
+          "km_from_glen_canyon_dam": 136.8,
+          "normalized_river_mile_from_lees_ferry": 69.1535790980673,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "40",
+            "dunefield": "TannerLower",
+            "river_mile_from_lees_ferry": 69.6
+          },
+          "absolute_chainage_difference_miles": 0.44642090193269723
+        },
+        {
+          "site_no": 9,
+          "km_from_glen_canyon_dam": 137.6,
+          "normalized_river_mile_from_lees_ferry": 69.65067605185715,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "40",
+            "dunefield": "TannerLower",
+            "river_mile_from_lees_ferry": 69.6
+          },
+          "absolute_chainage_difference_miles": 0.050676051857152515
+        },
+        {
+          "site_no": 10,
+          "km_from_glen_canyon_dam": 148.0,
+          "normalized_river_mile_from_lees_ferry": 76.11293645112542,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "50",
+            "dunefield": "Hance",
+            "river_mile_from_lees_ferry": 77.3
+          },
+          "absolute_chainage_difference_miles": 1.1870635488745762
+        },
+        {
+          "site_no": 11,
+          "km_from_glen_canyon_dam": 175.4,
+          "normalized_river_mile_from_lees_ferry": 93.13850711842838,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "52",
+            "dunefield": "Granite",
+            "river_mile_from_lees_ferry": 94.1
+          },
+          "absolute_chainage_difference_miles": 0.9614928815716155
+        },
+        {
+          "site_no": 12,
+          "km_from_glen_canyon_dam": 220.4,
+          "normalized_river_mile_from_lees_ferry": 121.1002107691084,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "60",
+            "dunefield": "M_123",
+            "river_mile_from_lees_ferry": 123.1
+          },
+          "absolute_chainage_difference_miles": 1.9997892308915937
+        },
+        {
+          "site_no": 13,
+          "km_from_glen_canyon_dam": 220.4,
+          "normalized_river_mile_from_lees_ferry": 121.1002107691084,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "60",
+            "dunefield": "M_123",
+            "river_mile_from_lees_ferry": 123.1
+          },
+          "absolute_chainage_difference_miles": 1.9997892308915937
+        },
+        {
+          "site_no": 14,
+          "km_from_glen_canyon_dam": 222.0,
+          "normalized_river_mile_from_lees_ferry": 122.09440467668813,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "60",
+            "dunefield": "M_123",
+            "river_mile_from_lees_ferry": 123.1
+          },
+          "absolute_chainage_difference_miles": 1.0055953233118657
+        },
+        {
+          "site_no": 15,
+          "km_from_glen_canyon_dam": 225.3,
+          "normalized_river_mile_from_lees_ferry": 124.14492961107135,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "62",
+            "dunefield": "Enfilade",
+            "river_mile_from_lees_ferry": 124.1
+          },
+          "absolute_chainage_difference_miles": 0.04492961107135329
+        },
+        {
+          "site_no": 16,
+          "km_from_glen_canyon_dam": 246.2,
+          "normalized_river_mile_from_lees_ferry": 137.1315875288316,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "70",
+            "dunefield": "OwlEyesBelowRight",
+            "river_mile_from_lees_ferry": 135.6
+          },
+          "absolute_chainage_difference_miles": 1.5315875288316079
+        },
+        {
+          "site_no": 17,
+          "km_from_glen_canyon_dam": 300.9,
+          "normalized_river_mile_from_lees_ferry": 171.12059174421378,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "77",
+            "dunefield": "Mohawk",
+            "river_mile_from_lees_ferry": 172.0
+          },
+          "absolute_chainage_difference_miles": 0.8794082557862168
+        },
+        {
+          "site_no": 18,
+          "km_from_glen_canyon_dam": 329.8,
+          "normalized_river_mile_from_lees_ferry": 189.07821919987273,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "92",
+            "dunefield": "GraniteIslandAbove",
+            "river_mile_from_lees_ferry": 190.1
+          },
+          "absolute_chainage_difference_miles": 1.0217808001272601
+        },
+        {
+          "site_no": 19,
+          "km_from_glen_canyon_dam": 349.2,
+          "normalized_river_mile_from_lees_ferry": 201.132820329277,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "96",
+            "dunefield": "Mile195",
+            "river_mile_from_lees_ferry": 194.9
+          },
+          "absolute_chainage_difference_miles": 6.23282032927699
+        },
+        {
+          "site_no": 20,
+          "km_from_glen_canyon_dam": 358.8,
+          "normalized_river_mile_from_lees_ferry": 207.09798377475542,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "101",
+            "dunefield": "Mile208",
+            "river_mile_from_lees_ferry": 208.3
+          },
+          "absolute_chainage_difference_miles": 1.2020162252445914
+        },
+        {
+          "site_no": 21,
+          "km_from_glen_canyon_dam": 364.4,
+          "normalized_river_mile_from_lees_ferry": 210.57766245128448,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "107",
+            "dunefield": "Mile211_5",
+            "river_mile_from_lees_ferry": 211.6
+          },
+          "absolute_chainage_difference_miles": 1.0223375487155124
+        },
+        {
+          "site_no": 22,
+          "km_from_glen_canyon_dam": 365.2,
+          "normalized_river_mile_from_lees_ferry": 211.07475940507436,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "107",
+            "dunefield": "Mile211_5",
+            "river_mile_from_lees_ferry": 211.6
+          },
+          "absolute_chainage_difference_miles": 0.5252405949256342
+        },
+        {
+          "site_no": 23,
+          "km_from_glen_canyon_dam": 381.3,
+          "normalized_river_mile_from_lees_ferry": 221.07883560009543,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "113",
+            "dunefield": "Mile222Opp",
+            "river_mile_from_lees_ferry": 222.1
+          },
+          "absolute_chainage_difference_miles": 1.0211643999045634
+        },
+        {
+          "site_no": 24,
+          "km_from_glen_canyon_dam": 382.9,
+          "normalized_river_mile_from_lees_ferry": 222.07302950767516,
+          "nearest_environmental_reference_by_chainage_only": {
+            "dunefield_id": "113",
+            "dunefield": "Mile222Opp",
+            "river_mile_from_lees_ferry": 222.1
+          },
+          "absolute_chainage_difference_miles": 0.026970492324835504
+        }
+      ],
+      "interpretation_limit": "One-dimensional chainage proximity is a candidate-screening diagnostic only. It does not establish that two records describe the same physical dunefield, prove polygon overlap, or validate field-study footprints. Do not join DunefieldI to Site_No without independent spatial/footprint confirmation."
+    },
+    "required_before_site_crosswalk": [
+      "Confirm source-centerline conventions and measurement support are compatible for both releases.",
+      "Obtain or validate georeferenced field-study footprints for the 58-site and 24-site products.",
+      "Use polygon/coordinate overlap and source-author review to confirm candidate site correspondences.",
+      "Preserve the original source identifiers and all unmatched/ambiguous records."
+    ],
+    "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but this is not a validated site-identity crosswalk."
+  },
+  "generated_at_utc": "2026-12-06T12:20:21+00:00",
+  "total_files_downloaded": 5,
+  "total_bytes_downloaded": 12239211,
+  "sources": [
+    {
+      "source_id": "usgs_grand_canyon_58_sbd_environmental_2026",
+      "item_id": "6a8de9511ba49bbf954e505e",
+      "title": "Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas",
+      "doi": "10.5066/P14VEMDV",
+      "official_landing_page": "https://www.usgs.gov/data/environmental-data-source-bordering-aeolian-dunefields-grand-canyon-dune-atlas",
+      "source_citation": "Prior, E.M., Sankey, J.B., and Caster, J., 2026, Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas: U.S. Geological Survey data release, https://doi.org/10.5066/P14VEMDV.",
+      "source_rights": "This work is marked with the Creative Commons Zero v1.0 Universal (CC0-1.0) public domain dedication; https://creativecommons.org/publicdomain/zero/1.0/. ",
+      "source_spatial_metadata": {
+        "boundingBox": {
+          "minX": -113.3785,
+          "maxX": -111.5925,
+          "minY": 35.775,
+          "maxY": 36.8651
+        }
+      },
+      "source_contacts": [
+        {
+          "type": "Point of Contact",
+          "organization": {},
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Elizabeth M Prior",
+          "email": "eprior@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Joshua J Caster",
+          "email": "jcaster@usgs.gov"
+        },
+        {
+          "type": "Metadata Contact",
+          "organization": {},
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": {},
+          "name": "Southwest Biological Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {},
+          "name": "Ecosystems",
+          "email": null
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        }
+      ],
+      "data_role": "58-row environmental predictor table for source-bordering aeolian dunefields",
+      "files_downloaded": 2,
+      "files": [
+        {
+          "filename": "GC_Dune_Atlas_Environmental_Variables.csv",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6a8de9511ba49bbf954e505e?f=__disk__03%2Fd1%2F1d%2F03d11d341c6bf58c41c2e185f635a8f7d36eab69",
+          "content_type": "text/csv",
+          "declared_size_bytes": 11731,
+          "original_metadata": false,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6a8de9511ba49bbf954e505e?f=__disk__03%2Fd1%2F1d%2F03d11d341c6bf58c41c2e185f635a8f7d36eab69",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6a8de9511ba49bbf954e505e?f=__disk__03%2Fd1%2F1d%2F03d11d341c6bf58c41c2e185f635a8f7d36eab69",
+            "http_status": 200,
+            "content_type": "text/csv",
+            "content_length_header": "11731",
+            "bytes_read": 11731,
+            "sha256": "d4a2b74ec5563c8375f32662d79803f5190feb2eef5bd84e2e534929064ce84e"
+          },
+          "local_path": "usgs_grand_canyon_58_sbd_environmental_2026/GC_Dune_Atlas_Environmental_Variables.csv",
+          "inspection": {
+            "kind": "csv",
+            "header": [
+              "DunefieldI",
+              "Dunefield",
+              "Area_m2",
+              "TENTH_MILE",
+              "DistRivCen",
+              "RiverFlowDirection",
+              "RiverFlowDirection_sine",
+              "RiverFlowDirection_cosine",
+              "DASTD",
+              "RFDirectionCat",
+              "RF_DASTD_cat",
+              "Slope",
+              "GeomorphGroup",
+              "Climate",
+              "CanyonWidth",
+              "RiverWidth",
+              "ExposedChannel"
+            ],
+            "record_count": 58,
+            "empty_rows": 0,
+            "duplicate_headers": [],
+            "first_two_records_preview": [
+              {
+                "DunefieldI": "1",
+                "Dunefield": "LeesFerry",
+                "Area_m2": "22121.59",
+                "TENTH_MILE": "0.7",
+                "DistRivCen": "282.167062442542",
+                "RiverFlowDirection": "247.10945166",
+                "RiverFlowDirection_sine": "-0.921249583924873",
+                "RiverFlowDirection_cosine": "-0.388971983718943",
+                "DASTD": "E",
+                "RFDirectionCat": "W",
+                "RF_DASTD_cat": "Opposite",
+                "Slope": "2.97221875190735",
+                "GeomorphGroup": "DF,GB,AT",
+                "Climate": "GB",
+                "CanyonWidth": "340",
+                "RiverWidth": "400.538158643986",
+                "ExposedChannel": "69.316171232"
+              },
+              {
+                "DunefieldI": "2",
+                "Dunefield": "BadgerRight",
+                "Area_m2": "15751.43",
+                "TENTH_MILE": "8.1",
+                "DistRivCen": "131.592560517145",
+                "RiverFlowDirection": "205.463247584",
+                "RiverFlowDirection_sine": "-0.42993204434627",
+                "RiverFlowDirection_cosine": "-0.902861250272841",
+                "DASTD": "N",
+                "RFDirectionCat": "S",
+                "RF_DASTD_cat": "Opposite",
+                "Slope": "13.3702816963196",
+                "GeomorphGroup": "DF,GB,AT",
+                "Climate": "GB",
+                "CanyonWidth": "500.213648536983",
+                "RiverWidth": "166.705431004394",
+                "ExposedChannel": "12.744372897"
+              }
+            ],
+            "environmental_table_qa": {
+              "record_count": 58,
+              "column_count": 17,
+              "columns": [
+                "DunefieldI",
+                "Dunefield",
+                "Area_m2",
+                "TENTH_MILE",
+                "DistRivCen",
+                "RiverFlowDirection",
+                "RiverFlowDirection_sine",
+                "RiverFlowDirection_cosine",
+                "DASTD",
+                "RFDirectionCat",
+                "RF_DASTD_cat",
+                "Slope",
+                "GeomorphGroup",
+                "Climate",
+                "CanyonWidth",
+                "RiverWidth",
+                "ExposedChannel"
+              ],
+              "unique_dunefield_ids": 58,
+              "unique_dunefield_names": 58,
+              "missing_values_per_column": {
+                "DunefieldI": 0,
+                "Dunefield": 0,
+                "Area_m2": 0,
+                "TENTH_MILE": 0,
+                "DistRivCen": 0,
+                "RiverFlowDirection": 0,
+                "RiverFlowDirection_sine": 0,
+                "RiverFlowDirection_cosine": 0,
+                "DASTD": 0,
+                "RFDirectionCat": 0,
+                "RF_DASTD_cat": 0,
+                "Slope": 0,
+                "GeomorphGroup": 0,
+                "Climate": 0,
+                "CanyonWidth": 0,
+                "RiverWidth": 0,
+                "ExposedChannel": 0
+              },
+              "all_columns_complete": true,
+              "river_chainage_record_count": 58,
+              "river_chainage_records": [
+                {
+                  "dunefield_id": "1",
+                  "dunefield": "LeesFerry",
+                  "river_mile_from_lees_ferry": 0.7
+                },
+                {
+                  "dunefield_id": "2",
+                  "dunefield": "BadgerRight",
+                  "river_mile_from_lees_ferry": 8.1
+                },
+                {
+                  "dunefield_id": "4",
+                  "dunefield": "SoapCreek",
+                  "river_mile_from_lees_ferry": 11.5
+                },
+                {
+                  "dunefield_id": "5",
+                  "dunefield": "Mile22_5",
+                  "river_mile_from_lees_ferry": 22.7
+                },
+                {
+                  "dunefield_id": "6",
+                  "dunefield": "Mile24_5",
+                  "river_mile_from_lees_ferry": 24.7
+                },
+                {
+                  "dunefield_id": "10",
+                  "dunefield": "Eminence",
+                  "river_mile_from_lees_ferry": 44.4
+                },
+                {
+                  "dunefield_id": "11",
+                  "dunefield": "WillieTaylor",
+                  "river_mile_from_lees_ferry": 45.0
+                },
+                {
+                  "dunefield_id": "16",
+                  "dunefield": "LittleNankoweap",
+                  "river_mile_from_lees_ferry": 52.2
+                },
+                {
+                  "dunefield_id": "17",
+                  "dunefield": "Nankoweap",
+                  "river_mile_from_lees_ferry": 53.1
+                },
+                {
+                  "dunefield_id": "24",
+                  "dunefield": "Malgosa",
+                  "river_mile_from_lees_ferry": 57.9
+                },
+                {
+                  "dunefield_id": "26",
+                  "dunefield": "Awatubi",
+                  "river_mile_from_lees_ferry": 58.6
+                },
+                {
+                  "dunefield_id": "30",
+                  "dunefield": "Mile60",
+                  "river_mile_from_lees_ferry": 60.1
+                },
+                {
+                  "dunefield_id": "33",
+                  "dunefield": "Mile64",
+                  "river_mile_from_lees_ferry": 64.0
+                },
+                {
+                  "dunefield_id": "34",
+                  "dunefield": "Carbon",
+                  "river_mile_from_lees_ferry": 65.1
+                },
+                {
+                  "dunefield_id": "35",
+                  "dunefield": "Palisades",
+                  "river_mile_from_lees_ferry": 66.0
+                },
+                {
+                  "dunefield_id": "36",
+                  "dunefield": "EspejoAbove",
+                  "river_mile_from_lees_ferry": 66.7
+                },
+                {
+                  "dunefield_id": "38",
+                  "dunefield": "Comanche",
+                  "river_mile_from_lees_ferry": 67.7
+                },
+                {
+                  "dunefield_id": "39",
+                  "dunefield": "TannerUpper",
+                  "river_mile_from_lees_ferry": 68.7
+                },
+                {
+                  "dunefield_id": "40",
+                  "dunefield": "TannerLower",
+                  "river_mile_from_lees_ferry": 69.6
+                },
+                {
+                  "dunefield_id": "41",
+                  "dunefield": "Basalt",
+                  "river_mile_from_lees_ferry": 70.0
+                },
+                {
+                  "dunefield_id": "42",
+                  "dunefield": "BasaltBelowLeft",
+                  "river_mile_from_lees_ferry": 70.7
+                },
+                {
+                  "dunefield_id": "43",
+                  "dunefield": "CardenasAboveOpposite",
+                  "river_mile_from_lees_ferry": 71.2
+                },
+                {
+                  "dunefield_id": "44",
+                  "dunefield": "Cardenas",
+                  "river_mile_from_lees_ferry": 71.6
+                },
+                {
+                  "dunefield_id": "45",
+                  "dunefield": "UnkarAboveOpposite",
+                  "river_mile_from_lees_ferry": 72.4
+                },
+                {
+                  "dunefield_id": "46",
+                  "dunefield": "Unkar",
+                  "river_mile_from_lees_ferry": 73.2
+                },
+                {
+                  "dunefield_id": "47",
+                  "dunefield": "UnkarBelowOpp",
+                  "river_mile_from_lees_ferry": 73.7
+                },
+                {
+                  "dunefield_id": "50",
+                  "dunefield": "Hance",
+                  "river_mile_from_lees_ferry": 77.3
+                },
+                {
+                  "dunefield_id": "52",
+                  "dunefield": "Granite",
+                  "river_mile_from_lees_ferry": 94.1
+                },
+                {
+                  "dunefield_id": "60",
+                  "dunefield": "M_123",
+                  "river_mile_from_lees_ferry": 123.1
+                },
+                {
+                  "dunefield_id": "61",
+                  "dunefield": "Forster",
+                  "river_mile_from_lees_ferry": 123.4
+                },
+                {
+                  "dunefield_id": "62",
+                  "dunefield": "Enfilade",
+                  "river_mile_from_lees_ferry": 124.1
+                },
+                {
+                  "dunefield_id": "63",
+                  "dunefield": "EnfiladeBelow",
+                  "river_mile_from_lees_ferry": 124.6
+                },
+                {
+                  "dunefield_id": "66",
+                  "dunefield": "Fossil",
+                  "river_mile_from_lees_ferry": 125.7
+                },
+                {
+                  "dunefield_id": "69",
+                  "dunefield": "OwlEyes",
+                  "river_mile_from_lees_ferry": 135.5
+                },
+                {
+                  "dunefield_id": "70",
+                  "dunefield": "OwlEyesBelowRight",
+                  "river_mile_from_lees_ferry": 135.6
+                },
+                {
+                  "dunefield_id": "74",
+                  "dunefield": "Kanab",
+                  "river_mile_from_lees_ferry": 144.2
+                },
+                {
+                  "dunefield_id": "77",
+                  "dunefield": "Mohawk",
+                  "river_mile_from_lees_ferry": 172.0
+                },
+                {
+                  "dunefield_id": "79",
+                  "dunefield": "Cove",
+                  "river_mile_from_lees_ferry": 174.9
+                },
+                {
+                  "dunefield_id": "80",
+                  "dunefield": "Red Slide",
+                  "river_mile_from_lees_ferry": 176.0
+                },
+                {
+                  "dunefield_id": "83",
+                  "dunefield": "TequilaBeach",
+                  "river_mile_from_lees_ferry": 180.2
+                },
+                {
+                  "dunefield_id": "85",
+                  "dunefield": "ChevronBelow",
+                  "river_mile_from_lees_ferry": 183.3
+                },
+                {
+                  "dunefield_id": "86",
+                  "dunefield": "Mile184_5",
+                  "river_mile_from_lees_ferry": 184.7
+                },
+                {
+                  "dunefield_id": "87",
+                  "dunefield": "Mile184_9",
+                  "river_mile_from_lees_ferry": 184.9
+                },
+                {
+                  "dunefield_id": "88",
+                  "dunefield": "Mile186",
+                  "river_mile_from_lees_ferry": 185.7
+                },
+                {
+                  "dunefield_id": "89",
+                  "dunefield": "Mile186_4",
+                  "river_mile_from_lees_ferry": 186.5
+                },
+                {
+                  "dunefield_id": "92",
+                  "dunefield": "GraniteIslandAbove",
+                  "river_mile_from_lees_ferry": 190.1
+                },
+                {
+                  "dunefield_id": "93",
+                  "dunefield": "FatCityAboveOpp",
+                  "river_mile_from_lees_ferry": 191.7
+                },
+                {
+                  "dunefield_id": "96",
+                  "dunefield": "Mile195",
+                  "river_mile_from_lees_ferry": 194.9
+                },
+                {
+                  "dunefield_id": "101",
+                  "dunefield": "Mile208",
+                  "river_mile_from_lees_ferry": 208.3
+                },
+                {
+                  "dunefield_id": "107",
+                  "dunefield": "Mile211_5",
+                  "river_mile_from_lees_ferry": 211.6
+                },
+                {
+                  "dunefield_id": "108",
+                  "dunefield": "FallCanyon",
+                  "river_mile_from_lees_ferry": 212.0
+                },
+                {
+                  "dunefield_id": "109",
+                  "dunefield": "PumpkinSpringsAboveOpp",
+                  "river_mile_from_lees_ferry": 213.1
+                },
+                {
+                  "dunefield_id": "110",
+                  "dunefield": "PumpkinSprings",
+                  "river_mile_from_lees_ferry": 213.3
+                },
+                {
+                  "dunefield_id": "113",
+                  "dunefield": "Mile222Opp",
+                  "river_mile_from_lees_ferry": 222.1
+                },
+                {
+                  "dunefield_id": "114",
+                  "dunefield": "Mile222_2",
+                  "river_mile_from_lees_ferry": 222.2
+                },
+                {
+                  "dunefield_id": "115",
+                  "dunefield": "Mile222_5",
+                  "river_mile_from_lees_ferry": 222.4
+                },
+                {
+                  "dunefield_id": "116",
+                  "dunefield": "Mile223",
+                  "river_mile_from_lees_ferry": 223.1
+                },
+                {
+                  "dunefield_id": "117",
+                  "dunefield": "Mile223_5",
+                  "river_mile_from_lees_ferry": 223.5
+                }
+              ],
+              "interpretation": "58 site-level environmental records; TENTH_MILE values are source-defined Lees Ferry river-mile chainages, not ANALOG-X benchmark labels."
+            }
+          }
+        },
+        {
+          "filename": "Metadata_EnvironmentalAttributesForSBDs.xml",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6a8de9511ba49bbf954e505e?f=__disk__c4%2Fba%2F15%2Fc4ba1542dba457589de70baa8aeab9835ddc710e",
+          "content_type": "application/fgdc+xml",
+          "declared_size_bytes": 54356,
+          "original_metadata": true,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6a8de9511ba49bbf954e505e?f=__disk__c4%2Fba%2F15%2Fc4ba1542dba457589de70baa8aeab9835ddc710e",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6a8de9511ba49bbf954e505e?f=__disk__c4%2Fba%2F15%2Fc4ba1542dba457589de70baa8aeab9835ddc710e",
+            "http_status": 200,
+            "content_type": "application/fgdc+xml",
+            "content_length_header": "54356",
+            "bytes_read": 54356,
+            "sha256": "93ed1db5ca0fa8fb1b5d8c44ef73dbba3ceaa0ec2a4c4a8ce38d55a5fe9221da"
+          },
+          "local_path": "usgs_grand_canyon_58_sbd_environmental_2026/Metadata_EnvironmentalAttributesForSBDs.xml",
+          "inspection": {
+            "kind": "xml",
+            "well_formed": true,
+            "bytes": 54356,
+            "environmental_metadata_qa": {
+              "title": "Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas",
+              "attribute_count": 17,
+              "attributes": [
+                {
+                  "name": "DunefieldI",
+                  "definition": "This attribute in the data table represents a numeric identifier for each dunefield that corresponds to the same dunefield in the Grand Canyon Dune Atlas.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "1",
+                      "maximum": "117",
+                      "unit": null,
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "Dunefield",
+                  "definition": "This attribute in the data table represents a plain text name for each dunefield.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [],
+                  "numeric_domains": []
+                },
+                {
+                  "name": "Area_m2",
+                  "definition": "This attribute in the data table represents the area of each dunefield in square meters.",
+                  "source_attrunit": "square meters",
+                  "unit_interpretation": "square meters",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "1192.66",
+                      "maximum": "72660.21",
+                      "unit": "square meters",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "TENTH_MILE",
+                  "definition": "This attribute in the data table represents a numeric value for the river mile based on the Grand Canyon Monitoring & Research Center river mile system. River mile zero is at USGS Colorado River at Lees Ferry, Arizona river gage 09380000 (Latitude 36°51'51.60\", Longitude 111°35'16.34\", NAD83).",
+                  "source_attrunit": "river miles",
+                  "unit_interpretation": "river miles",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "0.7",
+                      "maximum": "223.5",
+                      "unit": "river miles",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "DistRivCen",
+                  "definition": "This attribute in the data table represents the distance of each dunefield to the center of the river channel.",
+                  "source_attrunit": "meters",
+                  "unit_interpretation": "meters",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "60.360488496494",
+                      "maximum": "282.167062442542",
+                      "unit": "meters",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "RiverFlowDirection",
+                  "definition": "This attribute in the data table represents the angle of river flow based on the angle reported in the  Grand Canyon Monitoring & Research Center river mile system data release, where 0 and 360 degrees is north, 45 degrees is east, 90 degrees is south, 180 degrees is west.",
+                  "source_attrunit": "degrees",
+                  "unit_interpretation": "degrees",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "34.1597563279",
+                      "maximum": "358.472362375",
+                      "unit": "degrees",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "RiverFlowDirection_sine",
+                  "definition": "This attribute in the data table represents the sine of the river flow direction.",
+                  "source_attrunit": "unitless",
+                  "unit_interpretation": "unitless",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "-0.99952677762347",
+                      "maximum": "0.912509370781089",
+                      "unit": "unitless",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "RiverFlowDirection_cosine",
+                  "definition": "This attribute in the data table represents cosine of the river flow direction.",
+                  "source_attrunit": "unitless",
+                  "unit_interpretation": "unitless",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "-1.0",
+                      "maximum": "0.999644581766169",
+                      "unit": "unitless",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "DASTD",
+                  "definition": "This attribute in the data table represents the dominant aeolian sand transport direction as a cardinal direction that sand is being transported by wind based on archaeological site classifications, field observations of the orientation of dune slip faces, the direction of dune migration based on digital surface model analysis, and local geomorphic findings from previous research.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [
+                    {
+                      "value": "E",
+                      "definition": "East"
+                    },
+                    {
+                      "value": "N",
+                      "definition": "North"
+                    },
+                    {
+                      "value": "W",
+                      "definition": "West"
+                    },
+                    {
+                      "value": "S",
+                      "definition": "South"
+                    }
+                  ],
+                  "numeric_domains": []
+                },
+                {
+                  "name": "RFDirectionCat",
+                  "definition": "This attribute in the data table represents the cardinal direction of river flow based on the angle reported in the  Grand Canyon Monitoring & Research Center river mile system data release.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [
+                    {
+                      "value": "W",
+                      "definition": "West"
+                    },
+                    {
+                      "value": "S",
+                      "definition": "South"
+                    },
+                    {
+                      "value": "E",
+                      "definition": "East"
+                    },
+                    {
+                      "value": "N",
+                      "definition": "North"
+                    }
+                  ],
+                  "numeric_domains": []
+                },
+                {
+                  "name": "RF_DASTD_cat",
+                  "definition": "This attribute in the data table represents the comparison of the dominant aeolian sand transport direction relative to river flow direction with three possible values: opposite, parallel, and perpendicular.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [
+                    {
+                      "value": "Opposite",
+                      "definition": "Opposite"
+                    },
+                    {
+                      "value": "Perpendicular",
+                      "definition": "Perpendicular"
+                    },
+                    {
+                      "value": "Parallel",
+                      "definition": "Parallel"
+                    }
+                  ],
+                  "numeric_domains": []
+                },
+                {
+                  "name": "Slope",
+                  "definition": "This attribute in the data table represents the average slope of the SBD from the 2021 digitial surface model of the Colorado River corridor in Grand Canyon National Park and Glen Canyon National Recreation Area.",
+                  "source_attrunit": "degrees",
+                  "unit_interpretation": "degrees",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "2.97221875190735",
+                      "maximum": "60.1909255981445",
+                      "unit": "degrees",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "GeomorphGroup",
+                  "definition": "This attribute in the data table represents the underlying geomorphic landform on which each dunefield was located based on the geomorphic basemap for the Colorado River in Grand Canyon, Arizona.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [
+                    {
+                      "value": "DF,GB,AT",
+                      "definition": "Coarse alluvium or non-alluvial deposits (including \"DF\" Debris fan,\"GB\" Gravel bar, \"AT\" Alluvial terrace)"
+                    },
+                    {
+                      "value": "ED",
+                      "definition": "River eddy deposits (including \"ED\" Eddy downstream from debris fan)"
+                    },
+                    {
+                      "value": "Channel",
+                      "definition": "River channel deposits (including \"SB\" Separation bar,\"CF\" Channel adjacent debris fan,\"CH\" Channel,\"CE\" Channel adjacent eddy, \"CR\" Channel in riffle/adjacent to gravel bar)"
+                    },
+                    {
+                      "value": "Vegetation",
+                      "definition": "Vegetated river sandbars or gravelbars (including \"MV\" Vegetated channel-margin bar, \"BV\" Vegetated undifferentiated eddy bar, \"GV\" Gravel bar, covered with sand and vegetation,\"SV\" Vegetated separation bar)"
+                    }
+                  ],
+                  "numeric_domains": []
+                },
+                {
+                  "name": "Climate",
+                  "definition": "This attribute in the data table represents the climate regimes where the dunefields are located, including the Great Basin Desert (river mile 0 to 146) and Mojave Desert (river mile 146 to 282) climate regimes.",
+                  "source_attrunit": null,
+                  "unit_interpretation": "not applicable (identifier, name or categorical field)",
+                  "unit_basis": "source field definition/domain",
+                  "domains": [
+                    {
+                      "value": "GB",
+                      "definition": "Great Basin"
+                    },
+                    {
+                      "value": "M",
+                      "definition": "Mojave Desert"
+                    }
+                  ],
+                  "numeric_domains": []
+                },
+                {
+                  "name": "CanyonWidth",
+                  "definition": "This attribute in the data table represents width of the canyon at the location of each dunefield based on the topographic rim of Grand Canyon.",
+                  "source_attrunit": "meters",
+                  "unit_interpretation": "meters",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "340.0",
+                      "maximum": "42309.9961860095",
+                      "unit": "meters",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "RiverWidth",
+                  "definition": "This attribute in the data table represents the highest historical flow measured in this reach of the Colorado River, during flood conditions in 1884. It serves as a proxy for the extent of the historic river channel and riparian zone prior to the completion of Glen Canyon Dam.",
+                  "source_attrunit": "meters",
+                  "unit_interpretation": "meters",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "111.604933364344",
+                      "maximum": "436.037125023145",
+                      "unit": "meters",
+                      "resolution": null
+                    }
+                  ]
+                },
+                {
+                  "name": "ExposedChannel",
+                  "definition": "This attribute in the data table represents the amount of the channel adjacent to each dunefield that is subaerially exposed at average baseflow (low river flow) of the contemporary river.",
+                  "source_attrunit": "meters",
+                  "unit_interpretation": "meters",
+                  "unit_basis": "FGDC attrunit",
+                  "domains": [],
+                  "numeric_domains": [
+                    {
+                      "minimum": "12.744372897",
+                      "maximum": "88.453711087",
+                      "unit": "meters",
+                      "resolution": null
+                    }
+                  ]
+                }
+              ],
+              "fields_with_unspecified_units": [],
+              "unit_policy": "Units are recorded only when explicit in FGDC metadata or the source field definition; column-name suffixes are not treated as proof."
+            }
+          }
+        }
+      ],
+      "excluded_files": []
+    },
+    {
+      "source_id": "usgs_grand_canyon_24_dunefield_change_2026",
+      "item_id": "6924db3fd4be022d9b2fdf26",
+      "title": "Imagery, topography, and landscape change derived from data collected between 1984 and 2021 for Colorado River-sourced aeolian dunefields within Grand Canyon National Park, Arizona",
+      "doi": "10.5066/P133VS88",
+      "official_landing_page": "https://www.usgs.gov/data/imagery-topography-and-landscape-change-derived-data-collected-between-1984-and-2021-colorado",
+      "source_citation": "Caster, J., Sankey, J.B., and Sankey, T.T., 2026, Imagery, topography, and landscape change derived from data collected between 1984 and 2021 for Colorado River-sourced aeolian dunefields within Grand Canyon National Park, Arizona: U.S. Geological Survey data release, https://doi.org/10.5066/P133VS88.",
+      "source_rights": "This work is marked with the Creative Commons Zero v1.0 Universal (CC0-1.0) public domain dedication; https://creativecommons.org/publicdomain/zero/1.0/. ",
+      "source_spatial_metadata": {
+        "representationalPoint": [
+          -112.50000377254989,
+          36.24999950005012
+        ],
+        "representationalPointIsDerived": true,
+        "boundingBox": {
+          "minX": -113.00000327239988,
+          "maxX": -112.00000427269988,
+          "minY": 36.000002000200126,
+          "maxY": 36.49999699990013
+        }
+      },
+      "source_contacts": [
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Joshua J Caster",
+          "email": "jcaster@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Joel B Sankey",
+          "email": "jsankey@usgs.gov"
+        },
+        {
+          "type": "Originator",
+          "organization": {},
+          "name": "Temuulen T Sankey",
+          "email": null
+        },
+        {
+          "type": "SDC Data Owner",
+          "organization": {},
+          "name": "Southwest Biological Science Center",
+          "email": null
+        },
+        {
+          "type": "USGS Mission Area",
+          "organization": {},
+          "name": "Ecosystems",
+          "email": null
+        },
+        {
+          "type": "Publisher",
+          "organization": {},
+          "name": "U.S. Geological Survey",
+          "email": null
+        },
+        {
+          "type": "Distributor",
+          "organization": {},
+          "name": "U.S. Geological Survey - ScienceBase",
+          "email": "sciencebase@usgs.gov"
+        }
+      ],
+      "data_role": "24-site topographic-change tables and 2021 land-cover polygon archive",
+      "files_downloaded": 3,
+      "files": [
+        {
+          "filename": "Tabular_datasets.zip",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__9a%2F72%2F94%2F9a729458b66791bf91f24883a769eb1b933e2d7a",
+          "content_type": "application/zip",
+          "declared_size_bytes": 13226,
+          "original_metadata": false,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__9a%2F72%2F94%2F9a729458b66791bf91f24883a769eb1b933e2d7a",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__9a%2F72%2F94%2F9a729458b66791bf91f24883a769eb1b933e2d7a",
+            "http_status": 200,
+            "content_type": "application/zip",
+            "content_length_header": "13226",
+            "bytes_read": 13226,
+            "sha256": "45e986bb80ce278f7a06a8f636e99e65cf63c90f7ad447b83aa8ee2d9f129862"
+          },
+          "local_path": "usgs_grand_canyon_24_dunefield_change_2026/Tabular_datasets.zip",
+          "inspection": {
+            "kind": "zip",
+            "member_count": 2,
+            "uncompressed_bytes": 55021,
+            "members": [
+              "FluvAeolian_TabData.csv",
+              "FluvialAeolianGeomorph_TabData_Metadata.xml"
+            ],
+            "shapefile_groups": [],
+            "csv_tables": [
+              {
+                "member": "FluvAeolian_TabData.csv",
+                "header": [
+                  "Site_No",
+                  "KM",
+                  "CanyonReach",
+                  "Climate_Div",
+                  "UpSandbar_Class",
+                  "SandbarChanged",
+                  "Surv_Int",
+                  "Dune_Inact_Cover",
+                  "Dune_Area",
+                  "Dune_Znet",
+                  "Dune_Ztot",
+                  "Source_Znet",
+                  "Source_Ztot",
+                  "Dune_Act_Znet",
+                  "Dune_Act_Ztot",
+                  "Dune_Inact_Znet",
+                  "Dune_Inact_Ztot",
+                  "Dune_ChngImb",
+                  "Dune_Act_ChngImb",
+                  "Dune_Inact_ChngImb",
+                  "AnnualGrasses",
+                  "BSC",
+                  "DomAgent",
+                  "DomAgent_Note"
+                ],
+                "record_count": 88,
+                "empty_rows": 0,
+                "duplicate_headers": [],
+                "first_two_records_preview": [
+                  {
+                    "Site_No": "1",
+                    "KM": "24.1",
+                    "CanyonReach": "Marble",
+                    "Climate_Div": "Div2",
+                    "UpSandbar_Class": "None",
+                    "SandbarChanged": "Y",
+                    "Surv_Int": "T1",
+                    "Dune_Inact_Cover": "8.05",
+                    "Dune_Area": "11873.79",
+                    "Dune_Znet": "-0.049",
+                    "Dune_Ztot": "9.786",
+                    "Source_Znet": "NA",
+                    "Source_Ztot": "NA",
+                    "Dune_Act_Znet": "0.209",
+                    "Dune_Act_Ztot": "9.783",
+                    "Dune_Inact_Znet": "1.524",
+                    "Dune_Inact_Ztot": "3.056",
+                    "Dune_ChngImb": "-0.25",
+                    "Dune_Act_ChngImb": "1.07",
+                    "Dune_Inact_ChngImb": "24.94",
+                    "AnnualGrasses": "Rare",
+                    "BSC": "Rare",
+                    "DomAgent": "Native",
+                    "DomAgent_Note": "Shrub_Natives"
+                  },
+                  {
+                    "Site_No": "1",
+                    "KM": "24.1",
+                    "CanyonReach": "Marble",
+                    "Climate_Div": "Div2",
+                    "UpSandbar_Class": "None",
+                    "SandbarChanged": "Y",
+                    "Surv_Int": "T2",
+                    "Dune_Inact_Cover": "8.05",
+                    "Dune_Area": "11873.79",
+                    "Dune_Znet": "-5.3",
+                    "Dune_Ztot": "20.28",
+                    "Source_Znet": "NA",
+                    "Source_Ztot": "NA",
+                    "Dune_Act_Znet": "-4.642",
+                    "Dune_Act_Ztot": "21.341",
+                    "Dune_Inact_Znet": "3.088",
+                    "Dune_Inact_Ztot": "3.782",
+                    "Dune_ChngImb": "-13.07",
+                    "Dune_Act_ChngImb": "-10.88",
+                    "Dune_Inact_ChngImb": "40.82",
+                    "AnnualGrasses": "Rare",
+                    "BSC": "Rare",
+                    "DomAgent": "Native",
+                    "DomAgent_Note": "Shrub_Natives"
+                  }
+                ]
+              }
+            ],
+            "interpretation_limit": "Archive member inventory only; polygon topology, CRS semantics and field-label validity require separate review.",
+            "tabular_qa": {
+              "csv_member": "FluvAeolian_TabData.csv",
+              "metadata_member": "FluvialAeolianGeomorph_TabData_Metadata.xml",
+              "record_count": 88,
+              "site_interval_record_count": 88,
+              "unique_site_ids": 24,
+              "site_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              "site_chainage_record_count": 24,
+              "site_chainage_records": [
+                {
+                  "site_no": 1,
+                  "km_from_glen_canyon_dam": 24.1
+                },
+                {
+                  "site_no": 2,
+                  "km_from_glen_canyon_dam": 41.8
+                },
+                {
+                  "site_no": 3,
+                  "km_from_glen_canyon_dam": 63.6
+                },
+                {
+                  "site_no": 4,
+                  "km_from_glen_canyon_dam": 104.6
+                },
+                {
+                  "site_no": 5,
+                  "km_from_glen_canyon_dam": 117.5
+                },
+                {
+                  "site_no": 6,
+                  "km_from_glen_canyon_dam": 120.7
+                },
+                {
+                  "site_no": 7,
+                  "km_from_glen_canyon_dam": 133.5
+                },
+                {
+                  "site_no": 8,
+                  "km_from_glen_canyon_dam": 136.8
+                },
+                {
+                  "site_no": 9,
+                  "km_from_glen_canyon_dam": 137.6
+                },
+                {
+                  "site_no": 10,
+                  "km_from_glen_canyon_dam": 148.0
+                },
+                {
+                  "site_no": 11,
+                  "km_from_glen_canyon_dam": 175.4
+                },
+                {
+                  "site_no": 12,
+                  "km_from_glen_canyon_dam": 220.4
+                },
+                {
+                  "site_no": 13,
+                  "km_from_glen_canyon_dam": 220.4
+                },
+                {
+                  "site_no": 14,
+                  "km_from_glen_canyon_dam": 222.0
+                },
+                {
+                  "site_no": 15,
+                  "km_from_glen_canyon_dam": 225.3
+                },
+                {
+                  "site_no": 16,
+                  "km_from_glen_canyon_dam": 246.2
+                },
+                {
+                  "site_no": 17,
+                  "km_from_glen_canyon_dam": 300.9
+                },
+                {
+                  "site_no": 18,
+                  "km_from_glen_canyon_dam": 329.8
+                },
+                {
+                  "site_no": 19,
+                  "km_from_glen_canyon_dam": 349.2
+                },
+                {
+                  "site_no": 20,
+                  "km_from_glen_canyon_dam": 358.8
+                },
+                {
+                  "site_no": 21,
+                  "km_from_glen_canyon_dam": 364.4
+                },
+                {
+                  "site_no": 22,
+                  "km_from_glen_canyon_dam": 365.2
+                },
+                {
+                  "site_no": 23,
+                  "km_from_glen_canyon_dam": 381.3
+                },
+                {
+                  "site_no": 24,
+                  "km_from_glen_canyon_dam": 382.9
+                }
+              ],
+              "survey_interval_counts": {
+                "T1": 16,
+                "T2": 24,
+                "T3": 24,
+                "T4": 24
+              },
+              "survey_interval_definitions": {
+                "definition": "Survey interval used for the reported topographic changes (Znet, Ztot, and ChngImb)",
+                "domains": [
+                  {
+                    "value": "T1",
+                    "definition": "Survey intervals 1984 to 2002"
+                  },
+                  {
+                    "value": "T2",
+                    "definition": "Survey intervals 2002 to 2013"
+                  },
+                  {
+                    "value": "T3",
+                    "definition": "Survey intervals 2013 to 2021"
+                  },
+                  {
+                    "value": "T4",
+                    "definition": "Survey intervals 2002 to 2021"
+                  }
+                ],
+                "numeric_domains": []
+              },
+              "inactive_sand_cover_definition": {
+                "definition": "Percentage of dunefield classified as inactive sand based on the associated LandCoverClass_2021.shp. Inactive sand represents river sourced sand within a defined dune field with annual grass and/or biocrust cover greater than 20% and no visible indicators of aeolian transport.",
+                "domains": [],
+                "numeric_domains": [
+                  {
+                    "minimum": "0.0",
+                    "maximum": "79.48",
+                    "unit": "percentage of area",
+                    "resolution": "0.01"
+                  }
+                ]
+              },
+              "distance_reference_field": {
+                "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
+                "domains": [],
+                "numeric_domains": [
+                  {
+                    "minimum": "24.1",
+                    "maximum": "382.9",
+                    "unit": "kilometers",
+                    "resolution": "0.1"
+                  }
+                ]
+              },
+              "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
+              "t3_2013_2021_published_summary_reproduction": {
+                "Dune_Ztot": {
+                  "computed": {
+                    "n": 24,
+                    "mean": 4.822500000000001
+                  },
+                  "published_mean_mm_per_year": 4.8
+                },
+                "Dune_Act_Ztot": {
+                  "computed": {
+                    "n": 24,
+                    "mean": 6.558
+                  },
+                  "published_mean_mm_per_year": 6.56
+                },
+                "Dune_Inact_Ztot": {
+                  "computed": {
+                    "n": 23,
+                    "mean": 1.5060000000000002
+                  },
+                  "published_mean_mm_per_year": 1.51
+                },
+                "Dune_Act_Znet": {
+                  "computed": {
+                    "n": 24,
+                    "mean": -1.9847083333333335
+                  },
+                  "published_mean_mm_per_year": -1.98
+                },
+                "Dune_Inact_Znet": {
+                  "computed": {
+                    "n": 23,
+                    "mean": 0.046260869565217376
+                  },
+                  "published_mean_mm_per_year": 0.05
+                }
+              },
+              "t3_paired_site_diagnostic": {
+                "interval_code": "T3",
+                "paired_total_change": {
+                  "paired_site_count": 23,
+                  "active_greater_site_count": 22,
+                  "inactive_greater_site_count": 1,
+                  "equal_site_count": 0,
+                  "median_active": 4.776,
+                  "median_inactive": 0.726,
+                  "median_active_minus_inactive": 3.752,
+                  "positive_denominator_ratio_site_count": 21,
+                  "median_active_to_inactive_ratio": 4.6640625,
+                  "site_ids": [
+                    1,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24
+                  ]
+                },
+                "paired_net_change": {
+                  "paired_site_count": 23,
+                  "active_greater_site_count": 3,
+                  "inactive_greater_site_count": 20,
+                  "equal_site_count": 0,
+                  "median_active": -1.589,
+                  "median_inactive": 0.0,
+                  "median_active_minus_inactive": -1.7810000000000001,
+                  "positive_denominator_ratio_site_count": 0,
+                  "median_active_to_inactive_ratio": null,
+                  "site_ids": [
+                    1,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24
+                  ]
+                },
+                "interpretation_limit": "Within-site descriptive comparison of source-published land-cover classes; Ztot is total vertical surface change (deposition plus erosion), not direct aeolian mass flux, and runoff or other geomorphic agents can contribute. This is not an independent label set or Earth-to-Mars validation.",
+                "interval_definition": "Survey intervals 2013 to 2021"
+              },
+              "published_units": "mm yr-1, as defined in the peer-reviewed paper",
+              "publication_doi": "10.1029/2025JF009087",
+              "publication_reproduction_passed": true,
+              "interpretation_limit": "This reproduces published Earth-study summaries; Ztot is total vertical surface change (deposition plus erosion), not a direct aeolian mass-flux measurement. Runoff and other geomorphic agents can contribute to surface change, especially in inactive cover. This is not an Earth-to-Mars transferability test."
+            }
+          }
+        },
+        {
+          "filename": "Shapefile_datasets.zip",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__94%2Fa2%2F18%2F94a218a3a9e69361e35df5f52ab7102c073d24c1",
+          "content_type": "application/zip",
+          "declared_size_bytes": 12139894,
+          "original_metadata": false,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__94%2Fa2%2F18%2F94a218a3a9e69361e35df5f52ab7102c073d24c1",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__94%2Fa2%2F18%2F94a218a3a9e69361e35df5f52ab7102c073d24c1",
+            "http_status": 200,
+            "content_type": "application/zip",
+            "content_length_header": "12139894",
+            "bytes_read": 12139894,
+            "sha256": "d8f7fd89d6af522b7cb08fa6173aea19e0878d3dc1997fd03046b72060b2a5f5"
+          },
+          "local_path": "usgs_grand_canyon_24_dunefield_change_2026/Shapefile_datasets.zip",
+          "inspection": {
+            "kind": "zip",
+            "member_count": 10,
+            "uncompressed_bytes": 24959257,
+            "members": [
+              "FluvAeolianShapefileData/LandCoverClass_2021.cpg",
+              "FluvAeolianShapefileData/LandCoverClass_2021.csv",
+              "FluvAeolianShapefileData/LandCoverClass_2021.dbf",
+              "FluvAeolianShapefileData/LandCoverClass_2021.prj",
+              "FluvAeolianShapefileData/LandCoverClass_2021.sbn",
+              "FluvAeolianShapefileData/LandCoverClass_2021.sbx",
+              "FluvAeolianShapefileData/LandCoverClass_2021.shp",
+              "FluvAeolianShapefileData/LandCoverClass_2021.shp.xml",
+              "FluvAeolianShapefileData/LandCoverClass_2021.shx",
+              "FluvialAeolianGeomorph_ShapefileData_Metadata.xml"
+            ],
+            "shapefile_groups": [
+              {
+                "stem": "FluvAeolianShapefileData/LandCoverClass_2021",
+                "components": [
+                  ".dbf",
+                  ".prj",
+                  ".shp",
+                  ".shx"
+                ],
+                "has_shp_shx_dbf": true,
+                "has_prj": true
+              }
+            ],
+            "csv_tables": [
+              {
+                "member": "FluvAeolianShapefileData/LandCoverClass_2021.csv",
+                "header": [
+                  "Class",
+                  "Zone",
+                  "SiteNo"
+                ],
+                "record_count": 331,
+                "empty_rows": 0,
+                "duplicate_headers": [],
+                "first_two_records_preview": [
+                  {
+                    "Class": "ActiveSand",
+                    "Zone": "Dunefield",
+                    "SiteNo": "1"
+                  },
+                  {
+                    "Class": "ActiveSand",
+                    "Zone": "Adjacent",
+                    "SiteNo": "1"
+                  }
+                ]
+              }
+            ],
+            "interpretation_limit": "Archive member inventory only; polygon topology, CRS semantics and field-label validity require separate review.",
+            "shapefile_qa": {
+              "shapefile_member": "FluvAeolianShapefileData/LandCoverClass_2021.shp",
+              "feature_count": 331,
+              "geometry_type": [
+                "MultiPolygon",
+                "Polygon"
+              ],
+              "field_names": [
+                "Class",
+                "Zone",
+                "SiteNo"
+              ],
+              "crs_name": "NAD83(2011) / Arizona Central",
+              "crs_authority": [
+                "EPSG",
+                "6404"
+              ],
+              "axis_units": [
+                "metre",
+                "metre"
+              ],
+              "site_count": 24,
+              "site_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              "class_counts": {
+                "ActiveSand": 69,
+                "BasalMaterial": 68,
+                "InactiveSand": 69,
+                "WoodyVeg": 72,
+                "Rock": 53
+              },
+              "zone_counts": {
+                "Dunefield": 113,
+                "Adjacent": 116,
+                "SourceArea": 102
+              },
+              "csv_sidecar_member": "FluvAeolianShapefileData/LandCoverClass_2021.csv",
+              "csv_sidecar_record_count": 331,
+              "csv_sidecar_matches_shapefile_attributes": true,
+              "valid_geometry_count": 253,
+              "invalid_geometry_count": 78,
+              "invalid_geometry_reasons": {
+                "Ring Self-intersection": 78
+              },
+              "make_valid_area_delta_total_m2_diagnostic_only": 5.721609852571419e-10,
+              "same_site_zone_cross_class_overlap_pairs_over_0_1_m2_after_in_memory_make_valid": 23,
+              "same_site_zone_cross_class_overlap_area_sum_m2_pairwise_diagnostic": 53.15149369411931,
+              "same_site_zone_max_cross_class_overlap_m2_pairwise_diagnostic": 11.193460479407864,
+              "published_class_definitions": {
+                "definition": "This attribute represents land cover based on field and remote sensing classifications representative of condition documented in 2021.",
+                "domains": {
+                  "ActiveSand": "Sand with less than 20% vegetative or biocrust cover with visible indicators of aeolian transport",
+                  "BasalMaterial": "Exposed river cobbles or other landforms not related to the aeolian landforms",
+                  "InactiveSand": "20% or more vegetation or biocrust cover",
+                  "WoodyVeg": "Vegetation canopies from tall shrub or small trees (Less than 3 m tall)",
+                  "Rock": "Boulders or rock outcrops at or greater than 1m tall"
+                }
+              },
+              "published_zone_definitions": {
+                "definition": "This attribute represents spatial geomorphic context.",
+                "domains": {
+                  "Dunefield": "Areas with dominant sand cover that exhibit aeolian features, such as dune morphology, wind ripples, and sand shadows",
+                  "Adjacent": "Area outside of defined dunefields but not within upwind sediment sources.",
+                  "SourceArea": "Upwind sediment source for the dunefield that is 1) influenced by fluvial processes and 2) contains sediment that is potentially mobile by wind."
+                }
+              },
+              "raw_geometries_modified_or_rewritten": false,
+              "interpretation_limit": "78 raw features are flagged for ring self-intersections by Shapely. make_valid is used only in memory for diagnostic area/overlap checks; original geometries remain unchanged. Source-author review is required before polygon-area or candidate-intersection use."
+            }
+          }
+        },
+        {
+          "filename": "FluvialAeolianGeomorph_Metadata.xml",
+          "url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__73%2F47%2F07%2F734707ba10965aefe7814a23440d76d8d9273c2b",
+          "content_type": "application/fgdc+xml",
+          "declared_size_bytes": 20004,
+          "original_metadata": true,
+          "download": {
+            "url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__73%2F47%2F07%2F734707ba10965aefe7814a23440d76d8d9273c2b",
+            "final_url": "https://www.sciencebase.gov/catalog/file/get/6924db3fd4be022d9b2fdf26?f=__disk__73%2F47%2F07%2F734707ba10965aefe7814a23440d76d8d9273c2b",
+            "http_status": 200,
+            "content_type": "application/fgdc+xml",
+            "content_length_header": "20004",
+            "bytes_read": 20004,
+            "sha256": "d0ca969863c4ac41b445b5c3caa952f690ec8ef83d10f12346ae73dba1d74166"
+          },
+          "local_path": "usgs_grand_canyon_24_dunefield_change_2026/FluvialAeolianGeomorph_Metadata.xml",
+          "inspection": {
+            "kind": "xml",
+            "well_formed": true,
+            "bytes": 20004
+          }
+        }
+      ],
+      "excluded_files": [
+        {
+          "filename": "Raster_datasets.zip",
+          "declared_size_bytes": 449202759,
+          "reason": "Large raster archive excluded from this bounded first intake."
+        }
+      ]
+    }
+  ],
+  "governance": {
+    "external_usgs_research_data": true,
+    "benchmark_labels_created": 0,
+    "independent_review_labels_created": 0,
+    "analogx_physical_field_observations_created": 0,
+    "field_study_footprints_verified": 0,
+    "candidate_window_intersections_created": 0,
+    "earth_mars_transferability_claims_created": 0,
+    "rover_suitability_claims_created": 0
+  },
+  "interpretation_limits": [
+    "The 58-row table is a published site-level environmental dataset, not a project-created sample or independent Mars analogue label set.",
+    "The 2021 land-cover shapefile CRS is verified from its .prj as EPSG:6404 (NAD83(2011) / Arizona Central, metres); 78 of 331 raw features are flagged for ring self-intersections. No geometry repair is persisted, and source-author review is required before polygon-area or candidate-intersection use.",
+    "The 58-table DunefieldI identifiers and 24-site table Site_No identifiers are not assumed to share a namespace; no crosswalk is created.",
+    "The 449 MB raster archive is intentionally excluded from this first intake.",
+    "Source-published ActiveSand/InactiveSand classes are preserved as external reference categories, not converted into ANALOG-X benchmark labels."
+  ]
+}
