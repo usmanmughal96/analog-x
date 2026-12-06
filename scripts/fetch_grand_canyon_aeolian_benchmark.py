@@ -1268,16 +1268,26 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
             for file in environmental_source_report["files"]
             if file["filename"] == "GC_Dune_Atlas_Environmental_Variables.csv"
         )
+        shapefile_qa_report = next(
+            file["inspection"]["shapefile_qa"]
+            for file in topographic_source_report["files"]
+            if file["filename"] == "Shapefile_datasets.zip"
+        )
+        classification_semantics_audit = build_landcover_classification_semantics_audit(
+            tabular_qa,
+            shapefile_qa_report,
+        )
         crosswalk_gate = build_linear_reference_crosswalk_gate(
             environmental_metadata,
             environmental_table_qa_report,
             tabular_qa,
         )
         return {
-            "schema_version": "1.1.0",
+            "schema_version": "1.2.0",
             "project": "ANALOG-X",
             "status": "downloaded_for_integrity_review_not_scientifically_validated",
             "linear_reference_crosswalk": crosswalk_gate,
+            "landcover_classification_semantics_audit": classification_semantics_audit,
             "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "total_files_downloaded": sum(row["files_downloaded"] for row in source_reports),
             "total_bytes_downloaded": total_bytes,
@@ -1298,6 +1308,7 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
                 "The 58-table DunefieldI identifiers and 24-site table Site_No identifiers are not assumed to share a namespace; no crosswalk is created.",
                 "The 449 MB raster archive is intentionally excluded from this first intake.",
                 "Source-published ActiveSand/InactiveSand classes are preserved as external reference categories, not converted into ANALOG-X benchmark labels.",
+                "The USGS shapefile and tabular definitions differ at the exact 20% vegetation/biocrust boundary; the peer-reviewed mapping method is multi-criterion, and Dune_Inact_Cover is a whole-dunefield inactive-area share rather than polygon-level vegetation cover. Do not recode the source classes without source-author clarification.",
             ],
         }
     finally:
