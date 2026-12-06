@@ -101,17 +101,24 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         ]
         env_records.extend(
             {"dunefield_id": str(i), "dunefield": f"Reference{i}", "river_mile_from_lees_ferry": 50.0 + i}
-            for i in range(4, 59)
+            for i in range(4, 57)
         )
+        env_records.extend([
+            {"dunefield_id": "57", "dunefield": "NearTieA", "river_mile_from_lees_ferry": 20.0},
+            {"dunefield_id": "58", "dunefield": "NearTieB", "river_mile_from_lees_ferry": 20.02},
+        ])
         env_table_qa = {"river_chainage_records": env_records}
         km_for_rm_10_0 = (10.0 + 15.85) * 1.609344
+        km_for_rm_20_005 = (20.005 + 15.85) * 1.609344
         site_records = [
             {"site_no": 1, "km_from_glen_canyon_dam": 24.1},
             {"site_no": 2, "km_from_glen_canyon_dam": km_for_rm_10_0},
+            {"site_no": 3, "km_from_glen_canyon_dam": km_for_rm_10_0},
+            {"site_no": 4, "km_from_glen_canyon_dam": km_for_rm_20_005},
         ]
         site_records.extend(
             {"site_no": site_no, "km_from_glen_canyon_dam": 140.0 + site_no}
-            for site_no in range(3, 25)
+            for site_no in range(5, 25)
         )
         tabular_qa = {
             "distance_reference_field": km_qa,
@@ -146,6 +153,37 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
             gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["absolute_chainage_difference_miles"],
             1.5,
             places=8,
+        )
+        diagnostic = gate["normalized_chainage_proximity_diagnostic"]
+        site_two = next(row for row in diagnostic["topographic_sites"] if row["site_no"] == 2)
+        self.assertEqual(
+            site_two["second_nearest_environmental_reference_by_chainage_only"]["dunefield"],
+            "BadgerRight",
+        )
+        self.assertAlmostEqual(site_two["second_nearest_absolute_chainage_difference_miles"], 1.9, places=8)
+        self.assertAlmostEqual(site_two["nearest_candidate_margin_miles"], 0.4, places=8)
+        self.assertEqual(site_two["nearest_reference_topographic_site_count"], 2)
+        self.assertTrue(site_two["nearest_reference_reused"])
+        self.assertEqual(
+            diagnostic["duplicate_topographic_chainage_groups"],
+            [{"km_from_glen_canyon_dam": km_for_rm_10_0, "site_nos": [2, 3]}],
+        )
+        self.assertGreater(diagnostic["reused_nearest_environmental_reference_count"], 0)
+        self.assertGreater(diagnostic["topographic_sites_assigned_to_reused_reference_count"], 0)
+        self.assertAlmostEqual(diagnostic["topographic_km_source_resolution_miles"], 0.1 / 1.609344)
+        self.assertEqual(
+            diagnostic["site_nos_with_margin_at_or_below_one_km_source_resolution"],
+            [4, 7],
+        )
+        site_four = next(row for row in diagnostic["topographic_sites"] if row["site_no"] == 4)
+        self.assertTrue(site_four["nearest_candidate_margin_at_or_below_one_km_source_resolution"])
+        self.assertEqual(
+            gate["reference_conversion"]["environmental_tenth_mile_source_resolution"],
+            None,
+        )
+        self.assertIn(
+            "not a positional-error estimate",
+            gate["reference_conversion"]["precision_note"],
         )
         self.assertIn("Lees Ferry", gate["environmental_dataset_field"]["reference_origin"])
         self.assertIn("Glen Canyon Dam", gate["topographic_dataset_field"]["reference_origin"])
