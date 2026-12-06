@@ -470,6 +470,82 @@ def validate_site_interval_uniqueness(rows: list[dict[str, Any]]) -> int:
     return len(seen)
 
 
+PUBLISHED_INACTIVE_COVER_TABLE1_PERCENT: dict[int, float] = {
+    1: 8.1, 2: 0.0, 3: 15.4, 4: 58.5, 5: 57.6, 6: 12.5,
+    7: 77.7, 8: 22.2, 9: 79.5, 10: 43.8, 11: 15.1, 12: 39.4,
+    13: 34.8, 14: 20.9, 15: 10.3, 16: 60.4, 17: 69.9, 18: 42.6,
+    19: 52.0, 20: 72.3, 21: 56.3, 22: 50.8, 23: 39.6, 24: 40.6,
+}
+
+
+def crosscheck_inactive_cover_against_published_table1(
+    site_values: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Compare the raw USGS field against the paper's one-decimal Table 1 values."""
+    observed = {
+        int(row["site_no"]): float(row["dunefield_inactive_area_percent"])
+        for row in site_values
+    }
+    expected_sites = set(PUBLISHED_INACTIVE_COVER_TABLE1_PERCENT)
+    observed_sites = set(observed)
+    if observed_sites != expected_sites:
+        raise ValueError(
+            "Dune_Inact_Cover site IDs do not match peer-reviewed Table 1: "
+            f"missing={sorted(expected_sites - observed_sites)}, unexpected={sorted(observed_sites - expected_sites)}"
+        )
+
+    comparisons = []
+    for site_no in sorted(expected_sites):
+        source_value = observed[site_no]
+        published_value = PUBLISHED_INACTIVE_COVER_TABLE1_PERCENT[site_no]
+        difference = source_value - published_value
+        absolute_difference = abs(difference)
+        comparisons.append({
+            "site_no": site_no,
+            "source_dunefield_inactive_area_percent": source_value,
+            "published_table1_inactive_sand_cover_percent_1dp": published_value,
+            "source_minus_published_percentage_points": difference,
+            "absolute_difference_percentage_points": absolute_difference,
+        })
+
+    max_difference = max(row["absolute_difference_percentage_points"] for row in comparisons)
+    rounding_tolerance = 0.051
+    if max_difference > rounding_tolerance:
+        outliers = [
+            row for row in comparisons
+            if row["absolute_difference_percentage_points"] > rounding_tolerance
+        ]
+        raise ValueError(
+            "Dune_Inact_Cover does not reproduce published Table 1 within the one-decimal rounding tolerance: "
+            f"{outliers!r}"
+        )
+
+    return {
+        "status": "all_24_site_values_reproduce_published_table1_within_one_decimal_rounding",
+        "source_field": "Dune_Inact_Cover",
+        "published_comparison": {
+            "citation": "Caster et al. (2026), Journal of Geophysical Research: Earth Surface, Table 1",
+            "doi": "10.1029/2025JF009087",
+            "url": "https://doi.org/10.1029/2025JF009087",
+            "published_column": "Inactive sand cover (%)",
+            "published_precision_decimal_places": 1,
+            "tolerance_percentage_points": rounding_tolerance,
+        },
+        "site_count_compared": len(comparisons),
+        "sites_within_tolerance": len(comparisons),
+        "maximum_absolute_difference_percentage_points": max_difference,
+        "mean_absolute_difference_percentage_points": statistics.mean(
+            row["absolute_difference_percentage_points"] for row in comparisons
+        ),
+        "site_comparisons": comparisons,
+        "interpretation_limit": (
+            "This reproduces the paper's rounded whole-dunefield inactive-sand area shares from the source CSV. "
+            "It does not compare or validate polygon-level vegetation/biocrust percentages and does not resolve "
+            "the exact-20% polygon classification boundary."
+        ),
+    }
+
+
 def summarize_inactive_cover_by_site(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Summarize Dune_Inact_Cover without confusing it with polygon vegetation cover."""
     values_by_site: dict[int, float] = {}
@@ -678,6 +754,11 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
         paired_t3["interval_definition"] = t3_definition
         inactive_cover_metadata = parse_fgdc_domains(tabular_metadata, "Dune_Inact_Cover")
         inactive_cover_site_summary = summarize_inactive_cover_by_site(rows)
+        inactive_cover_site_summary["published_table1_crosscheck"] = (
+            crosscheck_inactive_cover_against_published_table1(
+                inactive_cover_site_summary["site_values"]
+            )
+        )
         km_reference_metadata = parse_fgdc_domains(tabular_metadata, "KM")
         km_reference = km_reference_metadata.get("attribute") or {}
         km_definition = str(km_reference.get("definition") or "")
@@ -1286,7 +1367,7 @@ def build_report(discovery: dict[str, Any], output_dir: Path, session: requests.
             tabular_qa,
         )
         return {
-            "schema_version": "1.2.0",
+            "schema_version": "1.3.0",
             "project": "ANALOG-X",
             "status": "downloaded_for_integrity_review_not_scientifically_validated",
             "linear_reference_crosswalk": crosswalk_gate,
