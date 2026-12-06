@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "project": "ANALOG-X",
   "status": "downloaded_for_integrity_review_not_scientifically_validated",
   "linear_reference_crosswalk": {
@@ -642,7 +642,165 @@
     ],
     "interpretation_limit": "Raw TENTH_MILE and KM values have different units and zero points, so direct numeric joins remain invalid. A source-backed affine normalization allows chainage proximity analysis, but nearest/second-nearest proximity and reuse counts do not validate site identity."
   },
-  "generated_at_utc": "2026-12-06T12:46:47+00:00",
+  "landcover_classification_semantics_audit": {
+    "status": "source_metadata_threshold_wording_mismatch_multi_criterion_paper_method_preserved_no_reclassification",
+    "source_classes_preserved_without_reclassification": true,
+    "analogue_or_benchmark_labels_created": 0,
+    "threshold_wording_comparison": {
+      "shapefile_class_field": "Class",
+      "shapefile_inactive_sand_domain": "20% or more vegetation or biocrust cover",
+      "shapefile_threshold_interpretation": "20% or more (>=20%)",
+      "tabular_field": "Dune_Inact_Cover",
+      "tabular_field_definition": "Percentage of dunefield classified as inactive sand based on the associated LandCoverClass_2021.shp. Inactive sand represents river sourced sand within a defined dune field with annual grass and/or biocrust cover greater than 20% and no visible indicators of aeolian transport.",
+      "tabular_threshold_interpretation": "greater than 20% (>20%) plus no visible indicators of aeolian transport",
+      "wording_differs_at_exactly_20_percent": true,
+      "boundary_status": "unresolved_in_source_metadata; exact-20 polygon-level cover observations are not supplied"
+    },
+    "published_peer_reviewed_method": {
+      "title": "Fluvially Sourced Sediment Supply and Climate Modulate Morphodynamics and State Transitions in Bistable Aeolian Dunefields",
+      "doi": "10.1029/2025JF009087",
+      "url": "https://doi.org/10.1029/2025JF009087",
+      "method_summary": "The paper mapped active aeolian sand as highly reflective sand with unvegetated, non-biocrusted dune morphology and/or field evidence of recent aeolian transport (including wind ripples, lee sand shadows, or observed transport); vegetation within the active portion was below 20%. Inactive sand was mapped where the dominant substrate was sand and one of the paper's inactivity cues applied: vegetation/biocrust cover above 20%; dune morphology without evidence of recent aeolian transport; or sand surrounding active patches within a defined dunefield. The paper therefore describes a multi-criterion field interpretation, not a universal binary threshold based only on vegetation percentage.",
+      "method_is_single_threshold_only": false
+    },
+    "dune_inactive_cover_site_summary": {
+      "source_field": "Dune_Inact_Cover",
+      "source_record_count": 88,
+      "unique_site_count": 24,
+      "site_value_count": 24,
+      "minimum_percent": 0.0,
+      "median_percent": 41.61,
+      "maximum_percent": 79.48,
+      "site_count_exactly_20_percent": 0,
+      "site_nos_exactly_20_percent": [],
+      "closest_sites_to_20_percent": [
+        {
+          "site_no": 14,
+          "dunefield_inactive_area_percent": 20.88,
+          "absolute_difference_from_20_percentage_points": 0.879999999999999
+        },
+        {
+          "site_no": 8,
+          "dunefield_inactive_area_percent": 22.15,
+          "absolute_difference_from_20_percentage_points": 2.1499999999999986
+        },
+        {
+          "site_no": 3,
+          "dunefield_inactive_area_percent": 15.4,
+          "absolute_difference_from_20_percentage_points": 4.6
+        }
+      ],
+      "site_values": [
+        {
+          "site_no": 1,
+          "dunefield_inactive_area_percent": 8.05
+        },
+        {
+          "site_no": 2,
+          "dunefield_inactive_area_percent": 0.0
+        },
+        {
+          "site_no": 3,
+          "dunefield_inactive_area_percent": 15.4
+        },
+        {
+          "site_no": 4,
+          "dunefield_inactive_area_percent": 58.53
+        },
+        {
+          "site_no": 5,
+          "dunefield_inactive_area_percent": 57.65
+        },
+        {
+          "site_no": 6,
+          "dunefield_inactive_area_percent": 12.5
+        },
+        {
+          "site_no": 7,
+          "dunefield_inactive_area_percent": 77.68
+        },
+        {
+          "site_no": 8,
+          "dunefield_inactive_area_percent": 22.15
+        },
+        {
+          "site_no": 9,
+          "dunefield_inactive_area_percent": 79.48
+        },
+        {
+          "site_no": 10,
+          "dunefield_inactive_area_percent": 43.82
+        },
+        {
+          "site_no": 11,
+          "dunefield_inactive_area_percent": 15.14
+        },
+        {
+          "site_no": 12,
+          "dunefield_inactive_area_percent": 39.41
+        },
+        {
+          "site_no": 13,
+          "dunefield_inactive_area_percent": 34.8
+        },
+        {
+          "site_no": 14,
+          "dunefield_inactive_area_percent": 20.88
+        },
+        {
+          "site_no": 15,
+          "dunefield_inactive_area_percent": 10.32
+        },
+        {
+          "site_no": 16,
+          "dunefield_inactive_area_percent": 60.42
+        },
+        {
+          "site_no": 17,
+          "dunefield_inactive_area_percent": 69.95
+        },
+        {
+          "site_no": 18,
+          "dunefield_inactive_area_percent": 42.58
+        },
+        {
+          "site_no": 19,
+          "dunefield_inactive_area_percent": 52.0
+        },
+        {
+          "site_no": 20,
+          "dunefield_inactive_area_percent": 72.28
+        },
+        {
+          "site_no": 21,
+          "dunefield_inactive_area_percent": 56.26
+        },
+        {
+          "site_no": 22,
+          "dunefield_inactive_area_percent": 50.82
+        },
+        {
+          "site_no": 23,
+          "dunefield_inactive_area_percent": 39.59
+        },
+        {
+          "site_no": 24,
+          "dunefield_inactive_area_percent": 40.64
+        }
+      ],
+      "is_polygon_level_vegetation_or_biocrust_cover": false,
+      "interpretation_limit": "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class."
+    },
+    "why_the_site_field_cannot_resolve_the_boundary": "Dune_Inact_Cover measures the share of each whole dunefield mapped as InactiveSand, based on the shapefile classes. It is not the percentage of vegetation/biocrust cover within an individual polygon. An absence of site-level values exactly equal to 20% is therefore not evidence that no polygon has exactly 20% vegetation/biocrust cover.",
+    "required_before_numeric_class_reinterpretation": [
+      "Obtain source-author clarification of the >=20% versus >20% metadata wording.",
+      "Obtain polygon-level vegetation/biocrust cover observations or an authoritative per-polygon decision rule.",
+      "Preserve the published ActiveSand/InactiveSand feature labels as external source categories until clarification.",
+      "Do not infer a binary label from Dune_Inact_Cover or silently change the exact-20% boundary."
+    ],
+    "interpretation_limit": "This is a source-definition consistency audit, not evidence that any polygon is misclassified. It does not create a project benchmark label set or validate Earth-Mars transferability."
+  },
+  "generated_at_utc": "2026-12-06T12:57:46+00:00",
   "total_files_downloaded": 5,
   "total_bytes_downloaded": 12239211,
   "sources": [
@@ -1831,6 +1989,134 @@
                   }
                 ]
               },
+              "inactive_cover_site_summary": {
+                "source_field": "Dune_Inact_Cover",
+                "source_record_count": 88,
+                "unique_site_count": 24,
+                "site_value_count": 24,
+                "minimum_percent": 0.0,
+                "median_percent": 41.61,
+                "maximum_percent": 79.48,
+                "site_count_exactly_20_percent": 0,
+                "site_nos_exactly_20_percent": [],
+                "closest_sites_to_20_percent": [
+                  {
+                    "site_no": 14,
+                    "dunefield_inactive_area_percent": 20.88,
+                    "absolute_difference_from_20_percentage_points": 0.879999999999999
+                  },
+                  {
+                    "site_no": 8,
+                    "dunefield_inactive_area_percent": 22.15,
+                    "absolute_difference_from_20_percentage_points": 2.1499999999999986
+                  },
+                  {
+                    "site_no": 3,
+                    "dunefield_inactive_area_percent": 15.4,
+                    "absolute_difference_from_20_percentage_points": 4.6
+                  }
+                ],
+                "site_values": [
+                  {
+                    "site_no": 1,
+                    "dunefield_inactive_area_percent": 8.05
+                  },
+                  {
+                    "site_no": 2,
+                    "dunefield_inactive_area_percent": 0.0
+                  },
+                  {
+                    "site_no": 3,
+                    "dunefield_inactive_area_percent": 15.4
+                  },
+                  {
+                    "site_no": 4,
+                    "dunefield_inactive_area_percent": 58.53
+                  },
+                  {
+                    "site_no": 5,
+                    "dunefield_inactive_area_percent": 57.65
+                  },
+                  {
+                    "site_no": 6,
+                    "dunefield_inactive_area_percent": 12.5
+                  },
+                  {
+                    "site_no": 7,
+                    "dunefield_inactive_area_percent": 77.68
+                  },
+                  {
+                    "site_no": 8,
+                    "dunefield_inactive_area_percent": 22.15
+                  },
+                  {
+                    "site_no": 9,
+                    "dunefield_inactive_area_percent": 79.48
+                  },
+                  {
+                    "site_no": 10,
+                    "dunefield_inactive_area_percent": 43.82
+                  },
+                  {
+                    "site_no": 11,
+                    "dunefield_inactive_area_percent": 15.14
+                  },
+                  {
+                    "site_no": 12,
+                    "dunefield_inactive_area_percent": 39.41
+                  },
+                  {
+                    "site_no": 13,
+                    "dunefield_inactive_area_percent": 34.8
+                  },
+                  {
+                    "site_no": 14,
+                    "dunefield_inactive_area_percent": 20.88
+                  },
+                  {
+                    "site_no": 15,
+                    "dunefield_inactive_area_percent": 10.32
+                  },
+                  {
+                    "site_no": 16,
+                    "dunefield_inactive_area_percent": 60.42
+                  },
+                  {
+                    "site_no": 17,
+                    "dunefield_inactive_area_percent": 69.95
+                  },
+                  {
+                    "site_no": 18,
+                    "dunefield_inactive_area_percent": 42.58
+                  },
+                  {
+                    "site_no": 19,
+                    "dunefield_inactive_area_percent": 52.0
+                  },
+                  {
+                    "site_no": 20,
+                    "dunefield_inactive_area_percent": 72.28
+                  },
+                  {
+                    "site_no": 21,
+                    "dunefield_inactive_area_percent": 56.26
+                  },
+                  {
+                    "site_no": 22,
+                    "dunefield_inactive_area_percent": 50.82
+                  },
+                  {
+                    "site_no": 23,
+                    "dunefield_inactive_area_percent": 39.59
+                  },
+                  {
+                    "site_no": 24,
+                    "dunefield_inactive_area_percent": 40.64
+                  }
+                ],
+                "is_polygon_level_vegetation_or_biocrust_cover": false,
+                "interpretation_limit": "Dune_Inact_Cover is the percentage of the entire dunefield mapped as inactive sand. It is not the vegetation/biocrust cover percentage within each polygon and cannot resolve whether a polygon at exactly 20% cover belongs to the ActiveSand or InactiveSand class."
+              },
               "distance_reference_field": {
                 "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
                 "domains": [],
@@ -1843,7 +2129,7 @@
                   }
                 ]
               },
-              "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
+              "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. The peer-reviewed mapping method is multi-criterion: inactivity can also be assigned where recent aeolian-transport indicators are absent or where inactive sand surrounds active patches. Dune_Inact_Cover is the share of the entire dunefield mapped as inactive, not polygon-level vegetation/biocrust cover. Preserve source-published categories and do not reclassify the exact 20% boundary without source-author clarification.",
               "t3_2013_2021_published_summary_reproduction": {
                 "Dune_Ztot": {
                   "computed": {
@@ -3342,6 +3628,7 @@
     "The 2021 land-cover shapefile CRS is verified from its .prj as EPSG:6404 (NAD83(2011) / Arizona Central, metres); 78 of 331 raw features are flagged for ring self-intersections. No geometry repair is persisted, and source-author review is required before polygon-area or candidate-intersection use.",
     "The 58-table DunefieldI identifiers and 24-site table Site_No identifiers are not assumed to share a namespace; no crosswalk is created.",
     "The 449 MB raster archive is intentionally excluded from this first intake.",
-    "Source-published ActiveSand/InactiveSand classes are preserved as external reference categories, not converted into ANALOG-X benchmark labels."
+    "Source-published ActiveSand/InactiveSand classes are preserved as external reference categories, not converted into ANALOG-X benchmark labels.",
+    "The USGS shapefile and tabular definitions differ at the exact 20% vegetation/biocrust boundary; the peer-reviewed mapping method is multi-criterion, and Dune_Inact_Cover is a whole-dunefield inactive-area share rather than polygon-level vegetation cover. Do not recode the source classes without source-author clarification."
   ]
 }
