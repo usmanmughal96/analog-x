@@ -173,7 +173,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertAlmostEqual(diagnostic["topographic_km_source_resolution_miles"], 0.1 / 1.609344)
         self.assertEqual(
             diagnostic["site_nos_with_margin_at_or_below_one_km_source_resolution"],
-            [4],
+            [4, 7],
         )
         site_four = next(row for row in diagnostic["topographic_sites"] if row["site_no"] == 4)
         self.assertTrue(site_four["nearest_candidate_margin_at_or_below_one_km_source_resolution"])
