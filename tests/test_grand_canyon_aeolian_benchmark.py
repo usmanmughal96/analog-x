@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts.fetch_grand_canyon_aeolian_benchmark import (
     SOURCES,
     build_report,
+    build_geometry_issue_ledger,
     build_linear_reference_crosswalk_gate,
     csv_summary,
     environmental_metadata_qa,
@@ -212,6 +213,67 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertTrue(report["shapefile_groups"][0]["has_shp_shx_dbf"])
         self.assertTrue(report["shapefile_groups"][0]["has_prj"])
         self.assertEqual(report["csv_tables"][0]["record_count"], 1)
+
+    def test_geometry_issue_ledger_identifies_invalid_features_and_overlap_pairs(self):
+        from shapely.geometry import Polygon
+
+        bow_tie = Polygon([(0, 0), (2, 2), (0, 2), (2, 0), (0, 0)])
+        covering_polygon = Polygon([(0, 0), (2, 0), (2, 2), (0, 2), (0, 0)])
+        separate_polygon = Polygon([(5, 5), (6, 5), (6, 6), (5, 6), (5, 5)])
+        self.assertFalse(bow_tie.is_valid)
+
+        features = [
+            {
+                "source_feature_index_0_based": 0,
+                "source_record_number_1_based": 1,
+                "site_no": 1,
+                "class": "ActiveSand",
+                "zone": "Dunefield",
+                "geometry": bow_tie,
+            },
+            {
+                "source_feature_index_0_based": 1,
+                "source_record_number_1_based": 2,
+                "site_no": 1,
+                "class": "BasalMaterial",
+                "zone": "Dunefield",
+                "geometry": covering_polygon,
+            },
+            {
+                "source_feature_index_0_based": 2,
+                "source_record_number_1_based": 3,
+                "site_no": 2,
+                "class": "InactiveSand",
+                "zone": "Adjacent",
+                "geometry": separate_polygon,
+            },
+        ]
+
+        ledger = build_geometry_issue_ledger(features)
+        self.assertEqual(ledger["invalid_geometry_count"], 1)
+        invalid = ledger["invalid_feature_ledger"][0]
+        self.assertEqual(invalid["source_feature_index_0_based"], 0)
+        self.assertEqual(invalid["source_record_number_1_based"], 1)
+        self.assertEqual(invalid["site_no"], 1)
+        self.assertEqual(invalid["class"], "ActiveSand")
+        self.assertIn("Ring Self-intersection", invalid["validity_reason"])
+        self.assertEqual(ledger["invalid_geometry_counts_by_site"], [
+            {"site_no": 1, "invalid_feature_count": 1}
+        ])
+
+        self.assertEqual(ledger["cross_class_overlap_pair_count_over_0_1_m2"], 1)
+        overlap = ledger["cross_class_overlap_pair_ledger"][0]
+        self.assertEqual(overlap["site_no"], 1)
+        self.assertEqual(overlap["zone"], "Dunefield")
+        self.assertEqual(overlap["left_source_record_number_1_based"], 1)
+        self.assertEqual(overlap["left_class"], "ActiveSand")
+        self.assertEqual(overlap["right_source_record_number_1_based"], 2)
+        self.assertEqual(overlap["right_class"], "BasalMaterial")
+        self.assertGreater(overlap["overlap_area_m2_after_in_memory_make_valid"], 0.1)
+
+        self.assertFalse(bow_tie.is_valid)
+        self.assertFalse(ledger["raw_geometries_modified_or_rewritten"])
+        self.assertIn("no persistent feature-ID", ledger["feature_identifier_note"])
 
     def test_zip_inventory_rejects_path_traversal(self):
         raw = make_zip({"../outside.txt": b"bad"})
