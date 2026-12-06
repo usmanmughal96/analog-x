@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3.0",
+  "schema_version": "1.4.0",
   "project": "ANALOG-X",
   "status": "downloaded_for_integrity_review_not_scientifically_validated",
   "linear_reference_crosswalk": {
@@ -39,6 +39,233 @@
         }
       ],
       "reference_origin": "Glen Canyon Dam, measured downstream along the Colorado River"
+    },
+    "published_table1_chainage_comparison": {
+      "status": "two_site_values_differ_beyond_integer_table_and_source_resolution",
+      "source_field": "KM",
+      "published_comparison": {
+        "citation": "Caster et al. (2026), Journal of Geophysical Research: Earth Surface, Table 1",
+        "doi": "10.1029/2025JF009087",
+        "url": "https://doi.org/10.1029/2025JF009087",
+        "published_column": "River KM",
+        "published_units": "kilometers downstream from Glen Canyon Dam",
+        "published_precision_decimal_places": 0
+      },
+      "source_definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
+      "source_resolution_km": 0.1,
+      "comparison_tolerance_km": 0.55,
+      "tolerance_rule": "0.5 km half-width for integer Table 1 values plus half the 0.1 km USGS source resolution",
+      "site_count_compared": 24,
+      "site_count_within_tolerance": 22,
+      "site_count_outside_tolerance": 2,
+      "maximum_absolute_difference_km": 1.8000000000000114,
+      "mean_absolute_difference_km": 0.3416666666666674,
+      "sites_outside_tolerance": [
+        {
+          "site_no": 13,
+          "source_km_from_glen_canyon_dam": 220.4,
+          "published_table1_river_km_integer": 221,
+          "source_minus_published_km": -0.5999999999999943,
+          "absolute_difference_km": 0.5999999999999943
+        },
+        {
+          "site_no": 16,
+          "source_km_from_glen_canyon_dam": 246.2,
+          "published_table1_river_km_integer": 248,
+          "source_minus_published_km": -1.8000000000000114,
+          "absolute_difference_km": 1.8000000000000114
+        }
+      ],
+      "duplicate_source_chainage_groups": [
+        {
+          "source_km_from_glen_canyon_dam": 220.4,
+          "site_nos": [
+            12,
+            13
+          ],
+          "published_table1_river_km_by_site": [
+            {
+              "site_no": 12,
+              "published_table1_river_km_integer": 220
+            },
+            {
+              "site_no": 13,
+              "published_table1_river_km_integer": 221
+            }
+          ]
+        }
+      ],
+      "site_comparisons": [
+        {
+          "site_no": 1,
+          "source_km_from_glen_canyon_dam": 24.1,
+          "published_table1_river_km_integer": 24,
+          "source_minus_published_km": 0.10000000000000142,
+          "absolute_difference_km": 0.10000000000000142
+        },
+        {
+          "site_no": 2,
+          "source_km_from_glen_canyon_dam": 41.8,
+          "published_table1_river_km_integer": 42,
+          "source_minus_published_km": -0.20000000000000284,
+          "absolute_difference_km": 0.20000000000000284
+        },
+        {
+          "site_no": 3,
+          "source_km_from_glen_canyon_dam": 63.6,
+          "published_table1_river_km_integer": 64,
+          "source_minus_published_km": -0.3999999999999986,
+          "absolute_difference_km": 0.3999999999999986
+        },
+        {
+          "site_no": 4,
+          "source_km_from_glen_canyon_dam": 104.6,
+          "published_table1_river_km_integer": 105,
+          "source_minus_published_km": -0.4000000000000057,
+          "absolute_difference_km": 0.4000000000000057
+        },
+        {
+          "site_no": 5,
+          "source_km_from_glen_canyon_dam": 117.5,
+          "published_table1_river_km_integer": 117,
+          "source_minus_published_km": 0.5,
+          "absolute_difference_km": 0.5
+        },
+        {
+          "site_no": 6,
+          "source_km_from_glen_canyon_dam": 120.7,
+          "published_table1_river_km_integer": 121,
+          "source_minus_published_km": -0.29999999999999716,
+          "absolute_difference_km": 0.29999999999999716
+        },
+        {
+          "site_no": 7,
+          "source_km_from_glen_canyon_dam": 133.5,
+          "published_table1_river_km_integer": 134,
+          "source_minus_published_km": -0.5,
+          "absolute_difference_km": 0.5
+        },
+        {
+          "site_no": 8,
+          "source_km_from_glen_canyon_dam": 136.8,
+          "published_table1_river_km_integer": 137,
+          "source_minus_published_km": -0.19999999999998863,
+          "absolute_difference_km": 0.19999999999998863
+        },
+        {
+          "site_no": 9,
+          "source_km_from_glen_canyon_dam": 137.6,
+          "published_table1_river_km_integer": 138,
+          "source_minus_published_km": -0.4000000000000057,
+          "absolute_difference_km": 0.4000000000000057
+        },
+        {
+          "site_no": 10,
+          "source_km_from_glen_canyon_dam": 148.0,
+          "published_table1_river_km_integer": 148,
+          "source_minus_published_km": 0.0,
+          "absolute_difference_km": 0.0
+        },
+        {
+          "site_no": 11,
+          "source_km_from_glen_canyon_dam": 175.4,
+          "published_table1_river_km_integer": 175,
+          "source_minus_published_km": 0.4000000000000057,
+          "absolute_difference_km": 0.4000000000000057
+        },
+        {
+          "site_no": 12,
+          "source_km_from_glen_canyon_dam": 220.4,
+          "published_table1_river_km_integer": 220,
+          "source_minus_published_km": 0.4000000000000057,
+          "absolute_difference_km": 0.4000000000000057
+        },
+        {
+          "site_no": 13,
+          "source_km_from_glen_canyon_dam": 220.4,
+          "published_table1_river_km_integer": 221,
+          "source_minus_published_km": -0.5999999999999943,
+          "absolute_difference_km": 0.5999999999999943
+        },
+        {
+          "site_no": 14,
+          "source_km_from_glen_canyon_dam": 222.0,
+          "published_table1_river_km_integer": 222,
+          "source_minus_published_km": 0.0,
+          "absolute_difference_km": 0.0
+        },
+        {
+          "site_no": 15,
+          "source_km_from_glen_canyon_dam": 225.3,
+          "published_table1_river_km_integer": 225,
+          "source_minus_published_km": 0.30000000000001137,
+          "absolute_difference_km": 0.30000000000001137
+        },
+        {
+          "site_no": 16,
+          "source_km_from_glen_canyon_dam": 246.2,
+          "published_table1_river_km_integer": 248,
+          "source_minus_published_km": -1.8000000000000114,
+          "absolute_difference_km": 1.8000000000000114
+        },
+        {
+          "site_no": 17,
+          "source_km_from_glen_canyon_dam": 300.9,
+          "published_table1_river_km_integer": 301,
+          "source_minus_published_km": -0.10000000000002274,
+          "absolute_difference_km": 0.10000000000002274
+        },
+        {
+          "site_no": 18,
+          "source_km_from_glen_canyon_dam": 329.8,
+          "published_table1_river_km_integer": 330,
+          "source_minus_published_km": -0.19999999999998863,
+          "absolute_difference_km": 0.19999999999998863
+        },
+        {
+          "site_no": 19,
+          "source_km_from_glen_canyon_dam": 349.2,
+          "published_table1_river_km_integer": 349,
+          "source_minus_published_km": 0.19999999999998863,
+          "absolute_difference_km": 0.19999999999998863
+        },
+        {
+          "site_no": 20,
+          "source_km_from_glen_canyon_dam": 358.8,
+          "published_table1_river_km_integer": 359,
+          "source_minus_published_km": -0.19999999999998863,
+          "absolute_difference_km": 0.19999999999998863
+        },
+        {
+          "site_no": 21,
+          "source_km_from_glen_canyon_dam": 364.4,
+          "published_table1_river_km_integer": 364,
+          "source_minus_published_km": 0.39999999999997726,
+          "absolute_difference_km": 0.39999999999997726
+        },
+        {
+          "site_no": 22,
+          "source_km_from_glen_canyon_dam": 365.2,
+          "published_table1_river_km_integer": 365,
+          "source_minus_published_km": 0.19999999999998863,
+          "absolute_difference_km": 0.19999999999998863
+        },
+        {
+          "site_no": 23,
+          "source_km_from_glen_canyon_dam": 381.3,
+          "published_table1_river_km_integer": 381,
+          "source_minus_published_km": 0.30000000000001137,
+          "absolute_difference_km": 0.30000000000001137
+        },
+        {
+          "site_no": 24,
+          "source_km_from_glen_canyon_dam": 382.9,
+          "published_table1_river_km_integer": 383,
+          "source_minus_published_km": -0.10000000000002274,
+          "absolute_difference_km": 0.10000000000002274
+        }
+      ],
+      "interpretation_limit": "Both sources define downstream distance from Glen Canyon Dam, but their rounded site values do not fully reproduce one another. The deviations at Sites 13 and 16 are retained as source-to-paper consistency flags, not silently corrected or attributed to a specific cause. The source KM field also assigns 220.4 km to both Sites 12 and 13 while Table 1 lists 220 and 221 km. This audit does not decide which published/source value is more accurate, establish site-position uncertainty, or create a new site-identity crosswalk."
     },
     "reference_conversion": {
       "source_title": "Colorado River milage system and ancillary attribute data for connecting to hydrodynamic model output in Glen Canyon, AZ",
@@ -987,7 +1214,7 @@
     ],
     "interpretation_limit": "This is a source-definition consistency audit, not evidence that any polygon is misclassified. It does not create a project benchmark label set or validate Earth-Mars transferability."
   },
-  "generated_at_utc": "2026-12-06T13:04:44+00:00",
+  "generated_at_utc": "2026-12-06T13:15:38+00:00",
   "total_files_downloaded": 5,
   "total_bytes_downloaded": 12239211,
   "sources": [
@@ -2136,6 +2363,233 @@
                   "km_from_glen_canyon_dam": 382.9
                 }
               ],
+              "river_km_published_table1_crosscheck": {
+                "status": "two_site_values_differ_beyond_integer_table_and_source_resolution",
+                "source_field": "KM",
+                "published_comparison": {
+                  "citation": "Caster et al. (2026), Journal of Geophysical Research: Earth Surface, Table 1",
+                  "doi": "10.1029/2025JF009087",
+                  "url": "https://doi.org/10.1029/2025JF009087",
+                  "published_column": "River KM",
+                  "published_units": "kilometers downstream from Glen Canyon Dam",
+                  "published_precision_decimal_places": 0
+                },
+                "source_definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
+                "source_resolution_km": 0.1,
+                "comparison_tolerance_km": 0.55,
+                "tolerance_rule": "0.5 km half-width for integer Table 1 values plus half the 0.1 km USGS source resolution",
+                "site_count_compared": 24,
+                "site_count_within_tolerance": 22,
+                "site_count_outside_tolerance": 2,
+                "maximum_absolute_difference_km": 1.8000000000000114,
+                "mean_absolute_difference_km": 0.3416666666666674,
+                "sites_outside_tolerance": [
+                  {
+                    "site_no": 13,
+                    "source_km_from_glen_canyon_dam": 220.4,
+                    "published_table1_river_km_integer": 221,
+                    "source_minus_published_km": -0.5999999999999943,
+                    "absolute_difference_km": 0.5999999999999943
+                  },
+                  {
+                    "site_no": 16,
+                    "source_km_from_glen_canyon_dam": 246.2,
+                    "published_table1_river_km_integer": 248,
+                    "source_minus_published_km": -1.8000000000000114,
+                    "absolute_difference_km": 1.8000000000000114
+                  }
+                ],
+                "duplicate_source_chainage_groups": [
+                  {
+                    "source_km_from_glen_canyon_dam": 220.4,
+                    "site_nos": [
+                      12,
+                      13
+                    ],
+                    "published_table1_river_km_by_site": [
+                      {
+                        "site_no": 12,
+                        "published_table1_river_km_integer": 220
+                      },
+                      {
+                        "site_no": 13,
+                        "published_table1_river_km_integer": 221
+                      }
+                    ]
+                  }
+                ],
+                "site_comparisons": [
+                  {
+                    "site_no": 1,
+                    "source_km_from_glen_canyon_dam": 24.1,
+                    "published_table1_river_km_integer": 24,
+                    "source_minus_published_km": 0.10000000000000142,
+                    "absolute_difference_km": 0.10000000000000142
+                  },
+                  {
+                    "site_no": 2,
+                    "source_km_from_glen_canyon_dam": 41.8,
+                    "published_table1_river_km_integer": 42,
+                    "source_minus_published_km": -0.20000000000000284,
+                    "absolute_difference_km": 0.20000000000000284
+                  },
+                  {
+                    "site_no": 3,
+                    "source_km_from_glen_canyon_dam": 63.6,
+                    "published_table1_river_km_integer": 64,
+                    "source_minus_published_km": -0.3999999999999986,
+                    "absolute_difference_km": 0.3999999999999986
+                  },
+                  {
+                    "site_no": 4,
+                    "source_km_from_glen_canyon_dam": 104.6,
+                    "published_table1_river_km_integer": 105,
+                    "source_minus_published_km": -0.4000000000000057,
+                    "absolute_difference_km": 0.4000000000000057
+                  },
+                  {
+                    "site_no": 5,
+                    "source_km_from_glen_canyon_dam": 117.5,
+                    "published_table1_river_km_integer": 117,
+                    "source_minus_published_km": 0.5,
+                    "absolute_difference_km": 0.5
+                  },
+                  {
+                    "site_no": 6,
+                    "source_km_from_glen_canyon_dam": 120.7,
+                    "published_table1_river_km_integer": 121,
+                    "source_minus_published_km": -0.29999999999999716,
+                    "absolute_difference_km": 0.29999999999999716
+                  },
+                  {
+                    "site_no": 7,
+                    "source_km_from_glen_canyon_dam": 133.5,
+                    "published_table1_river_km_integer": 134,
+                    "source_minus_published_km": -0.5,
+                    "absolute_difference_km": 0.5
+                  },
+                  {
+                    "site_no": 8,
+                    "source_km_from_glen_canyon_dam": 136.8,
+                    "published_table1_river_km_integer": 137,
+                    "source_minus_published_km": -0.19999999999998863,
+                    "absolute_difference_km": 0.19999999999998863
+                  },
+                  {
+                    "site_no": 9,
+                    "source_km_from_glen_canyon_dam": 137.6,
+                    "published_table1_river_km_integer": 138,
+                    "source_minus_published_km": -0.4000000000000057,
+                    "absolute_difference_km": 0.4000000000000057
+                  },
+                  {
+                    "site_no": 10,
+                    "source_km_from_glen_canyon_dam": 148.0,
+                    "published_table1_river_km_integer": 148,
+                    "source_minus_published_km": 0.0,
+                    "absolute_difference_km": 0.0
+                  },
+                  {
+                    "site_no": 11,
+                    "source_km_from_glen_canyon_dam": 175.4,
+                    "published_table1_river_km_integer": 175,
+                    "source_minus_published_km": 0.4000000000000057,
+                    "absolute_difference_km": 0.4000000000000057
+                  },
+                  {
+                    "site_no": 12,
+                    "source_km_from_glen_canyon_dam": 220.4,
+                    "published_table1_river_km_integer": 220,
+                    "source_minus_published_km": 0.4000000000000057,
+                    "absolute_difference_km": 0.4000000000000057
+                  },
+                  {
+                    "site_no": 13,
+                    "source_km_from_glen_canyon_dam": 220.4,
+                    "published_table1_river_km_integer": 221,
+                    "source_minus_published_km": -0.5999999999999943,
+                    "absolute_difference_km": 0.5999999999999943
+                  },
+                  {
+                    "site_no": 14,
+                    "source_km_from_glen_canyon_dam": 222.0,
+                    "published_table1_river_km_integer": 222,
+                    "source_minus_published_km": 0.0,
+                    "absolute_difference_km": 0.0
+                  },
+                  {
+                    "site_no": 15,
+                    "source_km_from_glen_canyon_dam": 225.3,
+                    "published_table1_river_km_integer": 225,
+                    "source_minus_published_km": 0.30000000000001137,
+                    "absolute_difference_km": 0.30000000000001137
+                  },
+                  {
+                    "site_no": 16,
+                    "source_km_from_glen_canyon_dam": 246.2,
+                    "published_table1_river_km_integer": 248,
+                    "source_minus_published_km": -1.8000000000000114,
+                    "absolute_difference_km": 1.8000000000000114
+                  },
+                  {
+                    "site_no": 17,
+                    "source_km_from_glen_canyon_dam": 300.9,
+                    "published_table1_river_km_integer": 301,
+                    "source_minus_published_km": -0.10000000000002274,
+                    "absolute_difference_km": 0.10000000000002274
+                  },
+                  {
+                    "site_no": 18,
+                    "source_km_from_glen_canyon_dam": 329.8,
+                    "published_table1_river_km_integer": 330,
+                    "source_minus_published_km": -0.19999999999998863,
+                    "absolute_difference_km": 0.19999999999998863
+                  },
+                  {
+                    "site_no": 19,
+                    "source_km_from_glen_canyon_dam": 349.2,
+                    "published_table1_river_km_integer": 349,
+                    "source_minus_published_km": 0.19999999999998863,
+                    "absolute_difference_km": 0.19999999999998863
+                  },
+                  {
+                    "site_no": 20,
+                    "source_km_from_glen_canyon_dam": 358.8,
+                    "published_table1_river_km_integer": 359,
+                    "source_minus_published_km": -0.19999999999998863,
+                    "absolute_difference_km": 0.19999999999998863
+                  },
+                  {
+                    "site_no": 21,
+                    "source_km_from_glen_canyon_dam": 364.4,
+                    "published_table1_river_km_integer": 364,
+                    "source_minus_published_km": 0.39999999999997726,
+                    "absolute_difference_km": 0.39999999999997726
+                  },
+                  {
+                    "site_no": 22,
+                    "source_km_from_glen_canyon_dam": 365.2,
+                    "published_table1_river_km_integer": 365,
+                    "source_minus_published_km": 0.19999999999998863,
+                    "absolute_difference_km": 0.19999999999998863
+                  },
+                  {
+                    "site_no": 23,
+                    "source_km_from_glen_canyon_dam": 381.3,
+                    "published_table1_river_km_integer": 381,
+                    "source_minus_published_km": 0.30000000000001137,
+                    "absolute_difference_km": 0.30000000000001137
+                  },
+                  {
+                    "site_no": 24,
+                    "source_km_from_glen_canyon_dam": 382.9,
+                    "published_table1_river_km_integer": 383,
+                    "source_minus_published_km": -0.10000000000002274,
+                    "absolute_difference_km": 0.10000000000002274
+                  }
+                ],
+                "interpretation_limit": "Both sources define downstream distance from Glen Canyon Dam, but their rounded site values do not fully reproduce one another. The deviations at Sites 13 and 16 are retained as source-to-paper consistency flags, not silently corrected or attributed to a specific cause. The source KM field also assigns 220.4 km to both Sites 12 and 13 while Table 1 lists 220 and 221 km. This audit does not decide which published/source value is more accurate, establish site-position uncertainty, or create a new site-identity crosswalk."
+              },
               "survey_interval_counts": {
                 "T1": 16,
                 "T2": 24,
