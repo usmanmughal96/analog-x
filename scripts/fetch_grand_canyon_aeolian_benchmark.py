@@ -674,6 +674,7 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             raise ValueError(f"Source metadata does not verify T3 as 2013-2021: {t3_definition!r}")
         paired_t3["interval_definition"] = t3_definition
         inactive_cover_metadata = parse_fgdc_domains(tabular_metadata, "Dune_Inact_Cover")
+        inactive_cover_site_summary = summarize_inactive_cover_by_site(rows)
         km_reference_metadata = parse_fgdc_domains(tabular_metadata, "KM")
         km_reference = km_reference_metadata.get("attribute") or {}
         km_definition = str(km_reference.get("definition") or "")
@@ -693,8 +694,9 @@ def tabular_archive_qa(raw: bytes) -> dict[str, Any]:
             "survey_interval_counts": intervals,
             "survey_interval_definitions": interval_metadata["attribute"],
             "inactive_sand_cover_definition": inactive_cover_metadata["attribute"],
+            "inactive_cover_site_summary": inactive_cover_site_summary,
             "distance_reference_field": km_reference,
-            "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve source-published categories; do not reclassify the exact 20% boundary without source-author clarification.",
+            "classification_boundary_note": "The shapefile Class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. The peer-reviewed mapping method is multi-criterion: inactivity can also be assigned where recent aeolian-transport indicators are absent or where inactive sand surrounds active patches. Dune_Inact_Cover is the share of the entire dunefield mapped as inactive, not polygon-level vegetation/biocrust cover. Preserve source-published categories and do not reclassify the exact 20% boundary without source-author clarification.",
             "t3_2013_2021_published_summary_reproduction": reproduced,
             "t3_paired_site_diagnostic": paired_t3,
             "published_units": "mm yr-1, as defined in the peer-reviewed paper",
