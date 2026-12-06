@@ -637,9 +637,13 @@ def build_geometry_issue_ledger(feature_rows: list[dict[str, Any]]) -> dict[str,
                 overlap_area_sum += overlap_area
                 max_overlap_area = max(max_overlap_area, overlap_area)
 
-    def counts_as_rows(counter: Counter[Any], key: str) -> list[dict[str, Any]]:
+    def counts_as_rows(
+        counter: Counter[Any],
+        key: str,
+        count_label: str = "invalid_feature_count",
+    ) -> list[dict[str, Any]]:
         return [
-            {key: value, "invalid_feature_count": count}
+            {key: value, count_label: count}
             for value, count in sorted(counter.items(), key=lambda item: item[0])
         ]
 
@@ -658,8 +662,8 @@ def build_geometry_issue_ledger(feature_rows: list[dict[str, Any]]) -> dict[str,
         ),
         "make_valid_area_delta_total_m2_diagnostic_only": area_delta,
         "cross_class_overlap_pair_count_over_0_1_m2": len(overlap_pairs),
-        "cross_class_overlap_pair_counts_by_site": counts_as_rows(overlap_by_site, "site_no"),
-        "cross_class_overlap_pair_counts_by_zone": counts_as_rows(overlap_by_zone, "zone"),
+        "cross_class_overlap_pair_counts_by_site": counts_as_rows(overlap_by_site, "site_no", "overlap_pair_count"),
+        "cross_class_overlap_pair_counts_by_zone": counts_as_rows(overlap_by_zone, "zone", "overlap_pair_count"),
         "cross_class_overlap_area_sum_m2_pairwise_diagnostic": overlap_area_sum,
         "cross_class_overlap_max_area_m2_pairwise_diagnostic": max_overlap_area,
         "cross_class_overlap_pair_ledger": overlap_pairs,
