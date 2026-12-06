@@ -1,0 +1,356 @@
+import io
+import tempfile
+import unittest
+import zipfile
+from unittest.mock import patch
+from pathlib import Path
+
+from scripts.fetch_grand_canyon_aeolian_benchmark import (
+    SOURCES,
+    build_report,
+    build_linear_reference_crosswalk_gate,
+    csv_summary,
+    environmental_metadata_qa,
+    parse_fgdc_domains,
+    safe_zip_inventory,
+    select_source_item,
+    validate_site_interval_uniqueness,
+)
+
+
+class FakeResponse:
+    def __init__(self, url, raw):
+        self.url = url
+        self.raw = raw
+        self.status_code = 200
+        self.headers = {"Content-Length": str(len(raw)), "Content-Type": "application/octet-stream"}
+
+    def raise_for_status(self):
+        return None
+
+    def iter_content(self, chunk_size=65536):
+        yield self.raw
+
+    def close(self):
+        return None
+
+
+class FakeSession:
+    def __init__(self, payloads):
+        self.payloads = payloads
+        self.calls = []
+
+    def get(self, url, stream=True, timeout=(20, 120)):
+        self.calls.append(url)
+        if url not in self.payloads:
+            raise AssertionError(f"Unexpected URL: {url}")
+        return FakeResponse(url, self.payloads[url])
+
+
+def make_zip(files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
+    return stream.getvalue()
+
+
+class GrandCanyonAeolianIntakeTests(unittest.TestCase):
+    def test_csv_summary_counts_nonempty_rows_and_preserves_headers(self):
+        raw = b"Site_ID,Area_m2\n1,100\n2,200\n,\n"
+        summary = csv_summary(raw)
+        self.assertEqual(summary["record_count"], 2)
+        self.assertEqual(summary["empty_rows"], 1)
+        self.assertEqual(summary["header"], ["Site_ID", "Area_m2"])
+
+    def test_environmental_metadata_does_not_infer_unspecified_units(self):
+        raw = b"""<metadata><idinfo><citation><citeinfo><title>Environmental table</title></citeinfo></citation></idinfo><eainfo><detailed>
+        <attr><attrlabl>Area_m2</attrlabl><attrdef>Area of each dune in square meters.</attrdef></attr>
+        <attr><attrlabl>DistRivCen</attrlabl><attrdef>Distance to the center of the river channel.</attrdef></attr>
+        <attr><attrlabl>DASTD</attrlabl><attrdef>Dominant aeolian sand transport direction.</attrdef></attr>
+        </detailed></eainfo></metadata>"""
+        report = environmental_metadata_qa(raw)
+        self.assertEqual(report["attribute_count"], 3)
+        self.assertEqual(report["attributes"][0]["unit_interpretation"], "square metres")
+        self.assertIn("DistRivCen", report["fields_with_unspecified_units"])
+        self.assertIn("do not infer", report["attributes"][1]["unit_interpretation"])
+        self.assertIn("not applicable", report["attributes"][2]["unit_interpretation"])
+
+    def test_different_grand_canyon_river_chainage_origins_are_normalized_but_not_joined(self):
+        environmental_xml = b"""<metadata><eainfo><detailed>
+        <attr>
+          <attrlabl>TENTH_MILE</attrlabl>
+          <attrdef>River mile zero is at USGS Colorado River at Lees Ferry, Arizona river gage 09380000.</attrdef>
+          <attrdomv><rdom><rdommin>0.7</rdommin><rdommax>223.5</rdommax><attrunit>river miles</attrunit></rdom></attrdomv>
+        </attr>
+        </detailed></eainfo></metadata>"""
+        topographic_xml = b"""<metadata><eainfo><detailed>
+        <attr>
+          <attrlabl>KM</attrlabl>
+          <attrdef>Downstream distance from Glen Canyon dam to each study site along the Colorado River.</attrdef>
+          <attrdomv><rdom><rdommin>24.1</rdommin><rdommax>382.9</rdommax><attrunit>kilometers</attrunit><attrmres>0.1</attrmres></rdom></attrdomv>
+        </attr>
+        </detailed></eainfo></metadata>"""
+
+        env_qa = environmental_metadata_qa(environmental_xml)
+        km_qa = parse_fgdc_domains(topographic_xml, "KM")["attribute"]
+        env_records = [
+            {"dunefield_id": "1", "dunefield": "LeesFerry", "river_mile_from_lees_ferry": 0.7},
+            {"dunefield_id": "2", "dunefield": "BadgerRight", "river_mile_from_lees_ferry": 8.1},
+            {"dunefield_id": "3", "dunefield": "SoapCreek", "river_mile_from_lees_ferry": 11.5},
+        ]
+        env_records.extend(
+            {"dunefield_id": str(i), "dunefield": f"Reference{i}", "river_mile_from_lees_ferry": 50.0 + i}
+            for i in range(4, 59)
+        )
+        env_table_qa = {"river_chainage_records": env_records}
+        km_for_rm_10_0 = (10.0 + 15.85) * 1.609344
+        site_records = [
+            {"site_no": 1, "km_from_glen_canyon_dam": 24.1},
+            {"site_no": 2, "km_from_glen_canyon_dam": km_for_rm_10_0},
+        ]
+        site_records.extend(
+            {"site_no": site_no, "km_from_glen_canyon_dam": 140.0 + site_no}
+            for site_no in range(3, 25)
+        )
+        tabular_qa = {
+            "distance_reference_field": km_qa,
+            "site_chainage_records": site_records,
+        }
+        gate = build_linear_reference_crosswalk_gate(env_qa, env_table_qa, tabular_qa)
+
+        self.assertEqual(
+            gate["status"],
+            "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
+        )
+        self.assertFalse(gate["direct_raw_numeric_join_permitted"])
+        self.assertTrue(gate["normalized_chainage_comparison_permitted"])
+        self.assertFalse(gate["site_identity_crosswalk_created"])
+        self.assertEqual(gate["confirmed_site_matches_created"], 0)
+        self.assertEqual(gate["environmental_dataset_field"]["units"], ["river miles"])
+        self.assertEqual(gate["environmental_dataset_field"]["numeric_domains"][0]["minimum"], "0.7")
+        self.assertEqual(gate["environmental_dataset_field"]["numeric_domains"][0]["maximum"], "223.5")
+        self.assertEqual(gate["topographic_dataset_field"]["units"], ["kilometers"])
+        self.assertEqual(gate["topographic_dataset_field"]["numeric_domains"][0]["minimum"], "24.1")
+        self.assertEqual(gate["topographic_dataset_field"]["numeric_domains"][0]["maximum"], "382.9")
+        self.assertAlmostEqual(
+            gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["normalized_river_mile_from_lees_ferry"],
+            10.0,
+            places=8,
+        )
+        self.assertEqual(
+            gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["nearest_environmental_reference_by_chainage_only"]["dunefield"],
+            "SoapCreek",
+        )
+        self.assertAlmostEqual(
+            gate["normalized_chainage_proximity_diagnostic"]["topographic_sites"][1]["absolute_chainage_difference_miles"],
+            1.5,
+            places=8,
+        )
+        self.assertIn("Lees Ferry", gate["environmental_dataset_field"]["reference_origin"])
+        self.assertIn("Glen Canyon Dam", gate["topographic_dataset_field"]["reference_origin"])
+        self.assertEqual(gate["reference_conversion"]["source_doi"], "10.5066/P9L1XEZO")
+        self.assertAlmostEqual(gate["reference_conversion"]["glen_canyon_dam_river_mile"], -15.85)
+
+        wrong_origin = dict(km_qa)
+        wrong_origin["definition"] = "Downstream distance from Lees Ferry gage along the Colorado River."
+        with self.assertRaisesRegex(ValueError, "KM origin/unit is not verified"):
+            build_linear_reference_crosswalk_gate(env_qa, env_table_qa, {
+                "distance_reference_field": wrong_origin,
+                "site_chainage_records": tabular_qa["site_chainage_records"],
+            })
+
+    def test_zip_inventory_reports_shapefile_components_and_csv_tables(self):
+        raw = make_zip({
+            "site_a/site_a.shp": b"shape",
+            "site_a/site_a.shx": b"index",
+            "site_a/site_a.dbf": b"table",
+            "site_a/site_a.prj": b"WKT",
+            "tables/change.csv": b"Site_ID,Rate\n1,2.5\n",
+        })
+        report = safe_zip_inventory(raw, "test.zip")
+        self.assertEqual(report["member_count"], 5)
+        self.assertEqual(len(report["shapefile_groups"]), 1)
+        self.assertTrue(report["shapefile_groups"][0]["has_shp_shx_dbf"])
+        self.assertTrue(report["shapefile_groups"][0]["has_prj"])
+        self.assertEqual(report["csv_tables"][0]["record_count"], 1)
+
+    def test_zip_inventory_rejects_path_traversal(self):
+        raw = make_zip({"../outside.txt": b"bad"})
+        with self.assertRaisesRegex(ValueError, "Unsafe ZIP member"):
+            safe_zip_inventory(raw, "unsafe.zip")
+
+    def test_paired_landcover_change_diagnostic_uses_same_site_and_interval(self):
+        from scripts.fetch_grand_canyon_aeolian_benchmark import paired_landcover_change_diagnostic
+
+        rows = [
+            {"Site_No": "1", "Surv_Int": "T3", "Dune_Act_Ztot": "8", "Dune_Inact_Ztot": "2",
+             "Dune_Act_Znet": "-3", "Dune_Inact_Znet": "1"},
+            {"Site_No": "2", "Surv_Int": "T3", "Dune_Act_Ztot": "6", "Dune_Inact_Ztot": "3",
+             "Dune_Act_Znet": "-2", "Dune_Inact_Znet": "0"},
+            {"Site_No": "3", "Surv_Int": "T3", "Dune_Act_Ztot": "4", "Dune_Inact_Ztot": ""},
+            {"Site_No": "4", "Surv_Int": "T2", "Dune_Act_Ztot": "100", "Dune_Inact_Ztot": "1"},
+        ]
+        result = paired_landcover_change_diagnostic(rows, "T3")
+        total = result["paired_total_change"]
+        self.assertEqual(total["paired_site_count"], 2)
+        self.assertEqual(total["active_greater_site_count"], 2)
+        self.assertEqual(total["site_ids"], [1, 2])
+        self.assertEqual(total["median_active_minus_inactive"], 4.5)
+        self.assertEqual(total["median_active_to_inactive_ratio"], 3)
+        self.assertEqual(result["paired_net_change"]["paired_site_count"], 2)
+        self.assertIn("not direct aeolian mass flux", result["interpretation_limit"])
+        with self.assertRaisesRegex(ValueError, "Duplicate Site_No 1"):
+            paired_landcover_change_diagnostic(rows + [rows[0]], "T3")
+
+        malformed_site_row = {
+            "Site_No": "not-a-site-id",
+            "Surv_Int": "T3",
+            "Dune_Act_Ztot": "5",
+            "Dune_Inact_Ztot": "2",
+        }
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
+            paired_landcover_change_diagnostic(rows + [malformed_site_row], "T3")
+
+        missing_site_row = {
+            "Site_No": "",
+            "Surv_Int": "T3",
+            "Dune_Act_Ztot": "5",
+            "Dune_Inact_Ztot": "2",
+        }
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
+            paired_landcover_change_diagnostic(rows + [missing_site_row], "T3")
+
+        malformed_measurement_row = {
+            "Site_No": "5",
+            "Surv_Int": "T3",
+            "Dune_Act_Ztot": "not-a-number",
+            "Dune_Inact_Ztot": "2",
+        }
+        with self.assertRaisesRegex(ValueError, "Invalid numeric value for Dune_Act_Ztot"):
+            paired_landcover_change_diagnostic(rows + [malformed_measurement_row], "T3")
+
+    def test_site_interval_integrity_rejects_duplicates_and_bad_keys_across_all_intervals(self):
+        valid_rows = [
+            {"Site_No": "1", "Surv_Int": "T1"},
+            {"Site_No": "1", "Surv_Int": "T2"},
+            {"Site_No": "2", "Surv_Int": "T3"},
+        ]
+        self.assertEqual(validate_site_interval_uniqueness(valid_rows), 3)
+
+        duplicate_t2 = valid_rows + [{"Site_No": "1", "Surv_Int": "T2"}]
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            validate_site_interval_uniqueness(duplicate_t2)
+
+        malformed_site = valid_rows + [{"Site_No": "", "Surv_Int": "T4"}]
+        with self.assertRaisesRegex(ValueError, "Missing or invalid Site_No"):
+            validate_site_interval_uniqueness(malformed_site)
+
+        missing_interval = valid_rows + [{"Site_No": "3", "Surv_Int": ""}]
+        with self.assertRaisesRegex(ValueError, "Missing Surv_Int"):
+            validate_site_interval_uniqueness(missing_interval)
+
+    def test_source_identity_requires_exact_doi_detail_and_cc0(self):
+        source = SOURCES[0]
+        item = {
+            "item_id": source["item_id"],
+            "title": source["expected_title"],
+            "item_detail_status": "retrieved",
+            "citation": f"USGS release DOI {source['doi']}",
+            "rights": "Creative Commons Zero v1.0 Universal (CC0-1.0)",
+            "files": [],
+        }
+        discovery = {"items": [item]}
+        self.assertEqual(select_source_item(discovery, source)["item_id"], source["item_id"])
+        item["citation"] = "wrong DOI"
+        with self.assertRaisesRegex(ValueError, "DOI mismatch"):
+            select_source_item(discovery, source)
+
+    def test_bounded_download_builds_checksums_and_zero_label_report(self):
+        csv_58 = b"Site_ID,Area_m2\n1,100\n2,200\n"
+        xml_58 = b"""<metadata><idinfo><citation><citeinfo><title>Environmental metadata</title></citeinfo></citation></idinfo><eainfo><detailed>
+        <attr><attrlabl>TENTH_MILE</attrlabl><attrdef>River mile zero is at USGS Colorado River at Lees Ferry, Arizona river gage 09380000.</attrdef>
+        <attrdomv><rdom><rdommin>0.7</rdommin><rdommax>223.5</rdommax><attrunit>river miles</attrunit></rdom></attrdomv></attr>
+        </detailed></eainfo></metadata>"""
+        tabular_zip = make_zip({"change.csv": b"Site_ID,Rate\n1,2.5\n"})
+        polygon_zip = make_zip({
+            "site_a/site_a.shp": b"shape",
+            "site_a/site_a.shx": b"index",
+            "site_a/site_a.dbf": b"table",
+            "site_a/site_a.prj": b"WKT",
+        })
+        xml_24 = b"<metadata><title>test</title></metadata>"
+        payload_by_name = {
+            "GC_Dune_Atlas_Environmental_Variables.csv": csv_58,
+            "Metadata_EnvironmentalAttributesForSBDs.xml": xml_58,
+            "Tabular_datasets.zip": tabular_zip,
+            "Shapefile_datasets.zip": polygon_zip,
+            "FluvialAeolianGeomorph_Metadata.xml": xml_24,
+        }
+        items = []
+        payloads = {}
+        for source in SOURCES:
+            files = []
+            for filename in source["expected_files"]:
+                raw = payload_by_name[filename]
+                url = f"https://www.sciencebase.gov/catalog/file/{source['item_id']}/{filename}"
+                payloads[url] = raw
+                files.append({
+                    "name": filename,
+                    "url": url,
+                    "size": len(raw),
+                    "content_type": "text/csv" if filename.endswith(".csv") else "application/zip" if filename.endswith(".zip") else "application/fgdc+xml",
+                })
+            items.append({
+                "item_id": source["item_id"],
+                "title": source["expected_title"],
+                "item_detail_status": "retrieved",
+                "citation": f"USGS release DOI {source['doi']}",
+                "rights": "Creative Commons Zero v1.0 Universal (CC0-1.0)",
+                "files": files,
+                "spatial": {"boundingBox": {}},
+                "contacts": [],
+            })
+        discovery = {"search_policy": {"bounded_search": True}, "items": items}
+        session = FakeSession(payloads)
+        with tempfile.TemporaryDirectory() as temp, \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.environmental_table_qa", return_value={
+                 "record_count": 58,
+                 "river_chainage_records": [
+                     {"dunefield_id": str(i), "dunefield": f"Reference{i}", "river_mile_from_lees_ferry": float(i)}
+                     for i in range(1, 59)
+                 ],
+             }), \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.tabular_archive_qa", return_value={
+                 "record_count": 88,
+                 "unique_site_ids": 24,
+                 "distance_reference_field": {
+                     "definition": "Downstream distance from Glen Canyon dam to each study site along the Colorado River.",
+                     "numeric_domains": [{"minimum": "24.1", "maximum": "382.9", "unit": "kilometers", "resolution": "0.1"}],
+                 },
+                 "site_chainage_records": [
+                     {"site_no": site_no, "km_from_glen_canyon_dam": 24.1 + site_no}
+                     for site_no in range(1, 25)
+                 ],
+             }), \
+             patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={"feature_count": 331}):
+            report = build_report(discovery, Path(temp), session=session)
+            self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
+            self.assertEqual(report["total_files_downloaded"], 5)
+            self.assertGreater(report["total_bytes_downloaded"], 0)
+            self.assertEqual(report["governance"]["benchmark_labels_created"], 0)
+            self.assertEqual(report["governance"]["field_study_footprints_verified"], 0)
+            self.assertEqual(
+                report["linear_reference_crosswalk"]["status"],
+                "origin_offset_source_verified_normalized_chainage_available_site_identity_unvalidated",
+            )
+            self.assertFalse(report["linear_reference_crosswalk"]["direct_raw_numeric_join_permitted"])
+            self.assertTrue(report["linear_reference_crosswalk"]["normalized_chainage_comparison_permitted"])
+            self.assertFalse(report["linear_reference_crosswalk"]["site_identity_crosswalk_created"])
+            self.assertEqual(len(session.calls), 5)
+            self.assertTrue(all(file["download"]["sha256"] for source in report["sources"] for file in source["files"]))
+            self.assertTrue(all((Path(temp) / source["source_id"]).exists() for source in report["sources"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

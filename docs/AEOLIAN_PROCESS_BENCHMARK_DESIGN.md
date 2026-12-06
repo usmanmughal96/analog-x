@@ -1,7 +1,7 @@
 # Aeolian process benchmark design
 
-**Design status:** source ingestion, descriptive QA and paired-location Lees Ferry dry-down diagnostic implemented; the task-specific benchmark remains unlabelled and unevaluated  
-**Snapshot:** 5 December 2026
+**Design status:** source ingestion, descriptive QA and paired-location diagnostics implemented; the ANALOG-X task-specific benchmark remains unevaluated, with external field-mapped categories preserved but not treated as project labels  
+**Snapshot:** 6 December 2026
 
 ## 1. Scope: a process experiment, not a universal analog score
 
@@ -21,9 +21,12 @@ The global-ranking-release workflow downloads allowlisted USGS CC0 source files,
 | Colorado Plateau aeolian mass flux | 751 seasonal flux rows; 81 plot metadata rows; 81/81 flux PlotIDs matched metadata | Seasonal flux evidence linked to plot metadata | Unit interpretation or direct comparability until source definitions/method are applied |
 | Lees Ferry threshold / moisture / wind | 40 threshold rows (32 sandbar, 8 dunefield); 219 moisture transect rows; 1,711 wind rows | Process context across wind, moisture and threshold-related fields; threshold values can be separated by source measurement type | An interchangeable set of direct field observations; no assumed unit conversion |
 | Lees Ferry dune topographic change | 24 DSM interval summaries; 61 non-empty TLS interval summaries | Repeat surface-change evidence and interval metadata | A common vertical-change unit or direct comparison before source methods and coordinate/registration details are resolved |
+| Grand Canyon source-bordering dunefields (2026 USGS releases) | 58 environmental predictor records; 24 mapped dunefields; 88 survey-interval rows; 331 land-cover polygons | Source-published environmental context, repeated topographic-change measurements and 2021 field-mapped active/inactive land-cover categories | Not independent planetary labels; 78/331 raw polygons have ring self-intersection flags; no polygon intersection or Earth–Mars transfer claim until geometry/source review |
 | Las Vegas Formation paleowetland | 22 wetland and 24 alluvial sample-info rows; 110 particle-size summaries; 46 detailed distributions; 22 wetland and 46 alluvial mineralogy rows; 69 non-empty magnetic-susceptibility and 69 non-empty geochemistry rows | Grain-size, sediment texture, mineralogy and geochemical context, with sample-ID crosswalks | A pure dune-field label: source context includes mixed aeolian and groundwater-discharge deposits |
 
-### Existing data-quality checks\n\nThe report excludes all-empty CSV records rather than counting them as measurements. It retains `csv_row_accounting` (records retained and empty rows excluded) for every input table; the source inventory separately preserves the raw-file empty-row counts for audit.
+### Existing data-quality checks
+
+The report excludes all-empty CSV records rather than counting them as measurements. It retains `csv_row_accounting` (records retained and empty rows excluded) for every input table; the source inventory separately preserves the raw-file empty-row counts for audit.
 
 - All 46 detailed grain-size distributions contain 51 source bins and sum to 99.95–100.04%; every row is within one percentage point of 100%.
 - The sample join preserves unmatched Sample_no identifiers rather than silently dropping or guessing a match.
@@ -32,6 +35,16 @@ The global-ranking-release workflow downloads allowlisted USGS CC0 source files,
 - Lees Ferry theoretical threshold estimates are not described as direct field observations unless the source table explicitly identifies them as such.
 
 Exact descriptive outputs are generated during CI and retained as workflow artifacts / published generated-data commits. See [USGS aeolian process reference analysis](USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md).
+
+### Grand Canyon external process reference: bounded first intake
+
+A separate bounded intake now audits two recent USGS releases: the 58-site environmental predictor table (DOI [10.5066/P14VEMDV](https://doi.org/10.5066/P14VEMDV)) and the 24-dunefield imagery/topography/landscape-change release (DOI [10.5066/P133VS88](https://doi.org/10.5066/P133VS88)). The intake downloaded five allowlisted source files (12,239,211 bytes in the first successful run), checked declared byte counts and SHA-256, validated source item identity and CC0 rights, and preserved the resulting source payloads and audit as a GitHub Actions artifact. The 449 MB raster archive is intentionally excluded.
+
+The tabular QA checks 88 survey-interval rows across 24 sites and reproduces the publication's 2013–2021 mean total and net topographic-change summaries for active and inactive sand. The source XML explicitly defines T3 as 2013–2021. In the raw T3 table, 23 sites have both active and inactive total-change values: active Ztot is higher at 22/23 sites, with a median paired difference of 3.752 mm yr−1. The median active/inactive ratio is 4.664 across 21 pairs with a positive inactive denominator; two zero-denominator pairs are excluded from that ratio, not from the 23-site comparison. For Znet, active values are more negative at 20/23 paired sites, with a median paired difference (active minus inactive) of −1.781 mm yr−1. These are descriptive paired summaries, not inferential tests. Interpret Ztot as total vertical surface change (deposition plus erosion), not direct aeolian mass flux: runoff and other geomorphic agents can also contribute, particularly in mapped inactive cover. The report also computes paired active/inactive comparisons within the same site and survey interval, so the descriptive contrast cannot be driven by unmatched site sets. This is a source-reproduction diagnostic, not a new inferential test and not a Mars transferability result. It must not be presented as an independently labelled analogue benchmark.
+
+The 2021 land-cover archive contains 331 polygons. Its projection is read from the source .prj as NAD83(2011) / Arizona Central (EPSG:6404; metres). Seventy-eight raw geometries are flagged for ring self-intersections. In-memory `make_valid` output is used only for diagnostic overlap/area checks; source geometries are not rewritten. The audit found cross-class overlap pairs above 0.1 m² after that diagnostic repair, so polygon-level intersection and area-based ranking remain blocked pending source-author review. The source metadata also contains a classification-boundary wording difference at exactly 20% vegetation/biocrust; preserve source categories and do not silently reclassify the boundary.
+
+The 58-site environmental table and 24-site topographic/land-cover dataset are separate source products. Their identifiers are not crosswalked by assumption. The source metadata defines two different river-chainage fields: the environmental table's `TENTH_MILE` is in river miles from the USGS Colorado River at Lees Ferry gage 09380000; the topographic table's `KM` is in kilometers downstream from Glen Canyon Dam. Their raw values and zero points are not directly joinable. A USGS 2024 Colorado River mileage-system release explicitly places Glen Canyon Dam at RM −15.85 in the standard system where Lees Ferry is RM 0 ([DOI 10.5066/P9L1XEZO](https://doi.org/10.5066/P9L1XEZO)). The audit therefore implements the source-backed normalization `Lees_Ferry_RM = KM_from_Glen_Canyon_Dam / 1.609344 − 15.85`, while retaining the original values, units, metadata ranges and the conversion citation. Across the 24 topographic sites, the nearest of the 58 environmental reference chainages is 0.027–6.233 river miles away (median 1.013 miles). This is a **one-dimensional chainage-proximity diagnostic**, not a confirmed site crosswalk: the report keeps `direct_raw_numeric_join_permitted=false`, `site_identity_crosswalk_created=false` and zero confirmed matches. Before equating `DunefieldI` and `Site_No`, verify that the two products use compatible river-centerline/chainage conventions and independently validate candidate sites using source coordinates or mapped study footprints. The source inventory, checksums, normalized proximity audit and report are retained as CI evidence rather than copying unreviewed raw geometry into Git history.
 
 ## 3. Three evidence maturity levels
 
@@ -116,7 +129,59 @@ For a first release, ANALOG-X should prioritise transfer of measurement protocol
 
 ## 8. Current claim boundary
 
-As of 5 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data, built descriptive process summaries, and computed a paired-location dry-down diagnostic from the Lees Ferry threshold table. It has **not** completed PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, a labelled aeolian benchmark, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and QA-audited, with one within-campaign process diagnostic”, not “aeolian analogs validated”.
+As of 6 December 2026, ANALOG-X has imported and audited USGS terrestrial reference data, built descriptive process summaries, computed a paired-location dry-down diagnostic from the Lees Ferry threshold table, and reproduced published summary statistics from a new 24-site Grand Canyon aeolian dataset. That 2026 source contains external field-mapped ActiveSand/InactiveSand categories, but ANALOG-X has not yet completed a spatially blocked evaluation of those categories, PAAD footprint acquisition, Earth–Mars process harmonisation, independent expert decisions, ROC-AUC evaluation or Pakistan field measurements from this project. The correct claim is “external aeolian process evidence assembled and source results reproduced”, not “Earth–Mars analogs validated”.
+
+## 9. 2026 Grand Canyon Dune Atlas benchmark candidate
+
+A new source-grounded Earth-process benchmark is now in the intake pipeline. It is stronger than representative-point metadata because it combines field-mapped land-cover classes, actual polygon geometry, site-level environmental attributes and multi-period topographic-change measurements.
+
+### Source releases
+
+- USGS, [Environmental data at source-bordering aeolian dunefields in the Grand Canyon Dune Atlas](https://doi.org/10.5066/P14VEMDV), 58 dune fields and 17 environmental attributes.
+- USGS, [Imagery, topography and landscape change for 24 Colorado River-sourced aeolian dunefields](https://doi.org/10.5066/P133VS88), including 2021 land-cover polygons and tabular topographic-change results.
+- Peer-reviewed study: [Caster et al. (2026), Fluvially Sourced Sediment Supply and Climate Modulate Morphodynamics and State Transitions in Bistable Aeolian Dunefields](https://doi.org/10.1029/2025JF009087).
+
+### Intake and reproducibility findings
+
+The bounded intake verifies the exact ScienceBase item IDs, titles, DOI citations, CC0 statements, file names, source byte counts, HTTPS USGS hosts and SHA-256 digests. The 449 MB raster archive is excluded from this first pass; the smaller environmental CSV, metadata XML, tabular ZIP and shapefile ZIP are preserved as a CI artifact for review. The workflow is configured to persist the machine-readable audit at data/validation/grand_canyon_aeolian_benchmark_report.json on main; the raw payloads remain external/CI-artifact data rather than being added to Git history.
+
+- The environmental table has 58 rows, 17 columns, 58 unique Dune Atlas IDs and names, and no missing values.
+- The topographic-change table has 88 rows across 24 sites: T1 has 16 sites (1984–2002); T2, T3 and T4 each have 24 sites (2002–2013, 2013–2021 and 2002–2021 respectively).
+- The 2021 land-cover shapefile has 331 features across 24 site IDs, five classes and three geomorphic zones. Its .prj identifies EPSG:6404, NAD83(2011) / Arizona Central, with metre axes. The 331-row CSV attribute sidecar matches the shapefile attributes exactly.
+- The published class definitions distinguish ActiveSand (less than 20% vegetation/biocrust with visible aeolian indicators) and InactiveSand (20% or more vegetation/biocrust). These are external Earth-study classes, not ANALOG-X labels.
+
+### Published-result reproduction
+
+For T3 (2013–2021), the downloaded table reproduces the paper's published mean values within rounding tolerance:
+
+| Metric | Recomputed from source table | Published |
+|---|---:|---:|
+| Whole-dunefield Ztot | 4.8225 mm yr−1 | 4.8 mm yr−1 |
+| Active-sand Ztot | 6.558 mm yr−1 | 6.56 mm yr−1 |
+| Inactive-sand Ztot | 1.506 mm yr−1 | 1.51 mm yr−1 |
+| Active-sand Znet | −1.9847 mm yr−1 | −1.98 mm yr−1 |
+| Inactive-sand Znet | 0.0463 mm yr−1 | 0.05 mm yr−1 |
+
+This reproduces the study's finding that active sand had over four times the mean total elevation change of inactive sand in the 2013–2021 interval. It is a successful reproduction of a published Earth study, not evidence of Mars transferability.
+
+A separate within-site comparison uses only sites with both active and inactive values in the same T3 interval. **23 of 24 sites** have complete pairs for both Ztot and Znet. Active-sand Ztot exceeds inactive-sand Ztot at **22 of 23 paired sites**; the median active/inactive values are 4.776 and 0.726 mm yr−1, with a median within-site difference of 3.752 mm yr−1 and median ratio of 4.664. For Znet, active values are lower than inactive values at 20 of 23 paired sites (median −1.589 versus 0.000 mm yr−1; median paired difference −1.781 mm yr−1). These are descriptive paired summaries, not a significance test or causal attribution. Ztot is total vertical surface change (deposition plus erosion), not direct aeolian mass flux; runoff and other geomorphic agents can contribute, particularly within mapped inactive cover.
+
+### Geometry and classification cautions
+
+The raw shapefile has 253 valid and 78 invalid features under Shapely validity checks; all 78 invalid features are flagged for ring self-intersections. An in-memory make_valid diagnostic changes total area by approximately 5.7×10−10 m², but no repaired geometry is saved. A pairwise overlay diagnostic finds 23 same-site/same-zone cross-class overlaps above 0.1 m² (53.15 m² summed pairwise area; maximum 11.19 m²). Source-author review is required before polygon-area or candidate-window intersection work.
+
+The shapefile class domain describes InactiveSand as 20% or more vegetation/biocrust, while the tabular Dune_Inact_Cover definition says greater than 20% and no visible aeolian indicators. Preserve the published categories and do not reclassify the exact 20% boundary without clarification. The 58-table DunefieldI identifiers and 24-site Site_No identifiers are not assumed to share a namespace; no crosswalk has been created.
+
+### Permitted use and next gates
+
+Use this as an external, field-mapped Earth aeolian-process reference for testing whether active/inactive surface indicators correspond to measured topographic change. Do not use it as a direct Moon/Mars analogue label set, a rover-safety dataset or proof of cross-planet transferability. The Earth-specific vegetation and biocrust controls are not transferable as Mars surface variables.
+
+Before integrating it into a candidate-ranking model:
+1. Obtain source-author review of the 78 geometry validity flags and the small class-boundary overlaps.
+2. Establish any 58-to-24 site crosswalk only from authoritative spatial or tabular keys.
+3. Pre-register a site/region-blocked evaluation using the 24 site groups; do not randomly split polygon rows.
+4. Keep the paper's published summary reproduction separate from any new model evaluation.
+5. Do not report ROC-AUC until the target task, independent labels, spatial holdout and class balance are defensible.
 
 ## Sources
 
