@@ -414,6 +414,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         self.assertEqual(comparison["boundary_status"], "unresolved_in_source_metadata; exact-20 polygon-level cover observations are not supplied")
         method = audit["published_peer_reviewed_method"]
         self.assertFalse(method["method_is_single_threshold_only"])
+        self.assertIn("dominant substrate was sand", method["method_summary"])
         self.assertIn("surrounding active patches", method["method_summary"])
         self.assertTrue(audit["source_classes_preserved_without_reclassification"])
         self.assertEqual(audit["analogue_or_benchmark_labels_created"], 0)
