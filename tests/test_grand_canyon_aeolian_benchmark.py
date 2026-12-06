@@ -262,6 +262,9 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         ])
 
         self.assertEqual(ledger["cross_class_overlap_pair_count_over_0_1_m2"], 1)
+        self.assertEqual(ledger["cross_class_overlap_pair_counts_by_site"], [
+            {"site_no": 1, "invalid_feature_count": 1}
+        ])
         overlap = ledger["cross_class_overlap_pair_ledger"][0]
         self.assertEqual(overlap["site_no"], 1)
         self.assertEqual(overlap["zone"], "Dunefield")
