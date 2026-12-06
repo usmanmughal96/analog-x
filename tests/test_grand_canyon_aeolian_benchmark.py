@@ -9,6 +9,7 @@ from scripts.fetch_grand_canyon_aeolian_benchmark import (
     SOURCES,
     build_report,
     build_geometry_issue_ledger,
+    crosscheck_inactive_cover_against_published_table1,
     build_landcover_classification_semantics_audit,
     build_linear_reference_crosswalk_gate,
     csv_summary,
@@ -355,6 +356,37 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing Surv_Int"):
             validate_site_interval_uniqueness(missing_interval)
 
+    def test_inactive_cover_reproduces_all_24_published_table1_values(self):
+        source_values = [
+            8.05, 0.0, 15.4, 58.53, 57.65, 12.5,
+            77.68, 22.15, 79.48, 43.82, 15.14, 39.41,
+            34.8, 20.88, 10.32, 60.42, 69.95, 42.58,
+            52.0, 72.28, 56.26, 50.82, 39.59, 40.64,
+        ]
+        site_values = [
+            {"site_no": site_no, "dunefield_inactive_area_percent": value}
+            for site_no, value in enumerate(source_values, start=1)
+        ]
+        result = crosscheck_inactive_cover_against_published_table1(site_values)
+        self.assertEqual(
+            result["status"],
+            "all_24_site_values_reproduce_published_table1_within_one_decimal_rounding",
+        )
+        self.assertEqual(result["site_count_compared"], 24)
+        self.assertEqual(result["sites_within_tolerance"], 24)
+        self.assertAlmostEqual(result["maximum_absolute_difference_percentage_points"], 0.05, places=8)
+        self.assertEqual(result["published_comparison"]["published_precision_decimal_places"], 1)
+        self.assertIn("does not compare or validate polygon-level", result["interpretation_limit"])
+
+        mismatched = [dict(row) for row in site_values]
+        mismatched[0]["dunefield_inactive_area_percent"] = 8.3
+        with self.assertRaisesRegex(ValueError, "does not reproduce published Table 1"):
+            crosscheck_inactive_cover_against_published_table1(mismatched)
+
+        missing_site = site_values[:-1]
+        with self.assertRaisesRegex(ValueError, "site IDs do not match"):
+            crosscheck_inactive_cover_against_published_table1(missing_site)
+
     def test_dune_inactive_cover_summary_is_site_area_share_not_polygon_cover(self):
         rows = [
             {"Site_No": "1", "Dune_Inact_Cover": "20.88"},
@@ -506,6 +538,12 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
                      "unique_site_count": 24,
                      "site_count_exactly_20_percent": 0,
                      "is_polygon_level_vegetation_or_biocrust_cover": False,
+                     "published_table1_crosscheck": {
+                         "status": "all_24_site_values_reproduce_published_table1_within_one_decimal_rounding",
+                         "site_count_compared": 24,
+                         "sites_within_tolerance": 24,
+                         "maximum_absolute_difference_percentage_points": 0.05
+                     },
                      "interpretation_limit": "Whole-dunefield inactive-area share, not polygon vegetation cover."
                  },
                  "site_chainage_records": [
@@ -523,10 +561,14 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
                  },
              }):
             report = build_report(discovery, Path(temp), session=session)
-            self.assertEqual(report["schema_version"], "1.2.0")
+            self.assertEqual(report["schema_version"], "1.3.0")
             self.assertEqual(
                 report["landcover_classification_semantics_audit"]["analogue_or_benchmark_labels_created"],
                 0,
+            )
+            self.assertEqual(
+                report["landcover_classification_semantics_audit"]["dune_inactive_cover_site_summary"]["published_table1_crosscheck"]["site_count_compared"],
+                24,
             )
             self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
             self.assertEqual(report["total_files_downloaded"], 5)
