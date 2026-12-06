@@ -438,6 +438,7 @@ class GrandCanyonAeolianIntakeTests(unittest.TestCase):
              }), \
              patch("scripts.fetch_grand_canyon_aeolian_benchmark.shapefile_archive_qa", return_value={"feature_count": 331}):
             report = build_report(discovery, Path(temp), session=session)
+            self.assertEqual(report["schema_version"], "1.1.0")
             self.assertEqual(report["status"], "downloaded_for_integrity_review_not_scientifically_validated")
             self.assertEqual(report["total_files_downloaded"], 5)
             self.assertGreater(report["total_bytes_downloaded"], 0)
