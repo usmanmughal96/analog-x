@@ -120,12 +120,13 @@ const candidates={
  hispar_glacier:"Hispar Glacier / Karakoram"
 };
 let records=[];
+let boundaryRecords=[];
 const val=id=>$(id).value.trim();
 const number=id=>val(id)===""?null:Number(val(id));
 const list=id=>val(id).split(/[;,]/).map(x=>x.trim()).filter(Boolean);
 function status(text,kind){$("storageStatus").textContent=text;$("storageStatus").className="status "+(kind||"");}
 function persist(){
- try{localStorage.setItem(KEY,JSON.stringify(records));status("Saved locally","good");}
+ try{localStorage.setItem(KEY,JSON.stringify({schema_version:"1.0.0",observations:records,transect_boundaries:boundaryRecords}));status("Saved locally","good");}
  catch(e){status("Local save failed — export immediately","warn");}
  render();
 }
@@ -207,6 +208,44 @@ function validateCommon(r){
  }
  return null;
 }
+function validateBoundaryRecord(r){
+ const errors=[];
+ if(r.record_type!=="transect_boundary_reference")errors.push("record_type must be transect_boundary_reference");
+ if(r.experiment_id!=="AX-PAIRED-HAMUN-001")errors.push("experiment_id must be AX-PAIRED-HAMUN-001");
+ if(r.candidate_id!=="hamun_i_mashkel")errors.push("candidate_id must be hamun_i_mashkel");
+ if(!["A","B"].includes(r.arm_code))errors.push("arm_code must be A or B");
+ for(const key of ["boundary_record_id","matched_pair_id","transect_id","frozen_orbital_boundary_code","observer_code","permission_status","safety_observations"])if(!r[key])errors.push("missing boundary field: "+key);
+ if(!/^[a-f0-9]{64}$/i.test(r.frozen_orbital_boundary_sha256||""))errors.push("frozen_orbital_boundary_sha256 must be a 64-character SHA-256");
+ if(!["documented_for_activity","not_required_documented"].includes(r.permission_decision))errors.push("permission_decision must be documented");
+ const vertices=r.field_reference_vertices;
+ if(!Array.isArray(vertices)||vertices.length<10)errors.push("at least ten field-reference boundary vertices are required");
+ if(Array.isArray(vertices)){
+  const ids=new Set();
+  vertices.forEach(function(v,index){
+   if(!v||typeof v!=="object"){errors.push("vertex "+index+" must be an object");return;}
+   if(!v.vertex_id||ids.has(v.vertex_id))errors.push("vertex "+index+" requires a unique vertex_id");else ids.add(v.vertex_id);
+   const lat=Number(v.latitude_wgs84),lon=Number(v.longitude_wgs84),acc=Number(v.coordinate_accuracy_m);
+   if(!Number.isFinite(lat)||lat < -90||lat>90)errors.push("vertex "+index+" latitude outside WGS84 range");
+   if(!Number.isFinite(lon)||lon < -180||lon>180)errors.push("vertex "+index+" longitude outside WGS84 range");
+   if(!Number.isFinite(acc)||acc<0)errors.push("vertex "+index+" accuracy must be finite and non-negative");
+   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v.measurement_time_utc||"")||!Number.isFinite(Date.parse(v.measurement_time_utc)))errors.push("vertex "+index+" measurement_time_utc must be explicit UTC");
+   if(!v.observer_code)errors.push("vertex "+index+" observer_code is required");
+  });
+ }
+ return errors;
+}
+function saveBoundary(){
+ if(val("experimentMode")!=="AX-PAIRED-HAMUN-001"){alert("Select AX-PAIRED-HAMUN-001 first.");return;}
+ if(!$("boundaryConfirm").checked){alert("Confirm that these vertices were surveyed independently without viewing the predicted orbital boundary.");return;}
+ let vertices;
+ try{vertices=JSON.parse(val("boundaryVerticesJson"));}catch{alert("Boundary vertices must be valid JSON.");return;}
+ const r={record_type:"transect_boundary_reference",experiment_id:"AX-PAIRED-HAMUN-001",candidate_id:"hamun_i_mashkel",arm_code:val("armCode"),matched_pair_id:val("matchedPairId"),transect_id:val("transectId"),boundary_record_id:val("boundaryRecordId"),frozen_orbital_boundary_code:val("boundaryMapCode"),frozen_orbital_boundary_sha256:val("boundaryMapSha").toLowerCase(),field_reference_vertices:vertices,vertex_count:Array.isArray(vertices)?vertices.length:0,observer_code:val("observerCode"),permission_decision:val("permissionDecision"),permission_status:val("permission"),safety_observations:val("safety"),recorded_at_utc:new Date().toISOString(),blinding_confirmation:true,source:"field-validation-kit"};
+ const errors=validateBoundaryRecord(r);
+ if(errors.length){alert(errors.join("\n"));return;}
+ if(boundaryRecords.some(x=>x.boundary_record_id===r.boundary_record_id||(x.arm_code===r.arm_code&&x.matched_pair_id===r.matched_pair_id&&x.transect_id===r.transect_id))){alert("Boundary record ID or arm/pair/transect already exists.");return;}
+ boundaryRecords.push(r);$("boundaryConfirm").checked=false;persist();alert("Transect boundary saved locally. It remains unreviewed and is not a planetary validation result.");
+}
+
 function saveField(){
  if(!$("fieldConfirm").checked){alert("Confirm that these are real observations collected in the field before recording them.");return;}
  const r=collect();
@@ -224,13 +263,15 @@ function render(){
  $("ledgerCount").textContent=records.length+" station record(s) in this browser";
  $("stations").innerHTML=records.length?records.map((r,i)=>'<div class="station"><b>'+escapeHtml(r.station_id)+' · '+escapeHtml(candidates[r.candidate_id]||r.candidate_id)+'</b><small>'+escapeHtml(r.review_status)+' · '+escapeHtml(r.date_utc||"date not set")+' · '+escapeHtml(String(r.latitude_wgs84??"—"))+', '+escapeHtml(String(r.longitude_wgs84??"—"))+'</small><br><button type="button" data-remove="'+i+'">Remove local record</button></div>').join(""):'<div class="hint">No field observations recorded in this browser yet.</div>';
  $("stations").querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>{records.splice(Number(btn.dataset.remove),1);persist();}));
+ $("boundaryRecordsList").innerHTML=boundaryRecords.length?boundaryRecords.map(function(r,i){return '<div class="station"><b>'+escapeHtml(r.boundary_record_id)+' · '+escapeHtml(r.arm_code)+' / '+escapeHtml(r.transect_id)+'</b><small>'+Number(r.vertex_count)+' vertices · local / not independently reviewed</small><br><button type="button" data-remove-boundary="'+i+'">Remove local boundary</button></div>';}).join(""):'<div class="hint">No transect boundaries recorded in this browser yet.</div>';
+ $("boundaryRecordsList").querySelectorAll("[data-remove-boundary]").forEach(btn=>btn.addEventListener("click",()=>{boundaryRecords.splice(Number(btn.dataset.removeBoundary),1);persist();}));
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function download(name,body,type){
  const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
 function exportJson(){
- const out={schema_version:"1.0.0",project:"ANALOG-X",status:records.some(x=>x.review_status==="independently_reviewed")?"field_reviewed":records.some(x=>x.review_status==="field_observed_unreviewed")?"field_observed_unreviewed":"not_started",exported_at_utc:new Date().toISOString(),observations:records,statement:"User-entered local field evidence; retain original photographs, sample logs and calibration documents. Not independently certified unless reviewer metadata is present."};
+ const out={schema_version:"1.1.0",project:"ANALOG-X",status:records.some(x=>x.review_status==="independently_reviewed")?"field_reviewed":records.some(x=>x.review_status==="field_observed_unreviewed")?"field_observed_unreviewed":"not_started",exported_at_utc:new Date().toISOString(),observations:records,transect_boundaries:boundaryRecords,observation_count:records.length,transect_boundary_count:boundaryRecords.length,statement:"User-entered local field evidence; retain original photographs, sample logs and calibration documents. Not independently certified unless reviewer metadata is present."};
  download("analogx-field-observations.json",JSON.stringify(out,null,2),"application/json");
 }
 function exportCsv(){
@@ -241,29 +282,31 @@ function exportCsv(){
 function importJson(file){
  const reader=new FileReader();reader.onload=()=>{
   try{
-   const parsed=JSON.parse(reader.result),rows=parsed.observations;
+   const parsed=JSON.parse(reader.result),rows=parsed.observations,boundaries=parsed.transect_boundaries||[];
    if(!Array.isArray(rows))throw new Error("Expected observations array");
    const ids=new Set(records.map(x=>x.station_id));
    for(const row of rows){if(!row.station_id||ids.has(row.station_id))throw new Error("Missing or duplicate station ID: "+row.station_id);const err=validateCommon(row);if(row.review_status!=="field_planned"&&err)throw new Error(row.station_id+": "+err);ids.add(row.station_id);}
-   records=records.concat(rows);persist();alert("Imported "+rows.length+" station records into this browser.");
+   for(const boundary of boundaries){const errors=validateBoundaryRecord(boundary);if(errors.length)throw new Error(boundary.boundary_record_id+": "+errors.join("; "));if(boundaryRecords.some(x=>x.boundary_record_id===boundary.boundary_record_id))throw new Error("Duplicate boundary record: "+boundary.boundary_record_id);}
+   records=records.concat(rows);boundaryRecords=boundaryRecords.concat(boundaries);persist();alert("Imported "+rows.length+" station records and "+boundaries.length+" transect boundaries into this browser.");
   }catch(e){alert("Import rejected: "+e.message);}
  };
  reader.readAsText(file);
 }
 $("date").value=utcNowInput();
 $("measurementTime").value=utcNowInput();
-function updateExperimentFields(){var paired=$("experimentMode").value==="AX-PAIRED-HAMUN-001";$("pairedExperimentFields").hidden=!paired;$("candidate").disabled=paired;if(paired)$("candidate").value="hamun_i_mashkel";}
+function updateExperimentFields(){var paired=$("experimentMode").value==="AX-PAIRED-HAMUN-001";$("pairedExperimentFields").hidden=!paired;$("pairedBoundaryCapture").hidden=!paired;$("candidate").disabled=paired;if(paired)$("candidate").value="hamun_i_mashkel";}
 $("experimentMode").addEventListener("change",updateExperimentFields);
 updateExperimentFields();
 $("save").addEventListener("click",saveField);
+$("saveBoundary").addEventListener("click",saveBoundary);
 $("draft").addEventListener("click",saveDraft);
 $("reset").addEventListener("click",()=>{document.querySelectorAll("input,textarea").forEach(x=>{if(x.type!=="checkbox"&&x.type!=="file")x.value="";});$("fieldConfirm").checked=false;$("date").value=utcNowInput();$("measurementTime").value=utcNowInput();updateExperimentFields();});
 $("export").addEventListener("click",exportJson);
 $("exportCsv").addEventListener("click",exportCsv);
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",e=>{if(e.target.files[0])importJson(e.target.files[0]);e.target.value="";});
-$("clearAll").addEventListener("click",()=>{if(confirm("Delete all station records stored locally in this browser? Export a backup first.")){records=[];persist();}});
-try{records=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(records))records=[];}catch{records=[];}
+$("clearAll").addEventListener("click",()=>{if(confirm("Delete all station and boundary records stored locally in this browser? Export a backup first.")){records=[];boundaryRecords=[];persist();}});
+try{const stored=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(stored)){records=stored;boundaryRecords=[];}else{records=Array.isArray(stored.observations)?stored.observations:[];boundaryRecords=Array.isArray(stored.transect_boundaries)?stored.transect_boundaries:[];}}catch{records=[];boundaryRecords=[];}
 render();
 })();
 </script>
