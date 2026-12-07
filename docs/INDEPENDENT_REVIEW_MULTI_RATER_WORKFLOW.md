@@ -20,13 +20,13 @@ The public agreement report omits names, affiliations, qualifications, conflict-
 
 ## Import multiple reviewer packets
 
-Generate the opaque packet and owner-private key using the procedure in INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md. Each reviewer should receive the same packet revision when assessing overlapping case codes. They must work independently and must not see ANALOG-X scores or other reviewers' decisions.
+Generate the opaque packet and owner-private key using the procedure in INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md. Each reviewer should receive the same packet revision when assessing overlapping case codes. The importer calculates a source-packet fingerprint from the reviewer-visible case definitions while excluding the response fields that reviewers fill in. Different reviewers completing the same packet therefore share one revision fingerprint. A packet update produces a distinct version; the report never compares decisions across versions. Reviewers must work independently and must not see ANALOG-X scores or other reviewers' decisions.
 
 After receiving a response packet through an agreed private channel, import it locally:
 
     python scripts/import_independent_review_responses.py --packet /secure/inbox/reviewer-01-response.json --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
 
-Remove --dry-run to append the response to the private archive. Repeat with each returned packet. Multiple different reviewers may review the same opaque case code. The same reviewer cannot overwrite their own archived decision; resolve corrections with a documented new archive/version rather than silently replacing a record.
+Remove --dry-run to append the response to the private archive. Repeat with each returned packet. Multiple different reviewers may review the same opaque case code within the same packet version. The same reviewer cannot overwrite their own archived decision for that version; a new packet revision is archived as a separate review unit, not as agreement or disagreement with the earlier version. The duplicate-response guard fingerprints normalized reviewer name and affiliation inside the private archive; owner-side identity verification is still required.
 
 Positive and negative decisions require at least one independent evidence reference. All completed decisions require reviewer qualification, affiliation, a conflict-of-interest declaration (including “None declared” where appropriate), an explicit UTC timestamp, confidence, rationale and independence attestation. Inconclusive and insufficient-evidence decisions are retained; an insufficient-evidence response must explain the limitation. Unanswered case placeholders are skipped. A partially completed response without a decision is rejected.
 
@@ -35,7 +35,7 @@ Positive and negative decisions require at least one independent evidence refere
     python scripts/build_independent_review_agreement.py
     python scripts/build_independent_review_agreement.py --output /secure/reports/independent-review-agreement.json
 
-The report counts reviewers and decisions, identifies cases with multiple reviews, preserves unanimous and discordant outcomes, and calculates simple pairwise exact agreement across submitted decisions. It is a descriptive process measure, not inter-rater reliability for a representative population, ground truth, label accuracy, model accuracy, consensus labels, AUC or planetary analog validation. Sparse or expertise-selected reviewer samples must not be generalized.
+The report counts reviewers and decisions, identifies version-specific cases with multiple reviews, preserves unanimous and discordant outcomes, and calculates simple pairwise exact agreement only among responses sharing the same opaque case code and source-packet fingerprint. It is a descriptive process measure, not inter-rater reliability for a representative population, ground truth, label accuracy, model accuracy, consensus labels, AUC or planetary analog validation. Sparse or expertise-selected reviewer samples must not be generalized.
 
 The report is de-identified but still contains opaque case codes and target counts. Review its contents and local data-governance requirements before publishing it. The source response archive is never a public project artifact.
 
