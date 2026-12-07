@@ -100,6 +100,28 @@ Use a specific `--backend` only after checking the account's available, operatio
 
 **Hardware status:** no IBM QPU job has been submitted by this project so far. The hardware path is implemented but remains unverified against a live IBM account until credentials and an eligible instance/backend are configured. Local statevector results must never be presented as QPU measurements or quantum advantage.
 
+
+## Reproduced local CI benchmark snapshot — 7 December 2026
+
+The optional Qiskit CI workflow completed a local ideal-statevector run on the illustrative four-site input. The full machine-readable summary, including the source workflow run and experiment settings, is committed at [`data/quantum/local_qaoa_ci_benchmark_2026-12-07.json`](../data/quantum/local_qaoa_ci_benchmark_2026-12-07.json).
+
+| Diagnostic | Reproduced result |
+|---|---:|
+| QUBO variables / simulated qubits | 7 |
+| QAOA reps / shots | 1 / 1,200 |
+| Feasible sampled shots | 66 / 1,200 (5.5%) |
+| Best feasible sample energy gap from exact baseline | 0.0 |
+| Exact feasible combinations checked | 5 of 6 |
+| Penalty 25 feasible-shot fraction | 4.00% |
+| Penalty 100 feasible-shot fraction | 3.58% |
+| Penalty 1,000 feasible-shot fraction | 5.50% |
+
+The best feasible sample matched the exact finite-input baseline: Hamun-i-Mashkel plus Koh-i-Sultan, with two selected sites and seven abstract cost units. This pair is a consequence of the current analyst-set tags, weights and abstract cost units; it is **not** an analog suitability ranking, field expedition recommendation or access approval. The sampled feasible fraction also matters: 94.5% of the primary run's shots were infeasible and must be rejected by the explicit constraint checks.
+
+The penalty sweep changed only the cardinality and budget penalty coefficients. In this single seed and small ideal-statevector experiment, 1,000 yielded the highest feasible-shot fraction among the three tested values. It does not establish a universal optimum penalty or algorithmic advantage. Qiskit ran locally; no IBM QPU was used, no device noise was modelled, and no quantum speedup is claimed.
+
+Source run: [GitHub Actions Qiskit smoke and local benchmark](https://github.com/usmanmughal96/analog-x/actions/runs/47865874122).
+
 ## Limits and next work
 
 - Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.
