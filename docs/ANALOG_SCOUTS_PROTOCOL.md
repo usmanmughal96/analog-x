@@ -97,3 +97,15 @@ The check runs in the browser, stores no answer choices and exports only a proto
 ## Conservative treatment of uncoded annotations
 
 The batch comparison now excludes point annotations with no coordinator-issued contributor code from proximity groups used to flag multi-code overlap. They remain in the total annotation and contribution counts and are reported separately as uncoded point annotations excluded from overlap. A point group is a multi-code candidate only when at least two distinct pseudonymous codes are present. Distinct codes still do not verify distinct human identities; duplicate codes are reported, and no consensus or independent-observer agreement is claimed. Line annotations remain unclustered.
+
+
+## NASA citizen-science companion projects (reference-only)
+
+The Analog Scouts page now links to three current official planetary-science citizen activities in a separate panel:
+
+- **Lunar Melt:** NASA describes volunteers marking craters and boulders in Lunar Reconnaissance Orbiter imagery around impact-melt flows. This is a close reference for surface-feature annotation practice.
+- **MoonDiff:** NASA's catalogue describes comparison of 1960s lunar imagery with modern images. This is a useful companion for time-separated image analysis, while registration, resolution and illumination must remain explicit.
+- **Cloudspotting on Mars: Shapes:** NASA describes volunteer mapping of cloud formations in Martian atmospheric images. Atmospheric observations remain separate from ANALOG-X surface morphology.
+
+These are external activities with their own tutorials, contribution systems and data-use requirements. ANALOG-X is not affiliated with or endorsed by them. No external contributor data or NASA project labels are imported into the local Analog Scouts pilot. Check the originating project's terms before reusing imagery, annotations or exports.
+
