@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - name: Install optional Qiskit integration dependencies
         run: |
           python -m pip install --upgrade pip
@@ -64,12 +64,12 @@ jobs:
           })
           PY
 
-      - name: Run end-to-end local statevector QAOA experiment
+      - name: Run end-to-end local statevector QAOA experiment twice
         run: |
-          python quantum/local_qaoa_runner.py \
-            --input quantum/examples/pakistan_field_campaign.json \
-            --output /tmp/analogx_local_qaoa_result.json \
-            --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=17 python quantum/local_qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_local_qaoa_result_a.json --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=991 python quantum/local_qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_local_qaoa_result_b.json --reps 1 --shots 1200 --maxiter 45 --seed 7
+          cmp /tmp/analogx_local_qaoa_result_a.json /tmp/analogx_local_qaoa_result_b.json
+          cp /tmp/analogx_local_qaoa_result_a.json /tmp/analogx_local_qaoa_result.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -105,12 +105,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Run local QAOA penalty sensitivity experiment
+      - name: Run local QAOA penalty sensitivity experiment twice
         run: |
-          python quantum/local_qaoa_penalty_sensitivity.py \
-            --input quantum/examples/pakistan_field_campaign.json \
-            --output /tmp/analogx_qaoa_penalty_sensitivity.json \
-            --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=17 python quantum/local_qaoa_penalty_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_qaoa_penalty_sensitivity_a.json --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=991 python quantum/local_qaoa_penalty_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_qaoa_penalty_sensitivity_b.json --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          cmp /tmp/analogx_qaoa_penalty_sensitivity_a.json /tmp/analogx_qaoa_penalty_sensitivity_b.json
+          cp /tmp/analogx_qaoa_penalty_sensitivity_a.json /tmp/analogx_qaoa_penalty_sensitivity.json
           python - <<'PY'
           import json
           from pathlib import Path
