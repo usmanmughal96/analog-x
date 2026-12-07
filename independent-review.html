@@ -146,7 +146,7 @@ function exportPacket(){
   if(!["positive","negative"].includes(r.label))return false;
   return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||!r.conflict_of_interest||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5||(["positive","negative"].includes(r.label)&&(!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())))||(r.label==="insufficient_evidence"&&(!Array.isArray(r.limitations)||!r.limitations.length));
  });
- if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" positive/negative case(s) are missing required reviewer provenance or evidence.";return;}
+ if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" completed assessment(s) are missing required reviewer provenance, conflict declaration, confidence, evidence or limitations.";return;}
  const blob=new Blob([JSON.stringify(packet,null,2)+"\n"],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="analogx-independent-review-response-"+today()+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
