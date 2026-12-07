@@ -110,7 +110,8 @@ img.src=url;
 }
 function pointFromEvent(ev){var r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height))};}
 canvas.addEventListener("click",function(ev){
-if(!state.trainingPassed){setStatus("drawStatus","Complete the contributor quick-check before annotating.");return;}\nif(!state.image)return;var p=pointFromEvent(ev),mode=$("geometry").value;
+if(!state.trainingPassed){setStatus("drawStatus","Complete the contributor quick-check before annotating.");return;}
+if(!state.image)return;var p=pointFromEvent(ev),mode=$("geometry").value;
 if(mode==="point"){state.annotations.push(makeAnnotation("point",[ [p.x,p.y] ]));}
 else if(!state.pending){state.pending=p;}
 else{state.annotations.push(makeAnnotation("line",[[state.pending.x,state.pending.y],[p.x,p.y]]));state.pending=null;}
