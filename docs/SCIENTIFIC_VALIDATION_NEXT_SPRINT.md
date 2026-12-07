@@ -52,6 +52,10 @@ Priority actions:
 
 Exit condition: an executable protocol, versioned inputs, exact processing outputs, source-native units, bounded interpretation and independently reviewed criteria. Data ingestion alone is not a completed benchmark.
 
+### Completed diagnostic extension — Lees Ferry repeated-location trends (7 December 2026)
+
+A second, all-days analysis now complements the existing first-to-last paired endpoint diagnostic. It aggregates paired moisture and empirical PI-SWERL measurements by day at each coordinate location, estimates per-location Theil–Sen slopes, keeps Sandbar and Dunefield separate, and reports leave-one-location-out sensitivity. In the 40-row USGS threshold file, all 8 Sandbar locations show decreasing trends in both variables; all 4 Dunefield locations show increasing moisture, while threshold decreases at 3 of 4. Sandbar has four paired days per location; Dunefield has only two, so its slopes are two-point changes rather than multi-day trend estimates. The source file is SHA-256 pinned and a regression workflow rebuilds the report byte-for-byte. This strengthens the within-study descriptive record but does not complete the Earth-process benchmark or establish causation, independent analog labels, or Earth–Mars transfer.
+
 ## Workstream D — close priority planetary reference-quality gaps
 
 ### Moon / Shackleton
