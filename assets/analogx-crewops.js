@@ -3,6 +3,26 @@
 var $=function(id){return document.getElementById(id);};
 var state={manifest:null,catalog:null,scenario:null,selected:new Set(),completed:new Set(),started:false,startedAt:null,taskEvents:[],incidentLog:[],currentIncident:null,sequence:[]};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
+function safeEvidenceHref(value){
+var raw=String(value||'').trim();
+if(raw.startsWith('./')&&/^[A-Za-z0-9_./-]+$/.test(raw)&&!raw.split('/').includes('..'))return raw;
+if(raw.startsWith('https://')&&/^[A-Za-z0-9.-]+(?:\/[A-Za-z0-9_./?&=%#:+-]*)?$/.test(raw.slice(8)))return raw;
+return '';
+}
+function renderScenarioEvidence(){
+var panel=$('scenarioEvidencePanel'),grid=$('scenarioEvidenceCards'),count=$('scenarioEvidenceCount');
+if(!panel||!grid||!count)return;
+var sources=state.scenario&&Array.isArray(state.scenario.evidence_sources)?state.scenario.evidence_sources:[];
+panel.hidden=sources.length===0;
+count.textContent=sources.length+' source'+(sources.length===1?'':'s');
+grid.innerHTML=sources.map(function(source){
+var artifacts=Array.isArray(source.local_artifacts)?source.local_artifacts:[];
+var links=artifacts.map(function(path){var href=safeEvidenceHref(path);return href?'<a href="'+esc(href)+'" target="_blank" rel="noopener">Open local evidence</a>':'';}).filter(Boolean);
+var external=safeEvidenceHref(source.source_url);
+if(external)links.push('<a href="'+esc(external)+'" target="_blank" rel="noopener">Open source product</a>');
+return '<article class="mission-evidence"><span class="evidence-class">'+esc(source.evidence_class||'Source evidence')+'</span><h3>'+esc(source.title)+'</h3><p class="evidence-product">'+esc(source.source_product||'')+'</p><p><b>Spatial support</b><br>'+esc(source.spatial_support||'Not stated')+'</p><p><b>Supports</b><br>'+esc(source.what_it_supports||'Not stated')+'</p><p class="evidence-limit"><b>Does not support</b><br>'+esc(source.what_it_does_not_support||'Not stated')+'</p><div class="evidence-links">'+links.join('')+'</div></article>';
+}).join('');
+}
 function scenario(){return state.manifest.scenarios.find(function(s){return s.id===$("scenario").value;})||state.manifest.scenarios[0];}
 function selectedTasks(){var ids=state.selected;return state.sequence.filter(function(t){return ids.has(t.id);});}
 function load(){
@@ -46,9 +66,20 @@ var evidenceHtml=evidenceKeys.map(function(key){return "<li><b>"+esc(key.replace
 node.innerHTML="<b>"+esc(site.name)+" · "+esc(site.country)+"</b><p>Catalogue status: <strong>"+esc(site.candidate_status||"unspecified")+"</strong> · Target context: "+esc(mission)+"</p><p>"+esc(tags)+"</p>"+(tasks.length?"<p><b>Documented rehearsal context (advisory only)</b></p><ul>"+tasks.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>":"")+(evidenceHtml?"<p><b>Catalogue evidence notes</b></p><ul>"+evidenceHtml+"</ul>":"")+"<p class=\"site-warning\">Candidate research lead only. This selection does not verify site access, permits, safety, field conditions, material properties or planetary analog transferability. It is not a field observation.</p>";
 if(syncContext)$("siteContext").value=site.name+" · candidate research lead selected for tabletop rehearsal only";
 }
+function renderCommunicationProfile(){
+var profile=state.scenario.communications_profile;
+var panel=$("communicationProfilePanel");
+if(!profile){panel.hidden=true;return;}
+var oneWay=Number(profile.exercise_one_way_delay_minutes);
+var range=profile.nasa_reference_one_way_delay_minutes||{};
+panel.hidden=false;
+$("commsOneWay").textContent=oneWay+" min";
+$("commsRoundTrip").textContent=(oneWay*2)+" min";
+$("commsRange").textContent=range.minimum+"–"+range.maximum+" min";
+}
 function changeScenario(){
 state.scenario=scenario();state.sequence=state.scenario.tasks.slice();state.selected=new Set(state.sequence.map(function(t){return t.id;}));state.completed.clear();state.started=false;state.startedAt=null;state.taskEvents=[];state.incidentLog=[];state.currentIncident=null;
-$("objective").value=state.scenario.default_objective;renderCandidateEvidence(true);
+$("objective").value=state.scenario.default_objective;renderCandidateEvidence(true);renderScenarioEvidence();renderCommunicationProfile();
 $("scenarioScope").textContent=state.scenario.scope_note; $("runState").textContent="NOT STARTED";$("incidentBox").hidden=true;$("export").disabled=true;renderAll();
 }
 function renderTasks(){
@@ -107,7 +138,7 @@ renderDebrief();
 }
 function exportDebrief(){
 var site=selectedCandidate();
-var payload={schema_version:"1.0.0",project:"ANALOG-X CrewOps",record_type:"tabletop_rehearsal_debrief",simulation_only:true,not_flight_software:true,created_at_utc:new Date().toISOString(),rehearsal_started_at_utc:state.startedAt,task_events:state.taskEvents.slice(),scenario_id:state.scenario.id,scenario_title:state.scenario.title,target_body:state.scenario.target_body,training_context:$("siteContext").value,candidate_catalog_generated_at_utc:state.catalog?state.catalog.generated_at_utc||null:null,candidate_site:site?{id:site.id,name:site.name,country:site.country,candidate_status:site.candidate_status,mission_targets:site.mission_targets||[],environment_tags:site.environment_tags||[],rehearsal_tasks:site.rehearsal_tasks||[],evidence_status:site.evidence_status||{},non_transferable:site.non_transferable||[]}:null,candidate_site_interpretation:"A linked site is an ANALOG-X candidate research lead only. It does not imply site access, permits, safety, field verification, planetary analog validation or astronaut mission approval.",crew_configuration:$("crewConfig").value,science_objective:$("objective").value,time_budget_minutes:Number($("timeBudget").value),selected_tasks:selectedTasks().map(function(t){return{id:t.id,title:t.title,planned_minutes:t.minutes,completed:state.completed.has(t.id),tools:t.tools};}),completed_task_count:state.completed.size,planned_task_count:selectedTasks().length,interruption_log:state.incidentLog,lessons_learned:$("lessons").value,interpretation_limit:"A tabletop rehearsal does not establish astronaut proficiency, EVA safety, mission readiness, scientific validity or operational approval."};
+var payload={schema_version:"1.0.0",project:"ANALOG-X CrewOps",record_type:"tabletop_rehearsal_debrief",simulation_only:true,not_flight_software:true,created_at_utc:new Date().toISOString(),rehearsal_started_at_utc:state.startedAt,task_events:state.taskEvents.slice(),scenario_id:state.scenario.id,scenario_title:state.scenario.title,target_body:state.scenario.target_body,training_context:$("siteContext").value,candidate_catalog_generated_at_utc:state.catalog?state.catalog.generated_at_utc||null:null,candidate_site:site?{id:site.id,name:site.name,country:site.country,candidate_status:site.candidate_status,mission_targets:site.mission_targets||[],environment_tags:site.environment_tags||[],rehearsal_tasks:site.rehearsal_tasks||[],evidence_status:site.evidence_status||{},non_transferable:site.non_transferable||[]}:null,scenario_evidence_sources:(state.scenario.evidence_sources||[]).map(function(source){return{id:source.id,title:source.title,evidence_class:source.evidence_class,source_product:source.source_product,local_artifacts:source.local_artifacts||[],source_url:source.source_url||null,spatial_support:source.spatial_support,what_it_supports:source.what_it_supports,what_it_does_not_support:source.what_it_does_not_support};}),candidate_site_interpretation:"A linked site is an ANALOG-X candidate research lead only. It does not imply site access, permits, safety, field verification, planetary analog validation or astronaut mission approval.",crew_configuration:$("crewConfig").value,science_objective:$("objective").value,time_budget_minutes:Number($("timeBudget").value),selected_tasks:selectedTasks().map(function(t){return{id:t.id,title:t.title,planned_minutes:t.minutes,completed:state.completed.has(t.id),tools:t.tools};}),completed_task_count:state.completed.size,planned_task_count:selectedTasks().length,interruption_log:state.incidentLog,lessons_learned:$("lessons").value,science_handover_packet:{packet_status:($("decisionEnvelope").value.trim()&&$("openScienceQuestions").value.trim())?"local_draft_ready_for_ground_review":"local_draft_incomplete",transmission_status:"not_transmitted",decision_envelope:$("decisionEnvelope").value.trim(),unresolved_science_questions:$("openScienceQuestions").value.trim(),communication_profile:state.scenario.communications_profile||null,task_completion_chronology:state.taskEvents.slice(),interruption_chronology:state.incidentLog.slice(),evidence_source_manifest:(state.scenario.evidence_sources||[]).map(function(source){return{id:source.id,title:source.title,source_url:source.source_url||null,what_it_supports:source.what_it_supports,what_it_does_not_support:source.what_it_does_not_support};}),open_review_request:"Review source-linked observations, uncertainty, declared decision envelope and unresolved science questions. This packet does not request or confer mission authorization."},interpretation_limit:"A tabletop rehearsal does not establish astronaut proficiency, EVA safety, mission readiness, scientific validity or operational approval."};
 var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="analogx-crewops-debrief.json";a.click();URL.revokeObjectURL(url);
 }
 load();

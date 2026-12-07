@@ -47,6 +47,21 @@
     </div>
     <div class="notice-line" id="scenarioScope"></div>
   </section>
+  <section class="panel" id="communicationProfilePanel" hidden>
+    <div class="panel-head"><div><p class="eyebrow">MARS COMMUNICATIONS / EXERCISE ASSUMPTIONS</p><h2>Ground is not instantly available</h2></div><span class="tag">ILLUSTRATIVE · NOT A MISSION FORECAST</span></div>
+    <div class="metric-grid">
+      <div class="metric"><b id="commsOneWay">—</b><span>one-way signal time</span></div>
+      <div class="metric"><b id="commsRoundTrip">—</b><span>minimum signal round trip</span></div>
+      <div class="metric"><b id="commsRange">—</b><span>NASA public one-way range</span></div>
+    </div>
+    <p class="muted">Round-trip signal time excludes ground analysis/response time and crew reply handling. Actual delay and communications availability depend on mission trajectory and relay geometry. This panel only displays the scenario's tabletop setting.</p>
+  </section>
+
+  <section class="panel scenario-evidence-panel" id="scenarioEvidencePanel" hidden>
+    <div class="panel-head"><div><p class="eyebrow">MISSION EVIDENCE / VERSIONED SOURCE PACK</p><h2>What the scenario evidence actually supports</h2></div><span class="tag" id="scenarioEvidenceCount">0 sources</span></div>
+    <p class="muted">Open the underlying records before making a decision. Each card separates inspectable evidence from claims it cannot support.</p>
+    <div class="evidence-pack-grid" id="scenarioEvidenceCards" aria-live="polite"></div>
+  </section>
   <section class="work-grid">
     <section class="panel">
       <div class="panel-head"><div><p class="eyebrow">02 / PLAN THE SCIENCE</p><h2>Task sequence</h2></div><span class="tag" id="taskCount">0 tasks</span></div>
@@ -80,10 +95,17 @@
     <div class="panel-head"><div><p class="eyebrow">05 / LEARN FROM THE REHEARSAL</p><h2>Science debrief</h2></div><span class="tag">NOT A PERFORMANCE CERTIFICATION</span></div>
     <div class="debrief-grid">
       <div><b id="completionSummary">No rehearsal run yet</b><p class="muted" id="completionDetail">Complete selected tasks and record interruptions to create a debrief.</p></div>
+      <label>Declared decision envelope
+        <textarea id="decisionEnvelope" rows="3" placeholder="Which decisions are already within this exercise brief, and which must be deferred for clarification? Silence is not permission."></textarea>
+      </label>
+      <label>Unresolved science questions for the ground team
+        <textarea id="openScienceQuestions" rows="3" placeholder="List the observation, evidence gap, competing interpretations and the specific question that needs review."></textarea>
+      </label>
       <label>What should change next time?
-        <textarea id="lessons" rows="4" placeholder="Record observations, unclear instructions, missing tools, data-quality issues, or changes to the next rehearsal."></textarea>
+        <textarea id="lessons" rows="3" placeholder="Record observations, unclear instructions, missing tools, data-quality issues, or changes to the next rehearsal."></textarea>
       </label>
     </div>
+    <div class="notice-line"><b>Science handover export:</b> creates a local JSON draft with the exercise communication profile, evidence sources, task chronology, decision boundaries and unresolved questions. It is not sent to Earth or a real mission system.</div>
   </section>
   <footer>ANALOG-X CrewOps prototype · Scenario definitions are versioned in data/crewops/scenario_manifest.json · No records are uploaded.</footer>
 </main>

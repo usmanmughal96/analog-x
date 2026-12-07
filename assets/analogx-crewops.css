@@ -6,3 +6,15 @@
 .site-evidence ul{margin:5px 0;padding-left:17px}
 .site-evidence li{margin:3px 0}
 .site-evidence .site-warning{border-left:2px solid #ab8650;padding-left:9px;color:#e4cd9e;margin-top:9px}
+
+.evidence-pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mission-evidence{min-width:0;border:1px solid #294858;border-radius:8px;padding:12px;background:#091b27;color:#a9c1ca;font-size:10px;line-height:1.6}
+.mission-evidence h3{margin:6px 0;color:#e4f0f3;font-size:12px;line-height:1.4}
+.mission-evidence p{margin:7px 0}
+.mission-evidence b{color:#d7e8ed}
+.mission-evidence .evidence-product{color:#9bb7c2}
+.evidence-class{display:inline-block;color:#f0d69b;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.evidence-limit{border-left:2px solid #8b7544;padding-left:8px;color:#e0cda4}
+.evidence-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.evidence-links a{color:#8fe0d0;text-decoration:underline;text-underline-offset:3px;font-size:10px}
+@media(max-width:620px){.evidence-pack-grid{grid-template-columns:1fr}}

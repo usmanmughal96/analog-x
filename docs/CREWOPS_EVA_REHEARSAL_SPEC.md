@@ -59,3 +59,44 @@ Both initial scenarios include an illustrative delayed-ground-response interrupt
 CrewOps can optionally link a tabletop scenario to one of the curated ANALOG-X candidate records in `data/agents/candidate_catalog.json`. The debrief captures the candidate ID, display name, country, catalogue status, target tags, documented rehearsal tasks, evidence-status notes and catalogue generation timestamp.
 
 The link is deliberately advisory. Candidate records are research leads, not confirmed analogs, field-access permissions, safety approvals, physical measurements or mission-authorized training locations. The task sequence is not automatically changed by the candidate selection. Participants still need a site-specific, approved field protocol before any real-world activity.
+
+
+## Shackleton south-pole evidence rehearsal
+
+The third tabletop scenario links lunar south-pole science rehearsal to evidence already processed by ANALOG-X. Four source cards and the exported debrief preserve source identifiers, spatial support and interpretation limits:
+
+- **NASA GSFC PGDA LRO–LOLA Site04:** the 5 m/pixel product bundle aligns elevation, LDEC return count, source slope, elevation RMS error and slope RMS error on a 3,200 × 3,200 grid. It covers a bounded approximately 16 km Site04 area, not the full 29.6 km Shackleton study window. It is not a rover hazard or route-safety assessment.
+- **NASA LROC WAC illumination:** the 100 m/pixel layer is historical illumination context from 2010–2011 observations. It is not a future mission-window forecast. A mission-specific run still requires an operator-supplied UTC interval, pinned SPICE kernels and terrain-horizon modelling.
+- **NASA Diviner PRP V2.0:** the local Shackleton selection contains 6,823 triangular elements. Thermal and ice-stability values are model-derived. QA accounting distinguishes 2,812 valid numeric ice-depth values, 2,514 source-censored values (-999 means the calculated depth exceeds 2.8738 m) and 1,497 invalid or unreadable values. This is not a direct ice detection, concentration, purity, accessible-resource or reserve estimate.
+- **Mapped PSR comparison:** the PGDA inventory and LROC South Pole PSR Mosaic companion product have high geometric overlap in the study window, but share LOLA / horizon dependencies and differ in support, digitization and filtering. Cross-product consistency is not independent sensor ground truth; mapped shadow is not detected water ice.
+
+The page displays four source cards, links to local data records and source products, and copies the evidence snapshot into exported rehearsal debriefs. The panel is hidden for scenarios without an attached evidence pack. The Site04 5 m reproducibility record is included in the refreshed offline data cache.
+
+This is a tabletop exercise only. It does not generate a mission timeline, landing-site recommendation, safe traverse, astronaut proficiency result or NASA-approved procedure. Task durations are planning assumptions. Real human-factors evaluation, task validation and operational use require qualified partners, institutional review and approved procedures.
+
+
+## Mars science autonomy and delayed-ground rehearsal
+
+The fourth CrewOps scenario is a tabletop exercise in crew science autonomy, not a flight procedure. It uses an illustrative **22-minute one-way** Earth–Mars delay setting, within NASA's public trajectory-dependent range of about 4–24 minutes. A separate blackout interruption helps the team practise preserving local observations and open questions when no immediate ground response is available. The scenario does not calculate a mission trajectory, actual link schedule, relay availability or blackout duration.
+
+The eight tasks cover communication assumptions, science prioritisation, decision boundaries, traceable observation capture, anomaly triage, blackout rehearsal, a compact delayed science handover packet and debrief. The handover preserves source identifiers, uncertainty, alternatives and outstanding questions. The scenario deliberately avoids scoring crew proficiency or declaring mission readiness.
+
+NASA references:
+
+- [NASA Space Communications: 7 Things You Need to Know](https://www.nasa.gov/missions/tech-demonstration/space-communications-7-things-you-need-to-know/) — public overview of Mars light-time delay.
+- [Mars Communications Disruption and Delay](https://www.nasa.gov/wp-content/uploads/2024/01/mars-communications-disruption-and-delay.pdf) — technical analysis of trajectory-dependent disruptions and delay.
+- [NASA Human Research Program: Distance from Earth](https://www.nasa.gov/hrp/hazard-distance-from-earth/) — crew autonomy and self-sufficiency context.
+
+These sources inform the rehearsal assumptions only. They do not validate a crew-training curriculum or a specific future mission plan.
+
+
+## Structured delayed-ground science handover
+
+The debrief now includes two explicit fields before export: the declared decision envelope (what the exercise brief already permits versus what must be deferred) and unresolved science questions for ground review. The exported JSON carries a structured `science_handover_packet` with task/incident chronology, communication assumptions, evidence-source manifest and unresolved questions.
+
+The packet state is `local_draft_ready_for_ground_review` only when both decision-envelope and open-question fields contain text; otherwise it is marked `local_draft_incomplete`. In either case, `transmission_status` is always `not_transmitted`. The packet is a local tabletop artifact, not a real communications link, mission authorization, flight plan or record of astronaut performance.
+
+
+## Communication delay display
+
+When the Mars science-autonomy scenario is selected, CrewOps displays its illustrative one-way delay, the corresponding minimum round-trip signal time and NASA's public one-way delay range. The display is hidden for other scenarios. It does not add ground processing or reply time, calculate a trajectory, model relay coverage or predict an outage. The values are an exercise aid only and do not authorize a crew decision.
