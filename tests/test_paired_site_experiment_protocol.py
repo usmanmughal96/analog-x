@@ -57,6 +57,78 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
         self.assertIn("Paired-site protocol field required", page)
         self.assertIn('if(paired)$("candidate").value="hamun_i_mashkel"', page)
 
+    def test_boundary_reference_record_requires_ten_unique_measured_vertices(self):
+        from scripts.validate_paired_site_experiment import validate_boundary_reference_record
+
+        vertices = [
+            {
+                "vertex_id": f"V{index:02d}",
+                "latitude_wgs84": 27.0 + index * 0.0001,
+                "longitude_wgs84": 64.0 + index * 0.0001,
+                "coordinate_accuracy_m": 2.5,
+                "measurement_time_utc": "2026-12-07T07:05:00.000Z",
+                "observer_code": "OBSERVER-TEST",
+            }
+            for index in range(10)
+        ]
+        boundary = {
+            "record_type": "transect_boundary_reference",
+            "experiment_id": "AX-PAIRED-HAMUN-001",
+            "candidate_id": "hamun_i_mashkel",
+            "arm_code": "A",
+            "boundary_record_id": "BOUNDARY-TEST-01",
+            "matched_pair_id": "PAIR-TEST-01",
+            "transect_id": "TRANSECT-TEST-01",
+            "frozen_orbital_boundary_code": "MAP-CODE-TEST-01",
+            "frozen_orbital_boundary_sha256": "a" * 64,
+            "field_reference_vertices": vertices,
+            "observer_code": "OBSERVER-TEST",
+            "permission_status": "Synthetic permit notes for unit test only",
+            "permission_decision": "documented_for_activity",
+            "safety_observations": "Synthetic fixture only",
+            "blinding_confirmation": True,
+        }
+        self.assertEqual(validate_boundary_reference_record(boundary, PLAN), [])
+
+        broken = copy.deepcopy(boundary)
+        broken["field_reference_vertices"] = vertices[:9]
+        self.assertTrue(any(
+            "at least ten field-reference boundary vertices" in error
+            for error in validate_boundary_reference_record(broken, PLAN)
+        ))
+
+        broken = copy.deepcopy(boundary)
+        broken["field_reference_vertices"][1]["vertex_id"] = "V00"
+        self.assertTrue(any(
+            "unique vertex_id" in error
+            for error in validate_boundary_reference_record(broken, PLAN)
+        ))
+
+        broken = copy.deepcopy(boundary)
+        broken["field_reference_vertices"][0]["latitude_wgs84"] = 95
+        self.assertTrue(any(
+            "latitude_wgs84" in error
+            for error in validate_boundary_reference_record(broken, PLAN)
+        ))
+
+        broken = copy.deepcopy(boundary)
+        broken["blinding_confirmation"] = False
+        self.assertTrue(any(
+            "blinding_confirmation" in error
+            for error in validate_boundary_reference_record(broken, PLAN)
+        ))
+
+    def test_field_validation_kit_boundary_capture_is_separate_and_exportable(self):
+        page = (ROOT / "field-validation.html").read_text(encoding="utf-8")
+        self.assertIn('id="pairedBoundaryCapture"', page)
+        self.assertIn('id="boundaryVerticesJson"', page)
+        self.assertIn('id="boundaryRecordsList"', page)
+        self.assertIn("function validateBoundaryRecord", page)
+        self.assertIn("function saveBoundary", page)
+        self.assertIn("transect_boundaries:boundaryRecords", page)
+        self.assertIn("at least ten field-reference boundary vertices are required", page)
+        self.assertIn("without viewing the predicted orbital boundary", page)
+
     def test_future_record_contract_accepts_test_fixture_only(self):
         fixture = {
             "experiment_id":"AX-PAIRED-HAMUN-001","arm_code":"A",
