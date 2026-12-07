@@ -1,7 +1,6 @@
-# Optional dependencies for the IBM Quantum QAOA experiment.
-# The classical QUBO model and exact baseline use only the Python standard library.
-# Runtime 0.52+ exposes the current client-side Estimator and Sampler primitives.
-qiskit>=2.6.2,<2.7.0
-qiskit-ibm-runtime>=0.52.0,<0.53
-numpy>=1.26
-scipy>=1.10
+# Reproducible optional local Qiskit experiment environment.
+# Pin optimizer and numeric libraries for cross-process seeded comparisons.
+qiskit==2.6.2
+qiskit-ibm-runtime==0.52.1
+numpy==2.5.5
+scipy==1.18.1
