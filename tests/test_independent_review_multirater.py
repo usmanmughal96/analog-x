@@ -194,6 +194,17 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertIsNone(report["roc_auc"])
         self.assertEqual(report["label_promotion"], "none")
 
+    def test_private_packet_key_and_archive_paths_must_be_outside_repository(self):
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            intake.require_private_input_outside_repo(ROOT / "reviewer-response.json", "Reviewer response packet")
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            intake.require_private_input_outside_repo(ROOT / "private-key.json", "Owner-private case key")
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            agreement.require_private_archive_outside_repo(ROOT / "private-archive.json")
+        outside = Path.home() / ".analogx-private" / "reviewer-response.json"
+        self.assertEqual(intake.require_private_input_outside_repo(outside, "Reviewer response packet"), outside.resolve())
+        self.assertEqual(agreement.require_private_archive_outside_repo(outside), outside.resolve())
+
     def test_failed_packet_conversion_does_not_mutate_the_existing_archive(self):
         packet = make_packet(make_review())
         second_review = make_review("Reviewer Two", "Another University", "negative")
