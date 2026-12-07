@@ -92,3 +92,8 @@ Contribution export requires the browser's Web Crypto SHA-256 implementation to 
 The local annotation page now requires a three-question observation quick-check before a contributor can draw or export annotations. It reinforces three rules: describe visible texture/albedo rather than inferring mineral composition from RGB colour; use the uncertain label when scale or appearance is ambiguous; and complete an independent pass before viewing others' annotations.
 
 The check runs in the browser, stores no answer choices and exports only a protocol identifier, completion flag and completion timestamp. Changing the annotation task clears in-progress annotations and requires the quick-check again. This is onboarding friction intended to reduce avoidable label misuse; it does not establish contributor expertise, guarantee annotation quality, replace a tutorial or certify independence. A public campaign still requires a reviewed training package, beta testing, control images, privacy/governance review and expert adjudication.
+
+
+## Conservative treatment of uncoded annotations
+
+The batch comparison now excludes point annotations with no coordinator-issued contributor code from proximity groups used to flag multi-code overlap. They remain in the total annotation and contribution counts and are reported separately as uncoded point annotations excluded from overlap. A point group is a multi-code candidate only when at least two distinct pseudonymous codes are present. Distinct codes still do not verify distinct human identities; duplicate codes are reported, and no consensus or independent-observer agreement is claimed. Line annotations remain unclustered.
