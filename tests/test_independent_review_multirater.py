@@ -10,20 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import import_independent_review_responses as intake
 import build_independent_review_agreement as agreement
+import build_independent_review_pack as packet_builder
+from independent_review_packet_utils import reviewer_visible_case_fingerprint
 
 
-def make_key():
-    return {
-        "review_version": intake.CRITERION_VERSION,
-        "cases": {
-            "AX-M-CASE-01": {
-                "target": "mars",
-                "candidate_id": "private-candidate-001",
-                "spatial_group": "private-geology-block-01",
-                "core_terrain_index": 71.25,
-            }
-        },
-    }
+def make_key(packet=None):
+    packet = packet or make_packet()
+    private_cases = {}
+    for index, case in enumerate(packet["cases"], start=1):
+        private_cases[case["review_case_id"]] = {
+            "target": case["target"],
+            "candidate_id": f"private-candidate-{index:03d}",
+            "spatial_group": f"private-geology-block-{index:02d}",
+            "core_terrain_index": 71.25 - (index - 1) * 5.0,
+            "source_packet_sha256": reviewer_visible_case_fingerprint(packet, case),
+        }
+    return {"review_version": intake.CRITERION_VERSION, "cases": private_cases}
 
 
 def make_review(name="Reviewer One", affiliation="External University", label="positive"):
@@ -69,6 +71,54 @@ def make_packet(review=None, target="mars"):
 
 
 class MultiRaterReviewIntakeTests(unittest.TestCase):
+    def test_case_fingerprint_ignores_response_but_tracks_visible_case_revision(self):
+        packet = make_packet()
+        original_case = packet["cases"][0]
+        fingerprint = reviewer_visible_case_fingerprint(packet, original_case)
+        response_changed = json.loads(json.dumps(packet))
+        response_changed["cases"][0]["independent_review"] = make_review()
+        self.assertEqual(
+            fingerprint,
+            reviewer_visible_case_fingerprint(response_changed, response_changed["cases"][0]),
+        )
+        visible_change = json.loads(json.dumps(packet))
+        visible_change["cases"][0]["analysis_support_m"] = 800
+        self.assertNotEqual(
+            fingerprint,
+            reviewer_visible_case_fingerprint(visible_change, visible_change["cases"][0]),
+        )
+
+    def test_key_generator_adds_case_fingerprints_and_conflict_gate(self):
+        packet = make_packet()
+        private = make_key(packet)
+        self.assertEqual(
+            private["cases"]["AX-M-CASE-01"]["source_packet_sha256"],
+            reviewer_visible_case_fingerprint(packet, packet["cases"][0]),
+        )
+        self.assertIn("conflict_of_interest", packet["cases"][0]["independent_review"])
+        self.assertTrue(packet["cases"][0]["independent_review"]["conflict_of_interest"] is None)
+
+    def test_private_key_path_guard_rejects_repository_paths(self):
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            packet_builder.resolve_private_key_output(ROOT / "private-review-key.json")
+
+    def test_private_key_replacement_backs_up_previous_version(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / ".analogx-private" / "case-key.json"
+            target.parent.mkdir(mode=0o700)
+            old_key = {"blind_case_id_salt": "a" * 64, "version": 1}
+            packet_builder.write_versioned_private_key(target, old_key)
+            original = target.read_bytes()
+            new_key = {"blind_case_id_salt": "a" * 64, "version": 2}
+            backup = packet_builder.write_versioned_private_key(target, new_key)
+            self.assertIsNotNone(backup)
+            self.assertEqual(backup.read_bytes(), original)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8"))["version"], 2)
+            if os.name == "posix":
+                self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+                self.assertEqual(stat.S_IMODE(backup.stat().st_mode), 0o600)
+
+
     def test_two_reviewers_for_same_case_are_both_archived(self):
         archive, counts = intake.convert_response_packet(
             make_packet(make_review()), make_key(), intake.empty_archive()
@@ -80,13 +130,7 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             "target": "mars",
             "independent_review": unanswered,
         })
-        key = make_key()
-        key["cases"]["AX-M-CASE-02"] = {
-            "target": "mars",
-            "candidate_id": "private-candidate-002",
-            "spatial_group": "private-geology-block-02",
-            "core_terrain_index": 60.0,
-        }
+        key = make_key(second_packet)
         archive, second = intake.convert_response_packet(second_packet, key, archive)
         self.assertEqual(len(archive["records"]), 2)
         self.assertEqual(second["unanswered"], 1)
@@ -121,22 +165,16 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             "target": "mars",
             "independent_review": make_review("Reviewer Two", "Another University", "negative"),
         })
-        key = make_key()
-        key["cases"]["AX-M-CASE-02"] = {
-            "target": "mars",
-            "candidate_id": "private-candidate-002",
-            "spatial_group": "private-geology-block-02",
-            "core_terrain_index": 60.0,
-        }
+        key = make_key(packet)
         with self.assertRaisesRegex(ValueError, "one reviewer identity only"):
             intake.convert_response_packet(packet, key, intake.empty_archive())
 
     def test_new_packet_revision_is_not_compared_as_same_case_version(self):
         packet = make_packet(make_review())
-        archive, _ = intake.convert_response_packet(packet, make_key(), intake.empty_archive())
+        archive, _ = intake.convert_response_packet(packet, make_key(packet), intake.empty_archive())
         revised_packet = make_packet(make_review(label="negative"))
         revised_packet["cases"][0]["analysis_support_m"] = 800
-        archive, _ = intake.convert_response_packet(revised_packet, make_key(), archive)
+        archive, _ = intake.convert_response_packet(revised_packet, make_key(revised_packet), archive)
         self.assertEqual(len(archive["records"]), 2)
         self.assertNotEqual(
             archive["records"][0]["source_packet_sha256"],
@@ -242,13 +280,7 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             "target": "mars",
             "independent_review": second_review,
         })
-        key = make_key()
-        key["cases"]["AX-M-CASE-02"] = {
-            "target": "mars",
-            "candidate_id": "private-candidate-002",
-            "spatial_group": "private-geology-block-02",
-            "core_terrain_index": 60.0,
-        }
+        key = make_key(packet)
         original = intake.empty_archive()
         with self.assertRaisesRegex(ValueError, "conflict_of_interest is required"):
             intake.convert_response_packet(packet, key, original)

@@ -6,9 +6,11 @@ metrics. A separate case-key file restores those fields after review; never
 commit or share that key with reviewers.
 """
 from __future__ import annotations
-import argparse, hashlib, json, secrets
+import argparse, hashlib, json, os, secrets, stat, tempfile
 from pathlib import Path
 from typing import Any
+
+from independent_review_packet_utils import reviewer_visible_case_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 GLOBAL = ROOT / "data/global_discovery/global_discovery.json"
@@ -159,6 +161,7 @@ def build_outputs(global_data: dict[str, Any], blind_salt: str | None = None) ->
                         "reviewer_name": None,
                         "reviewer_affiliation": None,
                         "reviewer_qualification": None,
+                        "conflict_of_interest": None,
                         "review_date_utc": None,
                         "confidence_1_to_5": None,
                         "independent_of_analogx_score": None,
@@ -218,19 +221,27 @@ def build_outputs(global_data: dict[str, Any], blind_salt: str | None = None) ->
             "Assess only the stated terrain-morphology criterion against independent maps, papers, datasets or first-hand expertise.",
             "Positive means the external evidence supports the stated target-relevant morphology/process match; negative means a plausible lookalike fails the criterion; inconclusive or insufficient_evidence must remain unlabelled.",
             "Cite at least one independent evidence reference for positive or negative labels.",
-            "Record reviewer qualifications, affiliation, date, confidence and limitations.",
+            "Record reviewer qualifications, affiliation, a conflict-of-interest declaration (including None declared where appropriate), date, confidence and limitations.",
             "Do not treat this terrain-only screen as evidence of volatile access, illumination, radiation, mission safety or overall planetary equivalence.",
         ],
         "cases": packet_cases,
         "quality_gate": {
             "required_evidence_refs_for_binary_label": True,
             "required_reviewer_provenance": True,
+            "required_conflict_of_interest_declaration": True,
             "required_confidence": True,
             "required_independence_declaration": True,
             "inconclusive_labels_excluded_from_auc": True,
         },
         "private_key_policy": "The case key contains candidate IDs, ranks and scores. Generate it locally and keep it outside the public repository. Never send it to reviewers.",
     }
+    # Store the exact reviewer-visible definition fingerprint in the private
+    # owner key. The importer recomputes it from the returned packet and refuses
+    # a case whose target, locator, support or criterion metadata has changed.
+    for public_case in packet_cases:
+        private_cases[public_case["review_case_id"]]["source_packet_sha256"] = (
+            reviewer_visible_case_fingerprint(reviewer_packet, public_case)
+        )
     private_key = {
         "schema_version": "1.0.0",
         "review_version": REVIEW_VERSION,
@@ -239,6 +250,77 @@ def build_outputs(global_data: dict[str, Any], blind_salt: str | None = None) ->
         "cases": private_cases,
     }
     return ranking_snapshot, reviewer_packet, private_key
+
+
+def resolve_private_key_output(path: Path) -> Path:
+    """Resolve an owner-private key path and reject locations inside the repo."""
+    resolved = path.expanduser().resolve()
+    try:
+        resolved.relative_to(ROOT.resolve())
+    except ValueError:
+        return resolved
+    raise ValueError("Owner-private review key must be stored outside the repository working tree")
+
+
+def _atomic_private_write(path: Path, payload: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if os.name == "posix" and path.parent.name == ".analogx-private":
+        os.chmod(path.parent, stat.S_IRWXU)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix="." + path.name + ".", suffix=".tmp", dir=path.parent
+    )
+    temporary_path = Path(temporary_name)
+    try:
+        if os.name == "posix":
+            os.fchmod(descriptor, stat.S_IRUSR | stat.S_IWUSR)
+        with os.fdopen(descriptor, "wb") as handle:
+            descriptor = -1
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary_path, path)
+        if os.name == "posix":
+            os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
+            directory_fd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def write_versioned_private_key(path: Path, key: dict[str, Any]) -> Path | None:
+    """Back up an existing private key by content hash before atomically replacing it."""
+    path = resolve_private_key_output(path)
+    payload = (json.dumps(key, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    backup_path = None
+    if path.exists():
+        previous = path.read_bytes()
+        backup_digest = hashlib.sha256(previous).hexdigest()[:16]
+        backup_path = path.with_name(path.name + ".backup-" + backup_digest)
+        if not backup_path.exists():
+            descriptor = os.open(
+                backup_path,
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                0o600,
+            )
+            try:
+                if os.name == "posix":
+                    os.fchmod(descriptor, stat.S_IRUSR | stat.S_IWUSR)
+                with os.fdopen(descriptor, "wb") as handle:
+                    descriptor = -1
+                    handle.write(previous)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+            finally:
+                if descriptor >= 0:
+                    os.close(descriptor)
+    _atomic_private_write(path, payload)
+    return backup_path
 
 
 def main() -> None:
@@ -250,6 +332,7 @@ def main() -> None:
     parser.add_argument("--skip-review-packet", action="store_true", help="Refresh the public ranking snapshot without regenerating the owner-private blind review packet.")
     args = parser.parse_args()
     data = json.loads(args.global_path.read_text(encoding="utf-8"))
+    private_key_path = None
     if args.skip_review_packet:
         ranked, _, _ = build_outputs(data, blind_salt="ranking-snapshot-only")
         packet = None
@@ -257,12 +340,19 @@ def main() -> None:
     else:
         if not args.key_output:
             parser.error("--key-output is required unless --skip-review-packet is used")
+        try:
+            private_key_path = resolve_private_key_output(args.key_output)
+        except ValueError as exc:
+            parser.error(str(exc))
         blind_salt = None
-        if args.key_output.exists():
+        if private_key_path.exists():
             try:
-                previous_key = json.loads(args.key_output.read_text(encoding="utf-8"))
-                blind_salt = previous_key.get("blind_case_id_salt")
-            except (OSError, json.JSONDecodeError):
+                previous_key = json.loads(private_key_path.read_text(encoding="utf-8"))
+                candidate_salt = previous_key.get("blind_case_id_salt")
+                if isinstance(candidate_salt, str) and len(candidate_salt) == 64:
+                    int(candidate_salt, 16)
+                    blind_salt = candidate_salt
+            except (OSError, json.JSONDecodeError, ValueError):
                 blind_salt = None
         ranked, packet, key = build_outputs(data, blind_salt=blind_salt or secrets.token_hex(32))
     args.ranked_output.parent.mkdir(parents=True, exist_ok=True)
@@ -271,18 +361,16 @@ def main() -> None:
     packet_written = packet is not None
     if packet_written:
         args.packet_output.write_text(json.dumps(packet, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    if args.key_output and key is not None:
-        args.key_output.parent.mkdir(parents=True, exist_ok=True)
-        args.key_output.write_text(json.dumps(key, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        try:
-            args.key_output.chmod(0o600)
-        except OSError:
-            pass
+    if private_key_path is not None and key is not None:
+        backup_path = write_versioned_private_key(private_key_path, key)
+    else:
+        backup_path = None
     print(json.dumps({
         "ranking_snapshot": str(args.ranked_output.relative_to(ROOT)) if args.ranked_output.is_relative_to(ROOT) else str(args.ranked_output),
         "review_packet": str(args.packet_output.relative_to(ROOT)) if packet_written else "unchanged (private review packet is owner-managed)",
         "cases": {target: sum(1 for row in packet["cases"] if row["target"] == target) for target in TARGETS} if packet_written else "unchanged",
-        "private_key_written": bool(args.key_output and key is not None),
+        "private_key_written": bool(private_key_path and key is not None),
+        "private_key_backup": str(backup_path) if backup_path else None,
     }, indent=2))
 
 
