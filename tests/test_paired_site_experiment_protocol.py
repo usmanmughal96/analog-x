@@ -49,6 +49,14 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
         self.assertTrue(any("three matched transect pairs" in error for error in errors))
         self.assertTrue(any("blinded to predicted orbital boundary" in error for error in errors))
 
+    def test_field_validation_kit_has_paired_site_experiment_mode(self):
+        page = (ROOT / "field-validation.html").read_text(encoding="utf-8")
+        for control in ("experimentMode", "armCode", "matchedPairId", "transectId", "surfaceClass", "measurementTime"):
+            self.assertIn(f'id="{control}"', page)
+        self.assertIn("AX-PAIRED-HAMUN-001", page)
+        self.assertIn("Paired-site protocol field required", page)
+        self.assertIn('if(paired)$("candidate").value="hamun_i_mashkel"', page)
+
     def test_future_record_contract_accepts_test_fixture_only(self):
         fixture = {
             "experiment_id":"AX-PAIRED-HAMUN-001","arm_code":"A",
