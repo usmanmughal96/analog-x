@@ -10,13 +10,13 @@ The existing independent_analog_labels.json file remains the evaluation input: a
 
 ## Privacy boundary
 
-The response archive contains reviewer names, affiliations, qualifications, evidence references and rationales. It is written by default to:
+The response archive contains reviewer names, affiliations, qualifications, conflict-of-interest declarations, evidence references and rationales. It is written by default to:
 
     ~/.analogx-private/independent-review-responses.json
 
 On POSIX systems the importer creates the containing directory with owner-only permissions and writes the archive with mode 0600. Keep this archive, the owner-private case key and original response packets outside Git, cloud-sync folders and public issue/PR attachments. Reviewers should be told how their identity and responses will be stored and reported before they participate.
 
-The public agreement report omits names, affiliations, qualifications, evidence references, rationales, reviewer identity fingerprints, candidate IDs, scores and spatial groups. It contains opaque review case codes, response counts and target-level summaries. Review its contents and local data-governance requirements before publishing it.
+The public agreement report omits names, affiliations, qualifications, conflict-of-interest declarations, evidence references, rationales, reviewer identity fingerprints, candidate IDs, scores and spatial groups. It contains opaque review case codes, response counts and target-level summaries. Review its contents and local data-governance requirements before publishing it.
 
 ## Import multiple reviewer packets
 
@@ -28,7 +28,7 @@ After receiving a response packet through an agreed private channel, import it l
 
 Remove --dry-run to append the response to the private archive. Repeat with each returned packet. Multiple different reviewers may review the same opaque case code. The same reviewer cannot overwrite their own archived decision; resolve corrections with a documented new archive/version rather than silently replacing a record.
 
-Positive and negative decisions require at least one independent evidence reference. All completed decisions require reviewer qualification, affiliation, an explicit UTC timestamp, confidence, rationale and independence attestation. Inconclusive and insufficient-evidence decisions are retained; an insufficient-evidence response must explain the limitation. Unanswered case placeholders are skipped. A partially completed response without a decision is rejected.
+Positive and negative decisions require at least one independent evidence reference. All completed decisions require reviewer qualification, affiliation, a conflict-of-interest declaration (including “None declared” where appropriate), an explicit UTC timestamp, confidence, rationale and independence attestation. Inconclusive and insufficient-evidence decisions are retained; an insufficient-evidence response must explain the limitation. Unanswered case placeholders are skipped. A partially completed response without a decision is rejected.
 
 ## Build a de-identified agreement summary
 
