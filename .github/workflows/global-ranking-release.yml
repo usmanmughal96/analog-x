@@ -74,6 +74,9 @@ on:
       - "docs/INDEPENDENT_REVIEWER_INVITATION.md"
   pull_request:
     paths:
+      - "quantum/**"
+      - "tests/test_field_campaign_qubo.py"
+      - "docs/QUANTUM_MISSION_DESIGN_LAB.md"
       - "README.md"
       - "demo.html"
       - "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md"
