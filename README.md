@@ -208,7 +208,7 @@ The Field Evidence Passport and offline-first Field Validation Kit support stati
 
 The [Mission Readiness & Evidence Gates workbench](https://usmanmughal96.github.io/analog-x/mission-readiness.html) connects the global scan, ATFA, Pakistan field campaign, lunar terrain and independent-review status without converting any of them into a safety or accuracy claim.
 
-The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) provides a local-first interface for the 96 anonymized terrain-morphology cases (48 Moon, 48 Mars). It hides candidate IDs, ranks and scores, records reviewer qualifications and evidence references, and exports a response JSON. It does not submit responses automatically. The private multi-rater intake stores reviewer-level responses outside the repository and reports de-identified agreement without promoting decisions to labels. The private case key is kept by the project owner and must never be sent to reviewers or committed.
+The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) provides a local-first interface for the 96 anonymized terrain-morphology cases (48 Moon, 48 Mars). It hides candidate IDs, ranks and scores, records reviewer qualifications, conflict-of-interest declarations and evidence references, and exports a response JSON. It does not submit responses automatically. The private multi-rater intake stores reviewer-level responses outside the repository and reports de-identified agreement without promoting decisions to labels. The private case key is kept by the project owner and must never be sent to reviewers or committed.
 
 ### Three open validation gates
 
