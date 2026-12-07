@@ -316,6 +316,255 @@
           ]
         }
       ]
+    },
+    {
+      "id": "shackleton_south_pole_evidence_rehearsal",
+      "title": "Lunar south-pole illumination, terrain and science rehearsal",
+      "target_body": "Moon",
+      "default_objective": "Rehearse how a surface-science team separates terrain, historical illumination, thermal-model and mapped-shadow evidence before planning observations and documenting unresolved decisions.",
+      "default_training_context": "Shackleton Rim / lunar south-pole evidence context · tabletop only · no mission date or operational site approval supplied",
+      "scope_note": "Source-aware tabletop exercise built around ANALOG-X's Shackleton study window. The 5 m LOLA Site04 products cover a bounded 16 km subset; 100 m LROC WAC illumination is historical; Diviner PRP V2.0 is model-derived from the first year of LRO mapping; mapped PSR polygons are not water-ice detections. No output establishes mission-date illumination, landing approval, EVA safety, rover trafficability or astronaut proficiency.",
+      "evidence_sources": [
+        {
+          "id": "lola_site04_terrain_uncertainty",
+          "evidence_class": "Topography and measurement uncertainty",
+          "title": "LOLA Site04 terrain and uncertainty bundle",
+          "source_product": "NASA GSFC PGDA LRO–LOLA product 78 · Site04",
+          "spatial_support": "5 m/pixel source grid; aligned 3,200 × 3,200 cells for a bounded area of about 16 km.",
+          "what_it_supports": "Elevation, LDEC return count, source slope, elevation RMS error and slope RMS error can be inspected together with source-grid and mask provenance.",
+          "what_it_does_not_support": "It does not cover the full 29.6 km study window at 5 m, certify rover-scale hazards, establish traction or bearing strength, or authorize a traverse.",
+          "local_artifacts": [
+            "./data/moon/lola_5m_reproducibility.json",
+            "./data/moon/shackleton_lola_80m.json"
+          ],
+          "source_url": "https://pgda.gsfc.nasa.gov/products/78"
+        },
+        {
+          "id": "lroc_wac_historical_illumination",
+          "evidence_class": "Historical remote-sensing context",
+          "title": "LROC WAC historical illumination",
+          "source_product": "NASA Lunar Reconnaissance Orbiter Camera Wide Angle Camera · 100 m/pixel south-polar illumination products",
+          "spatial_support": "100 m/pixel local illumination layers derived from historical 2010–2011 LRO observations.",
+          "what_it_supports": "Historical spatial context for comparing more- and less-illuminated terrain within the study window.",
+          "what_it_does_not_support": "It is not a 2026–2030 forecast, mission-date lighting timeline or operational illumination guarantee. A mission-specific analysis needs an operator-supplied UTC interval, pinned SPICE kernels and terrain-horizon modelling.",
+          "local_artifacts": [
+            "./data/moon/shackleton_polar_evidence.json"
+          ],
+          "source_url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/WAC_POLE_ILL_TWI_SOUTH_100M"
+        },
+        {
+          "id": "diviner_prp_thermal_model",
+          "evidence_class": "Model-derived thermal and volatile-stability context",
+          "title": "Diviner polar resource product and QA",
+          "source_product": "NASA LRO Diviner Polar Resource Product V2.0 · DOI 10.17189/1520650",
+          "spatial_support": "6,823 selected Shackleton-area triangular elements; model outputs include annual-average temperature at 2 cm depth and annual-maximum surface temperature.",
+          "what_it_supports": "The rehearsal can inspect reported thermal-model distributions and QA accounting. The ice-stability field has 2,812 valid numeric values, 2,514 censored values (source -999 means calculated depth exceeds 2.8738 m), and 1,497 invalid or unreadable values.",
+          "what_it_does_not_support": "It is not a direct water-ice detection, concentration, purity, thickness, accessible-resource or reserve estimate. It is not a current surface-temperature forecast or habitat-safety assessment.",
+          "local_artifacts": [
+            "./data/moon/shackleton_diviner_qa.json",
+            "./data/moon/shackleton_diviner_prp.json"
+          ],
+          "source_url": "https://doi.org/10.17189/1520650"
+        },
+        {
+          "id": "mapped_psr_cross_product_check",
+          "evidence_class": "Mapped shadow classification and cross-product consistency",
+          "title": "Mapped permanently shadowed-region geometry cross-check",
+          "source_product": "NASA GSFC PGDA LOLA-derived PSR polygons and LROC South Pole PSR Mosaic companion product",
+          "spatial_support": "PGDA inventory: 506,349 polygons; LROC companion inventory: 653 polygons. The Shackleton comparison reports three intersecting LROC polygons and 0.954261 union intersection-over-union.",
+          "what_it_supports": "Comparison of two mapped PSR products, their spatial support and product-definition differences in the Shackleton study window.",
+          "what_it_does_not_support": "This is not independent sensor ground truth: both products depend on LOLA or horizon evidence and differ in support, digitization and filtering. Mapped shadow is not detected water ice or a navigability assessment.",
+          "local_artifacts": [
+            "./data/moon/lola_psr_site_overlap.json",
+            "./data/moon/lroc_psr_mosaic_site_overlap.json"
+          ],
+          "source_url": "https://lroc.im-ldi.com/atlases/psr"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "evidence_brief",
+          "title": "Mission objective and source-provenance brief",
+          "purpose": "Separate source measurements, historical remote-sensing layers, model-derived outputs and mapped classifications before making an operational assumption.",
+          "minutes": 15,
+          "priority": 10,
+          "primary_role": "Science lead",
+          "tools": [
+            "Mission evidence pack",
+            "Source register",
+            "Uncertainty checklist"
+          ]
+        },
+        {
+          "id": "terrain_uncertainty",
+          "title": "Terrain support and uncertainty review",
+          "purpose": "Compare the bounded 5 m Site04 terrain and uncertainty bundle with the wider 80 m regional context; record coverage gaps and unresolved questions.",
+          "minutes": 20,
+          "priority": 10,
+          "primary_role": "Geospatial / terrain specialist",
+          "tools": [
+            "LOLA DEM context",
+            "Slope and RMS-error layers",
+            "Offline map"
+          ]
+        },
+        {
+          "id": "illumination_window",
+          "title": "Illumination evidence and timeline exercise",
+          "purpose": "Distinguish historical WAC illumination from mission-date SPICE analysis; identify the UTC interval and kernel provenance a future mission-specific model requires.",
+          "minutes": 20,
+          "priority": 10,
+          "primary_role": "Science planner",
+          "tools": [
+            "LROC WAC context",
+            "SPICE kernel checklist",
+            "Timeline card"
+          ]
+        },
+        {
+          "id": "psr_crosscheck",
+          "title": "Mapped-shadow product comparison",
+          "purpose": "Compare PGDA and LROC PSR products, shared dependencies, polygon support and differences without treating mapped shadow as detected ice.",
+          "minutes": 15,
+          "priority": 9,
+          "primary_role": "Remote-sensing analyst",
+          "tools": [
+            "PGDA PSR geometry",
+            "LROC PSR mosaic",
+            "Product comparison sheet"
+          ]
+        },
+        {
+          "id": "thermal_model",
+          "title": "Thermal-model and censored-value interpretation",
+          "purpose": "Review Diviner PRP provenance, valid / censored / invalid value accounting and the difference between thermal stability modelling and direct resource detection.",
+          "minutes": 20,
+          "priority": 10,
+          "primary_role": "Thermal / resource scientist",
+          "tools": [
+            "Diviner PRP QA report",
+            "Unit and missing-value ledger",
+            "Evidence boundary card"
+          ]
+        },
+        {
+          "id": "station_record",
+          "title": "Science-station and sample-record tabletop",
+          "purpose": "Draft a station observation with target identifier, image reference, instrument metadata, uncertainty and sample-context placeholders; collect no real material.",
+          "minutes": 20,
+          "priority": 8,
+          "primary_role": "Field science operator",
+          "tools": [
+            "Station form",
+            "Camera / scale card",
+            "Sample metadata template"
+          ]
+        },
+        {
+          "id": "robot_handoff",
+          "title": "Human–robot observation handoff",
+          "purpose": "Assign a hypothetical reconnaissance observation to a rover and specify the raw packet, coordinate frame, timestamp, calibration and human review needed before using its output.",
+          "minutes": 15,
+          "priority": 8,
+          "primary_role": "Crew / rover liaison",
+          "tools": [
+            "Rover observation packet",
+            "Coordinate-frame card",
+            "Shared evidence log"
+          ]
+        },
+        {
+          "id": "evidence_debrief",
+          "title": "Unresolved decisions and next-measurement debrief",
+          "purpose": "List unsupported claims, identify new measurements that would change the plan and specify evidence needing independent expert review.",
+          "minutes": 15,
+          "priority": 10,
+          "primary_role": "Whole crew",
+          "tools": [
+            "Decision log",
+            "Evidence-gap register",
+            "Debrief sheet"
+          ]
+        }
+      ],
+      "interruptions": [
+        {
+          "id": "historical_illumination_mistaken_for_forecast",
+          "title": "Historical illumination mistaken for a mission forecast",
+          "description": "The exercise plan cites the 2010–2011 WAC illumination layer as though it predicts the selected mission interval.",
+          "choices": [
+            {
+              "label": "Keep WAC as historical context and mark the mission window unresolved",
+              "reflection": "The record distinguishes historical illumination from mission-date conditions."
+            },
+            {
+              "label": "Request a mission-window SPICE run with pinned kernels and a declared UTC interval",
+              "reflection": "The missing inputs are documented before a forecast is considered."
+            },
+            {
+              "label": "Remove the forecast claim and preserve the original source values",
+              "reflection": "The plan no longer treats a historical layer as a future operational guarantee."
+            }
+          ]
+        },
+        {
+          "id": "diviner_censored_value",
+          "title": "Censored Diviner value interpreted as zero",
+          "description": "A -999 Diviner ice-stability entry is interpreted as zero depth rather than a source-defined censored value greater than 2.8738 m.",
+          "choices": [
+            {
+              "label": "Restore the censored category and flag the record",
+              "reflection": "The source semantics are preserved; no zero-depth claim is made."
+            },
+            {
+              "label": "Quarantine the derived summary pending a QA re-run",
+              "reflection": "The affected interpretation is withheld until its value accounting is reproduced."
+            },
+            {
+              "label": "Record the missing interpretation as unresolved",
+              "reflection": "The debrief identifies the exact source-field semantics that must be checked."
+            }
+          ]
+        },
+        {
+          "id": "psr_product_disagreement",
+          "title": "Mapped PSR products do not align perfectly",
+          "description": "The PGDA and LROC mapped-shadow products differ in polygon support, filtering and digitization even where their union overlap is high.",
+          "choices": [
+            {
+              "label": "Record each product's support and shared data dependencies",
+              "reflection": "The comparison is reported as cross-product consistency, not independent validation."
+            },
+            {
+              "label": "Retain both source geometries and request expert review",
+              "reflection": "No source boundary is silently replaced or averaged."
+            },
+            {
+              "label": "Mark the operational interpretation unresolved",
+              "reflection": "The map difference is retained as an evidence limitation, not a site verdict."
+            }
+          ]
+        },
+        {
+          "id": "ground_reply_delay",
+          "title": "Simulated delayed ground response",
+          "description": "A request for science clarification does not receive an immediate reply in the tabletop scenario. This is a communications-learning exercise only, not a real mission procedure.",
+          "choices": [
+            {
+              "label": "Preserve the question and continue only with already-authorized non-critical observations",
+              "reflection": "The log distinguishes authorized observations from the unanswered question; no new authority is inferred."
+            },
+            {
+              "label": "Defer the science-critical decision and document the dependency",
+              "reflection": "The unresolved decision and missing information remain explicit."
+            },
+            {
+              "label": "Prepare a concise evidence packet for later ground review",
+              "reflection": "The packet records source identifiers, observations, uncertainty and the open question."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
