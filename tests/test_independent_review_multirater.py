@@ -1,0 +1,174 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import import_independent_review_responses as intake
+import build_independent_review_agreement as agreement
+
+
+def make_key():
+    return {
+        "review_version": intake.CRITERION_VERSION,
+        "cases": {
+            "AX-M-CASE-01": {
+                "target": "mars",
+                "candidate_id": "private-candidate-001",
+                "spatial_group": "private-geology-block-01",
+                "core_terrain_index": 71.25,
+            }
+        },
+    }
+
+
+def make_review(name="Reviewer One", affiliation="External University", label="positive"):
+    return {
+        "label": label,
+        "criterion_version": intake.CRITERION_VERSION,
+        "evidence_refs": ["https://example.org/independent-map"] if label in {"positive", "negative"} else [],
+        "reviewer_name": name,
+        "reviewer_affiliation": affiliation,
+        "reviewer_qualification": "Planetary geomorphology",
+        "review_date_utc": "2026-12-07T12:00:00Z",
+        "confidence_1_to_5": 4,
+        "independent_of_analogx_score": True,
+        "rationale": "The independent evidence supports this limited review decision.",
+        "limitations": ["The map coverage is incomplete."] if label == "insufficient_evidence" else [],
+    }
+
+
+def make_packet(review=None, target="mars"):
+    return {
+        "schema_version": "1.0.0",
+        "review_version": intake.CRITERION_VERSION,
+        "cases": [{
+            "review_case_id": "AX-M-CASE-01",
+            "target": target,
+            "independent_review": review or {
+                "label": None,
+                "criterion_version": intake.CRITERION_VERSION,
+                "evidence_refs": [],
+                "reviewer_name": None,
+                "reviewer_affiliation": None,
+                "reviewer_qualification": None,
+                "review_date_utc": None,
+                "confidence_1_to_5": None,
+                "independent_of_analogx_score": None,
+                "rationale": None,
+                "limitations": [],
+            },
+        }],
+    }
+
+
+class MultiRaterReviewIntakeTests(unittest.TestCase):
+    def test_two_reviewers_for_same_case_are_both_archived(self):
+        archive, counts = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        archive, second = intake.convert_response_packet(
+            make_packet(make_review("Reviewer Two", "Another University", "negative")),
+            make_key(),
+            archive,
+        )
+        self.assertEqual(len(archive["records"]), 2)
+        self.assertEqual(counts["positive"], 1)
+        self.assertEqual(second["negative"], 1)
+        self.assertEqual({row["decision"] for row in archive["records"]}, {"positive", "negative"})
+        self.assertNotIn("candidate_id", archive["records"][0])
+        self.assertNotIn("spatial_group", archive["records"][0])
+        self.assertNotIn("core_terrain_index", archive["records"][0])
+
+    def test_inconclusive_and_insufficient_evidence_responses_are_retained(self):
+        inconclusive = intake.convert_response_packet(
+            make_packet(make_review(label="inconclusive")), make_key(), intake.empty_archive()
+        )[0]
+        insufficient = intake.convert_response_packet(
+            make_packet(make_review(label="insufficient_evidence")), make_key(), intake.empty_archive()
+        )[0]
+        self.assertEqual(inconclusive["records"][0]["decision"], "inconclusive")
+        self.assertEqual(insufficient["records"][0]["decision"], "insufficient_evidence")
+
+    def test_unanswered_placeholder_is_skipped(self):
+        archive, counts = intake.convert_response_packet(make_packet(), make_key(), intake.empty_archive())
+        self.assertEqual(archive["records"], [])
+        self.assertEqual(counts["unanswered"], 1)
+
+    def test_same_reviewer_cannot_overwrite_their_case_response(self):
+        archive, _ = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        with self.assertRaisesRegex(ValueError, "already has a response"):
+            intake.convert_response_packet(
+                make_packet(make_review(label="negative")), make_key(), archive
+            )
+
+    def test_positive_or_negative_requires_independent_evidence(self):
+        review = make_review()
+        review["evidence_refs"] = []
+        with self.assertRaisesRegex(ValueError, "require independent evidence"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+
+    def test_insufficient_evidence_requires_reason(self):
+        review = make_review(label="insufficient_evidence")
+        review["limitations"] = []
+        with self.assertRaisesRegex(ValueError, "requires a reason"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+
+    def test_non_utc_timestamp_is_rejected(self):
+        review = make_review()
+        review["review_date_utc"] = "2026-12-07T17:00:00+05:00"
+        with self.assertRaisesRegex(ValueError, "explicit ISO-8601 UTC"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+
+    def test_packet_target_must_match_private_key(self):
+        with self.assertRaisesRegex(ValueError, "target does not match"):
+            intake.convert_response_packet(make_packet(make_review(), "moon"), make_key(), intake.empty_archive())
+
+    def test_partial_unlabelled_response_is_not_silently_skipped(self):
+        review = make_packet()["cases"][0]["independent_review"]
+        review["reviewer_name"] = "A reviewer"
+        with self.assertRaisesRegex(ValueError, "incomplete response"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+
+    def test_agreement_report_retains_disagreement_without_exposing_personal_data(self):
+        archive, _ = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        archive, _ = intake.convert_response_packet(
+            make_packet(make_review("Reviewer Two", "Another University", "negative")),
+            make_key(),
+            archive,
+        )
+        report = agreement.build_agreement_report(archive)
+        self.assertEqual(report["status"], "descriptive_agreement_only")
+        self.assertEqual(report["cases_with_multiple_reviews"], 1)
+        self.assertEqual(report["discordant_cases"], 1)
+        self.assertEqual(report["pair_count"], 1)
+        self.assertEqual(report["agreeing_pairs"], 0)
+        self.assertEqual(report["pairwise_agreement_fraction"], 0.0)
+        rendered = str(report).lower()
+        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "candidate_id", "core_terrain_index", "evidence_refs", "rationale"):
+            self.assertNotIn(private_value.lower(), rendered)
+        self.assertIsNone(report["roc_auc"])
+        self.assertEqual(report["label_promotion"], "none")
+
+    def test_unanimous_reviews_are_described_as_agreement_not_ground_truth(self):
+        archive, _ = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        archive, _ = intake.convert_response_packet(
+            make_packet(make_review("Reviewer Two", "Another University", "positive")),
+            make_key(),
+            archive,
+        )
+        report = agreement.build_agreement_report(archive)
+        self.assertEqual(report["unanimous_cases"], 1)
+        self.assertEqual(report["discordant_cases"], 0)
+        self.assertEqual(report["pairwise_agreement_fraction"], 1.0)
+        self.assertIn("not ground truth", report["interpretation"])
+
+
+if __name__ == "__main__":
+    unittest.main()
