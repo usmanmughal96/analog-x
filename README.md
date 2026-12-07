@@ -112,7 +112,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
 | [Independent reviewer invitation](docs/INDEPENDENT_REVIEWER_INVITATION.md) | Reviewer qualifications, blinded-review protocol, permitted decisions and reporting safeguards |
-| [Independent multi-rater workflow](docs/INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md) | Private reviewer-response archive, disagreement-preserving intake and de-identified agreement report; no automatic labels or AUC |
+| [Independent multi-rater workflow](docs/INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md) | Private reviewer-response archive, packet-version-aware disagreement and de-identified agreement report; no automatic labels or AUC |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
 | [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
 | [ATFA reviewer guide](docs/ATFA_EXTERNAL_REVIEW_GUIDE.md) | Review scope, independence rules, decision categories and return instructions |
