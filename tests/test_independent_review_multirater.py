@@ -1,4 +1,8 @@
+import json
+import os
+import stat
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -164,10 +168,46 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertEqual(report["agreeing_pairs"], 0)
         self.assertEqual(report["pairwise_agreement_fraction"], 0.0)
         rendered = str(report).lower()
-        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "the independent evidence supports this limited review decision.", "https://example.org/independent-map", "candidate_id", "core_terrain_index"):
+        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "none declared; no prior analog-x involvement.", "the independent evidence supports this limited review decision.", "https://example.org/independent-map", "candidate_id", "core_terrain_index"):
             self.assertNotIn(private_value.lower(), rendered)
         self.assertIsNone(report["roc_auc"])
         self.assertEqual(report["label_promotion"], "none")
+
+    def test_failed_packet_conversion_does_not_mutate_the_existing_archive(self):
+        packet = make_packet(make_review())
+        second_review = make_review("Reviewer Two", "Another University", "negative")
+        second_review.pop("conflict_of_interest")
+        packet["cases"].append({
+            "review_case_id": "AX-M-CASE-02",
+            "target": "mars",
+            "independent_review": second_review,
+        })
+        key = make_key()
+        key["cases"]["AX-M-CASE-02"] = {
+            "target": "mars",
+            "candidate_id": "private-candidate-002",
+            "spatial_group": "private-geology-block-02",
+            "core_terrain_index": 60.0,
+        }
+        original = intake.empty_archive()
+        with self.assertRaisesRegex(ValueError, "conflict_of_interest is required"):
+            intake.convert_response_packet(packet, key, original)
+        self.assertEqual(original["records"], [])
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permission bits are not portable")
+    def test_private_archive_write_is_owner_only_and_round_trips(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / ".analogx-private" / "review-responses.json"
+            archive = intake.empty_archive()
+            archive["records"] = [{
+                "review_case_id": "AX-M-CASE-01",
+                "reviewer_identity_sha256": "a" * 64,
+                "decision": "positive",
+            }]
+            intake.write_private_archive(target, archive)
+            self.assertEqual(stat.S_IMODE(target.parent.stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), archive)
 
     def test_unanimous_reviews_are_described_as_agreement_not_ground_truth(self):
         archive, _ = intake.convert_response_packet(
