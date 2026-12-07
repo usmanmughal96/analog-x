@@ -162,6 +162,7 @@ function summarizeGroup(group,tolerance){
    labelCounts[annotation.label]=(labelCounts[annotation.label]||0)+1;
    geometryCounts[annotation.geometry]=(geometryCounts[annotation.geometry]||0)+1;
    if(annotation.geometry==="line"){lines++;return;}
+   if(!response.record.contributor_code){uncodedPointAnnotations++;return;}
    var point=annotation.coordinates[0],best=null,bestDistance=Infinity;
    points.forEach(function(cluster){
     if(cluster.members.some(function(member){return member.contributor_key===response.contributor_key;}))return;
