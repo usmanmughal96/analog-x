@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-07T17:53:00+00:00",
-  "repository_commit_before_manifest_commit": "f74c7f14b84833a0340c9c4e0bb3bd058aad5c73",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-07T17:53:18+00:00",
+  "repository_commit_before_manifest_commit": "5ba9a20597b6e0b066d86afef2d09866dfa022c5",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 439,
+  "file_count": 447,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 54196,
-      "sha256": "b121da00e4c45547e1541cb2732b6a51b92809c22cd8ed4999e40efbd5008071",
+      "size_bytes": 55407,
+      "sha256": "1bc7b5b3acf449643eae25fb97b982afe03a63b80db4ced29c5ba54221b81acb",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -958,8 +958,8 @@
     },
     {
       "path": "field-validation.html",
-      "size_bytes": 24491,
-      "sha256": "4a7a60e4dd236f809831407326a6a82593bdc9943f0cd919f28e251dbfbe9ade",
+      "size_bytes": 37031,
+      "sha256": "8f3650fecef6dd61825cbfbeba18722554e587331c917a714c6a71be4b9ec935",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1006,8 +1006,8 @@
     },
     {
       "path": "data/field_validation/README.md",
-      "size_bytes": 1897,
-      "sha256": "dbd2a39291108a4e88198304546dc45ef97e32f0d69d3764e2b5ab9fe69ded51",
+      "size_bytes": 3634,
+      "sha256": "6fa92e7ceb1a3589ce7436118fb125ff58c33e5ea8484220505bf6f8b66480a3",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
@@ -1020,6 +1020,12 @@
       "path": "data/field_validation/observations.json",
       "size_bytes": 607,
       "sha256": "9eb44df11cce0ab60a79a4b2d8c5dba751d7b56523c8bb7a7ffb9da73b942e6a",
+      "evidence_class_hint": "field_evidence_ledger"
+    },
+    {
+      "path": "data/field_validation/paired_site_experiment_protocol.json",
+      "size_bytes": 18368,
+      "sha256": "8354f6df3d78f47d8ec2a44175ea6112202309108ea7c7318eb8a972ce533d91",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
@@ -1925,7 +1931,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "0799986f7ef0994ae5f4e10e60b8a779ffddf2b82392b0fb313dfacc5442be44",
+      "sha256": "e6f9ab399375b5f969af02dbc5171afb1d346e3ddcea5a568c4f60e1a13821f9",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2157,9 +2163,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "science/field_analysis_requirements.txt",
+      "size_bytes": 111,
+      "sha256": "1e8c0589276baae0001e610280fd7f6e155f4ed1bb385dfb963644435392efd7",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "science/field_validation_protocol.json",
-      "size_bytes": 3271,
-      "sha256": "6d71ed35699b8eb304aeb49b9ce51eb05d5e321ed9e1867d8ed60458a008db75",
+      "size_bytes": 3756,
+      "sha256": "56f5ca61903a2b51556519e58504e1846163ee1b38815d93b6715c7b56c1ead7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2178,6 +2190,12 @@
       "path": "scripts/analyze_paad_aeolian_reference.py",
       "size_bytes": 14896,
       "sha256": "e938b60f138f65dfba902334f4708da762d714a0a709ba37b3cb13245308bab2",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/analyze_paired_site_boundaries.py",
+      "size_bytes": 16269,
+      "sha256": "f94513b651477c706e15192575e0d926f928082273655ab9450022c612e3a4f0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2529,9 +2547,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/validate_paired_site_experiment.py",
+      "size_bytes": 13339,
+      "sha256": "9b5d47fc0c623670ff4e22040a002461748846e98a7a6740bfdbc0ed1712ad39",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 58337,
-      "sha256": "e6a47d00d668d4cc30897150451652ac98663fe1e018155599f98add03138157",
+      "size_bytes": 58433,
+      "sha256": "dc0f62461564a2872aa0b5ba227636edc65123593027770579c6be573b27a18d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2766,6 +2790,12 @@
       "path": "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md",
       "size_bytes": 3605,
       "sha256": "d2b8ffc512c109b35d90b13e90a14b9431e84d085c0e636f57ecaeca65d334f9",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md",
+      "size_bytes": 7937,
+      "sha256": "4b1bbfce8ad6962d2cc98dedb463ea304fcc306a3df5d921064ffad6ee625ab3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3081,6 +3111,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/paired-site-protocol-validation.yml",
+      "size_bytes": 2290,
+      "sha256": "2aaece8a756d3e8217f943f241e83e6db1b01974eb23bedfe5de799050045e43",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/process-lroc-psr-mosaic-vectors.yml",
       "size_bytes": 3360,
       "sha256": "82895ec836b4482e363aa0f98cc1ccaed5b60b4dad5128858f47481d35da64d3",
@@ -3306,6 +3342,18 @@
       "path": "tests/test_paad_candidate_proximity_audit.py",
       "size_bytes": 5499,
       "sha256": "dda1fb7aa3a706f482233b8ed609439635e7ea991f479fc093ea73b36e00cd9b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_paired_site_boundaries.py",
+      "size_bytes": 5894,
+      "sha256": "aa8d04e3a4e8e178a31602dee94855e332fa3532ba7b2bb514d707d0d60d6dbe",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_paired_site_experiment_protocol.py",
+      "size_bytes": 9239,
+      "sha256": "e7c8fb9e1391b71df2557668127736d5730353641fd6078cb3405ea50cec1506",
       "evidence_class_hint": "method_or_documentation"
     },
     {
