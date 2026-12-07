@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-07T17:52:34+00:00",
-  "repository_commit_before_manifest_commit": "f9989f0c65f61c2be9f75f708838ccdfc268b742",
+  "generated_at_utc": "2026-12-07T17:53:00+00:00",
+  "repository_commit_before_manifest_commit": "f74c7f14b84833a0340c9c4e0bb3bd058aad5c73",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 435,
+  "file_count": 439,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 52940,
-      "sha256": "2fd81fe7521398b574f4fd2c6f36dbe907feb2adb78aee76eb224550571ee267",
+      "size_bytes": 54196,
+      "sha256": "b121da00e4c45547e1541cb2732b6a51b92809c22cd8ed4999e40efbd5008071",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1947,6 +1947,12 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/validation/lees_ferry_longitudinal_response.json",
+      "size_bytes": 22578,
+      "sha256": "33c64537b1e17f018dbaba54391542fa88724a114b6d3764156e3d9869a3b067",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/nasadem_crosscheck.json",
       "size_bytes": 14743,
       "sha256": "cccb9836902b238a8018a4a5df0a16d9e3621096e3f914c9f75c78aed0d42a23",
@@ -2160,6 +2166,12 @@
       "path": "science/requirements.txt",
       "size_bytes": 37,
       "sha256": "e8aac7c4e454b7dc6419624a3ac509b15a99c86b2efadc343de400a4caa3e8d2",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/analyze_lees_ferry_longitudinal_response.py",
+      "size_bytes": 10949,
+      "sha256": "9b3f577b1d0fccc6477702a546709d8da36bc32e3606aeaa341dcb062f7acedf",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2542,8 +2554,8 @@
     },
     {
       "path": "docs/AEOLIAN_PROCESS_BENCHMARK_DESIGN.md",
-      "size_bytes": 32338,
-      "sha256": "d71e4bf6995d29d74b889b3f0279ce2aca2e41d08ec2fc276f52994252a7de88",
+      "size_bytes": 34214,
+      "sha256": "23e836f5c31a3f5a01893e5ca4fe2b16eedbcd93b80740da401e6a117aa90dcb",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2830,8 +2842,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_NEXT_SPRINT.md",
-      "size_bytes": 9641,
-      "sha256": "ceca9394f0db7e17f298ec6772f32b9c490e4c90517111737cdc3478e1b79afa",
+      "size_bytes": 10673,
+      "sha256": "684d8fd1ee7b79f5b140762d3f8459d4c8c4ac384778f4005a0e3d15cb4c1906",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3039,6 +3051,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/lees-ferry-longitudinal-regression.yml",
+      "size_bytes": 2311,
+      "sha256": "6527f77f6ddb31328b6a040263318ecbdd573f473d7ab63151c65692ca83eeba",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/model-shackleton-mission-illumination.yml",
       "size_bytes": 2266,
       "sha256": "d0fc9c3ef234ba15b2be96db6de74f71599f1d9f690de2390da0207ce2d49a7c",
@@ -3210,6 +3228,12 @@
       "path": "tests/test_independent_review_importer.py",
       "size_bytes": 6544,
       "sha256": "99a46519539a3f118e2bd012392dbc5dd550998c92d6d43bf233e49f4ac0bcf6",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_lees_ferry_longitudinal_response.py",
+      "size_bytes": 3535,
+      "sha256": "210a0863bd008caac5f5585f209b6dc9488e4a1d19294b19b303f11223c6e814",
       "evidence_class_hint": "method_or_documentation"
     },
     {
