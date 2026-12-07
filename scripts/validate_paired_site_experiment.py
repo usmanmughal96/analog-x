@@ -168,6 +168,87 @@ def validate_observation_record(record: dict[str, Any], protocol: dict[str, Any]
     return errors
 
 
+def validate_boundary_reference_record(record: dict[str, Any], protocol: dict[str, Any]) -> list[str]:
+    """Validate one separate transect-level field-reference boundary record."""
+    errors: list[str] = []
+    if record.get("record_type") != "transect_boundary_reference":
+        errors.append("record_type must be transect_boundary_reference")
+    if record.get("experiment_id") != protocol.get("protocol_id"):
+        errors.append("experiment_id does not match protocol_id")
+    if record.get("candidate_id") != "hamun_i_mashkel":
+        errors.append("candidate_id must be hamun_i_mashkel")
+    if record.get("arm_code") not in {"A", "B"}:
+        errors.append("arm_code must be A or B")
+
+    for key in (
+        "boundary_record_id",
+        "matched_pair_id",
+        "transect_id",
+        "frozen_orbital_boundary_code",
+        "observer_code",
+        "permission_status",
+        "safety_observations",
+    ):
+        value = record.get(key)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"missing boundary field: {key}")
+
+    digest = record.get("frozen_orbital_boundary_sha256")
+    if (
+        not isinstance(digest, str)
+        or len(digest) != 64
+        or any(character not in "0123456789abcdefABCDEF" for character in digest)
+    ):
+        errors.append("frozen_orbital_boundary_sha256 must be a 64-character SHA-256")
+
+    if record.get("permission_decision") not in {
+        "documented_for_activity",
+        "not_required_documented",
+    }:
+        errors.append("permission_decision must be documented")
+    if record.get("blinding_confirmation") is not True:
+        errors.append("blinding_confirmation must be explicitly true")
+
+    vertices = record.get("field_reference_vertices")
+    if not isinstance(vertices, list) or len(vertices) < 10:
+        errors.append("at least ten field-reference boundary vertices are required")
+        vertices = vertices if isinstance(vertices, list) else []
+
+    seen_ids: set[str] = set()
+    for index, vertex in enumerate(vertices):
+        if not isinstance(vertex, dict):
+            errors.append(f"vertex {index} must be an object")
+            continue
+
+        vertex_id = vertex.get("vertex_id")
+        if not isinstance(vertex_id, str) or not vertex_id.strip() or vertex_id in seen_ids:
+            errors.append(f"vertex {index} requires a unique vertex_id")
+        else:
+            seen_ids.add(vertex_id)
+
+        for key, lower, upper in (
+            ("latitude_wgs84", -90, 90),
+            ("longitude_wgs84", -180, 180),
+            ("coordinate_accuracy_m", 0, 1e9),
+        ):
+            try:
+                numeric = float(vertex.get(key))
+                if not math.isfinite(numeric) or not lower <= numeric <= upper:
+                    errors.append(f"vertex {index} {key} outside valid numeric range")
+            except (TypeError, ValueError):
+                errors.append(f"vertex {index} {key} must be finite numeric data")
+
+        if not valid_utc_timestamp(vertex.get("measurement_time_utc")):
+            errors.append(
+                f"vertex {index} measurement_time_utc must be explicit ISO 8601 UTC ending in Z"
+            )
+        observer = vertex.get("observer_code")
+        if not isinstance(observer, str) or not observer.strip():
+            errors.append(f"vertex {index} observer_code is required")
+
+    return errors
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, default=DEFAULT_PROTOCOL)
