@@ -85,3 +85,10 @@ The browser workspace loads `data/citizen_science/task_manifest.json` before ena
 Changing the task clears in-progress annotations so features collected under one protocol cannot silently be exported under another. Imported contributions must match a task in the current manifest, use one of that task's permitted labels and geometries, carry confidence values from 1 to 3, and express every point/line vertex in normalized image coordinates from 0 to 1. A point must contain exactly one vertex; a line must contain exactly two.
 
 Contribution export requires the browser's Web Crypto SHA-256 implementation to succeed. If the checksum cannot be calculated, export is blocked rather than writing a null checksum that the comparison tool cannot later validate. This is still a client-side integrity check: it records the hash of the selected file, does not verify source ownership or reuse rights, and does not prove that two contributors are distinct people.
+
+
+## Contributor quick calibration gate
+
+The local annotation page now requires a three-question observation quick-check before a contributor can draw or export annotations. It reinforces three rules: describe visible texture/albedo rather than inferring mineral composition from RGB colour; use the uncertain label when scale or appearance is ambiguous; and complete an independent pass before viewing others' annotations.
+
+The check runs in the browser, stores no answer choices and exports only a protocol identifier, completion flag and completion timestamp. Changing the annotation task clears in-progress annotations and requires the quick-check again. This is onboarding friction intended to reduce avoidable label misuse; it does not establish contributor expertise, guarantee annotation quality, replace a tutorial or certify independence. A public campaign still requires a reviewed training package, beta testing, control images, privacy/governance review and expert adjudication.
