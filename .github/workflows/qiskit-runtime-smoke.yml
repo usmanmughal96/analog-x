@@ -1,0 +1,59 @@
+name: Optional Qiskit and IBM Runtime API smoke test
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "quantum/**"
+      - ".github/workflows/qiskit-runtime-smoke.yml"
+  push:
+    branches: [main]
+    paths:
+      - "quantum/**"
+      - ".github/workflows/qiskit-runtime-smoke.yml"
+permissions:
+  contents: read
+jobs:
+  qiskit-api-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install optional Qiskit integration dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r quantum/requirements.txt
+      - name: Import current IBM client-side primitives and build the pilot QAOA circuit
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import qiskit
+          import qiskit_ibm_runtime
+          from qiskit.circuit.library import QAOAAnsatz
+          from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler
+          from quantum.field_campaign_qubo import build_model
+          from quantum.qaoa_runner import to_sparse_pauli_op
+
+          problem = json.loads(Path("quantum/examples/pakistan_field_campaign.json").read_text(encoding="utf-8"))
+          model = build_model(problem)
+          observable = to_sparse_pauli_op(model)
+          ansatz = QAOAAnsatz(cost_operator=observable, reps=1)
+
+          assert len(model["variable_order"]) == ansatz.num_qubits
+          assert len(observable) > 0
+          assert Estimator is not None and Sampler is not None and QiskitRuntimeService is not None
+          print({
+              "qiskit_version": qiskit.__version__,
+              "qiskit_ibm_runtime_version": qiskit_ibm_runtime.__version__,
+              "client_side_estimator_imported": Estimator.__module__.startswith("qiskit_ibm_runtime"),
+              "client_side_sampler_imported": Sampler.__module__.startswith("qiskit_ibm_runtime"),
+              "qubo_variables": len(model["variable_order"]),
+              "qaoa_qubits": ansatz.num_qubits,
+              "pauli_terms": len(observable),
+              "hardware_job_submitted": False,
+          })
+          PY
