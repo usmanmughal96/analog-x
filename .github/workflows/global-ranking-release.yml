@@ -188,6 +188,7 @@ jobs:
             --output /tmp/sciencebase_terrestrial_analog_discovery.json
           python - <<'PY'
           import json
+          import math
           from pathlib import Path
 
           report = json.loads(Path("/tmp/sciencebase_terrestrial_analog_discovery.json").read_text(encoding="utf-8"))
@@ -264,6 +265,33 @@ jobs:
               raise SystemExit("No repeated coordinate locations were paired")
           if not {"Sandbar", "Dunefield"}.issubset(paired.get("summary_by_site", {})):
               raise SystemExit("Expected source site categories are missing from the paired analysis")
+          expected_associations = {
+              "Sandbar": (8, 0.5238, 0.2857, 0.8571),
+              "Dunefield": (4, 0.8000, 0.5000, 1.0000),
+          }
+          verified_associations = {}
+          for site, (expected_n, expected_rho, expected_min, expected_max) in expected_associations.items():
+              association = paired["summary_by_site"][site].get("within_setting_endpoint_delta_association")
+              if not association:
+                  raise SystemExit(f"Missing endpoint-delta rank association for {site}")
+              if association.get("n_coordinate_locations") != expected_n:
+                  raise SystemExit(f"{site}: unexpected coordinate sample count")
+              observed_rho = association.get("spearman_rho_moisture_vs_empirical_threshold_endpoint_delta")
+              observed_min = association.get("leave_one_location_out_rho_min")
+              observed_max = association.get("leave_one_location_out_rho_max")
+              if not all(isinstance(value, (int, float)) and math.isclose(value, expected, abs_tol=0.0001) for value, expected in (
+                  (observed_rho, expected_rho), (observed_min, expected_min), (observed_max, expected_max)
+              )):
+                  raise SystemExit(f"{site}: endpoint association did not reproduce the source-derived reference values")
+              if association.get("inferential_p_value") is not None:
+                  raise SystemExit(f"{site}: no inferential p-value should be reported for this descriptive diagnostic")
+              verified_associations[site] = {
+                  "n_coordinate_locations": expected_n,
+                  "spearman_rho": observed_rho,
+                  "leave_one_location_out_rho_min": observed_min,
+                  "leave_one_location_out_rho_max": observed_max,
+                  "inferential_p_value": None,
+              }
           excluded = set(paired.get("theoretical_estimate_columns_excluded", []))
           if not {"Fecan_u*td", "Bagnold_u*t", "ShaoLu_u*t"}.issubset(excluded):
               raise SystemExit("Theoretical threshold estimates were not explicitly excluded")
@@ -276,6 +304,7 @@ jobs:
               "paired_locations": paired["eligible_paired_locations"],
               "locations_with_multiple_complete_days": paired["coordinate_locations_with_multiple_complete_days"],
               "site_summaries": paired["summary_by_site"],
+              "verified_endpoint_delta_associations": verified_associations,
               "benchmark_labels_created": governance["benchmark_labels_created"],
               "project_field_observations_created": governance["analogx_physical_field_observations_created"],
           }, indent=2))
