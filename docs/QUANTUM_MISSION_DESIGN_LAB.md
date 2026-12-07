@@ -65,6 +65,16 @@ The script uses `StatevectorEstimator` for exact expectation-value evaluation an
 
 This is an ideal, noiseless statevector simulation, not a model of IBM hardware noise, device calibration, queue time or hardware performance. A successful local run is not evidence of quantum advantage. See IBM's [exact Qiskit SDK primitive simulation guide](https://quantum.cloud.ibm.com/docs/en/qiskit/simulate-with-qiskit-sdk-primitives) and [primitive implementation overview](https://qiskit.qotlabs.org/docs/guides/primitives).
 
+## Local QAOA penalty-sensitivity experiment
+
+The local sensitivity runner compares the same candidate-site QUBO at penalty weights 25, 100 and 1,000:
+
+    python quantum/local_qaoa_penalty_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output quantum/local_qaoa_penalty_sensitivity.json --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+
+Only the cardinality and budget penalty coefficients change; the site set, objective tags, planning priorities, abstract cost units, initial parameters, seed, reps and shots are held fixed. The script checks that the exact feasible portfolio and its energy do not change under penalty-only adjustments, then compares local QAOA feasible-shot fraction and sampled feasible energy gaps.
+
+This is a small-instance encoding diagnostic. It can reveal a trade-off between constraint penalty strength and the probability of sampling feasible bitstrings; it cannot establish universal parameter settings or quantum advantage. The initial four-site input remains illustrative, not a validated or authorized field campaign.
+
 ## Optional IBM Quantum execution
 
 Install optional dependencies in an isolated environment:

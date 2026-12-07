@@ -70,6 +70,15 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertIn('"quantum_advantage_claimed": False', runner)
         self.assertNotIn("QiskitRuntimeService", runner)
 
+    def test_local_penalty_sensitivity_holds_problem_constant_and_disclaims_advantage(self):
+        runner = (ROOT / "quantum/local_qaoa_penalty_sensitivity.py").read_text()
+        self.assertIn("DEFAULT_PENALTIES = (25.0, 100.0, 1000.0)", runner)
+        self.assertIn("copy.deepcopy(problem)", runner)
+        self.assertIn('"quantum_advantage_claimed": False', runner)
+        self.assertIn('"qiskit_hardware_used": False', runner)
+        self.assertIn('"hardware_job_submitted": False', runner)
+        self.assertIn("The exact feasible site portfolio changed under penalty-only adjustments", runner)
+
     def test_infeasible_portfolio_is_not_silently_returned(self):
         impossible = dict(self.problem)
         impossible["selected_site_count"] = 4
