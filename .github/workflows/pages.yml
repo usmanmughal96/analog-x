@@ -39,6 +39,8 @@ jobs:
           node --check assets/analogx-field-passport.js
           node --check backend/neon-function/index.mjs
           node --check assets/analogx-analytics.js
+          node --check assets/analogx-crewops.js
+          node --check assets/analogx-scouts.js
           python - <<'PY'
           from pathlib import Path
           import re
@@ -69,6 +71,9 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+
+      - name: Test CrewOps and Analog Scouts contracts
+        run: python -m unittest discover -s tests -p 'test_research_modules_contract.py' -v
 
       - name: Install and smoke-test the FastAPI backend
         env:
