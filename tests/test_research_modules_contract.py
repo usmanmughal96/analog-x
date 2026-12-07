@@ -30,6 +30,16 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("evidence_source_manifest", script)
         self.assertIn("unresolved_science_questions", script)
 
+    def test_crewops_shows_exercise_only_mars_communication_budget(self):
+        html = (ROOT / "crewops.html").read_text(encoding="utf-8")
+        script = (ROOT / "assets/analogx-crewops.js").read_text(encoding="utf-8")
+        for control in ("communicationProfilePanel", "commsOneWay", "commsRoundTrip", "commsRange"):
+            self.assertIn(f'id="{control}"', html)
+        self.assertIn("function renderCommunicationProfile", script)
+        self.assertIn('textContent=(oneWay*2)+" min"', script)
+        self.assertIn("Round-trip signal time excludes ground analysis/response time", html)
+        self.assertIn("renderCommunicationProfile()", script)
+
     def test_mars_communications_autonomy_rehearsal_is_evidence_bounded(self):
         manifest = json.loads((ROOT / "data/crewops/scenario_manifest.json").read_text())
         scenario = next(item for item in manifest["scenarios"] if item["id"] == "mars_science_autonomy_comm_delay")
