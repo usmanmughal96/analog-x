@@ -18,7 +18,7 @@ class LeesFerryLongitudinalResponseTests(unittest.TestCase):
         self.assertEqual(location["daily_paired_medians"][1]["volumetric_water_raw"],13.0)
         self.assertAlmostEqual(location["theil_sen_moisture_slope_per_day"],1.33333333, places=8)
         self.assertAlmostEqual(location["theil_sen_empirical_threshold_slope_per_day"],-.13333333, places=8)
-        self.assertTrue(location["trend_direction_concordant"])
+        self.assertFalse(location["trend_direction_concordant"])
 
     def test_keeps_site_settings_separate_and_reports_loo_sensitivity(self):
         rows=[row("Sandbar",36.1,-111.1,1,10,1,"A.1"),row("Sandbar",36.1,-111.1,4,7,.7,"A.4"),
