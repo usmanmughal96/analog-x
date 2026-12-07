@@ -52,7 +52,7 @@ def _reviewer_key(name: str, affiliation: str) -> str:
 def _is_unanswered(review: dict[str, Any]) -> bool:
     fields = (
         "label", "reviewer_name", "reviewer_affiliation", "reviewer_qualification",
-        "conflict_of_interest", "conflict_of_interest", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score",
+        "conflict_of_interest", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score",
         "rationale",
     )
     return (
