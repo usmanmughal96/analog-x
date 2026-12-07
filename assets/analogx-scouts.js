@@ -93,7 +93,7 @@ $("calibrationStatus").textContent="Quick-check complete for this browser sessio
 update();
 }
 $("completeCalibration").addEventListener("click",completeQuickCalibration);
-\nfunction loadFile(file){
+function loadFile(file){
 if(!file)return;
 if(file.size>20*1024*1024){setStatus("imageStatus","Image exceeds the 20 MB pilot limit.");return;}
 if(!/^image\/(png|jpeg|webp)$/.test(file.type)){setStatus("imageStatus","Unsupported image type.");return;}
