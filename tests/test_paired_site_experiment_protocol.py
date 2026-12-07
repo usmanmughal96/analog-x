@@ -51,7 +51,7 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
 
     def test_field_validation_kit_has_paired_site_experiment_mode(self):
         page = (ROOT / "field-validation.html").read_text(encoding="utf-8")
-        for control in ("experimentMode", "armCode", "matchedPairId", "transectId", "surfaceClass", "measurementTime"):
+        for control in ("experimentMode", "armCode", "matchedPairId", "transectId", "surfaceClass", "measurementTime", "permissionDecision"):
             self.assertIn(f'id="{control}"', page)
         self.assertIn("AX-PAIRED-HAMUN-001", page)
         self.assertIn("Paired-site protocol field required", page)
@@ -64,12 +64,12 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
             "station_id":"STATION-TEST-01","date_utc":"2026-12-07T07:00:00Z",
             "measurement_time_utc":"2026-12-07T07:05:00Z","observer_code":"OBSERVER-TEST",
             "latitude_wgs84":27.0,"longitude_wgs84":64.0,"coordinate_accuracy_m":3.0,
-            "coordinate_method":"GNSS","surface_class":"uncertain",
+            "coordinate_method":"GNSS","observer_code":"OBSERVER-TEST","surface_class":"uncertain",
             "surface_description":"Synthetic unit-test fixture only; not a site observation.",
             "photo_ids":["PHOTO-TEST-01"],"instrument_ids":["GNSS-TEST-01"],
             "calibration_status":"Synthetic test fixture; no real instrument.",
             "uncertainty_notes":"Fixture value only; do not interpret as measurement.",
-            "permission_status":"documented_for_activity","safety_observations":"Synthetic fixture only."
+            "permission_status":"Synthetic permit record for test only","permission_decision":"documented_for_activity","safety_observations":"Synthetic fixture only."
         }
         self.assertEqual(validate_observation_record(fixture, PLAN), [])
 
@@ -82,7 +82,7 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
             "coordinate_accuracy_m":-1,"coordinate_method":"GNSS",
             "surface_class":"bright_means_salt","surface_description":"Fixture",
             "photo_ids":[],"instrument_ids":[],"calibration_status":"not checked",
-            "uncertainty_notes":"test only","permission_status":"unknown","safety_observations":"test only"
+            "uncertainty_notes":"test only","permission_status":"pending","permission_decision":"unknown","safety_observations":"test only"
         }
         errors = validate_observation_record(fixture, PLAN)
         self.assertTrue(any("date_utc" in error for error in errors))
@@ -91,7 +91,7 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
         self.assertTrue(any("longitude_wgs84" in error for error in errors))
         self.assertTrue(any("coordinate_accuracy_m" in error for error in errors))
         self.assertTrue(any("controlled vocabulary" in error for error in errors))
-        self.assertTrue(any("permission_status" in error for error in errors))
+        self.assertTrue(any("permission_decision" in error for error in errors))
 
 
 if __name__ == "__main__":
