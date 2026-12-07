@@ -3,14 +3,70 @@
 var $=function(id){return document.getElementById(id);};
 var state={file:null,image:null,annotations:[],pending:null,objectUrl:null,taskManifest:null,imported:[],reviewReport:null};
 var canvas=$("imageCanvas"),ctx=canvas.getContext("2d");
-var labels={
- aeolian:[["crestline","Bedform crestline"],["ripple_train","Ripple train"],["slip_face","Possible slip face"],["shadow_boundary","Shadow boundary"],["uncertain","Uncertain / cannot classify"]],
- surface_units:[["unit_boundary","Visible surface-unit boundary"],["texture_change","Texture change"],["albedo_boundary","Albedo boundary"],["uncertain","Uncertain / cannot classify"]],
- obstacle:[["boulder","Visible boulder"],["block_cluster","Block or clast cluster"],["crater_edge","Crater or depression edge"],["uncertain","Uncertain / cannot classify"]]
-};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
 function setStatus(id,text){$(id).textContent=text;}
-function refreshLabels(){var list=labels[$("task").value]||labels.aeolian;$("featureLabel").innerHTML=list.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join("");}
+function currentTaskDefinitionForId(taskId){
+var tasks=state.taskManifest&&Array.isArray(state.taskManifest.pilot_tasks)?state.taskManifest.pilot_tasks:[];
+return tasks.find(function(task){return task.id===taskId;})||null;
+}
+function currentTaskDefinition(){
+return currentTaskDefinitionForId($("task").value);
+}
+function humanizeLabel(value){
+return String(value||"").replace(/_/g," ").replace(/\\b[a-z]/g,function(letter){return letter.toUpperCase();});
+}
+function refreshLabels(){
+var task=currentTaskDefinition(),taskLabels=task&&Array.isArray(task.labels)?task.labels:[];
+$("featureLabel").innerHTML=taskLabels.map(function(id){
+return '<option value="'+esc(id)+'">'+esc(humanizeLabel(id))+'</option>';
+}).join("");
+var geometrySelect=$("geometry"),geometries=task&&Array.isArray(task.geometries)?task.geometries:[];
+Array.prototype.forEach.call(geometrySelect.options,function(option){
+option.disabled=geometries.indexOf(option.value)<0;
+});
+if(geometries.indexOf(geometrySelect.value)<0&&geometries.length){
+geometrySelect.value=geometries[0];
+}
+}
+function loadTaskManifest(){
+["task","imageFile","contributionFiles"].forEach(function(id){$(id).disabled=true;});
+fetch("./data/citizen_science/task_manifest.json",{cache:"no-store"}).then(function(response){
+if(!response.ok)throw new Error("Task manifest HTTP "+response.status);
+return response.json();
+}).then(function(manifest){
+if(!manifest||manifest.schema_version!=="1.0.0"||!Array.isArray(manifest.pilot_tasks)||!manifest.pilot_tasks.length){
+throw new Error("Task manifest schema is unsupported or contains no pilot tasks.");
+}
+if(manifest.status!=="pilot_protocol_only_not_official_nasa_citizen_science"){
+throw new Error("Task manifest is not marked as the approved independent pilot state.");
+}
+var seen=new Set();
+manifest.pilot_tasks.forEach(function(task){
+if(!task||typeof task.id!=="string"||!task.id||seen.has(task.id)||!Array.isArray(task.labels)||!task.labels.length||!Array.isArray(task.geometries)||!task.geometries.length){
+throw new Error("Task manifest contains an incomplete or duplicate task definition.");
+}
+seen.add(task.id);
+if(task.labels.some(function(label){return typeof label!=="string"||!label;})||
+task.geometries.some(function(geometry){return !["point","line"].includes(geometry);})){
+throw new Error("Task manifest contains an unsupported label or geometry.");
+}
+});
+state.taskManifest=manifest;
+$("task").innerHTML=manifest.pilot_tasks.map(function(task){
+return '<option value="'+esc(task.id)+'">'+esc(task.title||humanizeLabel(task.id))+'</option>';
+}).join("");
+["task","imageFile","contributionFiles"].forEach(function(id){$(id).disabled=false;});
+refreshLabels();
+update();
+reviewStatus("Versioned task manifest loaded · "+manifest.pilot_tasks.length+" annotation tasks available · local only");
+}).catch(function(error){
+state.taskManifest=null;
+$("export").disabled=true;
+setStatus("imageStatus","Annotation disabled: "+error.message);
+setStatus("drawStatus","The task manifest could not be verified. Reload after the local science pack is available.");
+reviewStatus("Task manifest unavailable: "+error.message);
+});
+}
 function draw(){
 if(!state.image){ctx.clearRect(0,0,canvas.width,canvas.height);canvas.hidden=true;$("canvasPlaceholder").hidden=false;return;}
 canvas.hidden=false;$("canvasPlaceholder").hidden=true;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(state.image,0,0,canvas.width,canvas.height);
@@ -23,7 +79,7 @@ if(state.pending){ctx.strokeStyle="#f0c879";ctx.beginPath();ctx.arc(state.pendin
 }
 function update(){
 $("annotationCount").textContent=state.annotations.length+" annotations";$("undo").disabled=state.annotations.length===0;$("clear").disabled=state.annotations.length===0;
-$("export").disabled=!state.file||state.annotations.length===0;
+$("export").disabled=!state.taskManifest||!state.file||state.annotations.length===0||!window.crypto||!crypto.subtle;
 $("sourceState").textContent=$("sourceId").value.trim()?"Source identifier supplied":"Not described";
 $("licenseState").textContent=$("license").selectedOptions[0].textContent;
 $("geometryState").textContent="Normalized image coordinates (0–1)";
@@ -58,9 +114,12 @@ function download(name,body){var blob=new Blob([JSON.stringify(body,null,2)],{ty
 function exportRecord(){
 var file=state.file,license=$("license").value,contributorCode=$("contributorCode").value.trim(),campaignId=$("campaignId").value.trim();
 var opaqueCode=/^[A-Za-z0-9_-]{1,40}$/;
+if(!state.taskManifest){setStatus("drawStatus","The versioned citizen-science task manifest must load before exporting.");return;}
+if(!window.crypto||!crypto.subtle){setStatus("drawStatus","Browser SHA-256 support is required. Open this page over HTTPS or localhost and retry.");return;}
 if(contributorCode&&!opaqueCode.test(contributorCode)){setStatus("drawStatus","Use only the opaque study-issued contributor code (letters, numbers, underscore or hyphen; max 40 characters).");return;}
 if(campaignId&&!opaqueCode.test(campaignId)){setStatus("drawStatus","Use only the opaque campaign code (letters, numbers, underscore or hyphen; max 40 characters).");return;}
 digest(file).then(function(hash){
+if(!hash){setStatus("drawStatus","SHA-256 could not be calculated. No contribution export was created.");return;}
 var record={schema_version:"1.0.0",project:"ANALOG-X Analog Scouts",record_type:"provisional_citizen_science_image_annotation",official_nasa_project:false,contribution_id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("AS-"+Date.now()+"-"+Math.random().toString(16).slice(2)),created_at_utc:new Date().toISOString(),campaign_id:campaignId||null,contributor_code:contributorCode||null,target_body_or_environment:$("body").value,task_id:$("task").value,source:{dataset_or_accession_id:$("sourceId").value.trim()||null,title:$("sourceTitle").value.trim()||null,url:$("sourceUrl").value.trim()||null,acquired_date:$("acquired").value||null,license_status:license,mime_type:file.type,size_bytes:file.size,sha256:hash},image_not_embedded:true,annotations:state.annotations.map(function(a){return Object.assign({},a);}),observer_notes:$("notes").value,quality_control:{independent_replicates_received:1,consensus_status:"not_established",expert_adjudication_status:"not_reviewed",source_rights_status:license==="unknown"||license==="restricted"?"provisional_do_not_redistribute":"declared_by_contributor_not_independently_verified"},interpretation_limit:"Volunteer annotations are provisional observations. They are not scientific labels, expert classifications or planetary analog validation. Keep original imagery, rights evidence and independent reviews separate."};
 download("analog-scouts-"+Date.now()+".json",record);
 });
@@ -71,10 +130,17 @@ function normalizeContribution(record,index){
  if(!record||record.schema_version!=="1.0.0"||record.record_type!=="provisional_citizen_science_image_annotation")throw new Error("File "+(index+1)+" is not an ANALOG-X annotation export.");
  if(!record.source||!record.source.sha256||!/^[a-f0-9]{64}$/i.test(record.source.sha256))throw new Error("File "+(index+1)+" has no valid source image SHA-256.");
  if(!Array.isArray(record.annotations)||!record.task_id||!record.target_body_or_environment)throw new Error("File "+(index+1)+" is missing annotations, task or target provenance.");
+ var task=currentTaskDefinitionForId(record.task_id);
+ if(!task)throw new Error("File "+(index+1)+" uses a task ID absent from the current citizen-science manifest.");
+ var allowedLabels=new Set(task.labels||[]),allowedGeometries=task.geometries||[];
+ function validNormalizedPoint(point){
+  return Array.isArray(point)&&point.length===2&&point.every(function(value){return Number.isFinite(value)&&value>=0&&value<=1;});
+ }
  record.annotations.forEach(function(a){
-  if(!a||!["point","line"].includes(a.geometry)||!Array.isArray(a.coordinates)||!a.label)throw new Error("File "+(index+1)+" contains an invalid annotation.");
-  if(a.geometry==="point"&&(!Array.isArray(a.coordinates[0])||a.coordinates[0].length!==2||!a.coordinates[0].every(Number.isFinite)))throw new Error("File "+(index+1)+" contains an invalid point.");
-  if(a.geometry==="line"&&(!Array.isArray(a.coordinates[0])||!Array.isArray(a.coordinates[1])||!a.coordinates.every(function(p){return p.length===2&&p.every(Number.isFinite);})))throw new Error("File "+(index+1)+" contains an invalid line.");
+  if(!a||!allowedGeometries.includes(a.geometry)||!Array.isArray(a.coordinates)||!allowedLabels.has(a.label))throw new Error("File "+(index+1)+" contains an annotation outside the current task manifest.");
+  if(!Number.isInteger(Number(a.confidence))||Number(a.confidence)<1||Number(a.confidence)>3)throw new Error("File "+(index+1)+" contains an invalid confidence value.");
+  if(a.geometry==="point"&&(a.coordinates.length!==1||!validNormalizedPoint(a.coordinates[0])))throw new Error("File "+(index+1)+" contains an invalid normalized point.");
+  if(a.geometry==="line"&&(a.coordinates.length!==2||!a.coordinates.every(validNormalizedPoint)))throw new Error("File "+(index+1)+" contains an invalid normalized line.");
  });
  return {record:record,response_id:record.contribution_id||("legacy-"+index),contributor_key:record.contributor_code?("code:"+record.contributor_code):("uncoded:"+index)};
 }
@@ -153,5 +219,5 @@ $("clear").addEventListener("click",function(){state.annotations=[];state.pendin
 $("export").addEventListener("click",exportRecord);
 $("reset").addEventListener("click",function(){state.annotations=[];state.pending=null;state.file=null;state.image=null;if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);state.objectUrl=null;$("imageFile").value="";setStatus("imageStatus","No image loaded · maximum 20 MB");draw();update();});
 ["sourceId","sourceTitle","sourceUrl","license","body","acquired","campaignId","contributorCode"].forEach(function(id){$(id).addEventListener("change",update);$(id).addEventListener("input",update);});
-refreshLabels();draw();update();
+refreshLabels();draw();update();loadTaskManifest();
 })();
