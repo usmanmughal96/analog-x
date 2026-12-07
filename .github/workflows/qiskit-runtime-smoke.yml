@@ -148,3 +148,37 @@ jobs:
           path: /tmp/analogx_qaoa_penalty_sensitivity.json
           if-no-files-found: error
           retention-days: 30
+      - name: Run seeded multi-start local QAOA sensitivity experiment
+        run: |
+          python quantum/local_qaoa_seed_sensitivity.py \
+            --input quantum/examples/pakistan_field_campaign.json \
+            --output /tmp/analogx_qaoa_seed_sensitivity.json \
+            --seeds 7 19 42 101 --reps 1 --shots 1200 --maxiter 45
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_qaoa_seed_sensitivity.json").read_text(encoding="utf-8"))
+          assert report["status"] == "local_statevector_seed_sensitivity_completed"
+          assert report["quantum_advantage_claimed"] is False
+          assert report["experiment"]["qiskit_hardware_used"] is False
+          assert report["experiment"]["hardware_job_submitted"] is False
+          assert report["experiment"]["seeds"] == [7, 19, 42, 101]
+          assert report["summary"]["run_count"] == 4
+          assert report["summary"]["feasible_shot_fraction"]["minimum"] >= 0.0
+          assert report["summary"]["feasible_shot_fraction"]["maximum"] <= 1.0
+          for result in report["seed_results"]:
+              assert result["initialization_strategy"] == "seeded_random"
+              assert result["total_shots"] == 1200
+              assert result["hardware_job_submitted"] is False
+              assert result["qiskit_hardware_used"] is False
+              assert result["energy_gap_from_exact"] is None or result["energy_gap_from_exact"] >= -1e-7
+          print(json.dumps(report["summary"], indent=2))
+          PY
+      - name: Preserve seeded multi-start QAOA sensitivity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-seed-sensitivity-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_seed_sensitivity.json
+          if-no-files-found: error
+          retention-days: 30
