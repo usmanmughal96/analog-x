@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-07T01:52:32+00:00",
-  "repository_commit_before_manifest_commit": "234757ed99eb07ded16b3fb8c173a36856c205d4",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-07T13:11:16+00:00",
+  "repository_commit_before_manifest_commit": "961523d6f18b6b66081da2d2f033416f7d215935",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 419,
+  "file_count": 432,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,14 +928,14 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 51998,
-      "sha256": "5b4fc3d5bda16819cf4e6dc264dc5eeaef9c6c97aa3d08887b9cb63ac4394eb1",
+      "size_bytes": 52726,
+      "sha256": "82570ab6ebbd60ab16a361d3f9d496fae1b6571add0c4daba9a82cd9f80389fd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "index.html",
-      "size_bytes": 169227,
-      "sha256": "65be44579d6e6ad65e863614e2f35f3b99c20f5b67761bbe7567d32ece8e4f87",
+      "size_bytes": 169870,
+      "sha256": "64a7da342cf1d38c3e09d7c8980cce4ce03f9313c164174cb17f6b71181ef8d2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -970,8 +970,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 6255,
-      "sha256": "74f646f8e05731af8aabc7a9e8fc16d7da8719649224fd1381fbbf7daffa102f",
+      "size_bytes": 6551,
+      "sha256": "c82d00f314570865609132d7097601ed66e0b67a2e110e2ce5ce632453b64124",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -990,6 +990,18 @@
       "path": "data/analog_benchmark/regional_window_scan.json",
       "size_bytes": 1006807,
       "sha256": "00b16cbf27f3745b621e6e6d4c5d158f893a75b546546073631849a38b084387",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/citizen_science/task_manifest.json",
+      "size_bytes": 3441,
+      "sha256": "9db75006888f3eaf167f75a0e79cd11b5c3e94fbc09bea293dbec294414de523",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/crewops/scenario_manifest.json",
+      "size_bytes": 8399,
+      "sha256": "2a54f229b1c7badc33bbc5cb758f435c7d4836a2de3ed817130d5ce404f939ae",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1049,19 +1061,19 @@
     {
       "path": "data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
       "size_bytes": 20663,
-      "sha256": "672c64ae4dcea927ce005fe3dec9dacfe695d68964521b758e9885c6eb55a14b",
+      "sha256": "66b409b1e5d6f7427eaaa44c8ecf713cffb52a3878ba7b4c16f87246523f9b92",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/mars/nili_patera_ctx_dtm_discovery.json",
       "size_bytes": 375124,
-      "sha256": "43663c34c673365b7d0be241aae0c9438595f7dc5fbd2f03e2e23912ec8c4c1f",
+      "sha256": "433e19ef1bb7d0d7f1a5b0c6f1b3a9a430f3b93fdc042dc072b6d202b22a3db7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/mars/nili_patera_ctx_dtm_processed.json",
       "size_bytes": 85883,
-      "sha256": "6bd19cc7abc1f7a1e0b23a84119b089ddd2ce2887711d1e42459735cb507bfd6",
+      "sha256": "90d3349cdbf1b5c01380a092f85049fd595d8574f4159a86302d1c4c968ebd70",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1187,7 +1199,7 @@
     {
       "path": "data/nasa/epic_latest.json",
       "size_bytes": 1002,
-      "sha256": "94b197a775b1cbe452f4ab33d90df1ae4951a7e89c808bc892c35f729f670f49",
+      "sha256": "6f3258092d0c48bf72c595436b4778ba5b41fc66300134396ae9ac19b5999d07",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1415,7 +1427,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 882569,
-      "sha256": "dd5805f2299831bfc2b0184d1c5273c37b958bb960a439c6201e6bf5a872091a",
+      "sha256": "06342f3641a935775abf2972ecab163213f1716b98f887d06cf7366215d8ecaa",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1439,7 +1451,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "8ce5cb8a01fbdfa4a463f1d278c53a0c759c4c59f29cfdec5eb50793fa1d52c9",
+      "sha256": "672b8c93fd3a40a629f263dbfcefd7b63bc52739c2407314c2caf3f608e0defc",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1805,7 +1817,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 12288,
-      "sha256": "655802096c4fc389891700931078364f8a3924479072e162272556721893cd06",
+      "sha256": "f4530f479567e508e17c575f8da22483183a9e4a1bce34bd6ed3e3c08f8186cb",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1907,13 +1919,13 @@
     {
       "path": "data/validation/grand_canyon_aeolian_benchmark_report.json",
       "size_bytes": 198135,
-      "sha256": "d49b66064e8d08a8eaad9ffabe19dc145962d65ffd91d873e895bd272081d15d",
+      "sha256": "5895c64ded66fb478c94d131e6c7dcc21b16ab0204a25dc231b3e1c88a95309c",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "9168b3f60a0543b0808b4b269b3fab5e4c4bdc87cef218ac204f9ac07ed5fae3",
+      "sha256": "71f458928e6d6fcaf5ed9494588fb2e61960c3e23fbdc2cd7ebb16bcb21528f5",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2081,13 +2093,13 @@
     {
       "path": "data/validation/sciencebase_priority_data_inventory.json",
       "size_bytes": 113630,
-      "sha256": "42f262b10e68aa015d328d1f22dd006d0450f40fa75bbfebcbdfe3aeff86793a",
+      "sha256": "a577a3380a86fbf7415023ce5409ee95fff15e290c9748457877831cdf98ad91",
       "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/sciencebase_terrestrial_analog_discovery.json",
       "size_bytes": 1275446,
-      "sha256": "3aa5c46ec943c437862b34d774ce5dc624825ce0aee9f70e0c1d547e5b6b6636",
+      "sha256": "dd26885c19ceebfcc8b1850241a0978b728878ac4a63bf4ad3168c64f3164102",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2565,6 +2577,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/ANALOG_SCOUTS_PROTOCOL.md",
+      "size_bytes": 5144,
+      "sha256": "08781e3fe2f94dccd9880a30c123e7265164a03d2b8703c0c0561b0413f4d8c6",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/ANALOG_TRANSFERABILITY_AND_FAILURE_ANALYSIS.md",
       "size_bytes": 10981,
       "sha256": "29a51c9e4c385c2fbfd6e62e024670138ff66f442bfba3e6c59db489fef6dcc7",
@@ -2622,6 +2640,12 @@
       "path": "docs/COPILOT_FREE_AUTONOMY.md",
       "size_bytes": 4934,
       "sha256": "dad1c7e28a01afd794fe4ff7e6c650dc077b74db1215dafdad49335ec536978d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/CREWOPS_EVA_REHEARSAL_SPEC.md",
+      "size_bytes": 3871,
+      "sha256": "82b08c9a3482ea974a8687411919efa426ea344e774fa00e4b06f68e8f66d407",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2763,6 +2787,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
+      "size_bytes": 5520,
+      "sha256": "d3292fc572936c70ff294c88134fed092b0daaf82e57f95cd3a62db8a0156bd9",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/REGIONAL_WINDOW_SCAN.md",
       "size_bytes": 7808,
       "sha256": "338fa919da74959b1fbddd579c6b55fbbf50b76248feb4a4c432afa5804bf336",
@@ -2794,8 +2824,14 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 48633,
-      "sha256": "6af0b2a49762c28849402ea850ea971f0becba1a9f33d165100b65d0adeb180a",
+      "size_bytes": 48929,
+      "sha256": "9978258b33888a44a981e60d423bd6ea41033b9f5304f4696b88c1a058454204",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/SCIENTIFIC_VALIDATION_NEXT_SPRINT.md",
+      "size_bytes": 9641,
+      "sha256": "ceca9394f0db7e17f298ec6772f32b9c490e4c90517111737cdc3478e1b79afa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2980,8 +3016,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 39217,
-      "sha256": "87c25390b37b758496174b09ed61bc3a11aa1b299951ba7d44d53aeb68975c82",
+      "size_bytes": 39399,
+      "sha256": "5a56d1d85e97418c5d7ec125503d0692ccbe7b3556b7f87cf0cfa3d4cbc775d8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3010,8 +3046,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 15191,
-      "sha256": "140f174934333be8941c7e89e3ca2c3d25e3b091a252147104cad332bb3a4f8e",
+      "size_bytes": 15436,
+      "sha256": "cd6aeefd1ffc44029497aed246ac6f9b92b49ec07b441e550d090ebbbbf2a8a1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3102,6 +3138,12 @@
       "path": "tests/test_environmental_screen.py",
       "size_bytes": 15316,
       "sha256": "8cb2bc084ba9cfe19ccf54056eb0aee053e79415909d6baf7e9c9aa20b4f3963",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_field_campaign_qubo.py",
+      "size_bytes": 2114,
+      "sha256": "2b5051df8f8d3a3ba60cb87980a2b2eeddf9937a4cb2e2229b9c39212f1131f5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3267,6 +3309,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_research_modules_contract.py",
+      "size_bytes": 2646,
+      "sha256": "ce8dc02e7b2137ded16e3f60f3beaa74df05e03cc2987809bf48476fbd45cf76",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_research_phase_pack.py",
       "size_bytes": 5296,
       "sha256": "1a6eae4923b1e189832205f065aababc1610d1ecc74ca3b450e6060e828fcce3",
@@ -3288,6 +3336,12 @@
       "path": "tests/test_sciencebase_priority_data.py",
       "size_bytes": 8667,
       "sha256": "6f95c5372c3b5b651ed06ad1b095119eb93d9579e5d244778bd4049c4164498c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_scientific_validation_gate_snapshot.py",
+      "size_bytes": 1878,
+      "sha256": "a5cef6e44bfa8794c4e94d9e1ab235f614d95d48d4bfd875f9a5ff30f8b08f16",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3345,6 +3399,18 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "assets/analogx-crewops.css",
+      "size_bytes": 5600,
+      "sha256": "4cb9110e82f5eed4f494640b03ff0c39a4d70b9ea8d984879bb66b729a498187",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "assets/analogx-crewops.js",
+      "size_bytes": 8346,
+      "sha256": "a4b3c5a914aa27da06e93adf23f761f8d40a4cda0dc1ac10a7c48d98a88a4564",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "assets/analogx-field-passport.css",
       "size_bytes": 6638,
       "sha256": "f8d373576807b2420480f586d9c13361eac04e827274aeb7502c8e7430d5a338",
@@ -3378,6 +3444,18 @@
       "path": "assets/analogx-scout.css",
       "size_bytes": 3218,
       "sha256": "8124312ed4eb3411736b8689591074c2dad19106903a4fdd481c4aef371964c4",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "assets/analogx-scouts.css",
+      "size_bytes": 4479,
+      "sha256": "c5efb99e3a25ef7e8262583a53b766fdd325f1251540bdb49089f88375a124a5",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "assets/analogx-scouts.js",
+      "size_bytes": 7771,
+      "sha256": "18fd3cd420e49bd43eb8346b2885d0d4d6f2e6ecdb96f3455edb39cb4b7e48aa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
