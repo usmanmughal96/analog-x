@@ -1,0 +1,6 @@
+# Optional dependencies for the IBM Quantum QAOA experiment.
+# The classical QUBO model and exact baseline use only the Python standard library.
+qiskit>=2.0,<3
+qiskit-ibm-runtime>=0.22
+numpy>=1.26
+scipy>=1.10

@@ -1,9 +1,11 @@
 # ANALOG-X Scientific Validation Gap Register
 
-**Last reviewed:** 2026-12-06  
+**Last reviewed:** 2026-12-07  
 **Purpose:** separate repository-verified engineering and research outputs from claims that still require independent, physical or mission-specific evidence.
 
 ## Executive state
+
+The 7 December execution order and explicit exit criteria are maintained in [Scientific Validation Next Sprint](SCIENTIFIC_VALIDATION_NEXT_SPRINT.md). The current validation status remains diagnostic-only; this date refresh does not create new labels, field observations or scientific findings.
 
 | Area | Repository state | What is actually established | Remaining evidence gate |
 |---|---|---|---|

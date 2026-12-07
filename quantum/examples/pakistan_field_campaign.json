@@ -1,0 +1,66 @@
+{
+  "problem_name": "Illustrative Pakistan analog field-campaign portfolio",
+  "selected_site_count": 2,
+  "budget_units": 7,
+  "priority_weight": 1.0,
+  "complementarity_weight": 0.35,
+  "redundancy_weight": 0.45,
+  "same_family_penalty": 0.75,
+  "cardinality_penalty": 1000.0,
+  "budget_penalty": 1000.0,
+  "mission_objectives": {
+    "aeolian_process": 2.0,
+    "sediment_characterization": 1.5,
+    "orbital_to_ground_validation": 1.0,
+    "wetting_drying": 1.0,
+    "volcanic_geology": 2.0,
+    "field_geology": 1.5,
+    "cryosphere": 2.0,
+    "debris_cover": 1.0,
+    "remote_sensing_validation": 1.0
+  },
+  "scenario_assumptions": {
+    "planning_priority": "Illustrative analyst-set scenario weights; not measured analog suitability or independently reviewed science scores.",
+    "cost_units": "Abstract planning units used only to demonstrate a constrained portfolio; not money, kilometres, access costs or a field logistics quote.",
+    "candidate_tags": "Inherited from current curated candidate research tasks; not physical field observations or planetary validation labels.",
+    "access": "No access, security, permit, weather or travel clearance is implied. These are candidate research areas only."
+  },
+  "sites": [
+    {
+      "id": "chagai_small_playas",
+      "name": "Chagai small playas near Nok Kundi",
+      "environment_family": "playa",
+      "planning_priority": 1.0,
+      "cost_units": 3,
+      "objective_tags": ["aeolian_process", "sediment_characterization", "orbital_to_ground_validation"],
+      "evidence_state": "desk_based_candidate_pending_field_validation"
+    },
+    {
+      "id": "hamun_i_mashkel",
+      "name": "Hamun-i-Mashkel / Kharan Basin",
+      "environment_family": "closed_basin_playa",
+      "planning_priority": 0.9,
+      "cost_units": 3,
+      "objective_tags": ["aeolian_process", "sediment_characterization", "wetting_drying"],
+      "evidence_state": "regional_reference_pending_site_characterization"
+    },
+    {
+      "id": "koh_i_sultan",
+      "name": "Koh-i-Sultan / Chagai volcanic field",
+      "environment_family": "volcanic",
+      "planning_priority": 1.0,
+      "cost_units": 4,
+      "objective_tags": ["volcanic_geology", "field_geology", "orbital_to_ground_validation"],
+      "evidence_state": "expert_led_geological_reconnaissance_required"
+    },
+    {
+      "id": "hispar_glacier",
+      "name": "Hispar Glacier / Karakoram",
+      "environment_family": "cryosphere",
+      "planning_priority": 1.0,
+      "cost_units": 4,
+      "objective_tags": ["cryosphere", "debris_cover", "remote_sensing_validation"],
+      "evidence_state": "high_hazard_professional_glacier_team_required"
+    }
+  ]
+}
