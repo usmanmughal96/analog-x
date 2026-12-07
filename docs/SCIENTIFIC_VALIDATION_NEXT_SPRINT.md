@@ -11,7 +11,7 @@ The environmental screen covers the retained 1,200-candidate shortlists, not all
 
 The current core-versus-secondary terrain-family rank correlation is 0.0291 for the Moon and -0.0146 for Mars; top-25 overlap is 1 of 25 for each target. Weight-sensitivity diagnostics also show that top-set membership changes under alternative feature weights. These are diagnostics from the same GLO-90 DSM, not independent truth tests.
 
-The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. The ANALOG-X physical field-observation ledger contains zero observations.
+The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. A new private multi-rater intake now preserves more than one decision per opaque terrain case and builds a de-identified descriptive agreement report; no external review responses have been received. The ANALOG-X physical field-observation ledger contains zero observations.
 
 ## Sprint objective
 
@@ -22,11 +22,11 @@ Deliver one independently reviewable experiment benchmark and prepare one permit
 1. Recruit reviewers with demonstrable expertise in planetary geomorphology, terrestrial geomorphology, remote sensing and/or field geology. Match the review case to the reviewer's actual expertise.
 2. Send the public blinded 96-case packet, its scope instructions and return schema. Keep the owner-private case key outside the repository and outside reviewer materials.
 3. Ask for independent positive, negative, inconclusive or insufficient-evidence decisions, rationale and independent references. Do not expose ANALOG-X scores, ranks or the private mapping.
-4. Import only returned records that pass the response validator and a second-person provenance check.
-5. Define spatial groups before inspecting score values. Preserve nearby or geologically related cases in the same group.
+4. Archive every returned reviewer decision in the private multi-rater response ledger; retain positive, negative, inconclusive, insufficient-evidence and explicit disagreement outcomes. Run the de-identified agreement report before any adjudication.
+5. Define spatial groups before inspecting score values. Preserve nearby or geologically related cases in the same group. Keep the raw response archive and owner-private case key outside the repository.
 6. Keep AUC withheld until the existing gate is satisfied: at least five held-out spatial groups, both classes present, and at least two held-out groups for each class.
 
-Exit condition: a versioned, independently sourced label dataset with reviewer qualifications, conflict declarations, source references, group assignments and a reproducible evaluation report. If the group/class threshold is not met, report that honestly and continue collecting evidence.
+Exit condition: a private, versioned reviewer-level response archive; a de-identified report of response coverage and disagreement; an explicit, separately documented adjudication record for any binary candidate label; and a reproducible spatially blocked evaluation report. Never convert reviewer agreement into truth automatically. If the group/class threshold is not met, report that honestly and continue collecting evidence.
 
 ## Workstream B — independently review experiment transferability
 
