@@ -78,6 +78,9 @@ def analyze_payload(
             raise ValueError(f"Orbital FeatureCollection metadata requires {key}")
     if collection_meta.get("protocol_id") != PROTOCOL_ID:
         raise ValueError("Orbital boundary FeatureCollection protocol_id mismatch")
+    from scripts.validate_paired_site_experiment import valid_utc_timestamp
+    if not valid_utc_timestamp(collection_meta.get("frozen_at_utc")):
+        raise ValueError("Orbital frozen_at_utc must be an explicit ISO 8601 UTC timestamp ending in Z")
     if not isinstance(collection_meta.get("source_scene_ids"), list):
         raise ValueError("Orbital source_scene_ids must be a list")
     if not isinstance(collection_meta.get("map_analyst_code"), str):
