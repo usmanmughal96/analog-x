@@ -53,3 +53,9 @@ All task durations in the scenario manifest are illustrative planning assumption
 The task log now records task completion/incompletion events with UTC timestamps and elapsed seconds from the tabletop start. The exported debrief preserves this chronology separately from the planned task durations.
 
 Both initial scenarios include an illustrative delayed-ground-response interruption. It teaches participants to preserve unresolved questions, uncertainty and decision dependencies in the record. It is not an EVA communications protocol, authority model, flight procedure or instruction to continue real operations without ground support.
+
+## Candidate-linked rehearsal context
+
+CrewOps can optionally link a tabletop scenario to one of the curated ANALOG-X candidate records in `data/agents/candidate_catalog.json`. The debrief captures the candidate ID, display name, country, catalogue status, target tags, documented rehearsal tasks, evidence-status notes and catalogue generation timestamp.
+
+The link is deliberately advisory. Candidate records are research leads, not confirmed analogs, field-access permissions, safety approvals, physical measurements or mission-authorized training locations. The task sequence is not automatically changed by the candidate selection. Participants still need a site-specific, approved field protocol before any real-world activity.
