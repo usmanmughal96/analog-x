@@ -171,7 +171,40 @@
       "Show results both with and without any protocol-deviation transect, explaining the reason."
     ],
     "missing_data": "List all planned, attempted, completed, inaccessible, invalid and excluded stations. Never impute field measurements or infer them from satellite imagery.",
-    "confirmatory_follow_up": "Estimate variance and intraclass/spatial dependence from the pilot, then register a new sample-size and analysis plan before any confirmatory data are viewed."
+    "confirmatory_follow_up": "Estimate variance and intraclass/spatial dependence from the pilot, then register a new sample-size and analysis plan before any confirmatory data are viewed.",
+    "boundary_error_analysis": {
+      "script_path": "scripts/analyze_paired_site_boundaries.py",
+      "field_input": "Field Kit JSON export containing transect_boundaries",
+      "orbital_input": {
+        "format": "GeoJSON FeatureCollection in WGS84 longitude/latitude",
+        "required_collection_properties": [
+          "protocol_id",
+          "frozen_at_utc",
+          "map_analyst_code",
+          "source_scene_ids"
+        ],
+        "required_feature_properties": [
+          "boundary_code",
+          "candidate_id",
+          "arm_code",
+          "matched_pair_id",
+          "transect_id",
+          "image_pixel_size_m",
+          "georegistration_uncertainty_m"
+        ],
+        "required_geometry": [
+          "LineString",
+          "MultiLineString"
+        ],
+        "integrity": "SHA-256 of the exact GeoJSON file must match frozen_orbital_boundary_sha256 on every corresponding field boundary record."
+      },
+      "projected_crs": "Required analyst argument; must be projected, with known linear units. Never assume a CRS from a country label or infer it from the coordinates.",
+      "distance_method": "Transform WGS84 surveyed vertices and orbital boundary geometries into the supplied projected CRS; compute the shortest planar distance from each field-reference vertex to the matched frozen orbital boundary, converting CRS units to metres.",
+      "transect_summary": "Median, quartiles and maximum of vertex-to-boundary distances for each arm/pair/transect.",
+      "paired_comparison": "For each complete matched_pair_id, report Arm A median error minus Arm B median error. Keep unmatched pairs in an explicit incomplete-pair list; do not silently drop them.",
+      "uncertainty_reporting": "Keep each GNSS coordinate accuracy, image pixel size and map georegistration uncertainty separate. Do not combine them into a confidence interval without a separately justified measurement-error model.",
+      "inference_boundary": "Descriptive pilot output only. No p-value, causal claim, powered superiority claim or Moon/Mars transferability result."
+    }
   },
   "protocol_deviations": [],
   "follow_on_windows": [
