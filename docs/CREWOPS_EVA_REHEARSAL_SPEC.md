@@ -95,3 +95,8 @@ These sources inform the rehearsal assumptions only. They do not validate a crew
 The debrief now includes two explicit fields before export: the declared decision envelope (what the exercise brief already permits versus what must be deferred) and unresolved science questions for ground review. The exported JSON carries a structured `science_handover_packet` with task/incident chronology, communication assumptions, evidence-source manifest and unresolved questions.
 
 The packet state is `local_draft_ready_for_ground_review` only when both decision-envelope and open-question fields contain text; otherwise it is marked `local_draft_incomplete`. In either case, `transmission_status` is always `not_transmitted`. The packet is a local tabletop artifact, not a real communications link, mission authorization, flight plan or record of astronaut performance.
+
+
+## Communication delay display
+
+When the Mars science-autonomy scenario is selected, CrewOps displays its illustrative one-way delay, the corresponding minimum round-trip signal time and NASA's public one-way delay range. The display is hidden for other scenarios. It does not add ground processing or reply time, calculate a trajectory, model relay coverage or predict an outage. The values are an exercise aid only and do not authorize a crew decision.
