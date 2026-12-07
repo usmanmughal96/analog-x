@@ -51,7 +51,7 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
 
     def test_field_validation_kit_has_paired_site_experiment_mode(self):
         page = (ROOT / "field-validation.html").read_text(encoding="utf-8")
-        for control in ("experimentMode", "armCode", "matchedPairId", "transectId", "surfaceClass", "measurementTime", "permissionDecision"):
+        for control in ("experimentMode", "armCode", "matchedPairId", "transectId", "surfaceClass", "measurementTime", "permissionDecision", "observerCode"):
             self.assertIn(f'id="{control}"', page)
         self.assertIn("AX-PAIRED-HAMUN-001", page)
         self.assertIn("Paired-site protocol field required", page)
@@ -64,7 +64,7 @@ class PairedSiteExperimentProtocolTests(unittest.TestCase):
             "station_id":"STATION-TEST-01","date_utc":"2026-12-07T07:00:00Z",
             "measurement_time_utc":"2026-12-07T07:05:00Z","observer_code":"OBSERVER-TEST",
             "latitude_wgs84":27.0,"longitude_wgs84":64.0,"coordinate_accuracy_m":3.0,
-            "coordinate_method":"GNSS","observer_code":"OBSERVER-TEST","surface_class":"uncertain",
+            "coordinate_method":"GNSS","surface_class":"uncertain",
             "surface_description":"Synthetic unit-test fixture only; not a site observation.",
             "photo_ids":["PHOTO-TEST-01"],"instrument_ids":["GNSS-TEST-01"],
             "calibration_status":"Synthetic test fixture; no real instrument.",
