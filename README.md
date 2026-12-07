@@ -95,11 +95,11 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Global Discovery Engine](https://usmanmughal96.github.io/analog-x/global-discovery.html) | Copernicus GLO-90 land-inventory screening and target-specific shortlists |
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
 | [Field Validation Kit](https://usmanmughal96.github.io/analog-x/field-validation.html) | Offline-first stations, protocols and observation capture |
-| [CrewOps EVA Science Rehearsal](https://usmanmughal96.github.io/analog-x/crewops.html) | Offline tabletop rehearsal for lunar geology and Mars aeolian field-science tasks; not certified astronaut training |
+| [CrewOps EVA Science Rehearsal](https://usmanmughal96.github.io/analog-x/crewops.html) | Offline tabletop rehearsals for lunar geology and Mars aeolian field science, with task sequencing, time/tool budgets, simulated interruptions, candidate evidence context and JSON debriefs; not certified astronaut training |
 | [CrewOps research specification](docs/CREWOPS_EVA_REHEARSAL_SPEC.md) | Scenario scope, research hypothesis, evaluation plan and human-factors validation gates |
-| [Analog Scouts annotation pilot](https://usmanmughal96.github.io/analog-x/analog-scouts.html) | Local-first citizen-science image annotation with source provenance and provisional labels only |
+| [Analog Scouts annotation pilot](https://usmanmughal96.github.io/analog-x/analog-scouts.html) | Local-first Earth/Moon/Mars image annotation, source checksums and multi-contributor comparison; annotations remain provisional until expert review |
 | [Analog Scouts protocol](docs/ANALOG_SCOUTS_PROTOCOL.md) | Image-rights, training, blinding, independent replication, adjudication and privacy requirements |
-| [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO field-campaign optimisation, exact classical baseline and optional IBM Qiskit Runtime 0.52+ QAOA experiment; no quantum advantage claimed |
+| [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO campaign design, exact classical baseline, local Qiskit statevector QAOA and penalty-sensitivity experiments, plus an explicitly gated IBM Quantum Compute Service hardware runner; no quantum advantage claimed |
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
 | [SUPARCO public evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) | Five public climate portals, dated satellite-monitoring summaries and field-activity documentation—with limits preserved |
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |
@@ -124,6 +124,28 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
 | [LROC PSR Atlas metadata audit](docs/LROC_PSR_ATLAS_METADATA_AUDIT.md) | Shackleton Atlas fields, the unresolved Data Quality code, PSR product lineage and interpretation limits |
+
+## Human exploration, citizen science and quantum campaign design
+
+ANALOG-X connects three research prototypes to its evidence and field-planning core:
+
+| Capability | Research workflow | Current evidence boundary |
+|---|---|---|
+| **CrewOps — EVA science rehearsal** | Configure a Moon or Mars tabletop scenario; choose tasks; check time and tool budgets; record task events and interruptions; export a timestamped debrief. Candidate-site context is copied into the record without treating a candidate lead as an approved field location. | Two illustrative tabletop scenarios are available in the current main-branch release. This is not NASA-approved astronaut training, flight software, EVA safety guidance or a crew-proficiency assessment. |
+| **Analog Scouts — citizen-science annotation** | Annotate visible bedforms, surface boundaries and obstacles in authorized Earth, Moon or Mars images; export a provenance record; compare independent JSON contributions for the same image using its SHA-256. | The current workspace is a local prototype. No public volunteer campaign, NASA partnership, consensus dataset or expert-adjudicated labels are claimed. A proposed campaign still needs source-rights review, training, beta testing, independent controls, privacy review and expert adjudication. |
+| **Quantum Mission Design Lab — QUBO/QAOA** | Translate a small constrained site-portfolio problem into QUBO; compare with exact enumeration; run local statevector QAOA and penalty-sensitivity experiments; optionally submit a small instance to an IBM QPU. | Current numeric inputs are illustrative scenario assumptions, not measured field logistics or analog scores. Local simulator runs are not hardware experiments. No IBM QPU job or quantum advantage is claimed. |
+
+### What is needed for a real quantum hardware experiment?
+
+**Nothing is needed to continue local Qiskit development.** Install `quantum/requirements.txt` and run the local statevector examples; no IBM credentials or cloud service are required for those local simulations.
+
+A real IBM QPU run is different. IBM's current service is called **IBM Quantum Compute Service** (formerly Qiskit Runtime). It requires an IBM Cloud account, an active IBM Quantum Compute instance, an API key, and access to an operational backend with enough qubits. The instance CRN is recommended for explicit account selection. The repository's hardware runner reads `IBM_QUANTUM_TOKEN` and `IBM_QUANTUM_INSTANCE`, and requires `--submit-hardware-job` before any remote hardware submission. Never commit or share API keys.
+
+Official IBM setup: [create an IBM Cloud account](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/cloud-setup) · [initialize credentials](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/initialize-account) · [run a first hardware circuit](https://qiskit.qotlabs.org/docs/guides/hello-world).
+
+### How the three workflows connect
+
+The intended research loop is **orbital and terrain evidence → provisional citizen observations → evidence-aware crew rehearsal → constrained field-campaign design → independent review**. These modules are complementary tools, not an automatic validation pipeline: volunteer annotations are not promoted without review, a CrewOps rehearsal does not certify a crew, and a QAOA sample does not establish a scientifically suitable or authorized site.
 
 ## The research network
 
