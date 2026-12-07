@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "report_type": "local_qaoa_ci_benchmark_summary",
+  "generated_at_utc": "2026-12-07T16:24:44Z",
+  "source": {
+    "workflow_name": "Optional Qiskit and IBM Runtime API smoke test",
+    "workflow_run_id": 47865874122,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/47865874122",
+    "repository_commit": "6eceb8e5bbf0641bafd1699a710ca28cca54c7fb",
+    "artifact_names": [
+      "analogx-local-statevector-qaoa-47865874122",
+      "analogx-qaoa-penalty-sensitivity-47865874122"
+    ]
+  },
+  "primary_local_statevector_run": {
+    "status": "local_statevector_qaoa_completed",
+    "primitive": "Qiskit StatevectorEstimator + StatevectorSampler",
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false,
+    "device_noise_modelled": false,
+    "qubit_count": 7,
+    "qaoa_reps": 1,
+    "shots": 1200,
+    "max_iterations": 45,
+    "seed": 7,
+    "optimizer_success": true,
+    "optimizer_objective_evaluations": 22,
+    "distinct_sampled_bitstrings": 126,
+    "feasible_shots": 66,
+    "feasible_shot_fraction": 0.055,
+    "best_feasible_sample": {
+      "selected_sites": [
+        "hamun_i_mashkel",
+        "koh_i_sultan"
+      ],
+      "selected_site_count": 2,
+      "selected_cost_units": 7,
+      "budget_units": 7,
+      "qubo_energy": -14.05000000000291,
+      "sample_count": 7,
+      "sample_probability": 0.005833333333333334
+    },
+    "exact_classical_baseline": {
+      "solver": "exact_classical_enumeration",
+      "status": "optimal_for_this_finite_input",
+      "selected_sites": [
+        "hamun_i_mashkel",
+        "koh_i_sultan"
+      ],
+      "selected_site_count": 2,
+      "selected_cost_units": 7,
+      "budget_units": 7,
+      "feasible_combinations": 5,
+      "combinations_checked": 6,
+      "qubo_energy": -14.05000000000291
+    },
+    "energy_gap_from_exact": 0
+  },
+  "penalty_sensitivity": {
+    "method": "Same problem, seed, QAOA repetitions, shot count and iteration limit; only cardinality and budget penalty coefficients changed.",
+    "primitive": "Qiskit StatevectorEstimator + StatevectorSampler",
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false,
+    "device_noise_modelled": false,
+    "qaoa_reps": 1,
+    "shots_per_setting": 1200,
+    "max_iterations": 45,
+    "seed": 7,
+    "results": [
+      {
+        "penalty_weight": 25,
+        "feasible_shots": 48,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.04,
+        "best_feasible_energy_gap_from_exact": 0,
+        "best_feasible_selected_sites": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      },
+      {
+        "penalty_weight": 100,
+        "feasible_shots": 43,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.035833333333333335,
+        "best_feasible_energy_gap_from_exact": 0,
+        "best_feasible_selected_sites": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      },
+      {
+        "penalty_weight": 1000,
+        "feasible_shots": 66,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.055,
+        "best_feasible_energy_gap_from_exact": 0,
+        "best_feasible_selected_sites": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      }
+    ],
+    "highest_feasible_sampling_rate_setting": 1000
+  },
+  "interpretation": {
+    "quantum_advantage_claimed": false,
+    "scientific_analog_ranking_created": false,
+    "field_campaign_recommendation_created": false,
+    "hardware_performance_claimed": false,
+    "notes": [
+      "The exact solution is optimal only for the finite four-site input and the illustrative objective, priority, complementarity and abstract cost assumptions in quantum/examples/pakistan_field_campaign.json.",
+      "The selected site pair is a QUBO demonstration result, not a measured analog suitability verdict, field logistics plan, access approval or expedition recommendation.",
+      "The 5.5% feasible-shot rate shows that most QAOA samples in this single ideal-statevector run were not constraint-feasible; post-sampling feasibility checks remain mandatory.",
+      "The exact classical enumeration baseline is small and finite. Larger studies require comparison with strong classical heuristics or mixed-integer optimization.",
+      "Ideal statevector simulation does not include device noise, calibration, queue delays or QPU hardware behavior."
+    ]
+  }
+}

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - name: Install optional Qiskit integration dependencies
         run: |
           python -m pip install --upgrade pip
@@ -64,12 +64,12 @@ jobs:
           })
           PY
 
-      - name: Run end-to-end local statevector QAOA experiment
+      - name: Run end-to-end local statevector QAOA experiment twice
         run: |
-          python quantum/local_qaoa_runner.py \
-            --input quantum/examples/pakistan_field_campaign.json \
-            --output /tmp/analogx_local_qaoa_result.json \
-            --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=17 python quantum/local_qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_local_qaoa_result_a.json --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=991 python quantum/local_qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_local_qaoa_result_b.json --reps 1 --shots 1200 --maxiter 45 --seed 7
+          cmp /tmp/analogx_local_qaoa_result_a.json /tmp/analogx_local_qaoa_result_b.json
+          cp /tmp/analogx_local_qaoa_result_a.json /tmp/analogx_local_qaoa_result.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -105,12 +105,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Run local QAOA penalty sensitivity experiment
+      - name: Run local QAOA penalty sensitivity experiment twice
         run: |
-          python quantum/local_qaoa_penalty_sensitivity.py \
-            --input quantum/examples/pakistan_field_campaign.json \
-            --output /tmp/analogx_qaoa_penalty_sensitivity.json \
-            --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=17 python quantum/local_qaoa_penalty_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_qaoa_penalty_sensitivity_a.json --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          PYTHONHASHSEED=991 python quantum/local_qaoa_penalty_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_qaoa_penalty_sensitivity_b.json --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          cmp /tmp/analogx_qaoa_penalty_sensitivity_a.json /tmp/analogx_qaoa_penalty_sensitivity_b.json
+          cp /tmp/analogx_qaoa_penalty_sensitivity_a.json /tmp/analogx_qaoa_penalty_sensitivity.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -146,5 +146,40 @@ jobs:
         with:
           name: analogx-qaoa-penalty-sensitivity-${{ github.run_id }}
           path: /tmp/analogx_qaoa_penalty_sensitivity.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run seeded multi-start local QAOA sensitivity experiment twice
+        run: |
+          PYTHONHASHSEED=17 python quantum/local_qaoa_seed_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_qaoa_seed_sensitivity_a.json --seeds 7 19 42 101 --reps 1 --shots 1200 --maxiter 45
+          PYTHONHASHSEED=991 python quantum/local_qaoa_seed_sensitivity.py --input quantum/examples/pakistan_field_campaign.json --output /tmp/analogx_qaoa_seed_sensitivity_b.json --seeds 7 19 42 101 --reps 1 --shots 1200 --maxiter 45
+          cmp /tmp/analogx_qaoa_seed_sensitivity_a.json /tmp/analogx_qaoa_seed_sensitivity_b.json
+          cp /tmp/analogx_qaoa_seed_sensitivity_a.json /tmp/analogx_qaoa_seed_sensitivity.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path('/tmp/analogx_qaoa_seed_sensitivity.json').read_text(encoding='utf-8'))
+          assert report['status'] == 'local_statevector_seed_sensitivity_completed'
+          assert report['quantum_advantage_claimed'] is False
+          assert report['experiment']['qiskit_hardware_used'] is False
+          assert report['experiment']['hardware_job_submitted'] is False
+          assert report['experiment']['seeds'] == [7, 19, 42, 101]
+          assert report['summary']['run_count'] == 4
+          assert report['summary']['feasible_shot_fraction']['minimum'] >= 0.0
+          assert report['summary']['feasible_shot_fraction']['maximum'] <= 1.0
+          assert report['experiment']['runtime_versions'] == {'qiskit': '2.6.2', 'numpy': '2.5.5', 'scipy': '1.18.1'}
+          for result in report['seed_results']:
+              assert result['initialization_strategy'] == 'seeded_random'
+              assert result['total_shots'] == 1200
+              assert result['hardware_job_submitted'] is False
+              assert result['qiskit_hardware_used'] is False
+              assert result['energy_gap_from_exact'] is None or result['energy_gap_from_exact'] >= -1e-7
+          print(json.dumps(report['summary'], indent=2))
+          PY
+      - name: Preserve seeded multi-start QAOA sensitivity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-seed-sensitivity-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_seed_sensitivity.json
           if-no-files-found: error
           retention-days: 30

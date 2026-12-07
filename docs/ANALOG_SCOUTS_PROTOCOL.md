@@ -76,3 +76,36 @@ The Analog Scouts page imports individual JSON exports and groups records only w
 The first comparison report provides contribution counts, per-label and per-geometry descriptive counts, heuristic normalized-coordinate point-proximity groups, duplicate-code warnings and potential label disagreements. The configured tolerance is 0.015 normalized-coordinate distance units, not a physical scale. It retains line annotations without automatic clustering.
 
 The groups are candidate overlaps, not object matching, validated inter-annotator agreement or consensus. The tool does not calculate kappa or expert correctness. Study teams must preregister geometry-matching tolerances, image sampling, control items and the appropriate agreement statistic before publishing inferential results.
+
+
+## Manifest-driven task and annotation validation
+
+The browser workspace loads `data/citizen_science/task_manifest.json` before enabling image annotation, contribution import or export. The JSON manifest is the single source of truth for task IDs, permitted labels and geometry types; the frontend no longer maintains a separate hardcoded label dictionary.
+
+Changing the task clears in-progress annotations so features collected under one protocol cannot silently be exported under another. Imported contributions must match a task in the current manifest, use one of that task's permitted labels and geometries, carry confidence values from 1 to 3, and express every point/line vertex in normalized image coordinates from 0 to 1. A point must contain exactly one vertex; a line must contain exactly two.
+
+Contribution export requires the browser's Web Crypto SHA-256 implementation to succeed. If the checksum cannot be calculated, export is blocked rather than writing a null checksum that the comparison tool cannot later validate. This is still a client-side integrity check: it records the hash of the selected file, does not verify source ownership or reuse rights, and does not prove that two contributors are distinct people.
+
+
+## Contributor quick calibration gate
+
+The local annotation page now requires a three-question observation quick-check before a contributor can draw or export annotations. It reinforces three rules: describe visible texture/albedo rather than inferring mineral composition from RGB colour; use the uncertain label when scale or appearance is ambiguous; and complete an independent pass before viewing others' annotations.
+
+The check runs in the browser, stores no answer choices and exports only a protocol identifier, completion flag and completion timestamp. Changing the annotation task clears in-progress annotations and requires the quick-check again. This is onboarding friction intended to reduce avoidable label misuse; it does not establish contributor expertise, guarantee annotation quality, replace a tutorial or certify independence. A public campaign still requires a reviewed training package, beta testing, control images, privacy/governance review and expert adjudication.
+
+
+## Conservative treatment of uncoded annotations
+
+The batch comparison now excludes point annotations with no coordinator-issued contributor code from proximity groups used to flag multi-code overlap. They remain in the total annotation and contribution counts and are reported separately as uncoded point annotations excluded from overlap. A point group is a multi-code candidate only when at least two distinct pseudonymous codes are present. Distinct codes still do not verify distinct human identities; duplicate codes are reported, and no consensus or independent-observer agreement is claimed. Line annotations remain unclustered.
+
+
+## NASA citizen-science companion projects (reference-only)
+
+The Analog Scouts page now links to three current official planetary-science citizen activities in a separate panel:
+
+- **Lunar Melt:** NASA describes volunteers marking craters and boulders in Lunar Reconnaissance Orbiter imagery around impact-melt flows. This is a close reference for surface-feature annotation practice.
+- **MoonDiff:** NASA's catalogue describes comparison of 1960s lunar imagery with modern images. This is a useful companion for time-separated image analysis, while registration, resolution and illumination must remain explicit.
+- **Cloudspotting on Mars: Shapes:** NASA describes volunteer mapping of cloud formations in Martian atmospheric images. Atmospheric observations remain separate from ANALOG-X surface morphology.
+
+These are external activities with their own tutorials, contribution systems and data-use requirements. ANALOG-X is not affiliated with or endorsed by them. No external contributor data or NASA project labels are imported into the local Analog Scouts pilot. Check the originating project's terms before reusing imagery, annotations or exports.
+

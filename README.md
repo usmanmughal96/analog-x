@@ -98,12 +98,15 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Regional Discovery Scan](https://usmanmughal96.github.io/analog-x/discovery.html) | Local terrain-window comparison across ten curated Earth regions |
 | [Global Discovery Engine](https://usmanmughal96.github.io/analog-x/global-discovery.html) | Copernicus GLO-90 land-inventory screening and target-specific shortlists |
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
-| [Field Validation Kit](https://usmanmughal96.github.io/analog-x/field-validation.html) | Offline-first stations, protocols and observation capture |
-| [CrewOps EVA Science Rehearsal](https://usmanmughal96.github.io/analog-x/crewops.html) | Offline tabletop rehearsal for lunar geology and Mars aeolian field-science tasks; not certified astronaut training |
+| [Field Validation Kit](https://usmanmughal96.github.io/analog-x/field-validation.html) | Offline-first stations, protocols and observation capture, including a guarded paired-site capture mode |
+| [Paired-site field protocol](docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md) | Draft AX-PAIRED-HAMUN-001 matched-site boundary experiment; not registered or executed, and the project field ledger remains empty |
+| [CrewOps EVA Science Rehearsal](https://usmanmughal96.github.io/analog-x/crewops.html) | Four offline tabletop scenarios: lunar geology, Mars aeolian field science, Shackleton south-pole evidence and Mars delayed-ground autonomy; not certified astronaut training |
 | [CrewOps research specification](docs/CREWOPS_EVA_REHEARSAL_SPEC.md) | Scenario scope, research hypothesis, evaluation plan and human-factors validation gates |
-| [Analog Scouts annotation pilot](https://usmanmughal96.github.io/analog-x/analog-scouts.html) | Local-first citizen-science image annotation with source provenance and provisional labels only |
+| [Analog Scouts annotation pilot](https://usmanmughal96.github.io/analog-x/analog-scouts.html) | Local-first Earth/Moon/Mars image annotation, source checksums and multi-contributor comparison; uncoded point marks are excluded from overlap groups and all labels remain provisional |
+| [NASA citizen-science companion register](data/citizen_science/nasa_companion_projects.json) | Three separate NASA / NASA-supported learning and participation links; no affiliation or volunteer-data import |
 | [Analog Scouts protocol](docs/ANALOG_SCOUTS_PROTOCOL.md) | Image-rights, training, blinding, independent replication, adjudication and privacy requirements |
-| [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO field-campaign optimisation, exact classical baseline and optional IBM Qiskit Runtime 0.52+ QAOA experiment; no quantum advantage claimed |
+| [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO campaign design, exact classical baseline, local Qiskit statevector QAOA and reproducibility/sensitivity experiments, plus an explicitly gated IBM hardware runner; no quantum advantage claimed |
+| [QAOA robustness report](data/quantum/qaoa_robustness_sweep_2026-12-07.json) | Four-seed, penalty and hash-seed reproducibility results for the illustrative seven-qubit local simulation |
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
 | [SUPARCO public evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) | Five public climate portals, dated satellite-monitoring summaries and field-activity documentation—with limits preserved |
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |
@@ -128,6 +131,42 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Rover mobility evidence record](data/validation/rover_mobility_assessment.json) | Vehicle-specific requirements and fail-closed operational evidence gate |
 | [Source registry](data/source_registry.json) | Canonical data-source and evidence states |
 | [LROC PSR Atlas metadata audit](docs/LROC_PSR_ATLAS_METADATA_AUDIT.md) | Shackleton Atlas fields, the unresolved Data Quality code, PSR product lineage and interpretation limits |
+
+## Human exploration, citizen science and quantum campaign design
+
+ANALOG-X now connects three supporting research prototypes to the evidence and field-planning core. They add experiment-planning tools, but do not replace orbital evidence, independent review or physical measurements.
+
+| Capability | Research workflow | Current evidence boundary |
+|---|---|---|
+| **CrewOps — EVA science rehearsal** | Configure a Moon or Mars tabletop scenario; choose tasks; check time and tool budgets; record task events and simulated interruptions; export a timestamped, source-linked science-handover draft. Candidate-site context remains a research lead, not an approved field location. | The main branch now contains four scenarios: lunar surface geology, Mars aeolian field science, Shackleton south-pole evidence rehearsal and Mars delayed-ground autonomy. The Mars exercise uses an illustrative 22-minute one-way / 44-minute round-trip signal delay, excluding ground response time; it is not a trajectory or communications-coverage model. The handover remains local and marked **not transmitted**. CrewOps is not NASA-approved astronaut training, flight software, EVA safety guidance or a crew-proficiency assessment. |
+| **Analog Scouts — citizen-science annotation pilot** | Use manifest-defined task IDs, labels and permitted geometries; complete a three-question observation quick-check before drawing; annotate authorized Earth, Moon or Mars imagery; preserve source identifiers and SHA-256; compare multiple contribution files using normalized image-coordinate proximity groups. | This remains a local prototype, not an official NASA citizen-science project or public volunteer campaign. The quick-check is contributor onboarding, not expert correctness. Uncoded point annotations remain in descriptive annotation totals but are excluded from point-proximity groups and multi-contributor overlap calculations. Coded proximity clusters are heuristic review candidates, not object matching, validated consensus, expert labels or analog validation. No external project's annotations or volunteer identities are imported. |
+| **Quantum Mission Design Lab — QUBO/QAOA** | Encode a small constrained site-portfolio problem as a QUBO; compare with exact classical enumeration; run local Qiskit statevector QAOA; test random-initialization and penalty sensitivity; optionally submit a small instance to IBM hardware. | Numeric inputs are illustrative scenario assumptions, not measured field logistics or analog scores. Local statevector runs are simulations, not hardware experiments. No quantum advantage is claimed and no IBM QPU job has been submitted. Remote submission is separately guarded by credentials and an explicit command-line opt-in. |
+
+### QAOA reproducibility result — 7 December 2026
+
+The seven-qubit local baseline used 1,200 shots and found 66 feasible shots (5.50%); its best feasible sample matched the exact optimum for this four-candidate synthetic QUBO. A four-seed sweep (7, 19, 42 and 101; 1,200 shots each) produced 241 feasible shots out of 4,800 (5.02% mean; 3.08%–8.58% range) and recovered the exact finite-input optimum in 3/4 runs. Seed 7 returned a feasible but suboptimal alternative with energy gap 0.575. A penalty sweep at weights 25, 100 and 1,000 returned 4.00%, 3.58% and 5.50% feasible shots. Baseline, penalty and seed reports were each regenerated twice in separate processes under different Python hash seeds and compared byte-for-byte; all three repeatability checks passed. These are ideal local simulations of a small illustrative problem, not measured mission optimisation, quantum hardware performance or quantum advantage. See the [robustness report](data/quantum/qaoa_robustness_sweep_2026-12-07.json), [CI benchmark summary](data/quantum/local_qaoa_ci_benchmark_2026-12-07.json) and [Qiskit workflow](.github/workflows/qiskit-runtime-smoke.yml).
+
+### What is required for a real IBM hardware run?
+
+Local Qiskit development and statevector simulation require no IBM account, API key or remote service. A remote QPU experiment is separate: the operator must configure the credentials and instance information required by the repository runner (IBM_QUANTUM_TOKEN and IBM_QUANTUM_INSTANCE) and explicitly pass --submit-hardware-job. The hardware runner refuses an accidental submission without those prerequisites. Do not commit or share credentials. The current branch contains no submitted IBM QPU job.
+
+### Separate NASA citizen-science activities
+
+These are optional learning and participation references, not integrations, partners or data sources for ANALOG-X:
+
+- [Lunar Melt](https://science.nasa.gov/citizen-science/lunar-melt/) / [World Mappers platform](https://mappers.psi.edu/) — participants map craters and boulders around lunar impact-melt flows.
+- [MoonDiff](https://trek.nasa.gov/moondiff/) — compare historic and modern lunar images, with attention to image registration, resolution and illumination.
+- [Cloudspotting on Mars: Shapes](https://science.nasa.gov/citizen-science/cloudspotting-on-mars-shapes/) / [Zooniverse activity](https://www.zooniverse.org/projects/matteocrismani/cloudspotting-on-mars-shapes) — a separate Martian-atmosphere cloud-mapping activity.
+
+ANALOG-X is not affiliated with or endorsed by these projects. It does not import their annotations, platform records or volunteer identities. Check each project's terms and image permissions before any reuse. The [companion register](data/citizen_science/nasa_companion_projects.json) records the boundaries.
+
+### ANALOG-X-owned paired-site field validation protocol
+
+The project now has a draft matched-site experiment, [AX-PAIRED-HAMUN-001](data/field_validation/paired_site_experiment_protocol.json), and a corresponding [protocol document](docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md). It compares an ANALOG-X-selected Hamun-i-Mashkel area with an independently expert-selected comparator, with blinded field-reference mapping and a primary outcome of median absolute field-to-orbital boundary-position error in metres. The draft specifies at least three matched transect pairs, planned station replication and separately captured GNSS boundary vertices. The protocol is **not registered, independently reviewed, permissioned or executed**; required access, security, safety, instrument and data-governance gates remain open. The committed project field-observation ledger is empty. The analyzer and synthetic unit tests validate the proposed data and distance-computation method only; they are not field measurements or evidence that either area is a good planetary analog.
+
+### How the supporting workflows connect
+
+The intended research loop is **orbital and terrain evidence → provisional community observations → evidence-aware crew rehearsal → constrained field-campaign design → independent review**. These modules are complementary tools, not an automatic validation pipeline: volunteer annotations are not promoted without adjudication, a CrewOps rehearsal does not certify a crew, the paired-site plan does not constitute completed fieldwork, and a QAOA sample does not establish a scientifically suitable or authorized site.
 
 ## The research network
 
@@ -297,6 +336,3 @@ Independent participant-built research prototype for NASA Space Apps Challenge 2
 
 </div>
 
-### ANALOG-X-owned field validation protocol
-
-The field ledger remains empty and no physical site-level observations have been imported. A new draft protocol, [AX-PAIRED-HAMUN-001](data/field_validation/paired_site_experiment_protocol.json), specifies a matched pilot comparing an ANALOG-X-selected Hamun-i-Mashkel area with a conventional expert-selected comparator. It predefines the primary boundary-position error metric, blinded reference mapping, minimum transect/station design, record contract and permission/safety gates. It is not formally registered, independently reviewed or executed; no field validation claim is made. See [the protocol document](docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md). It now captures station records and transect-level field-reference boundaries separately; each boundary requires at least ten unique surveyed GNSS vertices, a blind map code and a frozen-map SHA-256. A post-collection analyzer computes projected vertex-to-boundary distances and complete matched-pair A-minus-B differences, while keeping GNSS accuracy, pixel size and georegistration uncertainty separate. The analyzer is a method only; the field ledger remains empty and no numerical field result exists.

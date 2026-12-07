@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.1.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "status": "hash_seed_stable_local_statevector_sensitivity_report",
+  "source": {
+    "workflow_run_id": 47876141797,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/47876141797",
+    "workflow_head_sha": "feaf2c19b8cd8839bc45c9e62b6f9932b8b7a2a0",
+    "qiskit_job_id": 146828212358,
+    "artifact_ids": {
+      "baseline": 16085826207,
+      "penalty": 16085900535,
+      "seed_sensitivity": 16086315201
+    },
+    "artifact_digests": {
+      "baseline": "sha256:9c5ec77c1dbb5d6e979c24bfe14e7d19bc214f5acb37c226b72cbae9692236d4",
+      "penalty": "sha256:1b033777a2fc939a1a0d16348fb5267d851156a4ec97e54176d4845c9436cd23",
+      "seed_sensitivity": "sha256:b12a8d4c8b0303bc4e4554070cd216744993b406cfdf4d090b5082e7ba72bd85"
+    },
+    "qiskit": "2.6.2",
+    "qiskit_ibm_runtime": "0.52.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "python": "3.12.16",
+    "run_date_utc": "2026-12-07"
+  },
+  "reproducibility": {
+    "status": "passed",
+    "method": "Each baseline, penalty and four-seed QAOA experiment was executed twice in separate processes. The only environment difference was PYTHONHASHSEED=17 versus 991; the JSON reports were compared byte-for-byte with cmp.",
+    "python_hash_seeds_compared": [
+      17,
+      991
+    ],
+    "stable_qaoa_parameter_order": [
+      "β[0]",
+      "γ[0]"
+    ],
+    "numeric_dependencies_pinned": true,
+    "outputs_byte_for_byte_identical": true
+  },
+  "finite_input_baseline": {
+    "solver": "exact classical enumeration",
+    "candidate_count": 4,
+    "qubit_count": 7,
+    "combinations_checked": 6,
+    "feasible_combinations": 5,
+    "selected_portfolio": [
+      "hamun_i_mashkel",
+      "koh_i_sultan"
+    ],
+    "selected_count": 2,
+    "abstract_budget_units": 7,
+    "selected_cost_units": 7,
+    "exact_qubo_energy": -14.05000000000291,
+    "input": "quantum/examples/pakistan_field_campaign.json",
+    "limitation": "Exact only for this small illustrative candidate set and analyst-set QUBO coefficients; not a field campaign recommendation, scientific site suitability label or global optimum."
+  },
+  "baseline_run": {
+    "initialization": "fixed β=π/2, γ=π",
+    "seed": 7,
+    "shots": 1200,
+    "feasible_shots": 66,
+    "feasible_shot_fraction": 0.055,
+    "distinct_bitstrings": 126,
+    "optimizer_success": true,
+    "objective_evaluations": 22,
+    "best_feasible_portfolio": [
+      "hamun_i_mashkel",
+      "koh_i_sultan"
+    ],
+    "best_feasible_energy_gap_from_exact": 0,
+    "hardware_used": false,
+    "job_submitted": false
+  },
+  "seed_sensitivity": {
+    "method": "Same finite QUBO; seeded random initial QAOA angles drawn uniformly on [0, 2π) by NumPy default_rng(seed); one repetition; SciPy COBYLA up to 45 iterations; 1,200 statevector shots per seed.",
+    "primitive": "Qiskit StatevectorEstimator + StatevectorSampler",
+    "qaoa_reps": 1,
+    "shots_per_seed": 1200,
+    "maxiter": 45,
+    "seeds": [
+      7,
+      19,
+      42,
+      101
+    ],
+    "total_shots": 4800,
+    "feasible_shots_total": 241,
+    "mean_feasible_sampling_rate": 0.050208333333333334,
+    "median_feasible_sampling_rate": 0.042083333333333334,
+    "min_feasible_sampling_rate": 0.030833333333333334,
+    "max_feasible_sampling_rate": 0.08583333333333333,
+    "sample_standard_deviation_feasible_sampling_rate": 0.02435629624279247,
+    "exact_energy_recovered_runs": 3,
+    "optimizer_success_runs": 4,
+    "result_by_seed": [
+      {
+        "seed": 7,
+        "feasible_shots": 49,
+        "feasible_shot_fraction": 0.04083333333333333,
+        "objective_evaluations": 24,
+        "distinct_bitstrings": 112,
+        "best_feasible_portfolio": [
+          "chagai_small_playas",
+          "hispar_glacier"
+        ],
+        "best_feasible_energy": -13.474999999998545,
+        "energy_gap_from_exact": 0.5750000000043656
+      },
+      {
+        "seed": 19,
+        "feasible_shots": 52,
+        "feasible_shot_fraction": 0.043333333333333335,
+        "objective_evaluations": 25,
+        "distinct_bitstrings": 113,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "best_feasible_energy": -14.05000000000291,
+        "energy_gap_from_exact": 0
+      },
+      {
+        "seed": 42,
+        "feasible_shots": 103,
+        "feasible_shot_fraction": 0.08583333333333333,
+        "objective_evaluations": 18,
+        "distinct_bitstrings": 105,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "best_feasible_energy": -14.05000000000291,
+        "energy_gap_from_exact": 0
+      },
+      {
+        "seed": 101,
+        "feasible_shots": 37,
+        "feasible_shot_fraction": 0.030833333333333334,
+        "objective_evaluations": 20,
+        "distinct_bitstrings": 113,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "best_feasible_energy": -14.05000000000291,
+        "energy_gap_from_exact": 0
+      }
+    ],
+    "portfolio_frequency": {
+      "hamun_i_mashkel|koh_i_sultan": 3,
+      "chagai_small_playas|hispar_glacier": 1
+    },
+    "mean_infeasible_sampling_rate": 0.9497916666666667,
+    "hardware_used": false,
+    "device_noise_modelled": false,
+    "job_submitted": false
+  },
+  "penalty_sensitivity": {
+    "method": "Hold the problem, fixed initialization, seed, depth, shot count and optimizer limit constant while varying cardinality and budget penalties together.",
+    "seed": 7,
+    "penalties": [
+      25,
+      100,
+      1000
+    ],
+    "shots_per_setting": 1200,
+    "maxiter": 45,
+    "results": [
+      {
+        "penalty": 25,
+        "feasible_shots": 48,
+        "feasible_sampling_rate": 0.04,
+        "objective_evaluations": 18,
+        "energy_gap_from_exact": 0,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      },
+      {
+        "penalty": 100,
+        "feasible_shots": 43,
+        "feasible_sampling_rate": 0.035833333333333335,
+        "objective_evaluations": 23,
+        "energy_gap_from_exact": 0,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      },
+      {
+        "penalty": 1000,
+        "feasible_shots": 66,
+        "feasible_sampling_rate": 0.055,
+        "objective_evaluations": 22,
+        "energy_gap_from_exact": 0,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      }
+    ],
+    "hardware_used": false,
+    "job_submitted": false
+  },
+  "limitations": [
+    "All experiments use ideal local statevector simulation. No IBM QPU was accessed, no hardware job was submitted and no device noise was modelled.",
+    "The seed sweep recovered the exact finite-input energy in three of four runs; one run returned a feasible but suboptimal portfolio with energy gap 0.575.",
+    "Mean feasible-shot rate was 5.02%, so about 94.98% of shots were infeasible. The rate varied from 3.08% to 8.58% across four seeds.",
+    "The penalty sweep is one small instance, not evidence of a generally optimal penalty value.",
+    "The four-site candidate set uses analyst-set priorities and abstract cost units, not measured field logistics.",
+    "No field access, campaign logistics, safety, analog transferability, planetary suitability, general optimization performance or quantum advantage is validated."
+  ],
+  "quantum_advantage_claimed": false,
+  "hardware_job_submitted": false
+}

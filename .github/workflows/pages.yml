@@ -75,6 +75,9 @@ jobs:
       - name: Test CrewOps and Analog Scouts contracts
         run: python -m unittest discover -s tests -p 'test_research_modules_contract.py' -v
 
+      - name: Test README, seven-slide demo and quantum hardware safety disclosures
+        run: python -m unittest tests.test_research_extensions_contract -v
+
       - name: Install and smoke-test the FastAPI backend
         env:
           APP_ENV: test

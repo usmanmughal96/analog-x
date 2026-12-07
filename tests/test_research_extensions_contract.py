@@ -1,0 +1,124 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ResearchExtensionsPresentationTests(unittest.TestCase):
+    def test_readme_describes_three_research_workstreams_and_ibm_requirements(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for phrase in (
+            "CrewOps — EVA science rehearsal",
+            "Analog Scouts — citizen-science annotation",
+            "Quantum Mission Design Lab — QUBO/QAOA",
+            "IBM_QUANTUM_TOKEN",
+            "IBM_QUANTUM_INSTANCE",
+            "--submit-hardware-job",
+            "No IBM QPU job or quantum advantage is claimed.",
+        ):
+            self.assertIn(phrase, readme)
+
+    def test_demo_stays_seven_slides_and_explains_all_three_prototypes(self):
+        demo = (ROOT / "demo.html").read_text(encoding="utf-8")
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
+        self.assertEqual(len(slides), 7)
+        for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
+            self.assertIn(phrase, slides[5])
+        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed."):
+            self.assertIn(phrase, slides[5])
+        self.assertIn("PROTOTYPES", slides[6])
+        self.assertIn("quantum advantage", slides[6].lower())
+
+    def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
+        script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
+        protocol = (ROOT / "docs/ANALOG_SCOUTS_PROTOCOL.md").read_text(encoding="utf-8")
+        self.assertIn('fetch("./data/citizen_science/task_manifest.json"', script)
+        self.assertIn("currentTaskDefinitionForId", script)
+        self.assertIn("task.labels", script)
+        self.assertIn("allowedGeometries.includes(a.geometry)", script)
+        self.assertIn("value>=0&&value<=1", script)
+        self.assertIn("Task changed. Previous annotations were cleared", script)
+        self.assertIn("SHA-256 could not be calculated. No contribution export was created.", script)
+        self.assertIn("single source of truth", protocol)
+        self.assertIn("normalized image coordinates from 0 to 1", protocol)
+
+    def test_scouts_requires_quick_calibration_before_annotation_and_export(self):
+        html = (ROOT / "analog-scouts.html").read_text(encoding="utf-8")
+        script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
+        self.assertIn('id="trainingPanel"', html)
+        for question in ("calibrationQ1", "calibrationQ2", "calibrationQ3"):
+            self.assertIn(f'id="{question}"', html)
+        self.assertIn("function completeQuickCalibration", script)
+        self.assertIn("state.trainingPassed", script)
+        self.assertIn("quick-check before annotating", script)
+        self.assertIn('training_protocol_id:"analog-scouts-observation-basics-v1"', script)
+        self.assertIn("state.trainingCompletedAtUtc", script)
+        self.assertIn("Task changed. Repeat the quick-check", script)
+
+    def test_scouts_discloses_current_nasa_planetary_citizen_science_companions(self):
+        import json
+
+        html = (ROOT / "analog-scouts.html").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "data/citizen_science/nasa_companion_projects.json").read_text(encoding="utf-8"))
+        self.assertIn('id="nasaCompanionProjects"', html)
+        self.assertEqual(manifest["status"], "external_nasa_citizen_science_companion_reference_only")
+        ids = {item["id"] for item in manifest["projects"]}
+        self.assertEqual(ids, {"nasa_lunar_melt", "nasa_moondiff", "nasa_cloudspotting_mars_shapes"})
+        for item in manifest["projects"]:
+            self.assertTrue(item["official_nasa_page"].startswith("https://"))
+            self.assertTrue(item["project_platform"].startswith("https://"))
+            self.assertIn("not imported", item["not_interchangeable"].lower() if "not imported" in item["not_interchangeable"].lower() else item["not_interchangeable"].lower())
+        self.assertIn("not affiliated", html.lower())
+        self.assertIn("Cloudspotting on Mars: Shapes", html)
+        self.assertIn("Lunar Melt", html)
+        self.assertIn("MoonDiff", html)
+
+    def test_scouts_excludes_uncoded_points_from_multi_contributor_overlap(self):
+        script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
+        self.assertIn("if(!response.record.contributor_code){uncodedPointAnnotations++;return;}", script)
+        self.assertIn("coded_contributor_count>=2", script)
+        self.assertIn("uncoded_point_annotations_excluded_from_proximity_groups", script)
+        self.assertIn("multi_code_proximity_candidate_for_expert_review", script)
+        self.assertIn("uncoded point(s) excluded from contributor overlap", script)
+        self.assertLess(script.index("if(!response.record.contributor_code){uncodedPointAnnotations++;return;}"), script.index("points.forEach(function(cluster)"))
+
+    def test_demo_is_in_the_refreshed_offline_cache(self):
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('CACHE_VERSION="analogx-offline-v35"', service_worker)
+        app_files = service_worker.split("const DATA_FILES", 1)[0]
+        self.assertIn('"./demo.html"', app_files)
+        data_files = service_worker.split("const DATA_FILES", 1)[1]
+        self.assertIn('"./data/citizen_science/nasa_companion_projects.json"', data_files)
+        self.assertIn('"./data/field_validation/paired_site_experiment_protocol.json"', data_files)
+
+    def test_reproduced_qaoa_ci_summary_is_explicitly_local_and_constraint_checked(self):
+        import json
+
+        report = json.loads((ROOT / "data/quantum/local_qaoa_ci_benchmark_2026-12-07.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["source"]["workflow_run_id"], 47865874122)
+        self.assertFalse(report["primary_local_statevector_run"]["qiskit_hardware_used"])
+        self.assertFalse(report["primary_local_statevector_run"]["hardware_job_submitted"])
+        self.assertEqual(report["primary_local_statevector_run"]["qubit_count"], 7)
+        self.assertEqual(report["primary_local_statevector_run"]["feasible_shots"], 66)
+        self.assertEqual(report["primary_local_statevector_run"]["shots"], 1200)
+        self.assertEqual(report["primary_local_statevector_run"]["energy_gap_from_exact"], 0.0)
+        self.assertFalse(report["interpretation"]["quantum_advantage_claimed"])
+        self.assertEqual(
+            [item["penalty_weight"] for item in report["penalty_sensitivity"]["results"]],
+            [25, 100, 1000],
+        )
+
+    def test_hardware_runner_and_quantum_runbook_require_credentials_and_opt_in(self):
+        runner = (ROOT / "quantum/qaoa_runner.py").read_text(encoding="utf-8")
+        runbook = (ROOT / "docs/QUANTUM_MISSION_DESIGN_LAB.md").read_text(encoding="utf-8")
+        self.assertIn("IBM_QUANTUM_TOKEN", runner)
+        self.assertIn("IBM_QUANTUM_INSTANCE", runner)
+        self.assertIn("--submit-hardware-job", runner)
+        self.assertIn("require_hardware_confirmation", runner)
+        self.assertIn("IBM Cloud account", runbook)
+        self.assertIn("instance CRN", runbook)
+        self.assertIn("no IBM QPU job has been submitted", runbook)
+
+
+if __name__ == "__main__":
+    unittest.main()

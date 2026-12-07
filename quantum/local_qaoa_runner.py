@@ -26,9 +26,12 @@ def run_local_qaoa(
     shots: int = 2000,
     maxiter: int = 80,
     seed: int = 7,
+    initialization: str = "fixed",
 ) -> dict[str, Any]:
     if reps < 1 or shots < 1 or maxiter < 1:
         raise ValueError("reps, shots and maxiter must be positive")
+    if initialization not in {"fixed", "seeded_random"}:
+        raise ValueError("initialization must be fixed or seeded_random")
 
     try:
         import numpy as np
@@ -42,7 +45,8 @@ def run_local_qaoa(
 
     observable = to_sparse_pauli_op(model)
     ansatz = QAOAAnsatz(cost_operator=observable, reps=reps)
-    parameters = list(ansatz.parameters)
+    # Sort by stable parameter name so bindings do not depend on process hash order.
+    parameters = sorted(ansatz.parameters, key=lambda parameter: parameter.name)
     if len(parameters) != 2 * reps:
         raise RuntimeError(
             f"Expected {2 * reps} QAOA parameters for reps={reps}; received {len(parameters)}"
@@ -65,8 +69,12 @@ def run_local_qaoa(
         objective_trace.append(energy)
         return energy
 
-    # Match the initial-parameter convention used by the hardware runner.
-    initial = np.asarray([np.pi / 2] * reps + [np.pi] * reps, dtype=float)
+    # The default matches the hardware runner convention; seeded_random enables a
+    # reproducible multi-start sensitivity experiment without changing the QUBO.
+    if initialization == "fixed":
+        initial = np.asarray([np.pi / 2] * reps + [np.pi] * reps, dtype=float)
+    else:
+        initial = np.random.default_rng(seed).uniform(0.0, 2.0 * np.pi, size=2 * reps)
     optimization = minimize(
         objective,
         initial,
@@ -123,6 +131,9 @@ def run_local_qaoa(
             "optimizer": "SciPy COBYLA",
             "maxiter": maxiter,
             "random_seed": seed,
+            "initialization_strategy": initialization,
+            "parameter_order": [parameter.name for parameter in parameters],
+            "initial_parameters": [float(value) for value in initial],
         },
         "optimization": {
             "success": bool(optimization.success),
@@ -162,6 +173,7 @@ def main() -> None:
     parser.add_argument("--shots", type=int, default=2000)
     parser.add_argument("--maxiter", type=int, default=80)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--initialization", choices=("fixed", "seeded_random"), default="fixed")
     args = parser.parse_args()
 
     if args.reps < 1 or args.shots < 1 or args.maxiter < 1:
@@ -175,6 +187,7 @@ def main() -> None:
         shots=args.shots,
         maxiter=args.maxiter,
         seed=args.seed,
+        initialization=args.initialization,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

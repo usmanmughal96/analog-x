@@ -28,7 +28,7 @@ The model rewards objective coverage and complementary environments, penalises d
 - quantum/field_campaign_qubo.py builds the QUBO using only the Python standard library.
 - The model includes an exact feasible-subset enumeration baseline for the finite input.
 - The same QUBO is converted to Pauli Z and ZZ terms using x_i = (1 - Z_i) / 2.
-- quantum/qaoa_runner.py is an optional Qiskit SDK 2.6+ / IBM Quantum Runtime 0.52+ runner using the current client-side Estimator and Sampler primitives in job mode.
+- quantum/qaoa_runner.py is an optional Qiskit SDK 2.6+ / IBM Quantum Compute Service runner via the `qiskit-ibm-runtime` client (pinned to 0.52.x) using the current client-side Estimator and Sampler primitives in job mode.
 - The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible. The optional dependency floor is pinned to Qiskit 2.6.2+ and Runtime 0.52.0+, where the top-level `Estimator` and `Sampler` imports resolve to the current client-side implementations.
 - tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
 
@@ -75,17 +75,87 @@ Only the cardinality and budget penalty coefficients change; the site set, objec
 
 This is a small-instance encoding diagnostic. It can reveal a trade-off between constraint penalty strength and the probability of sampling feasible bitstrings; it cannot establish universal parameter settings or quantum advantage. The initial four-site input remains illustrative, not a validated or authorized field campaign.
 
-## Optional IBM Quantum execution
+## Optional IBM Quantum hardware execution
 
-Install optional dependencies in an isolated environment:
+Local Qiskit development and statevector experiments do not require an IBM account, API key or cloud service. Install the optional dependencies in an isolated environment:
 
     pip install -r quantum/requirements.txt
 
-Configure IBM Quantum credentials outside the repository. The runner accepts an IBM Quantum token through the IBM_QUANTUM_TOKEN environment variable, or uses a previously configured local Qiskit account. Never commit tokens, saved account files or private credentials.
+For a real QPU experiment, IBM's current service name is **IBM Quantum Compute Service** (the former Qiskit Runtime service; the Python integration package and `QiskitRuntimeService` client retain their existing names). IBM's current setup path requires an IBM Cloud account, an active IBM Quantum Compute instance, and an API key. The instance is identified by a CRN. See IBM's [account setup](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/cloud-setup), [credential initialization](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/initialize-account), and [first hardware circuit guide](https://qiskit.qotlabs.org/docs/guides/hello-world).
 
-    python quantum/qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --reps 1 --shots 1000 --maxiter 60
+Configure credentials outside the repository. The runner accepts:
 
-The runner submits Runtime jobs only when explicitly executed. No hardware job has been submitted by this repository change.
+- `IBM_QUANTUM_TOKEN`: API key created in IBM Quantum Platform.
+- `IBM_QUANTUM_INSTANCE`: instance CRN. Recommended for explicit account/instance selection; omit only when a default instance is configured in the saved account.
+
+Never commit API keys, saved account files, or private credentials. For hosted workflows, store them as repository or environment secrets and expose them only to a manually approved job. Do not paste them into issues, pull requests, source files or chat.
+
+A real hardware job requires an explicit opt-in flag so the ordinary script invocation cannot unexpectedly submit a remote job:
+
+    export IBM_QUANTUM_TOKEN="<store outside the repository>"
+    export IBM_QUANTUM_INSTANCE="<IBM Cloud instance CRN>"
+    python quantum/qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --reps 1 --shots 1000 --maxiter 60 --submit-hardware-job
+
+Use a specific `--backend` only after checking the account's available, operational QPUs, qubit count, usage limits and expected queue. The report records the backend, calibration date when exposed by the provider, transpiled circuit depth and two-qubit gate count, remote job identifiers, shots, feasibility rate, sampled energy gap and wall times. Optimizer wall time includes remote estimator wait; it is not pure device execution time.
+
+**Hardware status:** no IBM QPU job has been submitted by this project so far. The hardware path is implemented but remains unverified against a live IBM account until credentials and an eligible instance/backend are configured. Local statevector results must never be presented as QPU measurements or quantum advantage.
+
+
+## Reproduced local CI benchmark snapshot — 7 December 2026
+
+The optional Qiskit CI workflow completed a local ideal-statevector run on the illustrative four-site input. The full machine-readable summary, including the source workflow run and experiment settings, is committed at [`data/quantum/local_qaoa_ci_benchmark_2026-12-07.json`](../data/quantum/local_qaoa_ci_benchmark_2026-12-07.json).
+
+| Diagnostic | Reproduced result |
+|---|---:|
+| QUBO variables / simulated qubits | 7 |
+| QAOA reps / shots | 1 / 1,200 |
+| Feasible sampled shots | 66 / 1,200 (5.5%) |
+| Best feasible sample energy gap from exact baseline | 0.0 |
+| Exact feasible combinations checked | 5 of 6 |
+| Penalty 25 feasible-shot fraction | 4.00% |
+| Penalty 100 feasible-shot fraction | 3.58% |
+| Penalty 1,000 feasible-shot fraction | 5.50% |
+
+The best feasible sample matched the exact finite-input baseline: Hamun-i-Mashkel plus Koh-i-Sultan, with two selected sites and seven abstract cost units. This pair is a consequence of the current analyst-set tags, weights and abstract cost units; it is **not** an analog suitability ranking, field expedition recommendation or access approval. The sampled feasible fraction also matters: 94.5% of the primary run's shots were infeasible and must be rejected by the explicit constraint checks.
+
+The penalty sweep changed only the cardinality and budget penalty coefficients. In this single seed and small ideal-statevector experiment, 1,000 yielded the highest feasible-shot fraction among the three tested values. It does not establish a universal optimum penalty or algorithmic advantage. Qiskit ran locally; no IBM QPU was used, no device noise was modelled, and no quantum speedup is claimed.
+
+Source run: [GitHub Actions Qiskit smoke and local benchmark](https://github.com/usmanmughal96/analog-x/actions/runs/47865874122).
+
+## Hash-seed-stable robustness experiment (7 December 2026)
+
+To address QAOA parameter-order variability across Python processes, the runner sorts Qiskit parameters by stable name, pins Qiskit/NumPy/SciPy versions, and executes each experiment twice under different Python hash seeds. Baseline, penalty and four-seed reports were compared byte-for-byte; all three checks passed. The observed parameter order is β[0], γ[0].
+
+### Baseline
+
+The fixed-initialisation seven-qubit, one-repetition run used 1,200 shots. It produced 66 feasible shots (5.50%) and a best feasible sample matching the exact classical finite-input optimum, Hamun-i-Mashkel plus Koh-i-Sultan. This optimum covers only the supplied four-site synthetic QUBO and its analyst-set objectives.
+
+### Four-seed sensitivity
+
+| Seed | Feasible shots / 1,200 | Feasible rate | Objective evaluations | Best feasible energy gap |
+|---:|---:|---:|---:|---:|
+| 7 | 49 | 4.08% | 24 | 0.575 |
+| 19 | 52 | 4.33% | 25 | 0.000 |
+| 42 | 103 | 8.58% | 18 | 0.000 |
+| 101 | 37 | 3.08% | 20 | 0.000 |
+| **Total / mean** | **241 / 4,800** | **5.02%** | — | **Exact in 3/4 runs** |
+
+Seed 7 returned the feasible but suboptimal Chagai small playas plus Hispar Glacier portfolio; the other three seeds recovered the exact Hamun-i-Mashkel plus Koh-i-Sultan finite-input optimum. About 94.98% of all sampled shots were infeasible. This is an important limitation, not a hidden result.
+
+### Penalty sensitivity
+
+| Penalty weight | Feasible shots / 1,200 | Feasible rate | Best feasible energy gap |
+|---:|---:|---:|---:|
+| 25 | 48 | 4.00% | 0.000 |
+| 100 | 43 | 3.58% | 0.000 |
+| 1,000 | 66 | 5.50% | 0.000 |
+
+The fixed-initialisation penalty sweep changes only the cardinality/budget penalty coefficient on the same finite input. Its highest feasible sampling rate at penalty 1,000 is an outcome of this one toy instance, not a universal parameter recommendation.
+
+Full machine-readable output: [qaoa_robustness_sweep_2026-12-07.json](../data/quantum/qaoa_robustness_sweep_2026-12-07.json). Source run: [GitHub Actions 47876141797](https://github.com/usmanmughal96/analog-x/actions/runs/47876141797).
+
+All runs use ideal local StatevectorEstimator/StatevectorSampler simulation. No IBM QPU, device noise or remote job is involved. No quantum advantage, field logistics, campaign suitability or planetary mission claim is supported.
+
 
 ## Limits and next work
 
