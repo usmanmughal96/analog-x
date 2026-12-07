@@ -5,8 +5,8 @@ var state={manifest:null,catalog:null,scenario:null,selected:new Set(),completed
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
 function safeEvidenceHref(value){
 var raw=String(value||'').trim();
-if(/^\\.\\/[A-Za-z0-9_./-]+$/.test(raw))return raw;
-if(/^https:\\/\\/[A-Za-z0-9.-]+(?:\\/[A-Za-z0-9_./?&=%#:+-]*)?$/.test(raw))return raw;
+if(raw.startsWith('./')&&/^[A-Za-z0-9_./-]+$/.test(raw)&&!raw.split('/').includes('..'))return raw;
+if(raw.startsWith('https://')&&/^[A-Za-z0-9.-]+(?:\/[A-Za-z0-9_./?&=%#:+-]*)?$/.test(raw.slice(8)))return raw;
 return '';
 }
 function renderScenarioEvidence(){
