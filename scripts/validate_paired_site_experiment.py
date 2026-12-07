@@ -158,8 +158,8 @@ def validate_observation_record(record: dict[str, Any], protocol: dict[str, Any]
     for key in ("date_utc", "measurement_time_utc"):
         if not valid_utc_timestamp(record.get(key)):
             errors.append(f"{key} must be explicit ISO 8601 UTC ending in Z")
-    if record.get("permission_status") not in {"documented_for_activity", "not_required_documented"}:
-        errors.append("permission_status must document the applicable permission decision")
+    if record.get("permission_decision") not in {"documented_for_activity", "not_required_documented"}:
+        errors.append("permission_decision must document the applicable permission state")
     for key in ("photo_ids", "instrument_ids"):
         if not isinstance(record.get(key), list):
             errors.append(f"{key} must be a list")
