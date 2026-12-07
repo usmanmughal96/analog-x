@@ -5,6 +5,9 @@ on:
     paths:
       - "data/field_validation/paired_site_experiment_protocol.json"
       - "scripts/validate_paired_site_experiment.py"
+      - "scripts/analyze_paired_site_boundaries.py"
+      - "tests/test_paired_site_boundaries.py"
+      - "science/field_analysis_requirements.txt"
       - "tests/test_paired_site_experiment_protocol.py"
       - "data/field_validation/observations.json"
       - "field-validation.html"
@@ -37,9 +40,13 @@ jobs:
           Path("/tmp/field-validation-inline.js").write_text(script, encoding="utf-8")
           PY
           node --check /tmp/field-validation-inline.js
+      - name: Install projected boundary-analysis dependencies
+        run: python -m pip install -r science/field_analysis_requirements.txt
       - name: Compile validator
         run: python -m py_compile scripts/validate_paired_site_experiment.py
       - name: Validate pilot protocol and unchanged field ledger
         run: python scripts/validate_paired_site_experiment.py
       - name: Test protocol, blinding and future record schema
         run: python -m unittest tests.test_paired_site_experiment_protocol -v
+      - name: Test paired-site projected boundary analysis with synthetic geometries
+        run: python -m unittest tests.test_paired_site_boundaries -v
