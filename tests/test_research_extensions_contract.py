@@ -44,7 +44,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("require_hardware_confirmation", runner)
         self.assertIn("IBM Cloud account", runbook)
         self.assertIn("instance CRN", runbook)
-        self.assertIn("No IBM QPU job has been submitted", runbook)
+        self.assertIn("no IBM QPU job has been submitted", runbook)
 
 
 if __name__ == "__main__":
