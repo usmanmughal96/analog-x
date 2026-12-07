@@ -156,7 +156,7 @@ function normalizeContribution(record,index){
 }
 function pointDistance(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
 function summarizeGroup(group,tolerance){
- var points=[],lines=0,labelCounts={},geometryCounts={point:0,line:0};
+ var points=[],lines=0,uncodedPointAnnotations=0,labelCounts={},geometryCounts={point:0,line:0};
  group.responses.forEach(function(response){
   response.record.annotations.forEach(function(annotation){
    labelCounts[annotation.label]=(labelCounts[annotation.label]||0)+1;
@@ -177,16 +177,16 @@ function summarizeGroup(group,tolerance){
  var pointGroups=points.map(function(cluster){
   var votes={},codes=[];
   cluster.members.forEach(function(m){votes[m.label]=(votes[m.label]||0)+1;if(m.contributor_code&&codes.indexOf(m.contributor_code)<0)codes.push(m.contributor_code);});
-  return {centroid_normalized:cluster.centroid,observation_count:cluster.members.length,coded_contributor_count:codes.length,label_votes:votes,labels_disagree:Object.keys(votes).length>1,observations:cluster.members.map(function(m){return{contributor_code:m.contributor_code,label:m.label,confidence:m.confidence,coordinates:m.coordinates};}),review_state:cluster.members.length>=2?"candidate_overlap_for_expert_review":"single_observation"};
+  return {centroid_normalized:cluster.centroid,observation_count:cluster.members.length,coded_contributor_count:codes.length,label_votes:votes,labels_disagree:Object.keys(votes).length>1,observations:cluster.members.map(function(m){return{contributor_code:m.contributor_code,label:m.label,confidence:m.confidence,coordinates:m.coordinates};}),review_state:codes.length>=2?"multi_code_proximity_candidate_for_expert_review":"single_coded_observation"};
  });
- return {campaign_id:group.campaign_id,target_body_or_environment:group.target,task_id:group.task,source_image_sha256:group.sha,source_dataset_or_accession_ids:group.source_ids,contribution_file_count:group.responses.length,coded_contributor_count:group.coded_contributors.length,uncoded_contribution_count:group.uncoded_count,duplicate_contributor_codes:group.duplicate_codes,annotation_count:group.responses.reduce(function(n,r){return n+r.record.annotations.length;},0),geometry_counts:geometryCounts,label_counts:labelCounts,point_proximity_tolerance_normalized_coordinate_distance:tolerance,candidate_point_proximity_groups:pointGroups,line_annotations_retained_unclustered:lines,interpretation_limit:"Point groups are heuristic normalized-image-coordinate proximity clusters with at most one observation per contributor code in each group. They are not object matching, validated agreement, expert adjudication or analog labels. Lines remain unclustered."};
+ return {campaign_id:group.campaign_id,target_body_or_environment:group.target,task_id:group.task,source_image_sha256:group.sha,source_dataset_or_accession_ids:group.source_ids,contribution_file_count:group.responses.length,coded_contributor_count:group.coded_contributors.length,uncoded_contribution_count:group.uncoded_count,duplicate_contributor_codes:group.duplicate_codes,annotation_count:group.responses.reduce(function(n,r){return n+r.record.annotations.length;},0),geometry_counts:geometryCounts,label_counts:labelCounts,point_proximity_tolerance_normalized_coordinate_distance:tolerance,candidate_point_proximity_groups:pointGroups,multi_code_point_proximity_group_count:pointGroups.filter(function(g){return g.coded_contributor_count>=2;}).length,uncoded_point_annotations_excluded_from_proximity_groups:uncodedPointAnnotations,line_annotations_retained_unclustered:lines,interpretation_limit:"Point groups are heuristic normalized-image-coordinate proximity clusters with at most one observation per contributor code in each group. They are not object matching, validated agreement, expert adjudication or analog labels. Lines remain unclustered."};
 }
 function renderReview(){
  $("clearReview").disabled=state.imported.length===0;$("exportReview").disabled=!state.reviewReport;
  if(!state.reviewReport){$("contributionReport").innerHTML='<p class="muted">No validated contribution batch loaded.</p>';return;}
  $("contributionReport").innerHTML=state.reviewReport.groups.map(function(g,i){
   var labels=Object.keys(g.label_counts).sort().map(function(k){return "<span>"+esc(k)+": "+g.label_counts[k]+"</span>";}).join("");
-  var overlap=g.candidate_point_proximity_groups.filter(function(c){return c.observation_count>=2;}).length;
+  var overlap=g.candidate_point_proximity_groups.filter(function(c){return c.coded_contributor_count>=2;}).length;
   return '<article class="review-card"><b>Image batch '+(i+1)+' · '+esc(g.task_id)+' · '+esc(g.target_body_or_environment)+'</b><small>'+g.contribution_file_count+' contribution(s) · '+g.coded_contributor_count+' coded contributor(s) · '+g.uncoded_contribution_count+' uncoded response(s) · SHA-256 '+esc(g.source_image_sha256.slice(0,16))+'…</small><div class="review-pills">'+labels+'</div><p>'+g.annotation_count+' annotation(s) · '+overlap+' point group(s) with multiple observations · '+g.line_annotations_retained_unclustered+' line(s) retained unclustered.</p>'+(g.duplicate_contributor_codes.length?'<p class="review-warning">Duplicate codes: '+esc(g.duplicate_contributor_codes.join(", "))+'</p>':'')+(g.candidate_point_proximity_groups.some(function(x){return x.labels_disagree;})?'<p class="review-warning">Potential label disagreement detected. Preserve for adjudication.</p>':'')+'</article>';
  }).join("");
 }
