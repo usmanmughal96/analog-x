@@ -292,3 +292,7 @@ Independent participant-built research prototype for NASA Space Apps Challenge 2
 [Live platform](https://usmanmughal96.github.io/analog-x/) · [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Official Space Apps brand guidance](https://www.spaceappschallenge.org/brand/)
 
 </div>
+
+### ANLOG-X-owned field validation protocol
+
+The field ledger remains empty and no physical site-level observations have been imported. A new draft protocol, [AX-PAIRED-HAMUN-001](data/field_validation/paired_site_experiment_protocol.json), specifies a matched pilot comparing an ANALOG-X-selected Hamun-i-Mashkel area with a conventional expert-selected comparator. It predefines the primary boundary-position error metric, blinded reference mapping, minimum transect/station design, record contract and permission/safety gates. It is not formally registered, independently reviewed or executed; no field validation claim is made. See [the protocol document](docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md).
