@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
-var state={manifest:null,scenario:null,selected:new Set(),completed:new Set(),started:false,incidentLog:[],currentIncident:null,sequence:[]};
+var state={manifest:null,scenario:null,selected:new Set(),completed:new Set(),started:false,startedAt:null,taskEvents:[],incidentLog:[],currentIncident:null,sequence:[]};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
 function scenario(){return state.manifest.scenarios.find(function(s){return s.id===$("scenario").value;})||state.manifest.scenarios[0];}
 function selectedTasks(){var ids=state.selected;return state.sequence.filter(function(t){return ids.has(t.id);});}
@@ -13,7 +13,7 @@ changeScenario();
 }).catch(function(e){$("scenarioScope").textContent="Unable to load the versioned rehearsal scenarios: "+e.message;});
 }
 function changeScenario(){
-state.scenario=scenario();state.sequence=state.scenario.tasks.slice();state.selected=new Set(state.sequence.map(function(t){return t.id;}));state.completed.clear();state.started=false;state.incidentLog=[];state.currentIncident=null;
+state.scenario=scenario();state.sequence=state.scenario.tasks.slice();state.selected=new Set(state.sequence.map(function(t){return t.id;}));state.completed.clear();state.started=false;state.startedAt=null;state.taskEvents=[];state.incidentLog=[];state.currentIncident=null;
 $("objective").value=state.scenario.default_objective;$("siteContext").value=state.scenario.default_training_context;
 $("scenarioScope").textContent=state.scenario.scope_note; $("runState").textContent="NOT STARTED";$("incidentBox").hidden=true;$("export").disabled=true;renderAll();
 }
@@ -42,7 +42,7 @@ $("timeline").innerHTML=tasks.map(function(t){
 var start=elapsed,end=elapsed+Number(t.minutes);elapsed=end;var done=state.completed.has(t.id);
 return '<div class="timeline-row '+(done?"done":"")+'"><span class="time">'+start+'–'+end+' min</span><div><b>'+esc(t.title)+'</b><small>'+esc(t.purpose)+'</small></div><button data-complete="'+esc(t.id)+'">'+(done?"Completed":"Mark complete")+'</button></div>';
 }).join("");
-Array.prototype.forEach.call(document.querySelectorAll("[data-complete]"),function(b){b.addEventListener("click",function(){var id=b.dataset.complete;if(state.completed.has(id))state.completed.delete(id);else state.completed.add(id);renderTimeline();renderDebrief();});});
+Array.prototype.forEach.call(document.querySelectorAll("[data-complete]"),function(b){b.addEventListener("click",function(){var id=b.dataset.complete,wasDone=state.completed.has(id),now=new Date().toISOString();if(wasDone)state.completed.delete(id);else state.completed.add(id);state.taskEvents.push({task_id:id,action:wasDone?"marked_incomplete":"marked_complete",recorded_at_utc:now,elapsed_seconds:state.startedAt?Math.max(0,Math.round((Date.parse(now)-Date.parse(state.startedAt))/1000)):null});renderTimeline();renderDebrief();});});
 $("runState").textContent=state.completed.size+"/"+tasks.length+" TASKS COMPLETE";
 }
 function renderDebrief(){
@@ -52,7 +52,7 @@ $("completionDetail").textContent=state.started?(Math.round(done/Math.max(tasks,
 $("export").disabled=!state.started;
 }
 function renderAll(){renderTasks();renderBudget();renderTimeline();renderDebrief();}
-function start(){state.started=true;state.completed.clear();state.incidentLog=[];renderAll();}
+function start(){state.started=true;state.startedAt=new Date().toISOString();state.completed.clear();state.taskEvents=[];state.incidentLog=[];renderAll();}
 function reorder(){
 if(state.started)return;
 state.sequence.sort(function(a,b){return Number(b.priority)-Number(a.priority)||a.id.localeCompare(b.id);});
@@ -72,7 +72,7 @@ renderDebrief();
 });});
 }
 function exportDebrief(){
-var payload={schema_version:"1.0.0",project:"ANALOG-X CrewOps",record_type:"tabletop_rehearsal_debrief",simulation_only:true,not_flight_software:true,created_at_utc:new Date().toISOString(),scenario_id:state.scenario.id,scenario_title:state.scenario.title,target_body:state.scenario.target_body,training_context:$("siteContext").value,crew_configuration:$("crewConfig").value,science_objective:$("objective").value,time_budget_minutes:Number($("timeBudget").value),selected_tasks:selectedTasks().map(function(t){return{id:t.id,title:t.title,planned_minutes:t.minutes,completed:state.completed.has(t.id),tools:t.tools};}),completed_task_count:state.completed.size,planned_task_count:selectedTasks().length,interruption_log:state.incidentLog,lessons_learned:$("lessons").value,interpretation_limit:"A tabletop rehearsal does not establish astronaut proficiency, EVA safety, mission readiness, scientific validity or operational approval."};
+var payload={schema_version:"1.0.0",project:"ANALOG-X CrewOps",record_type:"tabletop_rehearsal_debrief",simulation_only:true,not_flight_software:true,created_at_utc:new Date().toISOString(),rehearsal_started_at_utc:state.startedAt,task_events:state.taskEvents.slice(),scenario_id:state.scenario.id,scenario_title:state.scenario.title,target_body:state.scenario.target_body,training_context:$("siteContext").value,crew_configuration:$("crewConfig").value,science_objective:$("objective").value,time_budget_minutes:Number($("timeBudget").value),selected_tasks:selectedTasks().map(function(t){return{id:t.id,title:t.title,planned_minutes:t.minutes,completed:state.completed.has(t.id),tools:t.tools};}),completed_task_count:state.completed.size,planned_task_count:selectedTasks().length,interruption_log:state.incidentLog,lessons_learned:$("lessons").value,interpretation_limit:"A tabletop rehearsal does not establish astronaut proficiency, EVA safety, mission readiness, scientific validity or operational approval."};
 var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="analogx-crewops-debrief.json";a.click();URL.revokeObjectURL(url);
 }
 load();
