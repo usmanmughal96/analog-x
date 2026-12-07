@@ -188,7 +188,6 @@ jobs:
             --output /tmp/sciencebase_terrestrial_analog_discovery.json
           python - <<'PY'
           import json
-          import math
           from pathlib import Path
 
           report = json.loads(Path("/tmp/sciencebase_terrestrial_analog_discovery.json").read_text(encoding="utf-8"))
