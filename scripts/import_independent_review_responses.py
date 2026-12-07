@@ -138,6 +138,7 @@ def convert_response_packet(
     packet_sha = hashlib.sha256(
         json.dumps(packet_basis, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     ).hexdigest()
+    packet_reviewer_identity: str | None = None
     added = {
         "positive": 0,
         "negative": 0,
@@ -217,6 +218,10 @@ def convert_response_packet(
             raise ValueError(f"{case_id}: insufficient_evidence requires a reason in limitations")
 
         identity = _reviewer_key(reviewer_name, reviewer_affiliation)
+        if packet_reviewer_identity is None:
+            packet_reviewer_identity = identity
+        elif identity != packet_reviewer_identity:
+            raise ValueError("A response packet must contain decisions from one reviewer identity only")
         pair = (case_id, packet_sha, identity)
         if pair in existing_pairs:
             raise ValueError(f"{case_id}: this reviewer already has a response for this packet version; do not overwrite an archived decision")
