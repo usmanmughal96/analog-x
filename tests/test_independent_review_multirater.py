@@ -103,6 +103,23 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             "None declared; no prior ANALOG-X involvement.",
         )
 
+    def test_single_response_packet_cannot_mix_reviewer_identities(self):
+        packet = make_packet(make_review())
+        packet["cases"].append({
+            "review_case_id": "AX-M-CASE-02",
+            "target": "mars",
+            "independent_review": make_review("Reviewer Two", "Another University", "negative"),
+        })
+        key = make_key()
+        key["cases"]["AX-M-CASE-02"] = {
+            "target": "mars",
+            "candidate_id": "private-candidate-002",
+            "spatial_group": "private-geology-block-02",
+            "core_terrain_index": 60.0,
+        }
+        with self.assertRaisesRegex(ValueError, "one reviewer identity only"):
+            intake.convert_response_packet(packet, key, intake.empty_archive())
+
     def test_new_packet_revision_is_not_compared_as_same_case_version(self):
         packet = make_packet(make_review())
         archive, _ = intake.convert_response_packet(packet, make_key(), intake.empty_archive())
