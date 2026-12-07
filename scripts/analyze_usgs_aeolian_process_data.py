@@ -254,6 +254,62 @@ def _finite_number(value: Any) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _average_ranks(values: list[float]) -> list[float]:
+    """Return one-based average ranks, preserving ties."""
+    ordered = sorted(enumerate(values), key=lambda item: (item[1], item[0]))
+    ranks = [0.0] * len(values)
+    start = 0
+    while start < len(ordered):
+        end = start + 1
+        while end < len(ordered) and ordered[end][1] == ordered[start][1]:
+            end += 1
+        average_rank = ((start + 1) + end) / 2.0
+        for position in range(start, end):
+            ranks[ordered[position][0]] = average_rank
+        start = end
+    return ranks
+
+
+def _spearman_rank_correlation(first: list[float], second: list[float]) -> float | None:
+    """Descriptive Spearman rho; no inferential p-value is computed."""
+    if len(first) != len(second) or len(first) < 3:
+        return None
+    x = _average_ranks(first)
+    y = _average_ranks(second)
+    mean_x = statistics.mean(x)
+    mean_y = statistics.mean(y)
+    numerator = sum((a - mean_x) * (b - mean_y) for a, b in zip(x, y))
+    denominator_x = sum((a - mean_x) ** 2 for a in x)
+    denominator_y = sum((b - mean_y) ** 2 for b in y)
+    denominator = math.sqrt(denominator_x * denominator_y)
+    if denominator == 0:
+        return None
+    return round(numerator / denominator, 4)
+
+
+def _endpoint_delta_association(moisture_deltas: list[float], threshold_deltas: list[float]) -> dict[str, Any]:
+    """Describe rank association and its leave-one-location-out sensitivity."""
+    rho = _spearman_rank_correlation(moisture_deltas, threshold_deltas)
+    leave_one_out = [
+        _spearman_rank_correlation(
+            moisture_deltas[:index] + moisture_deltas[index + 1:],
+            threshold_deltas[:index] + threshold_deltas[index + 1:],
+        )
+        for index in range(len(moisture_deltas))
+    ]
+    valid_loo = [value for value in leave_one_out if value is not None]
+    return {
+        "n_coordinate_locations": len(moisture_deltas),
+        "spearman_rho_moisture_vs_empirical_threshold_endpoint_delta": rho,
+        "leave_one_location_out_rho_min": round(min(valid_loo), 4) if valid_loo else None,
+        "leave_one_location_out_rho_max": round(max(valid_loo), 4) if valid_loo else None,
+        "leave_one_location_out_valid_fits": len(valid_loo),
+        "inferential_p_value": None,
+        "method": "Descriptive Spearman rank correlation between paired coordinate-location endpoint deltas within one source Site category; leave-one-location-out range is a sensitivity diagnostic.",
+        "interpretation_limit": "Small, purposively located field samples may be spatially dependent and are not a randomized sample. No p-value, causal estimate, transferable threshold model or planetary validation is produced.",
+    }
+
+
 def paired_drying_response(rows: list[dict[str, str]]) -> dict[str, Any]:
     """Compare repeated Lees Ferry observations at identical NAD83 coordinates.
 
@@ -375,6 +431,9 @@ def paired_drying_response(rows: list[dict[str, str]]) -> dict[str, Any]:
             "median_endpoint_delta_empirical_pi_swerl_u_star_t_raw": round(
                 statistics.median(threshold_deltas), 8
             ) if threshold_deltas else None,
+            "within_setting_endpoint_delta_association": _endpoint_delta_association(
+                moisture_deltas, threshold_deltas
+            ),
             "daily_series": daily_series,
         }
 

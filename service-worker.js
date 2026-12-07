@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v30";
+const CACHE_VERSION="analogx-offline-v31";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
@@ -11,8 +11,8 @@ const APP_FILES=[
  "./assets/analogx-analytics.js?v=20261128",
  "./assets/analogx-field-passport.css?v=20261115-offline",
  "./crewops.html","./analog-scouts.html",
- "./assets/analogx-crewops.js?v=20261207","./assets/analogx-crewops.css?v=20261207",
- "./assets/analogx-scouts.js?v=20261207","./assets/analogx-scouts.css?v=20261207"
+ "./assets/analogx-crewops.js","./assets/analogx-crewops.css",
+ "./assets/analogx-scouts.js","./assets/analogx-scouts.css"
 ];
 const DATA_FILES=[
  "./data/crewops/scenario_manifest.json","./data/citizen_science/task_manifest.json",

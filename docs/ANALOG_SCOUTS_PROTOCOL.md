@@ -26,7 +26,7 @@ Zooniverse also invites NASA-relevant research teams to collaborate on volunteer
 - Contributors identify source product/accession, source URL, acquisition date and reuse status.
 - Contributors load a local image in the browser and create point or line annotations.
 - Image coordinates are normalized to the image footprint.
-- Exported JSON contains annotation geometry, label, confidence, timestamp, image filename, size, MIME type, reuse status and SHA-256 when browser support is available.
+- Exported JSON contains annotation geometry, label, confidence, timestamp, MIME type, file size, reuse status and SHA-256 when browser support is available. The user's local filename is deliberately omitted to reduce accidental personal-data disclosure.
 - The image itself is not embedded in the export and is not uploaded.
 - Unknown or restricted rights keep the contribution provisional and block redistribution.
 
@@ -68,3 +68,11 @@ An annotation can only be promoted from provisional to reviewed after a document
 - No annotation consensus or expert-adjudicated dataset.
 - No evidence that volunteer annotations improve ANALOG-X scientific results.
 - No public submission campaign should start until image rights, training, beta-test, privacy, research governance and adjudication are approved.
+
+## Local multi-contributor comparison tool
+
+The Analog Scouts page imports individual JSON exports and groups records only when campaign ID, target body, task ID and source image SHA-256 agree. The optional contributor code is a study-issued pseudonym constrained to an opaque alphanumeric/underscore/hyphen token; exports do not request names, emails, home locations or local image filenames.
+
+The first comparison report provides contribution counts, per-label and per-geometry descriptive counts, heuristic normalized-coordinate point-proximity groups, duplicate-code warnings and potential label disagreements. The configured tolerance is 0.015 normalized-coordinate distance units, not a physical scale. It retains line annotations without automatic clustering.
+
+The groups are candidate overlaps, not object matching, validated inter-annotator agreement or consensus. The tool does not calculate kappa or expert correctness. Study teams must preregister geometry-matching tolerances, image sampling, control items and the appropriate agreement statistic before publishing inferential results.

@@ -47,3 +47,9 @@ CrewOps does not provide medical advice, life-support procedures, EVA safety lim
 - NASA Spacewalking Tools educational resource: https://www.nasa.gov/suits-and-rovers/spacewalking-tools/
 
 All task durations in the scenario manifest are illustrative planning assumptions. They must be calibrated through a suitable study before being used for operational planning.
+
+## Crew decision chronology and delayed-response rehearsal
+
+The task log now records task completion/incompletion events with UTC timestamps and elapsed seconds from the tabletop start. The exported debrief preserves this chronology separately from the planned task durations.
+
+Both initial scenarios include an illustrative delayed-ground-response interruption. It teaches participants to preserve unresolved questions, uncertainty and decision dependencies in the record. It is not an EVA communications protocol, authority model, flight procedure or instruction to continue real operations without ground support.

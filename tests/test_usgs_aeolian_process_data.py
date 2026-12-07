@@ -138,6 +138,38 @@ class USGSAeolianProcessAnalysisTests(unittest.TestCase):
         self.assertAlmostEqual(sandbar["median_endpoint_delta_volumetric_water_raw"], -2.5)
         self.assertAlmostEqual(sandbar["median_endpoint_delta_empirical_pi_swerl_u_star_t_raw"], -0.05)
 
+    def test_paired_endpoint_delta_association_is_descriptive_and_reports_loo_sensitivity(self):
+        rows = []
+        moisture_deltas = [1.0, 2.0, 3.0, 4.0]
+        threshold_deltas = [1.0, 3.0, 2.0, 4.0]
+        for index, (moisture_delta, threshold_delta) in enumerate(zip(moisture_deltas, threshold_deltas)):
+            latitude = f"{36.80 + index * 0.001:.8f}"
+            rows.extend([
+                {"Location_ID": f"SB{index}.1", "Latitude_NAD83": latitude, "Longitude _NAD83": "-111.60000000", "Day": "1", "Site": "Sandbar", "Volumetric_Water": "10", "PI-SWERL_u*t": "0.5"},
+                {"Location_ID": f"SB{index}.4", "Latitude_NAD83": latitude, "Longitude _NAD83": "-111.60000000", "Day": "4", "Site": "Sandbar", "Volumetric_Water": str(10 + moisture_delta), "PI-SWERL_u*t": str(0.5 + threshold_delta)},
+            ])
+        report = paired_drying_response(rows)
+        association = report["summary_by_site"]["Sandbar"]["within_setting_endpoint_delta_association"]
+        self.assertEqual(association["n_coordinate_locations"], 4)
+        self.assertEqual(association["spearman_rho_moisture_vs_empirical_threshold_endpoint_delta"], 0.8)
+        self.assertEqual(association["leave_one_location_out_rho_min"], 0.5)
+        self.assertEqual(association["leave_one_location_out_rho_max"], 1.0)
+        self.assertEqual(association["leave_one_location_out_valid_fits"], 4)
+        self.assertIsNone(association["inferential_p_value"])
+        self.assertIn("not a randomized sample", association["interpretation_limit"])
+
+    def test_paired_endpoint_delta_association_is_withheld_for_two_locations(self):
+        rows = [
+            {"Location_ID":"A.1","Latitude_NAD83":"36.8","Longitude _NAD83":"-111.6","Day":"1","Site":"Sandbar","Volumetric_Water":"12","PI-SWERL_u*t":"0.5"},
+            {"Location_ID":"A.4","Latitude_NAD83":"36.8","Longitude _NAD83":"-111.6","Day":"4","Site":"Sandbar","Volumetric_Water":"6","PI-SWERL_u*t":"0.3"},
+            {"Location_ID":"B.1","Latitude_NAD83":"36.81","Longitude _NAD83":"-111.61","Day":"1","Site":"Sandbar","Volumetric_Water":"10","PI-SWERL_u*t":"0.4"},
+            {"Location_ID":"B.4","Latitude_NAD83":"36.81","Longitude _NAD83":"-111.61","Day":"4","Site":"Sandbar","Volumetric_Water":"11","PI-SWERL_u*t":"0.5"},
+        ]
+        report = paired_drying_response(rows)
+        association = report["summary_by_site"]["Sandbar"]["within_setting_endpoint_delta_association"]
+        self.assertIsNone(association["spearman_rho_moisture_vs_empirical_threshold_endpoint_delta"])
+        self.assertEqual(association["n_coordinate_locations"], 2)
+        self.assertIsNone(association["inferential_p_value"])
     def test_missing_source_file_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

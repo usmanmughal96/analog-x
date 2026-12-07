@@ -12,7 +12,10 @@ import os
 from pathlib import Path
 from typing import Any
 
-from field_campaign_qubo import build_model, evaluate_energy, solve_exact, to_pauli_terms
+try:
+    from .field_campaign_qubo import build_model, evaluate_energy, solve_exact, to_pauli_terms
+except ImportError:
+    from field_campaign_qubo import build_model, evaluate_energy, solve_exact, to_pauli_terms
 
 
 def to_sparse_pauli_op(model: dict[str, Any]):
@@ -34,17 +37,26 @@ def assignment_from_counts_bitstring(bitstring: str, variable_count: int) -> lis
 
 def evaluate_sample(model: dict[str, Any], bits: list[int]) -> dict[str, Any]:
     n_sites = len(model["sites"])
+    n_variables = len(model["variable_order"])
+    if len(bits) != n_variables or any(bit not in (0, 1) for bit in bits):
+        raise ValueError("Sample must contain one binary value per QUBO variable")
     selected = [i for i, bit in enumerate(bits[:n_sites]) if bit]
     cost = sum(int(model["sites"][i]["cost_units"]) for i in selected)
-    feasible = (
-        len(selected) == model["selected_site_count"]
-        and cost <= model["budget_units"]
+    slack = sum(
+        int(item["weight"]) * bits[int(item["index"])]
+        for item in model["variable_order"][n_sites:]
     )
+    budget_slack_residual = cost + slack - int(model["budget_units"])
+    cardinality_residual = len(selected) - int(model["selected_site_count"])
+    feasible = cardinality_residual == 0 and budget_slack_residual == 0
     return {
         "feasible": feasible,
         "selected_sites": [model["sites"][i]["id"] for i in selected],
         "selected_count": len(selected),
         "selected_cost_units": cost,
+        "budget_slack_units": slack,
+        "budget_slack_residual": budget_slack_residual,
+        "cardinality_residual": cardinality_residual,
         "qubo_energy": evaluate_energy(model, bits),
         "binary_assignment": bits,
     }
@@ -56,7 +68,7 @@ def run_qaoa(model: dict[str, Any], backend_name: str | None, reps: int, shots: 
         from scipy.optimize import minimize
         from qiskit.circuit.library import QAOAAnsatz
         from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-        from qiskit_ibm_runtime import QiskitRuntimeService, EstimatorV2, SamplerV2
+        from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler
     except ImportError as exc:
         raise RuntimeError("Install the optional Qiskit requirements in quantum/requirements.txt") from exc
 
@@ -81,7 +93,7 @@ def run_qaoa(model: dict[str, Any], backend_name: str | None, reps: int, shots: 
 
     # Job mode avoids requiring a long-lived Runtime session. It can incur
     # queue latency for each objective evaluation on plans without Sessions.
-    estimator = EstimatorV2(mode=backend)
+    estimator = Estimator(mode=backend)
     estimator.options.default_shots = shots
     objective_trace: list[float] = []
 
@@ -103,7 +115,7 @@ def run_qaoa(model: dict[str, Any], backend_name: str | None, reps: int, shots: 
     measured = isa_circuit.copy()
     measured.measure_all()
     measured = measured.assign_parameters(optimization.x)
-    sampler = SamplerV2(mode=backend)
+    sampler = Sampler(mode=backend)
     sampler.options.default_shots = shots
     sampler_job = sampler.run([(measured,)], shots=shots)
     counts = sampler_job.result()[0].data.meas.get_counts()

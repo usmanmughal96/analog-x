@@ -7,7 +7,7 @@
 
 The global GLO-90 scan is a raster-processing problem and should remain on classical geospatial infrastructure. The plausible quantum research use is a different problem: discrete choices across sites, objectives, equipment, schedule and campaign constraints.
 
-Selecting a portfolio of sites is combinatorial. The first experiment expresses a small site portfolio as a Quadratic Unconstrained Binary Optimisation (QUBO) model and maps it to a diagonal Z Hamiltonian that can be supplied to Qiskit QAOA. IBM's current QAOA tutorial uses Qiskit SDK 2.x, Qiskit Runtime 0.22 or later, QAOAAnsatz and Runtime primitives: https://qiskit.qotlabs.org/docs/tutorials/quantum-approximate-optimization-algorithm
+Selecting a portfolio of sites is combinatorial. The first experiment expresses a small site portfolio as a Quadratic Unconstrained Binary Optimisation (QUBO) model and maps it to a diagonal Z Hamiltonian that can be supplied to Qiskit QAOA. IBM's QAOA tutorial documents the QUBO-to-Hamiltonian mapping, QAOAAnsatz and Runtime primitives: https://qiskit.qotlabs.org/docs/tutorials/quantum-approximate-optimization-algorithm. This repository currently targets Qiskit SDK 2.6.2.x and IBM Quantum Runtime 0.52.x. Runtime 0.52 moved the top-level `Estimator` and `Sampler` imports to the current client-side implementations; the older server-side V2 primitives were deprecated in Runtime 0.50. See the [Runtime migration guide](https://quantum.cloud.ibm.com/docs/en/guides/migrate-to-client-side-primitives) and [release notes](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/release-notes).
 
 ## First problem: select a field-site portfolio
 
@@ -28,8 +28,8 @@ The model rewards objective coverage and complementary environments, penalises d
 - quantum/field_campaign_qubo.py builds the QUBO using only the Python standard library.
 - The model includes an exact feasible-subset enumeration baseline for the finite input.
 - The same QUBO is converted to Pauli Z and ZZ terms using x_i = (1 - Z_i) / 2.
-- quantum/qaoa_runner.py is an optional Qiskit SDK 2.x / IBM Quantum Runtime runner using job mode.
-- The runner compares feasible QAOA samples against the exact classical baseline and never accepts an infeasible sample as a field plan.
+- quantum/qaoa_runner.py is an optional Qiskit SDK 2.6+ / IBM Quantum Runtime 0.52+ runner using the current client-side Estimator and Sampler primitives in job mode.
+- The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible. The optional dependency floor is pinned to Qiskit 2.6.2+ and Runtime 0.52.0+, where the top-level `Estimator` and `Sampler` imports resolve to the current client-side implementations.
 - tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
 
 ## Benchmark protocol before any quantum claim

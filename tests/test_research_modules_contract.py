@@ -15,6 +15,7 @@ class ResearchModuleContractTests(unittest.TestCase):
             self.assertTrue(scenario["scope_note"])
             self.assertTrue(scenario["interruptions"])
             self.assertTrue(all(task["minutes"] > 0 and task["tools"] for task in scenario["tasks"]))
+            self.assertIn("ground_reply_delay", {item["id"] for item in scenario["interruptions"]})
 
     def test_analog_scouts_manifest_has_quality_and_rights_gates(self):
         manifest = json.loads((ROOT / "data/citizen_science/task_manifest.json").read_text())
@@ -28,6 +29,9 @@ class ResearchModuleContractTests(unittest.TestCase):
         crew = (ROOT / "crewops.html").read_text()
         scouts = (ROOT / "analog-scouts.html").read_text()
         self.assertIn("not flight software", crew.lower())
+        crew_script = (ROOT / "assets/analogx-crewops.js").read_text()
+        self.assertIn("task_events", crew_script)
+        self.assertIn("elapsed_seconds", crew_script)
         self.assertIn("not an official NASA citizen-science project", scouts)
         self.assertIn("No records are uploaded", crew)
         self.assertIn("does not upload", scouts)
@@ -35,14 +39,40 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("crewops.html", index)
         self.assertIn("analog-scouts.html", index)
 
+    def test_scout_comparison_flow_is_provenance_gated_and_privacy_preserving(self):
+        scouts = (ROOT / "analog-scouts.html").read_text()
+        script = (ROOT / "assets/analogx-scouts.js").read_text()
+        self.assertIn('id="campaignId"', scouts)
+        self.assertIn('id="contributorCode"', scouts)
+        self.assertIn('id="contributionFiles"', scouts)
+        self.assertIn("source.sha256", script)
+        self.assertIn("candidate_overlap_for_expert_review", script)
+        self.assertIn("not_validated_consensus", script)
+        self.assertNotIn("file_name:file.name", script)
+        self.assertIn("opaqueCode", script)
+        self.assertIn("point_proximity_tolerance_normalized_coordinate_distance", script)
+        self.assertIn('pattern="[A-Za-z0-9_-]{1,40}"', scouts)
+
+    def test_new_module_assets_are_precached_using_the_html_request_urls(self):
+        service_worker = (ROOT / "service-worker.js").read_text()
+        self.assertIn('CACHE_VERSION="analogx-offline-v31"', service_worker)
+        for path in (
+            '"./assets/analogx-crewops.js"',
+            '"./assets/analogx-crewops.css"',
+            '"./assets/analogx-scouts.js"',
+            '"./assets/analogx-scouts.css"',
+        ):
+            self.assertIn(path, service_worker)
+        self.assertNotIn('"./assets/analogx-scouts.js?v=20261207"', service_worker)
+
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v30"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v31"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
-            '"./assets/analogx-crewops.js?v=20261207"',
-            '"./assets/analogx-scouts.js?v=20261207"',
+            '"./assets/analogx-crewops.js"',
+            '"./assets/analogx-scouts.js"',
             '"./data/crewops/scenario_manifest.json"',
             '"./data/citizen_science/task_manifest.json"',
         ):

@@ -1,0 +1,28 @@
+name: USGS aeolian process regression tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
+      - ".github/workflows/aeolian-process-regression.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "tests/test_usgs_aeolian_process_data.py"
+      - ".github/workflows/aeolian-process-regression.yml"
+permissions:
+  contents: read
+jobs:
+  aeolian-process-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile reproducible USGS analyzer
+        run: python -m py_compile scripts/analyze_usgs_aeolian_process_data.py
+      - name: Run complete USGS aeolian process regression suite
+        run: python -m unittest tests.test_usgs_aeolian_process_data -v
