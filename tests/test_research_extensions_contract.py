@@ -55,6 +55,24 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("state.trainingCompletedAtUtc", script)
         self.assertIn("Task changed. Repeat the quick-check", script)
 
+    def test_scouts_discloses_current_nasa_planetary_citizen_science_companions(self):
+        import json
+
+        html = (ROOT / "analog-scouts.html").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "data/citizen_science/nasa_companion_projects.json").read_text(encoding="utf-8"))
+        self.assertIn('id="nasaCompanionProjects"', html)
+        self.assertEqual(manifest["status"], "external_nasa_citizen_science_companion_reference_only")
+        ids = {item["id"] for item in manifest["projects"]}
+        self.assertEqual(ids, {"nasa_lunar_melt", "nasa_moondiff", "nasa_cloudspotting_mars_shapes"})
+        for item in manifest["projects"]:
+            self.assertTrue(item["official_nasa_page"].startswith("https://"))
+            self.assertTrue(item["project_platform"].startswith("https://"))
+            self.assertIn("not imported", item["not_interchangeable"].lower() if "not imported" in item["not_interchangeable"].lower() else item["not_interchangeable"].lower())
+        self.assertIn("not affiliated", html.lower())
+        self.assertIn("Cloudspotting on Mars: Shapes", html)
+        self.assertIn("Lunar Melt", html)
+        self.assertIn("MoonDiff", html)
+
     def test_scouts_excludes_uncoded_points_from_multi_contributor_overlap(self):
         script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
         self.assertIn("if(!response.record.contributor_code){uncodedPointAnnotations++;return;}", script)
