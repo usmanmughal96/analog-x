@@ -95,6 +95,12 @@ function saveIdentityOnly(){const d=identity();const old=JSON.parse(localStorage
 function loadCase(){
  const c=packet.cases[current];if(!c)return;
  const review=c.independent_review||{};
+ if(review.reviewer_name)$("reviewerName").value=review.reviewer_name;
+ if(review.reviewer_affiliation)$("reviewerAffiliation").value=review.reviewer_affiliation;
+ if(review.reviewer_qualification)$("reviewerQualification").value=review.reviewer_qualification;
+ if(review.conflict_of_interest)$("conflictOfInterest").value=review.conflict_of_interest;
+ if(typeof review.independent_of_analogx_score==="boolean")$("independent").checked=review.independent_of_analogx_score;
+ $("reviewDate").value=validUtcIso(review.review_date_utc)?review.review_date_utc.slice(0,19):new Date().toISOString().slice(0,19);
  $("caseTitle").textContent=(c.target||"").toUpperCase()+" · Case "+String(current+1).padStart(2,"0");
  $("caseMeta").innerHTML=[
   "Reference: "+(c.reference_profile||"Not stated"),
