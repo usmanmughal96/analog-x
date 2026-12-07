@@ -149,7 +149,7 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertEqual(report["agreeing_pairs"], 0)
         self.assertEqual(report["pairwise_agreement_fraction"], 0.0)
         rendered = str(report).lower()
-        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "candidate_id", "core_terrain_index", "evidence_refs", "rationale"):
+        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "the independent evidence supports this limited review decision.", "https://example.org/independent-map", "candidate_id", "core_terrain_index"):
             self.assertNotIn(private_value.lower(), rendered)
         self.assertIsNone(report["roc_auc"])
         self.assertEqual(report["label_promotion"], "none")
