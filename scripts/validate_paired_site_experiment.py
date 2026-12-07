@@ -64,7 +64,7 @@ def validate_plan(plan: dict[str, Any], ledger: dict[str, Any] | None = None) ->
         errors.append("arm A must reference campaign-plan candidate hamun_i_mashkel")
     if not selection.get("freeze_rule") or not selection.get("matching_criteria"):
         errors.append("AOI freeze rule and pre-outcome matching criteria are required")
-    if "exact station coordinates" not in selection.get("location_privacy", ""):
+    if "exact station coordinates" not in selection.get("location_privacy", "").lower():
         errors.append("public protocol must keep exact station coordinates out of the repository")
 
     design = plan.get("design", {})
