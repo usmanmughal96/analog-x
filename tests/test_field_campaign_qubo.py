@@ -79,6 +79,22 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertIn('"hardware_job_submitted": False', runner)
         self.assertIn("The exact feasible site portfolio changed under penalty-only adjustments", runner)
 
+    def test_hardware_runner_requires_explicit_submission_confirmation(self):
+        from quantum.qaoa_runner import require_hardware_confirmation
+
+        with self.assertRaisesRegex(ValueError, "--submit-hardware-job"):
+            require_hardware_confirmation(False)
+        require_hardware_confirmation(True)
+
+    def test_ibm_service_configuration_supports_token_and_instance(self):
+        from quantum.qaoa_runner import build_runtime_service_kwargs
+
+        config = build_runtime_service_kwargs("example-token", "example-instance-crn")
+        self.assertEqual(config["channel"], "ibm_quantum_platform")
+        self.assertEqual(config["token"], "example-token")
+        self.assertEqual(config["instance"], "example-instance-crn")
+        self.assertEqual(build_runtime_service_kwargs(None, None), {})
+
     def test_infeasible_portfolio_is_not_silently_returned(self):
         impossible = dict(self.problem)
         impossible["selected_site_count"] = 4
