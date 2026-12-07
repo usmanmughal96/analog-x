@@ -1,0 +1,51 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ResearchExtensionsPresentationTests(unittest.TestCase):
+    def test_readme_describes_three_research_workstreams_and_ibm_requirements(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for phrase in (
+            "CrewOps — EVA science rehearsal",
+            "Analog Scouts — citizen-science annotation",
+            "Quantum Mission Design Lab — QUBO/QAOA",
+            "IBM_QUANTUM_TOKEN",
+            "IBM_QUANTUM_INSTANCE",
+            "--submit-hardware-job",
+            "No IBM QPU job or quantum advantage is claimed.",
+        ):
+            self.assertIn(phrase, readme)
+
+    def test_demo_stays_seven_slides_and_explains_all_three_prototypes(self):
+        demo = (ROOT / "demo.html").read_text(encoding="utf-8")
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide">')[1:]]
+        self.assertEqual(len(slides), 7)
+        for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
+            self.assertIn(phrase, slides[5])
+        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed."):
+            self.assertIn(phrase, slides[5])
+        self.assertIn("PROTOTYPES", slides[6])
+        self.assertIn("quantum advantage", slides[6].lower())
+
+    def test_demo_is_in_the_refreshed_offline_cache(self):
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('CACHE_VERSION="analogx-offline-v33"', service_worker)
+        app_files = service_worker.split("const DATA_FILES", 1)[0]
+        self.assertIn('"./demo.html"', app_files)
+
+    def test_hardware_runner_and_quantum_runbook_require_credentials_and_opt_in(self):
+        runner = (ROOT / "quantum/qaoa_runner.py").read_text(encoding="utf-8")
+        runbook = (ROOT / "docs/QUANTUM_MISSION_DESIGN_LAB.md").read_text(encoding="utf-8")
+        self.assertIn("IBM_QUANTUM_TOKEN", runner)
+        self.assertIn("IBM_QUANTUM_INSTANCE", runner)
+        self.assertIn("--submit-hardware-job", runner)
+        self.assertIn("require_hardware_confirmation", runner)
+        self.assertIn("IBM Cloud account", runbook)
+        self.assertIn("instance CRN", runbook)
+        self.assertIn("No IBM QPU job has been submitted", runbook)
+
+
+if __name__ == "__main__":
+    unittest.main()
