@@ -123,7 +123,8 @@ function download(name,body){var blob=new Blob([JSON.stringify(body,null,2)],{ty
 function exportRecord(){
 var file=state.file,license=$("license").value,contributorCode=$("contributorCode").value.trim(),campaignId=$("campaignId").value.trim();
 var opaqueCode=/^[A-Za-z0-9_-]{1,40}$/;
-if(!state.taskManifest){setStatus("drawStatus","The versioned citizen-science task manifest must load before exporting.");return;}\nif(!state.trainingPassed){setStatus("drawStatus","Complete the contributor quick-check before exporting.");return;}
+if(!state.taskManifest){setStatus("drawStatus","The versioned citizen-science task manifest must load before exporting.");return;}
+if(!state.trainingPassed){setStatus("drawStatus","Complete the contributor quick-check before exporting.");return;}
 if(!window.crypto||!crypto.subtle){setStatus("drawStatus","Browser SHA-256 support is required. Open this page over HTTPS or localhost and retry.");return;}
 if(contributorCode&&!opaqueCode.test(contributorCode)){setStatus("drawStatus","Use only the opaque study-issued contributor code (letters, numbers, underscore or hyphen; max 40 characters).");return;}
 if(campaignId&&!opaqueCode.test(campaignId)){setStatus("drawStatus","Use only the opaque campaign code (letters, numbers, underscore or hyphen; max 40 characters).");return;}
