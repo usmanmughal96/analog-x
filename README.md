@@ -99,6 +99,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [CrewOps research specification](docs/CREWOPS_EVA_REHEARSAL_SPEC.md) | Scenario scope, research hypothesis, evaluation plan and human-factors validation gates |
 | [Analog Scouts annotation pilot](https://usmanmughal96.github.io/analog-x/analog-scouts.html) | Local-first citizen-science image annotation with source provenance and provisional labels only |
 | [Analog Scouts protocol](docs/ANALOG_SCOUTS_PROTOCOL.md) | Image-rights, training, blinding, independent replication, adjudication and privacy requirements |
+| [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO field-campaign optimisation, exact classical baseline and optional IBM Qiskit QAOA experiment; no quantum advantage claimed |
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
 | [SUPARCO public evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) | Five public climate portals, dated satellite-monitoring summaries and field-activity documentation—with limits preserved |
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |
