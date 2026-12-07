@@ -1,0 +1,78 @@
+name: Reproduce committed USGS aeolian source diagnostics
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "data/validation/sciencebase_priority_data/**"
+      - "tests/test_usgs_aeolian_process_data.py"
+      - ".github/workflows/aeolian-source-reproduction.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/analyze_usgs_aeolian_process_data.py"
+      - "data/validation/sciencebase_priority_data/**"
+      - "tests/test_usgs_aeolian_process_data.py"
+      - ".github/workflows/aeolian-source-reproduction.yml"
+permissions:
+  contents: read
+jobs:
+  reproduce-source-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute process diagnostics from versioned USGS CSVs
+        run: python scripts/analyze_usgs_aeolian_process_data.py --input-dir data/validation/sciencebase_priority_data --output /tmp/usgs_aeolian_process_reference_analysis.json
+      - name: Verify source-derived Lees Ferry association and no-label boundary
+        run: |
+          python - <<'PY'
+          import json
+          import math
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/usgs_aeolian_process_reference_analysis.json").read_text(encoding="utf-8"))
+          paired = report["source_release_summary"]["lees_ferry_process"]["paired_location_drying_response"]
+          expected = {
+              "Sandbar": (8, 0.5238, 0.2857, 0.8571),
+              "Dunefield": (4, 0.8000, 0.5000, 1.0000),
+          }
+          verified = {}
+          for site, (n, rho, low, high) in expected.items():
+              result = paired["summary_by_site"][site]["within_setting_endpoint_delta_association"]
+              actual = (
+                  result["n_coordinate_locations"],
+                  result["spearman_rho_moisture_vs_empirical_threshold_endpoint_delta"],
+                  result["leave_one_location_out_rho_min"],
+                  result["leave_one_location_out_rho_max"],
+              )
+              wanted = (n, rho, low, high)
+              if actual[0] != wanted[0] or not all(
+                  math.isclose(float(a), float(w), abs_tol=0.0001)
+                  for a, w in zip(actual[1:], wanted[1:])
+              ):
+                  raise SystemExit(f"{site}: source-derived association changed: {actual!r}")
+              if result.get("inferential_p_value") is not None:
+                  raise SystemExit(f"{site}: descriptive diagnostic must not report an inferential p-value")
+              verified[site] = {
+                  "n_coordinate_locations": actual[0],
+                  "spearman_rho": actual[1],
+                  "leave_one_location_out_rho_min": actual[2],
+                  "leave_one_location_out_rho_max": actual[3],
+                  "inferential_p_value": None,
+              }
+          governance = report["governance"]
+          for field in ("benchmark_labels_created", "auc_eligible_labels", "analogx_physical_field_observations_created"):
+              if governance.get(field) != 0:
+                  raise SystemExit(f"Source-data analysis unexpectedly created {field}")
+          print(json.dumps({"verified_associations": verified, "governance": governance}, indent=2))
+          PY
+      - name: Preserve reproducible source analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-usgs-aeolian-source-reproduction-${{ github.run_id }}
+          path: /tmp/usgs_aeolian_process_reference_analysis.json
+          if-no-files-found: error
+          retention-days: 30
