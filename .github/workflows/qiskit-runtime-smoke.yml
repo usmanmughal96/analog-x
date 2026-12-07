@@ -104,3 +104,47 @@ jobs:
           path: /tmp/analogx_local_qaoa_result.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Run local QAOA penalty sensitivity experiment
+        run: |
+          python quantum/local_qaoa_penalty_sensitivity.py \
+            --input quantum/examples/pakistan_field_campaign.json \
+            --output /tmp/analogx_qaoa_penalty_sensitivity.json \
+            --penalties 25 100 1000 --reps 1 --shots 1200 --maxiter 45 --seed 7
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_qaoa_penalty_sensitivity.json").read_text(encoding="utf-8"))
+          assert report["status"] == "local_statevector_penalty_sensitivity_completed"
+          assert report["quantum_advantage_claimed"] is False
+          assert report["experiment"]["qiskit_hardware_used"] is False
+          assert report["experiment"]["hardware_job_submitted"] is False
+          assert len(report["results"]) == 3
+          exact = report["exact_feasible_baseline"]
+          assert exact["budget_feasible"] is True
+          assert exact["selected_site_count"] == 2
+          for result in report["results"]:
+              assert result["total_shots"] == 1200
+              assert 0.0 <= result["feasible_shot_fraction"] <= 1.0
+              assert result["energy_gap_from_exact"] is None or result["energy_gap_from_exact"] >= -1e-7
+          print(json.dumps({
+              "highest_feasible_sampling_rate_setting": report["highest_feasible_sampling_rate_setting"],
+              "results": [
+                  {
+                      "penalty_weight": item["penalty_weight"],
+                      "feasible_shot_fraction": item["feasible_shot_fraction"],
+                      "energy_gap_from_exact": item["energy_gap_from_exact"],
+                  }
+                  for item in report["results"]
+              ],
+              "quantum_advantage_claimed": False,
+          }, indent=2))
+          PY
+      - name: Preserve local penalty-sensitivity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-penalty-sensitivity-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_penalty_sensitivity.json
+          if-no-files-found: error
+          retention-days: 30
