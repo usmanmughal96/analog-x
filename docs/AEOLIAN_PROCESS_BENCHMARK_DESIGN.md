@@ -13,6 +13,8 @@ This is not a general “Mars-like score”, and it is not a test of all Moon/Ma
 
 ## 2. Current evidence inventory
 
+The Lees Ferry repeated-location diagnostic now includes a within-setting Spearman rank association between endpoint changes in source-native volumetric-water and empirical PI-SWERL threshold values, plus leave-one-location-out sensitivity. This is a small-sample descriptive supplement (Sandbar n=8; Dunefield n=4), not a causal relationship, significance test or transferable process model.
+
 The global-ranking-release workflow downloads allowlisted USGS CC0 source files, checks SHA-256 and CSV schemas, runs descriptive analysis, and preserves the source payloads and reports as CI evidence. Source CSVs are retained under data/validation/sciencebase_priority_data/.
 
 | Evidence family | Source records audited | What it can support | What it does not establish |
