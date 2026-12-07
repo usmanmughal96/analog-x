@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
-var state={file:null,image:null,annotations:[],pending:null,objectUrl:null,taskManifest:null,imported:[],reviewReport:null};
+var state={file:null,image:null,annotations:[],pending:null,objectUrl:null,taskManifest:null,imported:[],reviewReport:null,trainingPassed:false,trainingCompletedAtUtc:null};
 var canvas=$("imageCanvas"),ctx=canvas.getContext("2d");
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
 function setStatus(id,text){$(id).textContent=text;}
@@ -79,13 +79,21 @@ if(state.pending){ctx.strokeStyle="#f0c879";ctx.beginPath();ctx.arc(state.pendin
 }
 function update(){
 $("annotationCount").textContent=state.annotations.length+" annotations";$("undo").disabled=state.annotations.length===0;$("clear").disabled=state.annotations.length===0;
-$("export").disabled=!state.taskManifest||!state.file||state.annotations.length===0||!window.crypto||!crypto.subtle;
+$("export").disabled=!state.taskManifest||!state.trainingPassed||!state.file||state.annotations.length===0||!window.crypto||!crypto.subtle;
 $("sourceState").textContent=$("sourceId").value.trim()?"Source identifier supplied":"Not described";
 $("licenseState").textContent=$("license").selectedOptions[0].textContent;
 $("geometryState").textContent="Normalized image coordinates (0–1)";
-setStatus("drawStatus",state.pending?"First endpoint recorded. Click the second endpoint to finish the line.":(state.file?"Click the image to add an annotation.":"No image loaded."));
+setStatus("drawStatus",!state.trainingPassed?"Complete the contributor quick-check before adding or exporting annotations.":(state.pending?"First endpoint recorded. Click the second endpoint to finish the line.":(state.file?"Click the image to add an annotation.":"No image loaded.")));
 }
-function loadFile(file){
+function completeQuickCalibration(){
+var correct=$("calibrationQ1").value==="visible"&&$("calibrationQ2").value==="uncertain"&&$("calibrationQ3").value==="blind";
+if(!correct){state.trainingPassed=false;state.trainingCompletedAtUtc=null;$("calibrationStatus").textContent="Not yet complete. Re-read the observation rules and try again; incorrect answers are not stored.";update();return;}
+state.trainingPassed=true;state.trainingCompletedAtUtc=new Date().toISOString();
+$("calibrationStatus").textContent="Quick-check complete for this browser session. Your answers are not exported; only completion metadata is recorded.";
+update();
+}
+$("completeCalibration").addEventListener("click",completeQuickCalibration);
+\nfunction loadFile(file){
 if(!file)return;
 if(file.size>20*1024*1024){setStatus("imageStatus","Image exceeds the 20 MB pilot limit.");return;}
 if(!/^image\/(png|jpeg|webp)$/.test(file.type)){setStatus("imageStatus","Unsupported image type.");return;}
@@ -102,7 +110,7 @@ img.src=url;
 }
 function pointFromEvent(ev){var r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height))};}
 canvas.addEventListener("click",function(ev){
-if(!state.image)return;var p=pointFromEvent(ev),mode=$("geometry").value;
+if(!state.trainingPassed){setStatus("drawStatus","Complete the contributor quick-check before annotating.");return;}\nif(!state.image)return;var p=pointFromEvent(ev),mode=$("geometry").value;
 if(mode==="point"){state.annotations.push(makeAnnotation("point",[ [p.x,p.y] ]));}
 else if(!state.pending){state.pending=p;}
 else{state.annotations.push(makeAnnotation("line",[[state.pending.x,state.pending.y],[p.x,p.y]]));state.pending=null;}
@@ -114,13 +122,13 @@ function download(name,body){var blob=new Blob([JSON.stringify(body,null,2)],{ty
 function exportRecord(){
 var file=state.file,license=$("license").value,contributorCode=$("contributorCode").value.trim(),campaignId=$("campaignId").value.trim();
 var opaqueCode=/^[A-Za-z0-9_-]{1,40}$/;
-if(!state.taskManifest){setStatus("drawStatus","The versioned citizen-science task manifest must load before exporting.");return;}
+if(!state.taskManifest){setStatus("drawStatus","The versioned citizen-science task manifest must load before exporting.");return;}\nif(!state.trainingPassed){setStatus("drawStatus","Complete the contributor quick-check before exporting.");return;}
 if(!window.crypto||!crypto.subtle){setStatus("drawStatus","Browser SHA-256 support is required. Open this page over HTTPS or localhost and retry.");return;}
 if(contributorCode&&!opaqueCode.test(contributorCode)){setStatus("drawStatus","Use only the opaque study-issued contributor code (letters, numbers, underscore or hyphen; max 40 characters).");return;}
 if(campaignId&&!opaqueCode.test(campaignId)){setStatus("drawStatus","Use only the opaque campaign code (letters, numbers, underscore or hyphen; max 40 characters).");return;}
 digest(file).then(function(hash){
 if(!hash){setStatus("drawStatus","SHA-256 could not be calculated. No contribution export was created.");return;}
-var record={schema_version:"1.0.0",project:"ANALOG-X Analog Scouts",record_type:"provisional_citizen_science_image_annotation",official_nasa_project:false,contribution_id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("AS-"+Date.now()+"-"+Math.random().toString(16).slice(2)),created_at_utc:new Date().toISOString(),campaign_id:campaignId||null,contributor_code:contributorCode||null,target_body_or_environment:$("body").value,task_id:$("task").value,source:{dataset_or_accession_id:$("sourceId").value.trim()||null,title:$("sourceTitle").value.trim()||null,url:$("sourceUrl").value.trim()||null,acquired_date:$("acquired").value||null,license_status:license,mime_type:file.type,size_bytes:file.size,sha256:hash},image_not_embedded:true,annotations:state.annotations.map(function(a){return Object.assign({},a);}),observer_notes:$("notes").value,quality_control:{independent_replicates_received:1,consensus_status:"not_established",expert_adjudication_status:"not_reviewed",source_rights_status:license==="unknown"||license==="restricted"?"provisional_do_not_redistribute":"declared_by_contributor_not_independently_verified"},interpretation_limit:"Volunteer annotations are provisional observations. They are not scientific labels, expert classifications or planetary analog validation. Keep original imagery, rights evidence and independent reviews separate."};
+var record={schema_version:"1.0.0",project:"ANALOG-X Analog Scouts",record_type:"provisional_citizen_science_image_annotation",official_nasa_project:false,contribution_id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("AS-"+Date.now()+"-"+Math.random().toString(16).slice(2)),created_at_utc:new Date().toISOString(),campaign_id:campaignId||null,contributor_code:contributorCode||null,target_body_or_environment:$("body").value,task_id:$("task").value,source:{dataset_or_accession_id:$("sourceId").value.trim()||null,title:$("sourceTitle").value.trim()||null,url:$("sourceUrl").value.trim()||null,acquired_date:$("acquired").value||null,license_status:license,mime_type:file.type,size_bytes:file.size,sha256:hash},image_not_embedded:true,annotations:state.annotations.map(function(a){return Object.assign({},a);}),observer_notes:$("notes").value,quality_control:{training_protocol_id:"analog-scouts-observation-basics-v1",training_completed:true,training_completed_at_utc:state.trainingCompletedAtUtc,independent_replicates_received:1,consensus_status:"not_established",expert_adjudication_status:"not_reviewed",source_rights_status:license==="unknown"||license==="restricted"?"provisional_do_not_redistribute":"declared_by_contributor_not_independently_verified"},interpretation_limit:"Volunteer annotations are provisional observations. They are not scientific labels, expert classifications or planetary analog validation. Keep original imagery, rights evidence and independent reviews separate."};
 download("analog-scouts-"+Date.now()+".json",record);
 });
 }
@@ -212,7 +220,7 @@ $("contributionFiles").addEventListener("change",function(){importContributionFi
 $("exportReview").addEventListener("click",exportReview);
 $("clearReview").addEventListener("click",function(){state.imported=[];state.reviewReport=null;reviewStatus("Imported contributions cleared from this page.");renderReview();});
 
-$("task").addEventListener("change",function(){state.annotations=[];state.pending=null;refreshLabels();draw();update();setStatus("drawStatus","Task changed. Previous annotations were cleared to prevent mixing different label protocols.");});
+$("task").addEventListener("change",function(){state.annotations=[];state.pending=null;state.trainingPassed=false;state.trainingCompletedAtUtc=null;["calibrationQ1","calibrationQ2","calibrationQ3"].forEach(function(id){$(id).value="";});$("calibrationStatus").textContent="Task changed. Repeat the quick-check before annotating.";refreshLabels();draw();update();setStatus("drawStatus","Task changed. Previous annotations were cleared; complete the quick-check again before annotating.");});
 $("imageFile").addEventListener("change",function(){loadFile(this.files&&this.files[0]);});
 $("undo").addEventListener("click",function(){state.annotations.pop();state.pending=null;draw();update();});
 $("clear").addEventListener("click",function(){state.annotations=[];state.pending=null;draw();update();});
