@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "status": "ci_reproduced_local_statevector_robustness_sweep",
+  "source": {
+    "workflow_run_id": 47871616304,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/47871616304",
+    "workflow_head_sha": "8cf8eac72fea8f031a8e9bbb4a49dcb2be397b69",
+    "seed_sensitivity_artifact_id": 16083282883,
+    "qiskit_environment": "GitHub Actions Python 3.12 with repository quantum/requirements.txt",
+    "run_date_utc": "2026-12-07",
+    "artifact_sha256": "ad245af595c12f740814c1e452bcd3d208af4cc8ae640cbcd21c23c13d15358f"
+  },
+  "seed_sensitivity": {
+    "method": "Four independent seed-controlled initializations; each QAOA parameter drawn from NumPy default_rng(seed) uniform on [0, 2π); same finite QUBO coefficients, one QAOA repetition, COBYLA maxiter 45 and 1,200 shots per seed.",
+    "primitive": "Qiskit StatevectorEstimator + StatevectorSampler",
+    "qubit_count": 7,
+    "qaoa_reps": 1,
+    "shots_per_seed": 1200,
+    "maxiter": 45,
+    "seeds": [
+      7,
+      19,
+      42,
+      101
+    ],
+    "hardware_used": false,
+    "device_noise_modelled": false,
+    "per_seed_results": [
+      {
+        "seed": 7,
+        "optimizer_success": true,
+        "objective_evaluations": 27,
+        "feasible_shots": 133,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.11083333333333334,
+        "distinct_bitstrings": 108,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0,
+        "hardware_job_submitted": false
+      },
+      {
+        "seed": 19,
+        "optimizer_success": true,
+        "objective_evaluations": 22,
+        "feasible_shots": 12,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.01,
+        "distinct_bitstrings": 104,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0,
+        "hardware_job_submitted": false
+      },
+      {
+        "seed": 42,
+        "optimizer_success": true,
+        "objective_evaluations": 18,
+        "feasible_shots": 46,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.03833333333333333,
+        "distinct_bitstrings": 112,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0,
+        "hardware_job_submitted": false
+      },
+      {
+        "seed": 101,
+        "optimizer_success": true,
+        "objective_evaluations": 22,
+        "feasible_shots": 51,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.0425,
+        "distinct_bitstrings": 113,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0,
+        "hardware_job_submitted": false
+      }
+    ],
+    "summary": {
+      "runs": 4,
+      "optimizer_success_count": 4,
+      "shots_total": 4800,
+      "feasible_shots_total": 242,
+      "feasible_sampling_rate_mean": 0.050416666666666665,
+      "feasible_sampling_rate_median": 0.04041666666666667,
+      "feasible_sampling_rate_minimum": 0.01,
+      "feasible_sampling_rate_maximum": 0.11083333333333334,
+      "feasible_sampling_rate_sample_standard_deviation": 0.0427876972626132,
+      "exact_finite_input_feasible_energy_recovered_runs": 4,
+      "portfolio_frequency": {
+        "hamun_i_mashkel|koh_i_sultan": 4
+      },
+      "mean_infeasible_sampling_rate": 0.9495833333333333
+    }
+  },
+  "penalty_sensitivity": {
+    "method": "Single fixed-initialization local run per penalty value; cardinality and budget penalties changed together while input data, seed, QAOA depth, shots and iteration limit remained fixed.",
+    "seed": 7,
+    "initialization": "fixed",
+    "qaoa_reps": 1,
+    "shots_per_setting": 1200,
+    "maxiter": 45,
+    "results": [
+      {
+        "penalty_weight": 25,
+        "feasible_shots": 79,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.06583333333333333,
+        "energy_gap_from_exact": 0,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      },
+      {
+        "penalty_weight": 100,
+        "feasible_shots": 75,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.0625,
+        "energy_gap_from_exact": 0,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      },
+      {
+        "penalty_weight": 1000,
+        "feasible_shots": 66,
+        "total_shots": 1200,
+        "feasible_shot_fraction": 0.055,
+        "energy_gap_from_exact": 0,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ]
+      }
+    ]
+  },
+  "exact_finite_input_baseline": {
+    "selected_portfolio": [
+      "hamun_i_mashkel",
+      "koh_i_sultan"
+    ],
+    "selected_site_count": 2,
+    "budget_units": 7,
+    "selected_cost_units": 7,
+    "feasible_combinations": 5,
+    "combinations_checked": 6,
+    "qubo_energy": -14.05000000000291,
+    "source_input": "quantum/examples/pakistan_field_campaign.json",
+    "interpretation": "Optimum for the supplied four-site synthetic input and analyst-set weights only; not a field-campaign recommendation, science label or globally optimal portfolio."
+  },
+  "interpretation_limits": [
+    "All results use ideal local statevector simulation; no IBM QPU was accessed, no device noise was modelled and no job was submitted to hardware.",
+    "Every four-seed run recovered the exact feasible energy on this finite input, but the mean feasible-shot rate was only 5.04%, so approximately 94.96% of shots were infeasible on average.",
+    "Four seeds are a small sensitivity sweep, not a statistical benchmark or proof of robustness across problem instances.",
+    "The four-site planning example has analyst-set priorities and abstract costs; it is not measured field logistics or a candidate analog suitability score.",
+    "No quantum advantage, quantum speedup, field access, expedition readiness, planetary transferability or mission suitability is claimed."
+  ],
+  "quantum_advantage_claimed": false,
+  "hardware_job_submitted": false
+}
