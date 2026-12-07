@@ -4,6 +4,7 @@ import math
 import unittest
 from pathlib import Path
 
+from quantum.qaoa_runner import evaluate_sample
 from quantum.field_campaign_qubo import (
     build_model,
     build_report,
@@ -37,6 +38,22 @@ class FieldCampaignQuboTests(unittest.TestCase):
             classical = evaluate_energy(self.model, list(bits))
             quantum_basis = evaluate_pauli_basis(paulis, list(bits))
             self.assertTrue(math.isclose(classical, quantum_basis, rel_tol=1e-9, abs_tol=1e-8))
+
+    def test_qaoa_sample_requires_valid_budget_slack_encoding(self):
+        exact = solve_exact(self.model)
+        valid = evaluate_sample(self.model, exact["binary_assignment"])
+        self.assertTrue(valid["feasible"])
+        self.assertEqual(valid["budget_slack_residual"], 0)
+        corrupted = list(exact["binary_assignment"])
+        slack_index = len(self.model["sites"])
+        corrupted[slack_index] = 1 - corrupted[slack_index]
+        invalid = evaluate_sample(self.model, corrupted)
+        self.assertFalse(invalid["feasible"])
+        self.assertNotEqual(invalid["budget_slack_residual"], 0)
+
+    def test_qaoa_sample_rejects_wrong_variable_count(self):
+        with self.assertRaises(ValueError):
+            evaluate_sample(self.model, [0])
 
     def test_report_disclaims_quantum_speedup(self):
         report = build_report(self.problem)
