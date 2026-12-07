@@ -47,3 +47,6 @@ The committed project field ledger remains not_started with zero observations. T
 ## Interpretation boundaries
 
 No field result exists yet. No causal, population-level, Mars-transfer, mineralogical, hydrological, resource, rover-mobility, landing-safety or mission-readiness claim is supported by this protocol. The report must preserve all protocol deviations, inaccessible stations, instrument failures, uncertainty and missingness.
+
+
+The Field Validation Kit now exposes AX-PAIRED-HAMUN-001 capture mode. It locks the candidate to Hamun-i-Mashkel and requires arm, matched-pair, transect, controlled surface-class, separate instrument timestamp and explicit permission-decision metadata. The generic permission-notes field remains the supporting evidence reference. These checks do not grant access or approve a field visit.
