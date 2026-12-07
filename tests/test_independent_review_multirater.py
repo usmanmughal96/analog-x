@@ -88,7 +88,7 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             reviewer_visible_case_fingerprint(visible_change, visible_change["cases"][0]),
         )
 
-    def test_key_generator_adds_case_fingerprints_and_conflict_gate(self):
+    def test_private_key_fixture_uses_case_fingerprints_and_conflict_gate(self):
         packet = make_packet()
         private = make_key(packet)
         self.assertEqual(
@@ -96,7 +96,53 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             reviewer_visible_case_fingerprint(packet, packet["cases"][0]),
         )
         self.assertIn("conflict_of_interest", packet["cases"][0]["independent_review"])
-        self.assertTrue(packet["cases"][0]["independent_review"]["conflict_of_interest"] is None)
+        self.assertIsNone(packet["cases"][0]["independent_review"]["conflict_of_interest"])
+
+    def test_real_blind_packet_builder_fingerprints_every_private_case(self):
+        targets = {}
+        for target in ("moon", "mars"):
+            rows = []
+            for rank in range(1, 1201):
+                index = rank - 1
+                rows.append({
+                    "id": f"{target}-candidate-{rank:04d}",
+                    "tile_id": f"{target}-tile-{rank:04d}",
+                    "latitude": -85.0 + (index % 18) * 10.0,
+                    "longitude": -175.0 + ((index // 18) % 36) * 10.0,
+                    "shortlist_rank": rank,
+                    "core_terrain_index": 100.0 - rank / 100.0,
+                    "secondary_diagnostic_index": 50.0 + rank / 100.0,
+                    "window_footprint_km": 5.55,
+                    "analysis_support_m": 925,
+                })
+            targets[target] = {"candidate_windows": rows}
+        global_data = {
+            "schema_version": "1.1.0",
+            "status": "complete",
+            "generated_at_utc": "2026-12-07T00:00:00Z",
+            "ranking_contract": {
+                "ranking_ready": True,
+                "primary_feature_family": "core",
+                "consensus_score": False,
+            },
+            "completion_contract": {
+                "tile_failures": 0,
+                "tiles_processed": 26475,
+                "global_land_tile_inventory_total": 26475,
+                "candidate_windows_evaluated": 5852396,
+            },
+            "targets": targets,
+        }
+        _, packet, private_key = packet_builder.build_outputs(global_data, blind_salt="a" * 64)
+        self.assertEqual(len(packet["cases"]), 96)
+        self.assertEqual(len(private_key["cases"]), 96)
+        for case in packet["cases"]:
+            self.assertEqual(
+                private_key["cases"][case["review_case_id"]]["source_packet_sha256"],
+                reviewer_visible_case_fingerprint(packet, case),
+            )
+            self.assertIn("conflict_of_interest", case["independent_review"])
+            self.assertNotIn("candidate_id", case)
 
     def test_private_key_path_guard_rejects_repository_paths(self):
         with self.assertRaisesRegex(ValueError, "outside the repository"):
