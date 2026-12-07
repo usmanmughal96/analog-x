@@ -17,10 +17,19 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKET = ROOT / "data/validation/independent_analog_review_packet.json"
 DEFAULT_ARCHIVE = Path.home() / ".analogx-private" / "independent-review-responses.json"
 CRITERION_VERSION = "terrain_morphology_transfer_v1"
 DECISIONS = {"positive", "negative", "inconclusive", "insufficient_evidence"}
+
+
+def require_private_input_outside_repo(path: Path, description: str) -> Path:
+    """Resolve a private input path and reject anything inside the Git working tree."""
+    resolved = path.expanduser().resolve()
+    try:
+        resolved.relative_to(ROOT.resolve())
+    except ValueError:
+        return resolved
+    raise ValueError(f"{description} must be kept outside the repository working tree")
 
 
 def valid_utc_datetime(value: Any) -> bool:
@@ -277,21 +286,29 @@ def write_private_archive(path: Path, archive: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--packet", type=Path, default=PACKET)
+    parser.add_argument("--packet", type=Path, required=True, help="Completed reviewer response packet; keep outside repository")
     parser.add_argument("--key", type=Path, required=True, help="Owner-private case key; never share or commit")
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE, help="Private local response archive (default outside repo)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    if not args.key.exists():
+    try:
+        packet_path = require_private_input_outside_repo(args.packet, "Reviewer response packet")
+        key_path = require_private_input_outside_repo(args.key, "Owner-private case key")
+        archive_path = require_private_input_outside_repo(args.archive, "Private response archive")
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    if not key_path.exists():
         raise SystemExit("Private case key not found; generate it locally with build_independent_review_pack.py --key-output PATH")
-    packet = json.loads(args.packet.read_text(encoding="utf-8"))
-    key = json.loads(args.key.read_text(encoding="utf-8"))
-    archive = json.loads(args.archive.read_text(encoding="utf-8")) if args.archive.exists() else empty_archive()
+    if not packet_path.exists():
+        raise SystemExit("Completed reviewer response packet not found")
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+    key = json.loads(key_path.read_text(encoding="utf-8"))
+    archive = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else empty_archive()
     result, counts = convert_response_packet(packet, key, archive)
     print(json.dumps({"dry_run": args.dry_run, "added": counts, "total_archived_responses": len(result["records"])}))
     if not args.dry_run:
-        write_private_archive(args.archive, result)
+        write_private_archive(archive_path, result)
 
 
 if __name__ == "__main__":
