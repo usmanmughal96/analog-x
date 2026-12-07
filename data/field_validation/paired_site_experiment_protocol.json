@@ -205,5 +205,30 @@
     "Results apply to the specific measured surface properties and visited locations only.",
     "A terrestrial process-mapping result does not establish lunar or Martian equivalence, safety, resource presence or operational readiness.",
     "The Hamun-i-Mashkel pilot does not automatically validate Chagai, Koh-i-Sultan or Hispar; each needs its own task-specific protocol and safety review."
-  ]
+  ],
+  "boundary_reference_contract": {
+    "record_type": "transect_boundary_reference",
+    "cardinality": "One separate boundary record per arm, matched_pair_id and transect_id; station observations remain individual station records.",
+    "minimum_unique_vertices_per_transect": 10,
+    "vertex_fields": [
+      "vertex_id",
+      "latitude_wgs84",
+      "longitude_wgs84",
+      "coordinate_accuracy_m",
+      "measurement_time_utc",
+      "observer_code"
+    ],
+    "frozen_orbital_boundary_fields": [
+      "frozen_orbital_boundary_code",
+      "frozen_orbital_boundary_sha256"
+    ],
+    "required_controls": [
+      "documented permission decision",
+      "safety notes",
+      "explicit confirmation of independent field-reference collection without viewing the predicted orbital boundary"
+    ],
+    "blinding": "The orbital map must be frozen before field collection; the field-reference team collects the vertices without viewing the predicted boundary; the custodian links the map by blind code and SHA-256.",
+    "uncertainty": "Retain per-vertex GNSS accuracy and report it alongside orbital pixel size, reference-boundary uncertainty and map georegistration uncertainty.",
+    "interpretation": "A transect boundary record is field evidence for the named surface-mapping task only. It does not establish planetary transferability, mineralogy, subsurface conditions, safety or mission suitability."
+  }
 }
