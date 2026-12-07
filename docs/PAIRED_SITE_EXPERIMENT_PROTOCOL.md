@@ -53,3 +53,10 @@ The Field Validation Kit now exposes AX-PAIRED-HAMUN-001 capture mode. It locks 
 
 
 The paired-mode Field Kit also asks for a primary observer code and a machine-readable permission decision separately from the supporting permission notes. Routine observation records preserve their existing free-text permission documentation. The dedicated CI workflow extracts and syntax-checks the inline Field Kit script before running protocol tests.
+
+
+## Transect-boundary reference capture
+
+The Field Validation Kit stores transect-level boundary references separately from station observations in an exported `transect_boundaries` array. Each record is keyed by experiment, arm, matched pair and transect; it includes a blind code and SHA-256 for the frozen orbital boundary, plus at least ten unique, time-stamped WGS84 field-reference vertices with coordinate accuracy and observer code. Field teams confirm that the reference line was surveyed without viewing the predicted orbital boundary.
+
+The validator rejects fewer than ten vertices, duplicate vertex IDs, non-finite/out-of-range coordinates, missing per-vertex UTC times, absent observer codes, invalid map checksums, missing permission decisions and absent blinding confirmation. Station rows and boundary records remain separate. Unit-test vertices are synthetic fixtures only and are not project observations.
