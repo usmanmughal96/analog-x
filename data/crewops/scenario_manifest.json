@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X CrewOps",
+  "status": "illustrative_tabletop_scenarios_not_certified_training",
+  "scope": "Research prototype for planning and documenting Earth-based rehearsals of planetary surface science tasks. No EVA, medical, life-support, navigation safety or mission procedure is approved by this manifest.",
+  "scenarios": [
+    {
+      "id": "lunar_field_geology",
+      "title": "Lunar surface geology and sample documentation",
+      "target_body": "Moon",
+      "default_objective": "Practise systematic outcrop observation, sample-station reasoning and traceable field documentation.",
+      "default_training_context": "Example Earth geology training area — no site selected or approved",
+      "scope_note": "This scenario rehearses general field-geology skills relevant to lunar science. It does not claim that the selected Earth setting reproduces lunar gravity, vacuum, radiation, thermal conditions or geology. Task durations are editable tabletop planning assumptions.",
+      "tasks": [
+        {"id":"brief","title":"Science objective and evidence brief","purpose":"Review the science question, target observations, data-quality rules and uncertainty language.","minutes":15,"priority":10,"primary_role":"Science lead","tools":["Mission brief","Reference imagery"]},
+        {"id":"map_review","title":"Terrain and traverse map review","purpose":"Identify planned observation stations, map limitations and information gaps before the simulated traverse.","minutes":20,"priority":9,"primary_role":"Navigation / science lead","tools":["Offline map","Terrain profile","Station cards"]},
+        {"id":"outcrop","title":"Outcrop observation and description","purpose":"Describe visible material, structure, scale and context while separating observation from interpretation.","minutes":25,"priority":10,"primary_role":"Field geologist","tools":["Camera","Scale card","Field notebook"]},
+        {"id":"station","title":"Choose and document a sample station","purpose":"Record why a station is scientifically useful, what is unknown and what evidence would change the interpretation.","minutes":20,"priority":8,"primary_role":"Science lead","tools":["Station form","Sample ID labels"]},
+        {"id":"sampling","title":"Sample handling and chain-of-custody tabletop","purpose":"Practise sample identifiers, context photographs, metadata and custody records without collecting real material.","minutes":20,"priority":8,"primary_role":"Sample operator","tools":["Sample bags","Labels","Chain-of-custody log"]},
+        {"id":"robot","title":"Human–robot observation handoff","purpose":"Allocate a hypothetical reconnaissance task to a robotic assistant and review how its observations would be checked.","minutes":20,"priority":7,"primary_role":"Crew / rover liaison","tools":["Rover observation card","Shared map"]},
+        {"id":"debrief","title":"Science and data debrief","purpose":"Compare intended observations with the simulated record and list missing evidence and next-step tests.","minutes":15,"priority":9,"primary_role":"Whole crew","tools":["Observation log","Debrief sheet"]}
+      ],
+      "interruptions": [
+        {"id":"map_gap","title":"Simulated map-data gap","description":"A planned observation station has incomplete map context in the rehearsal packet.","choices":[{"label":"Record the evidence gap and revise the science objective","reflection":"The gap remains visible and the revised plan states what can still be concluded."},{"label":"Continue the tabletop exercise with an explicit unknown","reflection":"The unknown is retained in the observation log and is not treated as a measured property."},{"label":"Pause the scenario and request an updated evidence pack","reflection":"The exercise records a dependency on better source data before continuing."}]},
+        {"id":"sample_metadata","title":"Simulated sample metadata mismatch","description":"The sample label and station record do not agree in the exercise dataset.","choices":[{"label":"Quarantine the record for reconciliation","reflection":"The conflict is preserved and a correction requires traceable evidence."},{"label":"Mark the sample context as uncertain","reflection":"The sample remains unusable for a stronger interpretation until reconciled."},{"label":"Re-run the documentation step","reflection":"The rehearsal tests whether the record can be reconstructed from original notes."}]}
+      ]
+    },
+    {
+      "id": "mars_aeolian_field",
+      "title": "Mars aeolian surface-process field rehearsal",
+      "target_body": "Mars",
+      "default_objective": "Practise documenting bedforms, sediment properties, wind and moisture context, and repeat observations.",
+      "default_training_context": "Example arid or aeolian Earth training area — no site selected or approved",
+      "scope_note": "This scenario rehearses Earth-based documentation of aeolian processes. Earth atmosphere, gravity, sediment availability and weather differ from Mars; completing the exercise does not establish process equivalence.",
+      "tasks": [
+        {"id":"brief","title":"Process question and analog-break brief","purpose":"Define the process being studied and list the Earth conditions that cannot be transferred directly to Mars.","minutes":15,"priority":10,"primary_role":"Science lead","tools":["Process brief","Reference imagery"]},
+        {"id":"bedforms","title":"Bedform morphology and orientation survey","purpose":"Record crest orientation, wavelength descriptors, surface setting and observation scale.","minutes":25,"priority":10,"primary_role":"Geomorphologist","tools":["Compass","Camera","Scale card"]},
+        {"id":"sediment","title":"Sediment description and sampling design","purpose":"Record the planned grain-size method, sampling constraints and sample provenance.","minutes":20,"priority":9,"primary_role":"Sediment specialist","tools":["Grain-size scale","Sample labels","Field notebook"]},
+        {"id":"meteo","title":"Wind and moisture context","purpose":"Plan paired measurements with instrument IDs, units, sampling interval and uncertainty.","minutes":20,"priority":8,"primary_role":"Instrument operator","tools":["Anemometer","Hygrometer","Instrument log"]},
+        {"id":"repeat","title":"Repeat-photo and change-detection station","purpose":"Define repeatable camera position, scale, bearing, time and conditions for future comparison.","minutes":20,"priority":8,"primary_role":"Field recorder","tools":["Camera","GNSS recorder","Scale target"]},
+        {"id":"quality","title":"Quality-control and missing-data review","purpose":"Identify instrument range issues, missing timestamps, duplicate IDs and observations that should remain unresolved.","minutes":15,"priority":9,"primary_role":"Data manager","tools":["QA checklist","Raw-data manifest"]},
+        {"id":"debrief","title":"Process and transferability debrief","purpose":"State which measurements were rehearsed, which Earth-specific factors remain and what Mars-side evidence is missing.","minutes":15,"priority":10,"primary_role":"Whole crew","tools":["Observation log","Debrief sheet"]}
+      ],
+      "interruptions": [
+        {"id":"sensor_outlier","title":"Simulated sensor outlier","description":"One wind or moisture reading differs sharply from the surrounding record.","choices":[{"label":"Preserve raw value and flag for instrument QA","reflection":"The value remains in the raw record with a quality flag; it is not silently removed."},{"label":"Repeat the measurement under the protocol","reflection":"The repeat is added as a separate observation with its own timestamp."},{"label":"Mark the measurement unavailable","reflection":"The missing value is explicit and no replacement is inferred."}]},
+        {"id":"weather_change","title":"Simulated environmental change","description":"The assumed field conditions change during the planned observation sequence.","choices":[{"label":"Record changed conditions and narrow the comparison","reflection":"The comparison scope is reduced and the boundary condition is documented."},{"label":"Pause the simulated sampling sequence","reflection":"The debrief records the effect on data comparability."},{"label":"Continue only with non-invasive documentation tasks","reflection":"The exercise records which tasks remain meaningful without new instrument readings."}]}
+      ]
+    }
+  ]
+}

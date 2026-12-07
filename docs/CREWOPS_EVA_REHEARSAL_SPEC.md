@@ -1,0 +1,49 @@
+# ANALOG-X CrewOps: EVA science-rehearsal specification
+
+**Release status:** first offline tabletop prototype; not certified astronaut training or flight software.  
+**Scope:** rehearse science-task planning, observation records, sampling metadata, tool awareness, human–robot handoffs and debriefs in an Earth analog research context.
+
+## Why this module exists
+
+Planetary surface science requires crews to combine geology knowledge, observations, navigation, tools, sample documentation, communications and operational coordination. NASA's Artemis geology-training material describes field skills, science objectives, traverses, observations, camera use, cue cards, tools, logistics and data/sample handling as integrated training elements. See the NASA Artemis geology training presentation (28 May 2025): https://ntrs.nasa.gov/api/citations/20250004946
+
+CrewOps takes that human-science workflow as its design context. It is not attempting to reproduce an astronaut training system, EVA suit simulator, mission control system or NASA procedure.
+
+## First prototype capabilities
+
+- Two versioned tabletop scenarios: lunar field geology and Mars aeolian-process documentation.
+- Editable task selection and duration assumptions.
+- Per-task roles, tools and scientific purpose.
+- A time-budget check and explicit over-budget warning.
+- A rehearsal task log with completion status.
+- Injected information-quality and instrumentation interruptions.
+- A debrief JSON export with UTC timestamp, task completion and lessons learned.
+- Browser-local operation; no account or upload service.
+
+## Research hypothesis
+
+A structured, evidence-aware rehearsal that links a planetary science objective to task sequence, tools, station observations and data-quality decisions may improve the completeness and traceability of analog field records.
+
+This hypothesis is not yet tested. A future evaluation should compare the completeness, error rate, time and reviewer-rated quality of field records produced with and without the CrewOps workflow. Participants should be appropriately trained; the protocol should be reviewed by human-factors and field-science specialists.
+
+## Planned research increments
+
+1. Validate task wording and cue cards with field geologists and planetary science educators.
+2. Add suited-task and glove-use usability tests only with an appropriate training partner and approved test protocol.
+3. Add a rover handoff data contract and replayable sensor observation packets.
+4. Add time-tagged image, waypoint and sample identifiers linked to the existing Field Evidence Passport.
+5. Test communication-delay and disconnected-operation scenarios using synthetic delays, clearly marked as simulations.
+6. Evaluate crew workload using an established, approved instrument selected with human-factors researchers; do not invent a workload score.
+7. Obtain institutional ethics and safety review before collecting participant performance data.
+
+## Explicit non-goals
+
+CrewOps does not provide medical advice, life-support procedures, EVA safety limits, suit-control instructions, real-time navigation commands, mission authorization or astronaut proficiency certification. Earth terrain metrics in ANALOG-X are not route-safety evidence. A tabletop completion percentage is not a human-performance certification.
+
+## Source and governance
+
+- NASA Artemis geology-training presentation, 28 May 2025: https://ntrs.nasa.gov/api/citations/20250004946
+- NASA report, Preparing for Lunar Exploration: Geology and Field Training for Astronauts: https://ntrs.nasa.gov/citations/20220010492
+- NASA Spacewalking Tools educational resource: https://www.nasa.gov/suits-and-rovers/spacewalking-tools/
+
+All task durations in the scenario manifest are illustrative planning assumptions. They must be calibrated through a suitable study before being used for operational planning.
