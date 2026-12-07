@@ -28,7 +28,7 @@ Do not force a positive or negative label merely to complete the form.
 ## How to use the reviewer desk
 
 1. Open [independent-review.html](../independent-review.html).
-2. Enter your name, affiliation, relevant qualification and the actual review timestamp in UTC. The date-time control has no timezone, so enter the UTC clock time rather than your local time.
+2. Enter your name, affiliation, relevant qualification, a conflict-of-interest declaration (write “None declared” where applicable), and the actual review timestamp in UTC. The date-time control has no timezone, so enter the UTC clock time rather than your local time.
 3. Confirm that you are assessing the cases independently of ANALOG-X scores and ranks.
 4. Review the stated reference target, approximate area locator and spatial support. Use independent sources, not an ANALOG-X rank or score. The area locator is deliberately coarse; when the available evidence cannot isolate the stated candidate area well enough, use “insufficient evidence” rather than guessing.
 5. Select a response, cite evidence references and explain the task-specific rationale and limitations.
@@ -41,8 +41,9 @@ The interface can import a previously exported response JSON into the same brows
 
 For positive and negative labels, cite at least one independent reference: a DOI, official dataset/product ID, published map, stable URL or documented first-hand expertise. Explain what the cited source establishes and what it does not establish.
 
-Each binary label requires:
+Each completed assessment requires:
 - reviewer name, affiliation and relevant qualification;
+- a conflict-of-interest declaration, including “None declared” where applicable;
 - review timestamp as an ISO 8601 UTC date-time ending in `Z` (for example, `YYYY-MM-DDTHH:MM:SS.sssZ`);
 - a target-specific rationale and criterion version;
 - confidence from 1 to 5;
