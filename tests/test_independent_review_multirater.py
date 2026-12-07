@@ -30,6 +30,7 @@ def make_review(name="Reviewer One", affiliation="External University", label="p
         "reviewer_name": name,
         "reviewer_affiliation": affiliation,
         "reviewer_qualification": "Planetary geomorphology",
+        "conflict_of_interest": "None declared; no prior ANALOG-X involvement.",
         "review_date_utc": "2026-12-07T12:00:00Z",
         "confidence_1_to_5": 4,
         "independent_of_analogx_score": True,
@@ -52,6 +53,7 @@ def make_packet(review=None, target="mars"):
                 "reviewer_name": None,
                 "reviewer_affiliation": None,
                 "reviewer_qualification": None,
+                "conflict_of_interest": None,
                 "review_date_utc": None,
                 "confidence_1_to_5": None,
                 "independent_of_analogx_score": None,
@@ -79,6 +81,19 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertNotIn("candidate_id", archive["records"][0])
         self.assertNotIn("spatial_group", archive["records"][0])
         self.assertNotIn("core_terrain_index", archive["records"][0])
+
+    def test_conflict_of_interest_declaration_is_required_and_archived(self):
+        review = make_review()
+        review.pop("conflict_of_interest")
+        with self.assertRaisesRegex(ValueError, "conflict_of_interest is required"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+        archived, _ = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        self.assertEqual(
+            archived["records"][0]["conflict_of_interest"],
+            "None declared; no prior ANALOG-X involvement.",
+        )
 
     def test_inconclusive_and_insufficient_evidence_responses_are_retained(self):
         inconclusive = intake.convert_response_packet(
