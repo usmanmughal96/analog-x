@@ -104,5 +104,14 @@ class ResearchModuleContractTests(unittest.TestCase):
             self.assertIn(path, service_worker)
 
 
+    def test_independent_review_desk_captures_conflicts_and_enforces_complete_decisions(self):
+        html = (ROOT / "independent-review.html").read_text(encoding="utf-8")
+        self.assertIn('id="conflictOfInterest"', html)
+        self.assertIn("conflict_of_interest:d.conflictOfInterest", html)
+        self.assertIn('if(!$("confidence").value)', html)
+        self.assertIn('label==="insufficient_evidence"', html)
+        self.assertIn("conflict declaration", html.lower())
+
+
 if __name__ == "__main__":
     unittest.main()
