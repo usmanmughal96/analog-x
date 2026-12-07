@@ -45,7 +45,8 @@ def run_local_qaoa(
 
     observable = to_sparse_pauli_op(model)
     ansatz = QAOAAnsatz(cost_operator=observable, reps=reps)
-    parameters = list(ansatz.parameters)
+    # Sort by stable parameter name so bindings do not depend on process hash order.
+    parameters = sorted(ansatz.parameters, key=lambda parameter: parameter.name)
     if len(parameters) != 2 * reps:
         raise RuntimeError(
             f"Expected {2 * reps} QAOA parameters for reps={reps}; received {len(parameters)}"
@@ -131,6 +132,7 @@ def run_local_qaoa(
             "maxiter": maxiter,
             "random_seed": seed,
             "initialization_strategy": initialization,
+            "parameter_order": [parameter.name for parameter in parameters],
             "initial_parameters": [float(value) for value in initial],
         },
         "optimization": {
