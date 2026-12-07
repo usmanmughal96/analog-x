@@ -1,6 +1,6 @@
 # ANALOG-X Quantum Mission Design Lab
 
-**Release status:** first QUBO formulation and exact classical baseline implemented; IBM Qiskit hardware execution not yet performed.  
+**Release status:** QUBO and exact classical baseline implemented; local ideal-statevector QAOA runner implemented; IBM Qiskit hardware execution not yet performed.  
 **Research question:** can hybrid quantum-classical optimisation help select a diverse, constraint-respecting set of Earth field sites for a defined planetary experiment campaign?
 
 ## Why this is a suitable quantum-computing experiment
@@ -54,6 +54,16 @@ From the repository root:
     python quantum/field_campaign_qubo.py --input quantum/examples/pakistan_field_campaign.json --output quantum/field_campaign_qubo_report.json
 
 This requires only the Python standard library.
+
+## Local Qiskit statevector experiment (no account or hardware)
+
+Use Qiskit's reference primitives to run an ideal, local statevector QAOA experiment:
+
+    python quantum/local_qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --output quantum/local_qaoa_result.json --reps 1 --shots 2000 --maxiter 80 --seed 7
+
+The script uses `StatevectorEstimator` for exact expectation-value evaluation and `StatevectorSampler` for finite-shot output sampling. It compares the best feasible sampled portfolio with the exact classical baseline, validates the encoded site-count and budget constraints, and records the energy gap and feasible-shot fraction.
+
+This is an ideal, noiseless statevector simulation, not a model of IBM hardware noise, device calibration, queue time or hardware performance. A successful local run is not evidence of quantum advantage. See IBM's [exact Qiskit SDK primitive simulation guide](https://quantum.cloud.ibm.com/docs/en/qiskit/simulate-with-qiskit-sdk-primitives) and [primitive implementation overview](https://qiskit.qotlabs.org/docs/guides/primitives).
 
 ## Optional IBM Quantum execution
 
