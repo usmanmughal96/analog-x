@@ -35,14 +35,36 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("crewops.html", index)
         self.assertIn("analog-scouts.html", index)
 
+    def test_scout_comparison_flow_is_provenance_gated_and_privacy_preserving(self):
+        scouts = (ROOT / "analog-scouts.html").read_text()
+        script = (ROOT / "assets/analogx-scouts.js").read_text()
+        self.assertIn('id="campaignId"', scouts)
+        self.assertIn('id="contributorCode"', scouts)
+        self.assertIn('id="contributionFiles"', scouts)
+        self.assertIn("source.sha256", script)
+        self.assertIn("candidate_overlap_for_expert_review", script)
+        self.assertIn("not_validated_consensus", script)
+
+    def test_new_module_assets_are_precached_using_the_html_request_urls(self):
+        service_worker = (ROOT / "service-worker.js").read_text()
+        self.assertIn('CACHE_VERSION="analogx-offline-v31"', service_worker)
+        for path in (
+            '"./assets/analogx-crewops.js"',
+            '"./assets/analogx-crewops.css"',
+            '"./assets/analogx-scouts.js"',
+            '"./assets/analogx-scouts.css"',
+        ):
+            self.assertIn(path, service_worker)
+        self.assertNotIn('"./assets/analogx-scouts.js?v=20261207"', service_worker)
+
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v30"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v31"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
-            '"./assets/analogx-crewops.js?v=20261207"',
-            '"./assets/analogx-scouts.js?v=20261207"',
+            '"./assets/analogx-crewops.js"',
+            '"./assets/analogx-scouts.js"',
             '"./data/crewops/scenario_manifest.json"',
             '"./data/citizen_science/task_manifest.json"',
         ):
