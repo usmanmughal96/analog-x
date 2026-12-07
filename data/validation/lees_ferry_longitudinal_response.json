@@ -1,0 +1,755 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "exploratory_within_setting_repeated_measurement_trend_diagnostic",
+  "source": {
+    "publisher": "U.S. Geological Survey",
+    "dataset": "Threshold friction velocities for aeolian transport of river-sourced sand, with related moisture content, grain size, topographic, and wind data from Lees Ferry, Arizona",
+    "publication_doi": "10.1029/2022JF006816",
+    "data_release_doi": "10.5066/P91WBUYO",
+    "license": "CC0 1.0 Universal",
+    "source_csv": "data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv",
+    "source_file_sha256": "b58b83f28cb0f9d2868d04b992ec5b70e739639657bd9158905e53cf794950f7",
+    "source_record_count": 40,
+    "study_period": "2021-03-15 to 2021-03-20"
+  },
+  "method": {
+    "analysis_unit": "Published coordinate location nested within the source Site setting",
+    "coordinate_pairing": "Site + NAD83 latitude/longitude rounded to 8 decimals; no spatial buffer, relocation or cross-setting pooling.",
+    "within_day_aggregation": "Median of rows with both Volumetric_Water and PI-SWERL_u*t at each Site, coordinate pair and source Day index.",
+    "trend_estimator": "Per-location Theil-Sen slope: median of all pairwise slopes between daily paired medians, using the source Day index as time.",
+    "units": {
+      "moisture": "source percent-by-volume per study-day index",
+      "empirical_threshold": "m s-1 per study-day index"
+    },
+    "theoretical_threshold_columns_excluded": [
+      "Fecan_u*td",
+      "Bagnold_u*t",
+      "FecanBagnold_u*tw",
+      "ShaoLu_u*t",
+      "FecanShaoLu_u*tw"
+    ],
+    "site_aggregation": "Compute one slope per coordinate location, then summarize slopes within each source Site setting.",
+    "sensitivity": "Leave-one-coordinate-location-out range of the median site-level slope; a sensitivity diagnostic, not a confidence interval or inferential test."
+  },
+  "quality_accounting": {
+    "input_rows": 40,
+    "excluded_rows": {
+      "invalid_coordinate": 0,
+      "invalid_day": 0,
+      "missing_paired_metric": 0
+    },
+    "eligible_coordinate_locations_with_two_or_more_paired_days": 12,
+    "settings_kept_separate": [
+      "Dunefield",
+      "Sandbar"
+    ]
+  },
+  "sites": {
+    "Dunefield": {
+      "eligible_coordinate_locations": 4,
+      "paired_day_count_by_location": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "moisture": {
+        "median_per_location_theil_sen_slope": 1.08222608,
+        "q1_per_location_slope": 0.36442307,
+        "q3_per_location_slope": 2.1865384,
+        "minimum_per_location_slope": 0.13251748,
+        "maximum_per_location_slope": 3.57797193,
+        "decreasing_locations": 0,
+        "increasing_locations": 4,
+        "flat_locations": 0,
+        "leave_one_location_out_median_slope_range": {
+          "minimum": 0.44172493,
+          "maximum": 1.72272723,
+          "fits": 4
+        }
+      },
+      "empirical_threshold": {
+        "median_per_location_theil_sen_slope": -0.01197872,
+        "q1_per_location_slope": -0.01811115,
+        "q3_per_location_slope": -0.00211939,
+        "minimum_per_location_slope": -0.0316848,
+        "maximum_per_location_slope": 0.02263494,
+        "decreasing_locations": 3,
+        "increasing_locations": 1,
+        "flat_locations": 0,
+        "leave_one_location_out_median_slope_range": {
+          "minimum": -0.0135866,
+          "maximum": -0.01037084,
+          "fits": 4
+        }
+      },
+      "locations_with_concordant_trend_directions": 1
+    },
+    "Sandbar": {
+      "eligible_coordinate_locations": 8,
+      "paired_day_count_by_location": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "moisture": {
+        "median_per_location_theil_sen_slope": -1.71168411,
+        "q1_per_location_slope": -2.66875478,
+        "q3_per_location_slope": -0.80568787,
+        "minimum_per_location_slope": -3.23931616,
+        "maximum_per_location_slope": -0.12500816,
+        "decreasing_locations": 8,
+        "increasing_locations": 0,
+        "flat_locations": 0,
+        "leave_one_location_out_median_slope_range": {
+          "minimum": -2.41108191,
+          "maximum": -1.0122863,
+          "fits": 8
+        }
+      },
+      "empirical_threshold": {
+        "median_per_location_theil_sen_slope": -0.13712716,
+        "q1_per_location_slope": -0.17296095,
+        "q3_per_location_slope": -0.09282788,
+        "minimum_per_location_slope": -0.21303314,
+        "maximum_per_location_slope": -0.01609909,
+        "decreasing_locations": 8,
+        "increasing_locations": 0,
+        "flat_locations": 0,
+        "leave_one_location_out_median_slope_range": {
+          "minimum": -0.1533211,
+          "maximum": -0.12093323,
+          "fits": 8
+        }
+      },
+      "locations_with_concordant_trend_directions": 8
+    }
+  },
+  "location_trends": [
+    {
+      "site": "Dunefield",
+      "latitude_nad83": 36.86094447,
+      "longitude_nad83": -111.5980799,
+      "source_location_ids": [
+        "LFD4.0",
+        "LFD4.2"
+      ],
+      "day_indices": [
+        0,
+        2
+      ],
+      "paired_day_count": 2,
+      "paired_row_counts_by_day": [
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 0,
+          "volumetric_water_raw": 1.92875774,
+          "empirical_pi_swerl_u_star_t_raw": 0.57175954,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 5.37421219,
+          "empirical_pi_swerl_u_star_t_raw": 0.54458634,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": 1.72272723,
+      "theil_sen_empirical_threshold_slope_per_day": -0.0135866,
+      "moisture_trend": "increasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": false,
+      "endpoint_delta_moisture_raw": 3.44545445,
+      "endpoint_delta_empirical_threshold_raw": -0.0271732
+    },
+    {
+      "site": "Dunefield",
+      "latitude_nad83": 36.8611765,
+      "longitude_nad83": -111.5976894,
+      "source_location_ids": [
+        "LFD3.0",
+        "LFD3.2"
+      ],
+      "day_indices": [
+        0,
+        2
+      ],
+      "paired_day_count": 2,
+      "paired_row_counts_by_day": [
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 0,
+          "volumetric_water_raw": 3.69565746,
+          "empirical_pi_swerl_u_star_t_raw": 0.54366041,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 3.96069241,
+          "empirical_pi_swerl_u_star_t_raw": 0.4802908,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": 0.13251748,
+      "theil_sen_empirical_threshold_slope_per_day": -0.0316848,
+      "moisture_trend": "increasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": false,
+      "endpoint_delta_moisture_raw": 0.26503496,
+      "endpoint_delta_empirical_threshold_raw": -0.06336961
+    },
+    {
+      "site": "Dunefield",
+      "latitude_nad83": 36.86131244,
+      "longitude_nad83": -111.5974776,
+      "source_location_ids": [
+        "LFD2.0",
+        "LFD2.2"
+      ],
+      "day_indices": [
+        0,
+        2
+      ],
+      "paired_day_count": 2,
+      "paired_row_counts_by_day": [
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 0,
+          "volumetric_water_raw": 5.2858672,
+          "empirical_pi_swerl_u_star_t_raw": 0.54514039,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 12.44181107,
+          "empirical_pi_swerl_u_star_t_raw": 0.59041027,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": 3.57797193,
+      "theil_sen_empirical_threshold_slope_per_day": 0.02263494,
+      "moisture_trend": "increasing",
+      "empirical_threshold_trend": "increasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": 7.15594387,
+      "endpoint_delta_empirical_threshold_raw": 0.04526988
+    },
+    {
+      "site": "Dunefield",
+      "latitude_nad83": 36.86146798,
+      "longitude_nad83": -111.5971766,
+      "source_location_ids": [
+        "LFD1.0",
+        "LFD1.2"
+      ],
+      "day_indices": [
+        0,
+        2
+      ],
+      "paired_day_count": 2,
+      "paired_row_counts_by_day": [
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 0,
+          "volumetric_water_raw": 3.69565746,
+          "empirical_pi_swerl_u_star_t_raw": 0.69292886,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 4.57910732,
+          "empirical_pi_swerl_u_star_t_raw": 0.67218718,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": 0.44172493,
+      "theil_sen_empirical_threshold_slope_per_day": -0.01037084,
+      "moisture_trend": "increasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": false,
+      "endpoint_delta_moisture_raw": 0.88344986,
+      "endpoint_delta_empirical_threshold_raw": -0.02074168
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85446746,
+      "longitude_nad83": -111.605023,
+      "source_location_ids": [
+        "RX7.1",
+        "RX7.2",
+        "RX7.3",
+        "RX7.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 4.51196513,
+          "empirical_pi_swerl_u_star_t_raw": 0.80342089,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 5.74967838,
+          "empirical_pi_swerl_u_star_t_raw": 0.70665199,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 4.55702107,
+          "empirical_pi_swerl_u_star_t_raw": 0.56905537,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 4.35824485,
+          "empirical_pi_swerl_u_star_t_raw": 0.61565511,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -0.12500816,
+      "theil_sen_empirical_threshold_slope_per_day": -0.07967875,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -0.15372028,
+      "endpoint_delta_empirical_threshold_raw": -0.18776579
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85489509,
+      "longitude_nad83": -111.6046516,
+      "source_location_ids": [
+        "RX1.1",
+        "RX1.2",
+        "RX1.3",
+        "RX1.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 7.47240561,
+          "empirical_pi_swerl_u_star_t_raw": 0.48919615,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 6.19140331,
+          "empirical_pi_swerl_u_star_t_raw": 0.43176623,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 4.95457351,
+          "empirical_pi_swerl_u_star_t_raw": 0.42355872,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 5.10917723,
+          "empirical_pi_swerl_u_star_t_raw": 0.41722414,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -1.0122863,
+      "theil_sen_empirical_threshold_slope_per_day": -0.01609909,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -2.36322838,
+      "endpoint_delta_empirical_threshold_raw": -0.07197201
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85507814,
+      "longitude_nad83": -111.6044772,
+      "source_location_ids": [
+        "RX2.1",
+        "RX2.2",
+        "RX2.3",
+        "RX2.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 30.35375698,
+          "empirical_pi_swerl_u_star_t_raw": 1.06028019,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 25.82607645,
+          "empirical_pi_swerl_u_star_t_raw": 0.81481915,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 32.34151917,
+          "empirical_pi_swerl_u_star_t_raw": 0.57418651,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 19.86278989,
+          "empirical_pi_swerl_u_star_t_raw": 0.50397929,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -3.23931616,
+      "theil_sen_empirical_threshold_slope_per_day": -0.21303314,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -10.49096709,
+      "endpoint_delta_empirical_threshold_raw": -0.5563009
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85542892,
+      "longitude_nad83": -111.604395,
+      "source_location_ids": [
+        "RX3.1",
+        "RX3.2",
+        "RX3.3",
+        "RX3.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 16.19647298,
+          "empirical_pi_swerl_u_star_t_raw": 1.06314982,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 13.12648471,
+          "empirical_pi_swerl_u_star_t_raw": 0.73390431,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 9.7031165,
+          "empirical_pi_swerl_u_star_t_raw": 0.64970592,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 10.93994631,
+          "empirical_pi_swerl_u_star_t_raw": 0.5901456,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -2.41108191,
+      "theil_sen_empirical_threshold_slope_per_day": -0.12093323,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -5.25652667,
+      "endpoint_delta_empirical_threshold_raw": -0.47300422
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85555995,
+      "longitude_nad83": -111.603627,
+      "source_location_ids": [
+        "TX2.1",
+        "TX2.2",
+        "TX2.3",
+        "TX2.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 42.03738138,
+          "empirical_pi_swerl_u_star_t_raw": 1.11177077,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 40.9551553,
+          "empirical_pi_swerl_u_star_t_raw": 0.96395247,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 38.90113438,
+          "empirical_pi_swerl_u_star_t_raw": 0.73329676,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 39.3870318,
+          "empirical_pi_swerl_u_star_t_raw": 0.65510914,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -0.98283797,
+      "theil_sen_empirical_threshold_slope_per_day": -0.1533211,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -2.65034958,
+      "endpoint_delta_empirical_threshold_raw": -0.45666163
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85564683,
+      "longitude_nad83": -111.6037259,
+      "source_location_ids": [
+        "TX3.1",
+        "TX3.2",
+        "TX3.3",
+        "TX3.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 40.71220659,
+          "empirical_pi_swerl_u_star_t_raw": 1.09277109,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 41.86069141,
+          "empirical_pi_swerl_u_star_t_raw": 0.90584827,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 39.98336046,
+          "empirical_pi_swerl_u_star_t_raw": 0.6608246,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 40.16005043,
+          "empirical_pi_swerl_u_star_t_raw": 0.5744444,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -0.27423756,
+      "theil_sen_empirical_threshold_slope_per_day": -0.17984919,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -0.55215616,
+      "endpoint_delta_empirical_threshold_raw": -0.51832669
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85572699,
+      "longitude_nad83": -111.6038234,
+      "source_location_ids": [
+        "TX4.1",
+        "TX4.2",
+        "TX4.3",
+        "TX4.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 38.41523695,
+          "empirical_pi_swerl_u_star_t_raw": 1.02906846,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 34.06424639,
+          "empirical_pi_swerl_u_star_t_raw": 0.8630159,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 29.95620454,
+          "empirical_pi_swerl_u_star_t_raw": 0.57414392,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 32.67281286,
+          "empirical_pi_swerl_u_star_t_raw": 0.51984123,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -3.01109161,
+      "theil_sen_empirical_threshold_slope_per_day": -0.17066487,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -5.74242409,
+      "endpoint_delta_empirical_threshold_raw": -0.50922724
+    },
+    {
+      "site": "Sandbar",
+      "latitude_nad83": 36.85580464,
+      "longitude_nad83": -111.6039097,
+      "source_location_ids": [
+        "TX5.1",
+        "TX5.2",
+        "TX5.3",
+        "TX5.4"
+      ],
+      "day_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paired_day_count": 4,
+      "paired_row_counts_by_day": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "daily_paired_medians": [
+        {
+          "day_index": 1,
+          "volumetric_water_raw": 34.3513676,
+          "empirical_pi_swerl_u_star_t_raw": 0.7979953,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 2,
+          "volumetric_water_raw": 31.12677561,
+          "empirical_pi_swerl_u_star_t_raw": 0.81981435,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 3,
+          "volumetric_water_raw": 27.28376872,
+          "empirical_pi_swerl_u_star_t_raw": 0.64078116,
+          "paired_source_rows": 1
+        },
+        {
+          "day_index": 4,
+          "volumetric_water_raw": 28.69728849,
+          "empirical_pi_swerl_u_star_t_raw": 0.5342683,
+          "paired_source_rows": 1
+        }
+      ],
+      "theil_sen_moisture_slope_per_day": -2.55464251,
+      "theil_sen_empirical_threshold_slope_per_day": -0.09721093,
+      "moisture_trend": "decreasing",
+      "empirical_threshold_trend": "decreasing",
+      "trend_direction_concordant": true,
+      "endpoint_delta_moisture_raw": -5.65407911,
+      "endpoint_delta_empirical_threshold_raw": -0.263727
+    }
+  ],
+  "interpretation_limits": [
+    "One five-day low-steady-flow Lees Ferry campaign; four Dunefield and eight Sandbar locations are purposively sampled and spatially clustered.",
+    "Theil-Sen slopes summarize within-location temporal co-variation; they do not establish a causal moisture effect on threshold or a transferable physical law.",
+    "Source Day index and instrument-derived PI-SWERL threshold are campaign-specific; no conversion to natural-wind transport rates or Mars thresholds is attempted.",
+    "This external USGS study is not an ANALOG-X candidate-site field observation, independent planetary label, or Earth-to-Moon/Mars validation.",
+    "Leave-one-location-out ranges measure sensitivity to individual coordinate locations and are not confidence intervals."
+  ]
+}
