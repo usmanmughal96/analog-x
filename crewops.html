@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrewOps | ANALOG-X</title>
+<meta name="description" content="Evidence-aware astronaut and field-science rehearsal scenarios for planetary analog research.">
+<link rel="stylesheet" href="assets/analogx-crewops.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./index.html">ANALOG-X <span>CREWOPS</span></a>
+  <nav><a href="./index.html">Research console</a><a href="./field-validation.html">Field kit</a><a href="./mission-readiness.html">Evidence gates</a><a href="./analog-scouts.html">Analog Scouts</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">HUMAN SURFACE SCIENCE · REHEARSAL WORKSPACE</p>
+    <h1>Prepare the crew to do the science.</h1>
+    <p>Build a tabletop rehearsal for planetary field science: define objectives, sequence observations, track tools and time, practise documentation, and review what the crew completed.</p>
+  </section>
+  <div class="scope" role="note"><strong>Research prototype, not flight software.</strong> Scenarios are illustrative training exercises. They do not provide EVA procedures, medical or life-support guidance, route safety, mission authorization, or NASA-approved astronaut training. Real training must be designed and approved by qualified mission, geology and human-factors teams.</div>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">01 / DEFINE THE REHEARSAL</p><h2>Mission setup</h2></div><span class="tag">LOCAL · OFFLINE CAPABLE</span></div>
+    <div class="form-grid">
+      <label>Scenario
+        <select id="scenario"></select>
+      </label>
+      <label>Rehearsal duration
+        <select id="timeBudget"><option value="90">90 minutes</option><option value="120">2 hours</option><option value="150" selected>2.5 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select>
+      </label>
+      <label>Training environment / site context
+        <input id="siteContext" value="Example Earth analog training area — not selected or approved">
+      </label>
+      <label>Crew configuration
+        <select id="crewConfig"><option>Two-person field science team</option><option>Science lead + EVA operator + rover support</option><option>Four-person field science team</option><option>Single researcher tabletop rehearsal</option></select>
+      </label>
+      <label class="wide">Primary science objective
+        <input id="objective" value="Practise evidence-based field observations and sample documentation">
+      </label>
+    </div>
+    <div class="notice-line" id="scenarioScope"></div>
+  </section>
+  <section class="work-grid">
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">02 / PLAN THE SCIENCE</p><h2>Task sequence</h2></div><span class="tag" id="taskCount">0 tasks</span></div>
+      <p class="muted">Select tasks that fit the rehearsal. Durations are editable planning estimates, not certified EVA timing values.</p>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><div><p class="eyebrow">03 / RESOURCE CHECK</p><h2>Rehearsal budget</h2></div></div>
+      <div class="metric-grid">
+        <div class="metric"><b id="plannedMinutes">0</b><span>planned minutes</span></div>
+        <div class="metric"><b id="remainingMinutes">150</b><span>time remaining</span></div>
+        <div class="metric"><b id="toolCount">0</b><span>distinct tool types</span></div>
+      </div>
+      <div class="budget-track"><i id="budgetBar"></i></div>
+      <p id="budgetStatus" class="budget-status">Select tasks to build a schedule.</p>
+      <div class="tool-list" id="toolList"></div>
+      <div class="actions">
+        <button class="primary" id="start">Start rehearsal</button>
+        <button class="secondary" id="reorder">Order by priority</button>
+        <button class="secondary" id="incident">Inject a scenario interruption</button>
+        <button class="secondary" id="export" disabled>Export debrief JSON</button>
+      </div>
+    </aside>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">04 / RUN THE TABLETOP EXERCISE</p><h2>Timeline and crew log</h2></div><span class="tag" id="runState">NOT STARTED</span></div>
+    <div id="timeline" class="timeline"><p class="muted">Start the rehearsal to activate the task log.</p></div>
+    <div id="incidentBox" class="incident" hidden></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">05 / LEARN FROM THE REHEARSAL</p><h2>Science debrief</h2></div><span class="tag">NOT A PERFORMANCE CERTIFICATION</span></div>
+    <div class="debrief-grid">
+      <div><b id="completionSummary">No rehearsal run yet</b><p class="muted" id="completionDetail">Complete selected tasks and record interruptions to create a debrief.</p></div>
+      <label>What should change next time?
+        <textarea id="lessons" rows="4" placeholder="Record observations, unclear instructions, missing tools, data-quality issues, or changes to the next rehearsal."></textarea>
+      </label>
+    </div>
+  </section>
+  <footer>ANALOG-X CrewOps prototype · Scenario definitions are versioned in data/crewops/scenario_manifest.json · No records are uploaded.</footer>
+</main>
+<script src="assets/analogx-crewops.js" defer></script>
+</body>
+</html>

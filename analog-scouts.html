@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analog Scouts | ANALOG-X</title>
+<meta name="description" content="A local-first citizen-science annotation pilot for planetary analog image interpretation.">
+<link rel="stylesheet" href="assets/analogx-scouts.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./index.html">ANALOG-X <span>ANALOG SCOUTS</span></a>
+  <nav><a href="./index.html">Research console</a><a href="./crewops.html">CrewOps</a><a href="./field-validation.html">Field kit</a><a href="./mission-readiness.html">Evidence gates</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">CITIZEN SCIENCE PILOT · HUMAN-ASSISTED IMAGE INTERPRETATION</p>
+    <h1>Help map the evidence behind planetary analog research.</h1>
+    <p>Annotate visible landforms in approved Earth, Moon or Mars images. Each contribution is a provisional observation with source provenance, not an automatic scientific label.</p>
+  </section>
+  <div class="scope"><strong>Independent research pilot — not an official NASA citizen-science project.</strong> Use only images you are authorized to analyze. Contributions stay in your browser until you explicitly export a JSON record. This prototype does not upload images or annotations.</div>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">01 / SOURCE PROVENANCE</p><h2>Describe the image</h2></div><span class="tag">LOCAL ONLY</span></div>
+    <div class="form-grid">
+      <label>Target body / environment
+        <select id="body"><option>Earth</option><option>Moon</option><option>Mars</option></select>
+      </label>
+      <label>Observation task
+        <select id="task"><option value="aeolian">Aeolian bedform morphology</option><option value="surface_units">Surface-unit boundary</option><option value="obstacle">Boulder or obstacle observations</option></select>
+      </label>
+      <label>Source dataset or accession ID
+        <input id="sourceId" placeholder="e.g. product ID, scene ID or image accession">
+      </label>
+      <label>Image title / description
+        <input id="sourceTitle" placeholder="Short description of the scene">
+      </label>
+      <label class="wide">Source URL or catalogue record
+        <input id="sourceUrl" type="url" placeholder="https://...">
+      </label>
+      <label>Image acquisition date
+        <input id="acquired" type="date">
+      </label>
+      <label>Reuse status
+        <select id="license"><option value="unknown">Unknown — export remains provisional</option><option value="public_domain">Public domain / government work (verify source)</option><option value="cc_by">CC BY (record version)</option><option value="cc_by_sa">CC BY-SA (record version)</option><option value="permission">Permission obtained (retain proof separately)</option><option value="restricted">Restricted / do not redistribute</option></select>
+      </label>
+    </div>
+    <div class="upload-row">
+      <label class="upload-button">Choose an image<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <span id="imageStatus">No image loaded · maximum 20 MB</span>
+    </div>
+  </section>
+  <section class="work-grid">
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">02 / ANNOTATE VISIBLE FEATURES</p><h2>Image workspace</h2></div><span class="tag" id="annotationCount">0 annotations</span></div>
+      <div class="toolbar">
+        <label>Geometry <select id="geometry"><option value="point">Point</option><option value="line">Line (two clicks)</option></select></label>
+        <label>Feature label <select id="featureLabel"></select></label>
+        <label>Confidence <select id="confidence"><option value="1">Low</option><option value="2" selected>Moderate</option><option value="3">High</option></select></label>
+      </div>
+      <div class="canvas-wrap"><canvas id="imageCanvas" width="900" height="560" aria-label="Uploaded image annotation canvas"></canvas><div id="canvasPlaceholder">Load an approved image to begin. Click once to mark a point or twice to draw a line.</div></div>
+      <p id="drawStatus" class="muted">No image loaded.</p>
+      <div class="actions"><button id="undo" class="secondary" disabled>Undo last annotation</button><button id="clear" class="secondary" disabled>Clear annotations</button></div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><div><p class="eyebrow">03 / QUALITY AND EXPORT</p><h2>Contribution record</h2></div></div>
+      <div class="quality-list">
+        <div><b>Image source</b><span id="sourceState">Not described</span></div>
+        <div><b>Reuse status</b><span id="licenseState">Unknown</span></div>
+        <div><b>Annotation geometry</b><span id="geometryState">Normalized image coordinates</span></div>
+        <div><b>Consensus</b><span>Not established — other independent contributors required</span></div>
+      </div>
+      <label class="notes">Observation notes<textarea id="notes" rows="5" placeholder="Describe only what is visible. Keep interpretation and uncertainty separate."></textarea></label>
+      <div class="actions"><button id="export" class="primary" disabled>Export annotation JSON</button><button id="reset" class="secondary">Reset task</button></div>
+      <p class="micro">Export includes image metadata and a SHA-256 checksum when supported by the browser. The image itself is not embedded in or uploaded with the JSON.</p>
+    </aside>
+  </section>
+  <section class="panel">
+    <p class="eyebrow">04 / SCIENTIFIC QUALITY STANDARD</p>
+    <h2>How contributions become useful evidence</h2>
+    <div class="quality-grid">
+      <div><b>Independent repeats</b><p>Each image should receive multiple independent annotations. Contributors must not see prior annotations before completing their own pass.</p></div>
+      <div><b>Known-control images</b><p>Mix in training and quality-control examples with expert-reviewed reference annotations. Do not publish contributor accuracy from a single image.</p></div>
+      <div><b>Expert adjudication</b><p>Retain disagreement. A qualified reviewer decides whether a proposed feature can enter a research dataset and records the basis.</p></div>
+      <div><b>Provenance first</b><p>Preserve source product, acquisition date, licence, image checksum, annotation version and the distinction between observation and interpretation.</p></div>
+    </div>
+  </section>
+  <footer>ANALOG-X Analog Scouts · Protocol: docs/ANALOG_SCOUTS_PROTOCOL.md · This is an independent prototype, not a NASA endorsement or official NASA citizen-science activity.</footer>
+</main>
+<script src="assets/analogx-scouts.js" defer></script>
+</body>
+</html>

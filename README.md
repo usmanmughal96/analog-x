@@ -95,6 +95,10 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Global Discovery Engine](https://usmanmughal96.github.io/analog-x/global-discovery.html) | Copernicus GLO-90 land-inventory screening and target-specific shortlists |
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
 | [Field Validation Kit](https://usmanmughal96.github.io/analog-x/field-validation.html) | Offline-first stations, protocols and observation capture |
+| [CrewOps EVA Science Rehearsal](https://usmanmughal96.github.io/analog-x/crewops.html) | Offline tabletop rehearsal for lunar geology and Mars aeolian field-science tasks; not certified astronaut training |
+| [CrewOps research specification](docs/CREWOPS_EVA_REHEARSAL_SPEC.md) | Scenario scope, research hypothesis, evaluation plan and human-factors validation gates |
+| [Analog Scouts annotation pilot](https://usmanmughal96.github.io/analog-x/analog-scouts.html) | Local-first citizen-science image annotation with source provenance and provisional labels only |
+| [Analog Scouts protocol](docs/ANALOG_SCOUTS_PROTOCOL.md) | Image-rights, training, blinding, independent replication, adjudication and privacy requirements |
 | [Mission Readiness & Evidence Gates](https://usmanmughal96.github.io/analog-x/mission-readiness.html) | Global-scan status, terrain evidence, field prerequisites and rover-suitability gaps |
 | [SUPARCO public evidence workspace](https://usmanmughal96.github.io/analog-x/suparco-evidence.html) | Five public climate portals, dated satellite-monitoring summaries and field-activity documentation—with limits preserved |
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |

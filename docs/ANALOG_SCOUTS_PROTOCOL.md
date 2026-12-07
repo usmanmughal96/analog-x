@@ -1,0 +1,70 @@
+# ANALOG-X Analog Scouts: citizen-science pilot protocol
+
+**Release status:** local annotation prototype and draft protocol; no volunteer dataset collected, no NASA affiliation, and no scientific validation claimed.
+
+## Research purpose
+
+Analog Scouts is intended to collect structured annotations of visible features in properly sourced Earth, Moon and Mars images. The initial pilot focuses on three annotation tasks:
+
+1. Aeolian bedform morphology: points and crestline segments.
+2. Visible surface-unit or texture boundaries.
+3. Boulder, block-cluster and crater-edge observations.
+
+The initial output is a provisional annotation record. It is not a mineralogical interpretation, geological map, planetary analog label, hazard assessment or rover-trafficability decision.
+
+## Why citizen science may fit
+
+NASA's researcher guidance says citizen science can help volunteers collect new data, extract value from existing data and analyze large datasets. It also recommends defining a NASA-relevant task, choosing a community/platform, creating training material and conducting a beta test. NASA says citizen-science projects must meet the same scientific standards as other SMD investigations. Guidance: https://science.nasa.gov/wp-content/uploads/2023/05/CitSci_For_Researchers_Read_Only.pdf
+
+NASA's Planetary Science Division already lists projects such as Cloudspotting on Mars and Lunar Melt. Analog Scouts should complement existing activities and use their public data only under their original reuse terms; it should not duplicate those projects or imply NASA endorsement. Directory: https://science.nasa.gov/planetary-science/psd-citizen-science/
+
+Zooniverse also invites NASA-relevant research teams to collaborate on volunteer workflows: https://www.zooniverse.org/get-involved/collaborate
+
+## First prototype
+
+- Contributors select target body/environment and one annotation task.
+- Contributors identify source product/accession, source URL, acquisition date and reuse status.
+- Contributors load a local image in the browser and create point or line annotations.
+- Image coordinates are normalized to the image footprint.
+- Exported JSON contains annotation geometry, label, confidence, timestamp, image filename, size, MIME type, reuse status and SHA-256 when browser support is available.
+- The image itself is not embedded in the export and is not uploaded.
+- Unknown or restricted rights keep the contribution provisional and block redistribution.
+
+## Proposed research-quality workflow
+
+### 1. Prepare an approved image manifest
+
+For every image, record provider, product identifier, processing level, acquisition date, spatial footprint, CRS when relevant, pixel scale, source URL, access date, license/reuse terms, SHA-256 and known image-processing steps. Do not launch volunteer tasks against a source whose reuse terms are unclear.
+
+### 2. Train and beta-test
+
+Prepare a tutorial, label definitions, scale examples, boundary cases, uncertainty guidance and a short competency check. Conduct a small beta test and revise confusing labels before wider recruitment.
+
+### 3. Blind independent annotations
+
+Target at least three independent annotators per image for the initial pilot. Hide existing annotations and expert references until the contributor submits. Mix known-control images into the queue, with control frequency and performance evaluation defined before analysis.
+
+### 4. Measure agreement and adjudicate
+
+Report annotation completeness, per-label agreement, uncertainty, inter-annotator disagreement and control-image performance. Use a suitable agreement statistic for the actual geometry and class design; do not force a single kappa statistic onto all annotation types. Preserve disagreement and send uncertain cases to qualified experts.
+
+### 5. Promote data cautiously
+
+An annotation can only be promoted from provisional to reviewed after a documented adjudicator decision, reviewer qualification, date, source reference and rationale. A reviewed image feature remains an image interpretation, not a direct field observation or a planetary analog label.
+
+## Privacy, safety and data policy
+
+- Do not ask volunteers for precise identity, home address, phone number or sensitive details.
+- Use a pseudonymous contributor token only if justified by an approved protocol.
+- Do not encourage visits to remote, hazardous, protected or restricted areas.
+- The current prototype accepts local image files only and does not transmit content.
+- Do not redistribute uploaded or exported imagery unless the source rights expressly allow it.
+- For field observations, use the separate ANALOG-X Field Validation Kit and its permissions, safety, calibration and provenance gates.
+
+## What is not yet established
+
+- No NASA citizen-science partnership, selection, funding or endorsement.
+- No volunteer recruitment or submitted records.
+- No annotation consensus or expert-adjudicated dataset.
+- No evidence that volunteer annotations improve ANALOG-X scientific results.
+- No public submission campaign should start until image rights, training, beta-test, privacy, research governance and adjudication are approved.

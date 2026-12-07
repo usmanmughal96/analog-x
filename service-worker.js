@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v29";
+const CACHE_VERSION="analogx-offline-v30";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
@@ -9,9 +9,13 @@ const APP_FILES=[
  "./assets/analogx-scout.css?v=20261114-portalfix",
  "./assets/analogx-field-passport.js?v=20261128-vercel-api3",
  "./assets/analogx-analytics.js?v=20261128",
- "./assets/analogx-field-passport.css?v=20261115-offline"
+ "./assets/analogx-field-passport.css?v=20261115-offline",
+ "./crewops.html","./analog-scouts.html",
+ "./assets/analogx-crewops.js?v=20261207","./assets/analogx-crewops.css?v=20261207",
+ "./assets/analogx-scouts.js?v=20261207","./assets/analogx-scouts.css?v=20261207"
 ];
 const DATA_FILES=[
+ "./data/crewops/scenario_manifest.json","./data/citizen_science/task_manifest.json",
  "./data/suparco/public_product_inventory.json","./data/suparco/api_ingest_report.json","./data/suparco/portal_access_audit.json","./data/suparco/api_responses/emis_atmospheric_data_2363.csv","./data/suparco/api_responses/geoforestry_forest_coverage_stats.json","./data/suparco/api_responses/geoforestry_top_districts_2025.json","./data/suparco/api_responses/geoforestry_forest_coverage_balochistan.json","./data/suparco/api_responses/geoforestry_top_districts_balochistan_2025.json","./data/suparco/api_responses/geoforestry_top_districts_sindh_2025.json","./data/suparco/api_responses/geoforestry_district_boundaries_chagai.json","./data/suparco/api_responses/geoforestry_district_boundaries_washuk.json","./data/agents/candidate_catalog.json","./data/transferability/transferability.json","./data/field_validation/campaign_plan.json","./data/analog_benchmark/regional_window_scan.json","./data/source_registry.json","./science/field_validation_protocol.json","./data/field_validation/observations.json","./data/validation/quantitative_validation.json","./data/validation/usgs_aeolian_process_reference_analysis.json","./data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv","./data/validation/independent_analog_review_packet.json","./data/validation/independent_analog_label_validation.json","./data/validation/rover_mobility_assessment.json","./data/validation/atfa_external_review_packet.json",
  "./data/planetary/pds_search.json","./data/planetary/archive_discovery.json","./data/nasa/modis_browse_index.json","./data/power/index.json",
  "./data/power/koh.json","./data/power/dallol.json","./data/power/atacama.json",
