@@ -108,6 +108,8 @@ class ResearchModuleContractTests(unittest.TestCase):
         html = (ROOT / "independent-review.html").read_text(encoding="utf-8")
         self.assertIn('id="conflictOfInterest"', html)
         self.assertIn("conflict_of_interest:d.conflictOfInterest", html)
+        self.assertIn('$("conflictOfInterest").value=review.conflict_of_interest', html)
+        self.assertIn("validUtcIso(review.review_date_utc)", html)
         self.assertIn('if(!$("confidence").value)', html)
         self.assertIn("if(!r.label)return false;", html)
         self.assertIn('label==="insufficient_evidence"', html)
