@@ -122,23 +122,40 @@ The penalty sweep changed only the cardinality and budget penalty coefficients. 
 
 Source run: [GitHub Actions Qiskit smoke and local benchmark](https://github.com/usmanmughal96/analog-x/actions/runs/47865874122).
 
-## Seed robustness and penalty sensitivity extension (7 December 2026)
+## Hash-seed-stable robustness experiment (7 December 2026)
 
-The current Qiskit CI workflow adds a four-run, seeded random-initialisation sweep to test whether the exact finite-input result was an artifact of one initial parameter vector. The QUBO coefficients, candidate set and constraints remain fixed; each run uses one QAOA repetition, COBYLA (maximum 45 iterations), 1,200 shots and a seed-controlled random initial angle vector.
+To address QAOA parameter-order variability across Python processes, the runner sorts Qiskit parameters by stable name, pins Qiskit/NumPy/SciPy versions, and executes each experiment twice under different Python hash seeds. Baseline, penalty and four-seed reports were compared byte-for-byte; all three checks passed. The observed parameter order is β[0], γ[0].
 
-| Seed | Feasible shots | Feasible rate | Objective evaluations | Best feasible energy gap |
+### Baseline
+
+The fixed-initialisation seven-qubit, one-repetition run used 1,200 shots. It produced 66 feasible shots (5.50%) and a best feasible sample matching the exact classical finite-input optimum, Hamun-i-Mashkel plus Koh-i-Sultan. This optimum covers only the supplied four-site synthetic QUBO and its analyst-set objectives.
+
+### Four-seed sensitivity
+
+| Seed | Feasible shots / 1,200 | Feasible rate | Objective evaluations | Best feasible energy gap |
 |---:|---:|---:|---:|---:|
-| 7 | 133 / 1,200 | 11.08% | 27 | 0.0 |
-| 19 | 12 / 1,200 | 1.00% | 22 | 0.0 |
-| 42 | 46 / 1,200 | 3.83% | 18 | 0.0 |
-| 101 | 51 / 1,200 | 4.25% | 22 | 0.0 |
-| **Mean** | **242 / 4,800** | **5.04%** | — | **0.0 in 4/4 runs** |
+| 7 | 49 | 4.08% | 24 | 0.575 |
+| 19 | 52 | 4.33% | 25 | 0.000 |
+| 42 | 103 | 8.58% | 18 | 0.000 |
+| 101 | 37 | 3.08% | 20 | 0.000 |
+| **Total / mean** | **241 / 4,800** | **5.02%** | — | **Exact in 3/4 runs** |
 
-All four runs recovered the same exact finite-input feasible portfolio, Hamun-i-Mashkel plus Koh-i-Sultan, with an exact energy gap of zero. However, the mean feasible-shot rate is only 5.04%; approximately 94.96% of shots were infeasible on average. The large spread across seeds (1.00%–11.08%) makes this a sensitivity finding, not evidence that QAOA reliably finds feasible solutions across problem instances.
+Seed 7 returned the feasible but suboptimal Chagai small playas plus Hispar Glacier portfolio; the other three seeds recovered the exact Hamun-i-Mashkel plus Koh-i-Sultan finite-input optimum. About 94.98% of all sampled shots were infeasible. This is an important limitation, not a hidden result.
 
-A re-run of the fixed-initialization penalty experiment in the same CI workflow gave 6.58% feasible shots at penalty 25, 6.25% at 100, and 5.50% at 1,000. Each setting's best feasible solution matched the exact finite-input energy. This single small example does not establish a universally best penalty coefficient.
+### Penalty sensitivity
 
-The machine-readable report is [qaoa_robustness_sweep_2026-12-07.json](../data/quantum/qaoa_robustness_sweep_2026-12-07.json), produced by [workflow run 47871616304](https://github.com/usmanmughal96/analog-x/actions/runs/47871616304). These are ideal local StatevectorEstimator/StatevectorSampler results: no IBM QPU, device noise, hardware job or quantum advantage is claimed. The site inputs are illustrative and abstract; the exact optimum is only for the finite QUBO supplied here.
+| Penalty weight | Feasible shots / 1,200 | Feasible rate | Best feasible energy gap |
+|---:|---:|---:|---:|
+| 25 | 48 | 4.00% | 0.000 |
+| 100 | 43 | 3.58% | 0.000 |
+| 1,000 | 66 | 5.50% | 0.000 |
+
+The fixed-initialisation penalty sweep changes only the cardinality/budget penalty coefficient on the same finite input. Its highest feasible sampling rate at penalty 1,000 is an outcome of this one toy instance, not a universal parameter recommendation.
+
+Full machine-readable output: [qaoa_robustness_sweep_2026-12-07.json](../data/quantum/qaoa_robustness_sweep_2026-12-07.json). Source run: [GitHub Actions 47876141797](https://github.com/usmanmughal96/analog-x/actions/runs/47876141797).
+
+All runs use ideal local StatevectorEstimator/StatevectorSampler simulation. No IBM QPU, device noise or remote job is involved. No quantum advantage, field logistics, campaign suitability or planetary mission claim is supported.
+
 
 ## Limits and next work
 
