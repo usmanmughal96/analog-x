@@ -11,8 +11,19 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = Path.home() / ".analogx-private" / "independent-review-responses.json"
 DECISIONS = ("positive", "negative", "inconclusive", "insufficient_evidence")
+
+
+def require_private_archive_outside_repo(path: Path) -> Path:
+    """Reject reviewer archives stored in the public repository working tree."""
+    resolved = path.expanduser().resolve()
+    try:
+        resolved.relative_to(ROOT.resolve())
+    except ValueError:
+        return resolved
+    raise ValueError("Private reviewer archive must be kept outside the repository working tree")
 
 
 def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
@@ -145,9 +156,13 @@ def main() -> None:
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--output", type=Path, help="Optional de-identified JSON report destination")
     args = parser.parse_args()
-    if not args.archive.exists():
+    try:
+        archive_path = require_private_archive_outside_repo(args.archive)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    if not archive_path.exists():
         raise SystemExit("Private response archive not found; import reviewer packets first.")
-    archive = json.loads(args.archive.read_text(encoding="utf-8"))
+    archive = json.loads(archive_path.read_text(encoding="utf-8"))
     report = build_agreement_report(archive)
     payload = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     if args.output:
