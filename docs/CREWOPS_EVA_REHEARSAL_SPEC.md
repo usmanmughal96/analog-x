@@ -73,3 +73,18 @@ The third tabletop scenario links lunar south-pole science rehearsal to evidence
 The page displays four source cards, links to local data records and source products, and copies the evidence snapshot into exported rehearsal debriefs. The panel is hidden for scenarios without an attached evidence pack. The Site04 5 m reproducibility record is included in the refreshed offline data cache.
 
 This is a tabletop exercise only. It does not generate a mission timeline, landing-site recommendation, safe traverse, astronaut proficiency result or NASA-approved procedure. Task durations are planning assumptions. Real human-factors evaluation, task validation and operational use require qualified partners, institutional review and approved procedures.
+
+
+## Mars science autonomy and delayed-ground rehearsal
+
+The fourth CrewOps scenario is a tabletop exercise in crew science autonomy, not a flight procedure. It uses an illustrative **22-minute one-way** Earth–Mars delay setting, within NASA's public trajectory-dependent range of about 4–24 minutes. A separate blackout interruption helps the team practise preserving local observations and open questions when no immediate ground response is available. The scenario does not calculate a mission trajectory, actual link schedule, relay availability or blackout duration.
+
+The eight tasks cover communication assumptions, science prioritisation, decision boundaries, traceable observation capture, anomaly triage, blackout rehearsal, a compact delayed science handover packet and debrief. The handover preserves source identifiers, uncertainty, alternatives and outstanding questions. The scenario deliberately avoids scoring crew proficiency or declaring mission readiness.
+
+NASA references:
+
+- [NASA Space Communications: 7 Things You Need to Know](https://www.nasa.gov/missions/tech-demonstration/space-communications-7-things-you-need-to-know/) — public overview of Mars light-time delay.
+- [Mars Communications Disruption and Delay](https://www.nasa.gov/wp-content/uploads/2024/01/mars-communications-disruption-and-delay.pdf) — technical analysis of trajectory-dependent disruptions and delay.
+- [NASA Human Research Program: Distance from Earth](https://www.nasa.gov/hrp/hazard-distance-from-earth/) — crew autonomy and self-sufficiency context.
+
+These sources inform the rehearsal assumptions only. They do not validate a crew-training curriculum or a specific future mission plan.
