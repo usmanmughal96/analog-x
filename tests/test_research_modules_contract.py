@@ -1,8 +1,16 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+import test_independent_review_multirater
+
+
+def load_tests(loader, standard_tests, pattern):
+    standard_tests.addTests(loader.loadTestsFromModule(test_independent_review_multirater))
+    return standard_tests
 
 
 class ResearchModuleContractTests(unittest.TestCase):
@@ -94,6 +102,15 @@ class ResearchModuleContractTests(unittest.TestCase):
             '"./data/quantum/qaoa_robustness_sweep_2026-12-07.json"',
         ):
             self.assertIn(path, service_worker)
+
+
+    def test_independent_review_desk_captures_conflicts_and_enforces_complete_decisions(self):
+        html = (ROOT / "independent-review.html").read_text(encoding="utf-8")
+        self.assertIn('id="conflictOfInterest"', html)
+        self.assertIn("conflict_of_interest:d.conflictOfInterest", html)
+        self.assertIn('if(!$("confidence").value)', html)
+        self.assertIn('label==="insufficient_evidence"', html)
+        self.assertIn("conflict declaration", html.lower())
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@
 <div class="field"><label for="reviewerName">Name *</label><input id="reviewerName" autocomplete="name" placeholder="Your name"></div>
 <div class="field"><label for="reviewerAffiliation">Affiliation *</label><input id="reviewerAffiliation" placeholder="Institution / independent affiliation"></div>
 <div class="field"><label for="reviewerQualification">Relevant qualification *</label><input id="reviewerQualification" placeholder="Planetary geology, geomorphology, etc."></div>
+<div class="field"><label for="conflictOfInterest">Potential conflicts of interest *</label><textarea id="conflictOfInterest" placeholder="Declare relevant interests, prior involvement, or write: None declared."></textarea><div class="hint">Self-reported. The project owner must verify material disclosures separately; this form does not certify independence.</div></div>
 <div class="field"><label for="reviewDate">Review timestamp (UTC) *</label><input id="reviewDate" type="datetime-local" step="1"><div class="hint">Enter the actual review clock time in UTC (24-hour clock). This control has no timezone; do not enter local time unless it is UTC.</div></div>
 <label class="checkline"><input id="independent" type="checkbox"><span>I confirm that I am assessing these cases independently of ANALOG-X ranks and scores, and did not use them to form these judgments.</span></label>
 <div class="progress"><span id="progressBar"></span></div><div class="hint" id="progressText">0 of 96 cases saved</div>
@@ -71,8 +72,8 @@ function toUtcIso(value){
 }
 function validUtcIso(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)&&Number.isFinite(Date.parse(value));}
 function selectedLabel(){const x=document.querySelector('input[name="label"]:checked');return x?x.value:"";}
-function loadIdentity(){const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}");$("reviewerName").value=d.reviewerName||"";$("reviewerAffiliation").value=d.reviewerAffiliation||"";$("reviewerQualification").value=d.reviewerQualification||"";$("reviewDate").value=typeof d.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(d.reviewDate)?d.reviewDate:"";$("independent").checked=!!d.independent;}
-function identity(){return {reviewerName:$("reviewerName").value.trim(),reviewerAffiliation:$("reviewerAffiliation").value.trim(),reviewerQualification:$("reviewerQualification").value.trim(),reviewDate:$("reviewDate").value,independent:$("independent").checked};}
+function loadIdentity(){const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}");$("reviewerName").value=d.reviewerName||"";$("reviewerAffiliation").value=d.reviewerAffiliation||"";$("reviewerQualification").value=d.reviewerQualification||"";$("conflictOfInterest").value=d.conflictOfInterest||"";$("reviewDate").value=typeof d.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(d.reviewDate)?d.reviewDate:"";$("independent").checked=!!d.independent;}
+function identity(){return {reviewerName:$("reviewerName").value.trim(),reviewerAffiliation:$("reviewerAffiliation").value.trim(),reviewerQualification:$("reviewerQualification").value.trim(),conflictOfInterest:$("conflictOfInterest").value.trim(),reviewDate:$("reviewDate").value,independent:$("independent").checked};}
 function persist(){const d=identity();d.packet=packet;localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}
 function updateProgress(){
  const cases=packet?.cases||[],saved=cases.filter(c=>c.independent_review&&c.independent_review.label).length;
@@ -119,17 +120,18 @@ function saveCurrent(){
   if(hasPartial){$("caseStatus").textContent="Choose a response or clear the unsaved notes before moving to another case.";return false;}
   saveIdentityOnly();$("caseStatus").textContent="No assessment saved for this case; you can return to it later.";return true;
  }
- if(!d.reviewerName||!d.reviewerAffiliation||!d.reviewerQualification||!d.reviewDate){$("caseStatus").textContent="Complete reviewer name, affiliation, qualification and UTC date first.";return false;}
+ if(!d.reviewerName||!d.reviewerAffiliation||!d.reviewerQualification||!d.conflictOfInterest||!d.reviewDate){$("caseStatus").textContent="Complete reviewer name, affiliation, qualification, conflict declaration and UTC date first.";return false;}
  if(!d.independent){$("caseStatus").textContent="Confirm independence from ANALOG-X scores before saving.";return false;}
  if(!["inconclusive","insufficient_evidence"].includes(label)&&!refs.length){$("caseStatus").textContent="Positive / negative assessments require at least one independent evidence reference.";return false;}
- if(!["inconclusive","insufficient_evidence"].includes(label)&&!$("confidence").value){$("caseStatus").textContent="Select a confidence value for a positive / negative assessment.";return false;}
+ if(!$("confidence").value){$("caseStatus").textContent="Select a confidence value for every completed assessment.";return false;}
+  if(label==="insufficient_evidence"&&!$("limitations").value.trim()){$("caseStatus").textContent="Explain why the available evidence is insufficient.";return false;}
  if(!$("rationale").value.trim()){$("caseStatus").textContent="Add a rationale, including the task and evidence limitations.";return false;}
  const date=toUtcIso(d.reviewDate);
  if(!date){$("caseStatus").textContent="Enter the actual review timestamp in UTC using the date-time control.";return false;}
  c.independent_review={
   label:label,criterion_version:REVIEW_VERSION,evidence_refs:refs,
   reviewer_name:d.reviewerName,reviewer_affiliation:d.reviewerAffiliation,
-  reviewer_qualification:d.reviewerQualification,review_date_utc:date,
+  reviewer_qualification:d.reviewerQualification,conflict_of_interest:d.conflictOfInterest,review_date_utc:date,
   confidence_1_to_5:Number($("confidence").value)||null,
   independent_of_analogx_score:true,rationale:$("rationale").value.trim(),
   limitations:$("limitations").value.split(";").map(x=>x.trim()).filter(Boolean)
@@ -142,9 +144,9 @@ function exportPacket(){
  const invalid=packet.cases.filter(c=>{
   const r=c.independent_review||{};
   if(!["positive","negative"].includes(r.label))return false;
-  return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5;
+  return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||!r.conflict_of_interest||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5||(["positive","negative"].includes(r.label)&&(!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())))||(r.label==="insufficient_evidence"&&(!Array.isArray(r.limitations)||!r.limitations.length));
  });
- if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" positive/negative case(s) are missing required reviewer provenance or evidence.";return;}
+ if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" completed assessment(s) are missing required reviewer provenance, conflict declaration, confidence, evidence or limitations.";return;}
  const blob=new Blob([JSON.stringify(packet,null,2)+"\n"],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="analogx-independent-review-response-"+today()+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -171,7 +173,7 @@ $("previousButton").addEventListener("click",()=>{if(saveCurrent()&&current>0){c
 $("nextButton").addEventListener("click",()=>{if(saveCurrent()&&current<packet.cases.length-1){current++;loadCase();}});
 $("exportButton").addEventListener("click",()=>{if(saveCurrent())exportPacket();});
 $("targetFilter").addEventListener("change",renderList);
-["reviewerName","reviewerAffiliation","reviewerQualification","reviewDate","independent"].forEach(id=>$(id).addEventListener("change",saveIdentityOnly));
+["reviewerName","reviewerAffiliation","reviewerQualification","conflictOfInterest","reviewDate","independent"].forEach(id=>$(id).addEventListener("change",saveIdentityOnly));
 $("importButton").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;

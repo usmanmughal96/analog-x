@@ -1,4 +1,8 @@
+import json
+import os
+import stat
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -30,6 +34,7 @@ def make_review(name="Reviewer One", affiliation="External University", label="p
         "reviewer_name": name,
         "reviewer_affiliation": affiliation,
         "reviewer_qualification": "Planetary geomorphology",
+        "conflict_of_interest": "None declared; no prior ANALOG-X involvement.",
         "review_date_utc": "2026-12-07T12:00:00Z",
         "confidence_1_to_5": 4,
         "independent_of_analogx_score": True,
@@ -52,6 +57,7 @@ def make_packet(review=None, target="mars"):
                 "reviewer_name": None,
                 "reviewer_affiliation": None,
                 "reviewer_qualification": None,
+                "conflict_of_interest": None,
                 "review_date_utc": None,
                 "confidence_1_to_5": None,
                 "independent_of_analogx_score": None,
@@ -79,6 +85,19 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertNotIn("candidate_id", archive["records"][0])
         self.assertNotIn("spatial_group", archive["records"][0])
         self.assertNotIn("core_terrain_index", archive["records"][0])
+
+    def test_conflict_of_interest_declaration_is_required_and_archived(self):
+        review = make_review()
+        review.pop("conflict_of_interest")
+        with self.assertRaisesRegex(ValueError, "conflict_of_interest is required"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+        archived, _ = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        self.assertEqual(
+            archived["records"][0]["conflict_of_interest"],
+            "None declared; no prior ANALOG-X involvement.",
+        )
 
     def test_inconclusive_and_insufficient_evidence_responses_are_retained(self):
         inconclusive = intake.convert_response_packet(
@@ -149,10 +168,46 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertEqual(report["agreeing_pairs"], 0)
         self.assertEqual(report["pairwise_agreement_fraction"], 0.0)
         rendered = str(report).lower()
-        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "candidate_id", "core_terrain_index", "evidence_refs", "rationale"):
+        for private_value in ("reviewer one", "reviewer two", "external university", "another university", "none declared; no prior analog-x involvement.", "the independent evidence supports this limited review decision.", "https://example.org/independent-map", "candidate_id", "core_terrain_index"):
             self.assertNotIn(private_value.lower(), rendered)
         self.assertIsNone(report["roc_auc"])
         self.assertEqual(report["label_promotion"], "none")
+
+    def test_failed_packet_conversion_does_not_mutate_the_existing_archive(self):
+        packet = make_packet(make_review())
+        second_review = make_review("Reviewer Two", "Another University", "negative")
+        second_review.pop("conflict_of_interest")
+        packet["cases"].append({
+            "review_case_id": "AX-M-CASE-02",
+            "target": "mars",
+            "independent_review": second_review,
+        })
+        key = make_key()
+        key["cases"]["AX-M-CASE-02"] = {
+            "target": "mars",
+            "candidate_id": "private-candidate-002",
+            "spatial_group": "private-geology-block-02",
+            "core_terrain_index": 60.0,
+        }
+        original = intake.empty_archive()
+        with self.assertRaisesRegex(ValueError, "conflict_of_interest is required"):
+            intake.convert_response_packet(packet, key, original)
+        self.assertEqual(original["records"], [])
+
+    @unittest.skipUnless(os.name == "posix", "POSIX permission bits are not portable")
+    def test_private_archive_write_is_owner_only_and_round_trips(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / ".analogx-private" / "review-responses.json"
+            archive = intake.empty_archive()
+            archive["records"] = [{
+                "review_case_id": "AX-M-CASE-01",
+                "reviewer_identity_sha256": "a" * 64,
+                "decision": "positive",
+            }]
+            intake.write_private_archive(target, archive)
+            self.assertEqual(stat.S_IMODE(target.parent.stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), archive)
 
     def test_unanimous_reviews_are_described_as_agreement_not_ground_truth(self):
         archive, _ = intake.convert_response_packet(
