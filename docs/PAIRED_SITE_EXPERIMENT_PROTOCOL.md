@@ -50,3 +50,6 @@ No field result exists yet. No causal, population-level, Mars-transfer, mineralo
 
 
 The Field Validation Kit now exposes AX-PAIRED-HAMUN-001 capture mode. It locks the candidate to Hamun-i-Mashkel and requires arm, matched-pair, transect, controlled surface-class, separate instrument timestamp and explicit permission-decision metadata. The generic permission-notes field remains the supporting evidence reference. These checks do not grant access or approve a field visit.
+
+
+The paired-mode Field Kit also asks for a primary observer code and a machine-readable permission decision separately from the supporting permission notes. Routine observation records preserve their existing free-text permission documentation. The dedicated CI workflow extracts and syntax-checks the inline Field Kit script before running protocol tests.
