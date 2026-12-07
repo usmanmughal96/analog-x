@@ -25,6 +25,18 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("rights", manifest["minimum_quality_protocol"])
         self.assertTrue(all(task["not_in_scope"] for task in manifest["pilot_tasks"]))
 
+    def test_crewops_candidate_link_is_provenance_only(self):
+        crew = (ROOT / "crewops.html").read_text()
+        script = (ROOT / "assets/analogx-crewops.js").read_text()
+        service_worker = (ROOT / "service-worker.js").read_text()
+        self.assertIn('id="candidateSite"', crew)
+        self.assertIn('id="candidateEvidence"', crew)
+        self.assertIn("./data/agents/candidate_catalog.json", script)
+        self.assertIn("candidate_site_interpretation", script)
+        self.assertIn("Candidate research lead only", script)
+        self.assertIn('"./data/agents/candidate_catalog.json"', service_worker)
+        self.assertIn("does not verify site access", script)
+
     def test_pages_disclose_their_evidence_boundaries(self):
         crew = (ROOT / "crewops.html").read_text()
         scouts = (ROOT / "analog-scouts.html").read_text()

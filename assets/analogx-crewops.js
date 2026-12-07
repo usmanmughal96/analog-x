@@ -1,20 +1,54 @@
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
-var state={manifest:null,scenario:null,selected:new Set(),completed:new Set(),started:false,startedAt:null,taskEvents:[],incidentLog:[],currentIncident:null,sequence:[]};
+var state={manifest:null,catalog:null,scenario:null,selected:new Set(),completed:new Set(),started:false,startedAt:null,taskEvents:[],incidentLog:[],currentIncident:null,sequence:[]};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
 function scenario(){return state.manifest.scenarios.find(function(s){return s.id===$("scenario").value;})||state.manifest.scenarios[0];}
 function selectedTasks(){var ids=state.selected;return state.sequence.filter(function(t){return ids.has(t.id);});}
 function load(){
-fetch("./data/crewops/scenario_manifest.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Scenario manifest could not be loaded");return r.json();}).then(function(m){
-state.manifest=m;var select=$("scenario");select.innerHTML=m.scenarios.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.title)+'</option>';}).join("");
-select.addEventListener("change",changeScenario);$("timeBudget").addEventListener("change",renderAll);$("start").addEventListener("click",start);$("reorder").addEventListener("click",reorder);$("incident").addEventListener("click",injectIncident);$("export").addEventListener("click",exportDebrief);
+Promise.all([
+fetch("./data/crewops/scenario_manifest.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Scenario manifest could not be loaded");return r.json();}),
+fetch("./data/agents/candidate_catalog.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Candidate catalogue unavailable");return r.json();}).catch(function(){return null;})
+]).then(function(values){
+state.manifest=values[0];state.catalog=values[1];
+var select=$("scenario");select.innerHTML=state.manifest.scenarios.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.title)+'</option>';}).join("");
+populateCandidateSites();
+select.addEventListener("change",changeScenario);
+$("candidateSite").addEventListener("change",function(){renderCandidateEvidence(true);});
+$("timeBudget").addEventListener("change",renderAll);$("start").addEventListener("click",start);$("reorder").addEventListener("click",reorder);$("incident").addEventListener("click",injectIncident);$("export").addEventListener("click",exportDebrief);
 changeScenario();
 }).catch(function(e){$("scenarioScope").textContent="Unable to load the versioned rehearsal scenarios: "+e.message;});
 }
+function selectedCandidate(){
+var id=$("candidateSite").value;
+return state.catalog&&Array.isArray(state.catalog.candidate_sites)?state.catalog.candidate_sites.find(function(site){return site.id===id;})||null:null;
+}
+function populateCandidateSites(){
+var select=$("candidateSite");
+if(!state.catalog||!Array.isArray(state.catalog.candidate_sites)){select.disabled=true;$("candidateEvidence").textContent="Candidate catalogue unavailable. You can still run an unlinked generic tabletop rehearsal.";return;}
+select.innerHTML='<option value="">Unlinked tabletop scenario</option>'+state.catalog.candidate_sites.map(function(site){
+return '<option value="'+esc(site.id)+'">'+esc(site.name)+' · '+esc(site.country||"")+'</option>';
+}).join("");
+}
+function renderCandidateEvidence(syncContext){
+var site=selectedCandidate(),node=$("candidateEvidence");
+if(!site){
+node.innerHTML="<b>No candidate linked</b><p>This is a generic tabletop scenario. No Earth candidate, access approval or field observation is implied.</p>";
+if(syncContext&&state.scenario)$("siteContext").value=state.scenario.default_training_context;
+return;
+}
+var mission=(site.mission_targets||[]).join(", ")||"Not specified";
+var tags=(site.environment_tags||[]).join(" · ")||"No environment tags supplied";
+var tasks=(site.rehearsal_tasks||[]);
+var evidence=site.evidence_status||{};
+var evidenceKeys=Object.keys(evidence).slice(0,4);
+var evidenceHtml=evidenceKeys.map(function(key){return "<li><b>"+esc(key.replace(/_/g," "))+"</b>: "+esc(evidence[key])+"</li>";}).join("");
+node.innerHTML="<b>"+esc(site.name)+" · "+esc(site.country)+"</b><p>Catalogue status: <strong>"+esc(site.candidate_status||"unspecified")+"</strong> · Target context: "+esc(mission)+"</p><p>"+esc(tags)+"</p>"+(tasks.length?"<p><b>Documented rehearsal context (advisory only)</b></p><ul>"+tasks.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>":"")+(evidenceHtml?"<p><b>Catalogue evidence notes</b></p><ul>"+evidenceHtml+"</ul>":"")+"<p class=\"site-warning\">Candidate research lead only. This selection does not verify site access, permits, safety, field conditions, material properties or planetary analog transferability. It is not a field observation.</p>";
+if(syncContext)$("siteContext").value=site.name+" · candidate research lead selected for tabletop rehearsal only";
+}
 function changeScenario(){
 state.scenario=scenario();state.sequence=state.scenario.tasks.slice();state.selected=new Set(state.sequence.map(function(t){return t.id;}));state.completed.clear();state.started=false;state.startedAt=null;state.taskEvents=[];state.incidentLog=[];state.currentIncident=null;
-$("objective").value=state.scenario.default_objective;$("siteContext").value=state.scenario.default_training_context;
+$("objective").value=state.scenario.default_objective;renderCandidateEvidence(true);
 $("scenarioScope").textContent=state.scenario.scope_note; $("runState").textContent="NOT STARTED";$("incidentBox").hidden=true;$("export").disabled=true;renderAll();
 }
 function renderTasks(){
@@ -72,7 +106,8 @@ renderDebrief();
 });});
 }
 function exportDebrief(){
-var payload={schema_version:"1.0.0",project:"ANALOG-X CrewOps",record_type:"tabletop_rehearsal_debrief",simulation_only:true,not_flight_software:true,created_at_utc:new Date().toISOString(),rehearsal_started_at_utc:state.startedAt,task_events:state.taskEvents.slice(),scenario_id:state.scenario.id,scenario_title:state.scenario.title,target_body:state.scenario.target_body,training_context:$("siteContext").value,crew_configuration:$("crewConfig").value,science_objective:$("objective").value,time_budget_minutes:Number($("timeBudget").value),selected_tasks:selectedTasks().map(function(t){return{id:t.id,title:t.title,planned_minutes:t.minutes,completed:state.completed.has(t.id),tools:t.tools};}),completed_task_count:state.completed.size,planned_task_count:selectedTasks().length,interruption_log:state.incidentLog,lessons_learned:$("lessons").value,interpretation_limit:"A tabletop rehearsal does not establish astronaut proficiency, EVA safety, mission readiness, scientific validity or operational approval."};
+var site=selectedCandidate();
+var payload={schema_version:"1.0.0",project:"ANALOG-X CrewOps",record_type:"tabletop_rehearsal_debrief",simulation_only:true,not_flight_software:true,created_at_utc:new Date().toISOString(),rehearsal_started_at_utc:state.startedAt,task_events:state.taskEvents.slice(),scenario_id:state.scenario.id,scenario_title:state.scenario.title,target_body:state.scenario.target_body,training_context:$("siteContext").value,candidate_catalog_generated_at_utc:state.catalog?state.catalog.generated_at_utc||null:null,candidate_site:site?{id:site.id,name:site.name,country:site.country,candidate_status:site.candidate_status,mission_targets:site.mission_targets||[],environment_tags:site.environment_tags||[],rehearsal_tasks:site.rehearsal_tasks||[],evidence_status:site.evidence_status||{},non_transferable:site.non_transferable||[]}:null,candidate_site_interpretation:"A linked site is an ANALOG-X candidate research lead only. It does not imply site access, permits, safety, field verification, planetary analog validation or astronaut mission approval.",crew_configuration:$("crewConfig").value,science_objective:$("objective").value,time_budget_minutes:Number($("timeBudget").value),selected_tasks:selectedTasks().map(function(t){return{id:t.id,title:t.title,planned_minutes:t.minutes,completed:state.completed.has(t.id),tools:t.tools};}),completed_task_count:state.completed.size,planned_task_count:selectedTasks().length,interruption_log:state.incidentLog,lessons_learned:$("lessons").value,interpretation_limit:"A tabletop rehearsal does not establish astronaut proficiency, EVA safety, mission readiness, scientific validity or operational approval."};
 var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="analogx-crewops-debrief.json";a.click();URL.revokeObjectURL(url);
 }
 load();

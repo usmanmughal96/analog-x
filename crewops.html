@@ -31,6 +31,13 @@
       <label>Training environment / site context
         <input id="siteContext" value="Example Earth analog training area — not selected or approved">
       </label>
+      <label>Link to an ANALOG-X Earth candidate (optional)
+        <select id="candidateSite"><option value="">Unlinked tabletop scenario</option></select>
+      </label>
+      <div class="site-evidence wide" id="candidateEvidence" aria-live="polite">
+        <b>No candidate linked</b>
+        <p>This is a generic tabletop scenario. Selecting a catalogue lead adds its evidence context to the debrief; it does not confer site access or validate an analog.</p>
+      </div>
       <label>Crew configuration
         <select id="crewConfig"><option>Two-person field science team</option><option>Science lead + EVA operator + rover support</option><option>Four-person field science team</option><option>Single researcher tabletop rehearsal</option></select>
       </label>
