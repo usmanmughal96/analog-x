@@ -79,5 +79,13 @@
     "A field observation validates only the observed property and location, not planetary equivalence, resource abundance, landing safety or rover traversability.",
     "Field-observation date_utc must retain an explicit ISO 8601 UTC timestamp ending in Z; never infer a missing observation time from the export date or device local time.",
     "Field-observation records must include both date_utc and measurement_time_utc as explicit ISO 8601 UTC timestamps ending in Z."
-  ]
+  ],
+  "paired_site_experiment_protocol": {
+    "protocol_id": "AX-PAIRED-HAMUN-001",
+    "path": "data/field_validation/paired_site_experiment_protocol.json",
+    "documentation": "docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md",
+    "status": "draft_protocol_not_registered",
+    "scope": "Hamun-i-Mashkel dry/damp playa boundary mapping against a conventional expert-selected comparator",
+    "note": "No fieldwork or observations claimed; project field observation ledger remains empty."
+  }
 }
