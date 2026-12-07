@@ -128,8 +128,17 @@ class PairedBoundaryAnalysisTests(unittest.TestCase):
     def test_rejects_geographic_crs_for_metre_distance_reporting(self):
         with self.assertRaisesRegex(ValueError, "projected CRS"):
             analyze_payload(
-                {"project": "ANALOG-X", "observations": [], "transect_boundaries": []},
-                {"type": "FeatureCollection", "properties": {}, "features": []},
+                {"project": "ANALOG-X", "observations": [], "transect_boundaries": [{}]},
+                {
+                    "type": "FeatureCollection",
+                    "properties": {
+                        "protocol_id": "AX-PAIRED-HAMUN-001",
+                        "frozen_at_utc": "2026-12-07T06:00:00.000Z",
+                        "map_analyst_code": "MAP-ANALYST-TEST",
+                        "source_scene_ids": ["SYNTHETIC-SCENE-ONLY"],
+                    },
+                    "features": [],
+                },
                 PROTOCOL,
                 orbital_file_sha256="a" * 64,
                 projected_crs="EPSG:4326",
