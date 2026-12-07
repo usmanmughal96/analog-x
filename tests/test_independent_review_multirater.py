@@ -73,12 +73,23 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         archive, counts = intake.convert_response_packet(
             make_packet(make_review()), make_key(), intake.empty_archive()
         )
-        archive, second = intake.convert_response_packet(
-            make_packet(make_review("Reviewer Two", "Another University", "negative")),
-            make_key(),
-            archive,
-        )
+        second_packet = make_packet(make_review("Reviewer Two", "Another University", "negative"))
+        unanswered = make_packet()["cases"][0]["independent_review"]
+        second_packet["cases"].append({
+            "review_case_id": "AX-M-CASE-02",
+            "target": "mars",
+            "independent_review": unanswered,
+        })
+        key = make_key()
+        key["cases"]["AX-M-CASE-02"] = {
+            "target": "mars",
+            "candidate_id": "private-candidate-002",
+            "spatial_group": "private-geology-block-02",
+            "core_terrain_index": 60.0,
+        }
+        archive, second = intake.convert_response_packet(second_packet, key, archive)
         self.assertEqual(len(archive["records"]), 2)
+        self.assertEqual(second["unanswered"], 1)
         self.assertEqual(counts["positive"], 1)
         self.assertEqual(second["negative"], 1)
         self.assertEqual({row["decision"] for row in archive["records"]}, {"positive", "negative"})
