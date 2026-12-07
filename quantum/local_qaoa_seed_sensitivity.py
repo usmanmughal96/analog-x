@@ -10,6 +10,10 @@ import argparse
 import json
 import statistics
 from pathlib import Path
+
+import numpy as np
+import qiskit
+import scipy
 from typing import Any
 
 try:
@@ -93,6 +97,7 @@ def run_seed_sensitivity(
         results.append({
             "seed": seed,
             "initialization_strategy": run["simulation"]["initialization_strategy"],
+            "parameter_order": run["simulation"]["parameter_order"],
             "initial_parameters": run["simulation"]["initial_parameters"],
             "optimizer_success": run["optimization"]["success"],
             "objective_evaluations": run["optimization"]["objective_evaluations"],
@@ -125,6 +130,7 @@ def run_seed_sensitivity(
             "maxiter": maxiter,
             "seeds": list(seeds),
             "initialization": "NumPy default_rng(seed), uniform on [0, 2π) for each QAOA parameter",
+            "runtime_versions": {"qiskit": qiskit.__version__, "numpy": np.__version__, "scipy": scipy.__version__},
         },
         "exact_feasible_baseline": exact,
         "seed_results": results,
