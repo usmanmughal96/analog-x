@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from independent_review_packet_utils import reviewer_visible_case_fingerprint
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = Path.home() / ".analogx-private" / "independent-review-responses.json"
 CRITERION_VERSION = "terrain_morphology_transfer_v1"
@@ -127,11 +129,6 @@ def convert_response_packet(
     packet_case_ids: set[str] = set()
     if any(not isinstance(case, dict) for case in cases):
         raise ValueError("Each reviewer packet case must be an object")
-    # Fingerprint the reviewer-visible definition of each case, not the
-    # completed answers or the other cases in the packet. Reviewers may return
-    # different subsets; matching case definitions still share one version.
-    packet_header = dict(packet)
-    packet_header.pop("cases", None)
     packet_reviewer_identity: str | None = None
     added = {
         "positive": 0,
@@ -151,14 +148,7 @@ def convert_response_packet(
         if case_id in packet_case_ids:
             raise ValueError(f"Duplicate review_case_id in packet: {case_id}")
         packet_case_ids.add(case_id)
-        case_basis = dict(packet_header)
-        case_basis["case"] = {
-            name: value for name, value in case.items() if name != "independent_review"
-        }
-        packet_sha = hashlib.sha256(
-            json.dumps(case_basis, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
-
+        packet_sha = reviewer_visible_case_fingerprint(packet, case)
         private = private_cases.get(case_id)
         if not isinstance(private, dict):
             raise ValueError(f"Unknown review_case_id in private key: {case_id}")
@@ -166,6 +156,8 @@ def convert_response_packet(
         if target not in {"moon", "mars"} or private.get("target") != target:
             raise ValueError(f"{case_id}: target does not match private key")
         # Validate the private mapping, but never copy IDs, scores or groups here.
+        if private.get("source_packet_sha256") != packet_sha:
+            raise ValueError(f"{case_id}: reviewer-visible case definition does not match the owner-private case key")
         if not isinstance(private.get("candidate_id"), str) or not private["candidate_id"]:
             raise ValueError(f"{case_id}: private key candidate_id is missing")
         if not isinstance(private.get("spatial_group"), str) or not private["spatial_group"]:
