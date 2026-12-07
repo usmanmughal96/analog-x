@@ -126,7 +126,7 @@ const number=id=>val(id)===""?null:Number(val(id));
 const list=id=>val(id).split(/[;,]/).map(x=>x.trim()).filter(Boolean);
 function status(text,kind){$("storageStatus").textContent=text;$("storageStatus").className="status "+(kind||"");}
 function persist(){
- try{localStorage.setItem(KEY,JSON.stringify({schema_version:"1.0.0",observations:records,transect_boundaries:boundaryRecords}));status("Saved locally","good");}
+ try{localStorage.setItem(KEY,JSON.stringify({schema_version:"1.1.0",observations:records,transect_boundaries:boundaryRecords}));status("Saved locally","good");}
  catch(e){status("Local save failed — export immediately","warn");}
  render();
 }
@@ -300,7 +300,7 @@ updateExperimentFields();
 $("save").addEventListener("click",saveField);
 $("saveBoundary").addEventListener("click",saveBoundary);
 $("draft").addEventListener("click",saveDraft);
-$("reset").addEventListener("click",()=>{document.querySelectorAll("input,textarea").forEach(x=>{if(x.type!=="checkbox"&&x.type!=="file")x.value="";});$("fieldConfirm").checked=false;$("date").value=utcNowInput();$("measurementTime").value=utcNowInput();updateExperimentFields();});
+$("reset").addEventListener("click",()=>{document.querySelectorAll("input,textarea").forEach(x=>{if(x.type!=="checkbox"&&x.type!=="file")x.value="";});$("fieldConfirm").checked=false;$("boundaryConfirm").checked=false;$("date").value=utcNowInput();$("measurementTime").value=utcNowInput();updateExperimentFields();});
 $("export").addEventListener("click",exportJson);
 $("exportCsv").addEventListener("click",exportCsv);
 $("importBtn").addEventListener("click",()=>$("importFile").click());
