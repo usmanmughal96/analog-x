@@ -109,6 +109,7 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn('id="conflictOfInterest"', html)
         self.assertIn("conflict_of_interest:d.conflictOfInterest", html)
         self.assertIn('if(!$("confidence").value)', html)
+        self.assertIn("if(!r.label)return false;", html)
         self.assertIn('label==="insufficient_evidence"', html)
         self.assertIn("conflict declaration", html.lower())
 
