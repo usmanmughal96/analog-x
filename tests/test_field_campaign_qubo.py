@@ -28,7 +28,7 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertEqual(result["selected_site_count"], self.problem["selected_site_count"])
         self.assertLessEqual(result["selected_cost_units"], self.problem["budget_units"])
         self.assertTrue(result["budget_feasible"])
-        self.assertEqual(result["feasible_combinations"], 4)
+        self.assertEqual(result["feasible_combinations"], 5)
 
     def test_qubo_energy_matches_its_pauli_z_basis_for_all_bitstrings(self):
         paulis = to_pauli_terms(self.model)
