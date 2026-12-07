@@ -82,6 +82,10 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
         self.assertEqual(counts["positive"], 1)
         self.assertEqual(second["negative"], 1)
         self.assertEqual({row["decision"] for row in archive["records"]}, {"positive", "negative"})
+        self.assertEqual(
+            archive["records"][0]["source_packet_sha256"],
+            archive["records"][1]["source_packet_sha256"],
+        )
         self.assertNotIn("candidate_id", archive["records"][0])
         self.assertNotIn("spatial_group", archive["records"][0])
         self.assertNotIn("core_terrain_index", archive["records"][0])
@@ -98,6 +102,23 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             archived["records"][0]["conflict_of_interest"],
             "None declared; no prior ANALOG-X involvement.",
         )
+
+    def test_new_packet_revision_is_not_compared_as_same_case_version(self):
+        packet = make_packet(make_review())
+        archive, _ = intake.convert_response_packet(packet, make_key(), intake.empty_archive())
+        revised_packet = make_packet(make_review(label="negative"))
+        revised_packet["cases"][0]["analysis_support_m"] = 800
+        archive, _ = intake.convert_response_packet(revised_packet, make_key(), archive)
+        self.assertEqual(len(archive["records"]), 2)
+        self.assertNotEqual(
+            archive["records"][0]["source_packet_sha256"],
+            archive["records"][1]["source_packet_sha256"],
+        )
+        report = agreement.build_agreement_report(archive)
+        self.assertEqual(report["cases_reviewed"], 2)
+        self.assertEqual(report["unique_opaque_case_codes"], 1)
+        self.assertEqual(report["cases_with_multiple_reviews"], 0)
+        self.assertIsNone(report["pairwise_agreement_fraction"])
 
     def test_inconclusive_and_insufficient_evidence_responses_are_retained(self):
         inconclusive = intake.convert_response_packet(
