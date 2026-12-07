@@ -85,6 +85,20 @@ The source inventory records intentionally empty comma-delimited rows in three t
 - No physical field observations, independent-review decisions, positive/negative labels, AUC-eligible cases, candidate verdicts or rover-suitability claims are created.
 - The output is evidence for designing and comparing aeolian experiments; it does not establish Earth-to-Moon/Mars transferability.
 
+
+### Paired endpoint-delta rank association (descriptive only)
+
+The analyzer additionally computes, separately within each source Site category, Spearman rank correlation between the coordinate-level endpoint delta in `Volumetric_Water` and the corresponding endpoint delta in empirical `PI-SWERL_u*t`. A leave-one-coordinate-location-out range is reported to show sensitivity to individual locations. No p-value is calculated.
+
+From the committed source-derived coordinate endpoint table:
+
+| Setting | Coordinate locations | Spearman rho | Leave-one-location-out rho range |
+|---|---:|---:|---:|
+| Sandbar | 8 | 0.5238 | 0.2857 to 0.8571 |
+| Dunefield | 4 | 0.8000 | 0.5000 to 1.0000 |
+
+The Dunefield estimate is especially fragile because it contains only four coordinate locations. Both settings are small, purposively located observations within one short experiment, and nearby points may be statistically dependent. The rank association is descriptive rather than causal, has no inferential p-value, and does not establish a reusable moisture-threshold relationship or Earth–Mars transfer. The generated JSON exposes this under `summary_by_site[site].within_setting_endpoint_delta_association` after the guarded report publisher reruns with the updated analyzer.
+
 ## Reproducibility
 
 The source-fetch workflow downloads only the exact allowlisted CC0 CSV filenames from the verified USGS ScienceBase item IDs, records SHA-256 checksums and CSV schema audits, and retains the source bytes in the repository. The main-branch publisher checks every committed source CSV against that inventory before running the descriptive analyzer. The JSON report preserves counts, numeric summaries, source-column names, sample crosswalks and governance limits; it is published on `main` through the guarded generated-data commit step and triggers a Pages redeploy.
