@@ -55,6 +55,14 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("state.trainingCompletedAtUtc", script)
         self.assertIn("Task changed. Repeat the quick-check", script)
 
+    def test_scouts_excludes_uncoded_points_from_multi_contributor_overlap(self):
+        script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
+        self.assertIn("if(!response.record.contributor_code){uncodedPointAnnotations++;return;}", script)
+        self.assertIn("coded_contributor_count>=2", script)
+        self.assertIn("uncoded_point_annotations_excluded_from_proximity_groups", script)
+        self.assertIn("multi_code_proximity_candidate_for_expert_review", script)
+        self.assertIn("uncoded point(s) excluded from contributor overlap", script)
+
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn('CACHE_VERSION="analogx-offline-v34"', service_worker)
