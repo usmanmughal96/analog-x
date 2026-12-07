@@ -11,9 +11,6 @@ import json
 import statistics
 from pathlib import Path
 
-import numpy as np
-import qiskit
-import scipy
 from typing import Any
 
 try:
@@ -80,6 +77,20 @@ def run_seed_sensitivity(
     if any(not isinstance(seed, int) or seed < 0 for seed in seeds):
         raise ValueError("Seeds must be non-negative integers")
 
+    # Resolve optional numerical/Qiskit package versions only when the actual
+    # experiment is run; lightweight report-summary imports stay dependency-free.
+    try:
+        import importlib.metadata
+        runtime_versions = {
+            "qiskit": importlib.metadata.version("qiskit"),
+            "numpy": importlib.metadata.version("numpy"),
+            "scipy": importlib.metadata.version("scipy"),
+        }
+    except importlib.metadata.PackageNotFoundError as exc:
+        raise RuntimeError(
+            "Install quantum/requirements.txt to run the QAOA sensitivity experiment."
+        ) from exc
+
     model = build_model(problem)
     exact = solve_exact(model)
     results = []
@@ -130,7 +141,7 @@ def run_seed_sensitivity(
             "maxiter": maxiter,
             "seeds": list(seeds),
             "initialization": "NumPy default_rng(seed), uniform on [0, 2π) for each QAOA parameter",
-            "runtime_versions": {"qiskit": qiskit.__version__, "numpy": np.__version__, "scipy": scipy.__version__},
+            "runtime_versions": runtime_versions,
         },
         "exact_feasible_baseline": exact,
         "seed_results": results,
