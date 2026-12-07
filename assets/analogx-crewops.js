@@ -66,9 +66,20 @@ var evidenceHtml=evidenceKeys.map(function(key){return "<li><b>"+esc(key.replace
 node.innerHTML="<b>"+esc(site.name)+" · "+esc(site.country)+"</b><p>Catalogue status: <strong>"+esc(site.candidate_status||"unspecified")+"</strong> · Target context: "+esc(mission)+"</p><p>"+esc(tags)+"</p>"+(tasks.length?"<p><b>Documented rehearsal context (advisory only)</b></p><ul>"+tasks.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ul>":"")+(evidenceHtml?"<p><b>Catalogue evidence notes</b></p><ul>"+evidenceHtml+"</ul>":"")+"<p class=\"site-warning\">Candidate research lead only. This selection does not verify site access, permits, safety, field conditions, material properties or planetary analog transferability. It is not a field observation.</p>";
 if(syncContext)$("siteContext").value=site.name+" · candidate research lead selected for tabletop rehearsal only";
 }
+function renderCommunicationProfile(){
+var profile=state.scenario.communications_profile;
+var panel=$("communicationProfilePanel");
+if(!profile){panel.hidden=true;return;}
+var oneWay=Number(profile.exercise_one_way_delay_minutes);
+var range=profile.nasa_reference_one_way_delay_minutes||{};
+panel.hidden=false;
+$("commsOneWay").textContent=oneWay+" min";
+$("commsRoundTrip").textContent=(oneWay*2)+" min";
+$("commsRange").textContent=range.minimum+"–"+range.maximum+" min";
+}
 function changeScenario(){
 state.scenario=scenario();state.sequence=state.scenario.tasks.slice();state.selected=new Set(state.sequence.map(function(t){return t.id;}));state.completed.clear();state.started=false;state.startedAt=null;state.taskEvents=[];state.incidentLog=[];state.currentIncident=null;
-$("objective").value=state.scenario.default_objective;renderCandidateEvidence(true);renderScenarioEvidence();
+$("objective").value=state.scenario.default_objective;renderCandidateEvidence(true);renderScenarioEvidence();renderCommunicationProfile();
 $("scenarioScope").textContent=state.scenario.scope_note; $("runState").textContent="NOT STARTED";$("incidentBox").hidden=true;$("export").disabled=true;renderAll();
 }
 function renderTasks(){
