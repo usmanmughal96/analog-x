@@ -48,6 +48,23 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         app_files = service_worker.split("const DATA_FILES", 1)[0]
         self.assertIn('"./demo.html"', app_files)
 
+    def test_reproduced_qaoa_ci_summary_is_explicitly_local_and_constraint_checked(self):
+        import json
+
+        report = json.loads((ROOT / "data/quantum/local_qaoa_ci_benchmark_2026-12-07.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["source"]["workflow_run_id"], 47865874122)
+        self.assertFalse(report["primary_local_statevector_run"]["qiskit_hardware_used"])
+        self.assertFalse(report["primary_local_statevector_run"]["hardware_job_submitted"])
+        self.assertEqual(report["primary_local_statevector_run"]["qubit_count"], 7)
+        self.assertEqual(report["primary_local_statevector_run"]["feasible_shots"], 66)
+        self.assertEqual(report["primary_local_statevector_run"]["shots"], 1200)
+        self.assertEqual(report["primary_local_statevector_run"]["energy_gap_from_exact"], 0.0)
+        self.assertFalse(report["interpretation"]["quantum_advantage_claimed"])
+        self.assertEqual(
+            [item["penalty_weight"] for item in report["penalty_sensitivity"]["results"]],
+            [25, 100, 1000],
+        )
+
     def test_hardware_runner_and_quantum_runbook_require_credentials_and_opt_in(self):
         runner = (ROOT / "quantum/qaoa_runner.py").read_text(encoding="utf-8")
         runbook = (ROOT / "docs/QUANTUM_MISSION_DESIGN_LAB.md").read_text(encoding="utf-8")
