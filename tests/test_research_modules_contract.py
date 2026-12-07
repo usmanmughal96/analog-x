@@ -101,7 +101,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v31"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v32"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
