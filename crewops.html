@@ -85,10 +85,17 @@
     <div class="panel-head"><div><p class="eyebrow">05 / LEARN FROM THE REHEARSAL</p><h2>Science debrief</h2></div><span class="tag">NOT A PERFORMANCE CERTIFICATION</span></div>
     <div class="debrief-grid">
       <div><b id="completionSummary">No rehearsal run yet</b><p class="muted" id="completionDetail">Complete selected tasks and record interruptions to create a debrief.</p></div>
+      <label>Declared decision envelope
+        <textarea id="decisionEnvelope" rows="3" placeholder="Which decisions are already within this exercise brief, and which must be deferred for clarification? Silence is not permission."></textarea>
+      </label>
+      <label>Unresolved science questions for the ground team
+        <textarea id="openScienceQuestions" rows="3" placeholder="List the observation, evidence gap, competing interpretations and the specific question that needs review."></textarea>
+      </label>
       <label>What should change next time?
-        <textarea id="lessons" rows="4" placeholder="Record observations, unclear instructions, missing tools, data-quality issues, or changes to the next rehearsal."></textarea>
+        <textarea id="lessons" rows="3" placeholder="Record observations, unclear instructions, missing tools, data-quality issues, or changes to the next rehearsal."></textarea>
       </label>
     </div>
+    <div class="notice-line"><b>Science handover export:</b> creates a local JSON draft with the exercise communication profile, evidence sources, task chronology, decision boundaries and unresolved questions. It is not sent to Earth or a real mission system.</div>
   </section>
   <footer>ANALOG-X CrewOps prototype · Scenario definitions are versioned in data/crewops/scenario_manifest.json · No records are uploaded.</footer>
 </main>
