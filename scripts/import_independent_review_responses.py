@@ -98,20 +98,36 @@ def convert_response_packet(
     # Work on a copy: a malformed later case must not partially mutate the caller's archive.
     records = [dict(row) for row in archive_records]
 
-    existing_pairs: set[tuple[str, str]] = set()
+    existing_pairs: set[tuple[str, str, str]] = set()
     for row in records:
         code = row.get("review_case_id")
+        packet_sha = row.get("source_packet_sha256")
         identity = row.get("reviewer_identity_sha256")
-        if not isinstance(code, str) or not isinstance(identity, str):
-            raise ValueError("Existing private archive record is missing case/reviewer identity")
-        pair = (code, identity)
+        if (
+            not isinstance(code, str)
+            or not isinstance(packet_sha, str)
+            or len(packet_sha) != 64
+            or not isinstance(identity, str)
+        ):
+            raise ValueError("Existing private archive record is missing case, packet-version or reviewer identity")
+        pair = (code, packet_sha, identity)
         if pair in existing_pairs:
-            raise ValueError("Existing private archive contains duplicate reviewer/case records")
+            raise ValueError("Existing private archive contains duplicate reviewer/case/version records")
         existing_pairs.add(pair)
 
     packet_case_ids: set[str] = set()
+    if any(not isinstance(case, dict) for case in cases):
+        raise ValueError("Each reviewer packet case must be an object")
+    # Fingerprint the reviewer-visible case packet, not the completed answers.
+    # Different reviewers should receive the same packet hash when the case
+    # metadata/criterion revision is identical.
+    packet_basis = dict(packet)
+    packet_basis["cases"] = [
+        {name: value for name, value in case.items() if name != "independent_review"}
+        for case in cases
+    ]
     packet_sha = hashlib.sha256(
-        json.dumps(packet, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        json.dumps(packet_basis, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     ).hexdigest()
     added = {
         "positive": 0,
@@ -192,9 +208,9 @@ def convert_response_packet(
             raise ValueError(f"{case_id}: insufficient_evidence requires a reason in limitations")
 
         identity = _reviewer_key(reviewer_name, reviewer_affiliation)
-        pair = (case_id, identity)
+        pair = (case_id, packet_sha, identity)
         if pair in existing_pairs:
-            raise ValueError(f"{case_id}: this reviewer already has a response; do not overwrite an archived decision")
+            raise ValueError(f"{case_id}: this reviewer already has a response for this packet version; do not overwrite an archived decision")
 
         record_id = hashlib.sha256(
             f"{packet_sha}|{case_id}|{identity}|{review_date.strip()}".encode("utf-8")
