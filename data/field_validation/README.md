@@ -27,3 +27,8 @@ A field record is not a verified result merely because it has been entered. Each
 
 
 The paired mode collects a primary observer code and an explicit permission decision alongside the existing permission evidence notes. The Field Kit remains local-first and does not authorize a visit.
+
+
+## Boundary-error analysis
+
+A separate projected boundary-error analysis script consumes the Field Kit's transect-boundary export and the frozen orbital GeoJSON with matching SHA-256 metadata. It requires an analyst-declared projected CRS and reports per-transect vertex distances and matched-pair differences. No synthetic test records are committed as field observations.
