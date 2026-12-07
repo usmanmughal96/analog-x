@@ -26,6 +26,21 @@ The global-ranking-release workflow downloads allowlisted USGS CC0 source files,
 | Grand Canyon source-bordering dunefields (2026 USGS releases) | 58 environmental predictor records; 24 mapped dunefields; 88 survey-interval rows; 331 land-cover polygons | Source-published environmental context, repeated topographic-change measurements and 2021 field-mapped active/inactive land-cover categories | Not independent planetary labels; 78/331 raw polygons have ring self-intersection flags; no polygon intersection or Earth–Mars transfer claim until geometry/source review |
 | Las Vegas Formation paleowetland | 22 wetland and 24 alluvial sample-info rows; 110 particle-size summaries; 46 detailed distributions; 22 wetland and 46 alluvial mineralogy rows; 69 non-empty magnetic-susceptibility and 69 non-empty geochemistry rows | Grain-size, sediment texture, mineralogy and geochemical context, with sample-ID crosswalks | A pure dune-field label: source context includes mixed aeolian and groundwater-discharge deposits |
 
+### All-days repeated-location trend extension
+
+The companion script `scripts/analyze_lees_ferry_longitudinal_response.py` uses every paired study day at each published coordinate location. It first aggregates same-day repeats by the median, then computes a Theil–Sen slope for moisture and the *empirical* PI-SWERL threshold at each location. Only after the per-location estimates are complete are they summarized within the source Sandbar and Dunefield settings. Theoretical threshold columns are excluded.
+
+The pinned 40-row threshold CSV yields 12 eligible coordinate locations: eight Sandbar locations with four paired days each and four Dunefield locations with two paired days each. Sandbar has decreasing moisture and empirical-threshold trends at all eight locations. Dunefield moisture increases at all four locations, while empirical threshold decreases at three and increases at one. Median per-location slopes are:
+
+| Source setting | Moisture slope (source % by volume / day index) | Empirical PI-SWERL threshold slope (m s-1 / day index) |
+|---|---:|---:|
+| Sandbar (n=8; four days/location) | -1.711684 | -0.137127 |
+| Dunefield (n=4; two days/location) | +1.082226 | -0.011979 |
+
+The two-day Dunefield observations provide only a two-point slope for each location; they do not establish a nonlinear time trajectory. Leave-one-location-out ranges are included in the JSON and preserve the sign of each setting's median slope, but they are sensitivity checks rather than confidence intervals. This single, purposively sampled, spatially clustered campaign does not establish causation, population-level inference, a transferable threshold model or Mars validation. The source CSV is SHA-256 pinned and the workflow rebuilds the report byte-for-byte.
+
+Output: [lees_ferry_longitudinal_response.json](../data/validation/lees_ferry_longitudinal_response.json).
+
 ### Existing data-quality checks
 
 The report excludes all-empty CSV records rather than counting them as measurements. It retains `csv_row_accounting` (records retained and empty rows excluded) for every input table; the source inventory separately preserves the raw-file empty-row counts for audit.
