@@ -1,0 +1,46 @@
+name: Lees Ferry longitudinal trend regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/analyze_lees_ferry_longitudinal_response.py"
+      - "tests/test_lees_ferry_longitudinal_response.py"
+      - "data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv"
+      - "data/validation/lees_ferry_longitudinal_response.json"
+      - ".github/workflows/lees-ferry-longitudinal-regression.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/analyze_lees_ferry_longitudinal_response.py"
+      - "tests/test_lees_ferry_longitudinal_response.py"
+      - "data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv"
+      - "data/validation/lees_ferry_longitudinal_response.json"
+      - ".github/workflows/lees-ferry-longitudinal-regression.yml"
+permissions:
+  contents: read
+jobs:
+  reproducible-longitudinal-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile analysis module
+        run: python -m py_compile scripts/analyze_lees_ferry_longitudinal_response.py
+      - name: Run unit and guardrail tests
+        run: python -m unittest tests.test_lees_ferry_longitudinal_response -v
+      - name: Rebuild report from pinned USGS source file
+        run: |
+          python scripts/analyze_lees_ferry_longitudinal_response.py \
+            --input data/validation/sciencebase_priority_data/usgs_lees_ferry_aeolian_threshold_velocity_2022/AeolianThresholdFrictionVelocity_Related_Data.csv \
+            --output /tmp/lees_ferry_longitudinal_response.json \
+            --expected-sha256 b58b83f28cb0f9d2868d04b992ec5b70e739639657bd9158905e53cf794950f7
+      - name: Verify committed report is byte-for-byte reproducible
+        run: cmp data/validation/lees_ferry_longitudinal_response.json /tmp/lees_ferry_longitudinal_response.json
+      - name: Preserve generated report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-lees-ferry-longitudinal-response
+          path: /tmp/lees_ferry_longitudinal_response.json
+          if-no-files-found: error
