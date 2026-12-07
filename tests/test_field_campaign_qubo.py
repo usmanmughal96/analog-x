@@ -69,6 +69,14 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertNotIn("SamplerV2", runner)
         self.assertIn("qiskit>=2.6.2,<3", requirements)
         self.assertIn("qiskit-ibm-runtime>=0.52.0,<0.53", requirements)
+    def test_qaoa_runner_uses_current_client_side_ibm_primitives(self):
+        runner = (ROOT / "quantum/qaoa_runner.py").read_text()
+        requirements = (ROOT / "quantum/requirements.txt").read_text()
+        self.assertIn("from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler", runner)
+        self.assertNotIn("EstimatorV2", runner)
+        self.assertNotIn("SamplerV2", runner)
+        self.assertIn("qiskit>=2.6.2,<3", requirements)
+        self.assertIn("qiskit-ibm-runtime>=0.52.0,<0.53", requirements)
     def test_infeasible_portfolio_is_not_silently_returned(self):
         impossible = dict(self.problem)
         impossible["selected_site_count"] = 4
