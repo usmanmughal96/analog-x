@@ -7,26 +7,63 @@
     {
       "id": "aeolian",
       "title": "Aeolian bedform morphology",
-      "geometries": ["point", "line"],
-      "labels": ["crestline", "ripple_train", "slip_face", "shadow_boundary", "uncertain"],
+      "geometries": [
+        "point",
+        "line"
+      ],
+      "labels": [
+        "crestline",
+        "ripple_train",
+        "slip_face",
+        "shadow_boundary",
+        "uncertain"
+      ],
       "research_question": "Where are visible bedform features and what morphology can be described at the image scale?",
-      "not_in_scope": ["wind speed inference from a single image", "sediment composition or mineral identification", "transport rate or active migration without repeat data"]
+      "not_in_scope": [
+        "wind speed inference from a single image",
+        "sediment composition or mineral identification",
+        "transport rate or active migration without repeat data"
+      ]
     },
     {
       "id": "surface_units",
       "title": "Surface-unit boundary",
-      "geometries": ["point", "line"],
-      "labels": ["unit_boundary", "texture_change", "albedo_boundary", "uncertain"],
+      "geometries": [
+        "point",
+        "line"
+      ],
+      "labels": [
+        "unit_boundary",
+        "texture_change",
+        "albedo_boundary",
+        "uncertain"
+      ],
       "research_question": "Where does an observable image-texture or albedo boundary occur?",
-      "not_in_scope": ["geological formation names without expert review", "mineral or chemical identification from RGB imagery", "age determination"]
+      "not_in_scope": [
+        "geological formation names without expert review",
+        "mineral or chemical identification from RGB imagery",
+        "age determination"
+      ]
     },
     {
       "id": "obstacle",
       "title": "Boulder and obstacle observations",
-      "geometries": ["point", "line"],
-      "labels": ["boulder", "block_cluster", "crater_edge", "uncertain"],
+      "geometries": [
+        "point",
+        "line"
+      ],
+      "labels": [
+        "boulder",
+        "block_cluster",
+        "crater_edge",
+        "uncertain"
+      ],
       "research_question": "Where are visible large clasts, clusters or depression edges at the supplied image resolution?",
-      "not_in_scope": ["rover trafficability", "hazard height without calibrated scale and elevation", "route safety"]
+      "not_in_scope": [
+        "rover trafficability",
+        "hazard height without calibrated scale and elevation",
+        "route safety"
+      ]
     }
   ],
   "minimum_quality_protocol": {
@@ -35,14 +72,23 @@
     "training": "Provide task-specific examples, label definitions, scale guidance and an uncertainty option before participation.",
     "gold_controls": "Insert expert-reviewed control images at unknown intervals and track performance separately from research images.",
     "consensus": "Use inter-annotator agreement and preserve disagreement. An adjudicator must review cases before an annotation is promoted to research evidence.",
-    "source_provenance": ["dataset_or_accession_id", "source_url_or_catalogue_record", "acquired_date_when_known", "reuse_license", "image_file_sha256"],
+    "source_provenance": [
+      "dataset_or_accession_id",
+      "source_url_or_catalogue_record",
+      "acquired_date_when_known",
+      "reuse_license",
+      "image_file_sha256"
+    ],
     "privacy": "Do not collect precise volunteer identity or personal contact details in the annotation record. Use a pseudonymous contributor token only if the later study protocol requires it.",
-    "rights": "Unknown or restricted source rights block redistribution. The prototype exports metadata and annotations only and does not embed or upload the source image."
+    "rights": "Unknown or restricted source rights block redistribution. The prototype exports metadata and annotations only and does not embed or upload the source image.",
+    "contributor_code_policy": "Optional coordinator-issued pseudonym; never collect names, emails or home addresses in annotation exports. Uncoded contributions remain unverified as independent people.",
+    "comparison_tool": "Local batch comparison groups only records matching campaign ID, target, task and image SHA-256. Point-proximity clusters are triage aids only; lines remain unclustered and no consensus or validated agreement statistic is calculated."
   },
   "pilot_limits": [
     "This is an independent ANALOG-X prototype, not an official NASA citizen-science project or endorsement.",
     "No volunteer data have been collected or scientifically validated by this release.",
     "Single-user annotations remain provisional and cannot become labels automatically.",
-    "Any public campaign requires an approved image manifest, license review, human-subjects/privacy review where applicable, training materials, beta testing and a documented adjudication plan."
+    "Any public campaign requires an approved image manifest, license review, human-subjects/privacy review where applicable, training materials, beta testing and a documented adjudication plan.",
+    "The local multi-contributor comparison report uses heuristic point proximity and cannot establish consensus, correct geometry matching or expert agreement."
   ]
 }
