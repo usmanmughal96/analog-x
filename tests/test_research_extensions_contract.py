@@ -42,6 +42,19 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("single source of truth", protocol)
         self.assertIn("normalized image coordinates from 0 to 1", protocol)
 
+    def test_scouts_requires_quick_calibration_before_annotation_and_export(self):
+        html = (ROOT / "analog-scouts.html").read_text(encoding="utf-8")
+        script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
+        self.assertIn('id="trainingPanel"', html)
+        for question in ("calibrationQ1", "calibrationQ2", "calibrationQ3"):
+            self.assertIn(f'id="{question}"', html)
+        self.assertIn("function completeQuickCalibration", script)
+        self.assertIn("state.trainingPassed", script)
+        self.assertIn("quick-check before annotating", script)
+        self.assertIn('training_protocol_id:"analog-scouts-observation-basics-v1"', script)
+        self.assertIn("state.trainingCompletedAtUtc", script)
+        self.assertIn("Task changed. Repeat the quick-check", script)
+
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn('CACHE_VERSION="analogx-offline-v34"', service_worker)
