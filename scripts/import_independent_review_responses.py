@@ -11,6 +11,7 @@ import json
 import math
 import os
 import stat
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -51,7 +52,7 @@ def _reviewer_key(name: str, affiliation: str) -> str:
 def _is_unanswered(review: dict[str, Any]) -> bool:
     fields = (
         "label", "reviewer_name", "reviewer_affiliation", "reviewer_qualification",
-        "conflict_of_interest", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score",
+        "conflict_of_interest", "conflict_of_interest", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score",
         "rationale",
     )
     return (
@@ -91,9 +92,11 @@ def convert_response_packet(
     result = dict(archive or empty_archive())
     if result.get("schema_version") != "1.0.0" or result.get("review_version") != CRITERION_VERSION:
         raise ValueError("Unsupported private response archive schema or criterion version")
-    records = result.get("records")
-    if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
+    archive_records = result.get("records")
+    if not isinstance(archive_records, list) or any(not isinstance(row, dict) for row in archive_records):
         raise ValueError("Private response archive must contain a records array of objects")
+    # Work on a copy: a malformed later case must not partially mutate the caller's archive.
+    records = [dict(row) for row in archive_records]
 
     existing_pairs: set[tuple[str, str]] = set()
     for row in records:
@@ -223,21 +226,37 @@ def convert_response_packet(
 
 
 def write_private_archive(path: Path, archive: dict[str, Any]) -> None:
-    """Write reviewer identities to a user-only file on POSIX systems."""
+    """Atomically write reviewer identities to a user-only file on POSIX systems."""
     path = path.expanduser()
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     if os.name == "posix":
         os.chmod(path.parent, stat.S_IRWXU)
     payload = json.dumps(archive, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix="." + path.name + ".", suffix=".tmp", dir=path.parent
+    )
+    temporary_path = Path(temporary_name)
     try:
+        if os.name == "posix":
+            os.fchmod(descriptor, stat.S_IRUSR | stat.S_IWUSR)
         with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            descriptor = -1
             handle.write(payload)
             handle.flush()
             os.fsync(handle.fileno())
-    finally:
+        os.replace(temporary_path, path)
         if os.name == "posix":
             os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)
+            directory_fd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        if temporary_path.exists():
+            temporary_path.unlink()
 
 
 def main() -> None:
