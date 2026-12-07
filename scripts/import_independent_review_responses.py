@@ -127,17 +127,11 @@ def convert_response_packet(
     packet_case_ids: set[str] = set()
     if any(not isinstance(case, dict) for case in cases):
         raise ValueError("Each reviewer packet case must be an object")
-    # Fingerprint the reviewer-visible case packet, not the completed answers.
-    # Different reviewers should receive the same packet hash when the case
-    # metadata/criterion revision is identical.
-    packet_basis = dict(packet)
-    packet_basis["cases"] = [
-        {name: value for name, value in case.items() if name != "independent_review"}
-        for case in cases
-    ]
-    packet_sha = hashlib.sha256(
-        json.dumps(packet_basis, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-    ).hexdigest()
+    # Fingerprint the reviewer-visible definition of each case, not the
+    # completed answers or the other cases in the packet. Reviewers may return
+    # different subsets; matching case definitions still share one version.
+    packet_header = dict(packet)
+    packet_header.pop("cases", None)
     packet_reviewer_identity: str | None = None
     added = {
         "positive": 0,
@@ -157,6 +151,13 @@ def convert_response_packet(
         if case_id in packet_case_ids:
             raise ValueError(f"Duplicate review_case_id in packet: {case_id}")
         packet_case_ids.add(case_id)
+        case_basis = dict(packet_header)
+        case_basis["case"] = {
+            name: value for name, value in case.items() if name != "independent_review"
+        }
+        packet_sha = hashlib.sha256(
+            json.dumps(case_basis, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
 
         private = private_cases.get(case_id)
         if not isinstance(private, dict):
