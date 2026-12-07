@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Analog Scouts",
+  "status": "external_nasa_citizen_science_companion_reference_only",
+  "checked_date": "2026-12-07",
+  "relationship": "These are separate NASA or NASA-supported citizen-science activities. ANALOG-X is not affiliated with, endorsed by, or an intake partner for these projects. No external annotations or volunteer identities are imported into the Analog Scouts dataset.",
+  "projects": [
+    {
+      "id": "nasa_lunar_melt",
+      "name": "Lunar Melt",
+      "program_owner": "NASA Citizen Science / World Mappers project team",
+      "official_nasa_page": "https://science.nasa.gov/citizen-science/lunar-melt/",
+      "project_platform": "https://mappers.psi.edu/",
+      "open_activity": "NASA describes this as an online planetary-science project launched in 2025. Participants mark impact craters and boulders in LRO images around lunar impact-melt flows.",
+      "analogous_analog_scouts_tasks": [
+        "surface_units",
+        "obstacle"
+      ],
+      "useful_connection": "A direct comparison for image annotation practice on lunar craters, boulders and impact-melt context.",
+      "not_interchangeable": "Its project-specific image set, geometry protocol, labels and scientific questions are not ANALOG-X annotations. Do not copy labels or export project data without authorization. External annotations and volunteer data are not imported into ANALOG-X."
+    },
+    {
+      "id": "nasa_moondiff",
+      "name": "MoonDiff",
+      "program_owner": "NASA TREK citizen-science activity",
+      "official_nasa_page": "https://science.nasa.gov/citizen-science/",
+      "project_platform": "https://trek.nasa.gov/moondiff/",
+      "open_activity": "NASA's project catalogue describes MoonDiff as comparing 1960s lunar images with modern images to identify surface changes.",
+      "analogous_analog_scouts_tasks": [
+        "surface_units",
+        "obstacle"
+      ],
+      "useful_connection": "A reference for historic-to-modern image comparison and the need to document acquisition era, resolution, illumination and registration before interpreting change.",
+      "not_interchangeable": "A visible difference is not automatically a new impact or physical change; registration, image quality and observation conditions matter. No MoonDiff data are imported. External annotations and volunteer data are not imported into ANALOG-X."
+    },
+    {
+      "id": "nasa_cloudspotting_mars_shapes",
+      "name": "Cloudspotting on Mars: Shapes",
+      "program_owner": "NASA Planetary Science Division / Zooniverse project team",
+      "official_nasa_page": "https://science.nasa.gov/citizen-science/cloudspotting-on-mars-shapes/",
+      "project_platform": "https://www.zooniverse.org/projects/matteocrismani/cloudspotting-on-mars-shapes",
+      "open_activity": "NASA describes volunteers mapping cloud formations in images of the Martian atmosphere.",
+      "analogous_analog_scouts_tasks": [],
+      "useful_connection": "A complementary atmospheric-science citizen activity that may inform mission weather/context research, kept separate from surface morphology and terrain evidence.",
+      "not_interchangeable": "Cloud morphology is atmospheric evidence, not a surface analog label. No atmospheric annotations are merged into the surface-task dataset. External annotations and volunteer data are not imported into ANALOG-X."
+    }
+  ],
+  "integration_limits": [
+    "The official NASA project pages are external learning and participation links only.",
+    "The Analog Scouts local pilot does not collect NASA account credentials or external platform identities.",
+    "No NASA partner relationship, data feed, endorsement or official citizen-science status is claimed.",
+    "Before reusing external imagery, labels or exports, check the originating project's terms, license and any data-access conditions."
+  ]
+}

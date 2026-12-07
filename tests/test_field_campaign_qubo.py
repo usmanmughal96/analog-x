@@ -79,6 +79,50 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertIn('"hardware_job_submitted": False', runner)
         self.assertIn("The exact feasible site portfolio changed under penalty-only adjustments", runner)
 
+    def test_local_qaoa_seed_sensitivity_reports_finite_input_limits(self):
+        from quantum.local_qaoa_seed_sensitivity import summarize_seed_results
+
+        summary = summarize_seed_results([
+            {"seed": 1, "optimizer_success": True, "feasible_shots": 6,
+             "feasible_shot_fraction": 0.5, "energy_gap_from_exact": 0.0,
+             "best_feasible_selected_sites": ["A", "B"]},
+            {"seed": 2, "optimizer_success": False, "feasible_shots": 2,
+             "feasible_shot_fraction": 0.2, "energy_gap_from_exact": 1.0,
+             "best_feasible_selected_sites": ["B", "C"]},
+        ])
+        self.assertEqual(summary["run_count"], 2)
+        self.assertEqual(summary["runs_with_any_feasible_shot"], 2)
+        self.assertEqual(summary["exact_feasible_energy_recovered_runs"], 1)
+        self.assertEqual(summary["feasible_shot_fraction"]["mean"], 0.35)
+        self.assertEqual(summary["best_feasible_portfolio_frequency"]["A|B"], 1)
+
+    def test_local_qaoa_seed_sensitivity_uses_seeded_initialization_and_disclaims_advantage(self):
+        runner = (ROOT / "quantum/local_qaoa_seed_sensitivity.py").read_text()
+        base_runner = (ROOT / "quantum/local_qaoa_runner.py").read_text()
+        self.assertIn("DEFAULT_SEEDS = (7, 19, 42, 101)", runner)
+        self.assertIn('initialization="seeded_random"', runner)
+        self.assertIn('"quantum_advantage_claimed": False', runner)
+        self.assertIn('"initial_parameters": [float(value) for value in initial]', base_runner)
+        self.assertIn('initialization=args.initialization', base_runner)
+        self.assertIn("sorted(ansatz.parameters, key=lambda parameter: parameter.name)", base_runner)
+        self.assertIn("parameter_order", runner)
+
+    def test_hardware_runner_requires_explicit_submission_confirmation(self):
+        from quantum.qaoa_runner import require_hardware_confirmation
+
+        with self.assertRaisesRegex(ValueError, "--submit-hardware-job"):
+            require_hardware_confirmation(False)
+        require_hardware_confirmation(True)
+
+    def test_ibm_service_configuration_supports_token_and_instance(self):
+        from quantum.qaoa_runner import build_runtime_service_kwargs
+
+        config = build_runtime_service_kwargs("example-token", "example-instance-crn")
+        self.assertEqual(config["channel"], "ibm_quantum_platform")
+        self.assertEqual(config["token"], "example-token")
+        self.assertEqual(config["instance"], "example-instance-crn")
+        self.assertEqual(build_runtime_service_kwargs(None, None), {})
+
     def test_infeasible_portfolio_is_not_silently_returned(self):
         impossible = dict(self.problem)
         impossible["selected_site_count"] = 4
