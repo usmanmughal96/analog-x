@@ -40,6 +40,12 @@
       <label>Image acquisition date
         <input id="acquired" type="date">
       </label>
+      <label>Campaign / task batch code
+        <input id="campaignId" maxlength="80" placeholder="Optional code supplied by the study coordinator">
+      </label>
+      <label>Anonymous contributor code
+        <input id="contributorCode" maxlength="80" placeholder="Optional study-issued code; no name or email">
+      </label>
       <label>Reuse status
         <select id="license"><option value="unknown">Unknown — export remains provisional</option><option value="public_domain">Public domain / government work (verify source)</option><option value="cc_by">CC BY (record version)</option><option value="cc_by_sa">CC BY-SA (record version)</option><option value="permission">Permission obtained (retain proof separately)</option><option value="restricted">Restricted / do not redistribute</option></select>
       </label>
@@ -74,8 +80,18 @@
       <p class="micro">Export includes image metadata and a SHA-256 checksum when supported by the browser. The image itself is not embedded in or uploaded with the JSON.</p>
     </aside>
   </section>
+  <section class="panel" id="scoutReviewLab">
+    <div class="panel-head"><div><p class="eyebrow">04 / MULTI-CONTRIBUTOR REVIEW</p><h2>Compare independent annotation exports</h2></div><span class="tag">LOCAL · NO UPLOAD</span></div>
+    <p class="muted">Import separate JSON contribution files for the same image. ANALOG-X checks provenance compatibility and produces descriptive point-proximity groups and label counts. These are triage aids, not a validated inter-annotator agreement statistic, expert adjudication or scientific consensus.</p>
+    <div class="upload-row">
+      <label class="upload-button">Import contribution JSON files<input id="contributionFiles" type="file" accept="application/json,.json" multiple></label>
+      <span id="contributionImportStatus">No contribution files imported.</span>
+    </div>
+    <div id="contributionReport" class="review-report" aria-live="polite"><p class="muted">Choose two or more reviewed exports to compare observations with matching image checksums, task and campaign identifiers.</p></div>
+    <div class="actions"><button id="exportReview" class="primary" disabled>Export comparison report JSON</button><button id="clearReview" class="secondary" disabled>Clear imported contributions</button></div>
+  </section>
   <section class="panel">
-    <p class="eyebrow">04 / SCIENTIFIC QUALITY STANDARD</p>
+    <p class="eyebrow">05 / SCIENTIFIC QUALITY STANDARD</p>
     <h2>How contributions become useful evidence</h2>
     <div class="quality-grid">
       <div><b>Independent repeats</b><p>Each image should receive multiple independent annotations. Contributors must not see prior annotations before completing their own pass.</p></div>
