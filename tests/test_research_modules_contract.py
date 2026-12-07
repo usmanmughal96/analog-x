@@ -18,6 +18,18 @@ class ResearchModuleContractTests(unittest.TestCase):
             self.assertTrue(all(task["minutes"] > 0 and task["tools"] for task in scenario["tasks"]))
             self.assertIn("ground_reply_delay", {item["id"] for item in scenario["interruptions"]})
 
+    def test_crewops_exports_delayed_ground_science_handover_packet(self):
+        html = (ROOT / "crewops.html").read_text(encoding="utf-8")
+        script = (ROOT / "assets/analogx-crewops.js").read_text(encoding="utf-8")
+        self.assertIn('id="decisionEnvelope"', html)
+        self.assertIn('id="openScienceQuestions"', html)
+        self.assertIn("science_handover_packet", script)
+        self.assertIn("local_draft_ready_for_ground_review", script)
+        self.assertIn('transmission_status:"not_transmitted"', script)
+        self.assertIn("state.scenario.communications_profile||null", script)
+        self.assertIn("evidence_source_manifest", script)
+        self.assertIn("unresolved_science_questions", script)
+
     def test_mars_communications_autonomy_rehearsal_is_evidence_bounded(self):
         manifest = json.loads((ROOT / "data/crewops/scenario_manifest.json").read_text())
         scenario = next(item for item in manifest["scenarios"] if item["id"] == "mars_science_autonomy_comm_delay")
