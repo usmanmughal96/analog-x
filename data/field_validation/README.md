@@ -6,7 +6,7 @@ The machine-readable station plan is [campaign_plan.json](campaign_plan.json). I
 
 ## New paired-site pilot protocol
 
-The draft [AX-PAIRED-HAMUN-001 protocol](paired_site_experiment_protocol.json) defines a narrow field-to-orbit test for exposed dry/damp playa and basin-margin boundary mapping. It compares an ANALOG-X-selected area with a conventional expert-selected comparator under matched transect methods and independent blinded boundary adjudication. The three matched transect-pair minimum is a descriptive feasibility pilot, not a powered confirmatory experiment.
+The browser Field Validation Kit now has an AX-PAIRED-HAMUN-001 capture mode for the arm, matched pair, transect, controlled surface class, separate instrument time and permission decision. The mode does not grant access. The draft [AX-PAIRED-HAMUN-001 protocol](paired_site_experiment_protocol.json) defines a narrow field-to-orbit test for exposed dry/damp playa and basin-margin boundary mapping. It compares an ANALOG-X-selected area with a conventional expert-selected comparator under matched transect methods and independent blinded boundary adjudication. The three matched transect-pair minimum is a descriptive feasibility pilot, not a powered confirmatory experiment.
 
 **This protocol is not formally registered, independently reviewed, permissioned or executed.** The project observations ledger remains empty and must not be populated from illustrative fixtures or external USGS studies. See the [protocol report](../../docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md).
 
