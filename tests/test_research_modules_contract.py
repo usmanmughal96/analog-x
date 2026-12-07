@@ -89,7 +89,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v32"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v33"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
@@ -101,7 +101,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v32"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v33"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
