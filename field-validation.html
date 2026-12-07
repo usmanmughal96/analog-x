@@ -37,7 +37,8 @@ footer{padding:20px 0;color:#7893a2;font-size:9px}
 <section class="panel wide" id="pairedExperimentFields" hidden>
 <h2>Paired-site experiment metadata</h2>
 <div class="row">
- <div class="field"><label for="armCode">Study arm *</label><select id="armCode"><option value="">Select arm</option><option value="A">A · ANALOG-X-selected AOI</option><option value="B">B · Conventional expert-selected comparator</option></select></div>
+ <div class="field"><label for="observerCode">Primary observer code *</label><input id="observerCode" placeholder="e.g. OBS-01"></div>
+<div class="field"><label for="armCode">Study arm *</label><select id="armCode"><option value="">Select arm</option><option value="A">A · ANALOG-X-selected AOI</option><option value="B">B · Conventional expert-selected comparator</option></select></div>
  <div class="field"><label for="matchedPairId">Matched transect-pair ID *</label><input id="matchedPairId" placeholder="e.g. HM-PAIR-01"></div>
 </div>
 <div class="row">
@@ -135,8 +136,10 @@ function collect(review){
   arm_code:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("armCode"):null,
   matched_pair_id:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("matchedPairId"):null,
   transect_id:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("transectId"):null,
-  surface_class:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("surfaceClass"):null,\n  permission_decision:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("permissionDecision"):null,
-  observer_ids:list("observers"),\n  observer_code:list("observers")[0]||"",
+  surface_class:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("surfaceClass"):null,
+  permission_decision:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("permissionDecision"):null,
+  observer_ids:list("observers"),
+  observer_code:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("observerCode"):(list("observers")[0]||""),
   latitude_wgs84:number("lat"),
   longitude_wgs84:number("lon"),
   coordinate_accuracy_m:number("accuracy"),
@@ -183,7 +186,7 @@ function validateCommon(r){
  if(r.review_status==="independently_reviewed"&&(!r.independent_reviewer||!r.review_date_utc||!r.review_scope))return "Independent reviewer, review date and review scope are required.";
  if(r.experiment_id==="AX-PAIRED-HAMUN-001"){
   if(r.candidate_id!=="hamun_i_mashkel")return "AX-PAIRED-HAMUN-001 records must reference the Hamun-i-Mashkel study window.";
-  for(const key of ["arm_code","matched_pair_id","transect_id","surface_class"])if(!r[key])return "Paired-site protocol field required: "+key+".";
+  for(const key of ["arm_code","matched_pair_id","transect_id","surface_class","observer_code","permission_decision"])if(!r[key])return "Paired-site protocol field required: "+key+".";
   if(!["A","B"].includes(r.arm_code))return "Study arm must be A or B.";
   if(!["dry_salt_crust","moist_surface","exposed_sediment","channel_or_fan","vegetation_or_other","uncertain","not_observed"].includes(r.surface_class))return "Surface class is outside the paired-site controlled vocabulary.";
   if(!r.measurement_time_utc||!timestampPattern.test(r.measurement_time_utc))return "Paired-site instrument-reading timestamp must be explicit UTC.";
