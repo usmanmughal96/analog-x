@@ -10,6 +10,7 @@ class ResearchModuleContractTests(unittest.TestCase):
         manifest = json.loads((ROOT / "data/crewops/scenario_manifest.json").read_text())
         self.assertEqual(manifest["status"], "illustrative_tabletop_scenarios_not_certified_training")
         self.assertEqual({item["target_body"] for item in manifest["scenarios"]}, {"Moon", "Mars"})
+        self.assertGreaterEqual(len(manifest["scenarios"]), 3)
         for scenario in manifest["scenarios"]:
             self.assertGreaterEqual(len(scenario["tasks"]), 5)
             self.assertTrue(scenario["scope_note"])
@@ -24,6 +25,27 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("consensus", manifest["minimum_quality_protocol"])
         self.assertIn("rights", manifest["minimum_quality_protocol"])
         self.assertTrue(all(task["not_in_scope"] for task in manifest["pilot_tasks"]))
+
+    def test_shackleton_rehearsal_uses_versioned_evidence_sources(self):
+        manifest = json.loads((ROOT / "data/crewops/scenario_manifest.json").read_text())
+        scenario = next(item for item in manifest["scenarios"] if item["id"] == "shackleton_south_pole_evidence_rehearsal")
+        self.assertEqual(scenario["target_body"], "Moon")
+        self.assertEqual(len(scenario["evidence_sources"]), 4)
+        self.assertIn("historical", scenario["evidence_sources"][1]["evidence_class"].lower())
+        self.assertIn("model-derived", scenario["evidence_sources"][2]["evidence_class"].lower())
+        self.assertIn("not detected water ice", scenario["evidence_sources"][3]["what_it_does_not_support"].lower())
+        self.assertIn("ground_reply_delay", {item["id"] for item in scenario["interruptions"]})
+        self.assertTrue(all(task["minutes"] > 0 and task["tools"] for task in scenario["tasks"]))
+
+    def test_crewops_evidence_cards_and_debrief_keep_source_provenance(self):
+        crew = (ROOT / "crewops.html").read_text()
+        script = (ROOT / "assets/analogx-crewops.js").read_text()
+        service_worker = (ROOT / "service-worker.js").read_text()
+        self.assertIn('id="scenarioEvidencePanel"', crew)
+        self.assertIn("renderScenarioEvidence", script)
+        self.assertIn("scenario_evidence_sources", script)
+        self.assertIn('CACHE_VERSION="analogx-offline-v32"', service_worker)
+        self.assertIn('"./data/moon/lola_5m_reproducibility.json"', service_worker)
 
     def test_crewops_candidate_link_is_provenance_only(self):
         crew = (ROOT / "crewops.html").read_text()
@@ -67,7 +89,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v31"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v32"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
