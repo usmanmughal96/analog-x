@@ -20,7 +20,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_stays_seven_slides_and_explains_all_three_prototypes(self):
         demo = (ROOT / "demo.html").read_text(encoding="utf-8")
-        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide">')[1:]]
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
         self.assertEqual(len(slides), 7)
         for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
             self.assertIn(phrase, slides[5])
