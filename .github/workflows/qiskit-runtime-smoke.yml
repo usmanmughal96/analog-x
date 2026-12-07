@@ -63,3 +63,44 @@ jobs:
               "hardware_job_submitted": False,
           })
           PY
+
+      - name: Run end-to-end local statevector QAOA experiment
+        run: |
+          python quantum/local_qaoa_runner.py \
+            --input quantum/examples/pakistan_field_campaign.json \
+            --output /tmp/analogx_local_qaoa_result.json \
+            --reps 1 --shots 1200 --maxiter 45 --seed 7
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_local_qaoa_result.json").read_text(encoding="utf-8"))
+          simulation = report["simulation"]
+          sampling = report["sampling"]
+          comparison = report["comparison"]
+          assert report["status"] == "local_statevector_qaoa_completed"
+          assert simulation["primitive"] == "Qiskit StatevectorEstimator + StatevectorSampler"
+          assert simulation["qiskit_hardware_used"] is False
+          assert simulation["hardware_job_submitted"] is False
+          assert sampling["total_shots"] == 1200
+          assert 0.0 <= sampling["feasible_shot_fraction"] <= 1.0
+          assert comparison["quantum_advantage_claimed"] is False
+          assert comparison["best_feasible_sample_energy_gap_from_exact"] is None or comparison["best_feasible_sample_energy_gap_from_exact"] >= -1e-7
+          print(json.dumps({
+              "status": report["status"],
+              "qubits": simulation["qubit_count"],
+              "shots": sampling["total_shots"],
+              "feasible_shot_fraction": sampling["feasible_shot_fraction"],
+              "best_feasible_sample": sampling["best_feasible_sample"],
+              "energy_gap": comparison["best_feasible_sample_energy_gap_from_exact"],
+              "quantum_advantage_claimed": comparison["quantum_advantage_claimed"],
+              "hardware_job_submitted": simulation["hardware_job_submitted"],
+          }, indent=2))
+          PY
+      - name: Preserve local statevector QAOA benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-local-statevector-qaoa-${{ github.run_id }}
+          path: /tmp/analogx_local_qaoa_result.json
+          if-no-files-found: error
+          retention-days: 30

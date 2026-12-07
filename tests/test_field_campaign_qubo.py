@@ -61,22 +61,15 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertEqual(report["status"], "classical_baseline_completed_quantum_hardware_not_run")
         self.assertTrue(report["pauli_terms_for_qiskit"])
 
-    def test_qaoa_runner_uses_current_client_side_ibm_primitives(self):
-        runner = (ROOT / "quantum/qaoa_runner.py").read_text()
-        requirements = (ROOT / "quantum/requirements.txt").read_text()
-        self.assertIn("from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler", runner)
-        self.assertNotIn("EstimatorV2", runner)
-        self.assertNotIn("SamplerV2", runner)
-        self.assertIn("qiskit>=2.6.2,<2.7.0", requirements)
-        self.assertIn("qiskit-ibm-runtime>=0.52.0,<0.53", requirements)
-    def test_qaoa_runner_uses_current_client_side_ibm_primitives(self):
-        runner = (ROOT / "quantum/qaoa_runner.py").read_text()
-        requirements = (ROOT / "quantum/requirements.txt").read_text()
-        self.assertIn("from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler", runner)
-        self.assertNotIn("EstimatorV2", runner)
-        self.assertNotIn("SamplerV2", runner)
-        self.assertIn("qiskit>=2.6.2,<2.7.0", requirements)
-        self.assertIn("qiskit-ibm-runtime>=0.52.0,<0.53", requirements)
+    def test_local_statevector_runner_is_separate_from_ibm_hardware(self):
+        runner = (ROOT / "quantum/local_qaoa_runner.py").read_text()
+        self.assertIn("StatevectorEstimator", runner)
+        self.assertIn("StatevectorSampler", runner)
+        self.assertIn('"qiskit_hardware_used": False', runner)
+        self.assertIn('"hardware_job_submitted": False', runner)
+        self.assertIn('"quantum_advantage_claimed": False', runner)
+        self.assertNotIn("QiskitRuntimeService", runner)
+
     def test_infeasible_portfolio_is_not_silently_returned(self):
         impossible = dict(self.problem)
         impossible["selected_site_count"] = 4
