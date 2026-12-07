@@ -67,7 +67,7 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertIn("from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler", runner)
         self.assertNotIn("EstimatorV2", runner)
         self.assertNotIn("SamplerV2", runner)
-        self.assertIn("qiskit>=2.6.2,<3", requirements)
+        self.assertIn("qiskit>=2.6.2,<2.7.0", requirements)
         self.assertIn("qiskit-ibm-runtime>=0.52.0,<0.53", requirements)
     def test_qaoa_runner_uses_current_client_side_ibm_primitives(self):
         runner = (ROOT / "quantum/qaoa_runner.py").read_text()
