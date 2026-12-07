@@ -33,9 +33,9 @@ Do not force a positive or negative label merely to complete the form.
 4. Review the stated reference target, approximate area locator and spatial support. Use independent sources, not an ANALOG-X rank or score. The area locator is deliberately coarse; when the available evidence cannot isolate the stated candidate area well enough, use “insufficient evidence” rather than guessing.
 5. Select a response, cite evidence references and explain the task-specific rationale and limitations.
 6. Save each case. The page stores the draft only in the current browser's local storage; it does not transmit the response.
-7. Export the response JSON and return it through an agreed, approved private channel.
+7. Export the response JSON and return it through an agreed, approved private channel. Each reviewer must return their own packet copy; do not share another reviewer's answers or overwrite their file.
 
-The interface can import a previously exported response JSON into the same browser. Clearing local drafts permanently deletes that browser's saved response.
+The interface can import a previously exported response JSON into the same browser. Clearing local drafts permanently deletes that browser's saved response. The project owner can archive multiple reviewers' decisions for the same case using the [multi-rater response workflow](INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md). It preserves disagreement and non-binary decisions; it does not create labels or AUC.
 
 ## Evidence and provenance requirements
 
