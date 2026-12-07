@@ -41,10 +41,10 @@
         <input id="acquired" type="date">
       </label>
       <label>Campaign / task batch code
-        <input id="campaignId" maxlength="80" placeholder="Optional code supplied by the study coordinator">
+        <input id="campaignId" maxlength="40" pattern="[A-Za-z0-9_-]{1,40}" title="Opaque campaign code only; letters, numbers, underscore or hyphen." placeholder="Study-issued code only">
       </label>
-      <label>Anonymous contributor code
-        <input id="contributorCode" maxlength="80" placeholder="Optional study-issued code; no name or email">
+      <label>Pseudonymous contributor code
+        <input id="contributorCode" maxlength="40" pattern="[A-Za-z0-9_-]{1,40}" title="Opaque study-issued code only; do not enter a name, email or personal ID." placeholder="Study-issued opaque code only">
       </label>
       <label>Reuse status
         <select id="license"><option value="unknown">Unknown — export remains provisional</option><option value="public_domain">Public domain / government work (verify source)</option><option value="cc_by">CC BY (record version)</option><option value="cc_by_sa">CC BY-SA (record version)</option><option value="permission">Permission obtained (retain proof separately)</option><option value="restricted">Restricted / do not redistribute</option></select>
