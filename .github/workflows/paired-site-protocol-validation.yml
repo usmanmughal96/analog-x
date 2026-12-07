@@ -16,6 +16,7 @@ on:
       - "scripts/validate_paired_site_experiment.py"
       - "tests/test_paired_site_experiment_protocol.py"
       - "data/field_validation/observations.json"
+      - "field-validation.html"
       - ".github/workflows/paired-site-protocol-validation.yml"
 permissions:
   contents: read
@@ -27,6 +28,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check Field Validation Kit inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("field-validation.html").read_text(encoding="utf-8")
+          script = html.rsplit("<script>", 1)[1].split("</script>", 1)[0]
+          Path("/tmp/field-validation-inline.js").write_text(script, encoding="utf-8")
+          PY
+          node --check /tmp/field-validation-inline.js
       - name: Compile validator
         run: python -m py_compile scripts/validate_paired_site_experiment.py
       - name: Validate pilot protocol and unchanged field ledger
