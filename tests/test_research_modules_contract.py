@@ -1,8 +1,16 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+import test_independent_review_multirater
+
+
+def load_tests(loader, standard_tests, pattern):
+    standard_tests.addTests(loader.loadTestsFromModule(test_independent_review_multirater))
+    return standard_tests
 
 
 class ResearchModuleContractTests(unittest.TestCase):
