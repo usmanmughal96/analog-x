@@ -112,6 +112,11 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("if(!r.label)return false;", html)
         self.assertIn('label==="insufficient_evidence"', html)
         self.assertIn("conflict declaration", html.lower())
+        self.assertIn("const importedReviews=new Map()", html)
+        self.assertIn("if(importedReviews.has(response.review_case_id))", html)
+        self.assertIn("response.target!==base.target", html)
+        self.assertIn("allowedReviewFields.has(key)", html)
+        self.assertIn("independent_review:importedReviews.get(c.review_case_id)", html)
 
 
 if __name__ == "__main__":
