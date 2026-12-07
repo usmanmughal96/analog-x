@@ -60,3 +60,11 @@ The paired-mode Field Kit also asks for a primary observer code and a machine-re
 The Field Validation Kit stores transect-level boundary references separately from station observations in an exported `transect_boundaries` array. Each record is keyed by experiment, arm, matched pair and transect; it includes a blind code and SHA-256 for the frozen orbital boundary, plus at least ten unique, time-stamped WGS84 field-reference vertices with coordinate accuracy and observer code. Field teams confirm that the reference line was surveyed without viewing the predicted orbital boundary.
 
 The validator rejects fewer than ten vertices, duplicate vertex IDs, non-finite/out-of-range coordinates, missing per-vertex UTC times, absent observer codes, invalid map checksums, missing permission decisions and absent blinding confirmation. Station rows and boundary records remain separate. Unit-test vertices are synthetic fixtures only and are not project observations.
+
+
+## Reproducible boundary-error analysis
+
+After data collection and review of the frozen orbital boundary file, run `scripts/analyze_paired_site_boundaries.py` with the Field Kit JSON export, the frozen orbital-boundary GeoJSON and an analyst-declared projected CRS appropriate to the AOI. The map FeatureCollection must carry the protocol ID, freeze timestamp, map analyst code and source scene IDs. Each LineString/MultiLineString feature must declare candidate, arm, matched pair, transect, blind boundary code, image pixel size and georegistration uncertainty. The Field Kit's recorded map SHA-256 must match the supplied file.
+
+The script computes the preregistered median point-to-boundary error for each transect and Arm A-minus-Arm B differences for complete matched pairs. It reports GNSS accuracy, image pixel size and georegistration uncertainty separately rather than inventing a combined confidence interval. Incomplete pairs remain visible. No p-value or causal inference is produced. Synthetic geometry fixtures exist only in unit tests; they are not project observations.
+
