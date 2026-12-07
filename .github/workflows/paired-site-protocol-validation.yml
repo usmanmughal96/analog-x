@@ -1,0 +1,34 @@
+name: Paired-site field experiment protocol validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/field_validation/paired_site_experiment_protocol.json"
+      - "scripts/validate_paired_site_experiment.py"
+      - "tests/test_paired_site_experiment_protocol.py"
+      - "data/field_validation/observations.json"
+      - ".github/workflows/paired-site-protocol-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/field_validation/paired_site_experiment_protocol.json"
+      - "scripts/validate_paired_site_experiment.py"
+      - "tests/test_paired_site_experiment_protocol.py"
+      - "data/field_validation/observations.json"
+      - ".github/workflows/paired-site-protocol-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate-preregisterable-pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator
+        run: python -m py_compile scripts/validate_paired_site_experiment.py
+      - name: Validate pilot protocol and unchanged field ledger
+        run: python scripts/validate_paired_site_experiment.py
+      - name: Test protocol, blinding and future record schema
+        run: python -m unittest tests.test_paired_site_experiment_protocol -v
