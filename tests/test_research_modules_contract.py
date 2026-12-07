@@ -48,6 +48,10 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("source.sha256", script)
         self.assertIn("candidate_overlap_for_expert_review", script)
         self.assertIn("not_validated_consensus", script)
+        self.assertNotIn("file_name:file.name", script)
+        self.assertIn("opaqueCode", script)
+        self.assertIn("point_proximity_tolerance_normalized_coordinate_distance", script)
+        self.assertIn('pattern="[A-Za-z0-9_-]{1,40}"', scouts)
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
