@@ -18,6 +18,19 @@ class ResearchModuleContractTests(unittest.TestCase):
             self.assertTrue(all(task["minutes"] > 0 and task["tools"] for task in scenario["tasks"]))
             self.assertIn("ground_reply_delay", {item["id"] for item in scenario["interruptions"]})
 
+    def test_mars_communications_autonomy_rehearsal_is_evidence_bounded(self):
+        manifest = json.loads((ROOT / "data/crewops/scenario_manifest.json").read_text())
+        scenario = next(item for item in manifest["scenarios"] if item["id"] == "mars_science_autonomy_comm_delay")
+        self.assertEqual(scenario["target_body"], "Mars")
+        self.assertEqual(len(scenario["tasks"]), 8)
+        self.assertEqual(scenario["communications_profile"]["exercise_one_way_delay_minutes"], 22)
+        self.assertEqual(scenario["communications_profile"]["nasa_reference_one_way_delay_minutes"], {"minimum": 4, "maximum": 24})
+        self.assertIn("not a mission forecast", scenario["scope_note"])
+        self.assertIn("communications_blackout", {item["id"] for item in scenario["interruptions"]})
+        self.assertEqual(len(scenario["evidence_sources"]), 2)
+        self.assertIn("not a mission prediction", scenario["evidence_sources"][0]["what_it_does_not_support"])
+        self.assertTrue(all(task["minutes"] > 0 and task["tools"] for task in scenario["tasks"]))
+
     def test_analog_scouts_manifest_has_quality_and_rights_gates(self):
         manifest = json.loads((ROOT / "data/citizen_science/task_manifest.json").read_text())
         self.assertEqual(manifest["status"], "pilot_protocol_only_not_official_nasa_citizen_science")
