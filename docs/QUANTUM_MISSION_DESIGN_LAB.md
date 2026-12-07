@@ -28,8 +28,8 @@ The model rewards objective coverage and complementary environments, penalises d
 - quantum/field_campaign_qubo.py builds the QUBO using only the Python standard library.
 - The model includes an exact feasible-subset enumeration baseline for the finite input.
 - The same QUBO is converted to Pauli Z and ZZ terms using x_i = (1 - Z_i) / 2.
-- quantum/qaoa_runner.py is an optional Qiskit SDK 2.x / IBM Quantum Runtime runner using job mode.
-- The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible.
+- quantum/qaoa_runner.py is an optional Qiskit SDK 2.6+ / IBM Quantum Runtime 0.52+ runner using the current client-side Estimator and Sampler primitives in job mode.
+- The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible. The optional dependency floor is pinned to Qiskit 2.6.2+ and Runtime 0.52.0+, where the top-level `Estimator` and `Sampler` imports resolve to the current client-side implementations.
 - tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
 
 ## Benchmark protocol before any quantum claim
