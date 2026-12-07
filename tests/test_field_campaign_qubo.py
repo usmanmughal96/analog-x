@@ -104,6 +104,8 @@ class FieldCampaignQuboTests(unittest.TestCase):
         self.assertIn('"quantum_advantage_claimed": False', runner)
         self.assertIn('"initial_parameters": [float(value) for value in initial]', base_runner)
         self.assertIn('initialization=args.initialization', base_runner)
+        self.assertIn("sorted(ansatz.parameters, key=lambda parameter: parameter.name)", base_runner)
+        self.assertIn("parameter_order", runner)
 
     def test_hardware_runner_requires_explicit_submission_confirmation(self):
         from quantum.qaoa_runner import require_hardware_confirmation
