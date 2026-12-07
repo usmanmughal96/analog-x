@@ -318,3 +318,5 @@ Independent participant-built research prototype for NASA Space Apps Challenge 2
 [Live platform](https://usmanmughal96.github.io/analog-x/) · [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Official Space Apps brand guidance](https://www.spaceappschallenge.org/brand/)
 
 </div>
+
+The Analog Scouts page now points contributors to three separate official NASA planetary citizen-science activities—Lunar Melt, MoonDiff and Cloudspotting on Mars: Shapes—as companion learning/participation links only. ANALOG-X is not affiliated with these projects and does not import their annotations or volunteer data.
