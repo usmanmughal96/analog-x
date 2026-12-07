@@ -28,7 +28,7 @@ The model rewards objective coverage and complementary environments, penalises d
 - quantum/field_campaign_qubo.py builds the QUBO using only the Python standard library.
 - The model includes an exact feasible-subset enumeration baseline for the finite input.
 - The same QUBO is converted to Pauli Z and ZZ terms using x_i = (1 - Z_i) / 2.
-- quantum/qaoa_runner.py is an optional Qiskit SDK 2.6+ / IBM Quantum Runtime 0.52+ runner using the current client-side Estimator and Sampler primitives in job mode.
+- quantum/qaoa_runner.py is an optional Qiskit SDK 2.6+ / IBM Quantum Compute Service runner via the `qiskit-ibm-runtime` client (pinned to 0.52.x) using the current client-side Estimator and Sampler primitives in job mode.
 - The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible. The optional dependency floor is pinned to Qiskit 2.6.2+ and Runtime 0.52.0+, where the top-level `Estimator` and `Sampler` imports resolve to the current client-side implementations.
 - tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
 
@@ -75,17 +75,30 @@ Only the cardinality and budget penalty coefficients change; the site set, objec
 
 This is a small-instance encoding diagnostic. It can reveal a trade-off between constraint penalty strength and the probability of sampling feasible bitstrings; it cannot establish universal parameter settings or quantum advantage. The initial four-site input remains illustrative, not a validated or authorized field campaign.
 
-## Optional IBM Quantum execution
+## Optional IBM Quantum hardware execution
 
-Install optional dependencies in an isolated environment:
+Local Qiskit development and statevector experiments do not require an IBM account, API key or cloud service. Install the optional dependencies in an isolated environment:
 
     pip install -r quantum/requirements.txt
 
-Configure IBM Quantum credentials outside the repository. The runner accepts an IBM Quantum token through the IBM_QUANTUM_TOKEN environment variable, or uses a previously configured local Qiskit account. Never commit tokens, saved account files or private credentials.
+For a real QPU experiment, IBM's current service name is **IBM Quantum Compute Service** (the former Qiskit Runtime service; the Python integration package and `QiskitRuntimeService` client retain their existing names). IBM's current setup path requires an IBM Cloud account, an active IBM Quantum Compute instance, and an API key. The instance is identified by a CRN. See IBM's [account setup](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/cloud-setup), [credential initialization](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/initialize-account), and [first hardware circuit guide](https://qiskit.qotlabs.org/docs/guides/hello-world).
 
-    python quantum/qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --reps 1 --shots 1000 --maxiter 60
+Configure credentials outside the repository. The runner accepts:
 
-The runner submits Runtime jobs only when explicitly executed. No hardware job has been submitted by this repository change.
+- `IBM_QUANTUM_TOKEN`: API key created in IBM Quantum Platform.
+- `IBM_QUANTUM_INSTANCE`: instance CRN. Recommended for explicit account/instance selection; omit only when a default instance is configured in the saved account.
+
+Never commit API keys, saved account files, or private credentials. For hosted workflows, store them as repository or environment secrets and expose them only to a manually approved job. Do not paste them into issues, pull requests, source files or chat.
+
+A real hardware job requires an explicit opt-in flag so the ordinary script invocation cannot unexpectedly submit a remote job:
+
+    export IBM_QUANTUM_TOKEN="<store outside the repository>"
+    export IBM_QUANTUM_INSTANCE="<IBM Cloud instance CRN>"
+    python quantum/qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --reps 1 --shots 1000 --maxiter 60 --submit-hardware-job
+
+Use a specific `--backend` only after checking the account's available, operational QPUs, qubit count, usage limits and expected queue. The report records the backend, calibration date when exposed by the provider, transpiled circuit depth and two-qubit gate count, remote job identifiers, shots, feasibility rate, sampled energy gap and wall times. Optimizer wall time includes remote estimator wait; it is not pure device execution time.
+
+**Hardware status:** no IBM QPU job has been submitted by this project so far. The hardware path is implemented but remains unverified against a live IBM account until credentials and an eligible instance/backend are configured. Local statevector results must never be presented as QPU measurements or quantum advantage.
 
 ## Limits and next work
 
