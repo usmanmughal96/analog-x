@@ -56,6 +56,18 @@ footer{padding:20px 0;color:#7893a2;font-size:9px}
 <div class="row"><div class="field"><label for="elevation">Elevation (m)</label><input id="elevation" type="number" step="any"></div><div class="field"><label for="elevationSource">Elevation source</label><input id="elevationSource" placeholder="Instrument / DEM / source"></div></div>
 <div class="field"><label for="photos">Photo IDs / filenames and bearings *</label><textarea id="photos" placeholder="IMG_001.jpg (bearing 045°); IMG_002.jpg (bearing 180°)" required></textarea><div class="hint">The export records file references, not photo binaries. Keep original geotagged photographs with the exported station record.</div></div>
 </section>
+<section class="panel wide" id="pairedBoundaryCapture" hidden>
+<h2>Paired-site transect boundary reference</h2>
+<p class="hint">Create one record per arm / matched pair / transect. Enter the independently surveyed field-reference line as a JSON array of GNSS vertices. Minimum: 10 unique vertices. Do not open or view the predicted orbital boundary while collecting the field reference.</p>
+<div class="row">
+ <div class="field"><label for="boundaryRecordId">Boundary record ID *</label><input id="boundaryRecordId" placeholder="e.g. HM-A-PAIR01-T01-BOUNDARY"></div>
+ <div class="field"><label for="boundaryMapCode">Frozen orbital map blind code *</label><input id="boundaryMapCode" placeholder="e.g. MAP-CODE-01"></div>
+</div>
+<div class="field"><label for="boundaryMapSha">Frozen orbital boundary SHA-256 *</label><input id="boundaryMapSha" placeholder="64-character SHA-256 of the frozen map file"></div>
+<div class="field"><label for="boundaryVerticesJson">Field-reference boundary vertices JSON *</label><textarea id="boundaryVerticesJson" rows="7" placeholder='[{"vertex_id":"V01","latitude_wgs84":0.0,"longitude_wgs84":0.0,"coordinate_accuracy_m":3.0,"measurement_time_utc":"YYYY-MM-DDTHH:MM:SS.sssZ","observer_code":"OBS-01"}]'></textarea><div class="hint">Coordinates shown are placeholders only. Provide at least 10 measured vertices in sequence. Do not enter illustrative or remotely inferred coordinates.</div></div>
+<label class="check"><input id="boundaryConfirm" type="checkbox"> I confirm these vertices were surveyed as the field-reference boundary and were collected without viewing the predicted orbital boundary.</label>
+<div class="actions"><button class="primary" id="saveBoundary" type="button">Save transect boundary locally</button></div>
+</section>
 <section class="panel">
 <h2>02 · Site observations</h2>
 <div class="field"><label for="surface">Surface description *</label><textarea id="surface" placeholder="Observed surface condition, crust, debris, moisture, vegetation, etc." required></textarea></div>
@@ -88,6 +100,8 @@ footer{padding:20px 0;color:#7893a2;font-size:9px}
 <section class="panel wide">
 <h2>05 · Local evidence ledger</h2>
 <div class="station-list" id="stations"><div class="hint">No field observations recorded in this browser yet.</div></div>
+<div class="hint" style="margin-top:14px">Transect boundary references</div>
+<div class="station-list" id="boundaryRecordsList"><div class="hint">No transect boundaries recorded in this browser yet.</div></div>
 <div class="actions"><button class="primary" id="export" type="button">↓ Export field evidence JSON</button><button id="exportCsv" type="button">↓ Export station CSV</button><button id="importBtn" type="button">↑ Import JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="danger" id="clearAll" type="button">Clear local ledger</button></div>
 <p class="hint">Local-only storage: records are held in this browser's local storage and are not uploaded to NASA, ANALOG-X servers or GitHub. Export the JSON, preserve original photo/sample records, then add the reviewed file to <code>data/field_validation/observations.json</code> through the repository review process. Do not overwrite the ledger without retaining its audit trail.</p>
 </section>
