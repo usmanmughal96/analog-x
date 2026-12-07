@@ -31,6 +31,22 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("not an official NASA citizen-science project", scouts)
         self.assertIn("No records are uploaded", crew)
         self.assertIn("does not upload", scouts)
+        index = (ROOT / "index.html").read_text()
+        self.assertIn("crewops.html", index)
+        self.assertIn("analog-scouts.html", index)
+
+    def test_new_modules_are_in_the_offline_app_and_data_cache(self):
+        service_worker = (ROOT / "service-worker.js").read_text()
+        self.assertIn('CACHE_VERSION="analogx-offline-v30"', service_worker)
+        for path in (
+            '"./crewops.html"',
+            '"./analog-scouts.html"',
+            '"./assets/analogx-crewops.js?v=20261207"',
+            '"./assets/analogx-scouts.js?v=20261207"',
+            '"./data/crewops/scenario_manifest.json"',
+            '"./data/citizen_science/task_manifest.json"',
+        ):
+            self.assertIn(path, service_worker)
 
 
 if __name__ == "__main__":
