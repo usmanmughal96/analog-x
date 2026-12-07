@@ -24,14 +24,15 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
         raise ValueError("Private response archive must contain a records array of objects")
 
-    by_case: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    pairs: set[tuple[str, str]] = set()
+    by_case: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    pairs: set[tuple[str, str, str]] = set()
     record_ids: set[str] = set()
     for index, row in enumerate(records):
         prefix = f"records[{index}]"
         case_id = row.get("review_case_id")
         target = row.get("target")
         decision = row.get("decision")
+        source_packet_sha256 = row.get("source_packet_sha256")
         identity = row.get("reviewer_identity_sha256")
         record_id = row.get("record_id")
         if not isinstance(case_id, str) or not case_id:
@@ -40,6 +41,8 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{prefix}: target must be moon or mars")
         if decision not in DECISIONS:
             raise ValueError(f"{prefix}: unsupported decision")
+        if not isinstance(source_packet_sha256, str) or len(source_packet_sha256) != 64:
+            raise ValueError(f"{prefix}: source packet fingerprint is missing or invalid")
         if not isinstance(identity, str) or len(identity) != 64:
             raise ValueError(f"{prefix}: reviewer identity fingerprint is missing or invalid")
         if not isinstance(record_id, str) or not record_id:
@@ -47,11 +50,11 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
         if record_id in record_ids:
             raise ValueError(f"{prefix}: duplicate record_id")
         record_ids.add(record_id)
-        pair = (case_id, identity)
+        pair = (case_id, source_packet_sha256, identity)
         if pair in pairs:
-            raise ValueError(f"{prefix}: duplicate reviewer response for one case")
+            raise ValueError(f"{prefix}: duplicate reviewer response for one case and packet version")
         pairs.add(pair)
-        by_case[case_id].append(row)
+        by_case[(case_id, source_packet_sha256)].append(row)
 
     case_rows = []
     target_rows: dict[str, Any] = {}
@@ -59,15 +62,15 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
     overall_pairs = 0
     overall_agreement = 0
     for target in ("moon", "mars"):
-        case_ids = sorted(case_id for case_id, rows in by_case.items() if rows[0]["target"] == target)
+        case_keys = sorted(case_key for case_key, rows in by_case.items() if rows[0]["target"] == target)
         target_decisions = Counter()
         target_pairs = 0
         target_agreement = 0
         unique_reviewers = set()
-        for case_id in case_ids:
-            case_reviews = by_case[case_id]
+        for case_id, source_packet_sha256 in case_keys:
+            case_reviews = by_case[(case_id, source_packet_sha256)]
             if any(row["target"] != target for row in case_reviews):
-                raise ValueError(f"{case_id}: mixed target values in one review case")
+                raise ValueError(f"{case_id}: mixed target values in one review case version")
             counts = Counter(row["decision"] for row in case_reviews)
             target_decisions.update(counts)
             unique_reviewers.update(row["reviewer_identity_sha256"] for row in case_reviews)
@@ -79,6 +82,7 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
             case_status = "single_review" if n == 1 else "unanimous" if len(counts) == 1 else "discordant"
             case_rows.append({
                 "review_case_id": case_id,
+                "source_packet_sha256": source_packet_sha256,
                 "target": target,
                 "response_count": n,
                 "decision_counts": {decision: counts.get(decision, 0) for decision in DECISIONS},
@@ -91,10 +95,11 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
         overall_pairs += target_pairs
         overall_agreement += target_agreement
         target_rows[target] = {
-            "cases_reviewed": len(case_ids),
-            "cases_with_multiple_reviews": sum(len(by_case[cid]) >= 2 for cid in case_ids),
-            "unanimous_cases": sum(len(by_case[cid]) >= 2 and len({r["decision"] for r in by_case[cid]}) == 1 for cid in case_ids),
-            "discordant_cases": sum(len(by_case[cid]) >= 2 and len({r["decision"] for r in by_case[cid]}) > 1 for cid in case_ids),
+            "cases_reviewed": len(case_keys),
+            "unique_opaque_case_codes": len({case_id for case_id, _ in case_keys}),
+            "cases_with_multiple_reviews": sum(len(by_case[key]) >= 2 for key in case_keys),
+            "unanimous_cases": sum(len(by_case[key]) >= 2 and len({r["decision"] for r in by_case[key]}) == 1 for key in case_keys),
+            "discordant_cases": sum(len(by_case[key]) >= 2 and len({r["decision"] for r in by_case[key]}) > 1 for key in case_keys),
             "reviewer_count": len(unique_reviewers),
             "decision_counts": {decision: target_decisions.get(decision, 0) for decision in DECISIONS},
             "pair_count": target_pairs,
@@ -109,6 +114,7 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
         "response_count": len(records),
         "reviewer_count": len({row["reviewer_identity_sha256"] for row in records}),
         "cases_reviewed": len(by_case),
+        "unique_opaque_case_codes": len({case_id for case_id, _ in by_case}),
         "cases_with_multiple_reviews": sum(len(rows) >= 2 for rows in by_case.values()),
         "unanimous_cases": sum(len(rows) >= 2 and len({row["decision"] for row in rows}) == 1 for rows in by_case.values()),
         "discordant_cases": sum(len(rows) >= 2 and len({row["decision"] for row in rows}) > 1 for rows in by_case.values()),
