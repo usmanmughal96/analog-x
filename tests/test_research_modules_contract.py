@@ -44,7 +44,7 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn('id="scenarioEvidencePanel"', crew)
         self.assertIn("renderScenarioEvidence", script)
         self.assertIn("scenario_evidence_sources", script)
-        self.assertIn('CACHE_VERSION="analogx-offline-v32"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v33"', service_worker)
         self.assertIn('"./data/moon/lola_5m_reproducibility.json"', service_worker)
 
     def test_crewops_candidate_link_is_provenance_only(self):
