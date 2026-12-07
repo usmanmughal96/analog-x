@@ -1,0 +1,77 @@
+# ANALOG-X Quantum Mission Design Lab
+
+**Release status:** first QUBO formulation and exact classical baseline implemented; IBM Qiskit hardware execution not yet performed.  
+**Research question:** can hybrid quantum-classical optimisation help select a diverse, constraint-respecting set of Earth field sites for a defined planetary experiment campaign?
+
+## Why this is a suitable quantum-computing experiment
+
+The global GLO-90 scan is a raster-processing problem and should remain on classical geospatial infrastructure. The plausible quantum research use is a different problem: discrete choices across sites, objectives, equipment, schedule and campaign constraints.
+
+Selecting a portfolio of sites is combinatorial. The first experiment expresses a small site portfolio as a Quadratic Unconstrained Binary Optimisation (QUBO) model and maps it to a diagonal Z Hamiltonian that can be supplied to Qiskit QAOA. IBM's current QAOA tutorial uses Qiskit SDK 2.x, Qiskit Runtime 0.22 or later, QAOAAnsatz and Runtime primitives: https://qiskit.qotlabs.org/docs/tutorials/quantum-approximate-optimization-algorithm
+
+## First problem: select a field-site portfolio
+
+Input variables for each candidate site:
+
+- A declared planning-priority assumption.
+- Candidate experiment/objective tags.
+- An environment-family tag used to penalise redundant site selection.
+- An abstract campaign-cost unit.
+- A candidate status and evidence state.
+
+The example contains four existing ANALOG-X candidate research areas: Chagai small playas, Hamun-i-Mashkel, Koh-i-Sultan and Hispar Glacier. Their tags are carried from the candidate research records, but the priority values and cost units in this quantum example are illustrative scenario assumptions. They are not measured analog suitability, money, travel distance, site access or field approval.
+
+The model rewards objective coverage and complementary environments, penalises duplicated objective coverage, enforces a selected-site count with a quadratic penalty, and enforces a budget using binary slack variables. A sampled solution is only accepted if its decoded site set meets the original cardinality and budget constraints.
+
+## Current implementation
+
+- quantum/field_campaign_qubo.py builds the QUBO using only the Python standard library.
+- The model includes an exact feasible-subset enumeration baseline for the finite input.
+- The same QUBO is converted to Pauli Z and ZZ terms using x_i = (1 - Z_i) / 2.
+- quantum/qaoa_runner.py is an optional Qiskit SDK 2.x / IBM Quantum Runtime runner using job mode.
+- The runner compares feasible QAOA samples against the exact classical baseline and never accepts an infeasible sample as a field plan.
+- tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
+
+## Benchmark protocol before any quantum claim
+
+For every instance, record:
+
+1. Candidate count and QUBO variable/qubit count.
+2. Classical exact optimum for small instances and a documented classical heuristic for larger instances.
+3. Best feasible objective value and feasibility rate from QAOA samples.
+4. Runtime separated into compilation, queue, execution and classical optimisation time.
+5. Circuit depth, two-qubit gate count, shots, backend name and calibration date.
+6. Sampling variability across multiple seeds and repetitions.
+7. Energy gaps and solution gaps relative to the classical baseline.
+8. The effect of problem size, penalty scaling and constraint encoding.
+
+A single successful QAOA run is not evidence of quantum advantage. Current quantum hardware is noisy and practical performance benefits over classical optimisation remain an active research question. Do not claim quantum speedup unless a controlled, fair benchmark demonstrates it.
+
+## Run the classical formulation
+
+From the repository root:
+
+    python quantum/field_campaign_qubo.py --input quantum/examples/pakistan_field_campaign.json --output quantum/field_campaign_qubo_report.json
+
+This requires only the Python standard library.
+
+## Optional IBM Quantum execution
+
+Install optional dependencies in an isolated environment:
+
+    pip install -r quantum/requirements.txt
+
+Configure IBM Quantum credentials outside the repository. The runner accepts an IBM Quantum token through the IBM_QUANTUM_TOKEN environment variable, or uses a previously configured local Qiskit account. Never commit tokens, saved account files or private credentials.
+
+    python quantum/qaoa_runner.py --input quantum/examples/pakistan_field_campaign.json --reps 1 --shots 1000 --maxiter 60
+
+The runner submits Runtime jobs only when explicitly executed. No hardware job has been submitted by this repository change.
+
+## Limits and next work
+
+- Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.
+- Model travel routing, crew time, tool availability, sampling capacity and permitting as separately validated constraints.
+- Compare exact enumeration, mixed-integer programming or other strong classical baselines before considering hardware.
+- Test QAOA on deliberately small instances first; use hardware only when access, budget and an experiment plan are approved.
+- Do not feed the global candidate ranking into quantum optimisation as if it were validated ground truth.
+- A site portfolio recommendation does not authorise travel or establish field access, analog transferability, safety or mission suitability.

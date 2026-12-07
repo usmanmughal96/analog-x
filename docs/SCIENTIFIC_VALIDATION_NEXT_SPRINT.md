@@ -1,0 +1,121 @@
+# ANALOG-X Scientific Validation: next execution sprint
+
+**Snapshot:** 7 December 2026  
+**Purpose:** convert the existing research-processing foundation into independently reviewable evidence without promoting proxies, source metadata or engineering checks into scientific validation.
+
+## Current verified position
+
+The repository's latest quantitative validation report has status diagnostic_only. The global ranking release is structurally ready: 26,475 of 26,475 enumerated Copernicus GLO-90 land tiles processed, 5,852,396 terrain windows evaluated, 1,200 retained candidates per target and 24 of 24 processing shards received. Structural readiness does not establish ranking accuracy.
+
+The environmental screen covers the retained 1,200-candidate shortlists, not all 5.85 million windows. It reports 2,391 of 2,400 land-cover records, 62 observed surface-screen leads and 57 climate-proxy passes. These thresholds remain heuristic.
+
+The current core-versus-secondary terrain-family rank correlation is 0.0291 for the Moon and -0.0146 for Mars; top-25 overlap is 1 of 25 for each target. Weight-sensitivity diagnostics also show that top-set membership changes under alternative feature weights. These are diagnostics from the same GLO-90 DSM, not independent truth tests.
+
+The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. The ANALOG-X physical field-observation ledger contains zero observations.
+
+## Sprint objective
+
+Deliver one independently reviewable experiment benchmark and prepare one permitted, instrumented Earth field pilot. Do not expand the universal ranking score or label candidates automatically.
+
+## Workstream A — obtain independent terrain decisions
+
+1. Recruit reviewers with demonstrable expertise in planetary geomorphology, terrestrial geomorphology, remote sensing and/or field geology. Match the review case to the reviewer's actual expertise.
+2. Send the public blinded 96-case packet, its scope instructions and return schema. Keep the owner-private case key outside the repository and outside reviewer materials.
+3. Ask for independent positive, negative, inconclusive or insufficient-evidence decisions, rationale and independent references. Do not expose ANALOG-X scores, ranks or the private mapping.
+4. Import only returned records that pass the response validator and a second-person provenance check.
+5. Define spatial groups before inspecting score values. Preserve nearby or geologically related cases in the same group.
+6. Keep AUC withheld until the existing gate is satisfied: at least five held-out spatial groups, both classes present, and at least two held-out groups for each class.
+
+Exit condition: a versioned, independently sourced label dataset with reviewer qualifications, conflict declarations, source references, group assignments and a reproducible evaluation report. If the group/class threshold is not met, report that honestly and continue collecting evidence.
+
+## Workstream B — independently review experiment transferability
+
+1. Use the 41-case ATFA site-by-experiment packet; do not ask reviewers to score whole-site resemblance.
+2. Recruit domain reviewers for the relevant experiment track only: aeolian process, playa sedimentology, volcanic geology, cryosphere or remote sensing.
+3. Require rationale, confidence, independent source references, scope boundaries, missing evidence and proposed rule changes.
+4. Preserve disagreement and insufficient-evidence results.
+5. Do not calculate inter-rater agreement as if repeated tracks at one site were independent sites.
+
+Exit condition: independently returned site-track decisions, with a documented review scope and source audit. A review validates only the stated narrow rehearsal claim, not planetary equivalence or mission suitability.
+
+## Workstream C — finish the first process-specific benchmark
+
+Use the existing USGS aeolian datasets as external Earth-study evidence. The current releases contain source CSVs covering mass flux, wind, moisture, threshold-related fields, dune topographic change, grain size, mineralogy and geochemistry. The Grand Canyon intake has additional source-definition and geometry issues recorded in its schema-1.4.0 audit.
+
+Priority actions:
+
+- Resolve the Grand Canyon source-author questions about the exact-20% inactive-cover definition, geometry issues, River KM discrepancies and footprint/centreline correspondence. No labels or site-ID joins should be created before resolution.
+- Keep Ztot distinct from direct aeolian mass flux.
+- Confirm units, measurement methods, time support, footprint, CRS and uncertainty for every variable before comparing source families.
+- Define a narrow Mars process question and preregister the comparison variables, expected differences, negative cases, holdout groups and stopping criteria before examining model outcomes.
+- Evaluate the Earth process benchmark first as a within-Earth reproducibility exercise. Only later test a specifically justified Earth–Mars transfer claim.
+
+Exit condition: an executable protocol, versioned inputs, exact processing outputs, source-native units, bounded interpretation and independently reviewed criteria. Data ingestion alone is not a completed benchmark.
+
+## Workstream D — close priority planetary reference-quality gaps
+
+### Moon / Shackleton
+
+- Run the mission-date SPICE illumination workflow for an explicit UTC interval supplied by an authorized mission/research user.
+- Extend beyond the current nine Site04 checkpoints where source support allows.
+- Quantify DEM registration and error covariance; distinguish interpolated terrain coverage from positive-return support.
+- Obtain the lunar atlas data-quality code legend and independent lunar cartography review.
+- Propagate Diviner model, fit, calibration and registration uncertainty; current spatial bootstrap intervals are not total uncertainty.
+
+### Mars / Nili Patera
+
+- Resolve the CTX–MOLA vertical offsets before treating CTX as an absolute elevation reference.
+- Demonstrate horizontal and vertical reference-frame equivalence, temporal support and gridding semantics.
+- Seek co-located HiRISE/CTX/HRSC evidence for the declared comparison footprint or formally preregister a new AOI.
+- Do not subtract a sample-wide bias and call the resulting surface corrected without independent control.
+- Obtain independent planetary geomorphology review of the selected process and footprint.
+
+Exit condition: a target-specific data-quality report with quantified remaining uncertainty and an independent review record. This does not establish rover mobility.
+
+## Workstream E — prepare the Pakistan field pilot
+
+The existing campaign plan is preparation only. It does not authorise access or travel. No ANALOG-X field observations are currently recorded.
+
+Before any field visit:
+
+- Confirm local permission, site access, environmental/protected-area rules and current safety/security conditions with competent local partners.
+- Name a qualified field lead, instrument operator, data manager and emergency contact.
+- Pre-register station IDs, methods, units, repeats, timestamps, coordinate method and uncertainty.
+- Record instrument make/model/serial, calibration or field-check method, raw-file IDs, original photographs and sample custody.
+- Preserve non-observations and inaccessible stations.
+- Have a second person check the data package before controlled publication.
+
+The Chagai playa campaign is a possible first narrow pilot only if access, security, weather, field-team competence and method feasibility are confirmed. Hispar remains a professional glacier-team-only concept; do not treat it as a low-risk volunteer activity.
+
+Exit condition: an authorized pilot with raw instrument/media records and a reproducible station-level QA report. An observation validates only the local property measured, not Moon/Mars equivalence.
+
+## Workstream F — maintain a transparent release
+
+For each new release, publish:
+
+- Input source IDs, licences, versions and SHA-256 values.
+- Processing version, configuration and test results.
+- Observed, model-derived, proxy, metadata-only, missing and unresolved evidence separated.
+- Independent reviewers and their scope, without exposing private contact information.
+- Failed checks, disagreements and unresolved source questions.
+- The exact claim that each dataset can and cannot support.
+
+## Stop conditions
+
+Do not:
+
+- calculate or publish AUC from unreviewed or score-derived labels;
+- call a climate proxy or terrain resemblance a planetary analog label;
+- treat PAAD centres as field polygons or automatic positives;
+- equate separate USGS sites by chainage alone;
+- recode Grand Canyon source polygons to resolve the exact-20% wording mismatch;
+- infer water, ice, mineralogy, resource grade or rover safety from browse imagery or coarse terrain metrics;
+- call the Pakistan campaign completed before actual, permitted, calibrated field measurements exist.
+
+## Recommended sequence
+
+1. Send the independent terrain and ATFA review packets to appropriately qualified reviewers.
+2. In parallel, request source-author clarification for Grand Canyon and resolve the CTX–MOLA and lunar uncertainty questions.
+3. Select one low-complexity, permission-feasible Pakistan process experiment and preregister it.
+4. Implement only the analysis needed for that experiment.
+5. Publish the result and limitations before extending the same method to additional targets.
