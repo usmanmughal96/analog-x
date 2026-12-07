@@ -19,6 +19,23 @@
     <p>Annotate visible landforms in approved Earth, Moon or Mars images. Each contribution is a provisional observation with source provenance, not an automatic scientific label.</p>
   </section>
   <div class="scope"><strong>Independent research pilot — not an official NASA citizen-science project.</strong> Use only images you are authorized to analyze. Contributions stay in your browser until you explicitly export a JSON record. This prototype does not upload images or annotations.</div>
+  <section class="panel" id="trainingPanel">
+    <div class="panel-head"><div><p class="eyebrow">00 / CONTRIBUTOR CALIBRATION</p><h2>Complete the observation quick-check</h2></div><span class="tag">LOCAL · SESSION ONLY</span></div>
+    <p class="muted">Before drawing annotations, confirm three core rules. This is a short onboarding check, not a test of geological expertise. Your selected answers are not exported.</p>
+    <div class="form-grid">
+      <label>1. A bright patch is visible in an RGB image, but its composition is unknown.
+        <select id="calibrationQ1"><option value="">Choose the defensible record</option><option value="visible">Describe the visible texture or albedo boundary; leave composition unknown</option><option value="mineral">Name a mineral based on colour alone</option></select>
+      </label>
+      <label>2. A feature is ambiguous at the image's available resolution.
+        <select id="calibrationQ2"><option value="">Choose the defensible record</option><option value="uncertain">Use the uncertain label and record what is unclear</option><option value="force">Select the closest confident label anyway</option></select>
+      </label>
+      <label>3. You are making an independent annotation pass.
+        <select id="calibrationQ3"><option value="">Choose the defensible workflow</option><option value="blind">Do not inspect other annotations until your own pass is complete</option><option value="copy">Use an existing annotator's marks as the starting answer</option></select>
+      </label>
+    </div>
+    <div class="actions"><button id="completeCalibration" class="primary" type="button">Complete quick-check</button><span id="calibrationStatus" class="muted" aria-live="polite">Annotation and export remain locked until all three answers are correct.</span></div>
+  </section>
+
   <section class="panel">
     <div class="panel-head"><div><p class="eyebrow">01 / SOURCE PROVENANCE</p><h2>Describe the image</h2></div><span class="tag">LOCAL ONLY</span></div>
     <div class="form-grid">
