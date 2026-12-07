@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v31";
+const CACHE_VERSION="analogx-offline-v32";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
@@ -23,7 +23,7 @@ const DATA_FILES=[
  "./data/power/death.json","./data/power/hispar_glacier.json",
  "./data/power/chagai_small_playas.json","./data/power/hamun_i_mashkel.json",
  "./data/pakistan/imagery/index.json","./data/pakistan/quicklooks/index.json",
- "./data/terrain/terrain_comparison.json","./data/mars/nili_patera_hirise_local.json","./data/moon/shackleton_lola_80m.json","./data/moon/shackleton_polar_evidence.json",
+ "./data/terrain/terrain_comparison.json","./data/mars/nili_patera_hirise_local.json","./data/moon/shackleton_lola_80m.json","./data/moon/lola_5m_reproducibility.json","./data/moon/shackleton_polar_evidence.json",
  "./data/moon/shackleton_diviner_prp.json","./data/moon/shackleton_diviner_qa.json","./data/moon/lola_psr_site_overlap.json","./data/moon/lroc_psr_mosaic_site_overlap.json","./data/nasa/earthdata_cmr_catalog.json",
  "./data/pakistan/quicklooks/chagai_small_playas.png",
  "./data/pakistan/quicklooks/hamun_i_mashkel.png",
