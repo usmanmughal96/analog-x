@@ -68,7 +68,7 @@ def run_qaoa(model: dict[str, Any], backend_name: str | None, reps: int, shots: 
         from scipy.optimize import minimize
         from qiskit.circuit.library import QAOAAnsatz
         from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-        from qiskit_ibm_runtime import QiskitRuntimeService, EstimatorV2, SamplerV2
+        from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler
     except ImportError as exc:
         raise RuntimeError("Install the optional Qiskit requirements in quantum/requirements.txt") from exc
 
@@ -93,7 +93,7 @@ def run_qaoa(model: dict[str, Any], backend_name: str | None, reps: int, shots: 
 
     # Job mode avoids requiring a long-lived Runtime session. It can incur
     # queue latency for each objective evaluation on plans without Sessions.
-    estimator = EstimatorV2(mode=backend)
+    estimator = Estimator(mode=backend)
     estimator.options.default_shots = shots
     objective_trace: list[float] = []
 
@@ -115,7 +115,7 @@ def run_qaoa(model: dict[str, Any], backend_name: str | None, reps: int, shots: 
     measured = isa_circuit.copy()
     measured.measure_all()
     measured = measured.assign_parameters(optimization.x)
-    sampler = SamplerV2(mode=backend)
+    sampler = Sampler(mode=backend)
     sampler.options.default_shots = shots
     sampler_job = sampler.run([(measured,)], shots=shots)
     counts = sampler_job.result()[0].data.meas.get_counts()
