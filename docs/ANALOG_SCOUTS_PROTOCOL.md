@@ -68,3 +68,11 @@ An annotation can only be promoted from provisional to reviewed after a document
 - No annotation consensus or expert-adjudicated dataset.
 - No evidence that volunteer annotations improve ANALOG-X scientific results.
 - No public submission campaign should start until image rights, training, beta-test, privacy, research governance and adjudication are approved.
+
+## Local multi-contributor comparison tool
+
+The Analog Scouts page imports individual JSON exports and groups records only when campaign ID, target body, task ID and source image SHA-256 agree. The optional contributor code is a study-issued pseudonym; exports do not request names, emails or home locations.
+
+The first comparison report provides contribution counts, per-label and per-geometry descriptive counts, heuristic normalized-coordinate point-proximity groups, duplicate-code warnings and potential label disagreements. It retains line annotations without automatic clustering.
+
+The groups are candidate overlaps, not object matching, validated inter-annotator agreement or consensus. The tool does not calculate kappa or expert correctness. Study teams must preregister geometry-matching tolerances, image sampling, control items and the appropriate agreement statistic before publishing inferential results.
