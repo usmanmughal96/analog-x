@@ -13,7 +13,7 @@ function currentTaskDefinition(){
 return currentTaskDefinitionForId($("task").value);
 }
 function humanizeLabel(value){
-return String(value||"").replace(/_/g," ").replace(/\\b[a-z]/g,function(letter){return letter.toUpperCase();});
+return String(value||"").replace(/_/g," ").replace(/\b[a-z]/g,function(letter){return letter.toUpperCase();});
 }
 function refreshLabels(){
 var task=currentTaskDefinition(),taskLabels=task&&Array.isArray(task.labels)?task.labels:[];
@@ -212,7 +212,7 @@ $("contributionFiles").addEventListener("change",function(){importContributionFi
 $("exportReview").addEventListener("click",exportReview);
 $("clearReview").addEventListener("click",function(){state.imported=[];state.reviewReport=null;reviewStatus("Imported contributions cleared from this page.");renderReview();});
 
-$("task").addEventListener("change",function(){refreshLabels();});
+$("task").addEventListener("change",function(){state.annotations=[];state.pending=null;refreshLabels();draw();update();setStatus("drawStatus","Task changed. Previous annotations were cleared to prevent mixing different label protocols.");});
 $("imageFile").addEventListener("change",function(){loadFile(this.files&&this.files[0]);});
 $("undo").addEventListener("click",function(){state.annotations.pop();state.pending=null;draw();update();});
 $("clear").addEventListener("click",function(){state.annotations=[];state.pending=null;draw();update();});
