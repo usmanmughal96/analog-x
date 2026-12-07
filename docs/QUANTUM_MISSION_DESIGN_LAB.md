@@ -29,7 +29,7 @@ The model rewards objective coverage and complementary environments, penalises d
 - The model includes an exact feasible-subset enumeration baseline for the finite input.
 - The same QUBO is converted to Pauli Z and ZZ terms using x_i = (1 - Z_i) / 2.
 - quantum/qaoa_runner.py is an optional Qiskit SDK 2.x / IBM Quantum Runtime runner using job mode.
-- The runner compares feasible QAOA samples against the exact classical baseline and never accepts an infeasible sample as a field plan.
+- The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible.
 - tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
 
 ## Benchmark protocol before any quantum claim
