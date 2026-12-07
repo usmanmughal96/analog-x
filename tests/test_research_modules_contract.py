@@ -15,6 +15,7 @@ class ResearchModuleContractTests(unittest.TestCase):
             self.assertTrue(scenario["scope_note"])
             self.assertTrue(scenario["interruptions"])
             self.assertTrue(all(task["minutes"] > 0 and task["tools"] for task in scenario["tasks"]))
+            self.assertIn("ground_reply_delay", {item["id"] for item in scenario["interruptions"]})
 
     def test_analog_scouts_manifest_has_quality_and_rights_gates(self):
         manifest = json.loads((ROOT / "data/citizen_science/task_manifest.json").read_text())
@@ -28,6 +29,9 @@ class ResearchModuleContractTests(unittest.TestCase):
         crew = (ROOT / "crewops.html").read_text()
         scouts = (ROOT / "analog-scouts.html").read_text()
         self.assertIn("not flight software", crew.lower())
+        crew_script = (ROOT / "assets/analogx-crewops.js").read_text()
+        self.assertIn("task_events", crew_script)
+        self.assertIn("elapsed_seconds", crew_script)
         self.assertIn("not an official NASA citizen-science project", scouts)
         self.assertIn("No records are uploaded", crew)
         self.assertIn("does not upload", scouts)
