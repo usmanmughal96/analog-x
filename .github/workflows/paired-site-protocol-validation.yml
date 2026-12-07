@@ -7,6 +7,7 @@ on:
       - "scripts/validate_paired_site_experiment.py"
       - "tests/test_paired_site_experiment_protocol.py"
       - "data/field_validation/observations.json"
+      - "field-validation.html"
       - ".github/workflows/paired-site-protocol-validation.yml"
   push:
     branches: [main]
