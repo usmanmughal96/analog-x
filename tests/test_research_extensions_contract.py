@@ -29,6 +29,19 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("PROTOTYPES", slides[6])
         self.assertIn("quantum advantage", slides[6].lower())
 
+    def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
+        script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
+        protocol = (ROOT / "docs/ANALOG_SCOUTS_PROTOCOL.md").read_text(encoding="utf-8")
+        self.assertIn('fetch("./data/citizen_science/task_manifest.json"', script)
+        self.assertIn("currentTaskDefinitionForId", script)
+        self.assertIn("task.labels", script)
+        self.assertIn("allowedGeometries.includes(a.geometry)", script)
+        self.assertIn("value>=0&&value<=1", script)
+        self.assertIn("Task changed. Previous annotations were cleared", script)
+        self.assertIn("SHA-256 could not be calculated. No contribution export was created.", script)
+        self.assertIn("single source of truth", protocol)
+        self.assertIn("normalized image coordinates from 0 to 1", protocol)
+
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn('CACHE_VERSION="analogx-offline-v33"', service_worker)
