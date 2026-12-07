@@ -122,6 +122,24 @@ The penalty sweep changed only the cardinality and budget penalty coefficients. 
 
 Source run: [GitHub Actions Qiskit smoke and local benchmark](https://github.com/usmanmughal96/analog-x/actions/runs/47865874122).
 
+## Seed robustness and penalty sensitivity extension (7 December 2026)
+
+The current Qiskit CI workflow adds a four-run, seeded random-initialisation sweep to test whether the exact finite-input result was an artifact of one initial parameter vector. The QUBO coefficients, candidate set and constraints remain fixed; each run uses one QAOA repetition, COBYLA (maximum 45 iterations), 1,200 shots and a seed-controlled random initial angle vector.
+
+| Seed | Feasible shots | Feasible rate | Objective evaluations | Best feasible energy gap |
+|---:|---:|---:|---:|---:|
+| 7 | 133 / 1,200 | 11.08% | 27 | 0.0 |
+| 19 | 12 / 1,200 | 1.00% | 22 | 0.0 |
+| 42 | 46 / 1,200 | 3.83% | 18 | 0.0 |
+| 101 | 51 / 1,200 | 4.25% | 22 | 0.0 |
+| **Mean** | **242 / 4,800** | **5.04%** | — | **0.0 in 4/4 runs** |
+
+All four runs recovered the same exact finite-input feasible portfolio, Hamun-i-Mashkel plus Koh-i-Sultan, with an exact energy gap of zero. However, the mean feasible-shot rate is only 5.04%; approximately 94.96% of shots were infeasible on average. The large spread across seeds (1.00%–11.08%) makes this a sensitivity finding, not evidence that QAOA reliably finds feasible solutions across problem instances.
+
+A re-run of the fixed-initialization penalty experiment in the same CI workflow gave 6.58% feasible shots at penalty 25, 6.25% at 100, and 5.50% at 1,000. Each setting's best feasible solution matched the exact finite-input energy. This single small example does not establish a universally best penalty coefficient.
+
+The machine-readable report is [qaoa_robustness_sweep_2026-12-07.json](../data/quantum/qaoa_robustness_sweep_2026-12-07.json), produced by [workflow run 47871616304](https://github.com/usmanmughal96/analog-x/actions/runs/47871616304). These are ideal local StatevectorEstimator/StatevectorSampler results: no IBM QPU, device noise, hardware job or quantum advantage is claimed. The site inputs are illustrative and abstract; the exact optimum is only for the finite QUBO supplied here.
+
 ## Limits and next work
 
 - Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.
