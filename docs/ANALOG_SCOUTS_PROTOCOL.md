@@ -76,3 +76,12 @@ The Analog Scouts page imports individual JSON exports and groups records only w
 The first comparison report provides contribution counts, per-label and per-geometry descriptive counts, heuristic normalized-coordinate point-proximity groups, duplicate-code warnings and potential label disagreements. The configured tolerance is 0.015 normalized-coordinate distance units, not a physical scale. It retains line annotations without automatic clustering.
 
 The groups are candidate overlaps, not object matching, validated inter-annotator agreement or consensus. The tool does not calculate kappa or expert correctness. Study teams must preregister geometry-matching tolerances, image sampling, control items and the appropriate agreement statistic before publishing inferential results.
+
+
+## Manifest-driven task and annotation validation
+
+The browser workspace loads `data/citizen_science/task_manifest.json` before enabling image annotation, contribution import or export. The JSON manifest is the single source of truth for task IDs, permitted labels and geometry types; the frontend no longer maintains a separate hardcoded label dictionary.
+
+Changing the task clears in-progress annotations so features collected under one protocol cannot silently be exported under another. Imported contributions must match a task in the current manifest, use one of that task's permitted labels and geometries, carry confidence values from 1 to 3, and express every point/line vertex in normalized image coordinates from 0 to 1. A point must contain exactly one vertex; a line must contain exactly two.
+
+Contribution export requires the browser's Web Crypto SHA-256 implementation to succeed. If the checksum cannot be calculated, export is blocked rather than writing a null checksum that the comparison tool cannot later validate. This is still a client-side integrity check: it records the hash of the selected file, does not verify source ownership or reuse rights, and does not prove that two contributors are distinct people.
