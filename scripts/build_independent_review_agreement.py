@@ -125,7 +125,7 @@ def build_agreement_report(archive: dict[str, Any]) -> dict[str, Any]:
             "automatically promoted into independent_analog_labels.json."
         ),
         "privacy": (
-            "Reviewer names, affiliations, qualifications, evidence references, rationales and "
+            "Reviewer names, affiliations, qualifications, conflict-of-interest declarations, evidence references, rationales and "
             "reviewer identity fingerprints are excluded from this report. The source archive "
             "contains personal reviewer information and must remain private."
         ),
