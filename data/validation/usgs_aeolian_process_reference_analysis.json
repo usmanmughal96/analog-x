@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
   "status": "usgs_aeolian_process_reference_descriptives_computed",
-  "generated_at_utc": "2026-12-05T19:13:26+00:00",
+  "generated_at_utc": "2026-12-07T13:39:42+00:00",
   "scope": "Descriptive audit of selected CC0 USGS aeolian datasets; no planetary transferability model.",
   "measurement_metadata": {
     "lees_ferry_2021": {
@@ -347,6 +347,16 @@
             "locations_with_both_increased": 1,
             "median_endpoint_delta_volumetric_water_raw": 2.16445216,
             "median_endpoint_delta_empirical_pi_swerl_u_star_t_raw": -0.02395744,
+            "within_setting_endpoint_delta_association": {
+              "n_coordinate_locations": 4,
+              "spearman_rho_moisture_vs_empirical_threshold_endpoint_delta": 0.8,
+              "leave_one_location_out_rho_min": 0.5,
+              "leave_one_location_out_rho_max": 1.0,
+              "leave_one_location_out_valid_fits": 4,
+              "inferential_p_value": null,
+              "method": "Descriptive Spearman rank correlation between paired coordinate-location endpoint deltas within one source Site category; leave-one-location-out range is a sensitivity diagnostic.",
+              "interpretation_limit": "Small, purposively located field samples may be spatially dependent and are not a randomized sample. No p-value, causal estimate, transferable threshold model or planetary validation is produced."
+            },
             "daily_series": [
               {
                 "day_index": 0,
@@ -371,6 +381,16 @@
             "locations_with_both_increased": 0,
             "median_endpoint_delta_volumetric_water_raw": -3.95343812,
             "median_endpoint_delta_empirical_pi_swerl_u_star_t_raw": -0.46483292,
+            "within_setting_endpoint_delta_association": {
+              "n_coordinate_locations": 8,
+              "spearman_rho_moisture_vs_empirical_threshold_endpoint_delta": 0.5238,
+              "leave_one_location_out_rho_min": 0.2857,
+              "leave_one_location_out_rho_max": 0.8571,
+              "leave_one_location_out_valid_fits": 8,
+              "inferential_p_value": null,
+              "method": "Descriptive Spearman rank correlation between paired coordinate-location endpoint deltas within one source Site category; leave-one-location-out range is a sensitivity diagnostic.",
+              "interpretation_limit": "Small, purposively located field samples may be spatially dependent and are not a randomized sample. No p-value, causal estimate, transferable threshold model or planetary validation is produced."
+            },
             "daily_series": [
               {
                 "day_index": 1,
