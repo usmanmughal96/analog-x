@@ -22,7 +22,7 @@ footer{padding:20px 0;color:#7893a2;font-size:9px}
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand">ANALOG-X <small>FIELD VALIDATION / OBSERVATION KIT</small></div><div class="links"><a class="btn" href="./index.html">← Evidence Operations</a><a class="btn" href="./global-discovery.html">Global Discovery ↗</a><a class="btn" href="./discovery.html">Regional Scan ↗</a><a class="btn" href="./mission-readiness.html">Readiness Gates ↗</a></div></header>
+<header><div class="brand">ANALOG-X <small>FIELD VALIDATION / OBSERVATION KIT</small></div><div class="links"><a class="btn" href="./index.html">← Evidence Operations</a><a class="btn" href="./global-discovery.html">Global Discovery ↗</a><a class="btn" href="./discovery.html">Regional Scan ↗</a><a class="btn" href="./mission-readiness.html">Readiness Gates ↗</a><a class="btn" href="./data/field_validation/paired_site_experiment_protocol.json">Paired-site Pilot Protocol ↗</a></div></header>
 <h1>Turn candidate leads into <span style="color:var(--cyan)">traceable field evidence.</span></h1>
 <p class="intro">An offline-first field capture kit for Pakistan candidate areas. Record station coordinates, observed geology/geomorphology, calibrated measurements, photos, sample provenance, access and safety notes, and independent review. Drafts remain in this browser until you export them.</p>
 <div class="notice"><b>Evidence integrity:</b> only enter observations actually collected in the field. This tool does not create field validation by itself. Check access permissions, protected-area restrictions, weather, local security and safety before fieldwork. Never collect or transport samples without applicable permission.</div>
@@ -33,12 +33,40 @@ footer{padding:20px 0;color:#7893a2;font-size:9px}
 <section class="panel">
 <h2>01 · Station and location</h2>
 <div class="field"><label for="candidate">Candidate / reference area</label><select id="candidate"><option value="chagai_small_playas">Chagai small salt playas near Nok Kundi</option><option value="hamun_i_mashkel">Hamun-i-Mashkel / Kharan Basin</option><option value="koh_i_sultan">Koh-i-Sultan / Chagai</option><option value="hispar_glacier">Hispar Glacier / Karakoram</option></select></div>
+<div class="field"><label for="experimentMode">Experiment mode</label><select id="experimentMode"><option value="">Standard field record</option><option value="AX-PAIRED-HAMUN-001">AX-PAIRED-HAMUN-001 · Matched boundary-validation pilot</option></select><div class="hint">Selecting the paired-site pilot locks this record to the Hamun-i-Mashkel study candidate and requires matched-pair, transect, arm and controlled surface-class metadata. It does not authorize field access.</div></div>
+<section class="panel wide" id="pairedExperimentFields" hidden>
+<h2>Paired-site experiment metadata</h2>
+<div class="row">
+ <div class="field"><label for="observerCode">Primary observer code *</label><input id="observerCode" placeholder="e.g. OBS-01"></div>
+<div class="field"><label for="armCode">Study arm *</label><select id="armCode"><option value="">Select arm</option><option value="A">A · ANALOG-X-selected AOI</option><option value="B">B · Conventional expert-selected comparator</option></select></div>
+ <div class="field"><label for="matchedPairId">Matched transect-pair ID *</label><input id="matchedPairId" placeholder="e.g. HM-PAIR-01"></div>
+</div>
+<div class="row">
+ <div class="field"><label for="transectId">Transect ID *</label><input id="transectId" placeholder="e.g. HM-A-T01 or HM-B-T01"></div>
+ <div class="field"><label for="permissionDecision">Permission decision *</label><select id="permissionDecision"><option value="">Select documented permission state</option><option value="documented_for_activity">Written permission documented for this activity</option><option value="not_required_documented">Competent authority confirms permission is not required</option></select><div class="hint">The free-text permission field below must still identify the authority, permit/reference, scope and date. Do not save observed pilot data if permission is pending or refused.</div></div>
+<div class="field"><label for="surfaceClass">Observed surface class *</label><select id="surfaceClass"><option value="">Select controlled class</option><option value="dry_salt_crust">Dry salt crust</option><option value="moist_surface">Moist surface</option><option value="exposed_sediment">Exposed sediment</option><option value="channel_or_fan">Channel or fan</option><option value="vegetation_or_other">Vegetation or other</option><option value="uncertain">Uncertain</option><option value="not_observed">Not observed</option></select></div>
+</div>
+<p class="hint">Arm B must be selected independently without access to ANALOG-X ranks. Keep exact AOI geometry and sensitive access details in the controlled packet; do not reassign an arm after outcome inspection.</p>
+</section>
 <div class="row"><div class="field"><label for="station">Station ID *</label><input id="station" placeholder="e.g. CHG-2026-001" required></div><div class="field"><label for="date">Observation timestamp (UTC) *</label><input id="date" type="datetime-local" step="1" required><div class="hint">Enter the clock time in UTC (24-hour clock). This is the station observation and instrument-reading batch time; record separate timestamps for later repeats in the method notes. This control has no timezone, so do not enter local time unless it is UTC.</div></div></div>
+<div class="field"><label for="measurementTime">Instrument-reading timestamp (UTC) *</label><input id="measurementTime" type="datetime-local" step="1" required><div class="hint">For AX-PAIRED-HAMUN-001, enter the instrument-reading batch time separately from the station observation timestamp. Use UTC (24-hour clock).</div></div>
 <div class="field"><label for="observers">Observer IDs / names *</label><input id="observers" placeholder="Separate multiple observers with commas" required></div>
 <div class="row"><div class="field"><label for="lat">Latitude WGS84 *</label><input id="lat" type="number" step="any" min="-90" max="90" required></div><div class="field"><label for="lon">Longitude WGS84 *</label><input id="lon" type="number" step="any" min="-180" max="180" required></div></div>
 <div class="row"><div class="field"><label for="accuracy">Coordinate accuracy (m) *</label><input id="accuracy" type="number" min="0" step="any" required></div><div class="field"><label for="coordMethod">Coordinate method *</label><select id="coordMethod"><option>GNSS receiver</option><option>Survey-grade GNSS</option><option>Phone GPS</option><option>Total station / survey</option><option>Other (describe in uncertainty notes)</option></select></div></div>
 <div class="row"><div class="field"><label for="elevation">Elevation (m)</label><input id="elevation" type="number" step="any"></div><div class="field"><label for="elevationSource">Elevation source</label><input id="elevationSource" placeholder="Instrument / DEM / source"></div></div>
 <div class="field"><label for="photos">Photo IDs / filenames and bearings *</label><textarea id="photos" placeholder="IMG_001.jpg (bearing 045°); IMG_002.jpg (bearing 180°)" required></textarea><div class="hint">The export records file references, not photo binaries. Keep original geotagged photographs with the exported station record.</div></div>
+</section>
+<section class="panel wide" id="pairedBoundaryCapture" hidden>
+<h2>Paired-site transect boundary reference</h2>
+<p class="hint">Create one record per arm / matched pair / transect. Enter the independently surveyed field-reference line as a JSON array of GNSS vertices. Minimum: 10 unique vertices. Do not open or view the predicted orbital boundary while collecting the field reference.</p>
+<div class="row">
+ <div class="field"><label for="boundaryRecordId">Boundary record ID *</label><input id="boundaryRecordId" placeholder="e.g. HM-A-PAIR01-T01-BOUNDARY"></div>
+ <div class="field"><label for="boundaryMapCode">Frozen orbital map blind code *</label><input id="boundaryMapCode" placeholder="e.g. MAP-CODE-01"></div>
+</div>
+<div class="field"><label for="boundaryMapSha">Frozen orbital boundary SHA-256 *</label><input id="boundaryMapSha" placeholder="64-character SHA-256 of the frozen map file"></div>
+<div class="field"><label for="boundaryVerticesJson">Field-reference boundary vertices JSON *</label><textarea id="boundaryVerticesJson" rows="7" placeholder='[{"vertex_id":"V01","latitude_wgs84":0.0,"longitude_wgs84":0.0,"coordinate_accuracy_m":3.0,"measurement_time_utc":"YYYY-MM-DDTHH:MM:SS.sssZ","observer_code":"OBS-01"}]'></textarea><div class="hint">Coordinates shown are placeholders only. Provide at least 10 measured vertices in sequence. Do not enter illustrative or remotely inferred coordinates.</div></div>
+<label class="check"><input id="boundaryConfirm" type="checkbox"> I confirm these vertices were surveyed as the field-reference boundary and were collected without viewing the predicted orbital boundary.</label>
+<div class="actions"><button class="primary" id="saveBoundary" type="button">Save transect boundary locally</button></div>
 </section>
 <section class="panel">
 <h2>02 · Site observations</h2>
@@ -72,6 +100,8 @@ footer{padding:20px 0;color:#7893a2;font-size:9px}
 <section class="panel wide">
 <h2>05 · Local evidence ledger</h2>
 <div class="station-list" id="stations"><div class="hint">No field observations recorded in this browser yet.</div></div>
+<div class="hint" style="margin-top:14px">Transect boundary references</div>
+<div class="station-list" id="boundaryRecordsList"><div class="hint">No transect boundaries recorded in this browser yet.</div></div>
 <div class="actions"><button class="primary" id="export" type="button">↓ Export field evidence JSON</button><button id="exportCsv" type="button">↓ Export station CSV</button><button id="importBtn" type="button">↑ Import JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="danger" id="clearAll" type="button">Clear local ledger</button></div>
 <p class="hint">Local-only storage: records are held in this browser's local storage and are not uploaded to NASA, ANALOG-X servers or GitHub. Export the JSON, preserve original photo/sample records, then add the reviewed file to <code>data/field_validation/observations.json</code> through the repository review process. Do not overwrite the ledger without retaining its audit trail.</p>
 </section>
@@ -90,12 +120,13 @@ const candidates={
  hispar_glacier:"Hispar Glacier / Karakoram"
 };
 let records=[];
+let boundaryRecords=[];
 const val=id=>$(id).value.trim();
 const number=id=>val(id)===""?null:Number(val(id));
 const list=id=>val(id).split(/[;,]/).map(x=>x.trim()).filter(Boolean);
 function status(text,kind){$("storageStatus").textContent=text;$("storageStatus").className="status "+(kind||"");}
 function persist(){
- try{localStorage.setItem(KEY,JSON.stringify(records));status("Saved locally","good");}
+ try{localStorage.setItem(KEY,JSON.stringify({schema_version:"1.1.0",observations:records,transect_boundaries:boundaryRecords}));status("Saved locally","good");}
  catch(e){status("Local save failed — export immediately","warn");}
  render();
 }
@@ -115,8 +146,15 @@ function collect(review){
   candidate_id:val("candidate"),
   candidate_name:candidates[val("candidate")],
   date_utc:toUtcIso(val("date")),
-  measurement_time_utc:toUtcIso(val("date")),
+  measurement_time_utc:toUtcIso(val("measurementTime")||val("date")),
+  experiment_id:val("experimentMode")||null,
+  arm_code:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("armCode"):null,
+  matched_pair_id:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("matchedPairId"):null,
+  transect_id:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("transectId"):null,
+  surface_class:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("surfaceClass"):null,
+  permission_decision:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("permissionDecision"):null,
   observer_ids:list("observers"),
+  observer_code:val("experimentMode")==="AX-PAIRED-HAMUN-001"?val("observerCode"):(list("observers")[0]||""),
   latitude_wgs84:number("lat"),
   longitude_wgs84:number("lon"),
   coordinate_accuracy_m:number("accuracy"),
@@ -161,8 +199,53 @@ function validateCommon(r){
  if(r.longitude_wgs84 < -180 || r.longitude_wgs84 > 180)return "Longitude must be between -180 and 180.";
  if(!Number.isFinite(r.coordinate_accuracy_m)||r.coordinate_accuracy_m<0)return "Coordinate accuracy must be zero or greater.";
  if(r.review_status==="independently_reviewed"&&(!r.independent_reviewer||!r.review_date_utc||!r.review_scope))return "Independent reviewer, review date and review scope are required.";
+ if(r.experiment_id==="AX-PAIRED-HAMUN-001"){
+  if(r.candidate_id!=="hamun_i_mashkel")return "AX-PAIRED-HAMUN-001 records must reference the Hamun-i-Mashkel study window.";
+  for(const key of ["arm_code","matched_pair_id","transect_id","surface_class","observer_code","permission_decision"])if(!r[key])return "Paired-site protocol field required: "+key+".";
+  if(!["A","B"].includes(r.arm_code))return "Study arm must be A or B.";
+  if(!["dry_salt_crust","moist_surface","exposed_sediment","channel_or_fan","vegetation_or_other","uncertain","not_observed"].includes(r.surface_class))return "Surface class is outside the paired-site controlled vocabulary.";
+  if(!r.measurement_time_utc||!timestampPattern.test(r.measurement_time_utc))return "Paired-site instrument-reading timestamp must be explicit UTC.";
+ }
  return null;
 }
+function validateBoundaryRecord(r){
+ const errors=[];
+ if(r.record_type!=="transect_boundary_reference")errors.push("record_type must be transect_boundary_reference");
+ if(r.experiment_id!=="AX-PAIRED-HAMUN-001")errors.push("experiment_id must be AX-PAIRED-HAMUN-001");
+ if(r.candidate_id!=="hamun_i_mashkel")errors.push("candidate_id must be hamun_i_mashkel");
+ if(!["A","B"].includes(r.arm_code))errors.push("arm_code must be A or B");
+ for(const key of ["boundary_record_id","matched_pair_id","transect_id","frozen_orbital_boundary_code","observer_code","permission_status","safety_observations"])if(!r[key])errors.push("missing boundary field: "+key);
+ if(!/^[a-f0-9]{64}$/i.test(r.frozen_orbital_boundary_sha256||""))errors.push("frozen_orbital_boundary_sha256 must be a 64-character SHA-256");
+ if(!["documented_for_activity","not_required_documented"].includes(r.permission_decision))errors.push("permission_decision must be documented");
+ const vertices=r.field_reference_vertices;
+ if(!Array.isArray(vertices)||vertices.length<10)errors.push("at least ten field-reference boundary vertices are required");
+ if(Array.isArray(vertices)){
+  const ids=new Set();
+  vertices.forEach(function(v,index){
+   if(!v||typeof v!=="object"){errors.push("vertex "+index+" must be an object");return;}
+   if(!v.vertex_id||ids.has(v.vertex_id))errors.push("vertex "+index+" requires a unique vertex_id");else ids.add(v.vertex_id);
+   const lat=Number(v.latitude_wgs84),lon=Number(v.longitude_wgs84),acc=Number(v.coordinate_accuracy_m);
+   if(!Number.isFinite(lat)||lat < -90||lat>90)errors.push("vertex "+index+" latitude outside WGS84 range");
+   if(!Number.isFinite(lon)||lon < -180||lon>180)errors.push("vertex "+index+" longitude outside WGS84 range");
+   if(!Number.isFinite(acc)||acc<0)errors.push("vertex "+index+" accuracy must be finite and non-negative");
+   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v.measurement_time_utc||"")||!Number.isFinite(Date.parse(v.measurement_time_utc)))errors.push("vertex "+index+" measurement_time_utc must be explicit UTC");
+   if(!v.observer_code)errors.push("vertex "+index+" observer_code is required");
+  });
+ }
+ return errors;
+}
+function saveBoundary(){
+ if(val("experimentMode")!=="AX-PAIRED-HAMUN-001"){alert("Select AX-PAIRED-HAMUN-001 first.");return;}
+ if(!$("boundaryConfirm").checked){alert("Confirm that these vertices were surveyed independently without viewing the predicted orbital boundary.");return;}
+ let vertices;
+ try{vertices=JSON.parse(val("boundaryVerticesJson"));}catch{alert("Boundary vertices must be valid JSON.");return;}
+ const r={record_type:"transect_boundary_reference",experiment_id:"AX-PAIRED-HAMUN-001",candidate_id:"hamun_i_mashkel",arm_code:val("armCode"),matched_pair_id:val("matchedPairId"),transect_id:val("transectId"),boundary_record_id:val("boundaryRecordId"),frozen_orbital_boundary_code:val("boundaryMapCode"),frozen_orbital_boundary_sha256:val("boundaryMapSha").toLowerCase(),field_reference_vertices:vertices,vertex_count:Array.isArray(vertices)?vertices.length:0,observer_code:val("observerCode"),permission_decision:val("permissionDecision"),permission_status:val("permission"),safety_observations:val("safety"),recorded_at_utc:new Date().toISOString(),blinding_confirmation:true,source:"field-validation-kit"};
+ const errors=validateBoundaryRecord(r);
+ if(errors.length){alert(errors.join("\n"));return;}
+ if(boundaryRecords.some(x=>x.boundary_record_id===r.boundary_record_id||(x.arm_code===r.arm_code&&x.matched_pair_id===r.matched_pair_id&&x.transect_id===r.transect_id))){alert("Boundary record ID or arm/pair/transect already exists.");return;}
+ boundaryRecords.push(r);$("boundaryConfirm").checked=false;persist();alert("Transect boundary saved locally. It remains unreviewed and is not a planetary validation result.");
+}
+
 function saveField(){
  if(!$("fieldConfirm").checked){alert("Confirm that these are real observations collected in the field before recording them.");return;}
  const r=collect();
@@ -180,13 +263,15 @@ function render(){
  $("ledgerCount").textContent=records.length+" station record(s) in this browser";
  $("stations").innerHTML=records.length?records.map((r,i)=>'<div class="station"><b>'+escapeHtml(r.station_id)+' · '+escapeHtml(candidates[r.candidate_id]||r.candidate_id)+'</b><small>'+escapeHtml(r.review_status)+' · '+escapeHtml(r.date_utc||"date not set")+' · '+escapeHtml(String(r.latitude_wgs84??"—"))+', '+escapeHtml(String(r.longitude_wgs84??"—"))+'</small><br><button type="button" data-remove="'+i+'">Remove local record</button></div>').join(""):'<div class="hint">No field observations recorded in this browser yet.</div>';
  $("stations").querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>{records.splice(Number(btn.dataset.remove),1);persist();}));
+ $("boundaryRecordsList").innerHTML=boundaryRecords.length?boundaryRecords.map(function(r,i){return '<div class="station"><b>'+escapeHtml(r.boundary_record_id)+' · '+escapeHtml(r.arm_code)+' / '+escapeHtml(r.transect_id)+'</b><small>'+Number(r.vertex_count)+' vertices · local / not independently reviewed</small><br><button type="button" data-remove-boundary="'+i+'">Remove local boundary</button></div>';}).join(""):'<div class="hint">No transect boundaries recorded in this browser yet.</div>';
+ $("boundaryRecordsList").querySelectorAll("[data-remove-boundary]").forEach(btn=>btn.addEventListener("click",()=>{boundaryRecords.splice(Number(btn.dataset.removeBoundary),1);persist();}));
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function download(name,body,type){
  const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
 function exportJson(){
- const out={schema_version:"1.0.0",project:"ANALOG-X",status:records.some(x=>x.review_status==="independently_reviewed")?"field_reviewed":records.some(x=>x.review_status==="field_observed_unreviewed")?"field_observed_unreviewed":"not_started",exported_at_utc:new Date().toISOString(),observations:records,statement:"User-entered local field evidence; retain original photographs, sample logs and calibration documents. Not independently certified unless reviewer metadata is present."};
+ const out={schema_version:"1.1.0",project:"ANALOG-X",status:records.some(x=>x.review_status==="independently_reviewed")?"field_reviewed":records.some(x=>x.review_status==="field_observed_unreviewed")?"field_observed_unreviewed":"not_started",exported_at_utc:new Date().toISOString(),observations:records,transect_boundaries:boundaryRecords,observation_count:records.length,transect_boundary_count:boundaryRecords.length,statement:"User-entered local field evidence; retain original photographs, sample logs and calibration documents. Not independently certified unless reviewer metadata is present."};
  download("analogx-field-observations.json",JSON.stringify(out,null,2),"application/json");
 }
 function exportCsv(){
@@ -197,25 +282,31 @@ function exportCsv(){
 function importJson(file){
  const reader=new FileReader();reader.onload=()=>{
   try{
-   const parsed=JSON.parse(reader.result),rows=parsed.observations;
+   const parsed=JSON.parse(reader.result),rows=parsed.observations,boundaries=parsed.transect_boundaries||[];
    if(!Array.isArray(rows))throw new Error("Expected observations array");
    const ids=new Set(records.map(x=>x.station_id));
    for(const row of rows){if(!row.station_id||ids.has(row.station_id))throw new Error("Missing or duplicate station ID: "+row.station_id);const err=validateCommon(row);if(row.review_status!=="field_planned"&&err)throw new Error(row.station_id+": "+err);ids.add(row.station_id);}
-   records=records.concat(rows);persist();alert("Imported "+rows.length+" station records into this browser.");
+   for(const boundary of boundaries){const errors=validateBoundaryRecord(boundary);if(errors.length)throw new Error(boundary.boundary_record_id+": "+errors.join("; "));if(boundaryRecords.some(x=>x.boundary_record_id===boundary.boundary_record_id))throw new Error("Duplicate boundary record: "+boundary.boundary_record_id);}
+   records=records.concat(rows);boundaryRecords=boundaryRecords.concat(boundaries);persist();alert("Imported "+rows.length+" station records and "+boundaries.length+" transect boundaries into this browser.");
   }catch(e){alert("Import rejected: "+e.message);}
  };
  reader.readAsText(file);
 }
 $("date").value=utcNowInput();
+$("measurementTime").value=utcNowInput();
+function updateExperimentFields(){var paired=$("experimentMode").value==="AX-PAIRED-HAMUN-001";$("pairedExperimentFields").hidden=!paired;$("pairedBoundaryCapture").hidden=!paired;$("candidate").disabled=paired;if(paired)$("candidate").value="hamun_i_mashkel";}
+$("experimentMode").addEventListener("change",updateExperimentFields);
+updateExperimentFields();
 $("save").addEventListener("click",saveField);
+$("saveBoundary").addEventListener("click",saveBoundary);
 $("draft").addEventListener("click",saveDraft);
-$("reset").addEventListener("click",()=>{document.querySelectorAll("input,textarea").forEach(x=>{if(x.type!=="checkbox"&&x.type!=="file")x.value="";});$("fieldConfirm").checked=false;$("date").value=utcNowInput();});
+$("reset").addEventListener("click",()=>{document.querySelectorAll("input,textarea").forEach(x=>{if(x.type!=="checkbox"&&x.type!=="file")x.value="";});$("fieldConfirm").checked=false;$("boundaryConfirm").checked=false;$("date").value=utcNowInput();$("measurementTime").value=utcNowInput();updateExperimentFields();});
 $("export").addEventListener("click",exportJson);
 $("exportCsv").addEventListener("click",exportCsv);
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",e=>{if(e.target.files[0])importJson(e.target.files[0]);e.target.value="";});
-$("clearAll").addEventListener("click",()=>{if(confirm("Delete all station records stored locally in this browser? Export a backup first.")){records=[];persist();}});
-try{records=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(records))records=[];}catch{records=[];}
+$("clearAll").addEventListener("click",()=>{if(confirm("Delete all station and boundary records stored locally in this browser? Export a backup first.")){records=[];boundaryRecords=[];persist();}});
+try{const stored=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(stored)){records=stored;boundaryRecords=[];}else{records=Array.isArray(stored.observations)?stored.observations:[];boundaryRecords=Array.isArray(stored.transect_boundaries)?stored.transect_boundaries:[];}}catch{records=[];boundaryRecords=[];}
 render();
 })();
 </script>

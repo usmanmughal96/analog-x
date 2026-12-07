@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "protocol_id": "AX-PAIRED-HAMUN-001",
+  "title": "Blind paired-site field-to-orbit boundary-validation pilot",
+  "status": "draft_protocol_not_registered",
+  "fieldwork_status": "not_started",
+  "observation_status": "not_collected",
+  "independent_review_status": "not_started",
+  "protocol_date_utc": "2026-12-07",
+  "scope": {
+    "primary_study_window": "hamun_i_mashkel",
+    "target_process": "Mapping exposed dry/damp playa-surface and basin-margin transitions using orbital imagery and direct terrestrial observations.",
+    "research_question": "At a preselected, permissioned Hamun-i-Mashkel study window, how closely does a frozen orbital interpretation of exposed surface-transition boundaries match independently surveyed field references, and how does the result compare with a conventional expert-selected comparison area under the same protocol?",
+    "hypothesis": "The ANALOG-X candidate-selection arm will produce a measurable, repeatable field-to-orbit boundary-mapping result that can be compared with a conventional expert-selected baseline. The direction and magnitude of any difference are unknown before data collection.",
+    "claim_boundary": "This pilot evaluates a terrestrial mapping workflow and evidence quality at the visited locations only. It does not validate Mars transferability, evaporite mineralogy, subsurface brine, resource abundance, rover mobility, landing safety or mission suitability.",
+    "selected_pilot_rationale": "Hamun-i-Mashkel is a documented ANALOG-X desk-study window for basin-margin, playa-surface and ephemeral channel/fan interpretation. This choice is a protocol starting point, not an access or safety judgement."
+  },
+  "site_selection": {
+    "candidate_arm": {
+      "arm_code": "A",
+      "selection_method": "ANALOG-X desk-selected AOI frozen from the cited release of the candidate inventory and source imagery before field reference collection.",
+      "candidate_id": "hamun_i_mashkel",
+      "selection_provenance_required": [
+        "repository_commit_sha",
+        "candidate_inventory_sha256",
+        "candidate_id",
+        "source_scene_ids_and_dates",
+        "selection_date_utc",
+        "selection_rule_version",
+        "AOI_boundary_file_sha256"
+      ]
+    },
+    "comparator_arm": {
+      "arm_code": "B",
+      "selection_method": "Conventional expert-selected AOI selected by an independent qualified geomorphologist using written landform and access criteria without access to ANALOG-X ranks or scores.",
+      "candidate_id": "independent_hamun_comparator",
+      "selection_provenance_required": [
+        "reviewer_code",
+        "selection_date_utc",
+        "written_selection_criteria",
+        "source_scene_ids_and_dates",
+        "AOI_boundary_file_sha256",
+        "conflict_of_interest_declaration"
+      ]
+    },
+    "matching_criteria": [
+      "Both AOIs must contain an exposed basin-margin or playa-surface transition relevant to the same named mapping task.",
+      "Match on surface exposure, image season, spatial resolution and observable geomorphic context before field observations are collected.",
+      "Do not match, exclude or reassign areas using the primary outcome after field data have been inspected.",
+      "Record residual differences in access, surface condition, recent precipitation, vegetation, image date or spatial support."
+    ],
+    "location_privacy": "Exact station coordinates and sensitive access details are not placed in this public protocol artifact. Store them in the controlled field packet only after permissions and data-governance review.",
+    "freeze_rule": "Freeze both AOI polygons, image identifiers, selection provenance and mapping instructions before the first field observation. Any post-freeze change must be timestamped, justified and reported as a protocol deviation."
+  },
+  "design": {
+    "study_type": "Matched two-arm, descriptive feasibility pilot with blinded reference adjudication.",
+    "paired_unit": "One matched transect pair: one transect in arm A and one geomorphically comparable transect in arm B.",
+    "minimum_matched_transect_pairs": 3,
+    "minimum_stations_per_transect": 5,
+    "minimum_boundary_vertices_per_transect": 10,
+    "minimum_planned_station_count_per_arm": 15,
+    "duplicate_observation_fraction": 0.2,
+    "repeat_measurements_per_instrument_reading": 3,
+    "visit_order": "Randomize or counterbalance A/B visit order within each transect pair where access and safety permit. Record realized order; never override a safety decision for randomization.",
+    "pilot_inference": "Descriptive feasibility pilot only. Report all paired transect values and measurement support. Do not use this pilot alone for confirmatory hypothesis testing or a causal claim. Use observed variance and missingness to design a separately reviewed, prospectively powered follow-up."
+  },
+  "roles_and_blinding": {
+    "selection_lead": "Freezes arm A selection provenance and ensures arm B is selected without exposure to ANALOG-X rank/score.",
+    "field_reference_team": "Collects station and boundary-reference observations without seeing the predicted orbital boundary overlay or selection rationale. The team cannot be blinded to physical location.",
+    "orbital_mapping_analyst": "Creates and freezes the orbital boundary interpretation before field reference data are released. Receives coded AOI labels where feasible.",
+    "independent_adjudicators": "At least two qualified reviewers independently inspect coded reference and map products without seeing arm identity, ANALOG-X rank/score or selection origin. Record disagreements; a third reviewer resolves only documented disagreement.",
+    "data_custodian": "Keeps the code key and location/access details separate from the working dataset; verifies checksums and release metadata.",
+    "blinding_limits": "Geography and some landforms may reveal site identity. Report actual blinding achieved and every unblinding event; do not describe this as fully double-blind."
+  },
+  "primary_outcome": {
+    "name": "median_absolute_boundary_position_error",
+    "unit": "metres",
+    "definition": "For each transect, compute the absolute shortest horizontal distance from each independently surveyed field-reference boundary vertex to the frozen orbital interpretation boundary, using a declared projected coordinate reference system appropriate to the local AOI. Summarize vertex distances by the transect median.",
+    "comparison": "For each matched transect pair, calculate arm A median error minus arm B median error. Report all pair values, the median paired difference and the full range. Negative values indicate smaller error in arm A for this task only.",
+    "uncertainty": "Report GNSS horizontal accuracy, reference-boundary positional uncertainty, image pixel size and georegistration uncertainty. Do not report apparent precision finer than the weakest measurement support.",
+    "missingness": "Do not silently drop an inaccessible or unobservable boundary segment. Record a missingness reason and include the segment in the flow/accounting table."
+  },
+  "secondary_outcomes": [
+    {
+      "name": "surface_class_agreement",
+      "unit": "proportion and confusion matrix",
+      "definition": "Agreement between the frozen image interpretation and independently adjudicated field class at sampled stations; report uncertain/not-observed separately."
+    },
+    {
+      "name": "duplicate_observer_repeatability",
+      "unit": "agreement and absolute coordinate difference",
+      "definition": "Agreement for the prespecified duplicate subset observed independently without access to the first observer's labels."
+    },
+    {
+      "name": "observation_record_completeness",
+      "unit": "proportion of required fields populated",
+      "definition": "Completeness of timestamps, coordinates, methods, instruments, calibration, photos, uncertainty and permissions."
+    },
+    {
+      "name": "task_time",
+      "unit": "minutes",
+      "definition": "Active mapping and field-record time by arm, excluding travel and safety delays; report separately and never optimize against safety."
+    }
+  ],
+  "field_method": {
+    "field_reference_capture": "Map the visible transition using georeferenced boundary vertices and station observations. Record surface descriptions as direct observation; do not infer mineralogy, salinity, brine or subsurface water from appearance.",
+    "required_instruments": [
+      "GNSS or surveyed position recorder with reported horizontal accuracy",
+      "Camera preserving original image metadata where available",
+      "Field notebook or local observation capture tool",
+      "Instrument-specific calibration or field-check record for every quantitative reading"
+    ],
+    "optional_measurements": [
+      "Surface temperature only with a named instrument, field check, time and uncertainty.",
+      "Volumetric water content only with a suitable instrument, declared measurement depth/method, calibration and uncertainty; otherwise mark not measured.",
+      "Electrical conductivity only under an approved non-destructive or specifically permitted method, with instrument, standard/field check, units and temperature-compensation details where applicable.",
+      "Wind, humidity and air temperature only when measured with identified instruments and timestamps."
+    ],
+    "sampling_constraints": [
+      "No digging, coring, sample collection, disturbance or material transport under this protocol.",
+      "Do not enter flooded, soft, unstable, restricted or otherwise hazardous surfaces.",
+      "Record non-observations, instrument failure and inaccessible stations."
+    ],
+    "minimum_record_fields": [
+      "experiment_id",
+      "arm_code",
+      "matched_pair_id",
+      "transect_id",
+      "station_id",
+      "date_utc",
+      "measurement_time_utc",
+      "observer_code",
+      "latitude_wgs84",
+      "longitude_wgs84",
+      "coordinate_accuracy_m",
+      "coordinate_method",
+      "surface_class",
+      "surface_description",
+      "photo_ids",
+      "instrument_ids",
+      "calibration_status",
+      "uncertainty_notes",
+      "permission_status",
+      "safety_observations",
+      "permission_decision"
+    ]
+  },
+  "pre_field_go_no_go": [
+    "Written landowner or competent-authority access permission for both AOIs and planned activities.",
+    "Protected-area, environmental, cultural-heritage and local-rule review where applicable.",
+    "Current security, travel, weather, heat, flood, soft-sediment and site-specific hazard assessment signed by the responsible field lead.",
+    "Named field lead, trained team roles, emergency contacts, communications plan and abort criteria.",
+    "Confirmed instruments, serial numbers, calibration certificates or documented field checks, units and detection limits.",
+    "AOI and transect freeze, source-image manifest, randomized/counterbalanced visit schedule and blinded data-collection instructions.",
+    "Data-protection review for geotags, people, private property, sensitive ecological/cultural locations and original media."
+  ],
+  "data_management": {
+    "raw_data_policy": "Preserve original photographs and instrument exports read-only; compute SHA-256 checksums; never overwrite source files.",
+    "public_release": "Release only records approved for publication, with access-sensitive coordinates generalized or withheld as required. Keep exact location key separately under the responsible custodian.",
+    "observation_ledger_policy": "Do not add rows to data/field_validation/observations.json until data have been captured, validated, permission-checked and approved through a controlled repository review.",
+    "protocol_deviation_log": "Record protocol ID, UTC timestamp, affected arm/pair/transect, deviation, reason, approver and impact on interpretation."
+  },
+  "analysis_plan": {
+    "primary_summary": "Report per-transect median boundary errors, matched A-minus-B differences, the median paired difference and range.",
+    "pilot_limit": "With only three minimum matched pairs this is an operational feasibility pilot; no confirmatory p-value, AUC or generalizable superiority claim is authorized.",
+    "secondary_summary": "Report station-class confusion matrices with uncertain/not-observed retained; duplicate-observer agreement; record completeness; and task time by arm.",
+    "sensitivity_checks": [
+      "Repeat summaries excluding boundary vertices whose uncertainty exceeds declared mapping support, while retaining them in the main quality ledger.",
+      "Report GNSS accuracy and image resolution relative to boundary-error estimates.",
+      "Show results both with and without any protocol-deviation transect, explaining the reason."
+    ],
+    "missing_data": "List all planned, attempted, completed, inaccessible, invalid and excluded stations. Never impute field measurements or infer them from satellite imagery.",
+    "confirmatory_follow_up": "Estimate variance and intraclass/spatial dependence from the pilot, then register a new sample-size and analysis plan before any confirmatory data are viewed.",
+    "boundary_error_analysis": {
+      "script_path": "scripts/analyze_paired_site_boundaries.py",
+      "field_input": "Field Kit JSON export containing transect_boundaries",
+      "orbital_input": {
+        "format": "GeoJSON FeatureCollection in WGS84 longitude/latitude",
+        "required_collection_properties": [
+          "protocol_id",
+          "frozen_at_utc",
+          "map_analyst_code",
+          "source_scene_ids"
+        ],
+        "required_feature_properties": [
+          "boundary_code",
+          "candidate_id",
+          "arm_code",
+          "matched_pair_id",
+          "transect_id",
+          "image_pixel_size_m",
+          "georegistration_uncertainty_m"
+        ],
+        "required_geometry": [
+          "LineString",
+          "MultiLineString"
+        ],
+        "integrity": "SHA-256 of the exact GeoJSON file must match frozen_orbital_boundary_sha256 on every corresponding field boundary record."
+      },
+      "projected_crs": "Required analyst argument; must be projected, with known linear units. Never assume a CRS from a country label or infer it from the coordinates.",
+      "distance_method": "Transform WGS84 surveyed vertices and orbital boundary geometries into the supplied projected CRS; compute the shortest planar distance from each field-reference vertex to the matched frozen orbital boundary, converting CRS units to metres.",
+      "transect_summary": "Median, quartiles and maximum of vertex-to-boundary distances for each arm/pair/transect.",
+      "paired_comparison": "For each complete matched_pair_id, report Arm A median error minus Arm B median error. Keep unmatched pairs in an explicit incomplete-pair list; do not silently drop them.",
+      "uncertainty_reporting": "Keep each GNSS coordinate accuracy, image pixel size and map georegistration uncertainty separate. Do not combine them into a confidence interval without a separately justified measurement-error model.",
+      "inference_boundary": "Descriptive pilot output only. No p-value, causal claim, powered superiority claim or Moon/Mars transferability result."
+    }
+  },
+  "protocol_deviations": [],
+  "follow_on_windows": [
+    {
+      "candidate_id": "chagai_small_playas",
+      "task": "Salt-crust/facies mapping and orbital-to-ground spectral validation",
+      "status": "separate_protocol_required"
+    },
+    {
+      "candidate_id": "koh_i_sultan",
+      "task": "Expert-led volcanic outcrop mapping and lithology documentation",
+      "status": "separate_protocol_required"
+    },
+    {
+      "candidate_id": "hispar_glacier",
+      "task": "Cryosphere/debris interpretation",
+      "status": "professional_glacier_team_and_separate_high_hazard_protocol_required"
+    }
+  ],
+  "current_project_data_state": {
+    "campaign_plan_path": "data/field_validation/campaign_plan.json",
+    "campaign_plan_status": "planned_not_fieldwork",
+    "observation_ledger_path": "data/field_validation/observations.json",
+    "observation_ledger_status": "not_started",
+    "committed_project_field_observation_count": 0,
+    "fieldwork_performed_under_this_protocol": false
+  },
+  "interpretation_limits": [
+    "This artifact is a draft protocol, not an independently reviewed or time-stamped registry preregistration.",
+    "No site access, field visit, field measurement, permission, expert review or independent validation is claimed.",
+    "Results apply to the specific measured surface properties and visited locations only.",
+    "A terrestrial process-mapping result does not establish lunar or Martian equivalence, safety, resource presence or operational readiness.",
+    "The Hamun-i-Mashkel pilot does not automatically validate Chagai, Koh-i-Sultan or Hispar; each needs its own task-specific protocol and safety review."
+  ],
+  "boundary_reference_contract": {
+    "record_type": "transect_boundary_reference",
+    "cardinality": "One separate boundary record per arm, matched_pair_id and transect_id; station observations remain individual station records.",
+    "minimum_unique_vertices_per_transect": 10,
+    "vertex_fields": [
+      "vertex_id",
+      "latitude_wgs84",
+      "longitude_wgs84",
+      "coordinate_accuracy_m",
+      "measurement_time_utc",
+      "observer_code"
+    ],
+    "frozen_orbital_boundary_fields": [
+      "frozen_orbital_boundary_code",
+      "frozen_orbital_boundary_sha256"
+    ],
+    "required_controls": [
+      "documented permission decision",
+      "safety notes",
+      "explicit confirmation of independent field-reference collection without viewing the predicted orbital boundary"
+    ],
+    "blinding": "The orbital map must be frozen before field collection; the field-reference team collects the vertices without viewing the predicted boundary; the custodian links the map by blind code and SHA-256.",
+    "uncertainty": "Retain per-vertex GNSS accuracy and report it alongside orbital pixel size, reference-boundary uncertainty and map georegistration uncertainty.",
+    "interpretation": "A transect boundary record is field evidence for the named surface-mapping task only. It does not establish planetary transferability, mineralogy, subsurface conditions, safety or mission suitability."
+  }
+}
