@@ -24,3 +24,6 @@ Use the browser [Field Validation Kit](../../field-validation.html) to draft pla
 ## Evidence gate
 
 A field record is not a verified result merely because it has been entered. Each station requires georeferenced measurements, original media identifiers, instrument/calibration details, permits/safety context and uncertainty notes. Independent review must identify the reviewer, date and scope before the evidence state can be raised. Review validates only the measured local property, not Moon/Mars equivalence, resources, landing safety or rover traversability.
+
+
+The paired mode collects a primary observer code and an explicit permission decision alongside the existing permission evidence notes. The Field Kit remains local-first and does not authorize a visit.
