@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -14,6 +15,17 @@ ALLOWED_DECISIONS = {
     "accept_with_scope", "revise_rule", "reject_transfer_claim", "insufficient_evidence"
 }
 ALLOWED_CLASSES = {"high", "moderate", "limited", "not_transferable", None}
+SCHEMA_VERSION = "1.1.0"
+
+
+def packet_fingerprint(packet: dict[str, Any]) -> str:
+    canonical = json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def packet_version(packet: dict[str, Any]) -> str:
+    return "sha256:" + packet_fingerprint(packet)
+
 
 
 def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any]:
@@ -23,19 +35,22 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
         reviewer_value = {}
         errors.append("reviewer must be a JSON object")
     reviewer = reviewer_value
-    if submission.get("schema_version") != "1.0.0":
-        errors.append("schema_version must be 1.0.0")
-    if not isinstance(submission.get("packet_version"), str) or not submission["packet_version"].strip():
-        errors.append("packet_version is required")
-    for field in ("name", "affiliation", "domain_qualification", "review_date_utc"):
-        if not isinstance(reviewer.get(field), str) or len(reviewer[field].strip()) < 2:
-            errors.append(f"reviewer.{field} is required")
+    if submission.get("schema_version") != SCHEMA_VERSION:
+        errors.append(f"schema_version must be {SCHEMA_VERSION}")
+    expected_version = packet_version(packet)
+    if submission.get("packet_version") != expected_version:
+        errors.append("packet_version does not match the exact issued packet SHA-256; use --print-packet-version with the packet supplied to the reviewer")
+    for field, minimum in (("name", 2), ("affiliation", 2), ("domain_qualification", 10), ("review_date_utc", 2)):
+        if not isinstance(reviewer.get(field), str) or len(reviewer[field].strip()) < minimum:
+            errors.append(f"reviewer.{field} must contain at least {minimum} characters")
     if not isinstance(reviewer.get("has_conflict_of_interest"), bool):
         errors.append("reviewer.has_conflict_of_interest must be boolean")
     if reviewer.get("has_conflict_of_interest") is True and not str(reviewer.get("conflict_details", "")).strip():
         errors.append("reviewer.conflict_details is required when a conflict is declared")
     if reviewer.get("independent_reviewer_attestation") is not True:
         errors.append("reviewer must attest to independent review")
+    if reviewer.get("data_handling_acknowledgement") is not True:
+        errors.append("reviewer must acknowledge the reviewer data-handling notice")
     try:
         timestamp = datetime.fromisoformat(str(reviewer.get("review_date_utc", "")).replace("Z", "+00:00"))
         if timestamp.tzinfo is None:
@@ -124,9 +139,16 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("response_json", type=Path)
+    parser.add_argument("response_json", nargs="?", type=Path)
+    parser.add_argument("--packet", type=Path, default=PACKET, help="Exact issued public packet version")
+    parser.add_argument("--print-packet-version", action="store_true", help="Print the token reviewers must copy")
     args = parser.parse_args()
-    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    packet = json.loads(args.packet.read_text(encoding="utf-8"))
+    if args.print_packet_version:
+        print(packet_version(packet))
+        return
+    if args.response_json is None:
+        parser.error("response_json is required unless --print-packet-version is used")
     response = json.loads(args.response_json.read_text(encoding="utf-8"))
     report = validate_return(packet, response)
     print(json.dumps(report, indent=2))
