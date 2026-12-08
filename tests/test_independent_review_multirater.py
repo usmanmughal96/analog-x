@@ -37,6 +37,7 @@ def make_review(name="Reviewer One", affiliation="External University", label="p
         "reviewer_affiliation": affiliation,
         "reviewer_qualification": "Planetary geomorphology",
         "conflict_of_interest": "None declared; no prior ANALOG-X involvement.",
+        "data_handling_acknowledgement": True,
         "review_date_utc": "2026-12-07T12:00:00Z",
         "confidence_1_to_5": 4,
         "independent_of_analogx_score": True,
@@ -60,6 +61,7 @@ def make_packet(review=None, target="mars"):
                 "reviewer_affiliation": None,
                 "reviewer_qualification": None,
                 "conflict_of_interest": None,
+                "data_handling_acknowledgement": None,
                 "review_date_utc": None,
                 "confidence_1_to_5": None,
                 "independent_of_analogx_score": None,
@@ -203,6 +205,16 @@ class MultiRaterReviewIntakeTests(unittest.TestCase):
             archived["records"][0]["conflict_of_interest"],
             "None declared; no prior ANALOG-X involvement.",
         )
+
+    def test_data_handling_acknowledgement_is_required_and_archived(self):
+        review = make_review()
+        review.pop("data_handling_acknowledgement")
+        with self.assertRaisesRegex(ValueError, "data-handling notice"):
+            intake.convert_response_packet(make_packet(review), make_key(), intake.empty_archive())
+        archived, _ = intake.convert_response_packet(
+            make_packet(make_review()), make_key(), intake.empty_archive()
+        )
+        self.assertIs(archived["records"][0]["data_handling_acknowledgement"], True)
 
     def test_single_response_packet_cannot_mix_reviewer_identities(self):
         packet = make_packet(make_review())
