@@ -26,6 +26,8 @@
 <div class="field"><label for="reviewerQualification">Relevant qualification *</label><input id="reviewerQualification" placeholder="Planetary geology, geomorphology, etc."></div>
 <div class="field"><label for="conflictOfInterest">Potential conflicts of interest *</label><textarea id="conflictOfInterest" placeholder="Declare relevant interests, prior involvement, or write: None declared."></textarea><div class="hint">Self-reported. The project owner must verify material disclosures separately; this form does not certify independence.</div></div>
 <div class="field"><label for="reviewDate">Review timestamp (UTC) *</label><input id="reviewDate" type="datetime-local" step="1"><div class="hint">Enter the actual review clock time in UTC (24-hour clock). This control has no timezone; do not enter local time unless it is UTC.</div></div>
+<div class="notice"><b>Reviewer data-handling notice:</b> Before submitting identifiable responses, read the <a href="./docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md">project data-handling notice</a>. It is currently an incomplete template. Do not submit an identifiable review until the project owner has completed the custodian, contact, access and retention details and supplied the completed notice.</div>
+<label class="checkline"><input id="dataHandlingAcknowledgement" type="checkbox"><span>I confirm that I received and read the completed ANALOG-X reviewer data-handling notice and had an opportunity to ask questions.</span></label>
 <label class="checkline"><input id="independent" type="checkbox"><span>I confirm that I am assessing these cases independently of ANALOG-X ranks and scores, and did not use them to form these judgments.</span></label>
 <div class="progress"><span id="progressBar"></span></div><div class="hint" id="progressText">0 of 96 cases saved</div>
 <div class="field"><label for="targetFilter">Filter cases</label><select id="targetFilter"><option value="all">All targets</option><option value="moon">Moon</option><option value="mars">Mars</option></select></div>
@@ -114,8 +116,8 @@ function toUtcIso(value){
 }
 function validUtcIso(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)&&Number.isFinite(Date.parse(value));}
 function selectedLabel(){const x=document.querySelector('input[name="label"]:checked');return x?x.value:"";}
-function loadIdentity(d={}){$("reviewerName").value=d.reviewerName||"";$("reviewerAffiliation").value=d.reviewerAffiliation||"";$("reviewerQualification").value=d.reviewerQualification||"";$("conflictOfInterest").value=d.conflictOfInterest||"";$("reviewDate").value=typeof d.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(d.reviewDate)?d.reviewDate:"";$("independent").checked=!!d.independent;}
-function identity(){return {reviewerName:$("reviewerName").value.trim(),reviewerAffiliation:$("reviewerAffiliation").value.trim(),reviewerQualification:$("reviewerQualification").value.trim(),conflictOfInterest:$("conflictOfInterest").value.trim(),reviewDate:$("reviewDate").value,independent:$("independent").checked};}
+function loadIdentity(d={}){$("reviewerName").value=d.reviewerName||"";$("reviewerAffiliation").value=d.reviewerAffiliation||"";$("reviewerQualification").value=d.reviewerQualification||"";$("conflictOfInterest").value=d.conflictOfInterest||"";$("reviewDate").value=typeof d.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(d.reviewDate)?d.reviewDate:"";$("independent").checked=!!d.independent;$("dataHandlingAcknowledgement").checked=!!d.dataHandlingAcknowledgement;}
+function identity(){return {reviewerName:$("reviewerName").value.trim(),reviewerAffiliation:$("reviewerAffiliation").value.trim(),reviewerQualification:$("reviewerQualification").value.trim(),conflictOfInterest:$("conflictOfInterest").value.trim(),reviewDate:$("reviewDate").value,independent:$("independent").checked,dataHandlingAcknowledgement:$("dataHandlingAcknowledgement").checked};}
 function persist(){const d=identity();d.packet=packet;d.packet_revision_signature=packetRevisionSignature(basePacket);localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}
 function updateProgress(){
  const cases=packet?.cases||[],saved=cases.filter(c=>c.independent_review&&c.independent_review.label).length;
@@ -169,6 +171,7 @@ function saveCurrent(){
   saveIdentityOnly();$("caseStatus").textContent="No assessment saved for this case; you can return to it later.";return true;
  }
  if(!d.reviewerName||!d.reviewerAffiliation||!d.reviewerQualification||!d.conflictOfInterest||!d.reviewDate){$("caseStatus").textContent="Complete reviewer name, affiliation, qualification, conflict declaration and UTC date first.";return false;}
+ if(!d.dataHandlingAcknowledgement){$("caseStatus").textContent="Confirm that you received and read the completed reviewer data-handling notice before saving.";return false;}
  if(!d.independent){$("caseStatus").textContent="Confirm independence from ANALOG-X scores before saving.";return false;}
  if(!["inconclusive","insufficient_evidence"].includes(label)&&!refs.length){$("caseStatus").textContent="Positive / negative assessments require at least one independent evidence reference.";return false;}
  if(!$("confidence").value){$("caseStatus").textContent="Select a confidence value for every completed assessment.";return false;}
@@ -179,7 +182,7 @@ function saveCurrent(){
  c.independent_review={
   label:label,criterion_version:REVIEW_VERSION,evidence_refs:refs,
   reviewer_name:d.reviewerName,reviewer_affiliation:d.reviewerAffiliation,
-  reviewer_qualification:d.reviewerQualification,conflict_of_interest:d.conflictOfInterest,review_date_utc:date,
+  reviewer_qualification:d.reviewerQualification,conflict_of_interest:d.conflictOfInterest,data_handling_acknowledgement:true,review_date_utc:date,
   confidence_1_to_5:Number($("confidence").value)||null,
   independent_of_analogx_score:true,rationale:$("rationale").value.trim(),
   limitations:$("limitations").value.split(";").map(x=>x.trim()).filter(Boolean)
@@ -192,7 +195,7 @@ function exportPacket(){
  const invalid=packet.cases.filter(c=>{
   const r=c.independent_review||{};
   if(!r.label)return false;
-  return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||!r.conflict_of_interest||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5||(["positive","negative"].includes(r.label)&&(!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())))||(r.label==="insufficient_evidence"&&(!Array.isArray(r.limitations)||!r.limitations.length));
+  return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||!r.conflict_of_interest||r.data_handling_acknowledgement!==true||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5||(["positive","negative"].includes(r.label)&&(!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())))||(r.label==="insufficient_evidence"&&(!Array.isArray(r.limitations)||!r.limitations.length));
  });
  if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" completed assessment(s) are missing required reviewer provenance, conflict declaration, confidence, evidence or limitations.";return;}
  const blob=new Blob([JSON.stringify(packet,null,2)+"\n"],{type:"application/json"});
@@ -227,7 +230,7 @@ $("previousButton").addEventListener("click",()=>{if(saveCurrent()&&current>0){c
 $("nextButton").addEventListener("click",()=>{if(saveCurrent()&&current<packet.cases.length-1){current++;loadCase();}});
 $("exportButton").addEventListener("click",()=>{if(saveCurrent())exportPacket();});
 $("targetFilter").addEventListener("change",renderList);
-["reviewerName","reviewerAffiliation","reviewerQualification","conflictOfInterest","reviewDate","independent"].forEach(id=>$(id).addEventListener("change",saveIdentityOnly));
+["reviewerName","reviewerAffiliation","reviewerQualification","conflictOfInterest","reviewDate","independent","dataHandlingAcknowledgement"].forEach(id=>$(id).addEventListener("change",saveIdentityOnly));
 $("importButton").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;
@@ -237,7 +240,7 @@ $("importFile").addEventListener("change",async e=>{
   if(!samePacketRevision(incoming,basePacket))throw new Error("This response belongs to a different blind-packet revision. It was not merged; export and import it only with its original packet and matching owner-private key.");
   const known=new Map(packet.cases.map(c=>[c.review_case_id,c]));
   const importedReviews=new Map();
-  const allowedReviewFields=new Set(["label","criterion_version","evidence_refs","reviewer_name","reviewer_affiliation","reviewer_qualification","conflict_of_interest","review_date_utc","confidence_1_to_5","independent_of_analogx_score","rationale","limitations"]);
+  const allowedReviewFields=new Set(["label","criterion_version","evidence_refs","reviewer_name","reviewer_affiliation","reviewer_qualification","conflict_of_interest","data_handling_acknowledgement","review_date_utc","confidence_1_to_5","independent_of_analogx_score","rationale","limitations"]);
   for(const response of incoming.cases){
    if(!response||typeof response!=="object"||typeof response.review_case_id!=="string"||!known.has(response.review_case_id))throw new Error("Packet contains an unknown or malformed case ID.");
    if(importedReviews.has(response.review_case_id))throw new Error("Packet contains a duplicate case ID.");
