@@ -44,8 +44,8 @@ Never send the key to reviewers or commit it. The key file contains the private 
 For raw multi-rater intake, use the new private response archive and de-identified agreement report described in [Independent Multi-Rater Review Workflow](INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md):
 
 ```bash
-python scripts/import_independent_review_responses.py --packet /secure/inbox/reviewer-01-response.json --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
-python scripts/import_independent_review_responses.py --packet /secure/inbox/reviewer-01-response.json --key "$HOME/analogx-private/independent-review-case-key.json"
+python scripts/import_independent_review_responses.py --packet "$HOME/.analogx-private/reviewer-01-response.json" --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
+python scripts/import_independent_review_responses.py --packet "$HOME/.analogx-private/reviewer-01-response.json" --key "$HOME/analogx-private/independent-review-case-key.json"
 python scripts/build_independent_review_agreement.py
 ```
 

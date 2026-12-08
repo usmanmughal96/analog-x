@@ -24,7 +24,7 @@ Generate the opaque packet and owner-private key using the procedure in INDEPEND
 
 After receiving a response packet through an agreed private channel, import it locally:
 
-    python scripts/import_independent_review_responses.py --packet /secure/inbox/reviewer-01-response.json --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
+    python scripts/import_independent_review_responses.py --packet "$HOME/.analogx-private/reviewer-01-response.json" --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
 
 Remove --dry-run to append the response to the private archive. Repeat with each returned packet. Multiple different reviewers may review the same opaque case code within the same packet version. The same reviewer cannot overwrite their own archived decision for that version; a new packet revision is archived as a separate review unit, not as agreement or disagreement with the earlier version. The duplicate-response guard fingerprints normalized reviewer name and affiliation inside the private archive; owner-side identity verification is still required.
 
