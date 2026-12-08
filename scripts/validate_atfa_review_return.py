@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -14,28 +15,50 @@ ALLOWED_DECISIONS = {
     "accept_with_scope", "revise_rule", "reject_transfer_claim", "insufficient_evidence"
 }
 ALLOWED_CLASSES = {"high", "moderate", "limited", "not_transferable", None}
+SCHEMA_VERSION = "1.1.0"
+
+
+def packet_fingerprint(packet: dict[str, Any]) -> str:
+    canonical = json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def packet_version(packet: dict[str, Any]) -> str:
+    return "sha256:" + packet_fingerprint(packet)
+
 
 
 def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
+    if not isinstance(packet, dict):
+        packet = {}
+        errors.append("issued packet must be a JSON object")
+    if not isinstance(submission, dict):
+        submission = {}
+        errors.append("submission must be a JSON object")
     reviewer_value = submission.get("reviewer")
     if not isinstance(reviewer_value, dict):
         reviewer_value = {}
         errors.append("reviewer must be a JSON object")
     reviewer = reviewer_value
-    if submission.get("schema_version") != "1.0.0":
-        errors.append("schema_version must be 1.0.0")
-    if not isinstance(submission.get("packet_version"), str) or not submission["packet_version"].strip():
-        errors.append("packet_version is required")
-    for field in ("name", "affiliation", "domain_qualification", "review_date_utc"):
-        if not isinstance(reviewer.get(field), str) or len(reviewer[field].strip()) < 2:
-            errors.append(f"reviewer.{field} is required")
+    if submission.get("schema_version") != SCHEMA_VERSION:
+        errors.append(f"schema_version must be {SCHEMA_VERSION}")
+    expected_version = packet_version(packet)
+    if submission.get("packet_version") != expected_version:
+        errors.append("packet_version does not match the exact issued packet SHA-256; use --print-packet-version with the packet supplied to the reviewer")
+    for field, minimum in (("name", 2), ("affiliation", 2), ("domain_qualification", 10), ("review_date_utc", 2)):
+        if not isinstance(reviewer.get(field), str) or len(reviewer[field].strip()) < minimum:
+            errors.append(f"reviewer.{field} must contain at least {minimum} characters")
     if not isinstance(reviewer.get("has_conflict_of_interest"), bool):
         errors.append("reviewer.has_conflict_of_interest must be boolean")
+    if not isinstance(reviewer.get("conflict_details"), str):
+        errors.append("reviewer.conflict_details must be a string")
     if reviewer.get("has_conflict_of_interest") is True and not str(reviewer.get("conflict_details", "")).strip():
         errors.append("reviewer.conflict_details is required when a conflict is declared")
     if reviewer.get("independent_reviewer_attestation") is not True:
         errors.append("reviewer must attest to independent review")
+    if reviewer.get("data_handling_acknowledgement") is not True:
+        errors.append("reviewer must acknowledge the reviewer data-handling notice")
     try:
         timestamp = datetime.fromisoformat(str(reviewer.get("review_date_utc", "")).replace("Z", "+00:00"))
         if timestamp.tzinfo is None:
@@ -45,7 +68,11 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
     except ValueError:
         errors.append("reviewer.review_date_utc must be valid ISO-8601 date-time")
 
-    packet_ids = {case.get("case_id") for case in packet.get("cases", [])}
+    packet_cases = packet.get("cases", [])
+    if not isinstance(packet_cases, list) or any(not isinstance(item, dict) for item in packet_cases):
+        packet_cases = []
+        errors.append("issued packet cases must be an array of objects")
+    packet_ids = {case.get("case_id") for case in packet_cases}
     seen: set[str] = set()
     decisions: dict[str, int] = {}
     reviewed_ids: list[str] = []
@@ -86,19 +113,27 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
             errors.append(f"{prefix}.rationale must contain at least 30 characters")
 
         sources = case.get("independent_sources")
+        unique_references: set[str] = set()
         if not isinstance(sources, list) or len(sources) < 1:
             errors.append(f"{prefix}.independent_sources must contain at least one reference")
         else:
             for source_index, source in enumerate(sources):
-                if not isinstance(source, dict) or len(str(source.get("reference", "")).strip()) < 5:
+                if not isinstance(source, dict):
+                    errors.append(f"{prefix}.independent_sources[{source_index}] must be an object")
+                    continue
+                reference = source.get("reference")
+                supports = source.get("supports")
+                if not isinstance(reference, str) or len(reference.strip()) < 5:
                     errors.append(f"{prefix}.independent_sources[{source_index}].reference is required")
-                if not isinstance(source, dict) or len(str(source.get("supports", "")).strip()) < 10:
+                else:
+                    unique_references.add(reference.strip())
+                if not isinstance(supports, str) or len(supports.strip()) < 10:
                     errors.append(f"{prefix}.independent_sources[{source_index}].supports must explain relevance")
         if case.get("recommended_class") == "high":
             if judgement != "accept_with_scope":
                 errors.append(f"{prefix} may recommend high only with accept_with_scope")
-            if not isinstance(sources, list) or len(sources) < 2:
-                errors.append(f"{prefix} high class requires at least two independent source references")
+            if len(unique_references) < 2:
+                errors.append(f"{prefix} high class requires at least two distinct independent source references")
 
         if case.get("reviewer_attestation") is not True:
             errors.append(f"{prefix}.reviewer_attestation must be true")
@@ -114,6 +149,7 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
         "decision_counts": decisions,
         "reviewer_identity_present": bool(reviewer.get("name") and reviewer.get("affiliation")),
         "conflict_declared": reviewer.get("has_conflict_of_interest"),
+        "packet_version_verified": submission.get("packet_version") == expected_version,
         "errors": errors,
         "interpretation": (
             "A structurally valid response still requires source verification and maintainer review. "
@@ -124,9 +160,16 @@ def validate_return(packet: dict[str, Any], submission: dict[str, Any]) -> dict[
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("response_json", type=Path)
+    parser.add_argument("response_json", nargs="?", type=Path)
+    parser.add_argument("--packet", type=Path, default=PACKET, help="Exact issued public packet version")
+    parser.add_argument("--print-packet-version", action="store_true", help="Print the token reviewers must copy")
     args = parser.parse_args()
-    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    packet = json.loads(args.packet.read_text(encoding="utf-8"))
+    if args.print_packet_version:
+        print(packet_version(packet))
+        return
+    if args.response_json is None:
+        parser.error("response_json is required unless --print-packet-version is used")
     response = json.loads(args.response_json.read_text(encoding="utf-8"))
     report = validate_return(packet, response)
     print(json.dumps(report, indent=2))
