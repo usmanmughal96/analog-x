@@ -127,6 +127,18 @@ class AtfaReviewReturnValidatorTests(unittest.TestCase):
         report = validate_return(self.packet, response)
         self.assertEqual(report["status"], "valid_return")
 
+    def test_repeated_identical_source_does_not_satisfy_high_class_gate(self):
+        response = {
+            **self.response,
+            "case_reviews": [{
+                **self.response["case_reviews"][0],
+                "recommended_class": "high",
+                "independent_sources": self.response["case_reviews"][0]["independent_sources"] * 2,
+            }],
+        }
+        report = validate_return(self.packet, response)
+        self.assertEqual(report["status"], "invalid_return")
+        self.assertTrue(any("two distinct" in error for error in report["errors"]))
     def test_reviewer_timestamp_must_be_explicit_utc(self):
         response = {
             **self.response,
