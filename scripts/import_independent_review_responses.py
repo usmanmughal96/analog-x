@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = Path.home() / ".analogx-private" / "independent-review-responses.json"
 CRITERION_VERSION = "terrain_morphology_transfer_v1"
 DECISIONS = {"positive", "negative", "inconclusive", "insufficient_evidence"}
-REVIEW_FIELDS = {"label", "criterion_version", "evidence_refs", "reviewer_name", "reviewer_affiliation", "reviewer_qualification", "conflict_of_interest", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score", "rationale", "limitations"}
+REVIEW_FIELDS = {"label", "criterion_version", "evidence_refs", "reviewer_name", "reviewer_affiliation", "reviewer_qualification", "conflict_of_interest", "data_handling_acknowledgement", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score", "rationale", "limitations"}
 
 
 def require_private_input_outside_repo(path: Path, description: str) -> Path:
@@ -64,7 +64,7 @@ def _reviewer_key(name: str, affiliation: str) -> str:
 def _is_unanswered(review: dict[str, Any]) -> bool:
     fields = (
         "label", "reviewer_name", "reviewer_affiliation", "reviewer_qualification",
-        "conflict_of_interest", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score",
+        "conflict_of_interest", "data_handling_acknowledgement", "review_date_utc", "confidence_1_to_5", "independent_of_analogx_score",
         "rationale",
     )
     return (
@@ -189,6 +189,8 @@ def convert_response_packet(
         reviewer_affiliation = _required_text(review, "reviewer_affiliation", case_id)
         reviewer_qualification = _required_text(review, "reviewer_qualification", case_id)
         conflict_of_interest = _required_text(review, "conflict_of_interest", case_id)
+        if review.get("data_handling_acknowledgement") is not True:
+            raise ValueError(f"{case_id}: reviewer must acknowledge the completed data-handling notice")
         rationale = _required_text(review, "rationale", case_id)
         if review.get("independent_of_analogx_score") is not True:
             raise ValueError(f"{case_id}: reviewer must attest independence from ANALOG-X scores")
@@ -238,6 +240,7 @@ def convert_response_packet(
             "reviewer_affiliation": reviewer_affiliation,
             "reviewer_qualification": reviewer_qualification,
             "conflict_of_interest": conflict_of_interest,
+            "data_handling_acknowledgement": True,
             "review_date_utc": review_date.strip(),
             "confidence_1_to_5": confidence,
             "independent_of_analogx_score": True,
