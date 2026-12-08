@@ -34,7 +34,7 @@ A reviewer may decline any case, mark it insufficient-evidence, or stop before s
 
 ## Required acknowledgement
 
-The ATFA reviewer-return schema includes a boolean data_handling_acknowledgement. A reviewer should set it to true only after receiving and reading a completed version of this notice and having an opportunity to ask questions. The 96-case terrain reviewer form currently records the same information through the agreed private process rather than a matching form field. The software acknowledgement is a workflow control; it is not a substitute for legal, institutional or ethics review where those are required.
+The ATFA reviewer-return schema includes a boolean data_handling_acknowledgement. A reviewer should set it to true only after receiving and reading a completed version of this notice and having an opportunity to ask questions. The 96-case terrain response schema does not yet contain a structured data-handling acknowledgement field or store that acknowledgement in its private archive. Do not solicit or import identifiable terrain-review returns until a separate, documented acknowledgement capture and retention step has been implemented. Do not infer acknowledgement from an ordinary email or an informal conversation. The software acknowledgement is a workflow control; it is not a substitute for legal, institutional or ethics review where those are required.
 
 ## Project limits
 
