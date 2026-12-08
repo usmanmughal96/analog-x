@@ -1,6 +1,6 @@
 # ANALOG-X Scientific Validation: next execution sprint
 
-**Snapshot:** 7 December 2026  
+**Snapshot:** 8 December 2026  
 **Purpose:** convert the existing research-processing foundation into independently reviewable evidence without promoting proxies, source metadata or engineering checks into scientific validation.
 
 ## Current verified position
@@ -11,7 +11,7 @@ The environmental screen covers the retained 1,200-candidate shortlists, not all
 
 The current core-versus-secondary terrain-family rank correlation is 0.0291 for the Moon and -0.0146 for Mars; top-25 overlap is 1 of 25 for each target. Weight-sensitivity diagnostics also show that top-set membership changes under alternative feature weights. These are diagnostics from the same GLO-90 DSM, not independent truth tests.
 
-The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. A private multi-rater intake now preserves more than one decision per opaque terrain case and builds a de-identified descriptive agreement report; no external review responses have been received. The ANALOG-X physical field-observation ledger contains zero observations.
+The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. A private multi-rater intake now preserves more than one decision per opaque terrain case and builds a de-identified descriptive agreement report; no external review responses have been received. The terrain-review browser desk and private importer now require and retain `data_handling_acknowledgement: true` for completed assessments. However, the public reviewer data-handling notice remains an incomplete template: its custodian, private contact route, authorized archive-access roles and retention/deletion details must be completed before identifiable reviews are invited or imported. The ANALOG-X physical field-observation ledger contains zero observations.
 
 ## Sprint objective
 
@@ -19,8 +19,10 @@ Deliver one independently reviewable experiment benchmark and prepare one permit
 
 ## Workstream A — obtain independent terrain decisions
 
-1. Recruit reviewers with demonstrable expertise in planetary geomorphology, terrestrial geomorphology, remote sensing and/or field geology. Match the review case to the reviewer's actual expertise.
-2. Send the public blinded 96-case packet, its scope instructions and return schema. Keep the owner-private case key outside the repository and outside reviewer materials.
+**Pre-invitation blocker:** complete and approve the owner-controlled fields in [REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md](REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md): named custodian/role, private contact route, authorized archive-access roles, retention/deletion trigger and any compensation arrangement. Confirm any applicable institutional or ethics requirements. Supply the completed notice to reviewers and capture their explicit acknowledgement. The browser desk and importer enforce `data_handling_acknowledgement: true`, but the software control does not complete the notice or replace legal, institutional or ethics review. Do not solicit identifiable review returns while this gate is open.
+
+1. After the notice gate is closed, recruit reviewers with demonstrable expertise in planetary geomorphology, terrestrial geomorphology, remote sensing and/or field geology. Match the review case to the reviewer's actual expertise.
+2. Send the exact-version public blinded 96-case packet, its scope instructions and return schema. Keep the owner-private case key outside the repository and outside reviewer materials.
 3. Ask for independent positive, negative, inconclusive or insufficient-evidence decisions, rationale and independent references. Do not expose ANALOG-X scores, ranks or the private mapping.
 4. Archive every returned reviewer decision in the private multi-rater response ledger; retain positive, negative, inconclusive, insufficient-evidence and explicit disagreement outcomes. Run the de-identified agreement report before any adjudication.
 5. Define spatial groups before inspecting score values. Preserve nearby or geologically related cases in the same group. Keep the raw response archive and owner-private case key outside the repository.
@@ -29,6 +31,8 @@ Deliver one independently reviewable experiment benchmark and prepare one permit
 Exit condition: a private, versioned reviewer-level response archive; a de-identified report of response coverage and disagreement; an explicit, separately documented adjudication record for any binary candidate label; and a reproducible spatially blocked evaluation report. Never convert reviewer agreement into truth automatically. If the group/class threshold is not met, report that honestly and continue collecting evidence.
 
 ## Workstream B — independently review experiment transferability
+
+The same completed data-handling notice gate applies to ATFA reviewers. The ATFA response schema already includes its acknowledgement field; capture it only after the completed notice has been supplied. Do not invite identifiable returns before the owner-controlled notice fields are complete.
 
 1. Use the 41-case ATFA site-by-experiment packet; do not ask reviewers to score whole-site resemblance.
 2. Recruit domain reviewers for the relevant experiment track only: aeolian process, playa sedimentology, volcanic geology, cryosphere or remote sensing.
@@ -67,6 +71,8 @@ A second, all-days analysis now complements the existing first-to-last paired en
 - Propagate Diviner model, fit, calibration and registration uncertainty; current spatial bootstrap intervals are not total uncertainty.
 
 ### Mars / Nili Patera
+
+The latest processed quality report has ten controlled CTX catalogue footprints intersecting the original MOLA window and two selected remote COGs processed. The second COG has 431 paired observed MOLA cells, +126.2574 m descriptive DTM–MOLA mean bias and 3×3 block biases of +108.6409 to +148.9612 m; one sample-wide mean-offset decomposition leaves 16.3157 m RMSE only as a diagnostic. These CTX DTMs are MOLA-controlled, so the residuals are not independent validation and the offset subtraction is not a correction or datum transformation.
 
 - Resolve the CTX–MOLA vertical offsets before treating CTX as an absolute elevation reference.
 - Demonstrate horizontal and vertical reference-frame equivalence, temporal support and gridding semantics.
@@ -118,8 +124,8 @@ Do not:
 
 ## Recommended sequence
 
-1. Send the independent terrain and ATFA review packets to appropriately qualified reviewers.
-2. In parallel, request source-author clarification for Grand Canyon and resolve the CTX–MOLA and lunar uncertainty questions.
-3. Select one low-complexity, permission-feasible Pakistan process experiment and preregister it.
-4. Implement only the analysis needed for that experiment.
-5. Publish the result and limitations before extending the same method to additional targets.
+1. Complete the reviewer data-handling notice and private archive governance details before inviting identifiable terrain or ATFA reviewers.
+2. Then send the exact-version blind review packets to appropriately qualified reviewers; preserve every decision and disagreement without auto-labeling.
+3. In parallel, request source-author clarification for Grand Canyon and resolve CTX–MOLA and lunar uncertainty questions.
+4. Select one low-complexity, permission-feasible Pakistan process experiment and preregister it.
+5. Implement only the analysis needed for that experiment and publish the result with its limitations.
