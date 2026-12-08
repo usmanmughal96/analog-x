@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-08T16:45:20+00:00",
-  "repository_commit_before_manifest_commit": "383b89ac6ab590492d428c00ebc1f5440e78dee7",
+  "generated_at_utc": "2026-12-08T17:24:10+00:00",
+  "repository_commit_before_manifest_commit": "0993d225f9d90befa78c8b501f286773a608da91",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 456,
+  "file_count": 461,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 62787,
-      "sha256": "b6bac3fbec0e7c54a3582285fd37df1374e5d5d97fb5af8b76c859a8d4b4a43c",
+      "size_bytes": 63195,
+      "sha256": "5c3ca150ba198f6c3379f680142c6ad5bcb95aa43328e8a38f3d7d4ffbda43b0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1949,7 +1949,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "8543b92c240f148a7a76b0c603aeb58bb0abfdf2464f7b58c6c09e646e4198b9",
+      "sha256": "544d8bfaf71195752600ab46759fe4a861a3957e5470b180829da504fe019329",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2003,7 +2003,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "5cfd0d8daf0bb1aa3749b3af3226aa3b53e77bb6fb2db4d49f27743063bc2076",
+      "sha256": "74c58f54fb1e461f2dca8cbb004c562d53f93eda42284a671e7793e7a3649b44",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2253,6 +2253,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/build_atfa_review_agreement.py",
+      "size_bytes": 8625,
+      "sha256": "8ff500f037ce57b7e9365f0752e4c40ecf73a7080d34a23ad7c72258fec6a1fc",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/build_ctx_dtm_dashboard_summary.py",
       "size_bytes": 11263,
       "sha256": "62a87e318244db4755f9aa87be325daae40bbb83251bfb4ec7fcc42c1936f88a",
@@ -2457,6 +2463,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/import_atfa_review_responses.py",
+      "size_bytes": 9828,
+      "sha256": "5856c979ce78852aa21ebf8220951ed924ba7b5993a2b8108fe7dec2b45d619a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/import_independent_review_labels.py",
       "size_bytes": 8941,
       "sha256": "bdc64f3242ef2138844476531184d3f1079087cb71fc394169faf6c7e32a2876",
@@ -2560,8 +2572,8 @@
     },
     {
       "path": "scripts/validate_atfa_review_return.py",
-      "size_bytes": 6859,
-      "sha256": "3209ef41138463638c90480297a583616c03065a1c69b3f1d3cf68887f1aa55c",
+      "size_bytes": 9070,
+      "sha256": "1aa97bece1cb3f57a2adbb60f0a3c826672a0bb0a70bc7afd27e7f3236e327fa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2668,14 +2680,20 @@
     },
     {
       "path": "docs/ATFA_EXTERNAL_REVIEW_GUIDE.md",
-      "size_bytes": 4540,
-      "sha256": "494d1885c650bbc596b69e81a8f2eedb4654941acc180742245294fd6d96207f",
+      "size_bytes": 4355,
+      "sha256": "cb09265f7d57741c640371de46d93074673418dc186a10ed7dfd2b4185228308",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/ATFA_MULTI_RATER_WORKFLOW.md",
+      "size_bytes": 5262,
+      "sha256": "17117fa2b075bb998edda602b474da6cf0c43ae81d690e5baf72c3e655b44dbf",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/ATFA_REVIEW_RETURN_SCHEMA.json",
-      "size_bytes": 2866,
-      "sha256": "b4941f91598385b6ae67ea6a2045c610189df914f64c50cacad16a380d3b5e7e",
+      "size_bytes": 4102,
+      "sha256": "42e5b97d77a3e49f318f6cdb55fb269849f707d0b4a087e6547b5ac92d5c6f02",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2770,14 +2788,14 @@
     },
     {
       "path": "docs/INDEPENDENT_REVIEWER_INVITATION.md",
-      "size_bytes": 3785,
-      "sha256": "a53505a170286495d2c6fe07018eb28e3c3937c4c7f51d27c0e00210a0ab5361",
+      "size_bytes": 4764,
+      "sha256": "8d423370a67e7c0e23864005ec58da196f8633fa4e1ed69954694c66cd242416",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md",
-      "size_bytes": 7382,
-      "sha256": "239b09f4dbed5ad1bdbaaae1842969c2ce26e7aedd23091cffb285ab135cda59",
+      "size_bytes": 7720,
+      "sha256": "1ed3131b9f627acdfa61a9c101c02884a71a67b1f6e7bd7322525595a7fa8df5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2898,6 +2916,12 @@
       "path": "docs/RESOURCE_INTEGRATION_MATRIX.md",
       "size_bytes": 18942,
       "sha256": "6c287b2e38d73e2a83857e59da3312720970ca42153960686de53cb3a137e0e3",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md",
+      "size_bytes": 4554,
+      "sha256": "40e6888324a3d42ebfaaa0ee5e6cac128384cabf5280fa7f8400d3bfef1773b9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3148,8 +3172,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 15596,
-      "sha256": "04e12b5bd18c8820176fda38b6e1ee3232083711bdc4a7502149c0024f171b6b",
+      "size_bytes": 15659,
+      "sha256": "c58b39642c49a22fcc45f2af59cacfafc0eaec3e6581fb1c5fe8fde0087d2461",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3219,9 +3243,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_atfa_multirater_review.py",
+      "size_bytes": 6715,
+      "sha256": "76e2bbcb54f750b1724f422172d18dba532d9eaf07c43337f1dfc204d2a7df99",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_atfa_review_return_validator.py",
-      "size_bytes": 5420,
-      "sha256": "60340123e3e46858f01c8ed58e347e4e0b62b9e93154bc5e5801c06f27ead088",
+      "size_bytes": 7170,
+      "sha256": "dad4a7d7df665dcc16b62f591da596518c6a085d9a42573e733ab688ec6d7ee2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
