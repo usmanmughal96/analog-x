@@ -39,7 +39,21 @@ The matching private case key contains candidate IDs, ranks, scores and geograph
 python scripts/build_independent_review_pack.py --key-output "$HOME/analogx-private/independent-review-case-key.json"
 ```
 
-Never send the key to reviewers or commit it. The key file contains the private salt and exact candidate mapping; protect it like credentials and keep a secure owner backup. The automated ranking-release workflow intentionally does not regenerate the review packet because an ephemeral CI runner cannot safely retain the owner's private case key. Regenerate the packet locally when the candidate release changes, using the same existing key-output file to preserve the salt. Reviewers should complete the `independent_review` block in the packet and return the packet only. Import binary labels locally:
+Never send the key to reviewers or commit it. The key file contains the private salt, exact candidate mapping and per-case reviewer-visible definition fingerprints; protect it like credentials and keep secure versioned backups. The packet builder refuses key-output paths inside the repository and preserves the old key in a content-addressed backup before replacing it. The automated ranking-release workflow intentionally does not regenerate the review packet because an ephemeral CI runner cannot safely retain the owner's private case key. Regenerate the packet locally when the candidate release changes, using the same existing key-output file to preserve the salt. Reviewers should complete the independent_review block in their own packet copy and return it through an agreed private channel. Different reviewers may assess overlapping case codes; do not overwrite one response with another.
+
+For raw multi-rater intake, use the new private response archive and de-identified agreement report described in [Independent Multi-Rater Review Workflow](INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md):
+
+```bash
+python scripts/import_independent_review_responses.py --packet /secure/inbox/reviewer-01-response.json --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
+python scripts/import_independent_review_responses.py --packet /secure/inbox/reviewer-01-response.json --key "$HOME/analogx-private/independent-review-case-key.json"
+python scripts/build_independent_review_agreement.py
+```
+
+The private response archive contains reviewer names, affiliations, qualifications, conflict-of-interest declarations, evidence references and rationales. The local review desk requires a declaration for each completed decision, including “None declared” where appropriate. It defaults to $HOME/.analogx-private/independent-review-responses.json; never commit, publicly upload or share it. The agreement report preserves unanimous and discordant decisions within the same reviewer-visible packet revision, retains inconclusive and insufficient-evidence responses, and excludes reviewer identities, conflict declarations, rationale and candidate scores. A revised packet creates a separate versioned review unit. Agreement is descriptive only and is not accuracy, consensus or ground truth.
+
+The existing scripts/import_independent_review_labels.py is a single-final-label importer, not a multi-rater intake or adjudicator. Use it only after a separate, documented adjudication step has resolved a binary outcome for a candidate. Duplicate candidate labels are rejected. It requires the exact terrain_morphology_transfer_v1 criterion, an independent-of-score attestation, reviewer qualification/affiliation, an explicit ISO 8601 UTC date-time, evidence references, confidence and rationale. The private key must match the exact review packet revision.
+
+Import a final adjudicated binary label locally:
 
 ```bash
 python scripts/import_independent_review_labels.py --key "$HOME/analogx-private/independent-review-case-key.json" --dry-run
@@ -47,8 +61,6 @@ python scripts/import_independent_review_labels.py --key "$HOME/analogx-private/
 python scripts/validate_analog_labels.py
 python scripts/build_quantitative_validation.py
 ```
-
-The importer requires the exact `terrain_morphology_transfer_v1` criterion, an independent-of-score attestation, reviewer qualification/affiliation, an explicit ISO 8601 UTC date-time ending in `Z` or `+00:00`, one or more non-empty string evidence references, confidence and rationale. It ignores only inconclusive/insufficient-evidence responses for AUC; unknown label values are rejected. Boolean confidence values, date-only values, timezone-naive values and non-UTC offsets are rejected. Duplicate candidate labels are rejected pending explicit adjudication. The private key must match the exact review packet revision.
 
 The 10-degree grid cell is a predeclared geographic blocking proxy, not a guaranteed geological boundary. A qualified reviewer should merge cells belonging to one geologic province before evaluation when necessary. Do not split neighbouring or genetically related terrain across train/test.
 

@@ -112,6 +112,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Pakistan field evidence register](docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md) | USGS Kuchakki Hamun soil survey, Chagai field inspections, GSP geophysics, ICIMOD Karakoram ablation stakes and Pakistan geology sources—with access and ground-truth limits |
 | [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) | Local-first blinded review interface for the 96-case terrain-morphology packet |
 | [Independent reviewer invitation](docs/INDEPENDENT_REVIEWER_INVITATION.md) | Reviewer qualifications, blinded-review protocol, permitted decisions and reporting safeguards |
+| [Independent multi-rater workflow](docs/INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md) | Private reviewer-response archive, packet-version-aware disagreement and de-identified agreement report; no automatic labels or AUC |
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
 | [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
 | [ATFA reviewer guide](docs/ATFA_EXTERNAL_REVIEW_GUIDE.md) | Review scope, independence rules, decision categories and return instructions |
@@ -207,7 +208,7 @@ The Field Evidence Passport and offline-first Field Validation Kit support stati
 
 The [Mission Readiness & Evidence Gates workbench](https://usmanmughal96.github.io/analog-x/mission-readiness.html) connects the global scan, ATFA, Pakistan field campaign, lunar terrain and independent-review status without converting any of them into a safety or accuracy claim.
 
-The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) provides a local-first interface for the 96 anonymized terrain-morphology cases (48 Moon, 48 Mars). It hides candidate IDs, ranks and scores, records reviewer qualifications and evidence references, and exports a response JSON. It does not submit responses automatically. The private case key is kept by the project owner and must never be sent to reviewers or committed.
+The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/independent-review.html) provides a local-first interface for the 96 anonymized terrain-morphology cases (48 Moon, 48 Mars). It hides candidate IDs, ranks and scores, records reviewer qualifications, conflict-of-interest declarations and evidence references, and exports a response JSON. It does not submit responses automatically. The private multi-rater intake stores reviewer-level responses outside the repository and reports de-identified agreement without promoting decisions to labels. Packet revisions are checked before saved or imported responses are merged, and older local drafts remain exportable against their original packet. The private case key is kept by the project owner and must never be sent to reviewers or committed.
 
 ### Three open validation gates
 
