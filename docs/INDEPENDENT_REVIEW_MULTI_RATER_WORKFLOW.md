@@ -6,6 +6,8 @@
 
 The 96-case terrain packet can be completed by more than one independent reviewer. A single candidate may legitimately receive positive, negative, inconclusive or insufficient-evidence decisions from different reviewers. Those responses must not overwrite one another, be collapsed into a majority label, or be discarded because the candidate already has a binary label.
 
+The browser reviewer desk and private importer require an explicit acknowledgement of the completed data-handling notice. The public template at [REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md](REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md) is intentionally incomplete; the project owner must fill its custodian, contact, retention and access fields before any identifiable review is solicited or imported.
+
 The existing independent_analog_labels.json file remains the evaluation input: at most one explicitly adjudicated binary label per target/candidate. The new intake path is separate. It preserves every reviewer-level decision in a private archive and produces descriptive agreement summaries only. It never writes independent_analog_labels.json, creates gold labels, or calculates AUC.
 
 ## Privacy boundary
@@ -28,7 +30,7 @@ After receiving a response packet through an agreed private channel, import it l
 
 Remove --dry-run to append the response to the private archive. Repeat with each returned packet. Multiple different reviewers may review the same opaque case code within the same packet version. The same reviewer cannot overwrite their own archived decision for that version; a new packet revision is archived as a separate review unit, not as agreement or disagreement with the earlier version. The duplicate-response guard fingerprints normalized reviewer name and affiliation inside the private archive; owner-side identity verification is still required.
 
-Positive and negative decisions require at least one independent evidence reference. All completed decisions require reviewer qualification, affiliation, a conflict-of-interest declaration (including “None declared” where appropriate), an explicit UTC timestamp, confidence, rationale and independence attestation. Inconclusive and insufficient-evidence decisions are retained; an insufficient-evidence response must explain the limitation. Unanswered case placeholders are skipped. A partially completed response without a decision is rejected.
+Positive and negative decisions require at least one independent evidence reference. All completed decisions require reviewer qualification, affiliation, a conflict-of-interest declaration (including “None declared” where appropriate), explicit `data_handling_acknowledgement: true`, an explicit UTC timestamp, confidence, rationale and independence attestation. The acknowledgement is required by both the browser export and private importer; it must only be set after the reviewer receives and reads a completed notice. Inconclusive and insufficient-evidence decisions are retained; an insufficient-evidence response must explain the limitation. Unanswered case placeholders are skipped. A partially completed response without a decision is rejected.
 
 ## Build a de-identified agreement summary
 
