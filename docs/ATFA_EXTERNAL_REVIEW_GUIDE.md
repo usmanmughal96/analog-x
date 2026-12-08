@@ -42,16 +42,12 @@ Every returned review must include the reviewer’s name, affiliation, domain qu
 
 Use the packet's exact `case_id`. Do not merge cases or create a label for a whole site from a single experiment track. Return only the case reviews actually assessed; unreviewed cases should remain absent rather than be assigned a default label.
 
-## How to return a review
+## Multi-rater returns and reporting
 
-1. Download the packet from the repository.
-2. Prepare a separate JSON response using the schema in `docs/ATFA_REVIEW_RETURN_SCHEMA.json`.
-3. Validate it with `python scripts/validate_atfa_review_return.py response.json`.
-4. Return the response privately to the project maintainers for conflict and provenance checks. Do not put personal contact details or confidential reviewer correspondence in the public repository.
-5. A maintainer should record the returned file's checksum, review date and disposition. A second person should verify the response against its cited sources before labels enter the quantitative-validation dataset.
+Use the [ATFA private multi-rater workflow](ATFA_MULTI_RATER_WORKFLOW.md) for exact packet-version fingerprints, return validation, owner-only raw archiving and de-identified agreement summaries. The raw archive can preserve multiple reviewers on the same case, including disagreement and insufficient-evidence decisions. It does not create consensus or transferability labels.
 
-## Agreement and reporting policy
+The reviewer data-handling notice must be completed before invitations are issued. No reviewer identity or identifiable return should be collected until the maintainer has supplied a private contact route and a specific retention/deletion policy.
 
-Do not calculate accuracy, AUC or inter-rater agreement from one reviewer or from repeated cases from the same site as if they were independent. Retain disagreement. A later multi-reviewer analysis should report reviewer count, cases per reviewer, spatial/site grouping, missingness, class balance and agreement with confidence intervals. The evidence base should not be converted into one "expert score" without showing the underlying judgements.
+Do not calculate accuracy, AUC or inter-rater agreement from one reviewer or repeated cases from the same site as though they were independent. Retain disagreement and report reviewer expertise, cases per reviewer, site/track grouping and missingness. Do not convert this evidence into one "expert score".
 
-This process is an independent review request, not NASA endorsement, certification or mission approval. As of this guide's issue date, **no external reviewer decisions have been received**.
+This is an independent review request, not NASA endorsement, certification or mission approval. The current status remains **41 public ATFA cases, 0 external decisions received**.

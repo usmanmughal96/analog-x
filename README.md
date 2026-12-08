@@ -116,6 +116,8 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Independent-review packet](data/validation/independent_analog_review_packet.json) | 96 blinded Moon/Mars cases prepared for external review |
 | [ATFA external-review packet](data/validation/atfa_external_review_packet.json) | 41 blinded site × experiment-track cases across 10 environments and 9 tracks; 0 reviewer decisions returned |
 | [ATFA reviewer guide](docs/ATFA_EXTERNAL_REVIEW_GUIDE.md) | Review scope, independence rules, decision categories and return instructions |
+| [ATFA private multi-rater workflow](docs/ATFA_MULTI_RATER_WORKFLOW.md) | Exact packet-version validation, private response archive and disagreement-preserving agreement summary; no automatic labels or AUC |
+| [Reviewer data-handling notice](docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md) | Owner-completed privacy, access, retention and withdrawal notice required before collecting identifiable reviews |
 | [ATFA return schema](docs/ATFA_REVIEW_RETURN_SCHEMA.json) | Structured response format; validate private returns with `scripts/validate_atfa_review_return.py` |
 | [Scientific validation gap register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md) | Evidence status, numerical limitations, release gates and externally dependent work |
 | [Feature-weight robustness and analog benchmark](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) | Core-score perturbation diagnostic and 13 NASA-documented research/training contexts plus the four-point USGS locator inventory; no labels are inferred |

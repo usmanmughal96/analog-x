@@ -244,6 +244,7 @@ jobs:
           python -m unittest tests.test_quantitative_rank_sensitivity
           python -m unittest tests.test_atfa_external_review_packet
           python -m unittest tests.test_atfa_review_return_validator
+          python -m unittest tests.test_atfa_multirater_review
           python -m unittest tests.test_diviner_qa_report
           python -m unittest tests.test_rover_mobility_gate
           python -m unittest tests.test_nili_patera_hirise_dtm

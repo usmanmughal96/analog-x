@@ -42,3 +42,9 @@ ANALOG-X will report the number of cases reviewed, reviewer qualifications at an
 The existing spatial-group validation gate remains in force: AUC is withheld unless the preregistered held-out split contains at least five spatial groups and at least two groups supporting each class. Label quality, reviewer independence and geographic grouping must also be assessed before interpreting any metric.
 
 **Current status:** the review packets are prepared, but no external reviewer decisions have been received yet. The physical field-observation ledger also remains empty.
+
+## Reviewer data handling before participation
+
+Before sending a packet or collecting an identifiable response, the project maintainer must complete the [reviewer data-handling notice](REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md). It must name the responsible custodian, a private contact route for questions/correction/withdrawal, the people allowed to access raw returns, and a specific retention/deletion period. Do not invent these details or rely on a public GitHub issue for confidential returns.
+
+For ATFA reviews, the return schema requires an explicit acknowledgement that the completed notice was read. For terrain-morphology reviews, obtain the same acknowledgement through the agreed private channel and retain it with the owner-controlled response records. Raw reviewer identities, conflict declarations, evidence-linked rationales and correspondence must remain outside the public repository.

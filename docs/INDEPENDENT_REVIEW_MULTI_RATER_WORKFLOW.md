@@ -48,3 +48,7 @@ The existing scripts/import_independent_review_labels.py remains a single-final-
 ## Synthetic test coverage
 
 tests/test_independent_review_multirater.py uses synthetic fixtures only to test the software contract: multiple reviewers on one case, disagreement preservation, non-binary retention, duplicate-reviewer rejection, evidence requirements, timestamp checks and privacy-safe reporting. The fixtures are not reviewer data and are not committed as labels.
+
+## ATFA review archive is separate
+
+The 41 site × experiment-track ATFA packet has its own [private multi-rater intake and agreement workflow](ATFA_MULTI_RATER_WORKFLOW.md). Do not mix ATFA site/process judgements with the 96-case Moon/Mars terrain-morphology archive; they evaluate different criteria and use different return schemas.
