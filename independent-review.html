@@ -78,10 +78,13 @@ function packetRevisionSignature(source){
 function samePacketRevision(left,right){const a=packetRevisionSignature(left),b=packetRevisionSignature(right);return !!a&&a===b;}
 function readOlderDrafts(){try{const value=JSON.parse(localStorage.getItem(OLDER_DRAFTS_KEY)||"[]");return Array.isArray(value)?value:[];}catch{return [];}}
 function stashStaleDraft(saved){
- if(!saved||!saved.packet)return;
+ if(!saved||!saved.packet)return true;
  const signature=packetRevisionSignature(saved.packet)||"unversioned",drafts=readOlderDrafts();
- if(!drafts.some(item=>item.signature===signature)){drafts.push({signature,saved});localStorage.setItem(OLDER_DRAFTS_KEY,JSON.stringify(drafts));}
- localStorage.removeItem(DRAFT_KEY);
+ try{
+  if(!drafts.some(item=>item.signature===signature)){drafts.push({signature,saved});localStorage.setItem(OLDER_DRAFTS_KEY,JSON.stringify(drafts));}
+  localStorage.removeItem(DRAFT_KEY);
+  return true;
+ }catch(error){return false;}
 }
 function downloadSavedPacket(saved,index){
  const oldPacket=saved&&saved.packet;if(!oldPacket||!Array.isArray(oldPacket.cases))return;
@@ -205,7 +208,10 @@ async function init(){
   if(basePacket.review_version!==REVIEW_VERSION||!Array.isArray(basePacket.cases))throw new Error("Review packet schema/version mismatch");
   const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}");
   let activeDraft=saved;
-  if(saved.packet&&!samePacketRevision(saved.packet,basePacket)){stashStaleDraft(saved);activeDraft={};}
+  if(saved.packet&&!samePacketRevision(saved.packet,basePacket)){
+   if(!stashStaleDraft(saved))throw new Error("Your saved review belongs to an older packet, but this browser could not preserve it in separate storage. Free browser storage and reload; the existing draft has not been overwritten.");
+   activeDraft={};
+  }
   packet=JSON.parse(JSON.stringify(basePacket));
   if(activeDraft.packet&&samePacketRevision(activeDraft.packet,basePacket)){
    const map=new Map(activeDraft.packet.cases.map(c=>[c.review_case_id,c]));
