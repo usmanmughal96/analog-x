@@ -17,12 +17,14 @@
 <section class="hero"><div class="eyebrow">External review workspace · terrain morphology only</div><h1>Assess the evidence.<br><span style="color:var(--cyan)">Not the ranking.</span></h1><p>This local-first interface helps an independent reviewer assess the 96 anonymized ANALOG-X cases. It intentionally does not show candidate IDs, ANALOG-X scores, ranks or shortlist positions. Completed assessments are exported as JSON; nothing is submitted to ANALOG-X automatically.</p></section>
 <div class="notice"><b>Second review instrument:</b> a separate blinded ATFA packet contains 41 site–experiment cases across 10 Earth environments and 9 experiment tracks. It is awaiting external domain review (0 returned decisions). This 96-case interface does not load or submit the ATFA packet; use the separate response schema and guide. <a href="./data/validation/atfa_external_review_packet.json">ATFA packet JSON</a> · <a href="./docs/ATFA_EXTERNAL_REVIEW_GUIDE.md">Reviewer guide</a>.</div>
 <div class="notice"><b>Reviewer qualification:</b> qualifications and affiliations entered here are self-reported. The project owner must verify reviewer identity, relevant expertise and conflicts outside this page before treating any response as expert-reviewed. This interface does not certify reviewers. <b>Blind-review safeguard:</b> do not request or infer ANALOG-X ranks or scores. Assess only the predeclared terrain-morphology question using independent sources. This review does not validate mineralogy, volatiles, biological potential, landing safety, rover trafficability or overall planetary equivalence.</div>
+<div class="notice hidden" id="staleDraftPanel"><b>Older packet drafts were kept separate.</b> They were not merged into the current case definitions. Export each older response with its original packet revision and return it with the matching owner-private key. <div class="actions" id="staleDraftActions"></div></div>
 <div class="layout">
 <aside class="panel">
 <h2>Reviewer details</h2>
 <div class="field"><label for="reviewerName">Name *</label><input id="reviewerName" autocomplete="name" placeholder="Your name"></div>
 <div class="field"><label for="reviewerAffiliation">Affiliation *</label><input id="reviewerAffiliation" placeholder="Institution / independent affiliation"></div>
 <div class="field"><label for="reviewerQualification">Relevant qualification *</label><input id="reviewerQualification" placeholder="Planetary geology, geomorphology, etc."></div>
+<div class="field"><label for="conflictOfInterest">Potential conflicts of interest *</label><textarea id="conflictOfInterest" placeholder="Declare relevant interests, prior involvement, or write: None declared."></textarea><div class="hint">Self-reported. The project owner must verify material disclosures separately; this form does not certify independence.</div></div>
 <div class="field"><label for="reviewDate">Review timestamp (UTC) *</label><input id="reviewDate" type="datetime-local" step="1"><div class="hint">Enter the actual review clock time in UTC (24-hour clock). This control has no timezone; do not enter local time unless it is UTC.</div></div>
 <label class="checkline"><input id="independent" type="checkbox"><span>I confirm that I am assessing these cases independently of ANALOG-X ranks and scores, and did not use them to form these judgments.</span></label>
 <div class="progress"><span id="progressBar"></span></div><div class="hint" id="progressText">0 of 96 cases saved</div>
@@ -52,15 +54,56 @@
 <div class="status" id="caseStatus">Responses remain in this browser until you export them.</div>
 </main>
 </div>
-<footer class="foot">ANALOG-X · Review case data are public and anonymized. Reviewer identity and saved responses remain in this browser's local storage until cleared or exported. Use an approved private channel to return the exported file. The private case-key file must never be shared with reviewers or committed to the public repository.</footer>
+<footer class="foot">ANALOG-X · Review case data are public and anonymized. Reviewer identity and saved responses remain in this browser's local storage until cleared or exported. Use a private browser profile on a secured device, not a shared/public computer. Older packet drafts are kept separate and can be exported with their original packet; they are never merged into a newer packet revision. Use an approved private channel to return the exported file. The private case-key file must never be shared with reviewers or committed to the public repository.</footer>
 </div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const DRAFT_KEY="analogx-independent-review-draft-v1";
+const OLDER_DRAFTS_KEY=DRAFT_KEY+"-older-revisions";
 const REVIEW_VERSION="terrain_morphology_transfer_v1";
 let basePacket=null,packet=null,current=0;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function stablePacketValue(value){
+ if(Array.isArray(value))return value.map(stablePacketValue);
+ if(value&&typeof value==="object"){const result={};Object.keys(value).sort().forEach(key=>{result[key]=stablePacketValue(value[key]);});return result;}
+ return value;
+}
+function packetRevisionSignature(source){
+ if(!source||!Array.isArray(source.cases))return "";
+ const visible={};Object.keys(source).filter(key=>key!=="cases").forEach(key=>{visible[key]=source[key];});
+ visible.cases=source.cases.map(item=>{if(!item||typeof item!=="object")return item;const definition={};Object.keys(item).filter(key=>key!=="independent_review").forEach(key=>{definition[key]=item[key];});return definition;});
+ return JSON.stringify(stablePacketValue(visible));
+}
+function samePacketRevision(left,right){const a=packetRevisionSignature(left),b=packetRevisionSignature(right);return !!a&&a===b;}
+function readOlderDrafts(){try{const value=JSON.parse(localStorage.getItem(OLDER_DRAFTS_KEY)||"[]");return Array.isArray(value)?value:[];}catch{return [];}}
+function stashStaleDraft(saved){
+ if(!saved||!saved.packet)return true;
+ const signature=packetRevisionSignature(saved.packet)||"unversioned",drafts=readOlderDrafts();
+ try{
+  if(!drafts.some(item=>item.signature===signature)){drafts.push({signature,saved});localStorage.setItem(OLDER_DRAFTS_KEY,JSON.stringify(drafts));}
+  localStorage.removeItem(DRAFT_KEY);
+  return true;
+ }catch(error){return false;}
+}
+function downloadSavedPacket(saved,index){
+ const oldPacket=saved&&saved.packet;if(!oldPacket||!Array.isArray(oldPacket.cases))return;
+ const blob=new Blob([JSON.stringify(oldPacket,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="analogx-independent-review-older-packet-"+String(index+1).padStart(2,"0")+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function renderStaleDrafts(){
+ const panel=$("staleDraftPanel"),actions=$("staleDraftActions");if(!panel||!actions)return;
+ const drafts=readOlderDrafts();actions.replaceChildren();panel.classList.toggle("hidden",drafts.length===0);
+ drafts.forEach((item,index)=>{
+  const oldPacket=item.saved&&item.saved.packet,count=Array.isArray(oldPacket&&oldPacket.cases)?oldPacket.cases.filter(c=>c.independent_review&&c.independent_review.label).length:0;
+  const row=document.createElement("div");row.className="actions";
+  const info=document.createElement("span");info.className="hint";info.textContent="Older revision "+(index+1)+" · "+count+" saved assessment(s)";
+  const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="btn";exportButton.textContent="Export older packet";exportButton.addEventListener("click",()=>downloadSavedPacket(item.saved,index));
+  const clearButton=document.createElement("button");clearButton.type="button";clearButton.className="btn danger";clearButton.textContent="Remove older draft";clearButton.addEventListener("click",()=>{if(!confirm("Permanently remove this older local review draft?"))return;localStorage.setItem(OLDER_DRAFTS_KEY,JSON.stringify(readOlderDrafts().filter(entry=>entry.signature!==item.signature)));renderStaleDrafts();});
+  row.append(info,exportButton,clearButton);actions.append(row);
+ });
+}
 function today(){return new Date().toISOString().slice(0,10);}
 function toUtcIso(value){
  if(!value||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value))return "";
@@ -71,9 +114,9 @@ function toUtcIso(value){
 }
 function validUtcIso(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)&&Number.isFinite(Date.parse(value));}
 function selectedLabel(){const x=document.querySelector('input[name="label"]:checked');return x?x.value:"";}
-function loadIdentity(){const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}");$("reviewerName").value=d.reviewerName||"";$("reviewerAffiliation").value=d.reviewerAffiliation||"";$("reviewerQualification").value=d.reviewerQualification||"";$("reviewDate").value=typeof d.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(d.reviewDate)?d.reviewDate:"";$("independent").checked=!!d.independent;}
-function identity(){return {reviewerName:$("reviewerName").value.trim(),reviewerAffiliation:$("reviewerAffiliation").value.trim(),reviewerQualification:$("reviewerQualification").value.trim(),reviewDate:$("reviewDate").value,independent:$("independent").checked};}
-function persist(){const d=identity();d.packet=packet;localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}
+function loadIdentity(d={}){$("reviewerName").value=d.reviewerName||"";$("reviewerAffiliation").value=d.reviewerAffiliation||"";$("reviewerQualification").value=d.reviewerQualification||"";$("conflictOfInterest").value=d.conflictOfInterest||"";$("reviewDate").value=typeof d.reviewDate==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(d.reviewDate)?d.reviewDate:"";$("independent").checked=!!d.independent;}
+function identity(){return {reviewerName:$("reviewerName").value.trim(),reviewerAffiliation:$("reviewerAffiliation").value.trim(),reviewerQualification:$("reviewerQualification").value.trim(),conflictOfInterest:$("conflictOfInterest").value.trim(),reviewDate:$("reviewDate").value,independent:$("independent").checked};}
+function persist(){const d=identity();d.packet=packet;d.packet_revision_signature=packetRevisionSignature(basePacket);localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}
 function updateProgress(){
  const cases=packet?.cases||[],saved=cases.filter(c=>c.independent_review&&c.independent_review.label).length;
  $("progressBar").style.width=(cases.length?saved/cases.length*100:0)+"%";
@@ -90,10 +133,16 @@ function renderList(){
  $("caseList").querySelectorAll("[data-index]").forEach(b=>b.addEventListener("click",()=>{if(!saveCurrent())return;current=Number(b.dataset.index);loadCase();}));
  updateProgress();
 }
-function saveIdentityOnly(){const d=identity();const old=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}");Object.assign(old,d);old.packet=packet;localStorage.setItem(DRAFT_KEY,JSON.stringify(old));}
+function saveIdentityOnly(){if(!basePacket||!packet)return;const d=identity();d.packet=packet;d.packet_revision_signature=packetRevisionSignature(basePacket);localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}
 function loadCase(){
  const c=packet.cases[current];if(!c)return;
  const review=c.independent_review||{};
+ if(review.reviewer_name)$("reviewerName").value=review.reviewer_name;
+ if(review.reviewer_affiliation)$("reviewerAffiliation").value=review.reviewer_affiliation;
+ if(review.reviewer_qualification)$("reviewerQualification").value=review.reviewer_qualification;
+ if(review.conflict_of_interest)$("conflictOfInterest").value=review.conflict_of_interest;
+ if(typeof review.independent_of_analogx_score==="boolean")$("independent").checked=review.independent_of_analogx_score;
+ $("reviewDate").value=validUtcIso(review.review_date_utc)?review.review_date_utc.slice(0,19):new Date().toISOString().slice(0,19);
  $("caseTitle").textContent=(c.target||"").toUpperCase()+" · Case "+String(current+1).padStart(2,"0");
  $("caseMeta").innerHTML=[
   "Reference: "+(c.reference_profile||"Not stated"),
@@ -119,17 +168,18 @@ function saveCurrent(){
   if(hasPartial){$("caseStatus").textContent="Choose a response or clear the unsaved notes before moving to another case.";return false;}
   saveIdentityOnly();$("caseStatus").textContent="No assessment saved for this case; you can return to it later.";return true;
  }
- if(!d.reviewerName||!d.reviewerAffiliation||!d.reviewerQualification||!d.reviewDate){$("caseStatus").textContent="Complete reviewer name, affiliation, qualification and UTC date first.";return false;}
+ if(!d.reviewerName||!d.reviewerAffiliation||!d.reviewerQualification||!d.conflictOfInterest||!d.reviewDate){$("caseStatus").textContent="Complete reviewer name, affiliation, qualification, conflict declaration and UTC date first.";return false;}
  if(!d.independent){$("caseStatus").textContent="Confirm independence from ANALOG-X scores before saving.";return false;}
  if(!["inconclusive","insufficient_evidence"].includes(label)&&!refs.length){$("caseStatus").textContent="Positive / negative assessments require at least one independent evidence reference.";return false;}
- if(!["inconclusive","insufficient_evidence"].includes(label)&&!$("confidence").value){$("caseStatus").textContent="Select a confidence value for a positive / negative assessment.";return false;}
+ if(!$("confidence").value){$("caseStatus").textContent="Select a confidence value for every completed assessment.";return false;}
+  if(label==="insufficient_evidence"&&!$("limitations").value.trim()){$("caseStatus").textContent="Explain why the available evidence is insufficient.";return false;}
  if(!$("rationale").value.trim()){$("caseStatus").textContent="Add a rationale, including the task and evidence limitations.";return false;}
  const date=toUtcIso(d.reviewDate);
  if(!date){$("caseStatus").textContent="Enter the actual review timestamp in UTC using the date-time control.";return false;}
  c.independent_review={
   label:label,criterion_version:REVIEW_VERSION,evidence_refs:refs,
   reviewer_name:d.reviewerName,reviewer_affiliation:d.reviewerAffiliation,
-  reviewer_qualification:d.reviewerQualification,review_date_utc:date,
+  reviewer_qualification:d.reviewerQualification,conflict_of_interest:d.conflictOfInterest,review_date_utc:date,
   confidence_1_to_5:Number($("confidence").value)||null,
   independent_of_analogx_score:true,rationale:$("rationale").value.trim(),
   limitations:$("limitations").value.split(";").map(x=>x.trim()).filter(Boolean)
@@ -141,10 +191,10 @@ function exportPacket(){
  if(!packet){return;}
  const invalid=packet.cases.filter(c=>{
   const r=c.independent_review||{};
-  if(!["positive","negative"].includes(r.label))return false;
-  return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5;
+  if(!r.label)return false;
+  return !r.reviewer_name||!r.reviewer_affiliation||!r.reviewer_qualification||!r.conflict_of_interest||r.criterion_version!==REVIEW_VERSION||!validUtcIso(r.review_date_utc)||!r.rationale||r.independent_of_analogx_score!==true||!Number.isInteger(r.confidence_1_to_5)||r.confidence_1_to_5<1||r.confidence_1_to_5>5||(["positive","negative"].includes(r.label)&&(!Array.isArray(r.evidence_refs)||!r.evidence_refs.length||r.evidence_refs.some(ref=>typeof ref!=="string"||!ref.trim())))||(r.label==="insufficient_evidence"&&(!Array.isArray(r.limitations)||!r.limitations.length));
  });
- if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" positive/negative case(s) are missing required reviewer provenance or evidence.";return;}
+ if(invalid.length){$("globalStatus").textContent="Cannot export: "+invalid.length+" completed assessment(s) are missing required reviewer provenance, conflict declaration, confidence, evidence or limitations.";return;}
  const blob=new Blob([JSON.stringify(packet,null,2)+"\n"],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="analogx-independent-review-response-"+today()+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -156,13 +206,19 @@ async function init(){
   if(!response.ok)throw new Error("Review packet could not be loaded (HTTP "+response.status+")");
   basePacket=await response.json();
   if(basePacket.review_version!==REVIEW_VERSION||!Array.isArray(basePacket.cases))throw new Error("Review packet schema/version mismatch");
-  packet=JSON.parse(JSON.stringify(basePacket));
-  loadIdentity();
   const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}");
-  if(saved.packet?.review_version===REVIEW_VERSION&&Array.isArray(saved.packet.cases)){
-   const map=new Map(saved.packet.cases.map(c=>[c.review_case_id,c]));
-   packet.cases=packet.cases.map(c=>map.has(c.review_case_id)?map.get(c.review_case_id):c);
+  let activeDraft=saved;
+  if(saved.packet&&!samePacketRevision(saved.packet,basePacket)){
+   if(!stashStaleDraft(saved))throw new Error("Your saved review belongs to an older packet, but this browser could not preserve it in separate storage. Free browser storage and reload; the existing draft has not been overwritten.");
+   activeDraft={};
   }
+  packet=JSON.parse(JSON.stringify(basePacket));
+  if(activeDraft.packet&&samePacketRevision(activeDraft.packet,basePacket)){
+   const map=new Map(activeDraft.packet.cases.map(c=>[c.review_case_id,c]));
+   packet.cases=packet.cases.map(c=>map.has(c.review_case_id)?{...c,independent_review:map.get(c.review_case_id).independent_review||{}}:c);
+  }
+  loadIdentity(activeDraft);
+  renderStaleDrafts();
   current=0;loadCase();$("globalStatus").textContent="Blind packet loaded · "+packet.cases.length+" cases · local-only responses";
  }catch(e){$("caseTitle").textContent="Unable to load review packet";$("caseStatus").textContent=e.message;$("globalStatus").textContent=e.message;console.error(e);}
 }
@@ -171,14 +227,31 @@ $("previousButton").addEventListener("click",()=>{if(saveCurrent()&&current>0){c
 $("nextButton").addEventListener("click",()=>{if(saveCurrent()&&current<packet.cases.length-1){current++;loadCase();}});
 $("exportButton").addEventListener("click",()=>{if(saveCurrent())exportPacket();});
 $("targetFilter").addEventListener("change",renderList);
-["reviewerName","reviewerAffiliation","reviewerQualification","reviewDate","independent"].forEach(id=>$(id).addEventListener("change",saveIdentityOnly));
+["reviewerName","reviewerAffiliation","reviewerQualification","conflictOfInterest","reviewDate","independent"].forEach(id=>$(id).addEventListener("change",saveIdentityOnly));
 $("importButton").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;
- try{const incoming=JSON.parse(await file.text());if(incoming.review_version!==REVIEW_VERSION||!Array.isArray(incoming.cases))throw new Error("The selected file is not a matching ANALOG-X reviewer packet.");
- const known=new Set(packet.cases.map(c=>c.review_case_id));if(incoming.cases.some(c=>!known.has(c.review_case_id)))throw new Error("Packet contains unknown case IDs.");
- packet.cases=packet.cases.map(c=>incoming.cases.find(x=>x.review_case_id===c.review_case_id)||c);persist();loadCase();$("globalStatus").textContent="Saved review JSON merged into the local packet."; 
- }catch(err){$("globalStatus").textContent="Import failed: "+err.message;}e.target.value="";
+ try{
+  const incoming=JSON.parse(await file.text());
+  if(incoming.review_version!==REVIEW_VERSION||!Array.isArray(incoming.cases))throw new Error("The selected file is not a matching ANALOG-X reviewer packet.");
+  if(!samePacketRevision(incoming,basePacket))throw new Error("This response belongs to a different blind-packet revision. It was not merged; export and import it only with its original packet and matching owner-private key.");
+  const known=new Map(packet.cases.map(c=>[c.review_case_id,c]));
+  const importedReviews=new Map();
+  const allowedReviewFields=new Set(["label","criterion_version","evidence_refs","reviewer_name","reviewer_affiliation","reviewer_qualification","conflict_of_interest","review_date_utc","confidence_1_to_5","independent_of_analogx_score","rationale","limitations"]);
+  for(const response of incoming.cases){
+   if(!response||typeof response!=="object"||typeof response.review_case_id!=="string"||!known.has(response.review_case_id))throw new Error("Packet contains an unknown or malformed case ID.");
+   if(importedReviews.has(response.review_case_id))throw new Error("Packet contains a duplicate case ID.");
+   const base=known.get(response.review_case_id);
+   if(response.target!==base.target)throw new Error("Packet target does not match the known blind case.");
+   const review=response.independent_review;
+   if(!review||typeof review!=="object"||Array.isArray(review))throw new Error("Case is missing its independent_review object.");
+   if(Object.keys(review).some(key=>!allowedReviewFields.has(key)))throw new Error("Review response contains an unsupported field.");
+   importedReviews.set(response.review_case_id,review);
+  }
+  packet.cases=packet.cases.map(c=>importedReviews.has(c.review_case_id)?{...c,independent_review:importedReviews.get(c.review_case_id)}:c);
+  persist();loadCase();$("globalStatus").textContent="Reviewer decisions merged into known blind cases; base case metadata was retained.";
+ }catch(err){$("globalStatus").textContent="Import failed: "+err.message;}
+ e.target.value="";
 });
 $("clearButton").addEventListener("click",()=>{if(!confirm("Clear all reviewer details and saved case responses from this browser? This cannot be undone."))return;localStorage.removeItem(DRAFT_KEY);packet=JSON.parse(JSON.stringify(basePacket));current=0;loadIdentity();loadCase();$("globalStatus").textContent="Local review draft cleared.";});
 init();

@@ -1,8 +1,16 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+import test_independent_review_multirater
+
+
+def load_tests(loader, standard_tests, pattern):
+    standard_tests.addTests(loader.loadTestsFromModule(test_independent_review_multirater))
+    return standard_tests
 
 
 class ResearchModuleContractTests(unittest.TestCase):
@@ -67,7 +75,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v35"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v36"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
@@ -79,7 +87,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v35"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v36"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
@@ -94,6 +102,18 @@ class ResearchModuleContractTests(unittest.TestCase):
             '"./data/quantum/qaoa_robustness_sweep_2026-12-07.json"',
         ):
             self.assertIn(path, service_worker)
+
+    def test_independent_review_desk_captures_conflicts_and_prevents_cross_revision_merges(self):
+        html = (ROOT / "independent-review.html").read_text(encoding="utf-8")
+        self.assertIn('id="conflictOfInterest"', html)
+        self.assertIn("conflict_of_interest:d.conflictOfInterest", html)
+        self.assertIn("validUtcIso(review.review_date_utc)", html)
+        self.assertIn("packetRevisionSignature", html)
+        self.assertIn("samePacketRevision(saved.packet,basePacket)", html)
+        self.assertIn("samePacketRevision(incoming,basePacket)", html)
+        self.assertIn("stashStaleDraft(saved)", html)
+        self.assertIn('id="staleDraftPanel"', html)
+        self.assertIn("Older packet drafts were kept separate", html)
 
 
 if __name__ == "__main__":
