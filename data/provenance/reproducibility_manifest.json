@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-08T17:24:31+00:00",
-  "repository_commit_before_manifest_commit": "9250b483f83e13c954a2fa9068a29ca8673c8616",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-08T17:44:51+00:00",
+  "repository_commit_before_manifest_commit": "38a5d6a25ba7f58b569364eeddeea224d7fd19c4",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1949,7 +1949,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "544d8bfaf71195752600ab46759fe4a861a3957e5470b180829da504fe019329",
+      "sha256": "ed68fb9ae8693c11caa5635da44cf231b09fd5b123dac5c0b1f531c9134647fa",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2476,8 +2476,8 @@
     },
     {
       "path": "scripts/import_independent_review_responses.py",
-      "size_bytes": 15917,
-      "sha256": "725c3afcf321b739b6e29429bb745a4d270fcd115b69011204358edb17c21782",
+      "size_bytes": 16207,
+      "sha256": "45f53eaa50df32d8fbaee0798c3c0002ffc31b4aa6ad82f5e6529093c8033477",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2794,8 +2794,8 @@
     },
     {
       "path": "docs/INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md",
-      "size_bytes": 7720,
-      "sha256": "1ed3131b9f627acdfa61a9c101c02884a71a67b1f6e7bd7322525595a7fa8df5",
+      "size_bytes": 8326,
+      "sha256": "b522309fd2f5fb5ebbc4127101878933f0d4710a310aad60f2669175417b3d1c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2920,8 +2920,8 @@
     },
     {
       "path": "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md",
-      "size_bytes": 4554,
-      "sha256": "40e6888324a3d42ebfaaa0ee5e6cac128384cabf5280fa7f8400d3bfef1773b9",
+      "size_bytes": 4600,
+      "sha256": "a5922d4f1f2ee07d67df07a9ff41e24d2d4596c253aafb7ee2233b69fafa11db",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3340,8 +3340,8 @@
     },
     {
       "path": "tests/test_independent_review_multirater.py",
-      "size_bytes": 20449,
-      "sha256": "6f2d3e7a9e14a7e26bd7aae8ceb5438596b738a8abeab3446fb79f2aa43666c8",
+      "size_bytes": 21107,
+      "sha256": "3d3a2d1318845876e21bbee5e4e700ee735cd0abee5fac321597a25ba927b3d8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
