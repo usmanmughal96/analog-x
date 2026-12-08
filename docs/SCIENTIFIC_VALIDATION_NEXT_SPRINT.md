@@ -72,6 +72,8 @@ A second, all-days analysis now complements the existing first-to-last paired en
 
 ### Mars / Nili Patera
 
+The latest processed quality report has ten controlled CTX catalogue footprints intersecting the original MOLA window and two selected remote COGs processed. The second COG has 431 paired observed MOLA cells, +126.2574 m descriptive DTM–MOLA mean bias and 3×3 block biases of +108.6409 to +148.9612 m; one sample-wide mean-offset decomposition leaves 16.3157 m RMSE only as a diagnostic. These CTX DTMs are MOLA-controlled, so the residuals are not independent validation and the offset subtraction is not a correction or datum transformation.
+
 - Resolve the CTX–MOLA vertical offsets before treating CTX as an absolute elevation reference.
 - Demonstrate horizontal and vertical reference-frame equivalence, temporal support and gridding semantics.
 - Seek co-located HiRISE/CTX/HRSC evidence for the declared comparison footprint or formally preregister a new AOI.
