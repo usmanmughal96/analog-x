@@ -151,6 +151,8 @@ Only the cardinality and budget penalty coefficients change; the site set, objec
 
 This is a small-instance encoding diagnostic. It can reveal a trade-off between constraint penalty strength and the probability of sampling feasible bitstrings; it cannot establish universal parameter settings or quantum advantage. The initial four-site input remains illustrative, not a validated or authorized field campaign.
 
+The 9 December CI rerun of this experiment used one fixed seed, 1,200 shots per setting and a 45-evaluation COBYLA cap. Penalties 25, 100 and 1,000 produced feasible-shot rates of **6.58%**, **6.25%** and **5.50%**; all three returned the same exact finite-input portfolio with zero best-feasible gap. The lowest penalty had the highest feasible-shot rate only in this one setting. The accompanying four-seed random-angle diagnostic recovered the exact finite-input portfolio in 4/4 runs, with a mean feasible-shot rate of **5.04%** (range 1.00%–11.08%). See the [9 December local sensitivity summary](../data/quantum/local_qaoa_sensitivity_2026-12-09.json) and its [30-day CI artifacts](https://github.com/usmanmughal96/analog-x/actions/runs/48248516411). The [7 December robustness snapshot](../data/quantum/qaoa_robustness_sweep_2026-12-07.json) predates the canonical sorted-tag/math.fsum QUBO objective assembly now shared with the MILP baseline; its outputs are retained as a separate historical implementation snapshot, not pooled with this rerun.
+
 ## Optional IBM Quantum hardware execution
 
 Local Qiskit development and statevector experiments do not require an IBM account, API key or cloud service. Install the optional dependencies in an isolated environment:
@@ -192,7 +194,7 @@ The optional Qiskit CI workflow completed a local ideal-statevector run on the i
 | Penalty 100 feasible-shot fraction | 3.58% |
 | Penalty 1,000 feasible-shot fraction | 5.50% |
 
-The best feasible sample matched the exact finite-input baseline: Hamun-i-Mashkel plus Koh-i-Sultan, with two selected sites and seven abstract cost units. This pair is a consequence of the current analyst-set tags, weights and abstract cost units; it is **not** an analog suitability ranking, field expedition recommendation or access approval. The sampled feasible fraction also matters: 94.5% of the primary run's shots were infeasible and must be rejected by the explicit constraint checks.
+The best feasible sample matched the exact finite-input baseline: Hamun-i-Mashkel plus Koh-i-Sultan, with two selected sites and seven abstract cost units. This pair is a consequence of the current analyst-set tags, weights and abstract cost units; it is **not** an analog suitability ranking, field expedition recommendation or access approval. The sampled feasible fraction also matters: 94.5% of the primary run's shots were infeasible and must be rejected by the explicit constraint checks. The current 9 December run is preserved separately from the 7 December snapshot because the QUBO objective builder was subsequently changed to canonical sorted-tag/math.fsum assembly.
 
 The penalty sweep changed only the cardinality and budget penalty coefficients. In this single seed and small ideal-statevector experiment, 1,000 yielded the highest feasible-shot fraction among the three tested values. It does not establish a universal optimum penalty or algorithmic advantage. Qiskit ran locally; no IBM QPU was used, no device noise was modelled, and no quantum speedup is claimed.
 
