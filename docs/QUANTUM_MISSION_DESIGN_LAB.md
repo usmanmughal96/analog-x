@@ -82,6 +82,26 @@ The local QAOA run used two seeded starts (7 and 42), one repetition, 64 shots p
 
 The two process runs under `PYTHONHASHSEED=17` and `991` produced byte-identical JSON. No IBM QPU was used, no device noise was modelled, and no quantum advantage or speedup is claimed. All candidate records and coefficients are synthetic algorithm-test inputs, not real sites, costs, field observations or analog evidence.
 
+### First convergence result — 9 December 2026
+
+The same eight-qubit synthetic QUBO was run with seeds 7 and 42, 512 shots per run and COBYLA evaluation caps of 4, 20 and 60. Exact enumeration and the MILP again agreed on the finite-input optimum: synthetic_site_001 plus synthetic_site_004, cost 9, energy **−11.316**.
+
+| COBYLA max evaluations | Optimizer success | Mean feasible shots | Best feasible gap from exact | Exact optimum recovered |
+|---:|---:|---:|---:|---:|
+| 4 | 0/2 | 2.73% | 0.2455 | 0/2 |
+| 20 | 2/2 | 3.81% | 0.0000 | 1/2 |
+| 60 | 2/2 | 3.81% | 0.0000 | 1/2 |
+
+Seed 7 improved from a feasible but suboptimal sample (gap 0.2455) at four evaluations to the exact optimum at 20 evaluations. Seed 42 remained at the same feasible but suboptimal sample (gap 0.2455) at all three budgets. Its feasible-shot rate stayed at 4.10%; seed 7's rate increased from 1.37% to 3.52%. Overall mean feasibility improved by **1.074 percentage points**, from 2.734% to 3.809%.
+
+The 60-evaluation cap produced no change relative to 20 because COBYLA stopped successfully after 18 or 19 objective evaluations when its trust-region radius reached its lower bound. At the four-evaluation cap both seeds stopped because the maximum function-evaluation count had been reached. The optimizer-success flag is a local optimizer stopping condition, not proof of global QAOA convergence.
+
+Expected-QUBO-energy reduction also increased between budgets, but that expectation includes the QUBO penalty contribution from infeasible states. It is not interchangeable with feasible-portfolio quality; seed 42's expected energy slightly worsened at budget 4 even though it produced some feasible samples. Read the expected-energy trace and feasible-shot results separately.
+
+The full summary is committed in [qaoa_convergence_study_2026-12-09.json](../data/quantum/qaoa_convergence_study_2026-12-09.json); the complete per-evaluation objective traces are retained in the [30-day CI artifact](https://github.com/usmanmughal96/analog-x/actions/runs/48239215241). Two hash-seed runs (17 and 991) produced byte-identical JSON.
+
+This is still one four-candidate synthetic input and only two seeds. It is a useful controlled pilot, not general QAOA performance evidence, field optimisation or a hardware result. No IBM QPU, device noise model, speedup or quantum advantage is involved.
+
 Run its tests:
 
     python -m unittest tests.test_matched_qaoa_milp_benchmark -v
