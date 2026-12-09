@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "report_type": "matched_exact_milp_local_qaoa_synthetic_portfolio",
+  "status": "exploratory_matched_comparison_completed_with_low_qaoa_feasible_sampling",
+  "experiment_date": "2026-12-09",
+  "source": {
+    "workflow_name": "Optional Qiskit and IBM Runtime API smoke test",
+    "workflow_run_id": 48236381369,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/48236381369",
+    "artifact_id": 16252520527,
+    "artifact_name": "analogx-matched-qaoa-milp-48236381369",
+    "tested_commit": "efc290d9b532b83ffe4807ed011f4abb08ffc411"
+  },
+  "problem": {
+    "input_status": "synthetic_algorithm_benchmark_only",
+    "generation_seed": 20261210,
+    "candidate_count": 4,
+    "selected_site_count": 2,
+    "budget_units": 15,
+    "qubo_binary_variable_count": 8,
+    "candidate_ids": [
+      "synthetic_site_001",
+      "synthetic_site_002",
+      "synthetic_site_003",
+      "synthetic_site_004"
+    ],
+    "constraints": "Select exactly two candidate records and keep total abstract cost at or below 15 units."
+  },
+  "exact_classical": {
+    "solver": "exhaustive feasible-subset enumeration",
+    "status": "optimal_for_this_finite_input",
+    "combinations_checked": 6,
+    "feasible_combinations": 6,
+    "selected_sites": [
+      "synthetic_site_001",
+      "synthetic_site_004"
+    ],
+    "selected_site_count": 2,
+    "selected_cost_units": 9,
+    "budget_units": 15,
+    "qubo_energy": -11.315999999991618
+  },
+  "milp": {
+    "solver": "SciPy scipy.optimize.milp / HiGHS",
+    "solver_status": "optimal",
+    "success": true,
+    "has_feasible_solution": true,
+    "selected_sites": [
+      "synthetic_site_001",
+      "synthetic_site_004"
+    ],
+    "selected_site_count": 2,
+    "selected_cost_units": 9,
+    "budget_units": 15,
+    "objective_value_minimized": -11.316,
+    "feasible_qubo_energy_cross_check": -11.315999999991618,
+    "mip_relative_gap": 0,
+    "mip_node_count": 1,
+    "binary_variables": 10,
+    "site_variables": 4,
+    "pair_product_auxiliary_variables": 6,
+    "constraint_rows": 20,
+    "scipy_version": "1.18.1"
+  },
+  "milp_vs_exact": {
+    "feasible_solution_available": true,
+    "milp_proved_optimal": true,
+    "matches_exact_within_tolerance": true,
+    "qubo_energy_gap_from_exact": 0
+  },
+  "local_qaoa": {
+    "primitive": "Qiskit StatevectorEstimator + StatevectorSampler",
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false,
+    "device_noise_modelled": false,
+    "quantum_advantage_claimed": false,
+    "reps": 1,
+    "maxiter": 4,
+    "shots_per_seed": 64,
+    "seeds": [
+      7,
+      42
+    ],
+    "seed_results": [
+      {
+        "seed": 7,
+        "initialization": "seeded_random",
+        "optimizer_success": false,
+        "objective_evaluations": 4,
+        "qubit_count": 8,
+        "shots": 64,
+        "feasible_shots": 1,
+        "feasible_shot_fraction": 0.015625,
+        "best_feasible_sample": {
+          "selected_sites": [
+            "synthetic_site_001",
+            "synthetic_site_002"
+          ],
+          "selected_count": 2,
+          "selected_cost_units": 14,
+          "budget_slack_residual": 0,
+          "qubo_energy": -11.07050000000163,
+          "sample_count": 1,
+          "sample_probability": 0.015625
+        },
+        "energy_gap_from_exact": 0.24549999998998828,
+        "hardware_job_submitted": false,
+        "qiskit_hardware_used": false
+      },
+      {
+        "seed": 42,
+        "initialization": "seeded_random",
+        "optimizer_success": false,
+        "objective_evaluations": 4,
+        "qubit_count": 8,
+        "shots": 64,
+        "feasible_shots": 2,
+        "feasible_shot_fraction": 0.03125,
+        "best_feasible_sample": {
+          "selected_sites": [
+            "synthetic_site_001",
+            "synthetic_site_003"
+          ],
+          "selected_count": 2,
+          "selected_cost_units": 14,
+          "budget_slack_residual": 0,
+          "qubo_energy": -9.63200000001234,
+          "sample_count": 1,
+          "sample_probability": 0.015625
+        },
+        "energy_gap_from_exact": 1.683999999979278,
+        "hardware_job_submitted": false,
+        "qiskit_hardware_used": false
+      }
+    ],
+    "summary": {
+      "seed_count": 2,
+      "runs_with_any_feasible_sample": 2,
+      "runs_with_best_feasible_sample": 2,
+      "exact_energy_recovered_runs": 0,
+      "feasible_shot_fraction": {
+        "mean": 0.0234375,
+        "minimum": 0.015625,
+        "maximum": 0.03125
+      },
+      "best_feasible_energy_gap_from_exact": 0.24549999998998828
+    }
+  },
+  "reproducibility": {
+    "python_hash_seeds": [
+      17,
+      991
+    ],
+    "byte_identical_json": true,
+    "qiskit_hardware_used": false
+  },
+  "interpretation_limits": [
+    "Exact enumeration and MILP agree on the optimal solution for this one finite synthetic objective and constraint set.",
+    "Both local QAOA seeds produced at least one feasible sample, but only 1/64 and 2/64 shots were feasible (2.34% mean).",
+    "Neither short QAOA run recovered the exact optimal energy; best feasible gaps were 0.2455 and 1.6840.",
+    "Both QAOA optimizers stopped at the deliberately short four-evaluation iteration cap and reported optimizer_success=false. This is a bounded pilot, not a tuned QAOA performance result.",
+    "The experiment uses ideal local statevector simulation only. No IBM QPU was accessed, no hardware job was submitted and no device noise was modelled.",
+    "Candidate IDs, priority values, objective tags, families and abstract costs are generated synthetic inputs, not physical locations, measured logistics, field observations or planetary analog evidence.",
+    "This result does not establish quantum speedup, quantum advantage, field access, mission suitability or operational value."
+  ]
+}
