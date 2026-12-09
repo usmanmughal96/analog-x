@@ -124,6 +124,8 @@ Next computational experiment:
 4. Repeat enough seeds to show variability. Preserve an MILP time-limit incumbent and gap explicitly; never describe it as optimal when the solver did not prove optimality.
 5. Keep all larger benchmark candidates synthetic and labelled as algorithm tests, not real sites or field logistics.
 
+The first matched exact/MILP/QAOA pilot is now implemented and reproduced; the result and its low feasible-shot rate are preserved in [the matched report](../data/quantum/matched_qaoa_milp_2026-12-09.json). The next controlled step is a COBYLA budget-convergence study on the same four-candidate synthetic input (budgets 4, 20, 60; seeds 7 and 42; 512 shots per run), with full objective traces, per-seed feasibility and exact-optimum gaps. It must distinguish expected-QUBO-energy reduction from best-feasible-sample quality and must not call a max-evaluation stop "convergence."
+
 Exit condition: the same-input exact/MILP/local-QAOA report is reproducible, all feasible samples pass the original hard constraints, solver optimality or gap is stated correctly, and no speedup or quantum-advantage claim is made. Hardware should remain a later, separately approved experiment.
 
 ## Stop conditions
