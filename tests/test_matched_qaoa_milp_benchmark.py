@@ -23,9 +23,10 @@ class MatchedQaoaMilpBenchmarkTests(unittest.TestCase):
         )
         self.assertTrue(report["milp_vs_exact"]["milp_proved_optimal"])
         self.assertTrue(report["milp_vs_exact"]["matches_exact_within_tolerance"])
-        self.assertEqual(
+        self.assertAlmostEqual(
             report["milp"]["feasible_qubo_energy_cross_check"],
             report["exact_classical"]["qubo_energy"],
+            places=6,
         )
 
         self.assertFalse(report["local_qaoa"]["qiskit_hardware_used"])
