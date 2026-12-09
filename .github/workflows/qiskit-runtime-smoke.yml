@@ -5,6 +5,7 @@ on:
     paths:
       - "quantum/**"
       - "tests/test_field_campaign_qubo.py"
+      - "tests/test_quantum_milp_baseline.py"
       - "tests/test_scientific_validation_gate_snapshot.py"
       - ".github/workflows/qiskit-runtime-smoke.yml"
   push:
@@ -30,7 +31,50 @@ jobs:
       - name: Run QUBO feasibility and scientific-status regression tests
         run: |
           python -m unittest tests.test_field_campaign_qubo -v
+          python -m unittest tests.test_quantum_milp_baseline -v
           python -m unittest tests.test_scientific_validation_gate_snapshot -v
+      - name: Benchmark hard-constrained classical MILP baselines
+        run: |
+          python quantum/classical_milp_baseline.py --sizes 4 12 24 40 --seed 20261209 --time-limit-seconds 10 --exact-max-sites 24 --output /tmp/analogx_classical_milp_benchmark.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_classical_milp_benchmark.json").read_text(encoding="utf-8"))
+          assert report["checks"]["all_small_instance_milp_objectives_match_exact_enumeration"] is True
+          assert report["checks"]["small_instance_exact_check_count"] == 3
+          assert report["quantum_comparison"]["qaoa_run_performed"] is False
+          assert report["quantum_comparison"]["ibm_qpu_used"] is False
+          assert report["quantum_comparison"]["quantum_advantage_claimed"] is False
+          assert [case["candidate_count"] for case in report["cases"]] == [4, 12, 24, 40]
+          for case in report["cases"][:3]:
+              assert case["milp"]["solver_status"] == "optimal"
+              assert case["exact_enumeration"]["milp_energy_match"] is True
+          print(json.dumps({
+              "status": report["status"],
+              "checks": report["checks"],
+              "cases": [
+                  {
+                      "candidate_count": case["candidate_count"],
+                      "solver_status": case["milp"]["solver_status"],
+                      "has_feasible_solution": case["milp"]["has_feasible_solution"],
+                      "mip_relative_gap": case["milp"]["mip_relative_gap"],
+                      "solve_time_seconds": case["milp"]["solve_time_seconds"],
+                      "exact_match": case["exact_enumeration"].get("milp_energy_match"),
+                  }
+                  for case in report["cases"]
+              ],
+              "quantum_advantage_claimed": False,
+          }, indent=2))
+          PY
+      - name: Preserve classical MILP scaling benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-classical-milp-benchmark-${{ github.run_id }}
+          path: /tmp/analogx_classical_milp_benchmark.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Import current IBM client-side primitives and build the pilot QAOA circuit
         run: |
           python - <<'PY'
