@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "report_type": "classical_milp_scaling_and_exact_cross_check",
+  "status": "completed_with_nonoptimal_or_time_limited_cases",
+  "generated_at_utc": "2026-12-09T05:03:04Z",
+  "source": {
+    "workflow_name": "Optional Qiskit and IBM Runtime API smoke test",
+    "workflow_run_id": 48232963980,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/48232963980",
+    "source_commit": "afe322937942c82edb77de35afde33541d391ff5",
+    "solver": "SciPy scipy.optimize.milp backed by HiGHS",
+    "scipy_version": "1.18.1"
+  },
+  "method": {
+    "formulation": "Binary site variables plus binary pair-product variables. Each nonzero pairwise term is linearized with three inequalities; site count and abstract cost budget are hard constraints.",
+    "objective_source": "Shared unpenalized portfolio objective also used by the QUBO builder.",
+    "requested_relative_mip_gap": 0,
+    "time_limit_seconds_per_case": 10,
+    "synthetic_seed": 20261209,
+    "exact_enumeration_max_candidate_count": 24
+  },
+  "cases": [
+    {
+      "candidate_count": 4,
+      "input_kind": "existing_four_candidate_illustrative_ANALOG-X_problem",
+      "selected_site_count": 2,
+      "budget_units": 7,
+      "milp": {
+        "solver_status": "optimal",
+        "success": true,
+        "has_feasible_solution": true,
+        "selected_cost_units": 7,
+        "selected_site_ids": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "objective_value_minimized": -14.05,
+        "feasible_qubo_energy_cross_check": -14.05000000000291,
+        "mip_relative_gap": 0,
+        "mip_node_count": 0,
+        "solve_time_seconds": 0.006955503,
+        "binary_variables": 10,
+        "site_variables": 4,
+        "pair_product_auxiliary_variables": 6,
+        "constraint_rows": 20
+      },
+      "exact_enumeration": {
+        "performed": true,
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 6,
+        "feasible_combinations": 5,
+        "optimal_qubo_energy": -14.05000000000291,
+        "milp_energy_match": true
+      }
+    },
+    {
+      "candidate_count": 12,
+      "input_kind": "deterministic_synthetic_stress_case",
+      "synthetic_seed": 20261209,
+      "selected_site_count": 3,
+      "budget_units": 15,
+      "milp": {
+        "solver_status": "optimal",
+        "success": true,
+        "has_feasible_solution": true,
+        "selected_cost_units": 12,
+        "selected_site_ids": [
+          "synthetic_site_008",
+          "synthetic_site_009",
+          "synthetic_site_010"
+        ],
+        "objective_value_minimized": -19.4545,
+        "feasible_qubo_energy_cross_check": -19.45449999999255,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "solve_time_seconds": 0.591249127,
+        "binary_variables": 78,
+        "site_variables": 12,
+        "pair_product_auxiliary_variables": 66,
+        "constraint_rows": 200
+      },
+      "exact_enumeration": {
+        "performed": true,
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 220,
+        "feasible_combinations": 154,
+        "optimal_qubo_energy": -19.45449999999255,
+        "milp_energy_match": true
+      }
+    },
+    {
+      "candidate_count": 24,
+      "input_kind": "deterministic_synthetic_stress_case",
+      "synthetic_seed": 20261209,
+      "selected_site_count": 3,
+      "budget_units": 16,
+      "milp": {
+        "solver_status": "optimal",
+        "success": true,
+        "has_feasible_solution": true,
+        "selected_cost_units": 16,
+        "selected_site_ids": [
+          "synthetic_site_005",
+          "synthetic_site_013",
+          "synthetic_site_016"
+        ],
+        "objective_value_minimized": -24.1555,
+        "feasible_qubo_energy_cross_check": -24.155499999964377,
+        "mip_relative_gap": 0,
+        "mip_node_count": 13,
+        "solve_time_seconds": 4.402828997,
+        "binary_variables": 300,
+        "site_variables": 24,
+        "pair_product_auxiliary_variables": 276,
+        "constraint_rows": 830
+      },
+      "exact_enumeration": {
+        "performed": true,
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 2024,
+        "feasible_combinations": 1630,
+        "optimal_qubo_energy": -24.155499999964377,
+        "milp_energy_match": true
+      }
+    },
+    {
+      "candidate_count": 40,
+      "input_kind": "deterministic_synthetic_stress_case",
+      "synthetic_seed": 20261209,
+      "selected_site_count": 3,
+      "budget_units": 15,
+      "milp": {
+        "solver_status": "limit_reached",
+        "success": false,
+        "has_feasible_solution": true,
+        "selected_cost_units": 9,
+        "selected_site_ids": [
+          "synthetic_site_003",
+          "synthetic_site_012",
+          "synthetic_site_023"
+        ],
+        "objective_value_minimized": -20.8155,
+        "feasible_qubo_energy_cross_check": -20.815500000026077,
+        "mip_relative_gap": 1.0706358654884471,
+        "mip_node_count": 2,
+        "solve_time_seconds": 10.007473433,
+        "solver_objective_bound": -43.10132085807478,
+        "binary_variables": 820,
+        "site_variables": 40,
+        "pair_product_auxiliary_variables": 780,
+        "constraint_rows": 2342
+      },
+      "exact_enumeration": {
+        "performed": false,
+        "reason": "above exact_max_sites"
+      }
+    }
+  ],
+  "checks": {
+    "all_small_instance_milp_objectives_match_exact_enumeration": true,
+    "small_instance_exact_check_count": 3,
+    "all_milp_cases_proved_optimal": false
+  },
+  "quantum_comparison": {
+    "qaoa_run_performed": false,
+    "ibm_qpu_used": false,
+    "hardware_job_submitted": false,
+    "quantum_advantage_claimed": false,
+    "note": "The larger synthetic cases establish a conventional classical baseline only. No QAOA comparison was run at these sizes."
+  },
+  "limitations": [
+    "The four Pakistan research areas use analyst-set priorities and abstract costs, not measured field logistics or approved access.",
+    "The 12-, 24- and 40-candidate inputs are synthetic algorithm stress cases, not real places, field observations, or scientific analog evidence.",
+    "Optimality applies only to each finite input and its analyst-supplied objective coefficients.",
+    "The 40-candidate incumbent is feasible but not proven optimal; its 1.071 relative MIP gap after the 10-second limit must be retained.",
+    "This is an optimisation-method benchmark, not analog validation, field-campaign authorisation, or mission-suitability evidence."
+  ]
+}
