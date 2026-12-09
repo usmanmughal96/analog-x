@@ -60,6 +60,26 @@ These are not QAOA comparisons. The existing QAOA experiment is still only the f
 
 This is a stronger conventional baseline for future matched optimisation experiments, not a QAOA-versus-MILP result: the current QAOA statevector experiments still use only the original four-site input. No QAOA run is performed by the MILP benchmark, no IBM hardware is accessed, and no quantum advantage is claimed.
 
+## Matched exact / MILP / local-QAOA experiment
+
+`quantum/matched_qaoa_milp_benchmark.py` runs one frozen deterministic synthetic 8-candidate portfolio through three methods using the same site records, unpenalized objective, selected-site count and abstract budget:
+
+1. Exact feasible-subset enumeration, as the finite-input reference.
+2. SciPy/HiGHS MILP, with hard cardinality and budget constraints.
+3. Local Qiskit statevector QAOA, using a QUBO encoding of that same objective and strict post-sampling checks against the original site-count and budget constraints.
+
+The two seeded QAOA starts are 7 and 42. The QAOA report retains qubit count, shots, feasible-shot fraction, optimizer evaluations, best feasible portfolio and energy gap from exact. The MILP report retains status, MIP gap, node count and the feasible-QUBO-energy cross-check. Wall-clock times are intentionally omitted from the byte-reproducible JSON because they depend on the CI runner and shared environment.
+
+Run the pilot from the repository root:
+
+    python quantum/matched_qaoa_milp_benchmark.py --candidate-count 8 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 256 --maxiter 12 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp.json
+
+Run its tests:
+
+    python -m unittest tests.test_matched_qaoa_milp_benchmark -v
+
+The workflow runs the same experiment twice under different Python hash seeds and byte-compares the output before preserving a 30-day artifact. Any QAOA bitstring is independently checked for exact cardinality and budget-slack equality; infeasible samples are excluded. This is a small synthetic optimisation-method comparison, not a physical site-ranking or field-planning result. It does not use IBM hardware, model device noise, measure quantum speedup or establish quantum advantage. The result should be read as an initial controlled comparison only; one synthetic candidate set and two QAOA starts are not broad algorithm benchmarking.
+
 ## Benchmark protocol before any quantum claim
 
 For every instance, record:
