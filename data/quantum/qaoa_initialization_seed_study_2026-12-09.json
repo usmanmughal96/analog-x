@@ -138,9 +138,24 @@
       101,
       107
     ],
-    "status": "configured_in_qiskit_ci_not_yet_completed",
+    "status": "completed",
+    "completed_experiment_date": "2026-12-09",
+    "workflow_run_id": 48248516411,
+    "workflow_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/48248516411",
+    "committed_result": "data/quantum/qaoa_initialization_seed_study_12seed_2026-12-09.json",
     "frozen_problem_seed": 20261210,
     "frozen_shots_per_run": 512,
-    "frozen_cobyla_maxiter": 20
+    "frozen_cobyla_maxiter": 20,
+    "outcome": {
+      "fixed_exact_energy_recovered_runs": "12/12",
+      "seeded_random_exact_energy_recovered_runs": "9/12",
+      "fixed_mean_feasible_shot_percent": 2.229817708333333,
+      "seeded_random_mean_feasible_shot_percent": 2.669270833333333,
+      "all_24_runs_had_at_least_one_feasible_sample": true,
+      "reports_byte_identical_under_python_hash_seeds": [
+        17,
+        991
+      ]
+    }
   }
 }
