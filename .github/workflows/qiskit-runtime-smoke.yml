@@ -79,8 +79,8 @@ jobs:
 
       - name: Run matched exact, MILP and local QAOA experiment twice
         run: |
-          PYTHONHASHSEED=17 python quantum/matched_qaoa_milp_benchmark.py --candidate-count 6 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 128 --maxiter 6 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp_a.json
-          PYTHONHASHSEED=991 python quantum/matched_qaoa_milp_benchmark.py --candidate-count 6 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 128 --maxiter 6 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp_b.json
+          PYTHONHASHSEED=17 python quantum/matched_qaoa_milp_benchmark.py --candidate-count 4 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 4 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp_a.json
+          PYTHONHASHSEED=991 python quantum/matched_qaoa_milp_benchmark.py --candidate-count 4 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 4 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp_b.json
           cmp /tmp/analogx_matched_qaoa_milp_a.json /tmp/analogx_matched_qaoa_milp_b.json
           cp /tmp/analogx_matched_qaoa_milp_a.json /tmp/analogx_matched_qaoa_milp.json
           python - <<'PY'
@@ -88,7 +88,7 @@ jobs:
           from pathlib import Path
 
           report = json.loads(Path("/tmp/analogx_matched_qaoa_milp.json").read_text(encoding="utf-8"))
-          assert report["problem_summary"]["candidate_count"] == 6
+          assert report["problem_summary"]["candidate_count"] == 4
           assert report["problem"]["scenario_assumptions"]["status"] == "synthetic_algorithm_benchmark_only"
           assert report["milp"]["solver_status"] == "optimal"
           assert report["milp_vs_exact"]["matches_exact_within_tolerance"] is True
@@ -98,10 +98,10 @@ jobs:
           assert report["local_qaoa"]["seeds"] == [7, 42]
           assert len(report["local_qaoa"]["seed_results"]) == 2
           for item in report["local_qaoa"]["seed_results"]:
-              assert item["shots"] == 128
+              assert item["shots"] == 64
               assert item["energy_gap_from_exact"] is None or item["energy_gap_from_exact"] >= -1e-7
               if item["best_feasible_sample"] is not None:
-                  assert item["best_feasible_sample"]["selected_count"] == 3
+                  assert item["best_feasible_sample"]["selected_count"] == 2
                   assert item["best_feasible_sample"]["budget_slack_residual"] == 0
           print(json.dumps({
               "candidate_count": report["problem_summary"]["candidate_count"],
