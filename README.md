@@ -233,11 +233,11 @@ The [Independent Reviewer Desk](https://usmanmughal96.github.io/analog-x/indepen
 
 See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md), [Operational Readiness & Validation Gates](docs/OPERATIONAL_READINESS_AND_VALIDATION.md) and [Independent Reviewer Guide](docs/INDEPENDENT_REVIEWER_GUIDE.md) for protocols, evidence requirements and next actions. The [feature-weight robustness and analog benchmark note](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) explains the new shortlist-level perturbation audit and the external reference registry; its literature cases are not independent model labels.
 
-## Evidence snapshot — 8 December 2026
+## Evidence snapshot — 9 December 2026
 
 <sub>Counts describe the committed research release. They are processing and evidence counts—not competition placements or independent scientific accuracy.</sub>
 
-The quantitative-validation report was regenerated on **8 December 2026** and remains `diagnostic_only`. The committed environmental-screen file is still dated **2 December 2026**; its 2,391 / 2,400 coverage and 62 surface-screen leads below are the latest published screen, not a newly completed 8 December rescreen.
+The quantitative-validation report was regenerated on **9 December 2026** and remains `diagnostic_only`. The committed environmental-screen file is still dated **2 December 2026**; its 2,391 / 2,400 coverage and 62 surface-screen leads below are the latest published screen, not a newly completed 9 December rescreen.
 
 | Evidence layer | Current release | Interpretation |
 |---|---:|---|
