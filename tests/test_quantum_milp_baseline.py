@@ -99,6 +99,26 @@ class ClassicalMilpBaselineTests(unittest.TestCase):
         self.assertFalse(report["quantum_comparison"]["ibm_qpu_used"])
         self.assertFalse(report["quantum_comparison"]["quantum_advantage_claimed"])
 
+    def test_committed_benchmark_snapshot_preserves_time_limit_boundary(self):
+        report = json.loads(
+            (ROOT / "data/quantum/classical_milp_benchmark_2026-12-09.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertTrue(
+            report["checks"]["all_small_instance_milp_objectives_match_exact_enumeration"]
+        )
+        self.assertEqual(report["checks"]["small_instance_exact_check_count"], 3)
+        cases = {item["candidate_count"]: item for item in report["cases"]}
+        for size in (4, 12, 24):
+            self.assertEqual(cases[size]["milp"]["solver_status"], "optimal")
+            self.assertTrue(cases[size]["exact_enumeration"]["milp_energy_match"])
+        self.assertEqual(cases[40]["milp"]["solver_status"], "limit_reached")
+        self.assertTrue(cases[40]["milp"]["has_feasible_solution"])
+        self.assertGreater(cases[40]["milp"]["mip_relative_gap"], 0.0)
+        self.assertFalse(report["quantum_comparison"]["quantum_advantage_claimed"])
+        self.assertFalse(report["quantum_comparison"]["ibm_qpu_used"])
+
     def test_time_limit_is_validated(self):
         with self.assertRaisesRegex(ValueError, "time_limit_seconds"):
             solve_milp(self.problem, time_limit_seconds=0.0)
