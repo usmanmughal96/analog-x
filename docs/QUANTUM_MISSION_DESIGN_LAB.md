@@ -251,11 +251,20 @@ GitHub Actions runs this study twice under different Python hash seeds, requires
 
 ## Paired fixed-versus-random initialisation study
 
-The next controlled comparison uses the same synthetic four-candidate QUBO, exact/MILP reference, QAOA depth, COBYLA budget and shot count while changing only the initial parameter strategy. Four seeds (7, 19, 42 and 101) are paired across fixed initial angles and seeded-random initial angles; all other inputs are held constant. The current pilot uses one repetition, 512 shots per run and a 20-evaluation COBYLA cap, selected because the prior 60-evaluation cap did not improve on 20.
+The first paired comparison has completed on one frozen four-candidate synthetic QUBO. Four seeds (7, 19, 42 and 101) were each run under fixed and seeded-random initial angles, holding QAOA depth, COBYLA budget (20 evaluations), 512 shots, objective, site count and abstract budget constant. Exact enumeration checked all six feasible two-site subsets; the hard-constrained MILP proved optimal and matched the exact energy before QAOA ran.
 
-The report records each initial parameter vector, objective trace, optimizer status, feasible-shot fraction, best feasible sample and exact-optimum gap, plus paired per-seed deltas between modes. Fixed mode must use the same initial vector across seeds; seeded-random mode must produce distinct vectors. This is a four-seed exploratory comparison, not a high-powered statistical result; broader 8–16 seed validation may follow if its runtime and variability justify it.
+| Measure | Fixed initial angles | Seeded-random initial angles |
+|---|---:|---:|
+| Runs with at least one feasible sample | 4 / 4 | 4 / 4 |
+| Mean feasible-shot fraction | 2.34% | 3.08% |
+| Runs recovering exact finite-input optimum | **4 / 4** | **1 / 4** |
+| Mean best-feasible gap from exact | 0.0000 | 0.54375 |
 
-Run from the repository root:
+The random mode sampled feasible outputs more often on average, but its best feasible result was exact in only one of four seeds; the fixed mode reached the exact finite-input solution in every seed. This is a mixed, low-power result from one synthetic instance, not evidence of general optimizer superiority. Expected objective-energy changes remain distinct from sampled feasible portfolio quality. The [machine-readable summary](../data/quantum/qaoa_initialization_seed_study_2026-12-09.json) and [original CI run/artifact](https://github.com/usmanmughal96/analog-x/actions/runs/48241178873) preserve the result.
+
+A follow-up expands the comparison to 12 paired seeds (5, 7, 13, 19, 23, 37, 42, 59, 73, 89, 101 and 107) while keeping the synthetic input and all other settings frozen. GitHub Actions runs the expanded study twice under different Python hash seeds, requires byte-identical JSON, checks all 12 paired rows and all feasibility constraints, and stores the result as a 30-day artifact.
+
+Run the four-seed reference pilot from the repository root:
 
     python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --output /tmp/analogx_qaoa_initialization.json
 
@@ -263,7 +272,7 @@ Run tests:
 
     python -m unittest tests.test_qaoa_initialization_seed_study -v
 
-GitHub Actions runs the paired study twice under different Python hash seeds and preserves the byte-reproducible JSON as a 30-day artifact. Ideal statevector simulation only; no IBM QPU, device noise, speedup or quantum-advantage claim.
+The 12-seed expansion remains a single synthetic input and ideal local-statevector exercise; no IBM QPU, device noise, physical field logistics, speedup or quantum-advantage claim is made.
 
 ## Limits and next work
 
