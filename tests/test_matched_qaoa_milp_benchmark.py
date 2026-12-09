@@ -43,9 +43,8 @@ class MatchedQaoaMilpBenchmarkTests(unittest.TestCase):
                 self.assertEqual(best["selected_count"], report["problem_summary"]["selected_site_count"])
                 self.assertLessEqual(best["selected_cost_units"], report["problem_summary"]["budget_units"])
                 self.assertEqual(best["budget_slack_residual"], 0)
-            self.assertIsNone(item["energy_gap_from_exact"]) or self.assertGreaterEqual(
-                item["energy_gap_from_exact"], -1e-7
-            )
+            if item["energy_gap_from_exact"] is not None:
+                self.assertGreaterEqual(item["energy_gap_from_exact"], -1e-7)
 
     def test_rejects_single_seed_sensitivity(self):
         with self.assertRaisesRegex(ValueError, "At least two distinct QAOA seeds"):
