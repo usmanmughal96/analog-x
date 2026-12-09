@@ -32,12 +32,34 @@ The model rewards objective coverage and complementary environments, penalises d
 - The runner compares QAOA samples against the exact classical baseline and verifies both selected-site cardinality and the exact encoded budget-slack equality before marking a sample feasible. The optional dependency floor is pinned to Qiskit 2.6.2+ and Runtime 0.52.0+, where the top-level `Estimator` and `Sampler` imports resolve to the current client-side implementations.
 - tests/test_field_campaign_qubo.py checks exact constraints and verifies that the QUBO energy equals its Pauli-Z computational-basis energy for every bitstring in the small test instance.
 
+## Hard-constrained classical MILP benchmark
+
+A separate conventional baseline now formulates the same unpenalized portfolio objective as a mixed-integer linear program (MILP):
+
+- Binary variables select sites.
+- One binary auxiliary variable represents each nonzero pairwise site interaction.
+- Three linear inequalities enforce each pair product exactly.
+- Selected-site count and abstract cost budget are hard constraints, not large QUBO penalty coefficients.
+- The objective coefficients are shared with the QUBO builder. For any feasible portfolio, the hard-constrained MILP objective must equal the QUBO energy after exact budget-slack decoding; the code checks this identity.
+
+Run the reproducible benchmark from the repository root:
+
+    python quantum/classical_milp_baseline.py --sizes 4 12 24 40 --seed 20261209 --time-limit-seconds 10 --exact-max-sites 24 --output /tmp/analogx_classical_milp_benchmark.json
+
+Run its regression tests:
+
+    python -m unittest tests.test_quantum_milp_baseline -v
+
+The four-candidate reference case is the existing Pakistan research-area example, but its priorities and costs remain illustrative. The 12-, 24- and 40-candidate cases are deterministic synthetic stress inputs; their IDs, priorities, environment families, objective tags and abstract costs are not real locations or field logistics. Exact enumeration cross-checks the MILP result through 24 candidates. The 40-candidate case is given a ten-second MILP time limit and reports its incumbent, optimality status and relative MIP gap; a feasible incumbent at the time limit is not a proven optimum. GitHub Actions preserves the JSON output as a 30-day artifact.
+
+This is a stronger conventional baseline for future matched optimisation experiments, not a QAOA-versus-MILP result: the current QAOA statevector experiments still use only the original four-site input. No QAOA run is performed by the MILP benchmark, no IBM hardware is accessed, and no quantum advantage is claimed.
+
 ## Benchmark protocol before any quantum claim
 
 For every instance, record:
 
 1. Candidate count and QUBO variable/qubit count.
-2. Classical exact optimum for small instances and a documented classical heuristic for larger instances.
+2. Classical exact enumeration for small instances; hard-constrained MILP (SciPy/HiGHS) for larger instances, recording incumbent, relative MIP gap, node count and time-limit status.
 3. Best feasible objective value and feasibility rate from QAOA samples.
 4. Runtime separated into compilation, queue, execution and classical optimisation time.
 5. Circuit depth, two-qubit gate count, shots, backend name and calibration date.
@@ -161,7 +183,7 @@ All runs use ideal local StatevectorEstimator/StatevectorSampler simulation. No 
 
 - Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.
 - Model travel routing, crew time, tool availability, sampling capacity and permitting as separately validated constraints.
-- Compare exact enumeration, mixed-integer programming or other strong classical baselines before considering hardware.
+- Compare QAOA with exact enumeration and hard-constrained MILP on the same finite objective and constraints before considering hardware; report any time-limited MILP incumbent with its relative gap rather than calling it optimal.
 - Test QAOA on deliberately small instances first; use hardware only when access, budget and an experiment plan are approved.
 - Do not feed the global candidate ranking into quantum optimisation as if it were validated ground truth.
 - A site portfolio recommendation does not authorise travel or establish field access, analog transferability, safety or mission suitability.
