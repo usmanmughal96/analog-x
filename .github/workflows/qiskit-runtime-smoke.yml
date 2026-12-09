@@ -7,6 +7,7 @@ on:
       - "tests/test_field_campaign_qubo.py"
       - "tests/test_quantum_milp_baseline.py"
       - "tests/test_matched_qaoa_milp_benchmark.py"
+      - "tests/test_qaoa_convergence_study.py"
       - "tests/test_scientific_validation_gate_snapshot.py"
       - ".github/workflows/qiskit-runtime-smoke.yml"
   push:
@@ -34,6 +35,7 @@ jobs:
           python -m unittest tests.test_field_campaign_qubo -v
           python -m unittest tests.test_quantum_milp_baseline -v
           python -m unittest tests.test_matched_qaoa_milp_benchmark -v
+          python -m unittest tests.test_qaoa_convergence_study -v
           python -m unittest tests.test_scientific_validation_gate_snapshot -v
       - name: Benchmark hard-constrained classical MILP baselines
         run: |
@@ -119,6 +121,67 @@ jobs:
         with:
           name: analogx-matched-qaoa-milp-${{ github.run_id }}
           path: /tmp/analogx_matched_qaoa_milp.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Run QAOA optimiser-budget convergence study twice
+        run: |
+          PYTHONHASHSEED=17 python quantum/qaoa_convergence_study.py --problem-seed 20261210 --qaoa-seeds 7 42 --budgets 4 20 60 --reps 1 --shots 512 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_convergence_a.json
+          PYTHONHASHSEED=991 python quantum/qaoa_convergence_study.py --problem-seed 20261210 --qaoa-seeds 7 42 --budgets 4 20 60 --reps 1 --shots 512 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_convergence_b.json
+          cmp /tmp/analogx_qaoa_convergence_a.json /tmp/analogx_qaoa_convergence_b.json
+          cp /tmp/analogx_qaoa_convergence_a.json /tmp/analogx_qaoa_convergence.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_qaoa_convergence.json").read_text(encoding="utf-8"))
+          assert report["problem_summary"]["candidate_count"] == 4
+          assert report["problem"]["scenario_assumptions"]["status"] == "synthetic_algorithm_benchmark_only"
+          assert report["classical_reference"]["milp_proved_optimal"] is True
+          assert report["classical_reference"]["milp_matches_exact"] is True
+          assert report["experiment_design"]["qaoa_seeds"] == [7, 42]
+          assert report["experiment_design"]["maxiter_budgets"] == [4, 20, 60]
+          assert report["experiment_design"]["shots_per_run"] == 512
+          assert len(report["runs"]) == 3
+          assert all(len(row["seed_results"]) == 2 for row in report["runs"])
+          for budget in report["runs"]:
+              for run in budget["seed_results"]:
+                  assert run["shots"] == 512
+                  assert run["qiskit_hardware_used"] is False
+                  assert run["hardware_job_submitted"] is False
+                  assert 0.0 <= run["feasible_shot_fraction"] <= 1.0
+                  if run["best_feasible_sample"] is not None:
+                      assert run["best_feasible_sample"]["selected_count"] == 2
+                      assert run["best_feasible_sample"]["budget_slack_residual"] == 0
+                  if run["best_feasible_energy_gap_from_exact"] is not None:
+                      assert run["best_feasible_energy_gap_from_exact"] >= -1e-7
+          assert all(b["maxiter_budget"] in [4, 20, 60] for b in report["budget_summary"])
+          print(json.dumps({
+              "problem": report["problem_summary"],
+              "classical_reference": report["classical_reference"],
+              "budget_summary": report["budget_summary"],
+              "per_seed": [
+                  {
+                      "budget": group["maxiter_budget"],
+                      "seed": run["seed"],
+                      "optimizer_success": run["optimizer_success"],
+                      "objective_evaluations": run["objective_evaluations"],
+                      "expected_energy_reduction": run["expected_energy_reduction"],
+                      "feasible_shot_fraction": run["feasible_shot_fraction"],
+                      "best_feasible_energy_gap": run["best_feasible_energy_gap_from_exact"],
+                  }
+                  for group in report["runs"]
+                  for run in group["seed_results"]
+              ],
+              "quantum_hardware_used": False,
+              "quantum_advantage_claimed": False,
+          }, indent=2))
+          PY
+      - name: Preserve QAOA optimiser-budget convergence report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-convergence-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_convergence.json
           if-no-files-found: error
           retention-days: 30
 
