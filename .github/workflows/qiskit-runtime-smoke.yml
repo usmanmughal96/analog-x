@@ -209,6 +209,7 @@ jobs:
           assert report["experiment_design"]["shots_per_run"] == 512
           assert len(report["runs"]) == 2
           assert len(report["paired_seed_comparison"]) == len(expected_seeds)
+          assert any("12 paired seeds" in item for item in report["interpretation_limits"])
           for group in report["runs"]:
               assert len(group["seed_results"]) == len(expected_seeds)
               for row in group["seed_results"]:
