@@ -37,6 +37,70 @@ def _add_square(
     return constant
 
 
+def portfolio_objective_coefficients(problem: dict[str, Any]) -> dict[str, Any]:
+    """Return the unpenalized site-selection objective used by feasible QUBO states.
+
+    The mixed-integer baseline uses hard cardinality and budget constraints, so it
+    must optimize the mission objective without the QUBO's soft penalty terms.
+    """
+    sites = problem.get("sites", [])
+    objective_weights = {
+        str(key): float(value)
+        for key, value in problem.get("mission_objectives", {}).items()
+    }
+    priority_weight = float(problem.get("priority_weight", 1.0))
+    complementarity_weight = float(problem.get("complementarity_weight", 0.35))
+    redundancy_weight = float(problem.get("redundancy_weight", 0.45))
+    same_family_penalty = float(problem.get("same_family_penalty", 0.75))
+
+    linear = []
+    for site in sites:
+        tags = set(str(tag) for tag in site.get("objective_tags", []))
+        coverage_reward = sum(objective_weights.get(tag, 0.0) for tag in tags)
+        priority = float(site.get("planning_priority", 1.0))
+        linear.append(-(priority_weight * priority + coverage_reward))
+
+    pairwise = []
+    for i, left in enumerate(sites):
+        left_tags = set(str(tag) for tag in left.get("objective_tags", []))
+        for j in range(i + 1, len(sites)):
+            right = sites[j]
+            right_tags = set(str(tag) for tag in right.get("objective_tags", []))
+            unique_weight = sum(
+                objective_weights.get(tag, 1.0) for tag in left_tags ^ right_tags
+            )
+            shared_weight = sum(
+                objective_weights.get(tag, 1.0) for tag in left_tags & right_tags
+            )
+            synergy = (
+                complementarity_weight * unique_weight
+                - redundancy_weight * shared_weight
+            )
+            if left.get("environment_family") == right.get("environment_family"):
+                synergy -= same_family_penalty
+            pairwise.append({"i": i, "j": j, "coefficient": -synergy})
+
+    return {"linear": linear, "pairwise": pairwise}
+
+
+def evaluate_portfolio_objective(
+    problem: dict[str, Any], selected_indices: list[int] | tuple[int, ...]
+) -> float:
+    """Evaluate the same unpenalized minimization objective on a feasible site set."""
+    coefficients = portfolio_objective_coefficients(problem)
+    selected = set(selected_indices)
+    value = sum(
+        coefficient for index, coefficient in enumerate(coefficients["linear"])
+        if index in selected
+    )
+    value += sum(
+        float(term["coefficient"])
+        for term in coefficients["pairwise"]
+        if int(term["i"]) in selected and int(term["j"]) in selected
+    )
+    return float(value)
+
+
 def build_model(problem: dict[str, Any]) -> dict[str, Any]:
     sites = problem.get("sites", [])
     objectives = problem.get("mission_objectives", {})
@@ -77,27 +141,13 @@ def build_model(problem: dict[str, Any]) -> dict[str, Any]:
     redundancy_weight = float(problem.get("redundancy_weight", 0.45))
     same_family_penalty = float(problem.get("same_family_penalty", 0.75))
 
-    # Unary reward: declared planning priority plus coverage of declared objectives.
-    # These are transparent mission-design assumptions, not scientific evidence scores.
-    for i, site in enumerate(sites):
-        tags = set(str(tag) for tag in site.get("objective_tags", []))
-        coverage_reward = sum(objective_weights.get(tag, 0.0) for tag in tags)
-        priority = float(site.get("planning_priority", 1.0))
-        reward = priority_weight * priority + coverage_reward
-        _add_term(terms, i, i, -reward)
-
-    # Pairwise complementarity rewards coverage diversity and penalizes duplicated coverage.
-    for i, left in enumerate(sites):
-        left_tags = set(str(tag) for tag in left.get("objective_tags", []))
-        for j in range(i + 1, len(sites)):
-            right = sites[j]
-            right_tags = set(str(tag) for tag in right.get("objective_tags", []))
-            unique_weight = sum(objective_weights.get(tag, 1.0) for tag in left_tags ^ right_tags)
-            shared_weight = sum(objective_weights.get(tag, 1.0) for tag in left_tags & right_tags)
-            synergy = complementarity_weight * unique_weight - redundancy_weight * shared_weight
-            if left.get("environment_family") == right.get("environment_family"):
-                synergy -= same_family_penalty
-            _add_term(terms, i, j, -synergy)
+    # Shared, unpenalized objective terms keep the QUBO and the hard-constrained
+    # classical mixed-integer baseline aligned on every feasible portfolio.
+    objective_coefficients = portfolio_objective_coefficients(problem)
+    for i, coefficient in enumerate(objective_coefficients["linear"]):
+        _add_term(terms, i, i, coefficient)
+    for item in objective_coefficients["pairwise"]:
+        _add_term(terms, int(item["i"]), int(item["j"]), float(item["coefficient"]))
 
     cardinality_penalty = float(problem.get("cardinality_penalty", 1000.0))
     budget_penalty = float(problem.get("budget_penalty", 1000.0))
