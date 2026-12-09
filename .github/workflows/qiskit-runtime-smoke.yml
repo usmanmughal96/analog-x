@@ -6,6 +6,7 @@ on:
       - "quantum/**"
       - "tests/test_field_campaign_qubo.py"
       - "tests/test_quantum_milp_baseline.py"
+      - "tests/test_matched_qaoa_milp_benchmark.py"
       - "tests/test_scientific_validation_gate_snapshot.py"
       - ".github/workflows/qiskit-runtime-smoke.yml"
   push:
@@ -32,6 +33,7 @@ jobs:
         run: |
           python -m unittest tests.test_field_campaign_qubo -v
           python -m unittest tests.test_quantum_milp_baseline -v
+          python -m unittest tests.test_matched_qaoa_milp_benchmark -v
           python -m unittest tests.test_scientific_validation_gate_snapshot -v
       - name: Benchmark hard-constrained classical MILP baselines
         run: |
@@ -72,6 +74,51 @@ jobs:
         with:
           name: analogx-classical-milp-benchmark-${{ github.run_id }}
           path: /tmp/analogx_classical_milp_benchmark.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Run matched exact, MILP and local QAOA experiment twice
+        run: |
+          PYTHONHASHSEED=17 python quantum/matched_qaoa_milp_benchmark.py --candidate-count 8 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 256 --maxiter 12 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp_a.json
+          PYTHONHASHSEED=991 python quantum/matched_qaoa_milp_benchmark.py --candidate-count 8 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 256 --maxiter 12 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp_b.json
+          cmp /tmp/analogx_matched_qaoa_milp_a.json /tmp/analogx_matched_qaoa_milp_b.json
+          cp /tmp/analogx_matched_qaoa_milp_a.json /tmp/analogx_matched_qaoa_milp.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_matched_qaoa_milp.json").read_text(encoding="utf-8"))
+          assert report["problem_summary"]["candidate_count"] == 8
+          assert report["problem"]["scenario_assumptions"]["status"] == "synthetic_algorithm_benchmark_only"
+          assert report["milp"]["solver_status"] == "optimal"
+          assert report["milp_vs_exact"]["matches_exact_within_tolerance"] is True
+          assert report["local_qaoa"]["qiskit_hardware_used"] is False
+          assert report["local_qaoa"]["hardware_job_submitted"] is False
+          assert report["local_qaoa"]["quantum_advantage_claimed"] is False
+          assert report["local_qaoa"]["seeds"] == [7, 42]
+          assert len(report["local_qaoa"]["seed_results"]) == 2
+          for item in report["local_qaoa"]["seed_results"]:
+              assert item["shots"] == 256
+              assert item["energy_gap_from_exact"] is None or item["energy_gap_from_exact"] >= -1e-7
+              if item["best_feasible_sample"] is not None:
+                  assert item["best_feasible_sample"]["selected_count"] == 3
+                  assert item["best_feasible_sample"]["budget_slack_residual"] == 0
+          print(json.dumps({
+              "candidate_count": report["problem_summary"]["candidate_count"],
+              "qubits": report["problem_summary"]["qubo_binary_variable_count"],
+              "exact_energy": report["exact_classical"]["qubo_energy"],
+              "milp_status": report["milp"]["solver_status"],
+              "milp_matches_exact": report["milp_vs_exact"]["matches_exact_within_tolerance"],
+              "qaoa_summary": report["local_qaoa"]["summary"],
+              "qaoa_hardware_used": False,
+              "quantum_advantage_claimed": False,
+          }, indent=2))
+          PY
+      - name: Preserve matched QAOA/MILP comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-matched-qaoa-milp-${{ github.run_id }}
+          path: /tmp/analogx_matched_qaoa_milp.json
           if-no-files-found: error
           retention-days: 30
 
