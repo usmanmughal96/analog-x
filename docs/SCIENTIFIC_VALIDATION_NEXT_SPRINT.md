@@ -1,6 +1,6 @@
 # ANALOG-X Scientific Validation: next execution sprint
 
-**Snapshot:** 8 December 2026  
+**Snapshot:** 9 December 2026  
 **Purpose:** convert the existing research-processing foundation into independently reviewable evidence without promoting proxies, source metadata or engineering checks into scientific validation.
 
 ## Current verified position
@@ -11,7 +11,7 @@ The environmental screen covers the retained 1,200-candidate shortlists, not all
 
 The current core-versus-secondary terrain-family rank correlation is 0.0291 for the Moon and -0.0146 for Mars; top-25 overlap is 1 of 25 for each target. Weight-sensitivity diagnostics also show that top-set membership changes under alternative feature weights. These are diagnostics from the same GLO-90 DSM, not independent truth tests.
 
-The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. A private multi-rater intake now preserves more than one decision per opaque terrain case and builds a de-identified descriptive agreement report; no external review responses have been received. The terrain-review browser desk and private importer now require and retain `data_handling_acknowledgement: true` for completed assessments. However, the public reviewer data-handling notice remains an incomplete template: its custodian, private contact route, authorized archive-access roles and retention/deletion details must be completed before identifiable reviews are invited or imported. The ANALOG-X physical field-observation ledger contains zero observations.
+The independent analog-label validation report has zero labels for both Moon and Mars, no spatial groups, and no AUC. The blinded terrain review packet contains 96 cases; the ATFA packet contains 41 site-track cases. Both are review instruments, not reviewer decisions. A private multi-rater intake now preserves more than one decision per opaque terrain case and builds a de-identified descriptive agreement report; no external review responses have been received. The terrain-review browser desk and private importer now require and retain `data_handling_acknowledgement: true` for completed assessments. However, the public reviewer data-handling notice remains an incomplete template: its custodian, private contact route, authorized archive-access roles and retention/deletion details must be completed before identifiable reviews are invited or imported. The ANALOG-X physical field-observation ledger contains zero observations. The campaign-portfolio optimisation module now has a conventional hard-constrained SciPy/HiGHS MILP baseline sharing the unpenalized objective coefficients with the QUBO builder. The committed 9 December benchmark reports optimal MILP solutions matching exact enumeration for the four-site reference and deterministic 12- and 24-candidate synthetic cases. The 40-candidate synthetic case produced a feasible incumbent at the 10-second limit but did not prove optimality (relative MIP gap 1.071). These are finite optimisation-method checks, not field evidence. The existing local QAOA run remains on the four-site illustrative case; no matched larger QAOA–MILP comparison, IBM QPU job or quantum-advantage result exists. See [the classical MILP benchmark and limits](../data/quantum/classical_milp_benchmark_2026-12-09.json).
 
 ## Sprint objective
 
@@ -110,6 +110,22 @@ For each new release, publish:
 - Failed checks, disagreements and unresolved source questions.
 - The exact claim that each dataset can and cannot support.
 
+## Workstream G — compare local QAOA with a strong classical baseline
+
+The first constrained portfolio MILP baseline is now committed. It uses the same unpenalized objective coefficients as the QUBO, represents pairwise interactions with binary product variables, and enforces selected-site count and abstract budget as hard constraints. The first benchmark run reached proven optimality and matched exact feasible-subset enumeration for the four-site reference and 12- and 24-candidate deterministic synthetic cases. The 40-candidate case produced a feasible incumbent at a ten-second time limit but remained unproven, with relative MIP gap 1.071. Full values and limits are in [the benchmark snapshot](../data/quantum/classical_milp_benchmark_2026-12-09.json).
+
+This is **not** a QAOA-versus-MILP result. Current QAOA statevector experiments use only the four-site illustrative input. No QAOA experiment has yet been run on the larger synthetic inputs; no IBM QPU job or quantum advantage is claimed.
+
+Next computational experiment:
+
+1. Choose one small deterministic synthetic problem (initially 8–12 candidates) and freeze its seed, objective coefficients, selected-site count and budget.
+2. Solve exactly by enumeration, solve with the hard-constrained MILP, then run local statevector QAOA on the exact same finite input.
+3. Check the raw sampled bitstrings against hard cardinality and budget constraints; report feasible-shot rate, best feasible objective gap, exact/MILP agreement, wall time, qubits, shots, seed and optimizer evaluations.
+4. Repeat enough seeds to show variability. Preserve an MILP time-limit incumbent and gap explicitly; never describe it as optimal when the solver did not prove optimality.
+5. Keep all larger benchmark candidates synthetic and labelled as algorithm tests, not real sites or field logistics.
+
+Exit condition: the same-input exact/MILP/local-QAOA report is reproducible, all feasible samples pass the original hard constraints, solver optimality or gap is stated correctly, and no speedup or quantum-advantage claim is made. Hardware should remain a later, separately approved experiment.
+
 ## Stop conditions
 
 Do not:
@@ -127,5 +143,6 @@ Do not:
 1. Complete the reviewer data-handling notice and private archive governance details before inviting identifiable terrain or ATFA reviewers.
 2. Then send the exact-version blind review packets to appropriately qualified reviewers; preserve every decision and disagreement without auto-labeling.
 3. In parallel, request source-author clarification for Grand Canyon and resolve CTX–MOLA and lunar uncertainty questions.
-4. Select one low-complexity, permission-feasible Pakistan process experiment and preregister it.
-5. Implement only the analysis needed for that experiment and publish the result with its limitations.
+4. Complete a matched small synthetic exact/MILP/local-QAOA comparison, without presenting it as a planetary or field result.
+5. Select one low-complexity, permission-feasible Pakistan process experiment and preregister it.
+6. Implement only the analysis needed for that experiment and publish the result with its limitations.
