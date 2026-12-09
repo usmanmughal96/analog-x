@@ -55,8 +55,8 @@ def portfolio_objective_coefficients(problem: dict[str, Any]) -> dict[str, Any]:
 
     linear = []
     for site in sites:
-        tags = set(str(tag) for tag in site.get("objective_tags", []))
-        coverage_reward = sum(objective_weights.get(tag, 0.0) for tag in tags)
+        tags = sorted({str(tag) for tag in site.get("objective_tags", [])})
+        coverage_reward = math.fsum(objective_weights.get(tag, 0.0) for tag in tags)
         priority = float(site.get("planning_priority", 1.0))
         linear.append(-(priority_weight * priority + coverage_reward))
 
@@ -66,11 +66,11 @@ def portfolio_objective_coefficients(problem: dict[str, Any]) -> dict[str, Any]:
         for j in range(i + 1, len(sites)):
             right = sites[j]
             right_tags = set(str(tag) for tag in right.get("objective_tags", []))
-            unique_weight = sum(
-                objective_weights.get(tag, 1.0) for tag in left_tags ^ right_tags
+            unique_weight = math.fsum(
+                objective_weights.get(tag, 1.0) for tag in sorted(left_tags ^ right_tags)
             )
-            shared_weight = sum(
-                objective_weights.get(tag, 1.0) for tag in left_tags & right_tags
+            shared_weight = math.fsum(
+                objective_weights.get(tag, 1.0) for tag in sorted(left_tags & right_tags)
             )
             synergy = (
                 complementarity_weight * unique_weight
