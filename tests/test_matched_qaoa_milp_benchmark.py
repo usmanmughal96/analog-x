@@ -47,6 +47,31 @@ class MatchedQaoaMilpBenchmarkTests(unittest.TestCase):
             if item["energy_gap_from_exact"] is not None:
                 self.assertGreaterEqual(item["energy_gap_from_exact"], -1e-7)
 
+    def test_committed_matched_result_retains_the_limited_qaoa_outcome(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        report = json.loads(
+            (root / "data/quantum/matched_qaoa_milp_2026-12-09.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertTrue(report["milp_vs_exact"]["milp_proved_optimal"])
+        self.assertTrue(report["milp_vs_exact"]["matches_exact_within_tolerance"])
+        self.assertEqual(report["exact_classical"]["selected_sites"], [
+            "synthetic_site_001", "synthetic_site_004"
+        ])
+        self.assertEqual(report["local_qaoa"]["summary"]["exact_energy_recovered_runs"], 0)
+        self.assertAlmostEqual(
+            report["local_qaoa"]["summary"]["feasible_shot_fraction"]["mean"],
+            0.0234375,
+        )
+        self.assertTrue(all(not row["optimizer_success"] for row in report["local_qaoa"]["seed_results"]))
+        self.assertTrue(report["reproducibility"]["byte_identical_json"])
+        self.assertFalse(report["local_qaoa"]["qiskit_hardware_used"])
+        self.assertFalse(report["local_qaoa"]["quantum_advantage_claimed"])
+
     def test_rejects_single_seed_sensitivity(self):
         with self.assertRaisesRegex(ValueError, "At least two distinct QAOA seeds"):
             build_matched_report(
