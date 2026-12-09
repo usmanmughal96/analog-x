@@ -249,6 +249,22 @@ Run tests:
 
 GitHub Actions runs this study twice under different Python hash seeds, requires byte-identical JSON, and stores the report as a 30-day artifact. The six-run study is still one synthetic, ideal-statevector pilot with two starts; COBYLA reaching its evaluation cap is not convergence, and the results do not establish noisy-hardware performance, speedup or quantum advantage.
 
+## Paired fixed-versus-random initialisation study
+
+The next controlled comparison uses the same synthetic four-candidate QUBO, exact/MILP reference, QAOA depth, COBYLA budget and shot count while changing only the initial parameter strategy. Four seeds (7, 19, 42 and 101) are paired across fixed initial angles and seeded-random initial angles; all other inputs are held constant. The current pilot uses one repetition, 512 shots per run and a 20-evaluation COBYLA cap, selected because the prior 60-evaluation cap did not improve on 20.
+
+The report records each initial parameter vector, objective trace, optimizer status, feasible-shot fraction, best feasible sample and exact-optimum gap, plus paired per-seed deltas between modes. Fixed mode must use the same initial vector across seeds; seeded-random mode must produce distinct vectors. This is a four-seed exploratory comparison, not a high-powered statistical result; broader 8–16 seed validation may follow if its runtime and variability justify it.
+
+Run from the repository root:
+
+    python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --output /tmp/analogx_qaoa_initialization.json
+
+Run tests:
+
+    python -m unittest tests.test_qaoa_initialization_seed_study -v
+
+GitHub Actions runs the paired study twice under different Python hash seeds and preserves the byte-reproducible JSON as a 30-day artifact. Ideal statevector simulation only; no IBM QPU, device noise, speedup or quantum-advantage claim.
+
 ## Limits and next work
 
 - Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.
