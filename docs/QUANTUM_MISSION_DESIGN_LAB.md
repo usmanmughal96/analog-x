@@ -52,6 +52,12 @@ Run its regression tests:
 
 The four-candidate reference case is the existing Pakistan research-area example, but its priorities and costs remain illustrative. The 12-, 24- and 40-candidate cases are deterministic synthetic stress inputs; their IDs, priorities, environment families, objective tags and abstract costs are not real locations or field logistics. Exact enumeration cross-checks the MILP result through 24 candidates. The 40-candidate case is given a ten-second MILP time limit and reports its incumbent, optimality status and relative MIP gap; a feasible incumbent at the time limit is not a proven optimum. GitHub Actions preserves the JSON output as a 30-day artifact.
 
+### First reproducible benchmark snapshot — 9 December 2026
+
+The first CI run completed the hard-constrained MILP benchmark using SciPy 1.18.1 / HiGHS. The original four-candidate illustration, plus deterministic synthetic cases at 12 and 24 candidates, all reached an optimal solver status and matched exact feasible-subset enumeration. The 40-candidate synthetic case returned a feasible three-site incumbent after the ten-second limit, but did not prove optimality; the reported relative MIP gap was **1.071**. The full result, including solver time, binary-variable counts, exact-combination counts and selected synthetic IDs, is preserved in [the machine-readable snapshot](../data/quantum/classical_milp_benchmark_2026-12-09.json) and [the source workflow run](https://github.com/usmanmughal96/analog-x/actions/runs/48232963980).
+
+These are not QAOA comparisons. The existing QAOA experiment is still only the four-site illustrative case, and the larger candidate sets are synthetic optimisation stress inputs—not Pakistani field sites, measured costs or analog evidence.
+
 This is a stronger conventional baseline for future matched optimisation experiments, not a QAOA-versus-MILP result: the current QAOA statevector experiments still use only the original four-site input. No QAOA run is performed by the MILP benchmark, no IBM hardware is accessed, and no quantum advantage is claimed.
 
 ## Benchmark protocol before any quantum claim
