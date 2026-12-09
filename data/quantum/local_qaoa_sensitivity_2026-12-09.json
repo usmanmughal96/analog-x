@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "report_type": "local_statevector_qaoa_sensitivity_summary",
+  "experiment_date": "2026-12-09",
+  "status": "completed_exploratory_local_statevector_sensitivity_checks",
+  "source": {
+    "workflow_run_id": 48248516411,
+    "workflow_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/48248516411",
+    "artifacts": [
+      "analogx-local-statevector-qaoa-48248516411",
+      "analogx-qaoa-penalty-sensitivity-48248516411",
+      "analogx-qaoa-seed-sensitivity-48248516411"
+    ],
+    "each_experiment_rerun_under_python_hash_seeds": [
+      17,
+      991
+    ],
+    "byte_identical_reports": true
+  },
+  "shared_problem_scope": {
+    "input": "quantum/examples/pakistan_field_campaign.json",
+    "candidate_count": 4,
+    "selected_site_count": 2,
+    "abstract_budget_units": 7,
+    "exact_feasible_combinations": 5,
+    "exact_combinations_checked": 6,
+    "exact_selected_portfolio": [
+      "hamun_i_mashkel",
+      "koh_i_sultan"
+    ],
+    "exact_qubo_energy": -14.05000000000291,
+    "input_scope": "Illustrative desk-based four-candidate portfolio with analyst-set objective weights and abstract budget units; not field observations, measured logistics, access authorization or analog suitability labels."
+  },
+  "fixed_initialization_baseline": {
+    "initialization": "fixed_beta_pi_over_2_gamma_pi",
+    "seed": 7,
+    "qaoa_reps": 1,
+    "shots": 1200,
+    "cobyla_maxiter": 45,
+    "qubit_count": 7,
+    "optimizer_success": true,
+    "objective_evaluations": 23,
+    "feasible_shots": 66,
+    "feasible_shot_fraction": 0.055,
+    "best_feasible_portfolio": [
+      "hamun_i_mashkel",
+      "koh_i_sultan"
+    ],
+    "best_feasible_energy_gap_from_exact": 0,
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false
+  },
+  "penalty_sensitivity": {
+    "method": "Only the cardinality and budget QUBO penalties vary; input, seed, initial angles, reps, shots and optimizer limit stay fixed.",
+    "seed": 7,
+    "qaoa_reps": 1,
+    "shots_per_setting": 1200,
+    "cobyla_maxiter": 45,
+    "results": [
+      {
+        "penalty_weight": 25,
+        "feasible_shots": 79,
+        "feasible_shot_fraction": 0.06583333333333333,
+        "optimizer_success": true,
+        "objective_evaluations": 19,
+        "best_feasible_energy_gap_from_exact": 0
+      },
+      {
+        "penalty_weight": 100,
+        "feasible_shots": 75,
+        "feasible_shot_fraction": 0.0625,
+        "optimizer_success": true,
+        "objective_evaluations": 21,
+        "best_feasible_energy_gap_from_exact": 0
+      },
+      {
+        "penalty_weight": 1000,
+        "feasible_shots": 66,
+        "feasible_shot_fraction": 0.055,
+        "optimizer_success": true,
+        "objective_evaluations": 23,
+        "best_feasible_energy_gap_from_exact": 0
+      }
+    ],
+    "highest_feasible_sampling_rate_setting": 25,
+    "interpretation": "All three settings returned the same exact finite-input best feasible portfolio; the 25 penalty setting had the highest feasible-shot fraction in this one setting only. It is not a generally optimal penalty recommendation."
+  },
+  "seeded_random_initialization_sensitivity": {
+    "method": "Same fixed finite input with independently seeded random QAOA initial angles and statevector sampling.",
+    "qaoa_reps": 1,
+    "shots_per_seed": 1200,
+    "cobyla_maxiter": 45,
+    "seeds": [
+      7,
+      19,
+      42,
+      101
+    ],
+    "runtime_versions": {
+      "qiskit": "2.6.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "summary": {
+      "run_count": 4,
+      "optimizer_success_count": 4,
+      "runs_with_any_feasible_shot": 4,
+      "exact_feasible_energy_recovered_runs": 4,
+      "total_feasible_shots": 242,
+      "total_shots": 4800,
+      "mean_feasible_shot_fraction": 0.050416666666666665,
+      "median_feasible_shot_fraction": 0.04041666666666667,
+      "minimum_feasible_shot_fraction": 0.01,
+      "maximum_feasible_shot_fraction": 0.11083333333333334
+    },
+    "per_seed": [
+      {
+        "seed": 7,
+        "feasible_shots": 133,
+        "feasible_shot_fraction": 0.11083333333333334,
+        "objective_evaluations": 27,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0
+      },
+      {
+        "seed": 19,
+        "feasible_shots": 12,
+        "feasible_shot_fraction": 0.01,
+        "objective_evaluations": 22,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0
+      },
+      {
+        "seed": 42,
+        "feasible_shots": 46,
+        "feasible_shot_fraction": 0.03833333333333333,
+        "objective_evaluations": 18,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0
+      },
+      {
+        "seed": 101,
+        "feasible_shots": 51,
+        "feasible_shot_fraction": 0.0425,
+        "objective_evaluations": 22,
+        "best_feasible_portfolio": [
+          "hamun_i_mashkel",
+          "koh_i_sultan"
+        ],
+        "energy_gap_from_exact": 0
+      }
+    ]
+  },
+  "implementation_snapshot_note": "This 9 December report was generated against the current QUBO objective builder, which constructs the classical objective with sorted objective tags and math.fsum so the MILP and QUBO use the same unpenalized objective. The 7 December robustness snapshot predates this objective-builder revision and recorded a different seed-7/seed-sensitivity outcome. Those snapshots are preserved separately and must not be pooled as if they were repeats of an unchanged model.",
+  "interpretation_limits": [
+    "These are local ideal-statevector experiments, not IBM QPU runs or device-noise tests.",
+    "Exact optimality applies only to the six-subset finite input and analyst-set coefficients in this illustrative problem.",
+    "The named Pakistan regions remain desk-based candidate research areas; no physical field measurements, access, permits, logistics or analog suitability are validated.",
+    "Sampling feasibility rates are small-instance diagnostics, not evidence of quantum speedup or advantage.",
+    "A COBYLA success flag is a local stopping condition, not proof of global convergence."
+  ],
+  "quantum_advantage_claimed": false,
+  "hardware_job_submitted": false
+}
