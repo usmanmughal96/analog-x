@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-09T05:14:37+00:00",
-  "repository_commit_before_manifest_commit": "34cc61f98c38f38b5f2b648eaaddba3cdfd8c74e",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-09T05:43:33+00:00",
+  "repository_commit_before_manifest_commit": "607ceaabf52c5ddd38d2c6ead0fe6490af0b54b4",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 463,
+  "file_count": 465,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 65777,
-      "sha256": "cc591eead62452704afd951e1511c0a72f5f87f46e5d328effcf12743fec08ab",
+      "size_bytes": 66258,
+      "sha256": "2d4a60268edd17e6e868742cc938014f8ba0fa5bca034334af40303c340c5162",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1211,7 +1211,7 @@
     {
       "path": "data/nasa/epic_latest.json",
       "size_bytes": 1003,
-      "sha256": "08c037599d12a2d484c88e223c3cdcfd3069d9e64b45675a67554120a7919b02",
+      "sha256": "ac920972789d2c4bd1c5edfbe45dec805caa9a59b735556cdbfd119eada7cff7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1439,7 +1439,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 882569,
-      "sha256": "5e8855bea5fe486904fe5795244e4794f47fcde75396985f459041f1896bec13",
+      "sha256": "3f740298c31b044f056c675b024037ec38042cd2d5210f704d9a6f969c421c99",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1463,7 +1463,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "dc6b3302e73a8f1d95302da03ae7a1744d3ab045ff3826bd816270545dcab70d",
+      "sha256": "2ee573b4cb8e0150db353eeca707b9c11da8aec414efe8da9c0efb5395ac6212",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1572,6 +1572,12 @@
       "path": "data/quantum/local_qaoa_ci_benchmark_2026-12-07.json",
       "size_bytes": 4463,
       "sha256": "85291488a12bd401266757f7e494f4457da80f3ccc954ecae258f298de0bb740",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/quantum/matched_qaoa_milp_2026-12-09.json",
+      "size_bytes": 5859,
+      "sha256": "05f51760fd34495d48ac44b8ba16444f369c3c311b1d740cb56e602b3fe2b37a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2009,7 +2015,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "c556879afd90ed65fb4d9abfb700724a8a4b8d8e0fc56be2b625135c87e2ec6b",
+      "sha256": "471e8665ccedb02d10c13d3c186c2d23b67bf6929459e740b1e29fee5ff45dbf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2896,8 +2902,8 @@
     },
     {
       "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
-      "size_bytes": 18035,
-      "sha256": "faebfd2ecb6e20b904f5468a5cbae2103dc6b295d9fb4f7ed5dfeacad2fc0bfd",
+      "size_bytes": 21758,
+      "sha256": "7542f2ed47b9a15f82ea63954a15cbc60f73cc9c00657f1ef03c0cead86ca042",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2944,8 +2950,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_NEXT_SPRINT.md",
-      "size_bytes": 16469,
-      "sha256": "7866382bc6f6af8de0be37d567890be855be1bddea617a4f807ef12489514d89",
+      "size_bytes": 16535,
+      "sha256": "7c96976684277318327411c66ba81b7a6821bde13355245582b1618f41c5b1a2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3220,8 +3226,8 @@
     },
     {
       "path": ".github/workflows/qiskit-runtime-smoke.yml",
-      "size_bytes": 12532,
-      "sha256": "dac529e335b217858707e06adcb874bc19d6fb56cc656dfb3a6aaa4f556ab778",
+      "size_bytes": 15583,
+      "sha256": "5e9f33d7b0709193e4020c3881576cc24ec0d7630ac44965336882c7573fb2ff",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3390,6 +3396,12 @@
       "path": "tests/test_lunar_reference_source.py",
       "size_bytes": 5238,
       "sha256": "b722036d86a7bc714630f12c3ed2aa850fd3822e389b86479d46d5e7c86f6a9c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_matched_qaoa_milp_benchmark.py",
+      "size_bytes": 4025,
+      "sha256": "527bd98eeebe9c769b69ddffab009d94e361c3e61d44a807e988d9cf44596870",
       "evidence_class_hint": "method_or_documentation"
     },
     {
