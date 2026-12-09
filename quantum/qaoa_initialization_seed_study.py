@@ -244,7 +244,7 @@ def build_initialization_report(
             ),
         },
         "interpretation_limits": [
-            "This is one four-candidate synthetic problem; four paired seeds are an exploratory comparison, not a high-powered statistical study.",
+            f"This is one four-candidate synthetic problem; {len(seeds)} paired seeds are a limited exploratory comparison, not a high-powered statistical study.",
             "The optimizer, depth, shots, objective, budget and candidate records are held fixed; only initialization strategy changes.",
             "Expected-QUBO-energy changes do not directly establish better feasible portfolios; feasibility and best-feasible gaps are separately reported.",
             "COBYLA local stopping does not prove global QAOA convergence.",
