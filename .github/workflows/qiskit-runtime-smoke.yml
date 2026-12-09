@@ -8,6 +8,7 @@ on:
       - "tests/test_quantum_milp_baseline.py"
       - "tests/test_matched_qaoa_milp_benchmark.py"
       - "tests/test_qaoa_convergence_study.py"
+      - "tests/test_qaoa_initialization_seed_study.py"
       - "tests/test_scientific_validation_gate_snapshot.py"
       - ".github/workflows/qiskit-runtime-smoke.yml"
   push:
@@ -20,7 +21,7 @@ permissions:
 jobs:
   qiskit-api-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +37,7 @@ jobs:
           python -m unittest tests.test_quantum_milp_baseline -v
           python -m unittest tests.test_matched_qaoa_milp_benchmark -v
           python -m unittest tests.test_qaoa_convergence_study -v
+          python -m unittest tests.test_qaoa_initialization_seed_study -v
           python -m unittest tests.test_scientific_validation_gate_snapshot -v
       - name: Benchmark hard-constrained classical MILP baselines
         run: |
@@ -182,6 +184,54 @@ jobs:
         with:
           name: analogx-qaoa-convergence-${{ github.run_id }}
           path: /tmp/analogx_qaoa_convergence.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Run paired fixed-vs-random QAOA initialisation study twice
+        run: |
+          PYTHONHASHSEED=17 python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_initialization_a.json
+          PYTHONHASHSEED=991 python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_initialization_b.json
+          cmp /tmp/analogx_qaoa_initialization_a.json /tmp/analogx_qaoa_initialization_b.json
+          cp /tmp/analogx_qaoa_initialization_a.json /tmp/analogx_qaoa_initialization.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_qaoa_initialization.json").read_text(encoding="utf-8"))
+          assert report["problem_summary"]["candidate_count"] == 4
+          assert report["problem"]["scenario_assumptions"]["status"] == "synthetic_algorithm_benchmark_only"
+          assert report["classical_reference"]["milp_proved_optimal"] is True
+          assert report["classical_reference"]["milp_matches_exact"] is True
+          assert report["experiment_design"]["paired_seeds_across_initialization_modes"] == [7, 19, 42, 101]
+          assert report["experiment_design"]["initialization_modes"] == ["fixed", "seeded_random"]
+          assert report["experiment_design"]["cobyla_maxiter"] == 20
+          assert report["experiment_design"]["shots_per_run"] == 512
+          assert len(report["runs"]) == 2
+          for group in report["runs"]:
+              assert len(group["seed_results"]) == 4
+              for row in group["seed_results"]:
+                  assert row["shots"] == 512
+                  assert row["qiskit_hardware_used"] is False
+                  assert row["hardware_job_submitted"] is False
+                  assert 0 <= row["feasible_shot_fraction"] <= 1
+                  if row["best_feasible_sample"] is not None:
+                      assert row["best_feasible_sample"]["selected_count"] == 2
+                      assert row["best_feasible_sample"]["cardinality_residual"] == 0
+                      assert row["best_feasible_sample"]["budget_slack_residual"] == 0
+          print(json.dumps({
+              "problem": report["problem_summary"],
+              "classical_reference": report["classical_reference"],
+              "initialization_summary": report["initialization_summary"],
+              "paired_seed_comparison": report["paired_seed_comparison"],
+              "qiskit_hardware_used": False,
+              "quantum_advantage_claimed": False,
+          }, indent=2))
+          PY
+      - name: Preserve paired QAOA initialisation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-initialization-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_initialization.json
           if-no-files-found: error
           retention-days: 30
 
