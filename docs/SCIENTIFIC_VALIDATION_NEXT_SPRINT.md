@@ -118,7 +118,7 @@ This is **not** a QAOA-versus-MILP result. Current QAOA statevector experiments 
 
 Next computational experiment:
 
-1. Choose one small deterministic synthetic problem (initially 8–12 candidates) and freeze its seed, objective coefficients, selected-site count and budget.
+1. Choose one small deterministic synthetic problem (initially 4 synthetic candidates, then 6–12 only if matched-run statevector runtime permits) and freeze its seed, objective coefficients, selected-site count and budget.
 2. Solve exactly by enumeration, solve with the hard-constrained MILP, then run local statevector QAOA on the exact same finite input.
 3. Check the raw sampled bitstrings against hard cardinality and budget constraints; report feasible-shot rate, best feasible objective gap, exact/MILP agreement, wall time, qubits, shots, seed and optimizer evaluations.
 4. Repeat enough seeds to show variability. Preserve an MILP time-limit incumbent and gap explicitly; never describe it as optimal when the solver did not prove optimality.
