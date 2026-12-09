@@ -57,12 +57,12 @@ def _compact_milp_result(result: dict[str, Any]) -> dict[str, Any]:
 
 def build_matched_report(
     *,
-    candidate_count: int = 8,
+    candidate_count: int = 6,
     problem_seed: int = 20261210,
     qaoa_seeds: tuple[int, ...] = DEFAULT_SEEDS,
     reps: int = 1,
-    shots: int = 256,
-    maxiter: int = 12,
+    shots: int = 128,
+    maxiter: int = 6,
     milp_time_limit_seconds: float = 10.0,
 ) -> dict[str, Any]:
     if candidate_count < 5:
@@ -236,12 +236,12 @@ def build_matched_report(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate-count", type=int, default=8)
+    parser.add_argument("--candidate-count", type=int, default=6)
     parser.add_argument("--problem-seed", type=int, default=20261210)
     parser.add_argument("--qaoa-seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
     parser.add_argument("--reps", type=int, default=1)
-    parser.add_argument("--shots", type=int, default=256)
-    parser.add_argument("--maxiter", type=int, default=12)
+    parser.add_argument("--shots", type=int, default=128)
+    parser.add_argument("--maxiter", type=int, default=6)
     parser.add_argument("--milp-time-limit-seconds", type=float, default=10.0)
     parser.add_argument("--output", default="/tmp/analogx_matched_qaoa_milp.json")
     args = parser.parse_args()
