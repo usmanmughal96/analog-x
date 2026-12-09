@@ -74,6 +74,14 @@ Run the pilot from the repository root:
 
     python quantum/matched_qaoa_milp_benchmark.py --candidate-count 4 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 4 --milp-time-limit-seconds 10 --output /tmp/analogx_matched_qaoa_milp.json
 
+### First matched result snapshot — 9 December 2026
+
+The CI comparison used eight QUBO binary variables (four site variables plus four budget-slack bits), two candidate selections, budget 15 and six possible combinations. Exact enumeration and the hard-constrained MILP both selected `synthetic_site_001` plus `synthetic_site_004`, at cost 9, with QUBO energy **−11.316**. The MILP proved optimality (zero reported MIP gap) and its decoded feasible-QUBO energy matched the exact result.
+
+The local QAOA run used two seeded starts (7 and 42), one repetition, 64 shots per seed and a deliberately short four-evaluation optimizer cap. Both seeds produced feasible samples, but only **1/64** and **2/64** shots were feasible (2.34% mean). Neither seed recovered the exact optimum: best feasible energy gaps were **0.2455** and **1.6840**. Both optimizer runs reported `optimizer_success=false`, so this is a bounded feasibility/consistency pilot, not a tuned QAOA optimization result. The full results are preserved in [matched_qaoa_milp_2026-12-09.json](../data/quantum/matched_qaoa_milp_2026-12-09.json) and [the source workflow run](https://github.com/usmanmughal96/analog-x/actions/runs/48236381369).
+
+The two process runs under `PYTHONHASHSEED=17` and `991` produced byte-identical JSON. No IBM QPU was used, no device noise was modelled, and no quantum advantage or speedup is claimed. All candidate records and coefficients are synthetic algorithm-test inputs, not real sites, costs, field observations or analog evidence.
+
 Run its tests:
 
     python -m unittest tests.test_matched_qaoa_milp_benchmark -v
