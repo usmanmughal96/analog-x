@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "report_type": "qaoa_optimizer_budget_convergence_study_result_summary",
+  "status": "completed_reproducible_exploratory_local_statevector_study",
+  "experiment_date": "2026-12-09",
+  "source": {
+    "workflow_name": "Optional Qiskit and IBM Runtime API smoke test",
+    "workflow_run_id": 48239215241,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/48239215241",
+    "artifact_id": 16253337589,
+    "artifact_name": "analogx-qaoa-convergence-48239215241",
+    "tested_commit": "b3b69809e2f9faab3feb62b5ef6a4637d86191c8",
+    "full_objective_traces_preserved_in_actions_artifact": true
+  },
+  "problem": {
+    "input_status": "synthetic_algorithm_benchmark_only",
+    "problem_seed": 20261210,
+    "candidate_count": 4,
+    "selected_site_count": 2,
+    "budget_units": 15,
+    "qubo_binary_variable_count": 8
+  },
+  "classical_reference": {
+    "exact_solver": "exhaustive feasible-subset enumeration",
+    "exact_status": "optimal_for_this_finite_input",
+    "exact_combinations_checked": 6,
+    "exact_energy": -11.315999999991618,
+    "exact_selected_sites": [
+      "synthetic_site_001",
+      "synthetic_site_004"
+    ],
+    "exact_selected_cost_units": 9,
+    "milp_solver": "SciPy scipy.optimize.milp / HiGHS",
+    "milp_status": "optimal",
+    "milp_proved_optimal": true,
+    "milp_relative_gap": 0,
+    "milp_energy": -11.315999999991618,
+    "milp_matches_exact": true
+  },
+  "experiment_design": {
+    "same_problem_across_all_runs": true,
+    "qaoa_initialization": "seeded_random",
+    "seeds": [
+      7,
+      42
+    ],
+    "maxiter_budgets": [
+      4,
+      20,
+      60
+    ],
+    "reps": 1,
+    "shots_per_run": 512,
+    "optimizer": "SciPy COBYLA",
+    "same_seed_initial_angles_across_budgets": true,
+    "python_hash_seeds": [
+      17,
+      991
+    ],
+    "byte_identical_json": true,
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false,
+    "device_noise_modelled": false,
+    "wall_clock_times_included": false
+  },
+  "budget_summary": [
+    {
+      "maxiter_budget": 4,
+      "seed_count": 2,
+      "optimizer_success_count": 0,
+      "runs_with_any_feasible_sample": 2,
+      "exact_energy_recovered_runs": 0,
+      "mean_feasible_shot_fraction": 0.02734375,
+      "minimum_feasible_shot_fraction": 0.013671875,
+      "maximum_feasible_shot_fraction": 0.041015625,
+      "mean_expected_energy_reduction": 3227.9921934093472,
+      "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+      "mean_best_gap_improvement_vs_first_budget": 0
+    },
+    {
+      "maxiter_budget": 20,
+      "seed_count": 2,
+      "optimizer_success_count": 2,
+      "runs_with_any_feasible_sample": 2,
+      "exact_energy_recovered_runs": 1,
+      "mean_feasible_shot_fraction": 0.0380859375,
+      "minimum_feasible_shot_fraction": 0.03515625,
+      "maximum_feasible_shot_fraction": 0.041015625,
+      "mean_expected_energy_reduction": 11429.228847005528,
+      "best_feasible_energy_gap_from_exact": 0,
+      "mean_best_gap_improvement_vs_first_budget": 0.12274999999499414
+    },
+    {
+      "maxiter_budget": 60,
+      "seed_count": 2,
+      "optimizer_success_count": 2,
+      "runs_with_any_feasible_sample": 2,
+      "exact_energy_recovered_runs": 1,
+      "mean_feasible_shot_fraction": 0.0380859375,
+      "minimum_feasible_shot_fraction": 0.03515625,
+      "maximum_feasible_shot_fraction": 0.041015625,
+      "mean_expected_energy_reduction": 11429.228847005528,
+      "best_feasible_energy_gap_from_exact": 0,
+      "mean_best_gap_improvement_vs_first_budget": 0.12274999999499414
+    }
+  ],
+  "per_seed_results": [
+    {
+      "maxiter_budget": 4,
+      "seed": 7,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "optimizer_iterations": 4,
+      "objective_evaluations": 4,
+      "initial_expected_qubo_energy": 64676.49294065273,
+      "final_expected_qubo_energy": 57878.716133975955,
+      "expected_energy_reduction": 6797.776806676775,
+      "feasible_shots": 7,
+      "shots": 512,
+      "feasible_shot_fraction": 0.013671875,
+      "best_feasible_sample": {
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_002"
+        ],
+        "selected_count": 2,
+        "selected_cost_units": 14,
+        "budget_slack_residual": 0,
+        "qubo_energy": -11.07050000000163,
+        "sample_count": 3,
+        "sample_probability": 0.005859375
+      },
+      "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+      "exact_energy_recovered": false
+    },
+    {
+      "maxiter_budget": 4,
+      "seed": 42,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "optimizer_iterations": 4,
+      "objective_evaluations": 4,
+      "initial_expected_qubo_energy": 64831.20247191729,
+      "final_expected_qubo_energy": 65172.99489177537,
+      "expected_energy_reduction": -341.7924198580804,
+      "feasible_shots": 21,
+      "shots": 512,
+      "feasible_shot_fraction": 0.041015625,
+      "best_feasible_sample": {
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_002"
+        ],
+        "selected_count": 2,
+        "selected_cost_units": 14,
+        "budget_slack_residual": 0,
+        "qubo_energy": -11.07050000000163,
+        "sample_count": 8,
+        "sample_probability": 0.015625
+      },
+      "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+      "exact_energy_recovered": false
+    },
+    {
+      "maxiter_budget": 20,
+      "seed": 7,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "optimizer_iterations": 19,
+      "objective_evaluations": 19,
+      "initial_expected_qubo_energy": 64676.49294065273,
+      "final_expected_qubo_energy": 54318.90252552599,
+      "expected_energy_reduction": 10357.590415126739,
+      "feasible_shots": 18,
+      "shots": 512,
+      "feasible_shot_fraction": 0.03515625,
+      "best_feasible_sample": {
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_004"
+        ],
+        "selected_count": 2,
+        "selected_cost_units": 9,
+        "budget_slack_residual": 0,
+        "qubo_energy": -11.315999999991618,
+        "sample_count": 10,
+        "sample_probability": 0.01953125
+      },
+      "best_feasible_energy_gap_from_exact": 0,
+      "exact_energy_recovered": true
+    },
+    {
+      "maxiter_budget": 20,
+      "seed": 42,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "optimizer_iterations": 18,
+      "objective_evaluations": 18,
+      "initial_expected_qubo_energy": 64831.20247191729,
+      "final_expected_qubo_energy": 52330.33519303297,
+      "expected_energy_reduction": 12500.867278884318,
+      "feasible_shots": 21,
+      "shots": 512,
+      "feasible_shot_fraction": 0.041015625,
+      "best_feasible_sample": {
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_002"
+        ],
+        "selected_count": 2,
+        "selected_cost_units": 14,
+        "budget_slack_residual": 0,
+        "qubo_energy": -11.07050000000163,
+        "sample_count": 8,
+        "sample_probability": 0.015625
+      },
+      "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+      "exact_energy_recovered": false
+    },
+    {
+      "maxiter_budget": 60,
+      "seed": 7,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "optimizer_iterations": 19,
+      "objective_evaluations": 19,
+      "initial_expected_qubo_energy": 64676.49294065273,
+      "final_expected_qubo_energy": 54318.90252552599,
+      "expected_energy_reduction": 10357.590415126739,
+      "feasible_shots": 18,
+      "shots": 512,
+      "feasible_shot_fraction": 0.03515625,
+      "best_feasible_sample": {
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_004"
+        ],
+        "selected_count": 2,
+        "selected_cost_units": 9,
+        "budget_slack_residual": 0,
+        "qubo_energy": -11.315999999991618,
+        "sample_count": 10,
+        "sample_probability": 0.01953125
+      },
+      "best_feasible_energy_gap_from_exact": 0,
+      "exact_energy_recovered": true
+    },
+    {
+      "maxiter_budget": 60,
+      "seed": 42,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "optimizer_iterations": 18,
+      "objective_evaluations": 18,
+      "initial_expected_qubo_energy": 64831.20247191729,
+      "final_expected_qubo_energy": 52330.33519303297,
+      "expected_energy_reduction": 12500.867278884318,
+      "feasible_shots": 21,
+      "shots": 512,
+      "feasible_shot_fraction": 0.041015625,
+      "best_feasible_sample": {
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_002"
+        ],
+        "selected_count": 2,
+        "selected_cost_units": 14,
+        "budget_slack_residual": 0,
+        "qubo_energy": -11.07050000000163,
+        "sample_count": 8,
+        "sample_probability": 0.015625
+      },
+      "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+      "exact_energy_recovered": false
+    }
+  ],
+  "interpretation": [
+    "The mean feasible-shot fraction increased from 2.734375% at maxiter 4 to 3.80859375% at budgets 20 and 60, an absolute gain of 1.07421875 percentage points.",
+    "Only seed 7 recovered the exact finite-input optimum at budgets 20 and 60; seed 42 remained at a feasible but suboptimal portfolio with an energy gap of approximately 0.2455.",
+    "At the 20 and 60 budgets, COBYLA stopped successfully after 18 or 19 objective evaluations. Increasing the cap from 20 to 60 made no difference for these two seeds.",
+    "At budget 4, both seeds stopped because the objective-evaluation cap was reached. Seed 42's expected QUBO energy slightly increased from its initial value despite feasible samples being observed.",
+    "The QUBO expected-energy reductions are reported separately from feasible portfolio quality; the large expected-energy scale reflects penalty contributions and must not be interpreted as a direct improvement in field-campaign utility.",
+    "This is a two-seed, one-input, ideal statevector pilot. It does not establish general QAOA performance, hardware behaviour, quantum speedup or quantum advantage."
+  ]
+}
