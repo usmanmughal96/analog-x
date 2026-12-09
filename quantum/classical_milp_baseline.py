@@ -244,10 +244,12 @@ def solve_milp(
     }
 
 
-def generate_synthetic_problem(candidate_count: int, seed: int) -> dict[str, Any]:
+def generate_synthetic_problem(candidate_count: int, seed: int, selected_site_count: int = 3) -> dict[str, Any]:
     """Create a deterministic algorithm-stress input, not a real site catalogue."""
-    if candidate_count < 5:
-        raise ValueError("Synthetic candidate_count must be at least five")
+    if candidate_count < 4:
+        raise ValueError("Synthetic candidate_count must be at least four")
+    if selected_site_count < 1 or selected_site_count > candidate_count:
+        raise ValueError("selected_site_count must be between one and candidate_count")
 
     rng = random.Random(seed + 7919 * candidate_count)
     objective_names = [
@@ -268,7 +270,7 @@ def generate_synthetic_problem(candidate_count: int, seed: int) -> dict[str, Any
             "evidence_state": "synthetic_algorithm_benchmark_only",
         })
 
-    selected_count = 3
+    selected_count = int(selected_site_count)
     cheapest_costs = sorted(int(site["cost_units"]) for site in sites)[:selected_count]
     budget = sum(cheapest_costs) + selected_count * 4
     return {
