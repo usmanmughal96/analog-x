@@ -213,6 +213,22 @@ Full machine-readable output: [qaoa_robustness_sweep_2026-12-07.json](../data/qu
 All runs use ideal local StatevectorEstimator/StatevectorSampler simulation. No IBM QPU, device noise or remote job is involved. No quantum advantage, field logistics, campaign suitability or planetary mission claim is supported.
 
 
+## Optimiser-budget convergence study
+
+The first matched pilot exposed a low feasible-shot rate at the four-evaluation COBYLA cap. The next controlled step keeps the same deterministic four-candidate synthetic input, exact enumeration reference, hard-constrained MILP reference, QAOA depth and seeded initial angles, while increasing only the COBYLA maximum-evaluation budget.
+
+Default study: seeds 7 and 42; budgets 4, 20 and 60; one QAOA repetition; 512 shots per run. Each seed uses the same seeded-random initial angles at each budget. The report retains the full expected-QUBO-energy trace, optimizer status/message, iteration and evaluation counts, feasible-shot fraction, best feasible portfolio, and best-feasible energy gap from exact. It also computes paired per-seed gap improvement against the first (four-evaluation) budget. Expected energy and feasible-sample quality are deliberately reported separately: lower expected QUBO energy does not necessarily mean better feasible portfolios.
+
+Run from the repository root:
+
+    python quantum/qaoa_convergence_study.py --problem-seed 20261210 --qaoa-seeds 7 42 --budgets 4 20 60 --reps 1 --shots 512 --output /tmp/analogx_qaoa_convergence.json
+
+Run tests:
+
+    python -m unittest tests.test_qaoa_convergence_study -v
+
+GitHub Actions runs this study twice under different Python hash seeds, requires byte-identical JSON, and stores the report as a 30-day artifact. The six-run study is still one synthetic, ideal-statevector pilot with two starts; COBYLA reaching its evaluation cap is not convergence, and the results do not establish noisy-hardware performance, speedup or quantum advantage.
+
 ## Limits and next work
 
 - Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.
