@@ -1,0 +1,59 @@
+name: Prithvi catalogue and HLS input contract
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/geoai/huggingface_model_catalog.json"
+      - "data/geoai/prithvi_hls_stack_manifest.template.json"
+      - "scripts/validate_prithvi_hls_manifest.py"
+      - "tests/test_prithvi_hls_manifest.py"
+      - "geoai-models.html"
+      - "service-worker.js"
+      - ".github/workflows/prithvi-hls-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/geoai/**"
+      - "scripts/validate_prithvi_hls_manifest.py"
+      - ".github/workflows/prithvi-hls-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prithvi-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Validate JSON catalogue and empty manifest schema
+        run: |
+          python -m json.tool data/geoai/huggingface_model_catalog.json > /dev/null
+          python -m json.tool data/geoai/prithvi_hls_stack_manifest.template.json > /dev/null
+          python -m py_compile scripts/validate_prithvi_hls_manifest.py
+      - name: Run Prithvi input-contract and portal tests
+        run: |
+          python -m unittest tests.test_prithvi_hls_manifest -v
+          python scripts/validate_prithvi_hls_manifest.py
+      - name: Assert catalogue is metadata-only
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          catalog = json.loads(Path("data/geoai/huggingface_model_catalog.json").read_text(encoding="utf-8"))
+          manifest = json.loads(Path("data/geoai/prithvi_hls_stack_manifest.template.json").read_text(encoding="utf-8"))
+          assert catalog["model_count"] == 15
+          assert len(catalog["datasets"]) == 8
+          assert all(row["weights_downloaded"] is False for row in catalog["models"])
+          assert all(row["inference_run"] is False for row in catalog["models"])
+          assert manifest["status"] == "awaiting_approved_hls_chips"
+          assert manifest["samples"] == []
+          assert manifest["readiness"]["ready_for_inference"] is False
+          print("Prithvi model catalogue and HLS input contract are metadata-only; no model weights or predictions are claimed.")
+          PY
