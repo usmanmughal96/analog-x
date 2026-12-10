@@ -135,7 +135,7 @@ def build_pack() -> dict[str, Any]:
             "compatibility_reasons": [
                 "The current pack contains scene-level index summaries, not six-band raster chips.",
                 "The existing profiles use Sentinel-2 L2A and a 20 m common grid; they are not HLS 30 m input stacks.",
-                "The current profiles are single-scene summaries rather than the required model-ready multi-temporal tensors.",
+                "The current profiles are single-scene summaries rather than four-frame model-ready multi-temporal tensors.",
                 "No independent training labels or expert-adjudicated image annotations are available.",
             ],
             "weights_downloaded": False,
