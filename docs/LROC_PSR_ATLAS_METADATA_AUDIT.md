@@ -25,7 +25,7 @@ The Shackleton detail page publishes:
 | Coverage (%) | 65 |
 | Data Quality | 1 |
 
-The Atlas list page exposes **Coverage (%)** and **Data Quality** as separate columns. The public detail and list pages inspected here do not define the numeric Data Quality code or its allowed values. The number 1 must therefore remain a literal catalogue field: do not interpret it as high quality, low quality, a pass/fail result, a probability, or a score. Likewise, do not infer the denominator or exact meaning of the Coverage (%) field from its label alone.
+The Atlas list page exposes **Coverage (%)** and **Data Quality** as separate columns. The Atlas metadata PDF's Table 1 now resolves the Coverage definition: it is the **percent of the PSR with quality NAC coverage**, and quality coverage means image areas in which features are identifiable. Therefore the published value 65 is an image-coverage descriptor for the PSR record. It is not the percentage of the PSR in permanent shadow, percentage ice-bearing area, uncertainty, probability or an operational-coverage guarantee. The metadata table does not define the separate numeric **Data Quality** field or its allowed values. The Shackleton value 1 must therefore remain a literal catalogue field: do not interpret it as high quality, low quality, pass/fail, a probability, or a score.
 
 The Atlas entry's centroid is metadata. A centroid falling inside an ANALOG-X AOI is a point-in-polygon check; it is not evidence that the Atlas record's full boundary intersects the AOI. Do not substitute the catalogue area or perimeter for a source polygon.
 
@@ -57,3 +57,12 @@ It is not independent-sensor validation: both mapped products use LOLA-derived t
 ## Recommended release wording
 
 > ANALOG-X compared the PGDA mapped-PSR inventory with the LROC South Pole companion PSR vector product over the Shackleton study window and found strong geometric consistency (union IoU 0.954261 in the shared projected map plane). The LROC Shackleton Atlas entry publishes Coverage = 65 and Data Quality = 1; the public record pages inspected do not define the numeric Data Quality code. The comparison does not establish water ice or operational suitability.
+
+
+## Metadata PDF clarification — 10 December 2026
+
+The publisher's [PSR Atlas metadata PDF, section 3.1, Table 1](https://lroc.im-ldi.com/atlases/psr/psr.pdf#page=15) explicitly defines Coverage (%) as “Percent quality NAC coverage of PSR” and clarifies that quality NAC coverage areas have identifiable features. This resolves the meaning of the 65% field: it measures image coverage quality for the PSR polygon, not illumination frequency, ice occurrence or safety.
+
+The same metadata table does not define the Atlas's separate Data Quality field. The page continues to publish Data Quality = 1 for Shackleton, but neither the field table nor the Shackleton record explains the code's semantics or permitted values. Do not borrow the unrelated DATA_QUALITY_ID bitmask from another LROC PDS product family. Keep this Atlas-specific code uninterpreted until LROC/ASU supplies an Atlas-specific dictionary or written clarification.
+
+**Release state:** Coverage semantics resolved from the official Atlas metadata PDF; Data Quality code semantics remain unresolved.
