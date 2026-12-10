@@ -22,6 +22,19 @@ The Agent Bay's deterministic offline engine now inspects the full ten-site cura
 
 The mission simulator stores educational XP and quiz completion in the browser. These game points do not enter candidate triage, evidence completeness, planetary terrain comparisons or any scientific calculation.
 
+
+## Space Intelligence orchestration update — 10 December 2026
+
+The implementation branch adds source-grounded tools for nine allow-listed data/model/field/engineering lookups, BM25 lexical Science Library retrieval, deterministic Prithvi model-capability matching, field equipment and calibration-method lookup, Roman Space Telescope engineering-reference lookup, a citation URL-membership audit and bounded run manifests.
+
+An optional Deep mode uses the same hosted gpt-oss-20b model for three concurrent role-specific advisory prompts, followed by Mission Director synthesis. These are same-model task roles, not three independent models, independent expert reviewers, AGI or superintelligence. Standard mode remains available with a smaller call budget. Deep mode increases account quota use and can fail when the free allocation is exhausted.
+
+The browser Agent Bay connects to a real /health and /analyze Worker API flow. Its offline mode is a deterministic rule-based evidence summary, not a hidden or simulated LLM response. A citation-membership audit can flag URLs absent from the evidence bundle, but it cannot establish that a source semantically supports a generated sentence.
+
+**Deployment status:** the latest reviewed GitHub Actions Cloudflare workflow had empty CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets, so the real Worker deploy step was skipped after Wrangler dry-run. Do not describe the hosted LLM as live until the owner adds the secrets, deploys the Worker and verifies GET /health reports ai_enabled: true. No Cloudflare credential is included in the browser or repository.
+
+**Capability terminology:** the accurate description is bounded, source-grounded Space Science Intelligence. The current application does not demonstrate AGI or artificial superintelligence. It does not autonomously command hardware, conduct fieldwork, create scientific labels, publish evidence or certify mission safety.
+
 ## Foundation-model capability status — 11 December 2026
 
 The portal now catalogs IBM/NASA Prithvi-EO-2.0 (Earth observation) and Prithvi-WxC-1.0 (Earth weather/climate) model families and exposes an auditable input/readiness report. The smallest Prithvi-EO-2.0 tiny-TL checkpoint is 129 MB and its model card declares Apache-2.0; the 100M-TL variant is the first proposed substantive Earth-imagery backbone after data/label gates. Prithvi-WxC is a 2.3B-parameter, 160-variable MERRA-2 model; the base model card declares CDLA-Permissive-2.0 and the rollout card declares Apache-2.0. The listed WxC checkpoint is approximately 28.4 GB.
