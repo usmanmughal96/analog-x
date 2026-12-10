@@ -140,6 +140,8 @@ test("foundation model lookup explicitly rejects Moon/Mars model interpretation"
     mission_target: "Moon",
     limit: 5
   });
+  assert.equal(result.status, "no_compatible_moon_mars_models");
+  assert.equal(result.compatible_model_count, 0);
   assert.ok(result.results.length > 0);
   assert.ok(result.results.every(model => model.target_compatibility.includes("NOT a Moon/Mars model")));
   assert.ok(result.results.every(model => model.status === "catalogued_not_downloaded_no_inference"));
@@ -221,3 +223,36 @@ test("run manifest enforces a bounded, non-actuating workflow record", () => {
   assert.equal(manifest.external_side_effects.science_labels_created, false);
   assert.equal(manifest.phases.find(x => x.id === "independent_human_review").status, "not_performed");
 });
+
+
+test("Deep manifest records five-call ceiling and advisory parallel reviews", () => {
+  const startedAt = Date.parse("2026-12-10T12:00:00.000Z");
+  const manifest = buildRunManifest({
+    runId: "deep-run-002",
+    startedAtMs: startedAt,
+    body: { mission_target: "Moon", objective: "polar illumination", evidence_mode: "strict", orchestration_mode: "deep" },
+    candidates: ["shackleton_rim"],
+    agents: [{ agent: "EVIDENCE INTEGRITY OFFICER" }],
+    modelResult: {
+      model_calls: 5,
+      maximum_model_calls: 5,
+      tool_trace: [{ tool: "search_science_library" }],
+      parallel_specialist_reviews: [
+        { status: "advisory_response" },
+        { status: "advisory_response" },
+        { status: "advisory_response" }
+      ]
+    },
+    model: "@cf/openai/gpt-oss-20b",
+    maxCandidates: 5
+  });
+  assert.equal(manifest.request_scope.orchestration_mode, "deep");
+  assert.equal(manifest.budgets.maximum_model_calls, 5);
+  assert.equal(manifest.budgets.model_calls_completed, 5);
+  const phase = manifest.phases.find(x => x.id === "parallel_llm_specialist_reviews");
+  assert.equal(phase.status, "completed");
+  assert.equal(phase.reviewer_count, 3);
+  assert.equal(phase.independent_human_review, false);
+  assert.equal(manifest.phases.find(x => x.id === "independent_human_review").status, "not_performed");
+});
+
