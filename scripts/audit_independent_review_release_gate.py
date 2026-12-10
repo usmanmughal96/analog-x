@@ -78,8 +78,10 @@ def build_report(
     atfa_case_rows = atfa_packet.get("cases", [])
     atfa_cases = int(atfa_packet.get("case_count", len(atfa_case_rows) if isinstance(atfa_case_rows, list) else 0))
     atfa_reviews = int(atfa_packet.get("review_summary", {}).get("reviews_received", 0))
-    label_count = int(labels.get("labels", {}).get("count", 0))
-    observation_count = int(observations.get("observations", {}).get("count", 0))
+    label_rows = labels.get("labels", [])
+    observation_rows = observations.get("observations", [])
+    label_count = len(label_rows) if isinstance(label_rows, list) else int(label_rows.get("count", 0))
+    observation_count = len(observation_rows) if isinstance(observation_rows, list) else int(observation_rows.get("count", 0))
 
     checks = {
         "owner_notice_has_all_required_fields": not unresolved_fields,
