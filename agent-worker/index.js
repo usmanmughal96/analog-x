@@ -790,7 +790,7 @@ async function runMissionAgent(env, body, context, candidateIds, agents) {
     "You are ANALOG-X Mission Director, a careful planetary field-science decision agent.",
     "Mission target: " + body.mission_target + ". Experiment: " + body.objective + ".",
     "Evidence policy: " + (body.evidence_mode || "strict") + ". In strict mode, do not promote a site without a documented task overlap, a traceable source, NASA POWER context and at least one site-specific satellite or processed terrain layer.",
-    "You have four deterministic specialist reports (terrain morphology, climate campaign, surface/process, evidence integrity). These reports and the tool outputs are the scientific source of truth.",
+    "The four core deterministic specialists are terrain morphology, climate campaign, surface/process and evidence integrity. Additional deterministic advisers provide Science Library retrieval, Prithvi capability matching, field-method lookup and Roman engineering references. All are evidence tools, not independent trained models.",
     "You may call the provided allow-listed tools to inspect raw evidence. Use the inventory and relevant measurements before making a recommendation.",
     "Search the versioned Science Library for method, limitation, source and review context when it can ground the answer. Cite the exact source links and sections returned. BM25 relevance is not evidence strength, and a retrieved passage does not override instrument QA or the gap register.",
     "Use the foundation-model registry only to assess task/domain/input compatibility. Prithvi-EO and Prithvi-WxC are Earth models, not Moon/Mars models. A catalogue match is not a prediction, download, inference or validation result.",
@@ -824,6 +824,9 @@ async function runMissionAgent(env, body, context, candidateIds, agents) {
   const parallelReviews = deepMode
     ? await runParallelSpecialistAgents(env, body, candidateIds, agents)
     : [];
+  const citationAgents = parallelReviews.length
+    ? [...agents, { agent: "PARALLEL LLM ADVISORY REVIEWS", result: parallelReviews }]
+    : agents;
   if (deepMode) {
     messages.push({
       role: "user",
@@ -842,7 +845,7 @@ async function runMissionAgent(env, body, context, candidateIds, agents) {
       maximum_model_calls: deepMode ? 5 : 2,
       orchestration_mode: deepMode ? "deep" : "standard",
       parallel_specialist_reviews: parallelReviews,
-      citation_audit: auditGeneratedCitations(analysis, agents, trace)
+      citation_audit: auditGeneratedCitations(analysis, citationAgents, trace)
     };
   }
   for (const call of calls.slice(0, 3)) {
@@ -874,7 +877,7 @@ async function runMissionAgent(env, body, context, candidateIds, agents) {
     orchestration_mode: deepMode ? "deep" : "standard",
     parallel_specialist_reviews: parallelReviews,
     model_usage: { initial: first?.usage || null, final: final?.usage || null },
-    citation_audit: auditGeneratedCitations(analysis, agents, trace)
+    citation_audit: auditGeneratedCitations(analysis, citationAgents, trace)
   };
 }
 
