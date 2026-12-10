@@ -16,6 +16,23 @@ on:
         required: true
         default: "30"
         type: string
+      terrain_mode:
+        description: Select the 5 m Site04 or wider 80 m full-window terrain pathway
+        required: true
+        default: "site04_5m"
+        type: choice
+        options:
+          - site04_5m
+          - wide_area_80m
+      observer_grid:
+        description: Odd observer grid size (3, 5 or 7)
+        required: true
+        default: "5"
+        type: choice
+        options:
+          - "3"
+          - "5"
+          - "7"
 
 permissions:
   contents: write
@@ -40,25 +57,55 @@ jobs:
       - name: Cache verified LOLA Site04 source rasters
         uses: actions/cache@v4
         with:
-          path: data/raw/lola_site04_5m
-          key: analogx-lola-site04-5m-pgda-v1
+          path: |
+            data/raw/lola_site04_5m
+            data/raw/lola_mit_80m
+          key: analogx-lola-source-rasters-v2
+
       - name: Install geospatial and SPICE dependencies
         run: python -m pip install --upgrade numpy rasterio pyproj scipy requests spiceypy
       - name: Ensure original Site04 rasters are complete and verified
+        if: inputs.terrain_mode == 'site04_5m'
         run: python scripts/rebuild_shackleton_lola_5m.py
-      - name: Compile mission-window illumination model
-        run: python -m py_compile scripts/model_shackleton_mission_illumination.py
-      - name: Test mission interval and horizon calculations
-        run: python -m unittest tests.test_shackleton_mission_illumination
+      - name: Ensure wider LOLA 80 m source rasters are downloaded and decoded
+        if: inputs.terrain_mode == 'wide_area_80m'
+        run: python scripts/build_lunar_south_pole_lola_80m.py
+      - name: Compile both mission-window illumination models
+        run: |
+          python -m py_compile scripts/model_shackleton_mission_illumination.py
+          python -m py_compile scripts/model_shackleton_mission_illumination_80m.py
+      - name: Test mission interval, horizon and wide-area support calculations
+        run: |
+          python -m unittest tests.test_shackleton_mission_illumination
+          python -m unittest tests.test_shackleton_mission_illumination_80m
       - name: Compute requested mission-window illumination
         env:
           START_UTC: ${{ inputs.start_utc }}
           END_UTC: ${{ inputs.end_utc }}
           STEP_MINUTES: ${{ inputs.step_minutes }}
+          TERRAIN_MODE: ${{ inputs.terrain_mode }}
+          OBSERVER_GRID: ${{ inputs.observer_grid }}
         run: |
-          python scripts/model_shackleton_mission_illumination.py \
-            --start-utc "$START_UTC" \
-            --end-utc "$END_UTC" \
-            --step-minutes "$STEP_MINUTES"
+          if [ "$TERRAIN_MODE" = "site04_5m" ]; then
+            OUTPUT_PATH="data/moon/shackleton_mission_illumination.json"
+            python scripts/model_shackleton_mission_illumination.py \
+              --start-utc "$START_UTC" \
+              --end-utc "$END_UTC" \
+              --step-minutes "$STEP_MINUTES" \
+              --observer-grid "$OBSERVER_GRID" \
+              --output "$OUTPUT_PATH"
+          elif [ "$TERRAIN_MODE" = "wide_area_80m" ]; then
+            OUTPUT_PATH="data/moon/shackleton_illumination_80m.json"
+            python scripts/model_shackleton_mission_illumination_80m.py \
+              --start-utc "$START_UTC" \
+              --end-utc "$END_UTC" \
+              --step-minutes "$STEP_MINUTES" \
+              --observer-grid "$OBSERVER_GRID" \
+              --output "$OUTPUT_PATH"
+          else
+            echo "Unsupported terrain mode: $TERRAIN_MODE" >&2
+            exit 2
+          fi
+          echo "OUTPUT_PATH=$OUTPUT_PATH" >> "$GITHUB_ENV"
       - name: Commit model output and kernel provenance
-        run: bash scripts/commit_generated_data.sh "Build Shackleton mission-window SPICE and local-horizon illumination" data/moon/shackleton_mission_illumination.json
+        run: bash scripts/commit_generated_data.sh "Build Shackleton mission-window SPICE illumination ($TERRAIN_MODE)" "$OUTPUT_PATH"
