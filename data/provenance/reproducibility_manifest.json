@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-10T18:15:53+00:00",
-  "repository_commit_before_manifest_commit": "70dc67500601c61627e41a1a9e3a47f3f894a85e",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-10T18:18:49+00:00",
+  "repository_commit_before_manifest_commit": "607ce68433055b39c597a61307198b1c5e4a9f95",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 476,
+  "file_count": 477,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 72464,
-      "sha256": "cc0f4a961be4a78f21dde5f8087f4c2b6f6cdf85b22eada6520401d30978b52f",
+      "size_bytes": 72458,
+      "sha256": "54dc347ad1c73bb107ccc89b4d868574533c5a573facc8295f97db1c9f69f7d0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1158,6 +1158,12 @@
       "path": "data/moon/mit_lola_diagnostic/report.json",
       "size_bytes": 20100,
       "sha256": "5d1e3ef099a10c958adabb58c9476c1c2246bc0e3aba0ed36a81967ae7bdf9c4",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/moon/shackleton_2027_calendar_year_illumination_baseline.json",
+      "size_bytes": 4157430,
+      "sha256": "1be59211ab3f69dcd73b5d39ef3d3ca8c649a0aedff8c5e55eb5bb79ba5f7a04",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2045,7 +2051,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "f391c9ee80d947b2db17496aa061b5262779011c188f5b0bcc4f86e99823bd59",
+      "sha256": "b45481aa7d8b8b27864fb683fc5972e457a454406311ecd1e03f4b8bd9532a47",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2542,8 +2548,8 @@
     },
     {
       "path": "scripts/model_shackleton_mission_illumination.py",
-      "size_bytes": 31378,
-      "sha256": "5481e0754509b371dce622584934d2d4241ab1772e88ca11073845daf4c19dc6",
+      "size_bytes": 32982,
+      "sha256": "ddb0297d0094cd2841e206ee0166b51744fa87f542af09eae78ba992d78f2625",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2716,8 +2722,8 @@
     },
     {
       "path": "docs/ANALOG_SCOUTS_PROTOCOL.md",
-      "size_bytes": 10356,
-      "sha256": "e2106e715d74dc478fd759bd0b1b9fcdd62fc2bfad5d3011e2f4533b3f238782",
+      "size_bytes": 11072,
+      "sha256": "10cb446dd8f48111c0424df2c97f15803b428838dca7c839fd51fda9ddc3098a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2788,8 +2794,8 @@
     },
     {
       "path": "docs/CREWOPS_EVA_REHEARSAL_SPEC.md",
-      "size_bytes": 10558,
-      "sha256": "826e2292092313d8c9a65b157e9c43c0fbaec49448bd36cfc54476ed6932c416",
+      "size_bytes": 11682,
+      "sha256": "67dde31561e43e5e71ef72af32583fb4215430c6b985e176f01d46fa74c04d65",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3574,8 +3580,8 @@
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 12368,
-      "sha256": "9f476ad8d1532492f324a226f757c4928e6243c7fb22b7ee013964a028f88b7a",
+      "size_bytes": 12791,
+      "sha256": "8851160dc5a948dcc697ebbdf530e49d852652f8690abc762c5065c58c5eddd4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3610,8 +3616,8 @@
     },
     {
       "path": "tests/test_shackleton_mission_illumination.py",
-      "size_bytes": 6808,
-      "sha256": "cb12b4664bc64cd1e26223d0ce80cba57cbdf6f45155535585c6d1d3cd09617d",
+      "size_bytes": 8094,
+      "sha256": "4d149fec9827c4de8eed62fa05e109a14a7d1db0bbdb5a3c944b59d5c30d00d2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3718,8 +3724,8 @@
     },
     {
       "path": "assets/analogx-scouts.js",
-      "size_bytes": 23019,
-      "sha256": "fdb00a4d601187f62195364118bfa8fbb1d480dc4603f643262e44e10aee42d4",
+      "size_bytes": 24658,
+      "sha256": "12d9cbea54557339fb32515bbf3dbdabc7ac2535b18e83c56ed3773c451e4332",
       "evidence_class_hint": "method_or_documentation"
     },
     {
