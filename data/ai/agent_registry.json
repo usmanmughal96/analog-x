@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Space Intelligence Agent Registry",
+  "status": "workflow_roles_catalogued_current_specialists_remain_deterministic",
+  "agent_policy": {
+    "agentic_definition": "A bounded workflow in which an LLM plans/uses allow-listed tools and synthesizes source-linked evidence from specialist outputs. It is not a claim of AGI or superintelligence.",
+    "parallelism": "Independent specialist analyses may execute in parallel against an immutable evidence snapshot; their results are then reconciled by the Mission Director and deterministic verifier.",
+    "autonomy_boundary": "No external physical actions, mission commands, data publication, reviewer invitations, destructive database actions or procurement are delegated to the model.",
+    "human_approval": "Required for scientific labels, field evidence import, external reviewer invitations, mission/crew/vehicle decisions, data licensing and any consequential real-world operation.",
+    "truth_boundary": "Tool success and citation presence are machine-checkable; scientific correctness, independent validation and real-world suitability are not inferred from fluent model output."
+  },
+  "agents": [
+    {
+      "id": "mission_director",
+      "role": "LLM orchestrator and synthesis",
+      "execution": "one bounded hosted LLM",
+      "status": "implemented_in_worker_source_not_live_until_cloudflare_credentials_and_deployment",
+      "inputs": [
+        "user research question",
+        "mission target",
+        "evidence mode",
+        "candidate IDs",
+        "specialist reports",
+        "retrieved Science Library passages"
+      ],
+      "outputs": [
+        "research brief",
+        "tool trace",
+        "run manifest",
+        "citation audit"
+      ],
+      "limits": {
+        "max_tool_rounds": 1,
+        "max_tool_calls": 3,
+        "max_candidates": 5
+      }
+    },
+    {
+      "id": "terrain_morphology",
+      "role": "terrain specialist",
+      "execution": "deterministic computation",
+      "status": "implemented",
+      "inputs": [
+        "Copernicus DEM",
+        "LOLA/MOLA-derived terrain products"
+      ],
+      "outputs": [
+        "slope",
+        "local relief",
+        "support and coverage",
+        "reference comparison"
+      ],
+      "limits": {
+        "no_safety_certification": true
+      }
+    },
+    {
+      "id": "climate_campaign",
+      "role": "climate and campaign specialist",
+      "execution": "deterministic data analysis",
+      "status": "implemented",
+      "inputs": [
+        "NASA POWER climatology"
+      ],
+      "outputs": [
+        "monthly climate context",
+        "campaign windows"
+      ],
+      "limits": {
+        "not_weather_forecast": true
+      }
+    },
+    {
+      "id": "surface_process",
+      "role": "surface and process specialist",
+      "execution": "deterministic screening",
+      "status": "implemented",
+      "inputs": [
+        "Sentinel-2 L2A profiles",
+        "source registry"
+      ],
+      "outputs": [
+        "surface-context screen",
+        "process hypotheses"
+      ],
+      "limits": {
+        "no_mineral_or_ice_classification": true
+      }
+    },
+    {
+      "id": "evidence_integrity",
+      "role": "evidence quality specialist",
+      "execution": "deterministic checks",
+      "status": "implemented",
+      "inputs": [
+        "source registry",
+        "candidate data",
+        "QA and gap registers"
+      ],
+      "outputs": [
+        "evidence state",
+        "coverage",
+        "limits"
+      ],
+      "limits": {
+        "no_independent_review_claim": true
+      }
+    },
+    {
+      "id": "science_librarian",
+      "role": "source-grounded retrieval specialist",
+      "execution": "BM25 lexical retrieval",
+      "status": "implemented",
+      "inputs": [
+        "curated project document index"
+      ],
+      "outputs": [
+        "versioned passages",
+        "source links",
+        "sections",
+        "evidence classes"
+      ],
+      "limits": {
+        "relevance_is_not_evidence_strength": true
+      }
+    },
+    {
+      "id": "model_capability_advisor",
+      "role": "model-selection and input-compatibility specialist",
+      "execution": "deterministic registry matching",
+      "status": "planned_in_this_branch",
+      "inputs": [
+        "research task",
+        "foundation model registry"
+      ],
+      "outputs": [
+        "eligible model candidates",
+        "input mismatches",
+        "compute/license gates"
+      ],
+      "limits": {
+        "no_prediction_or_download": true
+      }
+    },
+    {
+      "id": "field_operations_planner",
+      "role": "measurement/equipment planning specialist",
+      "execution": "deterministic protocol lookup",
+      "status": "planned",
+      "inputs": [
+        "experiment objective",
+        "field equipment matrix",
+        "station protocol"
+      ],
+      "outputs": [
+        "measurement checklist",
+        "instrument/calibration fields",
+        "missing prerequisites"
+      ],
+      "limits": {
+        "planning_not_field_observation": true
+      }
+    },
+    {
+      "id": "independent_challenger",
+      "role": "adversarial evidence audit",
+      "execution": "deterministic citation/provenance checks",
+      "status": "planned_in_this_branch",
+      "inputs": [
+        "LLM answer",
+        "agent/tool evidence bundle"
+      ],
+      "outputs": [
+        "known citations",
+        "unmatched citations",
+        "verification limits",
+        "human-review flags"
+      ],
+      "limits": {
+        "does_not_prove_claim_semantics": true
+      }
+    },
+    {
+      "id": "independent_expert_review",
+      "role": "qualified human reviewer",
+      "execution": "human",
+      "status": "awaiting_owner_notice_and_external_reviewers",
+      "inputs": [
+        "blind review packet",
+        "source documents"
+      ],
+      "outputs": [
+        "documented scoped judgement",
+        "conflict declaration",
+        "confidence",
+        "limitations"
+      ],
+      "limits": {
+        "not_automatically_generated": true
+      }
+    }
+  ]
+}
