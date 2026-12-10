@@ -1,0 +1,33 @@
+name: Lunar mission-window request preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/validate_lunar_mission_window_request.py"
+      - "tests/test_lunar_mission_window_request.py"
+      - "data/moon/mission_window_request.template.json"
+      - ".github/workflows/lunar-mission-window-preflight.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/validate_lunar_mission_window_request.py"
+      - "data/moon/mission_window_request.template.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  request-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Validate fail-closed mission-window contract
+        run: |
+          python -m unittest tests.test_lunar_mission_window_request -v
+          python scripts/validate_lunar_mission_window_request.py
