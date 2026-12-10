@@ -25,7 +25,7 @@ MAX_CHARS = 1700
 
 
 def git_blob_sha1(raw: bytes) -> str:
-    header = f"blob {len(raw)}\\0".encode("ascii")
+    header = f"blob {len(raw)}".encode("ascii") + bytes([0])
     return hashlib.sha1(header + raw).hexdigest()
 
 
@@ -35,7 +35,7 @@ def section_slug(value: str) -> str:
 
 
 def extract_urls(value: str) -> list[str]:
-    found = re.findall(r"https?://[^\\s)<>\\]]+", value)
+    found = re.findall(r"https?://[^\s)>\]]+", value)
     return sorted({item.rstrip(".,;") for item in found})
 
 
@@ -45,7 +45,7 @@ def split_text(value: str, limit: int = MAX_CHARS) -> list[str]:
     while remaining:
         cut = min(limit, len(remaining))
         if cut < len(remaining):
-            paragraph = remaining.rfind("\\n\\n", 0, cut)
+            paragraph = remaining.rfind("\n\n", 0, cut)
             if paragraph > 650:
                 cut = paragraph
         part = remaining[:cut].strip()
@@ -71,7 +71,7 @@ def build_index() -> dict[str, Any]:
 
         def flush() -> None:
             nonlocal ordinal
-            body = "\\n".join(buffer).strip()
+            body = "\n".join(buffer).strip()
             buffer.clear()
             for part in split_text(body):
                 ordinal += 1
@@ -90,7 +90,7 @@ def build_index() -> dict[str, Any]:
                 })
 
         for line in content.splitlines():
-            heading = re.match(r"^#{1,3}\\s+(.+)$", line)
+            heading = re.match(r"^#{1,3}\s+(.+)$", line)
             if heading:
                 flush()
                 section = heading.group(1).strip()
@@ -130,7 +130,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Fail if the committed index is stale.")
     args = parser.parse_args()
-    payload = json.dumps(build_index(), ensure_ascii=False, indent=2) + "\\n"
+    payload = json.dumps(build_index(), ensure_ascii=False, indent=2) + "\n"
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8") != payload:
             raise SystemExit("Science Library index is stale; run python scripts/build_science_library.py")
