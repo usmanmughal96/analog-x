@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project": "ANALOG-X Space Intelligence Agent Registry",
-  "status": "workflow_roles_catalogued_current_specialists_remain_deterministic",
+  "status": "bounded_multi_specialist_and_optional_parallel_llm_review",
   "agent_policy": {
     "agentic_definition": "A bounded workflow in which an LLM plans/uses allow-listed tools and synthesizes source-linked evidence from specialist outputs. It is not a claim of AGI or superintelligence.",
-    "parallelism": "Independent specialist analyses may execute in parallel against an immutable evidence snapshot; their results are then reconciled by the Mission Director and deterministic verifier.",
+    "parallelism": "Deep mode dispatches three constrained role prompts to the same hosted LLM concurrently, followed by Mission Director synthesis. This is not three independent foundation models or human reviewers.",
     "autonomy_boundary": "No external physical actions, mission commands, data publication, reviewer invitations, destructive database actions or procurement are delegated to the model.",
     "human_approval": "Required for scientific labels, field evidence import, external reviewer invitations, mission/crew/vehicle decisions, data licensing and any consequential real-world operation.",
     "truth_boundary": "Tool success and citation presence are machine-checkable; scientific correctness, independent validation and real-world suitability are not inferred from fluent model output."
@@ -13,8 +13,8 @@
     {
       "id": "mission_director",
       "role": "LLM orchestrator and synthesis",
-      "execution": "one bounded hosted LLM",
-      "status": "implemented_in_worker_source_not_live_until_cloudflare_credentials_and_deployment",
+      "execution": "one bounded hosted LLM; Standard up to 2 calls, optional Deep up to 5 calls",
+      "status": "implemented_in_worker_source_live_deployment_requires_cloudflare_credentials_and_verification",
       "inputs": [
         "user research question",
         "mission target",
@@ -32,7 +32,10 @@
       "limits": {
         "max_tool_rounds": 1,
         "max_tool_calls": 3,
-        "max_candidates": 5
+        "max_candidates": 5,
+        "standard_model_calls_max": 2,
+        "deep_model_calls_max": 5,
+        "physical_side_effects": false
       }
     },
     {
@@ -128,7 +131,7 @@
       "id": "model_capability_advisor",
       "role": "model-selection and input-compatibility specialist",
       "execution": "deterministic registry matching",
-      "status": "planned_in_this_branch",
+      "status": "implemented_deterministic_registry_lookup",
       "inputs": [
         "research task",
         "foundation model registry"
@@ -146,7 +149,7 @@
       "id": "field_operations_planner",
       "role": "measurement/equipment planning specialist",
       "execution": "deterministic protocol lookup",
-      "status": "planned",
+      "status": "implemented_deterministic_method_registry_lookup_planning_only",
       "inputs": [
         "experiment objective",
         "field equipment matrix",
@@ -164,8 +167,8 @@
     {
       "id": "independent_challenger",
       "role": "adversarial evidence audit",
-      "execution": "deterministic citation/provenance checks",
-      "status": "planned_in_this_branch",
+      "execution": "deterministic citation URL-membership and provenance audit",
+      "status": "implemented_url_membership_only_semantic_review_human_required",
       "inputs": [
         "LLM answer",
         "agent/tool evidence bundle"
@@ -197,6 +200,80 @@
       ],
       "limits": {
         "not_automatically_generated": true
+      }
+    },
+    {
+      "id": "roman_engineering_librarian",
+      "role": "Roman technical-information lookup",
+      "execution": "deterministic ranked search over 22 pinned references",
+      "status": "implemented_reference_only",
+      "inputs": [
+        "Roman Observatory/WFI/Coronagraph reference catalogue"
+      ],
+      "outputs": [
+        "source-linked engineering references",
+        "limits and pinned revision"
+      ],
+      "limits": {
+        "not_moon_mars_trajectory": true,
+        "not_field_instrument_calibration": true
+      }
+    },
+    {
+      "id": "deep_terrain_challenger",
+      "role": "Deep-mode terrain and transferability challenger",
+      "execution": "parallel role-prompt call to same hosted LLM",
+      "status": "implemented_optional_advisory",
+      "inputs": [
+        "terrain specialist results",
+        "evidence register",
+        "Science Library passages"
+      ],
+      "outputs": [
+        "supported findings",
+        "caveats",
+        "unknowns"
+      ],
+      "limits": {
+        "not_independent_model": true,
+        "not_human_review": true
+      }
+    },
+    {
+      "id": "deep_campaign_planner",
+      "role": "Deep-mode campaign and field science planner",
+      "execution": "parallel role-prompt call to same hosted LLM",
+      "status": "implemented_optional_advisory",
+      "inputs": [
+        "climate results",
+        "surface/process results",
+        "field method lookup"
+      ],
+      "outputs": [
+        "campaign/field requirements",
+        "missing calibration/provenance"
+      ],
+      "limits": {
+        "not_field_observation": true,
+        "not_instrument_command": true
+      }
+    },
+    {
+      "id": "deep_adversarial_reviewer",
+      "role": "Deep-mode adversarial evidence reviewer",
+      "execution": "parallel role-prompt call to same hosted LLM",
+      "status": "implemented_optional_advisory",
+      "inputs": [
+        "all specialist and retrieval results"
+      ],
+      "outputs": [
+        "unsupported claims",
+        "counter-evidence",
+        "human-review flags"
+      ],
+      "limits": {
+        "not_independent_expert": true,
+        "not_ground_truth": true
       }
     }
   ]
