@@ -116,6 +116,7 @@
       const health = await response.json();
       if (!health.ok) throw new Error("Worker did not report a healthy status.");
       connectedHealth = health;
+      try { localStorage.setItem("analogx-agent-worker-endpoint", endpoint); } catch {}
       const mode = health.ai_enabled ? "hosted LLM enabled" : "data Scout only; LLM binding unavailable";
       setStatus("Connected · " + mode + " · " + (health.model || "model not reported") + " · API v" + (health.version || "unknown"), health.ai_enabled ? "success" : "error");
       const run = $("axAgentRunCloud");
@@ -341,6 +342,10 @@
 
   async function init() {
     bind();
+    try {
+      const savedEndpoint = localStorage.getItem("analogx-agent-worker-endpoint");
+      if (savedEndpoint && $("axAgentEndpoint")) $("axAgentEndpoint").value = savedEndpoint;
+    } catch {}
     await loadCandidateCatalogue();
     const runButton = $("axAgentRunCloud");
     if (runButton) runButton.disabled = true;
