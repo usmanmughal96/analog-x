@@ -60,6 +60,8 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
     instruments = bundle["instruments"]
     samples = bundle["samples"]
     raw_files = bundle["raw_files"]
+    if bundle.get("created_at_utc") is not None and not valid_utc(bundle.get("created_at_utc")):
+        errors.append("created_at_utc must be null or an ISO 8601 UTC timestamp ending in Z")
     if bundle.get("schema_version") != "1.0.0":
         errors.append("schema_version must be 1.0.0")
     if bundle.get("project") != "ANALOG-X Field Measurement Bundle":
