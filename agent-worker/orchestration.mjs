@@ -21,6 +21,7 @@ export function searchFoundationModels(registry, args) {
     ? args.mission_target : "Earth";
   const terms = [...new Set(tokens(query))];
   const entries = [];
+  const allRecords = [];
   let totalModelCount = 0;
   for (const family of registry?.families || []) {
     for (const model of [...(family.models || []), ...(family.task_models || [])]) {
@@ -36,6 +37,7 @@ export function searchFoundationModels(registry, args) {
         common_input_contract: family.common_input_contract || null,
         family_analogx_fit: family.analogx_fit || null
       };
+      allRecords.push(record);
       const unique = new Set(tokens(JSON.stringify(record)));
       const score = terms.reduce((sum, token) => sum + (unique.has(token) ? 1 : 0), 0);
       if (score > 0) entries.push({ record, score });
@@ -43,13 +45,18 @@ export function searchFoundationModels(registry, args) {
   }
   const ranked = entries.sort((a, b) => b.score - a.score || a.record.id.localeCompare(b.record.id))
     .slice(0, limit);
+  const displayRows = target === "Earth"
+    ? ranked
+    : (ranked.length ? ranked : allRecords.sort((a, b) => a.id.localeCompare(b.id)).slice(0, limit))
+      .map(item => ({ record: item.record || item, score: item.score || 0 }));
   return {
-    status: ranked.length ? "catalogue_matches" : "no_catalogue_match",
+    status: target !== "Earth" ? "no_compatible_moon_mars_models" : ranked.length ? "catalogue_matches" : "no_catalogue_match",
     query,
     requested_target: target,
     total_catalogued_model_count: totalModelCount,
     matched_model_count: entries.length,
-    results: ranked.map(({ record, score }) => ({
+    compatible_model_count: target === "Earth" ? ranked.length : 0,
+    results: displayRows.map(({ record, score }) => ({
       id: record.id,
       repo: record.repo,
       family_id: record.family_id,
