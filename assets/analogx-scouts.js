@@ -180,7 +180,29 @@ function summarizeGroup(group,tolerance){
   cluster.members.forEach(function(m){votes[m.label]=(votes[m.label]||0)+1;if(m.contributor_code&&codes.indexOf(m.contributor_code)<0)codes.push(m.contributor_code);});
   return {centroid_normalized:cluster.centroid,observation_count:cluster.members.length,coded_contributor_count:codes.length,label_votes:votes,labels_disagree:Object.keys(votes).length>1,observations:cluster.members.map(function(m){return{contributor_code:m.contributor_code,label:m.label,confidence:m.confidence,coordinates:m.coordinates};}),review_state:codes.length>=2?"multi_code_proximity_candidate_for_expert_review":"single_coded_observation"};
  });
- return {campaign_id:group.campaign_id,target_body_or_environment:group.target,task_id:group.task,source_image_sha256:group.sha,source_dataset_or_accession_ids:group.source_ids,contribution_file_count:group.responses.length,coded_contributor_count:group.coded_contributors.length,uncoded_contribution_count:group.uncoded_count,duplicate_contributor_codes:group.duplicate_codes,annotation_count:group.responses.reduce(function(n,r){return n+r.record.annotations.length;},0),geometry_counts:geometryCounts,label_counts:labelCounts,point_proximity_tolerance_normalized_coordinate_distance:tolerance,candidate_point_proximity_groups:pointGroups,multi_code_point_proximity_group_count:pointGroups.filter(function(g){return g.coded_contributor_count>=2;}).length,uncoded_point_annotations_excluded_from_proximity_groups:uncodedPointAnnotations,line_annotations_retained_unclustered:lines,interpretation_limit:"Point groups are heuristic normalized-image-coordinate proximity clusters with at most one observation per contributor code in each group. They are not object matching, validated agreement, expert adjudication or analog labels. Lines remain unclustered."};
+ var agreementPairs=0,agreeingPairs=0,agreementGroups=0;
+ pointGroups.forEach(function(pointGroup){
+  var observations=pointGroup.observations;
+  if(pointGroup.coded_contributor_count<2||observations.length<2)return;
+  agreementGroups++;
+  for(var i=0;i<observations.length;i++){
+   for(var j=i+1;j<observations.length;j++){
+    agreementPairs++;
+    if(observations[i].label===observations[j].label)agreeingPairs++;
+   }
+  }
+ });
+ var pairwiseAgreement={
+  method:"raw_pairwise_nominal_label_agreement_on_heuristic_point_groups",
+  status:agreementPairs>0?"descriptive_candidate_only":"not_estimable_no_multi_contributor_point_groups",
+  matched_point_group_count:agreementGroups,
+  point_pair_count:agreementPairs,
+  agreeing_point_pairs:agreeingPairs,
+  raw_pairwise_label_agreement:agreementPairs>0?agreeingPairs/agreementPairs:null,
+  chance_corrected:false,
+  interpretation_limit:"This raw pairwise fraction is conditional on greedy normalized-image-coordinate proximity groups. It is not chance-corrected kappa, a geometry-matching validation, contributor-independence proof, consensus, expert correctness or scientific ground truth."
+ };
+ return {campaign_id:group.campaign_id,target_body_or_environment:group.target,task_id:group.task,source_image_sha256:group.sha,source_dataset_or_accession_ids:group.source_ids,contribution_file_count:group.responses.length,coded_contributor_count:group.coded_contributors.length,uncoded_contribution_count:group.uncoded_count,duplicate_contributor_codes:group.duplicate_codes,annotation_count:group.responses.reduce(function(n,r){return n+r.record.annotations.length;},0),geometry_counts:geometryCounts,label_counts:labelCounts,point_proximity_tolerance_normalized_coordinate_distance:tolerance,candidate_point_proximity_groups:pointGroups,multi_code_point_proximity_group_count:pointGroups.filter(function(g){return g.coded_contributor_count>=2;}).length,pairwise_point_label_agreement:pairwiseAgreement,uncoded_point_annotations_excluded_from_proximity_groups:uncodedPointAnnotations,line_annotations_retained_unclustered:lines,interpretation_limit:"Point groups are heuristic normalized-image-coordinate proximity clusters with at most one observation per contributor code in each group. Their pairwise label agreement is raw and conditional on that matching; it is not kappa, consensus, expert adjudication or analog labels. Lines remain unclustered."};
 }
 function renderReview(){
  $("clearReview").disabled=state.imported.length===0;$("exportReview").disabled=!state.reviewReport;
@@ -188,7 +210,9 @@ function renderReview(){
  $("contributionReport").innerHTML=state.reviewReport.groups.map(function(g,i){
   var labels=Object.keys(g.label_counts).sort().map(function(k){return "<span>"+esc(k)+": "+g.label_counts[k]+"</span>";}).join("");
   var overlap=g.candidate_point_proximity_groups.filter(function(c){return c.coded_contributor_count>=2;}).length;
-  return '<article class="review-card"><b>Image batch '+(i+1)+' · '+esc(g.task_id)+' · '+esc(g.target_body_or_environment)+'</b><small>'+g.contribution_file_count+' contribution(s) · '+g.coded_contributor_count+' coded contributor(s) · '+g.uncoded_contribution_count+' uncoded response(s) · SHA-256 '+esc(g.source_image_sha256.slice(0,16))+'…</small><div class="review-pills">'+labels+'</div><p>'+g.annotation_count+' annotation(s) · '+overlap+' point group(s) with multiple observations · '+g.uncoded_point_annotations_excluded_from_proximity_groups+' uncoded point(s) excluded from contributor overlap · '+g.line_annotations_retained_unclustered+' line(s) retained unclustered.</p>'+(g.duplicate_contributor_codes.length?'<p class="review-warning">Duplicate codes: '+esc(g.duplicate_contributor_codes.join(", "))+'</p>':'')+(g.candidate_point_proximity_groups.some(function(x){return x.labels_disagree;})?'<p class="review-warning">Potential label disagreement detected. Preserve for adjudication.</p>':'')+'</article>';
+  var agreement=g.pairwise_point_label_agreement||{};
+  var agreementText=agreement.point_pair_count?Math.round(agreement.raw_pairwise_label_agreement*100)+"% raw pairwise agreement across "+agreement.point_pair_count+" candidate point pair(s)":"not estimable (no multi-contributor point pairs)";
+  return '<article class="review-card"><b>Image batch '+(i+1)+' · '+esc(g.task_id)+' · '+esc(g.target_body_or_environment)+'</b><small>'+g.contribution_file_count+' contribution(s) · '+g.coded_contributor_count+' coded contributor(s) · '+g.uncoded_contribution_count+' uncoded response(s) · SHA-256 '+esc(g.source_image_sha256.slice(0,16))+'…</small><div class="review-pills">'+labels+'</div><p>'+g.annotation_count+' annotation(s) · '+overlap+' point group(s) with multiple observations · '+g.uncoded_point_annotations_excluded_from_proximity_groups+' uncoded point(s) excluded from contributor overlap · '+g.line_annotations_retained_unclustered+' line(s) retained unclustered.</p><p>Candidate point-label agreement: '+esc(agreementText)+' (descriptive only, not consensus).</p>'+(g.duplicate_contributor_codes.length?'<p class="review-warning">Duplicate codes: '+esc(g.duplicate_contributor_codes.join(", "))+'</p>':'')+(g.candidate_point_proximity_groups.some(function(x){return x.labels_disagree;})?'<p class="review-warning">Potential label disagreement detected. Preserve for adjudication.</p>':'')+'</article>';
  }).join("");
 }
 async function importContributionFiles(fileList){
