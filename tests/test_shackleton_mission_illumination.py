@@ -6,6 +6,7 @@ from rasterio.transform import Affine
 
 from scripts.model_shackleton_mission_illumination import (
     build_sample_times,
+    build_observer_grid,
     calculate_horizon_profile,
     conservative_horizon_at_azimuth,
     longest_false_run,
@@ -155,6 +156,31 @@ class MissionIlluminationTests(unittest.TestCase):
                 elevation_rms_error=np.zeros((50, 50)),
                 step_m=10.0,
             )
+
+    def test_observer_grid_preserves_default_and_expands_deterministically(self):
+        default_grid = build_observer_grid(3200, 3200)
+        self.assertEqual(len(default_grid), 9)
+        self.assertEqual(default_grid[0], (800, 800))
+        self.assertEqual(default_grid[4], (1600, 1600))
+        self.assertEqual(default_grid[-1], (2399, 2399))
+
+        five_by_five = build_observer_grid(3200, 3200, 5)
+        seven_by_seven = build_observer_grid(3200, 3200, 7)
+        self.assertEqual(len(five_by_five), 25)
+        self.assertEqual(len(seven_by_seven), 49)
+        self.assertEqual(len(set(five_by_five)), 25)
+        self.assertEqual(len(set(seven_by_seven)), 49)
+        self.assertTrue(all(0 < row < 3199 and 0 < col < 3199 for row, col in seven_by_seven))
+        self.assertEqual(five_by_five[12], (1600, 1600))
+
+    def test_observer_grid_rejects_even_oversized_and_too_small_grids(self):
+        for grid_size in (0, 2, 4, 8):
+            with self.subTest(grid_size=grid_size), self.assertRaises(ValueError):
+                build_observer_grid(3200, 3200, grid_size)
+        with self.assertRaises(ValueError):
+            build_observer_grid(3, 3, 5)
+        with self.assertRaises(ValueError):
+            build_observer_grid(3200, 2, 3)
 
     def test_horizon_rejects_edge_observer(self):
         dem = np.zeros((51, 51), dtype=np.float64)
