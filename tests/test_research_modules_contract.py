@@ -235,6 +235,44 @@ class PlanetaryComputerSasRetryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "retry_delay_seconds"):
             get_collection_sas(http.get, self.TOKEN_URL, retry_delay_seconds=-1)
 
+class ScienceLibraryRagContractTests(unittest.TestCase):
+    def test_committed_science_library_is_reproducible_from_approved_documents(self):
+        import json
+        from scripts.build_science_library import SOURCES, build_index
+
+        committed = json.loads((ROOT / "data/science_library/index.json").read_text(encoding="utf-8"))
+        rebuilt = build_index()
+        self.assertEqual(committed, rebuilt)
+        self.assertEqual(len(committed["sources"]), len(SOURCES))
+        self.assertEqual(committed["chunk_count"], len(committed["chunks"]))
+        self.assertGreater(committed["chunk_count"], 0)
+        self.assertEqual(len({item["chunk_id"] for item in committed["chunks"]}), committed["chunk_count"])
+        self.assertTrue(all(item["source_blob_sha1"] for item in committed["chunks"]))
+        self.assertTrue(all(item["source_url"].startswith("https://github.com/usmanmughal96/analog-x/blob/") for item in committed["chunks"]))
+
+    def test_worker_preloads_science_library_and_exposes_allowlisted_bm25_tool(self):
+        worker = (ROOT / "agent-worker/index.js").read_text(encoding="utf-8")
+        self.assertIn('fetchJson(base, "/data/science_library/index.json")', worker)
+        self.assertIn('name: "search_science_library"', worker)
+        self.assertIn('case "search_science_library"', worker)
+        self.assertIn("searchScienceLibrary(context.scienceLibrary, args)", worker)
+        self.assertIn("retrieval_method: \"BM25 lexical ranking\"", worker)
+        self.assertIn("source_blob_sha1", worker)
+        self.assertIn("relevance is not scientific truth", worker.lower())
+
+    def test_science_library_index_preserves_evidence_class_and_target_scope(self):
+        import json
+
+        index = json.loads((ROOT / "data/science_library/index.json").read_text(encoding="utf-8"))
+        classes = {item["evidence_class"] for item in index["chunks"]}
+        targets = {target for item in index["chunks"] for target in item["target_scope"]}
+        self.assertIn("methodology", classes)
+        self.assertIn("limitations", classes)
+        self.assertIn("instrument_product_review", classes)
+        self.assertEqual(targets, {"Earth", "Moon", "Mars"})
+        self.assertIn("Retrieval relevance", index["retrieval_contract"]["evidence_semantics"])
+        self.assertIn("abstain", index["retrieval_contract"]["abstention_rule"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()
