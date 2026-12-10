@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Foundation Model Readiness",
+  "generated_by": "scripts/build_foundation_model_readiness.py",
+  "status": "model_catalogue_ready_input_and_evaluation_gates_block_inference",
+  "source_fingerprints": {
+    "model_registry_git_blob_sha1": "d8c6bfde60808e97f8adc07c51b481b214df71ae",
+    "source_registry_git_blob_sha1": "fa7e6b33d7942896aec36d6cc632ffa7b3b95eb1",
+    "sentinel2_inventory_git_blob_sha1": "437fbf120cbd833c13d32fa14e42fe35c17eb543",
+    "independent_label_inventory_git_blob_sha1": "dc5816a0eabb30834d591df4b5b7caee37227bab"
+  },
+  "earth_observation_inventory": {
+    "provider": "Microsoft Planetary Computer / Copernicus Sentinel-2 L2A",
+    "site_count": 4,
+    "sites": [
+      {
+        "site_id": "chagai_small_playas",
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2C_MSIL2A_20251102T063041_R077_T41RMM_20251102T092816",
+        "acquired_at_utc": "2025-11-02T06:30:41.025000Z",
+        "analysis_grid_m": 20,
+        "valid_pixel_count": 569772,
+        "masked_pixel_percent": 0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
+        "representation": "single-scene derived Sentinel-2 L2A index profile"
+      },
+      {
+        "site_id": "hamun_i_mashkel",
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2C_MSIL2A_20260809T062631_R077_T41RNM_20260809T110108",
+        "acquired_at_utc": "2026-08-09T06:26:31.025000Z",
+        "analysis_grid_m": 20,
+        "valid_pixel_count": 109692,
+        "masked_pixel_percent": 0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
+        "representation": "single-scene derived Sentinel-2 L2A index profile"
+      },
+      {
+        "site_id": "hispar_glacier",
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2A_MSIL2A_20220927T054651_R048_T43SEA_20240730T100302",
+        "acquired_at_utc": "2022-09-27T05:46:51.024000Z",
+        "analysis_grid_m": 20,
+        "valid_pixel_count": 901728,
+        "masked_pixel_percent": 0.1,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 43.96,
+        "representation": "single-scene derived Sentinel-2 L2A index profile"
+      },
+      {
+        "site_id": "koh_i_sultan",
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2C_MSIL2A_20260908T062631_R077_T41RMN_20260908T105514",
+        "acquired_at_utc": "2026-09-08T06:26:31.025000Z",
+        "analysis_grid_m": 20,
+        "valid_pixel_count": 797804,
+        "masked_pixel_percent": 26.28,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
+        "representation": "single-scene derived Sentinel-2 L2A index profile"
+      }
+    ],
+    "hls_four_frame_chip_manifest": {
+      "path": "data/hls/chips/manifest.json",
+      "present": false,
+      "hls_related_repository_paths": [],
+      "interpretation": "Current Pakistan profiles are single-scene Sentinel-2 L2A summaries, not HLS V2 four-date, six-band raster inputs."
+    }
+  },
+  "prithvi_eo": {
+    "family": "Prithvi-EO-2.0",
+    "training_source": "NASA Harmonized Landsat and Sentinel-2 (HLS) V2",
+    "common_input_contract": {
+      "temporal_frames": 4,
+      "width_px": 224,
+      "height_px": 224,
+      "channels_per_frame": 6,
+      "band_order": [
+        "Blue",
+        "Green",
+        "Red",
+        "Narrow NIR",
+        "SWIR 1",
+        "SWIR 2"
+      ],
+      "hls_band_ids": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ],
+      "expected_time_order": "chronological",
+      "expected_spatial_contract": "same location and consistent 30 m HLS grid across four timestamps",
+      "coordinate_time_metadata": "Temporal and geolocation encodings are available in TL variants; non-TL variants do not use these learned encodings.",
+      "preprocessing": "Use the pinned model configuration and official HLS reflectance scaling, masks, mean/std and input ordering. Do not feed percentile summaries or arbitrary RGB previews."
+    },
+    "model_candidates": [
+      {
+        "id": "prithvi-eo-2.0-tiny-tl",
+        "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL",
+        "parameters": "5M",
+        "variant": "temporal_location",
+        "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL",
+        "license_status": "Apache-2.0 (Hugging Face model card)",
+        "analogx_fit": "low-compute compatibility experiment and smoke tests only",
+        "checkpoint_size_approx": "129 MB",
+        "repository_size_approx": "144 MB",
+        "model_card_checked_utc": "2026-12-11",
+        "first_use": "Input-pipeline smoke test only; not a segmentation or mineral classifier out of the box."
+      },
+      {
+        "id": "prithvi-eo-2.0-100m-tl",
+        "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL",
+        "parameters": "100M",
+        "variant": "temporal_location",
+        "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL",
+        "license_status": "Apache-2.0 (Hugging Face model card)",
+        "analogx_fit": "preferred first foundation-backbone experiment once HLS stacks and reviewed labels exist",
+        "model_card_checked_utc": "2026-12-11",
+        "first_use": "First substantive EO foundation-backbone comparison after HLS data, task-specific labels and geographic/temporal holdout gates exist."
+      },
+      {
+        "id": "prithvi-eo-2.0-300m",
+        "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M",
+        "parameters": "300M",
+        "variant": "base",
+        "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M",
+        "license_status": "Apache-2.0 reported on model card",
+        "analogx_fit": "offline benchmark/backbone comparison; no immediate browser or Worker use"
+      },
+      {
+        "id": "prithvi-eo-2.0-300m-tl",
+        "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
+        "parameters": "300M",
+        "variant": "temporal_location",
+        "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
+        "license_status": "Apache-2.0 reported on model card",
+        "analogx_fit": "secondary backbone after the 100M-TL baseline"
+      },
+      {
+        "id": "prithvi-eo-2.0-600m",
+        "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-600M",
+        "parameters": "600M",
+        "variant": "base",
+        "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M",
+        "license_status": "verify_pinned_model_card",
+        "analogx_fit": "later high-compute experiment, not first integration"
+      },
+      {
+        "id": "prithvi-eo-2.0-600m-tl",
+        "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-600M-TL",
+        "parameters": "600M",
+        "variant": "temporal_location",
+        "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M-TL",
+        "license_status": "Apache-2.0 (Hugging Face model card)",
+        "analogx_fit": "later high-compute experiment, not first integration",
+        "model_card_checked_utc": "2026-12-11"
+      }
+    ],
+    "current_input_compatible": false,
+    "task_specific_expert_label_count": 0,
+    "spatial_temporal_holdout_manifest_present": false,
+    "model_artifact_paths": [],
+    "checkpoint_downloaded": false,
+    "runner_paths": [],
+    "inference_runner_present": false,
+    "inference_run": false,
+    "fine_tuning_run": false,
+    "quantitative_performance_claimed": false
+  },
+  "prithvi_wxc": {
+    "family": "Prithvi-WxC-1.0",
+    "training_source": "NASA MERRA-2",
+    "training_source_variable_count": 160,
+    "model_candidates": [
+      {
+        "id": "prithvi-wxc-1.0-2300m",
+        "repo": "ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
+        "parameters": "2.3B",
+        "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
+        "license": "CDLA-Permissive-2.0",
+        "input_output_contract": "Two atmospheric state timestamps are input; one timestamp (possibly future) is output. Pretraining used variable input spacing of 3/6/9/12 hours and lead times of 0/6/12/24 hours.",
+        "recommended_scope": "Generic Earth weather/climate representation and reconstruction research; model card recommends this model when the task is not specifically autoregressive forecasting.",
+        "checkpoint_size_approx": "28.4 GB",
+        "input_contract": "Two MERRA-2 atmospheric state timestamps are input; one state timestamp (possibly future) is output. Pretraining input deltas: 3/6/9/12 hours, lead times: 0/6/12/24 hours."
+      },
+      {
+        "id": "prithvi-wxc-1.0-2300m-rollout",
+        "repo": "ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M-rollout",
+        "parameters": "2.3B",
+        "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M-rollout",
+        "license": "Apache-2.0",
+        "input_output_contract": "Autoregressive rollout variant; trained with six-hour input spacing and six-hour lead time.",
+        "recommended_scope": "Earth weather/climate forecasting research only after the MERRA-2 preprocessing and evaluation contract is reproduced.",
+        "checkpoint_size_approx": "28.4 GB",
+        "model_card_checked_utc": "2026-12-11",
+        "input_contract": "Two MERRA-2 atmospheric state timestamps are input; one future state timestamp is output. The rollout variant uses six-hour input spacing and six-hour lead time."
+      }
+    ],
+    "merra2_source_state": "metadata_only",
+    "processed_merra2_tensor_paths": [],
+    "processed_merra2_tensor_inputs_present": false,
+    "checkpoint_downloaded": false,
+    "inference_run": false
+  },
+  "readiness_gates": {
+    "four_date_hls_stacks_present": false,
+    "six_band_reflectance_and_mask_contract_verified": false,
+    "task_specific_expert_labels_present": false,
+    "geographic_temporal_holdout_manifest_present": false,
+    "classical_baseline_metrics_present": false,
+    "model_revision_and_license_recorded": true,
+    "model_checkpoint_sha256_recorded": false,
+    "pinned_local_gpu_runner_present": false,
+    "independent_model_review_received": false,
+    "ready_for_substantive_fine_tuning": false
+  },
+  "recommended_sequence": [
+    "Create a provenance manifest of four chronological HLS V2 observations per approved Earth AOI on one consistent 30 m grid.",
+    "Implement and test reflectance scaling, six-band ordering, cloud/shadow/snow QA, CRS, geolocation and timestamp metadata.",
+    "Use the tiny-TL checkpoint only for a separately pinned model-loading/input-pipeline smoke test; do not report task accuracy from this smoke test.",
+    "Create independent expert-reviewed, task-specific Earth labels and geographic/temporal holdouts.",
+    "Compare transparent spectral-index rules and a classical baseline before testing the 100M-TL backbone.",
+    "Report per-class precision/recall, F1, IoU where applicable, calibration and out-of-distribution errors.",
+    "Treat WxC as a separate Earth-only MERRA-2 experiment; NASA POWER monthly summaries are not a substitute for its tensor inputs."
+  ],
+  "hard_boundaries": [
+    "No Moon/Mars classifier is present in the Prithvi registry.",
+    "A model catalogue result is not a checkpoint download, inference, fine-tuning or performance result.",
+    "No simulated prediction may be presented as a real model output.",
+    "Do not infer mineralogy, brine, subsurface ice or planetary equivalence from a Prithvi Earth model."
+  ]
+}
