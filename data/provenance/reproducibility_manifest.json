@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-10T18:36:14+00:00",
-  "repository_commit_before_manifest_commit": "73cb225e3439f6f1df85faf7d94a97e7718785ad",
+  "generated_at_utc": "2026-12-10T21:15:04+00:00",
+  "repository_commit_before_manifest_commit": "c2a6be3fd90d8a978679bed2b77aed6f1d18f284",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 482,
+  "file_count": 489,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 72963,
-      "sha256": "0b301eba78dd61034aa31dca5f49e381e02cfa980bb1f4c5327ddc730c75fe21",
+      "size_bytes": 73394,
+      "sha256": "70152c05ed4edbf71c8aa001e1bb6b971e1240e5e05a5d19661e80014cd73493",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1026,6 +1026,24 @@
       "path": "data/field_validation/equipment_method_matrix.json",
       "size_bytes": 20106,
       "sha256": "a4cbc76c7693deb290cf2211262bb7bc0e9b05be7d3c847f7b17857f08477a2d",
+      "evidence_class_hint": "field_evidence_ledger"
+    },
+    {
+      "path": "data/field_validation/measurement_bundle.json",
+      "size_bytes": 533,
+      "sha256": "0d0aa6381ae6e772affe9e8088d4195606e2ec445561386409940ca2b61f66be",
+      "evidence_class_hint": "field_evidence_ledger"
+    },
+    {
+      "path": "data/field_validation/measurement_readiness.json",
+      "size_bytes": 10107,
+      "sha256": "ab2aa0173d11eced6fe91a2a1a401e70837d40538fc828a4b4336db806131194",
+      "evidence_class_hint": "field_evidence_ledger"
+    },
+    {
+      "path": "data/field_validation/measurement_record_schema.json",
+      "size_bytes": 18211,
+      "sha256": "83aef479e3cff5f9443274365d7f92721954a294011dddd882ee31687ad064d1",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
@@ -2283,6 +2301,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/audit_field_measurement_readiness.py",
+      "size_bytes": 11259,
+      "sha256": "7404348f603f6df96480b62188b70a06bf396b683b362c38027fb050cbdea79f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/audit_nili_patera_hirise_dtms.py",
       "size_bytes": 11590,
       "sha256": "a078e7184d4f60cf800d67a98889b8662f45c3bc1d5e062261b5bd20c659d38f",
@@ -2655,6 +2679,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/validate_field_measurements.py",
+      "size_bytes": 13857,
+      "sha256": "945920d74215ed805ad68ad30f207d021aded9d994982ad23cc0f9f4a2a319f1",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/validate_field_observations.py",
       "size_bytes": 3355,
       "sha256": "27fa589c010679ce79f5d04267b9ce2ef9d9ce5807c3d9d296fa1b40ca68a2c7",
@@ -2842,8 +2872,14 @@
     },
     {
       "path": "docs/FIELD_EQUIPMENT_AND_MEASUREMENT_PLAN.md",
-      "size_bytes": 5848,
-      "sha256": "e724624b121acb512a18e775ac5457a6014ccd7cfe658cf1459cd50eafe625b9",
+      "size_bytes": 6015,
+      "sha256": "e0f2d0778208d2230057fe7032f27adf752977e38a8f44573a5215d743b5c5b9",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/FIELD_MEASUREMENT_RECORD_CONTRACT.md",
+      "size_bytes": 5097,
+      "sha256": "3b7849dcc51feeb2baa47f8a21de1b6d4a8cc1b04c2edd6f62e6f83f3699728f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3274,8 +3310,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 15659,
-      "sha256": "c58b39642c49a22fcc45f2af59cacfafc0eaec3e6581fb1c5fe8fde0087d2461",
+      "size_bytes": 15970,
+      "sha256": "243a1c6d5647d3537e516b3609484e5e7571bc3ac5ae60bd584e6871f2a5649a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3390,6 +3426,12 @@
       "path": "tests/test_field_campaign_qubo.py",
       "size_bytes": 6596,
       "sha256": "ab6f053c180adc1d53e1f898a17de8936dfc01c3723c32beed55359b2a03a5af",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_field_measurement_contract.py",
+      "size_bytes": 12159,
+      "sha256": "5d4354a04da604e889a35550a52c135328dfc1dd1db140a7550b8a8dc1d047db",
       "evidence_class_hint": "method_or_documentation"
     },
     {
