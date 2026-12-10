@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const POWER_FILE={koh_i_sultan:"koh",koh:"koh",hispar_glacier:"hispar_glacier"};
-const state={catalog:null,powerIndex:null,terrain:null,imagery:null,lunar:null,powers:{},selected:"chagai_small_playas",map:null,markers:{},endpoint:"",workerAvailable:false,aiEnabled:false,connected:false,brief:null,scoutData:null,scoutMap:null,scoutMarker:null,scoutBounds:null,game:0,answered:false,gameStats:{xp:0,correct:0,attempts:0,streak:0,completed:{}}};
+const state={catalog:null,powerIndex:null,terrain:null,imagery:null,lunar:null,powers:{},selected:"chagai_small_playas",map:null,markers:{},endpoint:"",workerAvailable:false,aiEnabled:false,connected:false,deepModeEnabled:false,brief:null,scoutData:null,scoutMap:null,scoutMarker:null,scoutBounds:null,game:0,answered:false,gameStats:{xp:0,correct:0,attempts:0,streak:0,completed:{}}};
 const scenarios=[
  {target:"Mars",objective:"playa",title:"MISSION 01 / MARS EVAPORITE RECONNAISSANCE",question:"A Mars team wants to rehearse mapping dry playa surfaces, possible evaporite accumulations and sediment transport. Which Pakistan field lead should be investigated first?",options:[["chagai_small_playas","Chagai small salt playas near Nok Kundi"],["hispar_glacier","Hispar Glacier / Karakoram"],["koh_i_sultan","Koh-i-Sultan volcanic field"],["hamun_i_mashkel","Hamun-i-Mashkel playa"]],correct:"chagai_small_playas",why:"The NASA 1974 report identifies two small salt-surfaced playas near Nok Kundi and discusses possible evaporite/brine context. This is a historical lead, not modern proof of mineralogy or brine. Hamun-i-Mashkel is a broader basin-scale comparator. Both need field verification."},
  {target:"Mars",objective:"volcanic",title:"MISSION 02 / MARS VOLCANIC FIELD MAPPING",question:"Which Pakistan site has mapped volcanic units that can support rehearsal of outcrop logging and orbital-to-ground field mapping?",options:[["koh_i_sultan","Koh-i-Sultan / Chagai"],["hamun_i_mashkel","Hamun-i-Mashkel playa"],["hispar_glacier","Hispar Glacier"],["chagai_small_playas","Chagai small salt playas"]],correct:"koh_i_sultan",why:"USGS maps Koh-i-Sultan as agglomerate, tuff and andesitic lava. That supports volcanic-process rehearsal, but it is not a basaltic composition match to Syrtis Major. Ground samples and site-scale mineral mapping are still missing."},
@@ -14,6 +14,14 @@ let currentSites=[];
 function json(path){return fetch(path,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json();});}
 function pill(el,text,cls){el.textContent=text;el.className="statuspill "+(cls||"");}
 function idPower(id){return POWER_FILE[id]||id;}
+function updateDeepModeAvailability(enabled){
+ state.deepModeEnabled=!!enabled;
+ const select=$("axAgentOrchestrationMode");
+ if(!select)return;
+ const option=select.querySelector('option[value="deep"]');
+ if(option)option.disabled=!state.deepModeEnabled;
+ if(!state.deepModeEnabled&&select.value==="deep")select.value="standard";
+}
 function selectedIds(){return [...document.querySelectorAll("[data-ax-site]:checked")].map(x=>x.value).slice(0,5);}
 function findSite(id){return state.catalog?.candidate_sites?.find(x=>x.id===id);}
 async function load(){
@@ -335,7 +343,7 @@ async function testEndpoint(show=true){
  try{
   $("axAgentConnect").disabled=true;$("axAgentConnect").textContent="TESTING…";
   const r=await fetch(endpoint+"/health");if(!r.ok)throw Error("HTTP "+r.status);const h=await r.json();if(!h.ok)throw Error("Worker health check failed");
-  state.workerAvailable=true;state.aiEnabled=!!h.ai_enabled;state.connected=state.aiEnabled;state.endpoint=endpoint;localStorage.setItem("analogx_agent_endpoint",endpoint);
+  state.workerAvailable=true;state.aiEnabled=!!h.ai_enabled;state.connected=state.aiEnabled;state.endpoint=endpoint;updateDeepModeAvailability(state.aiEnabled&&Array.isArray(h.capabilities)&&h.capabilities.includes("optional deep multi-agent review mode"));localStorage.setItem("analogx_agent_endpoint",endpoint);
   $("axScoutRun").disabled=false;$("axScoutHint").textContent="Global data scout connected · no AI inference needed for the scan.";
   $("axScoutAskDirector").disabled=!state.aiEnabled;
   pill($("axAgentModeStatus"),state.aiEnabled?"WORKERS AI CONNECTED":"SCOUT API READY / AI OFF",state.aiEnabled?"blue":"gold");
@@ -351,7 +359,7 @@ async function testEndpoint(show=true){
   return false;
  }finally{$("axAgentConnect").disabled=false;$("axAgentConnect").textContent="CONNECT & TEST";}
 }
-function requestData(){return {question:$("axAgentQuestion").value.trim(),mission_target:$("axAgentMission").value,objective:$("axAgentObjective").value,candidate_ids:[...document.querySelectorAll("[data-ax-site]:checked")].map(x=>x.value).slice(0,5),evidence_mode:$("axAgentEvidenceMode").value,scout_coordinates:state.scoutData?{latitude:state.scoutData.coordinate.latitude,longitude:state.scoutData.coordinate.longitude,radius_km:state.scoutData.study_window.radius_km}:null};}
+function requestData(){return {question:$("axAgentQuestion").value.trim(),mission_target:$("axAgentMission").value,objective:$("axAgentObjective").value,candidate_ids:[...document.querySelectorAll("[data-ax-site]:checked")].map(x=>x.value).slice(0,5),evidence_mode:$("axAgentEvidenceMode").value,orchestration_mode:state.deepModeEnabled&&$("axAgentOrchestrationMode")?.value==="deep"?"deep":"standard",scout_coordinates:state.scoutData?{latitude:state.scoutData.coordinate.latitude,longitude:state.scoutData.coordinate.longitude,radius_km:state.scoutData.study_window.radius_km}:null};}
 function renderOutput(content,asHtml=true){$("axAgentOutput").innerHTML=asHtml?content:"<p>"+esc(content)+"</p>";}
 function formatAgentMarkdown(markdown){
  const lines=String(markdown||"").split(/\r?\n/),out=[];let inList=false;
@@ -378,12 +386,20 @@ async function runCloud(){
  if(!state.connected){$("axAgentStatus").textContent="Connect and test the Worker endpoint first.";return;}
  const req=requestData();if(req.candidate_ids.length===0&&!req.scout_coordinates){$("axAgentStatus").textContent="Select at least one Earth site or run a coordinate scout first.";return;}
  const endpoint=$("axAgentEndpoint").value.trim().replace(/\/$/,"");
- $("axAgentRunCloud").disabled=true;$("axAgentRunLocal").disabled=true;pill($("axAgentOutputStatus"),"AGENTS ACTIVE","gold");$("axAgentOutput").innerHTML="<div class='axLoading'></div><p>Mission Director is inspecting published evidence and may call data tools…</p>";
+ $("axAgentRunCloud").disabled=true;$("axAgentRunLocal").disabled=true;pill($("axAgentOutputStatus"),"AGENTS ACTIVE","gold");$("axAgentOutput").innerHTML="<div class='axLoading'></div><p>"+(req.orchestration_mode==="deep"?"Three role-specialist reviews are running in parallel before Mission Director synthesis…":"Mission Director is inspecting published evidence and may call data tools…")+"</p>";
  try{
   const r=await fetch(endpoint+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(req)});
   const data=await r.json();if(!r.ok||!data.ok)throw Error(data.detail||data.error||"Agent API failed");
-  state.brief=data;renderOutput("<h4>MISSION DIRECTOR DECISION</h4>"+formatAgentMarkdown(data.analysis||"No synthesis returned.")+"<h4>SPECIALIST AGENT FINDINGS</h4>"+(data.agents||[]).map(x=>"<p><b>"+esc(x.agent)+"</b><br><code>"+esc(JSON.stringify(x.result))+"</code></p>").join(""));
-  pill($("axAgentOutputStatus"),"CLOUD AGENT COMPLETE","blue");$("axAgentStatus").textContent="Completed · "+(data.tool_trace?.length||0)+" tool calls · "+data.model;$("axAgentTraceText").textContent=JSON.stringify({mode:data.mode,model:data.model,data_timestamps:data.data_generated_at_utc,tool_trace:data.tool_trace,disclaimer:data.disclaimer},null,2);
+  state.brief=data;
+  const parallel=data.parallel_specialist_reviews||[];
+  const parallelHtml=parallel.length?"<h4>PARALLEL ADVISORY REVIEWS (SAME MODEL, NOT HUMAN REVIEW)</h4>"+parallel.map(x=>"<p><b>"+esc(x.role)+" · "+esc(x.status)+"</b><br>"+(x.analysis?formatAgentMarkdown(x.analysis):"<code>"+esc(x.error||"No response")+"</code>")+"</p>").join(""):"";
+  renderOutput("<h4>MISSION DIRECTOR DECISION</h4>"+formatAgentMarkdown(data.analysis||"No synthesis returned.")+parallelHtml+"<h4>DETERMINISTIC SPECIALIST FINDINGS</h4>"+(data.agents||[]).map(x=>"<p><b>"+esc(x.agent)+"</b><br><code>"+esc(JSON.stringify(x.result))+"</code></p>").join(""));
+  pill($("axAgentOutputStatus"),data.orchestration_mode==="deep"?(completed===3?"DEEP REVIEW COMPLETE":"DEEP REVIEW PARTIAL"):"CLOUD AGENT COMPLETE",completed===3||data.orchestration_mode!=="deep"?"blue":"gold");
+  const manifest=data.run_manifest||{};
+  const calls=manifest.budgets?.model_calls_completed??data.model_calls??"unknown";
+  const completed=parallel.filter(x=>x.status==="advisory_response").length;
+  $("axAgentStatus").textContent="Completed · "+calls+" model call(s) · "+completed+"/3 parallel advisory reviews · "+(data.tool_trace?.length||0)+" tool call(s) · "+data.model;
+  $("axAgentTraceText").textContent=JSON.stringify({mode:data.mode,orchestration_mode:data.orchestration_mode,model:data.model,run_manifest:manifest,model_usage:data.model_usage,parallel_specialist_reviews:parallel,citation_audit:data.citation_audit,data_timestamps:data.data_generated_at_utc,tool_trace:data.tool_trace,disclaimer:data.disclaimer},null,2);
  }catch(e){pill($("axAgentOutputStatus"),"CLOUD UNAVAILABLE","gold");$("axAgentStatus").textContent="Cloud run failed: "+e.message+" · use offline review";renderOutput("Cloud agent could not complete. No cloud recommendation was accepted; run the offline review for source-backed local results.",false);}
  finally{$("axAgentRunCloud").disabled=!state.connected;$("axAgentRunLocal").disabled=false;}
 }
@@ -404,6 +420,10 @@ function bind(){
  $("axAgentRunLocal").addEventListener("click",runLocal);
  $("axAgentRunCloud").addEventListener("click",runCloud);
  $("axAgentExport").addEventListener("click",exportBrief);
+ $("axAgentOrchestrationMode")?.addEventListener("change",e=>{
+  if(e.target.value==="deep")$("axAgentStatus").textContent="Deep mode uses up to five hosted model calls. It is optional and can exhaust the account's free daily allocation.";
+  else if(state.connected)$("axAgentStatus").textContent="Standard mode selected · at most two hosted model calls.";
+ });
  $("axScoutRun").addEventListener("click",runCoordinateScout);
  $("axScoutUseCandidate").addEventListener("click",useSelectedCandidateForScout);
  $("axScoutAskDirector").addEventListener("click",askDirectorAboutScout);
@@ -507,7 +527,7 @@ async function testEndpoint(show=true){
   $("axAgentStatus").textContent=state.aiEnabled?(h.model+" · optional model; offline science remains available"):"Worker connected without LLM. Offline science remains the default.";
   $("axScoutHint").textContent="Local coordinate triage remains available. Live API functions are optional.";
   return true;
- }catch(e){state.workerAvailable=false;state.aiEnabled=false;state.connected=false;$("axAgentRunCloud").disabled=true;$("axScoutRun").disabled=false;$("axScoutAskDirector").disabled=!state.scoutData;pill($("axAgentModeStatus"),"LOCAL MODE / CLOUD OFFLINE","gold");$("axAgentStatus").textContent="Optional cloud connection failed: "+e.message+" · offline mode remains active.";if(show)$("axScoutHint").textContent="Offline candidate proximity search remains available. No API needed.";return false;}
+ }catch(e){state.workerAvailable=false;state.aiEnabled=false;state.connected=false;updateDeepModeAvailability(false);updateDeepModeAvailability(false);$("axAgentRunCloud").disabled=true;$("axScoutRun").disabled=false;$("axScoutAskDirector").disabled=!state.scoutData;pill($("axAgentModeStatus"),"LOCAL MODE / CLOUD OFFLINE","gold");$("axAgentStatus").textContent="Optional cloud connection failed: "+e.message+" · offline mode remains active.";if(show)$("axScoutHint").textContent="Offline candidate proximity search remains available. No API needed.";return false;}
  finally{$("axAgentConnect").disabled=false;$("axAgentConnect").textContent="CONNECT & TEST";}
 }
 

@@ -1,6 +1,13 @@
 name: Deploy ANALOG-X Agent API (Cloudflare Workers AI)
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agent-worker/**"
+      - "assets/analogx-labs.js"
+      - "index.html"
+      - ".github/workflows/deploy-agent-worker.yml"
   push:
     branches: [main]
     paths:
@@ -25,6 +32,13 @@ jobs:
 
       - name: Install supported Wrangler version
         run: npm install --global wrangler@4.162.0
+
+      - name: Run Worker orchestration tests and syntax checks
+        run: |
+          node --check agent-worker/index.js
+          node --check agent-worker/orchestration.mjs
+          node --check assets/analogx-labs.js
+          node --test agent-worker/tests/orchestration.test.mjs
 
       - name: Validate Worker bundle and Wrangler configuration
         working-directory: agent-worker
