@@ -332,6 +332,63 @@ class ScienceLibraryRagContractTests(unittest.TestCase):
         self.assertEqual(targets, {"Earth", "Moon", "Mars"})
         self.assertIn("Retrieval relevance", index["retrieval_contract"]["evidence_semantics"])
         self.assertIn("abstain", index["retrieval_contract"]["abstention_rule"].lower())
+class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
+    def test_agent_bay_ui_is_wired_once_for_standard_deep_and_offline_modes(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "assets/analogx-labs.js").read_text(encoding="utf-8")
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('id="axAgentOrchestrationMode"', html)
+        self.assertIn('value="standard"', html)
+        self.assertIn('value="deep"', html)
+        self.assertIn("three concurrent role-specific advisory reviews", html)
+        self.assertIn('orchestration_mode:state.deepModeEnabled', script)
+        self.assertIn('includes("optional deep multi-agent review mode")', script)
+        self.assertIn("PARALLEL ADVISORY REVIEWS", script)
+        self.assertIn("parallel_specialist_reviews", script)
+        self.assertIn("run_manifest:manifest", script)
+        self.assertIn("citation_audit:data.citation_audit", script)
+        self.assertNotIn("assets/analogx-agent.js", html + service_worker)
+        self.assertEqual(html.count('id="axAgentRunCloud"'), 1)
+        self.assertNotIn("CLOUDFLARE_API_TOKEN", script)
+
+    def test_agent_worker_exposes_prithvi_field_roman_and_bounded_deep_tools(self):
+        worker = (ROOT / "agent-worker/index.js").read_text(encoding="utf-8")
+        module = (ROOT / "agent-worker/orchestration.mjs").read_text(encoding="utf-8")
+        self.assertIn('name: "search_foundation_models"', worker)
+        self.assertIn('name: "search_field_methods"', worker)
+        self.assertIn('name: "search_roman_engineering_reference"', worker)
+        self.assertIn('case "search_roman_engineering_reference"', worker)
+        self.assertIn("runParallelSpecialistAgents", worker)
+        self.assertIn("Promise.all(tasks.map(async task", worker)
+        self.assertIn("maximum_model_calls", worker)
+        self.assertIn("no_compatible_moon_mars_models", module)
+        self.assertIn("NOT a Moon/Mars model", module)
+        self.assertIn("same_model_role_specialized_prompts_parallel", module)
+
+    def test_space_intelligence_catalogues_are_offline_cached(self):
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        for path in (
+            '"./data/ai/foundation_model_registry.json"',
+            '"./data/ai/agent_registry.json"',
+            '"./data/field_validation/equipment_method_matrix.json"',
+            '"./data/mission_knowledge/roman_technical_reference.json"',
+            '"./data/science_library/index.json"',
+        ):
+            self.assertIn(path, service_worker)
+
+    def test_orchestration_has_no_mission_or_field_actuation(self):
+        module = (ROOT / "agent-worker/orchestration.mjs").read_text(encoding="utf-8")
+        worker = (ROOT / "agent-worker/index.js").read_text(encoding="utf-8")
+        self.assertIn("vehicle_or_mission_commands_sent: false", module)
+        self.assertIn("field_instruments_triggered: false", module)
+        self.assertIn("independent_human_review: false", module)
+        self.assertIn("Do not issue mission commands or external side effects", worker)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
 class PrithviFoundationModelReadinessTests(unittest.TestCase):
     def test_committed_readiness_report_rebuilds_exactly_from_repo_inputs(self):
         from scripts.build_foundation_model_readiness import (
@@ -382,6 +439,3 @@ class PrithviFoundationModelReadinessTests(unittest.TestCase):
         self.assertEqual(wx_models["prithvi-wxc-1.0-2300m"]["license"], "CDLA-Permissive-2.0")
         self.assertEqual(wx_models["prithvi-wxc-1.0-2300m-rollout"]["license"], "Apache-2.0")
 
-
-if __name__ == "__main__":
-    unittest.main()
