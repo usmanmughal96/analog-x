@@ -426,7 +426,7 @@
 
   <section class="card" id="agentBay" style="margin-top:12px">
    <div class="cardhead"><div class="axAgentHead"><div class="axAgentOrb"></div><div><div class="cardtitle">AGENTIC SCIENCE OPERATIONS / MISSION DIRECTOR</div><div class="cardhint">Specialist evidence agents + optional open-weight tool-using LLM · local scientific mode always available</div></div></div><span class="statuspill gold" id="axAgentModeStatus">LOCAL MODE READY</span></div>
-   <div class="axIntro">Ask a research question. Four deterministic evidence specialists inspect bundled terrain, climate, surface context and data completeness. The offline decision path is complete without a cloud model; optional cloud inference is an add-on.</div>
+   <div class="axIntro">Ask a research question. Four deterministic evidence specialists inspect bundled terrain, climate, surface context and data completeness. The offline evidence report works without an LLM. Optional cloud mode adds source-grounded LLM synthesis; Deep mode adds three concurrent role-specific advisory reviews. This is bounded AI decision support, not AGI, superintelligence or independent expert validation.</div>
    <div class="axAgentControls">
     <div class="axField"><label for="axAgentEndpoint">Cloudflare Worker endpoint (optional)</label><div class="axAgentUrlRow"><div class="axField"><input id="axAgentEndpoint" type="url" placeholder="https://analog-x-agent.your-subdomain.workers.dev"><div class="axHint">Paste the base URL only. No API key belongs in this browser.</div></div><button class="axBtn secondary" id="axAgentConnect">CONNECT & TEST</button></div></div>
     <div class="axField"><label>AI deployment</label><a class="axMiniBtn" style="display:inline-block;padding:10px 9px" href="https://github.com/usmanmughal96/analog-x/actions/workflows/deploy-agent-worker.yml" target="_blank" rel="noopener">DEPLOY FREE AGENT API ↗</a><div class="axHint">Setup guide: <a href="./docs/AGENTIC_AI_SETUP.md" target="_blank">Cloudflare Workers AI</a></div></div>
@@ -436,6 +436,7 @@
     <div class="axField"><label for="axAgentMission">Planetary target</label><select id="axAgentMission"><option value="Mars">Mars</option><option value="Moon">Moon</option><option value="Both">Moon + Mars</option></select></div>
     <div class="axField"><label for="axAgentObjective">Experiment objective</label><select id="axAgentObjective"><option value="playa">Evaporite / playa / paleolake processes</option><option value="volcanic">Volcanic outcrop / alteration mapping</option><option value="cryosphere">Polar cryosphere / ice-image interpretation</option><option value="terrain">Terrain morphology / traverse field methods</option></select></div>
     <div class="axField"><label for="axAgentEvidenceMode">Evidence policy</label><select id="axAgentEvidenceMode"><option value="strict">Strict evidence only</option><option value="exploratory">Exploratory hypotheses + clear labels</option></select></div>
+     <div class="axField" style="grid-column:1 / -1;max-width:620px"><label for="axAgentOrchestrationMode">LLM orchestration depth</label><select id="axAgentOrchestrationMode"><option value="standard">Standard · up to 2 model calls</option><option value="deep">Deep · 3 parallel role reviews + Mission Director · up to 5 calls</option></select><div class="axHint">Deep mode uses the same hosted model under three constrained roles. It consumes more of the Cloudflare account's daily free allocation. The reviews are advisory, not independent human or trained-model validation.</div></div>
    </div>
    <div class="axCandidates" id="axAgentCandidates"><span class="axCandidate">Loading candidate choices…</span></div>
    <div class="axHint" style="padding:0 14px 10px">Select up to five sites for cloud-agent context. Clear all selections to run the full 10-site offline atlas review.</div>
@@ -1341,6 +1342,7 @@ function boot(){
 boot();
 })();
 </script>
+<script src='./assets/analogx-agent.js?v=20261210-deep-mode'></script>
 <script src='./assets/analogx-labs.js?v=20261115-offline'></script>
 <script src='./assets/analogx-field-passport.js?v=20261128-vercel-api3'></script>
 <a class="atfa-featured" href="./transferability.html" aria-label="Open Analog Transferability science module"><span class="atfa-icon" aria-hidden="true">⇄</span><span class="atfa-copy"><small>Featured science module</small>Analog Transferability</span><span class="atfa-arrow" aria-hidden="true">↗</span></a>
