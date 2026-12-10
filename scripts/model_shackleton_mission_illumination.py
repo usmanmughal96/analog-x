@@ -396,35 +396,35 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int, observer_grid: in
     observer_cells = build_observer_grid(height, width, observer_grid)
     samples = []
     for row, col in observer_cells:
-            if not np.isfinite(elevation[row, col]):
-                raise ValueError(f"Selected horizon observer has invalid elevation: row={row} col={col}")
-            horizon, horizon_low, horizon_high, site = calculate_horizon_profile(
-                elevation,
-                transform,
-                crs,
-                row,
-                col,
-                elevation_rms_error=uncertainty_values,
-            )
-            samples.append({
-                "sample_id": f"R{row:04d}_C{col:04d}",
-                "row": row,
-                "column": col,
-                **site,
-                "horizon_angles_deg_by_azimuth_0_to_359": [round(float(x), 4) for x in horizon],
-                "horizon_low_sensitivity_deg_by_azimuth_0_to_359": [
-                    round(float(x), 4) for x in horizon_low
-                ],
-                "horizon_high_sensitivity_deg_by_azimuth_0_to_359": [
-                    round(float(x), 4) for x in horizon_high
-                ],
-                "horizon_profile_summary_deg": {
-                    "minimum": float(np.min(horizon)),
-                    "median": float(np.median(horizon)),
-                    "p90": float(np.percentile(horizon, 90)),
-                    "maximum": float(np.max(horizon)),
-                },
-            })
+        if not np.isfinite(elevation[row, col]):
+            raise ValueError(f"Selected horizon observer has invalid elevation: row={row} col={col}")
+        horizon, horizon_low, horizon_high, site = calculate_horizon_profile(
+            elevation,
+            transform,
+            crs,
+            row,
+            col,
+            elevation_rms_error=uncertainty_values,
+        )
+        samples.append({
+            "sample_id": f"R{row:04d}_C{col:04d}",
+            "row": row,
+            "column": col,
+            **site,
+            "horizon_angles_deg_by_azimuth_0_to_359": [round(float(x), 4) for x in horizon],
+            "horizon_low_sensitivity_deg_by_azimuth_0_to_359": [
+                round(float(x), 4) for x in horizon_low
+            ],
+            "horizon_high_sensitivity_deg_by_azimuth_0_to_359": [
+                round(float(x), 4) for x in horizon_high
+            ],
+            "horizon_profile_summary_deg": {
+                "minimum": float(np.min(horizon)),
+                "median": float(np.median(horizon)),
+                "p90": float(np.percentile(horizon, 90)),
+                "maximum": float(np.max(horizon)),
+            },
+        })
 
     session = requests.Session()
     kernel_manifest = download_kernels(session)
