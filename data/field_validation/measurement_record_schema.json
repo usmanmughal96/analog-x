@@ -1,0 +1,837 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://usmanmughal96.github.io/analog-x/data/field_validation/measurement_record_schema.json",
+  "title": "ANALOG-X Field Measurement Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "status",
+    "created_at_utc",
+    "protocol_path",
+    "equipment_matrix_path",
+    "interpretation",
+    "observations",
+    "instruments",
+    "samples",
+    "raw_files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project": {
+      "const": "ANALOG-X Field Measurement Bundle"
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "field_observed_unreviewed",
+        "independently_reviewed"
+      ]
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "protocol_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "equipment_matrix_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instrument"
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sample"
+      }
+    },
+    "raw_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rawFile"
+      }
+    }
+  },
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "kind",
+        "method"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "standard",
+            "expanded",
+            "instrument_reported",
+            "detection_limit",
+            "qualitative"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage_factor": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "geolocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "latitude_wgs84_deg",
+        "longitude_wgs84_deg",
+        "horizontal_accuracy_m",
+        "coordinate_method",
+        "reference_frame",
+        "height_m",
+        "height_reference"
+      ],
+      "properties": {
+        "latitude_wgs84_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude_wgs84_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180
+        },
+        "horizontal_accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "coordinate_method": {
+          "enum": [
+            "multi_frequency_gnss",
+            "rtk",
+            "ppk",
+            "static_gnss",
+            "survey_control",
+            "phone_gnss",
+            "map_digitised",
+            "not_available"
+          ]
+        },
+        "reference_frame": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference_epoch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "height_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "height_reference": {
+          "enum": [
+            "ellipsoidal",
+            "orthometric_named_geoid",
+            "barometric",
+            "unknown",
+            "not_measured"
+          ]
+        },
+        "vertical_accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "antenna_height_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fix_type": {
+          "enum": [
+            "fixed",
+            "float",
+            "differential",
+            "autonomous",
+            "surveyed",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "correction_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "check_point_residual_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "station_id",
+        "candidate_id",
+        "observed_at_utc",
+        "measurement_time_utc",
+        "observer_ids",
+        "observation_kind",
+        "geolocation",
+        "measurements",
+        "photo_ids",
+        "sample_ids",
+        "instrument_ids",
+        "review_status",
+        "interpretation_separation"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "station_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_at_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "measurement_time_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "observer_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "observation_kind": {
+          "enum": [
+            "direct_field_observation",
+            "instrument_measurement",
+            "sample_collection",
+            "laboratory_result",
+            "remote_context_reference"
+          ]
+        },
+        "geolocation": {
+          "$ref": "#/$defs/geolocation"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "photo_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sample_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "instrument_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "weather_conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "geomorphology": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "geological_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access_and_safety_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "not_reviewed",
+            "needs_revision",
+            "independently_reviewed"
+          ]
+        },
+        "review": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "$ref": "#/$defs/review"
+        },
+        "interpretation_separation": {
+          "const": "Direct observation, instrument measurement, laboratory result and interpretation are stored as separate fields/records."
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measurement_id",
+        "domain",
+        "status",
+        "measurement_type",
+        "method_or_standard",
+        "measured_at_utc",
+        "unit",
+        "value",
+        "instrument_id",
+        "uncertainty",
+        "repeat_group_id",
+        "replicate_index",
+        "replicate_kind"
+      ],
+      "properties": {
+        "measurement_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "enum": [
+            "gnss_geodesy",
+            "soil_sediment_sampling",
+            "grain_size",
+            "mineralogy_geochemistry",
+            "vegetation_biocrust",
+            "surface_roughness_slope",
+            "moisture",
+            "temperature_meteorology",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "measured",
+            "not_measured",
+            "failed",
+            "inaccessible",
+            "not_applicable"
+          ]
+        },
+        "measurement_type": {
+          "enum": [
+            "quantitative_instrument",
+            "qualitative_observation",
+            "laboratory_result",
+            "derived_metric"
+          ]
+        },
+        "method_or_standard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measured_at_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "instrument_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/uncertainty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detection_limit": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "repeat_group_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replicate_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "replicate_kind": {
+          "enum": [
+            "technical_repeat",
+            "field_duplicate",
+            "independent_station",
+            "single",
+            "not_applicable"
+          ]
+        },
+        "quality_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id",
+        "make",
+        "model",
+        "serial_number",
+        "measurement_role",
+        "calibration_status",
+        "calibration_date_utc",
+        "calibration_reference",
+        "field_check_result",
+        "operator_id",
+        "units_supported"
+      ],
+      "properties": {
+        "instrument_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "make": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "serial_number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measurement_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibration_status": {
+          "enum": [
+            "calibrated",
+            "field_check_passed",
+            "out_of_calibration",
+            "not_calibrated",
+            "not_applicable"
+          ]
+        },
+        "calibration_date_utc": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_due_utc": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field_check_result": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_id",
+        "station_id",
+        "candidate_id",
+        "sample_material",
+        "sampling_method",
+        "depth_top_cm",
+        "depth_bottom_cm",
+        "sample_mass_g",
+        "collector_id",
+        "collection_time_utc",
+        "permission_reference",
+        "container_id",
+        "seal_id",
+        "chain_of_custody_events",
+        "raw_file_ids"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "station_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sampling_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "depth_top_cm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "depth_bottom_cm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sample_mass_g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "collector_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection_time_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "permission_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "container_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chain_of_custody_events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/custodyEvent"
+          }
+        },
+        "raw_file_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "split_parent_sample_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preservation_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "custodyEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_time_utc",
+        "from_person",
+        "to_person",
+        "action",
+        "seal_condition"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "event_time_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "from_person": {
+          "type": "string"
+        },
+        "to_person": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "seal_condition": {
+          "type": "string"
+        }
+      }
+    },
+    "rawFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_file_id",
+        "relative_path_or_uri",
+        "sha256",
+        "media_type",
+        "captured_at_utc",
+        "created_by",
+        "is_original_unmodified"
+      ],
+      "properties": {
+        "raw_file_id": {
+          "type": "string"
+        },
+        "relative_path_or_uri": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "captured_at_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "is_original_unmodified": {
+          "const": true
+        },
+        "derived_from_raw_file_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_id",
+        "qualification",
+        "affiliation",
+        "review_time_utc",
+        "review_scope",
+        "evidence_refs",
+        "conflict_of_interest",
+        "decision"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "type": "string"
+        },
+        "qualification": {
+          "type": "string"
+        },
+        "affiliation": {
+          "type": "string"
+        },
+        "review_time_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "review_scope": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflict_of_interest": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "accepted_with_scope",
+            "needs_revision",
+            "insufficient_evidence",
+            "rejected"
+          ]
+        }
+      }
+    }
+  }
+}
