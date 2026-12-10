@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-10T18:20:31+00:00",
-  "repository_commit_before_manifest_commit": "cd840263f89dec3f993966a6ef79c5cdbb3b76be",
+  "generated_at_utc": "2026-12-10T18:28:11+00:00",
+  "repository_commit_before_manifest_commit": "4063aa50b10845d9104c68ee43033b4256977832",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 477,
+  "file_count": 479,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 72458,
-      "sha256": "54dc347ad1c73bb107ccc89b4d868574533c5a573facc8295f97db1c9f69f7d0",
+      "size_bytes": 72744,
+      "sha256": "19d454d756ac16a6af6d8d1408a4ab986f014d6da943cd0fbaebb223859d5711",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1098,6 +1098,12 @@
       "path": "data/mars/nili_patera_hirise_local.json",
       "size_bytes": 61217,
       "sha256": "a03773d19f53262118d612e09733325abaaf78c23f2088d0b57c6833ef29a765",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/mission_knowledge/roman_technical_reference.json",
+      "size_bytes": 21870,
+      "sha256": "c9dc4d074d502c02e0993114ea038dd00a6a44a51de399c1f6c9989700c144fa",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2991,6 +2997,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+      "size_bytes": 6472,
+      "sha256": "45ca18802bc278e9dbb373cf2fc645f317b96a52dea8b885c07d51cd38492e04",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
       "size_bytes": 11942,
       "sha256": "66376e7b40b8553bc9b51f33ae46dcfce7c2167d02b536a32bcc44722cc84767",
@@ -3580,8 +3592,8 @@
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 12791,
-      "sha256": "8851160dc5a948dcc697ebbdf530e49d852652f8690abc762c5065c58c5eddd4",
+      "size_bytes": 14737,
+      "sha256": "14ae0166e41a268bdd8fb9072ddbbf494832ad3222795e13c450f52ea3a7795d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
