@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Prithvi EO-2.0 HLS input manifest",
+  "status": "awaiting_approved_hls_chips",
+  "model_id": "Prithvi-EO-2.0-300M-TL",
+  "model_revision": null,
+  "model_card_url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
+  "license_review": {
+    "status": "not_started",
+    "reviewer": null,
+    "review_date_utc": null,
+    "decision_reference": null
+  },
+  "input_contract": {
+    "source_collection": "NASA Harmonized Landsat Sentinel-2 (HLS)",
+    "source_product_types": [
+      "HLSL30",
+      "HLSS30"
+    ],
+    "temporal_frames": 4,
+    "frame_order": "strict chronological acquisition_utc order; same spatial chip footprint and compatible acquisition support",
+    "band_order": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07"
+    ],
+    "band_semantics": [
+      "Blue",
+      "Green",
+      "Red",
+      "Narrow NIR",
+      "SWIR 1",
+      "SWIR 2"
+    ],
+    "chip_size_px": [
+      224,
+      224
+    ],
+    "nominal_pixel_size_m": 30,
+    "tensor_layout": "[time=4, band=6, height=224, width=224]",
+    "reflectance_scaling": "Must match the pinned model checkpoint configuration. Record original HLS scale/offset and the exact applied conversion; never infer scale from percentile summaries.",
+    "nodata_and_qa": "Preserve HLS cloud, shadow, snow, water and fill/QA masks; record valid-pixel fraction per frame and reject chips that fail the predeclared threshold."
+  },
+  "preprocessing": {
+    "code_revision": null,
+    "config_sha256": null,
+    "normalization_reference": null,
+    "temporal_alignment_method": null,
+    "reprojected": false,
+    "label_protocol_version": null
+  },
+  "samples": [],
+  "label_sets": [],
+  "readiness": {
+    "approved_chips_present": false,
+    "four_frame_six_band_contract_present": false,
+    "rights_review_complete": false,
+    "labels_independently_reviewed": false,
+    "spatial_holdout_manifest_present": false,
+    "baseline_results_present": false,
+    "ready_for_inference": false,
+    "ready_for_fine_tuning": false
+  },
+  "limitations": [
+    "This empty manifest is a schema template, not prepared model input.",
+    "Existing ANALOG-X Sentinel-2 20 m index percentile summaries are not valid direct inputs for Prithvi EO-2.0.",
+    "Prithvi EO-2.0 is an Earth-observation model family, not a Moon/Mars classifier.",
+    "Do not infer reflectance scaling, nodata, cloud mask semantics, or licence permissions."
+  ]
+}
