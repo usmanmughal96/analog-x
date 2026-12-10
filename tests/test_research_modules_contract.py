@@ -333,20 +333,22 @@ class ScienceLibraryRagContractTests(unittest.TestCase):
         self.assertIn("Retrieval relevance", index["retrieval_contract"]["evidence_semantics"])
         self.assertIn("abstain", index["retrieval_contract"]["abstention_rule"].lower())
 class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
-    def test_agent_bay_ui_is_functionally_wired_for_standard_deep_and_offline_modes(self):
+    def test_agent_bay_ui_is_wired_once_for_standard_deep_and_offline_modes(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        script = (ROOT / "assets/analogx-agent.js").read_text(encoding="utf-8")
+        script = (ROOT / "assets/analogx-labs.js").read_text(encoding="utf-8")
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn('id="axAgentOrchestrationMode"', html)
         self.assertIn('value="standard"', html)
         self.assertIn('value="deep"', html)
         self.assertIn("three concurrent role-specific advisory reviews", html)
-        self.assertIn("assets/analogx-agent.js?v=20261210-deep-mode", html)
-        self.assertIn('fetch(endpoint + "/health"', script)
-        self.assertIn('fetch(endpoint + "/analyze"', script)
-        self.assertIn('method: "POST"', script)
-        self.assertIn('orchestration_mode: orchestrationMode', script)
-        self.assertIn("deterministic_offline_evidence_review", script)
-        self.assertIn("llm_called: false", script)
+        self.assertIn('orchestration_mode:state.deepModeEnabled', script)
+        self.assertIn('includes("optional deep multi-agent review mode")', script)
+        self.assertIn("PARALLEL ADVISORY REVIEWS", script)
+        self.assertIn("parallel_specialist_reviews", script)
+        self.assertIn("run_manifest:manifest", script)
+        self.assertIn("citation_audit:data.citation_audit", script)
+        self.assertNotIn("assets/analogx-agent.js", html + service_worker)
+        self.assertEqual(html.count('id="axAgentRunCloud"'), 1)
         self.assertNotIn("CLOUDFLARE_API_TOKEN", script)
 
     def test_agent_worker_exposes_prithvi_field_roman_and_bounded_deep_tools(self):
@@ -366,7 +368,6 @@ class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
     def test_space_intelligence_catalogues_are_offline_cached(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
         for path in (
-            '"./assets/analogx-agent.js?v=20261210-deep-mode"',
             '"./data/ai/foundation_model_registry.json"',
             '"./data/ai/agent_registry.json"',
             '"./data/field_validation/equipment_method_matrix.json"',
