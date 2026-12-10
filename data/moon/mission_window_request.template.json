@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "awaiting_operator_declared_window",
+  "mission_window": {
+    "mission_or_campaign_id": null,
+    "start_utc": null,
+    "end_utc": null,
+    "sampling_step_minutes": null,
+    "window_source_or_plan_reference": null
+  },
+  "operator_confirmation": {
+    "confirmed": false,
+    "confirmed_by_role": null,
+    "confirmed_at_utc": null,
+    "confirmation_reference": null
+  },
+  "target": {
+    "body": "Moon",
+    "site": "Shackleton Rim / Site04 and any verified adjacent PGDA coverage",
+    "aoi_reference": "data/moon/shackleton_lola_80m.json"
+  },
+  "note": "Template only. Do not substitute a calendar-year baseline or guessed dates for the actual operator-declared mission window."
+}
