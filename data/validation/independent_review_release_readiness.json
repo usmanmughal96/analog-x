@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "blocked_pending_owner_notice_completion",
+  "readiness": {
+    "owner_notice_complete": false,
+    "review_packet_instruments_ready": true,
+    "external_invitations_allowed": false,
+    "external_atfa_reviews_received": 0,
+    "independent_binary_labels_received": 0,
+    "project_field_observations_received": 0,
+    "roc_auc_or_accuracy_claim_allowed": false,
+    "project_field_validation_claim_allowed": false
+  },
+  "owner_notice": {
+    "required_fields": {
+      "data_custodian": "[name or role to be supplied by the project owner]",
+      "private_contact_route": "[maintainer-controlled address or other secure route]",
+      "retention_period": "[specific period or event to be agreed and disclosed before invitations]",
+      "authorized_access_roles": "[list roles, not public credentials]",
+      "compensation_arrangement": "[state the actual arrangement, or \"none\" if confirmed]"
+    },
+    "unresolved_fields": [
+      "data_custodian",
+      "private_contact_route",
+      "retention_period",
+      "authorized_access_roles",
+      "compensation_arrangement"
+    ],
+    "unresolved_template_markers": [
+      "[name or role to be supplied by the project owner]",
+      "[maintainer-controlled address or other secure route]",
+      "[specific period or event to be agreed and disclosed before invitations]",
+      "[list roles, not public credentials]",
+      "[state the actual arrangement, or \"none\" if confirmed]"
+    ],
+    "notice_path": "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md"
+  },
+  "review_instruments": {
+    "blind_terrain_packet": {
+      "path": "data/validation/independent_analog_review_packet.json",
+      "status": "ready_for_external_review",
+      "cases": 96,
+      "expected_cases": 96
+    },
+    "atfa_packet": {
+      "path": "data/validation/atfa_external_review_packet.json",
+      "status": "awaiting_external_domain_review",
+      "cases": 41,
+      "reviewer_decisions_received": 0,
+      "expected_cases": 41
+    }
+  },
+  "scientific_validation_state": {
+    "independent_binary_labels": 0,
+    "physical_field_observations": 0,
+    "label_validation_report_status": "awaiting_spatially_blocked_labels",
+    "field_measurement_readiness_status": "planning_complete_fieldwork_not_started",
+    "interpretation": "A sampling packet is not an external review. External review is not field validation. Neither is a substitute for the other."
+  },
+  "claim_release_checks": {
+    "independent_label_policy_valid": true,
+    "target_auc_gates": {
+      "moon": {
+        "allowed": false,
+        "evaluation_gate_passed": false,
+        "n_test_spatial_groups": 0,
+        "n_test_positive_spatial_groups": 0,
+        "n_test_negative_spatial_groups": 0,
+        "valid_group_bootstrap_resamples": 0,
+        "reasons": [
+          "predeclared spatial-group evaluation gate has not passed",
+          "ROC-AUC is not available",
+          "requires at least 5 held-out spatial groups",
+          "positive labels must occur in at least 2 held-out spatial groups",
+          "negative labels must occur in at least 2 held-out spatial groups",
+          "requires at least 200 valid spatial-group bootstrap resamples",
+          "spatial-group bootstrap uncertainty interval is unavailable"
+        ]
+      },
+      "mars": {
+        "allowed": false,
+        "evaluation_gate_passed": false,
+        "n_test_spatial_groups": 0,
+        "n_test_positive_spatial_groups": 0,
+        "n_test_negative_spatial_groups": 0,
+        "valid_group_bootstrap_resamples": 0,
+        "reasons": [
+          "predeclared spatial-group evaluation gate has not passed",
+          "ROC-AUC is not available",
+          "requires at least 5 held-out spatial groups",
+          "positive labels must occur in at least 2 held-out spatial groups",
+          "negative labels must occur in at least 2 held-out spatial groups",
+          "requires at least 200 valid spatial-group bootstrap resamples",
+          "spatial-group bootstrap uncertainty interval is unavailable"
+        ]
+      }
+    },
+    "field_validation_gate": {
+      "allowed": false,
+      "checks": {
+        "fieldwork_authorized": false,
+        "measurement_bundle_structurally_valid": true,
+        "at_least_two_structured_observations": false,
+        "at_least_two_independently_reviewed_observations": false,
+        "instruments_registered": false,
+        "calibration_records_present": false,
+        "raw_files_have_sha256_manifest": false,
+        "georeferenced_gnss_measurements_present": false,
+        "all_governance_checks_documented": false,
+        "independent_field_scientist_review_received": false
+      }
+    },
+    "interpretation": "Counts alone never authorize scientific claims. AUC requires documented target-specific spatial-group evaluation and bootstrap uncertainty. Field validation requires authorization, data quality, calibration, provenance, geolocation and independent field-scientist review."
+  },
+  "checks": {
+    "owner_notice_has_all_required_fields": false,
+    "owner_notice_has_no_unresolved_template_markers": false,
+    "blind_review_packet_has_expected_case_count": true,
+    "atfa_external_packet_has_expected_case_count": true,
+    "no_reviewer_responses_mistaken_for_completed_validation": true,
+    "independent_binary_label_file_is_present_and_counted": true,
+    "field_observation_ledger_is_present_and_counted": true
+  },
+  "blockers": [
+    "Complete the owner-controlled notice fields before inviting reviewers: data_custodian, private_contact_route, retention_period, authorized_access_roles, compensation_arrangement",
+    "Remove all unresolved template placeholders from the reviewer notice.",
+    "No external ATFA reviews have been received; no reviewer decisions may be claimed.",
+    "Independent analog-label file is empty; no ROC-AUC, accuracy, sensitivity or specificity may be claimed.",
+    "Accuracy claims remain blocked until both Moon and Mars pass their predeclared spatial-group holdout and uncertainty gates; record counts alone are insufficient.",
+    "The ANALOG-X physical field-observation ledger is empty; no project-specific field validation may be claimed.",
+    "Field-validation claims remain blocked until site permission/governance, validated structured records, calibrated instruments, raw-file provenance, georeferenced measurements and independent field-scientist review are all documented."
+  ],
+  "prohibited_shortcuts": [
+    "Do not invent the data custodian, private contact route, retention period, access roles or compensation arrangement.",
+    "Do not send the private blind case key or exact candidate mapping to reviewers or commit it to the public repository.",
+    "Do not infer reviewer acknowledgement from email or informal conversation.",
+    "Do not create positive/negative labels from ANALOG-X scores, maps, model outputs or unreviewed opinions.",
+    "Do not merge institutional SUPARCO/APSCO field activities into the ANALOG-X project field ledger.",
+    "Do not claim a validated AUC, accuracy, consensus, mission certification or planetary analog success rate from these readiness instruments."
+  ],
+  "next_actions": [
+    "The project owner completes and verifies the five owner-controlled notice fields.",
+    "The owner reviews privacy, ethics and any institutional requirements, then supplies the finished notice through a suitable private channel.",
+    "Only after the notice is complete may reviewers be invited using the appropriate packet and a private return channel.",
+    "Import raw reviewer returns only through the owner-controlled private archive, retaining disagreements and insufficient-evidence responses.",
+    "Create an adjudicated binary label only after a separately documented review/adjudication process.",
+    "Run the target-specific independent label evaluator and retain its spatial-group split and uncertainty report before any metric claim.",
+    "Keep physical site measurements in the separate field protocol and import only after provenance, instrument, units, calibration and uncertainty checks."
+  ]
+}
