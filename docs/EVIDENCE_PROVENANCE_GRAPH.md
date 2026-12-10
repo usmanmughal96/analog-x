@@ -1,0 +1,67 @@
+# ANALOG-X Evidence Provenance Graph
+
+**Status:** source-registry-to-artifact graph implemented; scientific claim relationships are deliberately out of scope for this first version.
+
+## What the graph represents
+
+`data/provenance/evidence_graph.json` contains:
+- 48 source nodes from `data/source_registry.json`
+- 65 unique artifact nodes
+- 101 `declares_artifact` edges
+- Git object type and SHA-1 for each artifact path
+- Descendant file counts for directory artifacts
+- Source provider, evidence state, coverage, resolution, source URL, identifier and limitations
+
+The source registry contains evidence states that remain explicit: processed, browse-only, metadata-only, reference-only, partially processed, planned, unavailable, withheld pending QA and field/reviewer maturity states.
+
+## Relationship semantics
+
+The only edge type is:
+
+`source → artifact  [declares_artifact]`
+
+It means that a source-registry record explicitly lists a repository path as one of its artifacts. It does **not** mean:
+- the artifact independently validates the source,
+- the artifact proves a candidate is a planetary analogue,
+- two datasets are scientifically independent,
+- a claim is supported or contradicted,
+- the data have passed independent expert or field validation.
+
+The graph currently creates zero claim nodes and zero inferred `supports` or `contradicts` relationships. Those require a separately reviewed claim register with exact evidence spans and method/version provenance.
+
+## Reproducibility
+
+Build or verify the graph from a clean repository checkout:
+
+```bash
+python scripts/build_evidence_provenance_graph.py
+python scripts/build_evidence_provenance_graph.py --check
+```
+
+The builder resolves each declared path against Git objects. File paths point to blob objects; directory paths point to tree objects and record a descendant file count. The recorded SHA-1 is a Git object identifier, not a SHA-256 checksum of the raster or scientific measurement payload.
+
+The builder fails on:
+- duplicate or missing source IDs,
+- source states absent from the registry's evidence-state dictionary,
+- malformed artifact paths,
+- unexpected Git object types,
+- broken graph edges.
+
+## Registry consistency finding
+
+The audit found four source records using `partially_processed` without a corresponding definition in the registry's evidence-state dictionary. The registry now defines it as a bounded, retrieved/decoded subset whose coverage and completeness remain explicitly partial. The definition does not mean the full provider source was processed. It is used for the global shortlist land-cover enrichment and the bounded SUPARCO EMIS, GeoForestry and Geo-Waterways integrations.
+
+The USGS aeolian reference bundle also listed a retired PAAD artifact filename. Its registry now points to the checked-in `paad_reference_inventory.json` and `paad_candidate_proximity_audit.json` reports. Directory paths are normalized without discarding their declared artifact semantics.
+
+## Future extension gate
+
+A later claim graph should require a reviewed claim record with:
+- stable claim ID and exact text,
+- claim type (measurement, derived result, hypothesis, inference or operational recommendation),
+- target body, process and spatial/temporal scope,
+- linked evidence passages with hashes and exact sections/record IDs,
+- explicit `supports`, `contradicts` or `contextualizes` decisions,
+- reviewer/author provenance and review date,
+- unresolved-conflict status and supersession/version history.
+
+Do not create those edges by keyword similarity or LLM inference alone. RAG retrieval is a discovery aid, not a claim adjudicator.
