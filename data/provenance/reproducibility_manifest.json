@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-10T16:22:06+00:00",
-  "repository_commit_before_manifest_commit": "7414552743c408a9c2769619000187ffc58fa5e4",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-10T18:15:32+00:00",
+  "repository_commit_before_manifest_commit": "63b039a9628eb3f2c2f5e71aa114702198709afc",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 473,
+  "file_count": 476,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 72128,
-      "sha256": "4136039282a1543566a25101786c97d7df5c9f8b988c54f8596d28acf47c77a5",
+      "size_bytes": 72464,
+      "sha256": "cc0f4a961be4a78f21dde5f8087f4c2b6f6cdf85b22eada6520401d30978b52f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -958,8 +958,8 @@
     },
     {
       "path": "field-validation.html",
-      "size_bytes": 37031,
-      "sha256": "8f3650fecef6dd61825cbfbeba18722554e587331c917a714c6a71be4b9ec935",
+      "size_bytes": 37127,
+      "sha256": "350ed69af91fcc5f363b084756d56fa9099cb8bf872c27de08cfd8858df84bc4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1020,6 +1020,12 @@
       "path": "data/field_validation/campaign_plan.json",
       "size_bytes": 11647,
       "sha256": "568bea7fb29913ad766554c5c05977cba148ccb631b692d790ece9cf8a5a33b5",
+      "evidence_class_hint": "field_evidence_ledger"
+    },
+    {
+      "path": "data/field_validation/equipment_method_matrix.json",
+      "size_bytes": 20106,
+      "sha256": "a4cbc76c7693deb290cf2211262bb7bc0e9b05be7d3c847f7b17857f08477a2d",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
@@ -2039,7 +2045,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "9ac7f406e497352f9961da3d7827ac79ff95458379334ec7a60a343acc8cc887",
+      "sha256": "f391c9ee80d947b2db17496aa061b5262779011c188f5b0bcc4f86e99823bd59",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2811,6 +2817,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/FIELD_EQUIPMENT_AND_MEASUREMENT_PLAN.md",
+      "size_bytes": 5848,
+      "sha256": "e724624b121acb512a18e775ac5457a6014ccd7cfe658cf1459cd50eafe625b9",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md",
       "size_bytes": 26028,
       "sha256": "d11d732ba3d368d24296c9247481ac9616fcd0fae1b2c51b7bd5894b47429fd4",
@@ -3201,6 +3213,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/lunar-native-grid-tests.yml",
+      "size_bytes": 1611,
+      "sha256": "253344c5d4965058506e02dc0c78ee247cb6a0d309cc5ddf0b5fbcc7a6588c2a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/model-shackleton-mission-illumination.yml",
       "size_bytes": 2266,
       "sha256": "d0fc9c3ef234ba15b2be96db6de74f71599f1d9f690de2390da0207ce2d49a7c",
@@ -3556,8 +3574,8 @@
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 10847,
-      "sha256": "83b5e07ff5e52fd25e5880c7995aca4794c9f5470ce1b5791e4ab01516783332",
+      "size_bytes": 12368,
+      "sha256": "9f476ad8d1532492f324a226f757c4928e6243c7fb22b7ee013964a028f88b7a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
