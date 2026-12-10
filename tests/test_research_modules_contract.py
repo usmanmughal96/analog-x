@@ -116,5 +116,121 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("Older packet drafts were kept separate", html)
 
 
+class PlanetaryComputerSasRetryTests(unittest.TestCase):
+    class FakeResponse:
+        def __init__(self, status_code=200, payload=None):
+            self.status_code = status_code
+            self.payload = payload or {}
+            self.headers = {}
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                import requests
+                raise requests.HTTPError(
+                    f"{self.status_code} response from test endpoint",
+                    response=self,
+                )
+
+        def json(self):
+            return self.payload
+
+    class FakeSession:
+        def __init__(self, responses):
+            self.responses = list(responses)
+            self.calls = 0
+
+        def get(self, url, timeout):
+            self.calls += 1
+            response = self.responses.pop(0)
+            if isinstance(response, Exception):
+                raise response
+            return response
+
+    def test_sas_token_retries_gateway_error_then_succeeds(self):
+        from scripts.build_scene_quicklooks import get_sas
+
+        http = self.FakeSession([
+            self.FakeResponse(502, {"error": "upstream gateway"}),
+            self.FakeResponse(200, {"token": "?sig=valid"}),
+        ])
+        delays = []
+        token = get_sas(http, sleep=delays.append)
+
+        self.assertEqual(token, "?sig=valid")
+        self.assertEqual(http.calls, 2)
+        self.assertEqual(delays, [1.0])
+
+    def test_sas_token_retries_rate_limit_and_service_unavailable_with_backoff(self):
+        from scripts.build_scene_quicklooks import get_sas
+
+        http = self.FakeSession([
+            self.FakeResponse(429, {"error": "rate limited"}),
+            self.FakeResponse(503, {"error": "service unavailable"}),
+            self.FakeResponse(200, {"token": "sig=valid"}),
+        ])
+        delays = []
+        token = get_sas(http, sleep=delays.append)
+
+        self.assertEqual(token, "sig=valid")
+        self.assertEqual(http.calls, 3)
+        self.assertEqual(delays, [1.0, 2.0])
+
+    def test_sas_token_retries_network_exception(self):
+        import requests
+        from scripts.build_scene_quicklooks import get_sas
+
+        http = self.FakeSession([
+            requests.ConnectionError("temporary connection failure"),
+            self.FakeResponse(200, {"token": "sig=valid"}),
+        ])
+        delays = []
+        self.assertEqual(get_sas(http, sleep=delays.append), "sig=valid")
+        self.assertEqual(http.calls, 2)
+        self.assertEqual(delays, [1.0])
+
+    def test_sas_token_does_not_retry_permanent_client_error(self):
+        import requests
+        from scripts.build_scene_quicklooks import get_sas
+
+        http = self.FakeSession([self.FakeResponse(403, {"error": "forbidden"})])
+        delays = []
+        with self.assertRaises(requests.HTTPError):
+            get_sas(http, sleep=delays.append)
+
+        self.assertEqual(http.calls, 1)
+        self.assertEqual(delays, [])
+
+    def test_sas_token_exhausts_bounded_retries_and_preserves_last_http_error(self):
+        import requests
+        from scripts.build_scene_quicklooks import get_sas
+
+        http = self.FakeSession([self.FakeResponse(503, {"error": "unavailable"}) for _ in range(4)])
+        delays = []
+        with self.assertRaises(requests.HTTPError):
+            get_sas(http, sleep=delays.append)
+
+        self.assertEqual(http.calls, 4)
+        self.assertEqual(delays, [1.0, 2.0, 4.0])
+
+    def test_sas_token_missing_value_fails_without_retry(self):
+        from scripts.build_scene_quicklooks import get_sas
+
+        http = self.FakeSession([self.FakeResponse(200, {"unexpected": "shape"})])
+        delays = []
+        with self.assertRaisesRegex(RuntimeError, "contained no token"):
+            get_sas(http, sleep=delays.append)
+
+        self.assertEqual(http.calls, 1)
+        self.assertEqual(delays, [])
+
+    def test_sas_retry_arguments_are_validated(self):
+        from scripts.build_scene_quicklooks import get_sas
+
+        with self.assertRaisesRegex(ValueError, "max_attempts"):
+            get_sas(self.FakeSession([]), max_attempts=0)
+        with self.assertRaisesRegex(ValueError, "retry_delay_seconds"):
+            get_sas(self.FakeSession([]), retry_delay_seconds=-1)
+
+
 if __name__ == "__main__":
     unittest.main()
