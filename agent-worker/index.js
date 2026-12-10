@@ -667,8 +667,6 @@ async function executeTool(name, args, context, missionTarget, candidateIds, env
       return searchScienceLibrary(context.scienceLibrary, args);
     case "search_mission_knowledge":
       return searchMissionKnowledge(context.missionKnowledge, args);
-    case "search_mission_knowledge":
-      return searchMissionKnowledge(context.missionKnowledge, args);
     default:
       throw new Error("Tool not allow-listed: " + name);
   }
