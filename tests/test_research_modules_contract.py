@@ -438,3 +438,37 @@ class PrithviFoundationModelReadinessTests(unittest.TestCase):
         self.assertEqual(eo_models["prithvi-eo-2.0-100m-tl"]["license_status"], "Apache-2.0 (Hugging Face model card)")
         self.assertEqual(wx_models["prithvi-wxc-1.0-2300m"]["license"], "CDLA-Permissive-2.0")
         self.assertEqual(wx_models["prithvi-wxc-1.0-2300m-rollout"]["license"], "Apache-2.0")
+
+
+class GeoAIFeaturePackContractTests(unittest.TestCase):
+    def test_geoai_feature_pack_rebuilds_exactly_from_four_source_profiles(self):
+        import json
+        from scripts.build_geoai_feature_pack import build_pack
+
+        committed = json.loads((ROOT / "data/geoai/feature_pack.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed, build_pack())
+        self.assertEqual(committed["source_count"], 4)
+        self.assertEqual(len(committed["sites"]), 4)
+        for site in committed["sites"]:
+            self.assertEqual(len(site["features"]), 30)
+            self.assertTrue(site["source"]["git_blob_sha1"])
+            self.assertEqual(site["label_status"], "no_independent_expert_labels")
+            self.assertEqual(site["model_training_status"], "not_training_ready")
+            self.assertEqual(site["model_inference_status"], "not_run")
+
+    def test_geoai_pack_does_not_claim_prithvi_compatibility_or_performance(self):
+        import json
+
+        pack = json.loads((ROOT / "data/geoai/feature_pack.json").read_text(encoding="utf-8"))
+        model = pack["foundation_model_candidate"]
+        readiness = pack["training_readiness"]
+        self.assertEqual(model["compatibility_status"], "not_input_compatible_yet")
+        self.assertFalse(model["weights_downloaded"])
+        self.assertFalse(model["inference_run"])
+        self.assertFalse(model["fine_tuning_run"])
+        self.assertFalse(model["quantitative_performance_claimed"])
+        self.assertEqual(model["published_input_config"]["frames"], 4)
+        self.assertEqual(model["published_input_config"]["bands_per_frame"], 6)
+        self.assertFalse(readiness["ready_to_train"])
+        self.assertFalse(readiness["independent_expert_labels_present"])
+        self.assertFalse(readiness["six_band_hls_time_series_present"])
