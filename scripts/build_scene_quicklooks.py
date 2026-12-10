@@ -14,6 +14,7 @@ signed with the public collection SAS endpoint; no user account is required.
 """
 from __future__ import annotations
 import json, sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
@@ -40,14 +41,55 @@ session.headers.update({"User-Agent":"ANALOG-X/1.0 public Sentinel-2 preview gen
 def utcnow():
  return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
-def get_sas():
- r=session.get(TOKEN_URL,timeout=(20,60))
- r.raise_for_status()
- payload=r.json()
- token=payload.get("token")
- if not token:
-  raise RuntimeError("Planetary Computer SAS token response contained no token")
- return token
+RETRYABLE_SAS_STATUS_CODES = {429, 500, 502, 503, 504}
+
+def get_sas(http_session=None, max_attempts=4, retry_delay_seconds=1.0, sleep=time.sleep):
+ """Get a collection SAS token, retrying only bounded transient failures.
+
+ The public Planetary Computer token endpoint can temporarily return 429/5xx
+ responses or suffer network timeouts. A short exponential backoff protects
+ the refresh job from transient outages without hiding persistent failures or
+ retrying permanent 4xx responses.
+ """
+ if max_attempts < 1:
+  raise ValueError("max_attempts must be at least 1")
+ if retry_delay_seconds < 0:
+  raise ValueError("retry_delay_seconds cannot be negative")
+ http=http_session or session
+ last_error=None
+ for attempt in range(max_attempts):
+  try:
+   response=http.get(TOKEN_URL,timeout=(20,60))
+  except requests.RequestException as exc:
+   last_error=exc
+  else:
+   if response.status_code in RETRYABLE_SAS_STATUS_CODES:
+    try:
+     response.raise_for_status()
+    except requests.HTTPError as exc:
+     last_error=exc
+   else:
+    response.raise_for_status()
+    payload=response.json()
+    token=payload.get("token")
+    if not token:
+     raise RuntimeError("Planetary Computer SAS token response contained no token")
+    return token
+
+  if attempt + 1 >= max_attempts:
+   if last_error is not None:
+    raise last_error
+   raise RuntimeError("Planetary Computer SAS token request failed without an error response")
+  delay=min(retry_delay_seconds * (2 ** attempt), 8.0)
+  print(
+   f"[Planetary Computer] SAS token request failed ({last_error}); retrying "
+   f"{attempt + 2}/{max_attempts} in {delay:.1f}s",
+   file=sys.stderr,
+   flush=True,
+  )
+  if delay:
+   sleep(delay)
+ raise RuntimeError("Planetary Computer SAS token retry loop exited unexpectedly")
 
 def signed_href(href,token):
  return href+("&" if "?" in href else "?")+token.lstrip("?&")
