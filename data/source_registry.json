@@ -10,7 +10,8 @@
     "unavailable": "An attempted public retrieval/processing failed or no suitable accessible item was found.",
     "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete.",
     "field_observed_unreviewed": "Field observation was captured but has not passed independent review.",
-    "independently_reviewed": "A named independent reviewer approved the observation for the stated scope."
+    "independently_reviewed": "A named independent reviewer approved the observation for the stated scope.",
+    "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
   },
   "sources": [
     {
@@ -958,7 +959,8 @@
       "artifacts": [
         "data/validation/sciencebase_priority_data/",
         "data/validation/sciencebase_priority_data_inventory.json",
-        "data/validation/paad_aeolian_reference_analysis.json",
+        "data/validation/paad_reference_inventory.json",
+        "data/validation/paad_candidate_proximity_audit.json",
         "data/validation/usgs_aeolian_process_reference_analysis.json",
         "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
         "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md"
