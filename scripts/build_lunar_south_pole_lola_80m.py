@@ -7,7 +7,7 @@ missing. Therefore elevation/slope statistics use LDEM nodata only; the
 matching LDEC count grid is reported separately as observational support.
 """
 from __future__ import annotations
-import json,math,sys
+import hashlib,json,math,sys
 from datetime import datetime,timezone
 from pathlib import Path
 import requests
@@ -78,6 +78,57 @@ def surface_grid_relative_m(z,valid,pixel_m):
     "valid_cell_count":int(mask.sum()),"total_cell_count":int(mask.size),"values":rows}
 
 
+def sha256_file(path: Path) -> str:
+    digest=hashlib.sha256()
+    with path.open("rb") as stream:
+     for chunk in iter(lambda:stream.read(1024*1024),b""):
+      digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_native_window_geotiffs(elevation_m, count_values, crs, transform, out_dir: Path):
+    """Persist the complete native 80 m elevation/count window for broader illumination QA."""
+    import numpy as np
+    out_dir.mkdir(parents=True,exist_ok=True)
+    elevation_path=out_dir/"shackleton_lola_80m_dem.tif"
+    count_path=out_dir/"shackleton_lola_80m_ldec.tif"
+    if elevation_m.shape != count_values.shape or elevation_m.ndim != 2:
+     raise ValueError("Native elevation and LDEC arrays must be aligned two-dimensional grids")
+    if crs is None:
+     raise ValueError("Native lunar grid requires a declared CRS")
+    common={
+     "driver":"GTiff","height":int(elevation_m.shape[0]),"width":int(elevation_m.shape[1]),
+     "count":1,"crs":crs,"transform":transform,"compress":"deflate","tiled":True,
+     "blockxsize":256,"blockysize":256,"BIGTIFF":"IF_SAFER"
+    }
+    nodata=-9999.0
+    elevation=np.asarray(elevation_m,dtype=np.float32)
+    counts=np.asarray(count_values,dtype=np.float32)
+    elevation=np.where(np.isfinite(elevation),elevation,nodata).astype(np.float32)
+    counts=np.where(np.isfinite(counts),counts,nodata).astype(np.float32)
+    with rasterio.open(elevation_path,"w",dtype="float32",nodata=nodata,**common) as dst:
+     dst.write(elevation,1)
+     dst.update_tags(product="NASA LRO LOLA LDEM_80S_80M",units="m",
+      vertical_reference="elevation relative to 1,737,400 m reference lunar radius",
+      source_processing="PDS label scaling factor and offset applied to native LDEM")
+    with rasterio.open(count_path,"w",dtype="float32",nodata=nodata,**common) as dst:
+     dst.write(counts,1)
+     dst.update_tags(product="NASA LRO LOLA LDEC_80S_80M",
+      units="LOLA returns per native 80 m pixel",
+      interpretation="direct laser-return support; not an elevation validity mask")
+    return {
+     "status":"written",
+     "elevation":{"path":str(elevation_path.relative_to(ROOT)),"sha256":sha256_file(elevation_path)},
+     "count":{"path":str(count_path.relative_to(ROOT)),"sha256":sha256_file(count_path)},
+     "grid":{"rows":int(elevation.shape[0]),"columns":int(elevation.shape[1]),
+      "pixel_size_m":80,"crs":crs.to_wkt(),
+      "transform":[transform.a,transform.b,transform.c,transform.d,transform.e,transform.f],
+      "valid_elevation_cells":int(np.isfinite(np.asarray(elevation_m,dtype=np.float64)).sum()),
+      "valid_count_cells":int(np.isfinite(np.asarray(count_values,dtype=np.float64)).sum()),
+      "positive_return_cells":int((np.isfinite(counts)&(counts>0)).sum())}
+    }
+
+
 def main():
  OUT.mkdir(parents=True,exist_ok=True);RAW.mkdir(parents=True,exist_ok=True)
  paths={k:download(v) for k,v in FILES.items()}
@@ -146,13 +197,16 @@ def main():
   valid_elev=elev[valid]
   count_vals=n[count_valid]
   observed=count_positive
+  # Preserve the native 370×370 80 m full-AOI elevation/count window.
+  # The coarse 925 m JSON comparison profile below is not a substitute.
+  src_transform=window_transform(window,dem.transform)
+  native_output=write_native_window_geotiffs(elev,n,dem.crs,src_transform,OUT)
   # Aggregate the native 80 m LOLA elevation grid to the same approximately
   # 925 m cell support used for the Earth/Mars profiles. The 370x370 native
   # pixel window spans 29.6 km; the 32x32 coarse grid spans the same footprint.
   coarse_res=925.0
   coarse_rows=32
   coarse_cols=32
-  src_transform=window_transform(window,dem.transform)
   coarse_transform=from_origin(src_transform.c,src_transform.f,coarse_res,coarse_res)
   coarse_elev=np.full((coarse_rows,coarse_cols),np.nan,dtype=np.float32)
   reproject(
@@ -223,6 +277,7 @@ def main():
     "window_extent_m":[int(window.width*80),int(window.height*80)],
     "native_support_m":80,"coarse_comparison_support_m":925,
     "window_bounds":[float(window.col_off),float(window.row_off),float(window.col_off+window.width),float(window.row_off+window.height)],
+    "native_80m_raster_outputs":native_output,
     "dem_and_count_grid_aligned":grid_equal},
    "matched_coarse_support_approx_925m":coarse_support,
     "surface_grid_relative_m":surface_grid_relative_m(coarse_elev,coarse_valid,coarse_res),
