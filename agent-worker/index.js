@@ -99,6 +99,18 @@ const TOOL_DEFINITIONS = [
       },
       required: ["query"]
     }
+  },
+  {
+    name: "search_roman_engineering_reference",
+    description: "Search 22 commit-pinned Roman Space Telescope Observatory/WFI/Coronagraph engineering reference records. Reference-only engineering context. Roman is a separate Sun-Earth L2 astronomical observatory, not a Moon/Mars mission and not terrain/field calibration evidence.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Roman spacecraft, orbit, pointing, instrument, calibration, detector, thermal or observing question." },
+        limit: { type: "integer", minimum: 1, maximum: 5 }
+      },
+      required: ["query"]
+    }
   }
 ];
 
@@ -150,7 +162,7 @@ function powerFileFor(siteId) {
 
 async function loadContext(env, candidateIds) {
   const base = env.DATA_BASE_URL || DEFAULT_DATA_BASE;
-  const [catalog, powerIndex, terrain, lunar, imagery, scienceLibrary, foundationModels, fieldMethods] = await Promise.all([
+  const [catalog, powerIndex, terrain, lunar, imagery, scienceLibrary, foundationModels, fieldMethods, romanReferences] = await Promise.all([
     fetchJson(base, "/data/agents/candidate_catalog.json"),
     fetchJson(base, "/data/power/index.json"),
     fetchJson(base, "/data/terrain/terrain_comparison.json"),
@@ -158,7 +170,8 @@ async function loadContext(env, candidateIds) {
     fetchJson(base, "/data/pakistan/imagery/index.json"),
     fetchJson(base, "/data/science_library/index.json"),
     fetchJson(base, "/data/ai/foundation_model_registry.json"),
-    fetchJson(base, "/data/field_validation/equipment_method_matrix.json")
+    fetchJson(base, "/data/field_validation/equipment_method_matrix.json"),
+    fetchJson(base, "/data/mission_knowledge/roman_technical_reference.json")
   ]);
   const unique = [...new Set(candidateIds)].slice(0, MAX_CANDIDATES);
   const powers = {};
@@ -167,7 +180,7 @@ async function loadContext(env, candidateIds) {
     try { powers[id] = await fetchJson(base, "/data/power/" + file + ".json"); }
     catch { powers[id] = null; }
   }));
-  return { base, catalog, powerIndex, terrain, lunar, imagery, scienceLibrary, foundationModels, fieldMethods, powers };
+  return { base, catalog, powerIndex, terrain, lunar, imagery, scienceLibrary, foundationModels, fieldMethods, romanReferences, powers };
 }
 
 function candidateMap(context) {
@@ -650,6 +663,8 @@ async function executeTool(name, args, context, missionTarget, candidateIds, env
       return searchFoundationModels(context.foundationModels, args);
     case "search_field_methods":
       return searchFieldMethods(context.fieldMethods, args);
+    case "search_roman_engineering_reference":
+      return searchRomanEngineeringReference(context.romanReferences, args);
     default:
       throw new Error("Tool not allow-listed: " + name);
   }
@@ -818,8 +833,8 @@ export default {
         service: "ANALOG-X Agent API", model: MODEL,
         free_tier_note: "Cloudflare Workers AI Free allocation is limited to 10,000 Neurons/day; requests may be throttled or fail when the account quota is exhausted.",
         data_base_url: env.DATA_BASE_URL || DEFAULT_DATA_BASE,
-        capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval", "IBM-NASA Prithvi model-compatibility registry", "field equipment and calibration method lookup", "bounded run manifests and citation-membership audit"],
-        version: "1.4.0"
+        capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval", "IBM-NASA Prithvi model-compatibility registry", "field equipment and calibration method lookup", "bounded run manifests and citation-membership audit", "Roman engineering reference lookup", "optional deep multi-agent review mode"],
+        version: "1.5.0"
       }, 200, cors);
     }
     if (request.method !== "POST" || !["/analyze", "/scout"].includes(url.pathname)) {
