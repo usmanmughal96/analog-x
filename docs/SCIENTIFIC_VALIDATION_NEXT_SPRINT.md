@@ -152,3 +152,18 @@ Do not:
 4. Complete a matched small synthetic exact/MILP/local-QAOA comparison, without presenting it as a planetary or field result.
 5. Select one low-complexity, permission-feasible Pakistan process experiment and preregister it.
 6. Implement only the analysis needed for that experiment and publish the result with its limitations.
+
+
+## Independent-review release gate — 10 December 2026
+
+The blind terrain review packet (96 cases) and ATFA site × experiment packet (41 cases) are prepared as review instruments. They do **not** imply that reviewers have been invited or that any independent decisions have been received.
+
+A reproducible readiness gate now audits the unfinished reviewer data-handling notice, packet counts, review-return count, independent binary-label count and project field-observation count. Its current status is `blocked_pending_owner_notice_completion`: five owner-controlled notice fields remain unresolved (custodian, private contact route, retention/deletion trigger, authorised access roles and compensation arrangement). The gate therefore says external invitations are not yet allowed. It also records zero external ATFA decisions, zero independent labels and zero project-specific field observations; ROC-AUC/accuracy and project field-validation claims remain prohibited.
+
+Run:
+```bash
+python scripts/audit_independent_review_release_gate.py
+python scripts/audit_independent_review_release_gate.py --check
+```
+
+This is a process-readiness check, not an ethics approval or an independent scientific review. The owner must supply and verify the notice fields and any required institutional/ethics arrangements. The gate never sends invitations, edits reviewer packets, creates labels or changes the physical observation ledger.
