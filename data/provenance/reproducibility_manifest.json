@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-10T08:52:05+00:00",
-  "repository_commit_before_manifest_commit": "473acffb315604ac21e976c3c0b712a94e4c279f",
+  "generated_at_utc": "2026-12-10T16:06:17+00:00",
+  "repository_commit_before_manifest_commit": "0a38a1486b203c16c6e4646b599c4d97f95b799e",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 468,
+  "file_count": 471,
   "source_registry_sha256": "9563bbe9f9c5eaf3b1ba330b0c837f15934d61b5a0dc13c87f8df62f619c754c",
   "source_registry_records": [
     {
@@ -928,8 +928,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 66977,
-      "sha256": "70cf13ccef0ba8e556500ef086a7f986508c5bcdb4522ff6ef998cafa0a1d14c",
+      "size_bytes": 71870,
+      "sha256": "804b84c043a9f2d7453e991564a039cd99caa606d712cd83d61ac08ae81432b3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -940,8 +940,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 53773,
-      "sha256": "e87700318a0c4068d727e10ba249fa0869f28d93d56638126355dcf432889acf",
+      "size_bytes": 54406,
+      "sha256": "f59c9d1d54a63cb0cbe878db1b45ca6e1f9978acfec5e2a4e7a385a3e85bc247",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1575,6 +1575,12 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/quantum/local_qaoa_sensitivity_2026-12-09.json",
+      "size_bytes": 6432,
+      "sha256": "c1d000e80d74f86798eb9fe3594301842e6a16efa1af47a8dbc34159d1256d99",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/quantum/matched_qaoa_milp_2026-12-09.json",
       "size_bytes": 5859,
       "sha256": "05f51760fd34495d48ac44b8ba16444f369c3c311b1d740cb56e602b3fe2b37a",
@@ -1584,6 +1590,18 @@
       "path": "data/quantum/qaoa_convergence_study_2026-12-09.json",
       "size_bytes": 10712,
       "sha256": "56a77e207ae6a722762f0a756c77a2a1b63ab9bcaf5c894e6d03dca8977a044a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/quantum/qaoa_initialization_seed_study_12seed_2026-12-09.json",
+      "size_bytes": 7073,
+      "sha256": "5d977deddc0ef3b6f32ca82327629b3b57bde5795cf23051d51eb790a0e7fa23",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/quantum/qaoa_initialization_seed_study_2026-12-09.json",
+      "size_bytes": 5582,
+      "sha256": "7ed3abb9b1ccf1d2a556fed00200024dbe917e31d966f1124f64f754c2eec285",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1858,8 +1876,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 12288,
-      "sha256": "44ff303751d0e2af21ad4fc51e45f9c589afe737db3902d12d1cdb167eb25a46",
+      "size_bytes": 85828,
+      "sha256": "784e954cb2796e0a169c728c97f9c0d08651011d53709d1b48bb1d0a6c4cd7ba",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2908,8 +2926,8 @@
     },
     {
       "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
-      "size_bytes": 27322,
-      "sha256": "e565e996778967c5603d9b0887f1637cc3de4a969f31edd88f83ee97437ddab5",
+      "size_bytes": 30177,
+      "sha256": "d7efa25e9e0d56de291ea03229e2e516e1c810320f2f26d3f251076d3e4c5661",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2956,8 +2974,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_NEXT_SPRINT.md",
-      "size_bytes": 18096,
-      "sha256": "518f707517d7a8c78c0f7633ca0a743ef25daeaee18226d3a8628868af8a2c34",
+      "size_bytes": 20652,
+      "sha256": "e7236cbd981b2c92c6691e2c59b4a3c7bb5dcd42dbe0d51e328cee3e12e4c218",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3232,8 +3250,8 @@
     },
     {
       "path": ".github/workflows/qiskit-runtime-smoke.yml",
-      "size_bytes": 22577,
-      "sha256": "e6aa55a43c4c66e1ab749bb0f0c2dc5b6325c60790602a9c9ece24dd498d0ab4",
+      "size_bytes": 22903,
+      "sha256": "020232067f7399927962e0fded84c56b790a662194155f8eec4fac3b4b7b2bae",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3484,8 +3502,8 @@
     },
     {
       "path": "tests/test_qaoa_initialization_seed_study.py",
-      "size_bytes": 3393,
-      "sha256": "03bc02bb66ead29fa507f1d2b753092ec44ee65340864349f1cbe76e82431586",
+      "size_bytes": 3492,
+      "sha256": "2cebb4dfab436c93a56fe3b756c455333722abc1455983e75933018bceab678d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
