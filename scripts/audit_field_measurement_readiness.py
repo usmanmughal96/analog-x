@@ -8,6 +8,10 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from validate_field_measurements import validate_bundle
+
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "science/field_validation_protocol.json"
 MATRIX = ROOT / "data/field_validation/equipment_method_matrix.json"
@@ -50,6 +54,15 @@ def build_readiness(
     raw_files = bundle.get("raw_files", [])
     required_governance = campaign.get("governance", {}).get("no_fieldwork_without", [])
     matrix_gates = matrix.get("required_release_gates", matrix.get("gates", []))
+    bundle_errors = validate_bundle(bundle)
+    if bundle_errors:
+        raise ValueError("Measurement bundle failed validation: " + "; ".join(bundle_errors))
+    domain_counts: dict[str, int] = {}
+    for observation in observations:
+        for measurement in observation.get("measurements", []):
+            if measurement.get("status") == "measured":
+                domain = measurement.get("domain", "other")
+                domain_counts[domain] = domain_counts.get(domain, 0) + 1
 
     if not isinstance(domains, list) or not domains:
         raise ValueError("Equipment/method matrix has no measurement domains")
@@ -65,7 +78,7 @@ def build_readiness(
         "method_plan_present": bool(item.get("method")),
         "calibration_plan_present": bool(item.get("calibration_or_check")),
         "repeat_plan_present": bool(item.get("repeat_design")),
-        "actual_measurement_records": 0,
+        "actual_measurement_records": domain_counts.get(item.get("id"), 0),
     } for item in domains]
 
     planned_stations = sum(len(item.get("station_design", [])) for item in planned)
@@ -84,14 +97,14 @@ def build_readiness(
         "independently_reviewed_observations": sum(
             1 for item in observations if item.get("review_status") == "independently_reviewed"
         ),
-        "gnss_measurements": 0,
+        "gnss_measurements": domain_counts.get("gnss_geodesy", 0),
         "soil_sediment_samples": len(samples),
-        "grain_size_measurements": 0,
-        "mineralogy_spectral_records": 0,
-        "vegetation_biocrust_records": 0,
-        "roughness_slope_records": 0,
-        "moisture_records": 0,
-        "temperature_weather_records": 0,
+        "grain_size_measurements": domain_counts.get("grain_size", 0),
+        "mineralogy_spectral_records": domain_counts.get("mineralogy_geochemistry", 0),
+        "vegetation_biocrust_records": domain_counts.get("vegetation_biocrust", 0),
+        "roughness_slope_records": domain_counts.get("surface_roughness_slope", 0),
+        "moisture_records": domain_counts.get("moisture", 0),
+        "temperature_weather_records": domain_counts.get("temperature_meteorology", 0),
         "calibration_records": sum(
             1 for item in instruments
             if item.get("calibration_status") in {"calibrated", "field_check_passed"}
@@ -145,7 +158,7 @@ def build_readiness(
             ),
             "fieldwork_authorized": fieldwork_authorized,
             "measurement_bundle_schema_present": (ROOT / "data/field_validation/measurement_record_schema.json").is_file(),
-            "measurement_bundle_structural_validation_passed": True if not observations else None,
+            "measurement_bundle_structural_validation_passed": not bundle_errors,
             "actual_site_observations_collected": len(legacy_rows) > 0 or len(observations) > 0,
             "instruments_registered": len(instruments) > 0,
             "calibration_records_present": actual["calibration_records"] > 0,
