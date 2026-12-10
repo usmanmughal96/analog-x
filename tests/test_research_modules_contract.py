@@ -472,3 +472,36 @@ class GeoAIFeaturePackContractTests(unittest.TestCase):
         self.assertFalse(readiness["ready_to_train"])
         self.assertFalse(readiness["independent_expert_labels_present"])
         self.assertFalse(readiness["six_band_hls_time_series_present"])
+
+
+class EvidenceProvenanceGraphContractTests(unittest.TestCase):
+    def test_graph_rebuilds_from_registry_and_all_edges_resolve(self):
+        import json
+        from scripts.build_evidence_provenance_graph import build_graph
+
+        registry = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))
+        committed = json.loads((ROOT / "data/provenance/evidence_graph.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed, build_graph(registry))
+        node_ids = {node["id"] for node in committed["nodes"]}
+        self.assertEqual(committed["summary"]["source_count"], len(registry["sources"]))
+        self.assertEqual(committed["summary"]["edge_count"], len(committed["edges"]))
+        self.assertEqual(committed["summary"]["missing_artifact_count"], 0)
+        for edge in committed["edges"]:
+            self.assertIn(edge["from"], node_ids)
+            self.assertIn(edge["to"], node_ids)
+            self.assertEqual(edge["relationship"], "declares_artifact")
+
+    def test_graph_uses_only_declared_artifact_edges_and_never_promotes_evidence(self):
+        import json
+
+        registry = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))
+        graph = json.loads((ROOT / "data/provenance/evidence_graph.json").read_text(encoding="utf-8"))
+        states = registry["evidence_states"]
+        for source in registry["sources"]:
+            self.assertIn(source["state"], states)
+        self.assertEqual(graph["relationship_types"], ["declares_artifact"])
+        self.assertEqual(graph["summary"]["claim_nodes_created"], 0)
+        self.assertEqual(graph["summary"]["inferred_supports_or_contradicts_edges"], 0)
+        self.assertTrue(all(node["type"] in {"source", "artifact"} for node in graph["nodes"]))
+        self.assertIn("partially_processed", states)
+        self.assertIn("coverage/completeness remains partial", states["partially_processed"])
