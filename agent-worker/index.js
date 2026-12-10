@@ -771,7 +771,7 @@ export default {
         free_tier_note: "Cloudflare Workers AI Free allocation is limited to 10,000 Neurons/day; requests may be throttled or fail when the account quota is exhausted.",
         data_base_url: env.DATA_BASE_URL || DEFAULT_DATA_BASE,
         capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval"],
-        version: "1.2.0"
+        version: "1.3.0"
       }, 200, cors);
     }
     if (request.method !== "POST" || !["/analyze", "/scout"].includes(url.pathname)) {
@@ -811,6 +811,16 @@ export default {
       const selection = candidateIds.length ? candidateIds : ["chagai_small_playas","hamun_i_mashkel","koh_i_sultan","hispar_glacier"];
       const context = await loadContext(env, selection);
       const agents = specialistReports(context, missionTarget, selection);
+      const libraryRetrieval = searchScienceLibrary(context.scienceLibrary, {
+        query: question + " " + objective,
+        target_body: missionTarget,
+        limit: 3
+      });
+      agents.unshift({
+        agent: "SCIENCE LIBRARY / BM25 RETRIEVAL",
+        status: libraryRetrieval.status,
+        result: libraryRetrieval
+      });
       let coordinateScout = null;
       if (body.scout_coordinates && typeof body.scout_coordinates === "object") {
         coordinateScout = await scoutEarthCoordinate(body.scout_coordinates);
