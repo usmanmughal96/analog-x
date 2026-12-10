@@ -149,6 +149,10 @@ export function auditGeneratedCitations(analysis, agents, toolTrace) {
 export function buildRunManifest({ runId, startedAtMs, body, candidates, agents, modelResult, model, maxCandidates }) {
   const specialistNames = agents.map(item => item.agent);
   const calls = Number.isInteger(modelResult?.model_calls) ? modelResult.model_calls : 1;
+  const maximumModelCalls = Number.isInteger(modelResult?.maximum_model_calls)
+    ? modelResult.maximum_model_calls : 2;
+  const parallelReviews = Array.isArray(modelResult?.parallel_specialist_reviews)
+    ? modelResult.parallel_specialist_reviews : [];
   return {
     run_id: runId,
     workflow_version: "space-intelligence-orchestrator-1.0.0",
@@ -161,12 +165,20 @@ export function buildRunManifest({ runId, startedAtMs, body, candidates, agents,
       mission_target: body.mission_target,
       objective: body.objective,
       evidence_mode: body.evidence_mode,
+      orchestration_mode: body.orchestration_mode || "standard",
       selected_candidate_count: candidates.length
     },
     phases: [
       { id: "request_and_scope_gate", status: "completed", execution: "deterministic" },
       { id: "evidence_context_load", status: "completed", execution: "read_only" },
       { id: "specialist_analysis", status: "completed", execution: "deterministic_roles", agent_names: specialistNames },
+      {
+        id: "parallel_llm_specialist_reviews",
+        status: body.orchestration_mode === "deep" ? (parallelReviews.every(x => x.status === "advisory_response") ? "completed" : "partial") : "not_requested",
+        execution: body.orchestration_mode === "deep" ? "same_model_role_specialized_prompts_parallel" : "not_run",
+        reviewer_count: parallelReviews.length,
+        independent_human_review: false
+      },
       { id: "llm_tool_selection_and_synthesis", status: "completed", execution: "bounded_hosted_llm", model_calls: calls },
       { id: "citation_membership_audit", status: "completed", execution: "deterministic", semantic_truth_check: false },
       { id: "independent_human_review", status: "not_performed", execution: "human_required" }
@@ -175,7 +187,7 @@ export function buildRunManifest({ runId, startedAtMs, body, candidates, agents,
       maximum_selected_candidates: maxCandidates,
       maximum_tool_rounds: 1,
       maximum_tool_calls: 3,
-      maximum_model_calls: 2,
+      maximum_model_calls: maximumModelCalls,
       tool_calls_completed: (modelResult?.tool_trace || []).length,
       model_calls_completed: calls
     },
