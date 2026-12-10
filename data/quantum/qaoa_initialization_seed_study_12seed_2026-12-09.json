@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "report_type": "paired_fixed_vs_seeded_random_qaoa_initialization_12_seed_summary",
+  "experiment_date": "2026-12-09",
+  "status": "completed_exploratory_local_statevector_study",
+  "source": {
+    "implementation": "quantum/qaoa_initialization_seed_study.py",
+    "workflow_run_id": 48248516411,
+    "workflow_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/48248516411",
+    "artifact_name": "analogx-qaoa-initialization-48248516411",
+    "artifact_retention_days": 30,
+    "artifact_contains_full_optimizer_and_per_seed_reports": true
+  },
+  "problem": {
+    "candidate_count": 4,
+    "qubo_binary_variable_count": 8,
+    "selected_site_count": 2,
+    "abstract_budget_units": 15,
+    "problem_seed": 20261210,
+    "input_status": "synthetic_algorithm_benchmark_only"
+  },
+  "experiment_design": {
+    "seeds": [
+      5,
+      7,
+      13,
+      19,
+      23,
+      37,
+      42,
+      59,
+      73,
+      89,
+      101,
+      107
+    ],
+    "paired_seeds_across_initialization_modes": true,
+    "initialization_modes": [
+      "fixed",
+      "seeded_random"
+    ],
+    "qaoa_reps": 1,
+    "shots_per_run": 512,
+    "cobyla_maxiter": 20,
+    "optimizer": "SciPy COBYLA",
+    "same_problem_objective_budget_depth_and_shots": true,
+    "fixed_initial_angles_identical_across_seeds": true,
+    "seeded_random_initial_angles_distinct_across_seeds": true,
+    "total_qaoa_runs": 24,
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false
+  },
+  "classical_reference": {
+    "exact_status": "optimal_for_this_finite_input",
+    "exact_combinations_checked": 6,
+    "exact_energy": -11.315999999991618,
+    "exact_selected_sites": [
+      "synthetic_site_001",
+      "synthetic_site_004"
+    ],
+    "milp_status": "optimal",
+    "milp_proved_optimal": true,
+    "milp_energy": -11.315999999991618,
+    "milp_relative_gap": 0,
+    "milp_matches_exact": true
+  },
+  "initialization_summary": {
+    "fixed": {
+      "seed_count": 12,
+      "runs_with_any_feasible_sample": 12,
+      "exact_energy_recovered_runs": 12,
+      "mean_feasible_shot_fraction": 0.022298177083333332,
+      "mean_feasible_shot_percent": 2.229817708333333,
+      "mean_best_feasible_energy_gap_from_exact": 0,
+      "optimizer_success_count": 12
+    },
+    "seeded_random": {
+      "seed_count": 12,
+      "runs_with_any_feasible_sample": 12,
+      "exact_energy_recovered_runs": 9,
+      "mean_feasible_shot_fraction": 0.026692708333333332,
+      "mean_feasible_shot_percent": 2.669270833333333,
+      "mean_best_feasible_energy_gap_from_exact": 0.18124999999660454,
+      "optimizer_success_count": 3
+    }
+  },
+  "paired_seed_comparison": [
+    {
+      "seed": 5,
+      "fixed_feasible_shot_fraction": 0.015625,
+      "random_feasible_shot_fraction": 0.025390625,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 7,
+      "fixed_feasible_shot_fraction": 0.03125,
+      "random_feasible_shot_fraction": 0.03515625,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 13,
+      "fixed_feasible_shot_fraction": 0.01953125,
+      "random_feasible_shot_fraction": 0.01953125,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 19,
+      "fixed_feasible_shot_fraction": 0.021484375,
+      "random_feasible_shot_fraction": 0.02734375,
+      "fixed_exact": true,
+      "random_exact": false,
+      "fixed_gap": 0,
+      "random_gap": 0.24549999998998828
+    },
+    {
+      "seed": 23,
+      "fixed_feasible_shot_fraction": 0.015625,
+      "random_feasible_shot_fraction": 0.021484375,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 37,
+      "fixed_feasible_shot_fraction": 0.0234375,
+      "random_feasible_shot_fraction": 0.01171875,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 42,
+      "fixed_feasible_shot_fraction": 0.015625,
+      "random_feasible_shot_fraction": 0.041015625,
+      "fixed_exact": true,
+      "random_exact": false,
+      "fixed_gap": 0,
+      "random_gap": 0.24549999998998828
+    },
+    {
+      "seed": 59,
+      "fixed_feasible_shot_fraction": 0.033203125,
+      "random_feasible_shot_fraction": 0.03125,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 73,
+      "fixed_feasible_shot_fraction": 0.025390625,
+      "random_feasible_shot_fraction": 0.017578125,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 89,
+      "fixed_feasible_shot_fraction": 0.01953125,
+      "random_feasible_shot_fraction": 0.033203125,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    },
+    {
+      "seed": 101,
+      "fixed_feasible_shot_fraction": 0.025390625,
+      "random_feasible_shot_fraction": 0.01953125,
+      "fixed_exact": true,
+      "random_exact": false,
+      "fixed_gap": 0,
+      "random_gap": 1.683999999979278
+    },
+    {
+      "seed": 107,
+      "fixed_feasible_shot_fraction": 0.021484375,
+      "random_feasible_shot_fraction": 0.037109375,
+      "fixed_exact": true,
+      "random_exact": true,
+      "fixed_gap": 0,
+      "random_gap": 0
+    }
+  ],
+  "paired_descriptives": {
+    "seeded_random_higher_feasible_shot_fraction_count": 7,
+    "equal_feasible_shot_fraction_count": 1,
+    "seeded_random_lower_feasible_shot_fraction_count": 4,
+    "seeded_random_non_exact_best_feasible_seeds": [
+      19,
+      42,
+      101
+    ],
+    "fixed_non_exact_best_feasible_seeds": [],
+    "all_24_runs_returned_at_least_one_feasible_sample": true
+  },
+  "reproducibility": {
+    "python_hash_seeds": [
+      17,
+      991
+    ],
+    "byte_identical_reports": true,
+    "check": "GitHub Actions cmp step passed"
+  },
+  "interpretation": {
+    "finding": "On this single synthetic four-candidate problem, fixed initial angles recovered the exact finite-input optimum in 12/12 runs; seeded-random initial angles did so in 9/12. Seeded-random starts had a higher mean feasible-shot fraction (2.67% vs 2.23%) but also a higher mean best-feasible gap (0.18125 vs 0).",
+    "status": "exploratory_single_synthetic_instance",
+    "limits": [
+      "Twelve seeds vary initialization on one fixed synthetic problem; they are not twelve independent problem instances.",
+      "A higher feasible-shot fraction does not imply a better best-feasible portfolio.",
+      "COBYLA local stopping success is not proof of global QAOA convergence.",
+      "Ideal local statevector only; no IBM QPU, device noise, queue, speedup or quantum-advantage claim.",
+      "Synthetic candidate records and abstract costs are not physical sites, field evidence or operational logistics."
+    ]
+  }
+}

@@ -56,6 +56,7 @@ class QaoaInitializationSeedStudyTests(unittest.TestCase):
                     self.assertGreaterEqual(row["best_feasible_energy_gap_from_exact"], -1e-7)
 
         self.assertEqual(len(report["paired_seed_comparison"]), 4)
+        self.assertTrue(any("4 paired seeds" in item for item in report["interpretation_limits"]))
 
     def test_rejects_insufficient_seed_count(self):
         with self.assertRaisesRegex(ValueError, "At least four distinct"):

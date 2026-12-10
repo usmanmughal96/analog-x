@@ -151,6 +151,8 @@ Only the cardinality and budget penalty coefficients change; the site set, objec
 
 This is a small-instance encoding diagnostic. It can reveal a trade-off between constraint penalty strength and the probability of sampling feasible bitstrings; it cannot establish universal parameter settings or quantum advantage. The initial four-site input remains illustrative, not a validated or authorized field campaign.
 
+The 9 December CI rerun of this experiment used one fixed seed, 1,200 shots per setting and a 45-evaluation COBYLA cap. Penalties 25, 100 and 1,000 produced feasible-shot rates of **6.58%**, **6.25%** and **5.50%**; all three returned the same exact finite-input portfolio with zero best-feasible gap. The lowest penalty had the highest feasible-shot rate only in this one setting. The accompanying four-seed random-angle diagnostic recovered the exact finite-input portfolio in 4/4 runs, with a mean feasible-shot rate of **5.04%** (range 1.00%–11.08%). See the [9 December local sensitivity summary](../data/quantum/local_qaoa_sensitivity_2026-12-09.json) and its [30-day CI artifacts](https://github.com/usmanmughal96/analog-x/actions/runs/48248516411). The [7 December robustness snapshot](../data/quantum/qaoa_robustness_sweep_2026-12-07.json) predates the canonical sorted-tag/math.fsum QUBO objective assembly now shared with the MILP baseline; its outputs are retained as a separate historical implementation snapshot, not pooled with this rerun.
+
 ## Optional IBM Quantum hardware execution
 
 Local Qiskit development and statevector experiments do not require an IBM account, API key or cloud service. Install the optional dependencies in an isolated environment:
@@ -192,7 +194,7 @@ The optional Qiskit CI workflow completed a local ideal-statevector run on the i
 | Penalty 100 feasible-shot fraction | 3.58% |
 | Penalty 1,000 feasible-shot fraction | 5.50% |
 
-The best feasible sample matched the exact finite-input baseline: Hamun-i-Mashkel plus Koh-i-Sultan, with two selected sites and seven abstract cost units. This pair is a consequence of the current analyst-set tags, weights and abstract cost units; it is **not** an analog suitability ranking, field expedition recommendation or access approval. The sampled feasible fraction also matters: 94.5% of the primary run's shots were infeasible and must be rejected by the explicit constraint checks.
+The best feasible sample matched the exact finite-input baseline: Hamun-i-Mashkel plus Koh-i-Sultan, with two selected sites and seven abstract cost units. This pair is a consequence of the current analyst-set tags, weights and abstract cost units; it is **not** an analog suitability ranking, field expedition recommendation or access approval. The sampled feasible fraction also matters: 94.5% of the primary run's shots were infeasible and must be rejected by the explicit constraint checks. The current 9 December run is preserved separately from the 7 December snapshot because the QUBO objective builder was subsequently changed to canonical sorted-tag/math.fsum assembly.
 
 The penalty sweep changed only the cardinality and budget penalty coefficients. In this single seed and small ideal-statevector experiment, 1,000 yielded the highest feasible-shot fraction among the three tested values. It does not establish a universal optimum penalty or algorithmic advantage. Qiskit ran locally; no IBM QPU was used, no device noise was modelled, and no quantum speedup is claimed.
 
@@ -251,11 +253,20 @@ GitHub Actions runs this study twice under different Python hash seeds, requires
 
 ## Paired fixed-versus-random initialisation study
 
-The next controlled comparison uses the same synthetic four-candidate QUBO, exact/MILP reference, QAOA depth, COBYLA budget and shot count while changing only the initial parameter strategy. Four seeds (7, 19, 42 and 101) are paired across fixed initial angles and seeded-random initial angles; all other inputs are held constant. The current pilot uses one repetition, 512 shots per run and a 20-evaluation COBYLA cap, selected because the prior 60-evaluation cap did not improve on 20.
+The first paired comparison has completed on one frozen four-candidate synthetic QUBO. Four seeds (7, 19, 42 and 101) were each run under fixed and seeded-random initial angles, holding QAOA depth, COBYLA budget (20 evaluations), 512 shots, objective, site count and abstract budget constant. Exact enumeration checked all six feasible two-site subsets; the hard-constrained MILP proved optimal and matched the exact energy before QAOA ran.
 
-The report records each initial parameter vector, objective trace, optimizer status, feasible-shot fraction, best feasible sample and exact-optimum gap, plus paired per-seed deltas between modes. Fixed mode must use the same initial vector across seeds; seeded-random mode must produce distinct vectors. This is a four-seed exploratory comparison, not a high-powered statistical result; broader 8–16 seed validation may follow if its runtime and variability justify it.
+| Measure | Fixed initial angles | Seeded-random initial angles |
+|---|---:|---:|
+| Runs with at least one feasible sample | 4 / 4 | 4 / 4 |
+| Mean feasible-shot fraction | 2.34% | 3.08% |
+| Runs recovering exact finite-input optimum | **4 / 4** | **1 / 4** |
+| Mean best-feasible gap from exact | 0.0000 | 0.54375 |
 
-Run from the repository root:
+The random mode sampled feasible outputs more often on average, but its best feasible result was exact in only one of four seeds; the fixed mode reached the exact finite-input solution in every seed. This is a mixed, low-power result from one synthetic instance, not evidence of general optimizer superiority. Expected objective-energy changes remain distinct from sampled feasible portfolio quality. The [machine-readable summary](../data/quantum/qaoa_initialization_seed_study_2026-12-09.json) and [original CI run/artifact](https://github.com/usmanmughal96/analog-x/actions/runs/48241178873) preserve the result.
+
+The completed follow-up expands the comparison to 12 paired seeds (5, 7, 13, 19, 23, 37, 42, 59, 73, 89, 101 and 107) while keeping the synthetic input and all other settings frozen. Fixed initialization recovered the exact finite-input optimum in **12/12** runs; seeded-random initialization did so in **9/12**. Both modes returned at least one feasible sample in all 12 runs. Mean feasible-shot fractions were **2.23%** (fixed) and **2.67%** (seeded-random), while mean best-feasible energy gaps were **0.00000** and **0.18125** respectively. Random starts had a higher feasible-shot fraction in 7 paired seeds, tied in one and were lower in four; its three non-exact best-feasible outcomes were seeds 19, 42 and 101. These are descriptive results on one synthetic input, not 12 independent problem instances or evidence of universal initialization superiority. The [committed 12-seed summary](../data/quantum/qaoa_initialization_seed_study_12seed_2026-12-09.json) records all paired outcomes; the [corrected-head CI run and 30-day artifact](https://github.com/usmanmughal96/analog-x/actions/runs/48248516411) contain the full optimizer traces. The reports were byte-identical under Python hash seeds 17 and 991.
+
+Run the four-seed reference pilot from the repository root:
 
     python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --output /tmp/analogx_qaoa_initialization.json
 
@@ -263,7 +274,7 @@ Run tests:
 
     python -m unittest tests.test_qaoa_initialization_seed_study -v
 
-GitHub Actions runs the paired study twice under different Python hash seeds and preserves the byte-reproducible JSON as a 30-day artifact. Ideal statevector simulation only; no IBM QPU, device noise, speedup or quantum-advantage claim.
+The 12-seed expansion remains a single synthetic input and ideal local-statevector exercise; no IBM QPU, device noise, physical field logistics, speedup or quantum-advantage claim is made.
 
 ## Limits and next work
 

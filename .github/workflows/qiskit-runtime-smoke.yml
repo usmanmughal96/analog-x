@@ -187,28 +187,31 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Run paired fixed-vs-random QAOA initialisation study twice
+      - name: Run 12-seed paired fixed-vs-random QAOA initialisation study twice
         run: |
-          PYTHONHASHSEED=17 python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_initialization_a.json
-          PYTHONHASHSEED=991 python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 7 19 42 101 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_initialization_b.json
+          PYTHONHASHSEED=17 python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 5 7 13 19 23 37 42 59 73 89 101 107 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_initialization_a.json
+          PYTHONHASHSEED=991 python quantum/qaoa_initialization_seed_study.py --problem-seed 20261210 --seeds 5 7 13 19 23 37 42 59 73 89 101 107 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_initialization_b.json
           cmp /tmp/analogx_qaoa_initialization_a.json /tmp/analogx_qaoa_initialization_b.json
           cp /tmp/analogx_qaoa_initialization_a.json /tmp/analogx_qaoa_initialization.json
           python - <<'PY'
           import json
           from pathlib import Path
 
+          expected_seeds = [5, 7, 13, 19, 23, 37, 42, 59, 73, 89, 101, 107]
           report = json.loads(Path("/tmp/analogx_qaoa_initialization.json").read_text(encoding="utf-8"))
           assert report["problem_summary"]["candidate_count"] == 4
           assert report["problem"]["scenario_assumptions"]["status"] == "synthetic_algorithm_benchmark_only"
           assert report["classical_reference"]["milp_proved_optimal"] is True
           assert report["classical_reference"]["milp_matches_exact"] is True
-          assert report["experiment_design"]["paired_seeds_across_initialization_modes"] == [7, 19, 42, 101]
+          assert report["experiment_design"]["paired_seeds_across_initialization_modes"] == expected_seeds
           assert report["experiment_design"]["initialization_modes"] == ["fixed", "seeded_random"]
           assert report["experiment_design"]["cobyla_maxiter"] == 20
           assert report["experiment_design"]["shots_per_run"] == 512
           assert len(report["runs"]) == 2
+          assert len(report["paired_seed_comparison"]) == len(expected_seeds)
+          assert any("12 paired seeds" in item for item in report["interpretation_limits"])
           for group in report["runs"]:
-              assert len(group["seed_results"]) == 4
+              assert len(group["seed_results"]) == len(expected_seeds)
               for row in group["seed_results"]:
                   assert row["shots"] == 512
                   assert row["qiskit_hardware_used"] is False
@@ -227,7 +230,7 @@ jobs:
               "quantum_advantage_claimed": False,
           }, indent=2))
           PY
-      - name: Preserve paired QAOA initialisation report
+      - name: Preserve 12-seed paired QAOA initialisation report
         uses: actions/upload-artifact@v4
         with:
           name: analogx-qaoa-initialization-${{ github.run_id }}
