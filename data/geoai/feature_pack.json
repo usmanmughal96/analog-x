@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X GeoAI feature pack",
+  "generated_by": "scripts/build_geoai_feature_pack.py",
+  "status": "reproducible_earth_observation_features_only_no_model_inference",
+  "source_count": 4,
+  "feature_definition": {
+    "provider": "Copernicus Sentinel-2 L2A via Microsoft Planetary Computer",
+    "analysis_grid_m": 20,
+    "metrics": [
+      "NDVI",
+      "NDSI",
+      "BSI",
+      "SWIR1_SWIR2_ratio",
+      "Red_Blue_ratio",
+      "NDMI"
+    ],
+    "quantiles": [
+      "p02",
+      "p25",
+      "median",
+      "p75",
+      "p98"
+    ],
+    "semantics": "Scene-level spectral-index distribution summaries and QA context. These are screening descriptors, not calibrated abundances, mineral labels, glacier boundaries or independent observations.",
+    "comparability": "Acquisition dates, platforms, processing baselines, footprints, masks and site environments differ. Do not compare these rows as if they were one controlled time-series experiment."
+  },
+  "foundation_model_candidate": {
+    "name": "Prithvi-EO-2.0-300M-TL",
+    "publisher": "IBM / NASA / Jülich Supercomputing Centre",
+    "repository": "https://github.com/NASA-IMPACT/Prithvi-EO-2.0",
+    "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
+    "license_reported_by_model_card": "Apache-2.0",
+    "pretraining_input": "NASA HLS multi-temporal six-band inputs: Blue, Green, Red, Narrow NIR, SWIR, SWIR 2 at 30 m granularity.",
+    "compatibility_status": "not_input_compatible_yet",
+    "compatibility_reasons": [
+      "The current pack contains scene-level index summaries, not six-band raster chips.",
+      "The existing profiles use Sentinel-2 L2A and a 20 m common grid; they are not HLS 30 m input stacks.",
+      "The current profiles are single-scene summaries rather than the required model-ready multi-temporal tensors.",
+      "No independent training labels or expert-adjudicated image annotations are available."
+    ],
+    "weights_downloaded": false,
+    "inference_run": false,
+    "fine_tuning_run": false,
+    "quantitative_performance_claimed": false
+  },
+  "training_readiness": {
+    "approved_raster_chip_manifest_present": false,
+    "six_band_hls_time_series_present": false,
+    "rights_and_reuse_review_complete_for_training_set": false,
+    "independent_expert_labels_present": false,
+    "spatially_blocked_train_validation_test_split": false,
+    "baseline_metrics_available": false,
+    "ready_to_train": false
+  },
+  "sites": [
+    {
+      "site_id": "chagai_small_playas",
+      "site_name": "Chagai small salt playas near Nok Kundi",
+      "site_role": "Evaporite / salt-playa and sedimentary-process screen",
+      "target_scope": [
+        "Earth"
+      ],
+      "scene": {
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2C_MSIL2A_20251102T063041_R077_T41RMM_20251102T092816",
+        "acquired_at_utc": "2025-11-02T06:30:41.025000Z",
+        "platform": "Sentinel-2C",
+        "mgrs_tile": "41RMM",
+        "cloud_cover_percent_catalogue": 0.000037,
+        "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20251102T063041_R077_T41RMM_20251102T092816",
+        "processing_baseline": "05.11"
+      },
+      "spatial_support": {
+        "analysis_grid_m": 20,
+        "grid_crs": "EPSG:32641",
+        "rows": 612,
+        "columns": 931,
+        "valid_pixel_count": 569772
+      },
+      "quality_context": {
+        "masked_pixel_percent": 0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
+        "ndsi_gt_0_4_percent_of_valid_pixels": 0,
+        "mask_classes": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          10
+        ]
+      },
+      "features": {
+        "NDVI__p02": 0.03430365741252899,
+        "NDVI__p25": 0.03875921666622162,
+        "NDVI__median": 0.04124179668724537,
+        "NDVI__p75": 0.043670942075550556,
+        "NDVI__p98": 0.04986653678119182,
+        "NDSI__p02": -0.21604220896959306,
+        "NDSI__p25": -0.1979699432849884,
+        "NDSI__median": -0.18791548907756805,
+        "NDSI__p75": -0.17831920459866524,
+        "NDSI__p98": -0.16059233397245407,
+        "BSI__p02": 0.09777038469910622,
+        "BSI__p25": 0.10801330767571926,
+        "BSI__median": 0.11355523020029068,
+        "BSI__p75": 0.11942538432776928,
+        "BSI__p98": 0.13005186736583704,
+        "SWIR1_SWIR2_ratio__p02": 1.0188934803009033,
+        "SWIR1_SWIR2_ratio__p25": 1.0292528867721558,
+        "SWIR1_SWIR2_ratio__median": 1.0352259874343872,
+        "SWIR1_SWIR2_ratio__p75": 1.0433753430843353,
+        "SWIR1_SWIR2_ratio__p98": 1.0761316156387328,
+        "Red_Blue_ratio__p02": 1.3361375069618224,
+        "Red_Blue_ratio__p25": 1.3709721565246582,
+        "Red_Blue_ratio__median": 1.3970215916633606,
+        "Red_Blue_ratio__p75": 1.4234676957130432,
+        "Red_Blue_ratio__p98": 1.4920216059684752,
+        "NDMI__p02": -0.09469368845224381,
+        "NDMI__p25": -0.0813213363289833,
+        "NDMI__median": -0.07606398314237595,
+        "NDMI__p75": -0.07110516540706158,
+        "NDMI__p98": -0.042292222902178774
+      },
+      "source": {
+        "path": "data/pakistan/imagery/chagai_small_playas_spectral_profile.json",
+        "url": "https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/imagery/chagai_small_playas_spectral_profile.json",
+        "git_blob_sha1": "3c4b2de39d5d642f813334ec2055c2c4ec18e60f",
+        "source_generated_at_utc": "2026-11-22T19:59:58+00:00",
+        "attribution": "Contains modified Copernicus Sentinel data; Sentinel-2 L2A hosted by Microsoft Planetary Computer. See Copernicus data terms and collection metadata."
+      },
+      "interpretation_note": "Bare-surface and SWIR context can help plan field checks of salt-pan and sedimentary units. Spectral indices do not establish evaporite mineralogy, brine chemistry or Mars equivalence. This AOI is based on two historical NASA report coordinates and needs modern ground verification.",
+      "label_status": "no_independent_expert_labels",
+      "model_training_status": "not_training_ready",
+      "model_inference_status": "not_run"
+    },
+    {
+      "site_id": "hamun_i_mashkel",
+      "site_name": "Hamun-i-Mashkel playa / Kharan Basin",
+      "site_role": "Closed-basin playa / intermittent-lake spectral-context screen",
+      "target_scope": [
+        "Earth"
+      ],
+      "scene": {
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2C_MSIL2A_20260809T062631_R077_T41RNM_20260809T110108",
+        "acquired_at_utc": "2026-08-09T06:26:31.025000Z",
+        "platform": "Sentinel-2C",
+        "mgrs_tile": "41RNM",
+        "cloud_cover_percent_catalogue": 0,
+        "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20260809T062631_R077_T41RNM_20260809T110108",
+        "processing_baseline": "05.12"
+      },
+      "spatial_support": {
+        "analysis_grid_m": 20,
+        "grid_crs": "EPSG:32641",
+        "rows": 1108,
+        "columns": 99,
+        "valid_pixel_count": 109692
+      },
+      "quality_context": {
+        "masked_pixel_percent": 0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
+        "ndsi_gt_0_4_percent_of_valid_pixels": 0,
+        "mask_classes": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          10
+        ]
+      },
+      "features": {
+        "NDVI__p02": 0.02411392141133547,
+        "NDVI__p25": 0.03340144455432892,
+        "NDVI__median": 0.03564324416220188,
+        "NDVI__p75": 0.03779470920562744,
+        "NDVI__p98": 0.04197436571121216,
+        "NDSI__p02": -0.23781482875347137,
+        "NDSI__p25": -0.21972337365150452,
+        "NDSI__median": -0.20678364485502243,
+        "NDSI__p75": -0.19253629446029663,
+        "NDSI__p98": -0.16009794592857363,
+        "BSI__p02": 0.10398129686713219,
+        "BSI__p25": 0.12065429985523224,
+        "BSI__median": 0.12941667437553406,
+        "BSI__p75": 0.1372489370405674,
+        "BSI__p98": 0.15029036879539487,
+        "SWIR1_SWIR2_ratio__p02": 1.009418249130249,
+        "SWIR1_SWIR2_ratio__p25": 1.0197854042053223,
+        "SWIR1_SWIR2_ratio__median": 1.0244600772857666,
+        "SWIR1_SWIR2_ratio__p75": 1.0296678245067596,
+        "SWIR1_SWIR2_ratio__p98": 1.057895050048828,
+        "Red_Blue_ratio__p02": 1.3284430336952209,
+        "Red_Blue_ratio__p25": 1.3929349780082703,
+        "Red_Blue_ratio__median": 1.4198461174964905,
+        "Red_Blue_ratio__p75": 1.448681116104126,
+        "Red_Blue_ratio__p98": 1.5335137343406677,
+        "NDMI__p02": -0.11197874218225479,
+        "NDMI__p25": -0.10459203086793423,
+        "NDMI__median": -0.09764280915260315,
+        "NDMI__p75": -0.08857720904052258,
+        "NDMI__p98": -0.07380377396941186
+      },
+      "source": {
+        "path": "data/pakistan/imagery/hamun_i_mashkel_spectral_profile.json",
+        "url": "https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/imagery/hamun_i_mashkel_spectral_profile.json",
+        "git_blob_sha1": "9cb43ca14c739f54787d10cc044dda5d7e2ea177",
+        "source_generated_at_utc": "2026-11-22T20:00:07+00:00",
+        "attribution": "Contains modified Copernicus Sentinel data; Sentinel-2 L2A hosted by Microsoft Planetary Computer. See Copernicus data terms and collection metadata."
+      },
+      "interpretation_note": "Bare-surface, wetness and seasonal spectral context can inform playa process reconnaissance. NDMI/NDSI do not identify brines or minerals; a single Sentinel scene cannot characterize intermittent inundation.",
+      "label_status": "no_independent_expert_labels",
+      "model_training_status": "not_training_ready",
+      "model_inference_status": "not_run"
+    },
+    {
+      "site_id": "koh_i_sultan",
+      "site_name": "Koh-i-Sultan / Chagai",
+      "site_role": "Volcanic outcrop / arid terrain spectral-context screen",
+      "target_scope": [
+        "Earth"
+      ],
+      "scene": {
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2C_MSIL2A_20260908T062631_R077_T41RMN_20260908T105514",
+        "acquired_at_utc": "2026-09-08T06:26:31.025000Z",
+        "platform": "Sentinel-2C",
+        "mgrs_tile": "41RMN",
+        "cloud_cover_percent_catalogue": 0.000054,
+        "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20260908T062631_R077_T41RMN_20260908T105514",
+        "processing_baseline": "05.12"
+      },
+      "spatial_support": {
+        "analysis_grid_m": 20,
+        "grid_crs": "EPSG:32641",
+        "rows": 1110,
+        "columns": 975,
+        "valid_pixel_count": 797804
+      },
+      "quality_context": {
+        "masked_pixel_percent": 26.28,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
+        "ndsi_gt_0_4_percent_of_valid_pixels": 0,
+        "mask_classes": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          10
+        ]
+      },
+      "features": {
+        "NDVI__p02": 0.0150346864387393,
+        "NDVI__p25": 0.025405559688806534,
+        "NDVI__median": 0.031521646305918694,
+        "NDVI__p75": 0.03808261826634407,
+        "NDVI__p98": 0.0528060695528984,
+        "NDSI__p02": -0.26055947244167327,
+        "NDSI__p25": -0.18710314482450485,
+        "NDSI__median": -0.16138141602277756,
+        "NDSI__p75": -0.1387787163257599,
+        "NDSI__p98": -0.09437347233295444,
+        "BSI__p02": 0.061856468841433525,
+        "BSI__p25": 0.08326871506869793,
+        "BSI__median": 0.09379354119300842,
+        "BSI__p75": 0.10553412325680256,
+        "BSI__p98": 0.15123094946146,
+        "SWIR1_SWIR2_ratio__p02": 1.0142929697036742,
+        "SWIR1_SWIR2_ratio__p25": 1.0364294052124023,
+        "SWIR1_SWIR2_ratio__median": 1.0507984161376953,
+        "SWIR1_SWIR2_ratio__p75": 1.0713777244091034,
+        "SWIR1_SWIR2_ratio__p98": 1.238296213150024,
+        "Red_Blue_ratio__p02": 1.248767201900482,
+        "Red_Blue_ratio__p25": 1.2985884547233582,
+        "Red_Blue_ratio__median": 1.3257096409797668,
+        "Red_Blue_ratio__p75": 1.3607402443885803,
+        "Red_Blue_ratio__p98": 1.5299671387672418,
+        "NDMI__p02": -0.13142991989850997,
+        "NDMI__p25": -0.07364735007286072,
+        "NDMI__median": -0.05775548703968525,
+        "NDMI__p75": -0.04279091116040945,
+        "NDMI__p98": -0.000797723904252103
+      },
+      "source": {
+        "path": "data/pakistan/imagery/koh_i_sultan_spectral_profile.json",
+        "url": "https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/imagery/koh_i_sultan_spectral_profile.json",
+        "git_blob_sha1": "5fa7ed1ae277defd2d037dd12fac8c34ab6033be",
+        "source_generated_at_utc": "2026-11-22T19:59:41+00:00",
+        "attribution": "Contains modified Copernicus Sentinel data; Sentinel-2 L2A hosted by Microsoft Planetary Computer. See Copernicus data terms and collection metadata."
+      },
+      "interpretation_note": "Bare-surface, vegetation and SWIR contrast indicators can help target field observations. These bands do not identify minerals or prove Mars analog equivalence.",
+      "label_status": "no_independent_expert_labels",
+      "model_training_status": "not_training_ready",
+      "model_inference_status": "not_run"
+    },
+    {
+      "site_id": "hispar_glacier",
+      "site_name": "Hispar Glacier / Karakoram",
+      "site_role": "Cryosphere / snow-ice and debris-context screen",
+      "target_scope": [
+        "Earth"
+      ],
+      "scene": {
+        "provider": "Copernicus Sentinel-2 L2A hosted on Microsoft Planetary Computer",
+        "collection": "sentinel-2-l2a",
+        "item_id": "S2A_MSIL2A_20220927T054651_R048_T43SEA_20240730T100302",
+        "acquired_at_utc": "2022-09-27T05:46:51.024000Z",
+        "platform": "Sentinel-2A",
+        "mgrs_tile": "43SEA",
+        "cloud_cover_percent_catalogue": 0.10048,
+        "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20220927T054651_R048_T43SEA_20240730T100302",
+        "processing_baseline": "05.10"
+      },
+      "spatial_support": {
+        "analysis_grid_m": 20,
+        "grid_crs": "EPSG:32643",
+        "rows": 909,
+        "columns": 993,
+        "valid_pixel_count": 901728
+      },
+      "quality_context": {
+        "masked_pixel_percent": 0.1,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 43.96,
+        "ndsi_gt_0_4_percent_of_valid_pixels": 36.94,
+        "mask_classes": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          10
+        ]
+      },
+      "features": {
+        "NDVI__p02": -0.06074282556772232,
+        "NDVI__p25": -0.029353992082178593,
+        "NDVI__median": -0.006671362556517124,
+        "NDVI__p75": 0.012195531511679292,
+        "NDVI__p98": 0.10853533923625945,
+        "NDSI__p02": -0.28655834376811984,
+        "NDSI__p25": -0.11932048946619034,
+        "NDSI__median": 0.0219583660364151,
+        "NDSI__p75": 0.6001666188240051,
+        "NDSI__p98": 0.7535642969608307,
+        "BSI__p02": -0.2523258596658707,
+        "BSI__p25": -0.21431736275553703,
+        "BSI__median": 0.011738053523004055,
+        "BSI__p75": 0.08486234582960606,
+        "BSI__p98": 0.14350889891386026,
+        "SWIR1_SWIR2_ratio__p02": 0.9187334382534027,
+        "SWIR1_SWIR2_ratio__p25": 0.9780722856521606,
+        "SWIR1_SWIR2_ratio__median": 1.003582239151001,
+        "SWIR1_SWIR2_ratio__p75": 1.0362473726272583,
+        "SWIR1_SWIR2_ratio__p98": 1.1327373218536376,
+        "Red_Blue_ratio__p02": 0.900333251953125,
+        "Red_Blue_ratio__p25": 1.018317550420761,
+        "Red_Blue_ratio__median": 1.10732501745224,
+        "Red_Blue_ratio__p75": 1.2010447978973389,
+        "Red_Blue_ratio__p98": 1.3278791975975035,
+        "NDMI__p02": -0.1640889471769333,
+        "NDMI__p25": -0.07872659154236317,
+        "NDMI__median": 0.030255306512117386,
+        "NDMI__p75": 0.5754223167896271,
+        "NDMI__p98": 0.7323992800712585
+      },
+      "source": {
+        "path": "data/pakistan/imagery/hispar_glacier_spectral_profile.json",
+        "url": "https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/imagery/hispar_glacier_spectral_profile.json",
+        "git_blob_sha1": "52d89fc6a8fbd8559eb6c76a5d14bc6a6256b649",
+        "source_generated_at_utc": "2026-11-22T19:59:51+00:00",
+        "attribution": "Contains modified Copernicus Sentinel data; Sentinel-2 L2A hosted by Microsoft Planetary Computer. See Copernicus data terms and collection metadata."
+      },
+      "interpretation_note": "NDSI and Sentinel-2 Scene Classification Layer provide a screening view of snow/ice and cloud/shadow context, not a validated glacier boundary or mass-balance result.",
+      "label_status": "no_independent_expert_labels",
+      "model_training_status": "not_training_ready",
+      "model_inference_status": "not_run"
+    }
+  ],
+  "limitations": [
+    "No model weights were downloaded and no inference or training was performed.",
+    "The feature pack preserves existing index summaries; it does not regenerate pixels or invent labels.",
+    "The four site profiles are not a balanced or spatially independent training dataset.",
+    "Sentinel-2 indices do not identify mineralogy, brine chemistry, subsurface ice or planetary equivalence.",
+    "An Earth-observation model must not be described as a lunar or Martian classifier."
+  ]
+}
