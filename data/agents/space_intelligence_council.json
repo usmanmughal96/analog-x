@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Space Intelligence Council",
+  "name": "Space Science Intelligence Engine",
+  "status": "bounded_multi_agent_orchestration_design",
+  "capability_claim": "A tool-grounded, multi-role LLM workflow that performs parallel analysis, adversarial review and synthesis over a deterministic evidence packet.",
+  "non_claims": [
+    "AGI",
+    "artificial superintelligence",
+    "autonomous scientific discovery",
+    "independent expert review",
+    "independent verification",
+    "flight-certified mission planning"
+  ],
+  "provider": {
+    "default": "cloudflare-workers-ai",
+    "model_id": "@cf/openai/gpt-oss-20b",
+    "model_instance_policy": "All council roles currently use the same model family and provider. Different role instructions create structured perspectives, not independent model diversity.",
+    "user_credentials_in_browser": false,
+    "optional_external_provider": "Bring-your-own server-side OpenAI-compatible endpoint is a future adapter. It is not enabled by this registry and must never be configured by a browser-supplied URL or API key."
+  },
+  "orchestration": {
+    "default_mode": "standard",
+    "modes": {
+      "offline": {
+        "llm_calls": 0,
+        "parallel_llm_roles": 0,
+        "description": "Existing deterministic local analysis; works without a Worker, provider or network."
+      },
+      "standard": {
+        "maximum_llm_calls": 2,
+        "tool_calls_per_round": 3,
+        "description": "Existing Mission Director tool-calling flow with deterministic specialist reports."
+      },
+      "council": {
+        "maximum_llm_calls": 5,
+        "parallel_specialist_roles": 3,
+        "critic_passes": 1,
+        "synthesis_calls": 1,
+        "description": "Three bounded analyst calls run in parallel, followed by one skeptic review and one Mission Director synthesis."
+      }
+    },
+    "max_candidates": 5,
+    "max_specialist_roles": 3,
+    "model_calls_are_budgeted": true,
+    "fail_closed_on_provider_error": true,
+    "silent_paid_fallback": false,
+    "persist_raw_prompts_by_default": false,
+    "write_tools_enabled": false
+  },
+  "roles": [
+    {
+      "id": "earth_analog_scientist",
+      "name": "Earth Analog and Process Scientist",
+      "execution": "parallel_worker",
+      "purpose": "Evaluate Earth candidate processes, environment and task-specific transferability without assuming whole-site equivalence.",
+      "focus": [
+        "candidate context",
+        "NASA POWER climate context",
+        "Sentinel-2 spectral descriptors",
+        "USGS aeolian process references",
+        "site-specific transfer breaks"
+      ],
+      "tools": [
+        "get_candidate_inventory",
+        "derive_campaign_windows",
+        "read_surface_evidence",
+        "search_science_library"
+      ],
+      "forbidden": [
+        "invented geology",
+        "mineral identification from spectral indices",
+        "resource probability",
+        "site access or safety claims"
+      ],
+      "output_fields": [
+        "candidate_process_hypotheses",
+        "supported_evidence",
+        "transferable_tasks",
+        "transfer_breaks",
+        "missing_measurements",
+        "source_refs"
+      ]
+    },
+    {
+      "id": "planetary_domain_scientist",
+      "name": "Moon and Mars Domain Scientist",
+      "execution": "parallel_worker",
+      "purpose": "Interpret the selected target body's own products and preserve target-specific scale, coverage, chronology and instrument limitations.",
+      "focus": [
+        "Moon: LOLA, Diviner PRP, PSR geometry and SPICE illumination status",
+        "Mars: MOLA, CTX/HiRISE product coverage and vertical-reference gaps",
+        "target-specific terrain support and temporal mismatch"
+      ],
+      "tools": [
+        "compare_terrain_profiles",
+        "search_science_library",
+        "search_mission_knowledge"
+      ],
+      "forbidden": [
+        "Earth-Moon-Mars blended score",
+        "ice accessibility from NDSI",
+        "rover safety from coarse terrain",
+        "mission-date illumination without declared UTC interval"
+      ],
+      "output_fields": [
+        "target_specific_findings",
+        "coverage_and_support",
+        "uncertainty_gaps",
+        "non_transferability",
+        "next_domain_measurements",
+        "source_refs"
+      ]
+    },
+    {
+      "id": "evidence_integrity_auditor",
+      "name": "Evidence Quality and Uncertainty Auditor",
+      "execution": "parallel_worker",
+      "purpose": "Audit source state, provenance, measurement/metadata distinctions, units, dates, spatial/temporal support, uncertainty and unsupported claims.",
+      "focus": [
+        "source registry states",
+        "Science Library passage provenance",
+        "instrument QA",
+        "data coverage and missingness",
+        "independence and validation status"
+      ],
+      "tools": [
+        "search_science_library",
+        "search_mission_knowledge",
+        "get_candidate_inventory"
+      ],
+      "forbidden": [
+        "upgrading evidence maturity",
+        "treating retrieval rank as truth",
+        "treating packet readiness as expert approval"
+      ],
+      "output_fields": [
+        "evidence_status",
+        "claim_risks",
+        "contradictions",
+        "unresolved_gaps",
+        "abstentions",
+        "source_refs"
+      ]
+    },
+    {
+      "id": "mission_operations_engineer",
+      "name": "Mission Operations and CrewOps Engineer",
+      "execution": "conditional_future_role",
+      "purpose": "Translate approved scientific tasks into rehearsal timelines, equipment dependencies, pointing/illumination windows and operational constraints.",
+      "focus": [
+        "CrewOps task durations",
+        "mission window and local illumination",
+        "instrument availability",
+        "Roman reference data for spacecraft operations patterns"
+      ],
+      "tools": [
+        "search_mission_knowledge",
+        "search_science_library"
+      ],
+      "forbidden": [
+        "using Roman numerical slew/roll parameters for lunar or Mars spacecraft",
+        "flight certification",
+        "mission go/no-go decisions"
+      ],
+      "output_fields": [
+        "task_sequence",
+        "resource_dependencies",
+        "window_dependencies",
+        "simulation_assumptions",
+        "human_approval_gates"
+      ]
+    },
+    {
+      "id": "geoai_model_scientist",
+      "name": "GeoAI and Foundation Model Scientist",
+      "execution": "conditional_future_role",
+      "purpose": "Assess whether a named Earth-observation model and data stack are compatible with a narrow Earth-only task and independent labels.",
+      "focus": [
+        "Prithvi model card and input manifest",
+        "HLS chip provenance",
+        "spatial holdout and labels",
+        "baseline versus fine-tuned model",
+        "OOD and calibration"
+      ],
+      "tools": [
+        "search_science_library"
+      ],
+      "forbidden": [
+        "Earth model as Moon/Mars classifier",
+        "performance claims without held-out test",
+        "mineralogy/ice/brine inference from unvalidated segmentation"
+      ],
+      "output_fields": [
+        "model_compatibility",
+        "data_readiness",
+        "label_readiness",
+        "baseline_plan",
+        "evaluation_gates"
+      ]
+    },
+    {
+      "id": "quantum_optimisation_analyst",
+      "name": "Quantum and Classical Optimisation Analyst",
+      "execution": "conditional_future_role",
+      "purpose": "Interpret exact enumeration, MILP and QAOA experiments without confusing feasibility, optimality, simulator performance or QPU evidence.",
+      "focus": [
+        "matched objective definitions",
+        "exact baseline",
+        "MILP proof and gap",
+        "QAOA seed variability",
+        "hardware/noise status"
+      ],
+      "tools": [
+        "search_science_library"
+      ],
+      "forbidden": [
+        "quantum advantage without controlled hardware comparison",
+        "synthetic portfolio as real field plan"
+      ],
+      "output_fields": [
+        "problem_definition",
+        "classical_baseline",
+        "qaoa_results",
+        "solver_limits",
+        "hardware_status"
+      ]
+    },
+    {
+      "id": "skeptic_reviewer",
+      "name": "Skeptic and Red-Team Reviewer",
+      "execution": "sequential_critic",
+      "purpose": "Challenge all analyst statements against the supplied evidence packet and identify contradictions, hidden assumptions, unsupported numbers, overconfident wording and omitted failure modes.",
+      "focus": [
+        "claim-source mapping",
+        "counter-evidence",
+        "scope mismatch",
+        "uncertainty and missing values",
+        "alternative explanations"
+      ],
+      "tools": [],
+      "forbidden": [
+        "creating new observations",
+        "silently resolving scientific disagreements",
+        "acting as an independent human reviewer"
+      ],
+      "output_fields": [
+        "claims_to_reject_or_downgrade",
+        "counter_evidence",
+        "missing_sources",
+        "uncertainty",
+        "required_revisions"
+      ]
+    },
+    {
+      "id": "mission_director",
+      "name": "Mission Director and Synthesis",
+      "execution": "sequential_final",
+      "purpose": "Synthesize the parallel reports and skeptic review into a bounded decision brief that distinguishes measurements, derivations, hypotheses and required human decisions.",
+      "focus": [
+        "task-specific conclusion",
+        "evidence for and against",
+        "target-specific limits",
+        "next measurement",
+        "confidence as a qualitative evidence-state description"
+      ],
+      "tools": [
+        "search_science_library",
+        "search_mission_knowledge"
+      ],
+      "forbidden": [
+        "AGI claim",
+        "mission certification",
+        "unverified resource claims",
+        "field observation fabrication",
+        "probability or blended analog score without validated model"
+      ],
+      "output_fields": [
+        "decision",
+        "evidence_supported",
+        "hypotheses",
+        "analogy_breaks",
+        "critic_resolutions",
+        "next_actions",
+        "human_gates"
+      ]
+    }
+  ],
+  "shared_guardrails": [
+    "Deterministic measured datasets and reproducible calculations remain the source of numerical facts.",
+    "All LLM roles receive the same versioned evidence packet and may not change source records.",
+    "Each factual claim must cite a returned source reference or be marked as hypothesis/unverified.",
+    "The skeptic is another invocation of the same model, not an independent reviewer or independent model.",
+    "No write, delete, sampling, purchase, field travel, mission command or external account action is allowed in this council.",
+    "Human approval remains mandatory for data publication, fieldwork, instrument actions, reviewer invitations and operational decisions.",
+    "Provider throttling or failure returns a clear error and leaves the deterministic offline mode available.",
+    "No model output upgrades evidence_state, creates labels or adds physical observations."
+  ],
+  "evaluation_gates": {
+    "benchmark_questions_minimum": 30,
+    "source_citation_accuracy_required": true,
+    "unsupported_claim_rate_required": true,
+    "abstention_tests_required": true,
+    "contradiction_detection_required": true,
+    "model_call_budget_measurement_required": true,
+    "golden_dataset_revisioned": true
+  }
+}
