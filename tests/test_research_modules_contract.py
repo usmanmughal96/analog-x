@@ -361,7 +361,7 @@ class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
         self.assertIn("maximum_model_calls", worker)
         self.assertIn("no_compatible_moon_mars_models", module)
         self.assertIn("NOT a Moon/Mars model", module)
-        self.assertIn("same-model", module.lower() if "same-model" in module.lower() else "same model")
+        self.assertIn("same_model_role_specialized_prompts_parallel", module)
 
     def test_space_intelligence_catalogues_are_offline_cached(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
