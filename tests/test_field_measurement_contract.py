@@ -1,6 +1,9 @@
 import copy
 import json
 import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 from scripts.validate_field_measurements import validate_bundle
 
