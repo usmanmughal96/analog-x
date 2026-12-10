@@ -25,6 +25,7 @@ def empty_bundle():
 def valid_observed_bundle():
     bundle = empty_bundle()
     bundle["status"] = "field_observed_unreviewed"
+    bundle["created_at_utc"] = UTC
     bundle["instruments"] = [
         {
             "instrument_id": "GNSS-01",
@@ -129,6 +130,12 @@ class FieldMeasurementContractTests(unittest.TestCase):
         self.assertEqual(validate_bundle(bundle), [])
         self.assertEqual(bundle["status"], "not_started")
         self.assertEqual(bundle["observations"], [])
+
+    def test_nonempty_bundle_requires_creation_timestamp(self):
+        bundle = valid_observed_bundle()
+        bundle["created_at_utc"] = None
+        errors = validate_bundle(bundle)
+        self.assertTrue(any("created_at_utc" in error for error in errors))
 
     def test_valid_quantitative_measurement_requires_calibration_and_uncertainty(self):
         self.assertEqual(validate_bundle(valid_observed_bundle()), [])
