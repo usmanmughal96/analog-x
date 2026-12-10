@@ -2,7 +2,7 @@
 
 ## What this deploys
 
-A server-side Worker that runs the ANALOG-X Mission Director with an open-weight model, `@cf/openai/gpt-oss-20b`, hosted by Cloudflare Workers AI. The Worker exposes two separate paths: `POST /scout` performs a no-LLM global coordinate scan using the public NASA POWER climatology endpoint plus Microsoft Planetary Computer STAC searches for Sentinel-2 L2A and Copernicus DEM GLO-30; `POST /analyze` runs the tool-using Mission Director over specialist evidence and can repeat a supplied coordinate scan. The AI tool list includes candidate inventory, terrain comparison, campaign windows, Sentinel-2 context and coordinate scouting. Four specialist evidence agents run first; the model then uses tool calling to adjudicate the evidence and produce a mission-specific decision brief.
+A server-side Worker that runs the ANALOG-X Mission Director with an open-weight model, `@cf/openai/gpt-oss-20b`, hosted by Cloudflare Workers AI. The Worker exposes two separate paths: `POST /scout` performs a no-LLM global coordinate scan using the public NASA POWER climatology endpoint plus Microsoft Planetary Computer STAC searches for Sentinel-2 L2A and Copernicus DEM GLO-30; `POST /analyze` runs the tool-using Mission Director over specialist evidence and can repeat a supplied coordinate scan. The six allow-listed tools include candidate inventory, terrain comparison, campaign windows, Sentinel-2 context, coordinate scouting and `search_science_library`. Four deterministic specialist evidence reports run first. A versioned Science Library index also retrieves relevant passages from eight approved project documents using BM25 lexical ranking; the model receives those passages with source links and document blob fingerprints before synthesis. Retrieval relevance is not an evidence grade, and the model must preserve source limitations.
 
 The browser never receives an AI provider secret. Requests are restricted by CORS to the published ANALOG-X site, limited by a per-IP rate-limit binding, and constrained to a small JSON payload. The Worker does not store chat history or write prompt text to project files.
 
@@ -32,6 +32,10 @@ Cloudflare states that standard Workers AI inference uses zero data retention an
 
 No Gemini/OpenAI API key is needed. The GitHub Actions secrets are used only to deploy the Worker; the Workers AI binding runs inference inside Cloudflare.
 
+## Science Library / lexical RAG pilot
+
+The Worker loads `data/science_library/index.json`, currently built from eight approved project documents: methodology, limitations, the scientific validation gap register and next sprint, Mars CTX DTM quality review, Analog Scouts protocol, CrewOps specification and Quantum Mission Design Lab. Each chunk carries a source path and URL, Git blob SHA-1, section, target scope and evidence class. The model can call the allow-listed `search_science_library` tool; a three-passage retrieval also runs before synthesis. Ranking uses BM25 keyword relevance, not embeddings. There is no vector index or pgvector dependency in this pilot. The index is rebuilt with `python scripts/build_science_library.py` and checked with `python scripts/build_science_library.py --check`. A passage must be verified against the cited source; retrieval ranking never upgrades its evidence state.
+
 ## Local fallback
 
 The public site includes a deterministic, offline evidence mode. It reads the published JSON datasets directly and can compare evidence, campaign months, terrain profiles and candidate completeness without any Worker, API key or LLM. Global Coordinate Scout requires the deployed Worker proxy, but does not require the AI binding or model inference; it can be used without spending Workers AI Neurons. The cloud agent adds natural-language synthesis and tool selection; it does not replace the measured-data layer.
@@ -55,4 +59,4 @@ When **Moon + Mars** is selected, the terrain tool returns two independent compa
 
 ## gpt-oss tool-call reliability
 
-The Mission Director handles both Workers AI's structured tool-call response and the documented gpt-oss edge case where a function call may be returned as JSON text with an empty structured tool-call array. Text recovery is deliberately narrow: it accepts JSON objects/arrays only, rejects any name outside the five-tool allow-list, and passes the recovered arguments through the same server-side tool executor. This is not an unrestricted code-execution path.
+The Mission Director handles both Workers AI's structured tool-call response and the documented gpt-oss edge case where a function call may be returned as JSON text with an empty structured tool-call array. Text recovery is deliberately narrow: it accepts JSON objects/arrays only, rejects any name outside the six-tool allow-list, and passes the recovered arguments through the same server-side tool executor. This is not an unrestricted code-execution path.
