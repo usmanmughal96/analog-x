@@ -100,3 +100,18 @@ The packet state is `local_draft_ready_for_ground_review` only when both decisio
 ## Communication delay display
 
 When the Mars science-autonomy scenario is selected, CrewOps displays its illustrative one-way delay, the corresponding minimum round-trip signal time and NASA's public one-way delay range. The display is hidden for other scenarios. It does not add ground processing or reply time, calculate a trajectory, model relay coverage or predict an outage. The values are an exercise aid only and do not authorize a crew decision.
+
+
+## Spatial observer-grid sensitivity
+
+The local-horizon model keeps its original **3 × 3 (nine observer)** default for backwards compatibility. The command-line option `--observer-grid` now allows a deterministic 5 × 5 (25 observer) or 7 × 7 (49 observer) sensitivity run over the same cached 5 m Site04 tile:
+
+```bash
+python scripts/model_shackleton_mission_illumination.py \
+  --start-utc "2027-01-01T00:00:00Z" \
+  --end-utc "2027-01-08T00:00:00Z" \
+  --step-minutes 30 \
+  --observer-grid 5
+```
+
+The output records the grid dimensions and each observer position. The larger grids increase local-horizon sampling density, not the source DEM's spatial coverage: Site04 remains a bounded approximately 16 km subset of the broader study area. A grid run still needs an operator-supplied interval; this repository does not invent a mission date. Larger grids increase runtime and do not establish complete site-wide illumination, traverse safety, mission suitability or astronaut proficiency. Compare 3 × 3, 5 × 5 and 7 × 7 outputs as a spatial-sampling sensitivity diagnostic before describing any result as stable.
