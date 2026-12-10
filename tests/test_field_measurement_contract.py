@@ -11,7 +11,7 @@ def empty_bundle():
         "schema_version": "1.0.0",
         "project": "ANALOG-X Field Measurement Bundle",
         "status": "not_started",
-        "created_at_utc": UTC,
+        "created_at_utc": None,
         "protocol_path": "science/field_validation_protocol.json",
         "equipment_matrix_path": "data/field_validation/equipment_method_matrix.json",
         "interpretation": "Test fixture only; not a real field record.",
