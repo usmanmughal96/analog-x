@@ -60,15 +60,24 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
     instruments = bundle["instruments"]
     samples = bundle["samples"]
     raw_files = bundle["raw_files"]
-    if bundle.get("created_at_utc") is not None and not valid_utc(bundle.get("created_at_utc")):
-        errors.append("created_at_utc must be null or an ISO 8601 UTC timestamp ending in Z")
     if bundle.get("schema_version") != "1.0.0":
         errors.append("schema_version must be 1.0.0")
     if bundle.get("project") != "ANALOG-X Field Measurement Bundle":
         errors.append("project identifier is invalid")
     if bundle.get("status") not in {"not_started", "field_observed_unreviewed", "independently_reviewed"}:
         errors.append("status is invalid")
-    if not valid_utc(bundle.get("created_at_utc")):
+    created_at = bundle.get("created_at_utc")
+    empty_not_started_template = (
+        bundle.get("status") == "not_started"
+        and not observations
+        and not instruments
+        and not samples
+        and not raw_files
+    )
+    if created_at is None:
+        if not empty_not_started_template:
+            errors.append("created_at_utc is required once records exist or status leaves not_started")
+    elif not valid_utc(created_at):
         errors.append("created_at_utc must be an ISO 8601 UTC timestamp ending in Z")
 
     instrument_map = _unique_records(instruments, "instrument_id", "instruments", errors)
