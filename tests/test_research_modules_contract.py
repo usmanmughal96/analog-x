@@ -235,6 +235,32 @@ class PlanetaryComputerSasRetryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "retry_delay_seconds"):
             get_collection_sas(http.get, self.TOKEN_URL, retry_delay_seconds=-1)
 
+class FieldEquipmentMethodMatrixTests(unittest.TestCase):
+    def test_matrix_covers_required_measurement_domains_and_preserves_no_fieldwork_status(self):
+        import json
+
+        matrix = json.loads((ROOT / "data/field_validation/equipment_method_matrix.json").read_text(encoding="utf-8"))
+        ids = {item["id"] for item in matrix["measurement_domains"]}
+        self.assertEqual(matrix["status"], "planning_and_equipment_requirements_only_no_fieldwork")
+        self.assertEqual(matrix["study_design"]["current_observation_count"], 0)
+        self.assertTrue({
+            "gnss_geodesy", "soil_sediment_sampling", "grain_size", "mineralogy_geochemistry",
+            "vegetation_biocrust", "surface_roughness_slope", "moisture",
+            "temperature_meteorology", "repeat_calibration", "sample_provenance"
+        }.issubset(ids))
+        for item in matrix["measurement_domains"]:
+            self.assertTrue(item["equipment"])
+            self.assertTrue(item["method"])
+            self.assertTrue(item["calibration_or_check"])
+            self.assertTrue(item["required_fields"])
+            self.assertTrue(item["limits"])
+
+    def test_field_equipment_plan_is_linked_from_capture_kit_and_readme(self):
+        html = (ROOT / "field-validation.html").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("FIELD_EQUIPMENT_AND_MEASUREMENT_PLAN.md", html)
+        self.assertIn("data/field_validation/equipment_method_matrix.json", readme)
+
 
 if __name__ == "__main__":
     unittest.main()
