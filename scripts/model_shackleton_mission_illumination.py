@@ -29,7 +29,7 @@ KERNEL_DIR = ROOT / "data/raw/spice_kernels_shackleton"
 R_MOON_M = 1_737_400.0
 FRAME = "MOON_ME"
 TIME_SYSTEM = "UTC"
-SAMPLE_FRACTIONS = (0.25, 0.50, 0.75)
+DEFAULT_OBSERVER_GRID = 3
 HORIZON_AZIMUTH_BINS_DEG = 1.0
 HORIZON_STEP_M = 10.0
 KERNELS = {
@@ -342,7 +342,29 @@ def longest_false_run(values: list[bool], sample_times_seconds: list[float]) -> 
     return longest_seconds / 3600.0
 
 
-def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]:
+def build_observer_grid(height: int, width: int, grid_size: int = DEFAULT_OBSERVER_GRID) -> list[tuple[int, int]]:
+    """Return an odd, interior, deterministic row/column grid for horizon observers.
+
+    The default 3x3 grid preserves the original nine Site04 sample locations.
+    Larger odd grids add spatial coverage without silently changing the default
+    runtime. Grid points are kept away from raster edges because horizon rays
+    require a complete neighbourhood around each observer.
+    """
+    if not isinstance(height, int) or not isinstance(width, int) or height < 3 or width < 3:
+        raise ValueError("Observer grid requires integer DEM dimensions of at least 3 x 3")
+    if not isinstance(grid_size, int) or grid_size < 3 or grid_size > 7 or grid_size % 2 == 0:
+        raise ValueError("observer grid size must be an odd integer from 3 to 7")
+    fractions = np.linspace(0.25, 0.75, grid_size, dtype=np.float64)
+    rows = [int(round((height - 1) * fraction)) for fraction in fractions]
+    cols = [int(round((width - 1) * fraction)) for fraction in fractions]
+    if len(set(rows)) != grid_size or len(set(cols)) != grid_size:
+        raise ValueError("DEM dimensions are too small for the requested observer grid")
+    if any(row <= 0 or row >= height - 1 for row in rows) or any(col <= 0 or col >= width - 1 for col in cols):
+        raise ValueError("Observer grid must remain inside the DEM edge")
+    return [(row, col) for row in rows for col in cols]
+
+
+def run_model(start_utc: str, end_utc: str, step_minutes: int, observer_grid: int = DEFAULT_OBSERVER_GRID) -> dict[str, Any]:
     start, end = validate_interval(start_utc, end_utc, step_minutes)
     elevation_path = RAW / "Site04_final_adj_5mpp_surf.tif"
     uncertainty_path = RAW / "Site04_final_adj_5mpp_toterr.tif"
@@ -371,11 +393,9 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
     uncertainty_values[~uncertainty_valid] = np.nan
 
     height, width = elevation.shape
+    observer_cells = build_observer_grid(height, width, observer_grid)
     samples = []
-    for row_fraction in SAMPLE_FRACTIONS:
-        for col_fraction in SAMPLE_FRACTIONS:
-            row = min(height - 1, int(round((height - 1) * row_fraction)))
-            col = min(width - 1, int(round((width - 1) * col_fraction)))
+    for row, col in observer_cells:
             if not np.isfinite(elevation[row, col]):
                 raise ValueError(f"Selected horizon observer has invalid elevation: row={row} col={col}")
             horizon, horizon_low, horizon_high, site = calculate_horizon_profile(
@@ -546,6 +566,8 @@ def run_model(start_utc: str, end_utc: str, step_minutes: int) -> dict[str, Any]
             "pixel_size_m": [5.0, 5.0],
             "horizon_ray_step_m": HORIZON_STEP_M,
             "azimuth_bin_deg": HORIZON_AZIMUTH_BINS_DEG,
+            "observer_grid_rows": observer_grid,
+            "observer_grid_columns": observer_grid,
             "observer_count": len(samples),
             "observer_positions": [
                 {k: v for k, v in sample.items() if k != "horizon_angles_deg_by_azimuth_0_to_359"}
@@ -615,10 +637,12 @@ def main() -> None:
     parser.add_argument("--start-utc", required=True, help="Mission start in ISO-8601 UTC, e.g. 2027-01-01T00:00:00Z")
     parser.add_argument("--end-utc", required=True, help="Mission end in ISO-8601 UTC, e.g. 2027-01-08T00:00:00Z")
     parser.add_argument("--step-minutes", type=int, default=30)
+    parser.add_argument("--observer-grid", type=int, choices=(3, 5, 7), default=DEFAULT_OBSERVER_GRID,
+                        help="Odd square observer grid across the 5 m Site04 tile (3=9, 5=25, 7=49 points)")
     args = parser.parse_args()
     validate_interval(args.start_utc, args.end_utc, args.step_minutes)
 
-    report = run_model(args.start_utc, args.end_utc, args.step_minutes)
+    report = run_model(args.start_utc, args.end_utc, args.step_minutes, args.observer_grid)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({
