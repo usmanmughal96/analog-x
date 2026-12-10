@@ -268,6 +268,32 @@ class FieldEquipmentMethodMatrixTests(unittest.TestCase):
         self.assertIn("FIELD_EQUIPMENT_AND_MEASUREMENT_PLAN.md", html)
         self.assertIn("data/field_validation/equipment_method_matrix.json", readme)
 
+class RomanMissionKnowledgeContractTests(unittest.TestCase):
+    def test_roman_reference_catalogue_is_pinned_and_reference_only(self):
+        import json
+
+        catalogue = json.loads((ROOT / "data/mission_knowledge/roman_technical_reference.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalogue["status"], "pinned_external_engineering_reference_catalogue")
+        self.assertEqual(catalogue["upstream"]["commit"], "14a9b0c98b0da723d0f2e4c6277956183c1fdd06")
+        self.assertEqual(catalogue["upstream"]["release_version"], "1.6.0")
+        self.assertEqual(catalogue["upstream"]["declared_license"], "CC0-1.0")
+        self.assertEqual(catalogue["source_count"], len(catalogue["sources"]))
+        self.assertGreaterEqual(catalogue["source_count"], 20)
+        self.assertTrue(all(item["evidence_state"] == "reference_only" for item in catalogue["sources"]))
+        self.assertTrue(all(item["source_revision"] == catalogue["upstream"]["commit"] for item in catalogue["sources"]))
+        self.assertTrue(all(item["url"].startswith("https://github.com/RomanSpaceTelescope/roman-technical-information/blob/14a9b0c98b0da723d0f2e4c6277956183c1fdd06/") for item in catalogue["sources"]))
+
+    def test_roman_reference_limits_forbid_planetary_surface_or_field_calibration_transfer(self):
+        import json
+
+        catalogue = json.loads((ROOT / "data/mission_knowledge/roman_technical_reference.json").read_text(encoding="utf-8"))
+        forbidden = set(catalogue["provenance_contract"]["not_a_source_for"])
+        self.assertIn("Moon/Mars surface terrain", forbidden)
+        self.assertIn("lunar local-horizon illumination", forbidden)
+        self.assertIn("field instrument calibration", forbidden)
+        self.assertEqual(catalogue["provenance_contract"]["evidence_state"], "reference_only")
+        self.assertTrue(any("Roman is a separate astronomical observatory" in item for item in catalogue["limitations"]))
+
 
 if __name__ == "__main__":
     unittest.main()
