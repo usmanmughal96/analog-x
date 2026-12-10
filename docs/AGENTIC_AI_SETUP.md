@@ -2,7 +2,7 @@
 
 ## What this deploys
 
-A server-side Worker that runs the ANALOG-X Mission Director with an open-weight model, `@cf/openai/gpt-oss-20b`, hosted by Cloudflare Workers AI. The Worker exposes two separate paths: `POST /scout` performs a no-LLM global coordinate scan using the public NASA POWER climatology endpoint plus Microsoft Planetary Computer STAC searches for Sentinel-2 L2A and Copernicus DEM GLO-30; `POST /analyze` runs the tool-using Mission Director over specialist evidence and can repeat a supplied coordinate scan. The six allow-listed tools include candidate inventory, terrain comparison, campaign windows, Sentinel-2 context, coordinate scouting and `search_science_library`. Four deterministic specialist evidence reports run first. A versioned Science Library index also retrieves relevant passages from eight approved project documents using BM25 lexical ranking; the model receives those passages with source links and document blob fingerprints before synthesis. Retrieval relevance is not an evidence grade, and the model must preserve source limitations.
+A server-side Worker that runs the ANALOG-X Mission Director with an open-weight model, `@cf/openai/gpt-oss-20b`, hosted by Cloudflare Workers AI. The Worker exposes two separate paths: `POST /scout` performs a no-LLM global coordinate scan using the public NASA POWER climatology endpoint plus Microsoft Planetary Computer STAC searches for Sentinel-2 L2A and Copernicus DEM GLO-30; `POST /analyze` runs the tool-using Mission Director over specialist evidence and can repeat a supplied coordinate scan. The nine allow-listed tools include candidate inventory, terrain comparison, campaign windows, Sentinel-2 context, coordinate scouting, search_science_library, search_foundation_models, search_field_methods and search_roman_engineering_reference. Four core deterministic specialist evidence reports run first. Additional deterministic advisers retrieve source-linked Science Library passages, check Prithvi task/input compatibility, prepare field measurement requirements and search pinned Roman engineering references. A catalogue lookup is not a foundation-model inference, and field-method planning is not a field observation.
 
 The browser never receives an AI provider secret. Requests are restricted by CORS to the published ANALOG-X site, limited by a per-IP rate-limit binding, and constrained to a small JSON payload. The Worker does not store chat history or write prompt text to project files.
 
@@ -54,9 +54,31 @@ The public site includes a deterministic, offline evidence mode. It reads the pu
 
 The deterministic specialist reports run before the Mission Director. The candidate decision rule is documented in [DECISION_ENGINE.md](DECISION_ENGINE.md). The model is instructed to treat the reports and allow-listed tool results as the evidence base, distinguish measurement from inference, and never invent mineralogy, brine, ice access, dust flux, safety or a similarity percentage.
 
-When **Moon + Mars** is selected, the terrain tool returns two independent comparisons (Shackleton Rim and Nili Patera); it must not blend them into a single score. Tool calling is limited to one explicit retrieval round (up to three allow-listed calls) followed by a synthesis pass. The Worker returns the tool trace and model usage metadata with the brief.
+When **Moon + Mars** is selected, the terrain tool returns two independent comparisons (Shackleton Rim and Nili Patera); it must not blend them into a single score. Tool calling is limited to one explicit retrieval round (up to three allow-listed calls) followed by synthesis. Standard mode uses at most two hosted model calls. Optional Deep mode adds three role-specific advisory prompts dispatched concurrently through the same gpt-oss-20b model, followed by Mission Director synthesis; it uses at most five calls. The three prompts are not separate foundation models or independent human reviewers. The Worker returns tool trace, role-review status, citation URL-membership audit and a bounded run manifest.
 
 
 ## gpt-oss tool-call reliability
 
-The Mission Director handles both Workers AI's structured tool-call response and the documented gpt-oss edge case where a function call may be returned as JSON text with an empty structured tool-call array. Text recovery is deliberately narrow: it accepts JSON objects/arrays only, rejects any name outside the six-tool allow-list, and passes the recovered arguments through the same server-side tool executor. This is not an unrestricted code-execution path.
+The Mission Director handles both Workers AI's structured tool-call response and the documented gpt-oss edge case where a function call may be returned as JSON text with an empty structured tool-call array. Text recovery is deliberately narrow: it accepts JSON objects/arrays only, rejects any name outside the nine-tool allow-list, and passes the recovered arguments through the same server-side tool executor. This is not an unrestricted code-execution path.
+
+
+## Standard and Deep orchestration modes
+
+The Agent Bay exposes two modes in the orchestration branch:
+
+- **Standard:** the bounded Mission Director path, up to two hosted model calls and one tool round with at most three calls.
+- **Deep:** three role-specific advisory prompts (terrain/transferability challenger, campaign/field science planner, adversarial evidence reviewer) are dispatched concurrently to the same hosted model. The Mission Director then synthesizes the outputs. Maximum five hosted model calls total (three role reviews + one initial + optional one final tool synthesis).
+
+Deep mode is not a collection of three separately trained models, independent human review, AGI or superintelligence. It is optional because it consumes more of the account's daily inference allocation. Failed or empty sub-agent responses remain visible and are not replaced with fabricated output. Run manifests report actual calls and phase status.
+
+## Foundation-model and Roman reference tools
+
+The Worker can search the IBM/NASA Prithvi-EO and Prithvi-WxC model metadata in data/ai/foundation_model_registry.json. Prithvi is Earth-only; Moon/Mars queries return an explicit no-compatible-model status. No model checkpoint is downloaded and no inference is performed by this tool. The current 20 m Sentinel-2 percentile profiles are not four-frame, six-band, 30 m HLS tensors, so they cannot be passed directly to Prithvi.
+
+search_field_methods returns measurement/equipment/calibration requirements from the existing method matrix. It does not create a sample, GNSS record or field observation.
+
+search_roman_engineering_reference searches 22 version-pinned Roman Observatory/WFI/Coronagraph reference records. Results are reference-only. Roman is a separate Earth-Sun L2 observatory, not a lunar/Mars trajectory or field-instrument calibration standard.
+
+## Connect the browser Agent Bay
+
+The browser module calls GET /health when the user selects Connect & Test. The cloud-run button remains disabled unless the endpoint reports both ok: true and ai_enabled: true. Cloud requests send orchestration_mode as either standard or deep. The browser never receives Cloudflare credentials. Local evidence review uses the bundled candidate catalogue and is explicitly labelled deterministic, not an offline LLM.
