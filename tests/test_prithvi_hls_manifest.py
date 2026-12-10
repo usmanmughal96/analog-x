@@ -113,5 +113,32 @@ class PrithviHlsManifestTests(unittest.TestCase):
         self.assertTrue(result["readiness"]["ready_for_fine_tuning"])
 
 
+
+    def test_huggingface_catalogue_and_portal_are_catalogue_only(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        catalog = json.loads((root / "data/geoai/huggingface_model_catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["model_count"], 15)
+        self.assertEqual(len(catalog["models"]), 15)
+        self.assertEqual(len(catalog["datasets"]), 8)
+        self.assertEqual(catalog["status"], "catalogued_not_downloaded_or_integrated_for_inference")
+        self.assertTrue(all(not item["weights_downloaded"] and not item["inference_run"] for item in catalog["models"]))
+        page = (root / "geoai-models.html").read_text(encoding="utf-8")
+        self.assertIn("data/geoai/huggingface_model_catalog.json", page)
+        self.assertIn("not model-ready HLS tensors", page)
+
+    def test_service_worker_caches_prithvi_catalogue_and_model_library(self):
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        worker = (root / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('CACHE_VERSION="analogx-offline-v37"', worker)
+        self.assertIn('"./geoai-models.html"', worker)
+        self.assertIn('"./data/geoai/huggingface_model_catalog.json"', worker)
+        self.assertIn('"./data/geoai/prithvi_hls_stack_manifest.template.json"', worker)
+
+
 if __name__ == "__main__":
     unittest.main()
