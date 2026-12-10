@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Lunar South Pole evidence",
+  "generated_by": "maintained research register; not a model result",
+  "status": "partial_evidence_with_open_uncertainty_and_expert_review_gates",
+  "spatial_support": {
+    "comparison_aoi_km": [
+      29.6,
+      29.6
+    ],
+    "comparison_native_context": "NASA LOLA LDEM_80S_80M / LDEC_80S_80M; a processed native 370×370 80 m raster window is not currently committed as a continuous gridded input to the SPICE script.",
+    "site04_high_resolution_tile_km": [
+      16,
+      16
+    ],
+    "site04_high_resolution_grid_px": [
+      3200,
+      3200
+    ],
+    "site04_high_resolution_pixel_m": 5,
+    "site04_direct_return_support_pct": 9.154,
+    "site04_current_spice_observer_count": 9,
+    "current_spice_scope": "Nine deterministic observers on the 5 m Site04 tile; PR #89 separately proposes 25/49-observer sensitivity grids, but does not expand the source DEM footprint.",
+    "footprint_gap": "The 5 m Site04 tile does not cover the complete 29.6 km AOI. Additional nearby PGDA Site01 / Site07 / Site11 coverage must be checked from actual raster bounds before mosaicking or claiming full AOI illumination."
+  },
+  "lunar_terrain_uncertainty": {
+    "source": "NASA GSFC PGDA High-Resolution LOLA Topography for Lunar South Pole Sites (product 78)",
+    "official_url": "https://pgda.gsfc.nasa.gov/products/78",
+    "available_products": [
+      "5 m/pixel LDEM surface-interpolated elevation",
+      "5 m/pixel LDEC LOLA spot-count map",
+      "5 m/pixel slope map",
+      "5 m/pixel total-Z RMS error",
+      "5 m/pixel slope RMS error",
+      "100 topography clones per listed site"
+    ],
+    "site_catalogue": [
+      "Site01",
+      "Site04",
+      "Site07",
+      "Site11",
+      "Site20",
+      "Site23"
+    ],
+    "reported_context": "PGDA describes clone ensembles with error properties similar to the source data and uses them to study height, slope and illumination uncertainty. Typical median RMS Z error across sites is reported around 0.30–0.50 m and median RMS slope error around 1.5–2.5 degrees.",
+    "current_method": "Site04 source RMS raster is used in deterministic opposing one-RMS target/observer perturbation scenarios for each horizon ray.",
+    "method_status": "sensitivity_stress_test_not_probability",
+    "open_gaps": [
+      "Download and audit actual raster extents for Site01, Site07 and Site11 against the declared 29.6 km Shackleton AOI; do not assume that site names guarantee contiguity.",
+      "Use PGDA's 100 Site04 clones as a documented topographic ensemble and compare illumination metrics across clones.",
+      "Add LDEC support and total-Z / slope RMS diagnostics to each spatial block; do not equate interpolated DEM validity with direct laser-return support.",
+      "Quantify horizontal registration and reference-frame alignment separately from elevation RMS.",
+      "Test horizon ray step, azimuth bin width, observer spacing, DEM resolution, no-data edge effects and horizon truncation.",
+      "Retain 5 m nested Site04 results and produce a broader 80 m AOI result as a separate resolution tier once native 80 m arrays are reproducibly regenerated."
+    ],
+    "interpretation_limits": [
+      "The 100 clones are a source-defined statistical terrain ensemble, not 100 new independent lunar observations.",
+      "The source RMS layer and clone ensemble must not be conflated; a deterministic ±1 RMS stress test is not a confidence interval.",
+      "A high density of interpolated LDEM cells does not mean high density of direct LOLA returns.",
+      "Illumination is not landing safety, traversability, thermal survivability, power sufficiency or resource accessibility."
+    ]
+  },
+  "lroc_psr_atlas": {
+    "record_id": "SP_896450_1282030",
+    "official_record_url": "https://lroc.im-ldi.com/atlases/psr/SP_896450_1282030",
+    "coverage_percent": 65,
+    "coverage_definition": "The Atlas metadata PDF defines Coverage (%) as the percent of PSR area with quality NAC coverage; those areas have identifiable features.",
+    "data_quality_code": 1,
+    "data_quality_definition_status": "not_defined_in_the_inspected_Atlas_metadata_table_or_public_listing",
+    "required_treatment": "Preserve code 1 literally. Do not interpret it as high/low quality, probability, pass/fail, ranking or a numeric score.",
+    "open_gaps": [
+      "Obtain LROC/ASU data dictionary or written clarification for Data Quality code values and missing-value semantics.",
+      "Confirm exact coverage geometry and method used for this record, beyond the published percentage definition.",
+      "Obtain independent cartographic review of the source mosaic, georegistration, PSR boundary digitization and AOI polygon comparison."
+    ],
+    "comparison_limit": "The reported PGDA/LROC polygon agreement is cross-product consistency, not independent validation, because both products use LOLA-derived topography/horizon information in their lineage."
+  },
+  "diviner_prp": {
+    "dataset_id": "LRO-L-DLRE-5-PRP-V2.0",
+    "doi": "10.17189/1520650",
+    "source_url": "https://ode.rsl.wustl.edu/moon/pagehelp/Content/Missions_Instruments/LRO/DIVINER/PRP.htm",
+    "rdr_derived_products_sis_url": "https://pds-geosciences.wustl.edu/lro/lro-l-dlre-4-rdr-v1/lrodlr_1001/document/diviner_rdr_sis.pdf",
+    "products": [
+      "annual average surface temperature at 2 cm depth",
+      "annual maximum surface temperature at the surface",
+      "modelled depth to water-ice permafrost at 1 kg m-2 per billion years sublimation criterion"
+    ],
+    "product_origin": "Level 4 thermal-model fits to Diviner polar observations from the first year of LRO mapping orbit, on a Kaguya-derived 2.88-million-triangle polar mesh.",
+    "shackleton_aoi_triangle_count": 6823,
+    "current_qa_counts": {
+      "valid_numeric_depth": 2812,
+      "censored_minus999_depth_gt_2_8738m": 2514,
+      "invalid_negative_or_unreadable": 1497
+    },
+    "known_qa": "The existing 5 km occupied-block bootstrap assesses finite-AOI spatial representativeness only. It does not estimate sensor calibration error or thermal-model parameter/fit uncertainty.",
+    "available_source_quality_context": {
+      "rdr_quality_flag_families": [
+        "qca calibration",
+        "qge geometry",
+        "qmi miscellaneous"
+      ],
+      "rdr_sis_note": "RDR quality flags are record-level bitfields. The RDR SIS defines qca and qge fields and explains flag semantics.",
+      "prp_output_fields": [
+        "triangle vertices and centre coordinates",
+        "annual average temperature",
+        "annual maximum temperature",
+        "ice-stability depth"
+      ],
+      "prp_fit_uncertainty_field": "No per-triangle thermal-model fit RMS or covariance field is defined among the PRP's 15 output fields.",
+      "level3_rms_note": "The SIS describes an RMS measured-vs-modelled-radiance field for Level 3 GDR products, but those maps are cylindrical products over ±60° latitude; they are not a polar PRP per-triangle fit-error layer."
+    },
+    "open_gaps": [
+      "Obtain the exact Paige et al. thermal-model implementation and supporting information, parameter ranges, priors, and any calibration/fit residuals retained by the science team.",
+      "Acquire relevant first-year Diviner RDR records and their qca/qge/qmi flags, then assess whether their observation support can be defensibly associated with the Kaguya PRP triangles.",
+      "Determine whether calibration gain/offset uncertainty, detector noise, pointing/ephemeris, radiance-to-temperature conversion and model-parameter covariance can be propagated from the RDR pipeline.",
+      "Quantify Kaguya-triangle to current LOLA DEM co-registration, vertical reference and mesh-to-raster resampling uncertainty.",
+      "Propagate terrain clone ensemble and future mission-date illumination variability only after the thermal model coupling is documented.",
+      "Obtain independent Diviner thermal-science review of model assumptions, censoring, and any proposed uncertainty ensemble."
+    ],
+    "interpretation_limits": [
+      "The PRP is a historical model-derived product, not an in-situ measurement or a future mission-date forecast.",
+      "The -999 sentinel is censored depth greater than 2.8738 m, not zero.",
+      "Valid depth zero means surface stability under the product criterion, not detected ice.",
+      "Do not translate the PRP output into ice probability, concentration, purity, thickness, accessibility, extractability or reserves."
+    ]
+  },
+  "mission_window": {
+    "status": "awaiting_operator_declared_window",
+    "required_inputs": [
+      "mission_or_campaign_id",
+      "start_utc",
+      "end_utc",
+      "sampling_step_minutes",
+      "window_source_or_plan_reference",
+      "operator_confirmation"
+    ],
+    "current_run_status": "no mission-specific SPICE run can be attributed to an actual mission until an operator supplies and confirms the exact UTC window.",
+    "existing_method": "SPICE/DE440 ephemeris, UTC-to-ET using pinned LSK, Site04 local horizon with spherical lunar curvature, sampled time series and opposing one-RMS terrain sensitivity.",
+    "outstanding": "Run a declared mission-window on expanded 5 m/80 m coverage with clone ensemble and registration QA; retain the exact input manifest, SPICE kernel hashes and output hashes."
+  },
+  "independent_review": {
+    "cartography": "awaiting independent lunar cartographer",
+    "thermal_science": "awaiting independent Diviner thermal specialist",
+    "approvals_or_reviews_received": 0
+  },
+  "required_release_sequence": [
+    "Audit exact overlap of all candidate PGDA high-resolution site rasters with the Shackleton AOI.",
+    "Regenerate a native 80 m full-AOI terrain/count input and add adjacent 5 m site coverage only where actual raster extents overlap.",
+    "Run 5 m nested and wider 80 m observer grids, preserving separate resolution labels.",
+    "Run 100-clone terrain ensemble and report empirical illumination ranges; do not interpret as calibrated probabilities unless the clone sampling model supports that interpretation.",
+    "Add geodetic registration sensitivity and sampling convergence studies.",
+    "Acquire PRP model equations/parameters, RDR quality records and any fit/calibration residuals from the PDS/Diviner team.",
+    "Build an uncertainty propagation plan only from defensible distributions or source-provided errors; do not invent parameter priors.",
+    "Obtain independent cartography and thermal science review.",
+    "Run exact declared mission UTC interval after owner/operator confirmation."
+  ]
+}
