@@ -258,7 +258,7 @@ class ScienceLibraryRagContractTests(unittest.TestCase):
         self.assertIn("searchScienceLibrary(context.scienceLibrary, args)", worker)
         self.assertIn("retrieval_method: \"BM25 lexical ranking\"", worker)
         self.assertIn("source_blob_sha1", worker)
-        self.assertIn("relevance is not scientific truth", worker.lower())
+        self.assertIn("not evidence strength", worker.lower())
 
     def test_science_library_index_preserves_evidence_class_and_target_scope(self):
         import json
