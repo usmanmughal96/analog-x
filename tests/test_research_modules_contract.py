@@ -274,6 +274,21 @@ class IndependentReviewReleaseGateTests(unittest.TestCase):
         self.assertEqual(report["review_instruments"]["atfa_packet"]["cases"], 41)
         self.assertTrue(report["readiness"]["review_packet_instruments_ready"])
 
+    def test_gate_counts_future_label_and_field_records_from_arrays(self):
+        import copy
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations = self._inputs()
+        labels = copy.deepcopy(labels)
+        observations = copy.deepcopy(observations)
+        labels["labels"].append({"candidate_id": "external-reviewed-case"})
+        observations["observations"].append({"station_id": "field-station-001"})
+        report = build_report(notice, blind, atfa, labels, observations)
+        self.assertEqual(report["readiness"]["independent_binary_labels_received"], 1)
+        self.assertEqual(report["readiness"]["project_field_observations_received"], 1)
+        self.assertTrue(report["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertTrue(report["readiness"]["project_field_validation_claim_allowed"])
+
     def test_completed_notice_does_not_create_labels_or_field_validation(self):
         from scripts.audit_independent_review_release_gate import build_report
 
