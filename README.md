@@ -99,6 +99,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Global Discovery Engine](https://usmanmughal96.github.io/analog-x/global-discovery.html) | Copernicus GLO-90 land-inventory screening and target-specific shortlists |
 | [Pakistan evidence network](https://usmanmughal96.github.io/analog-x/#pakistanEvidenceNetwork) | Four processed Pakistan satellite and terrain study windows |
 | [Field Validation Kit](https://usmanmughal96.github.io/analog-x/field-validation.html) | Offline-first stations, protocols and observation capture, including a guarded paired-site capture mode |
+| [Independent-review release gate](data/validation/independent_review_release_readiness.json) | Distinguishes packet readiness from permission to invite, reviewer decisions, independent labels and physical field validation; currently blocked on owner notice fields |
 | [Paired-site field protocol](docs/PAIRED_SITE_EXPERIMENT_PROTOCOL.md) | Draft AX-PAIRED-HAMUN-001 matched-site boundary experiment; not registered or executed, and the project field ledger remains empty |
 | [CrewOps EVA Science Rehearsal](https://usmanmughal96.github.io/analog-x/crewops.html) | Four offline tabletop scenarios: lunar geology, Mars aeolian field science, Shackleton south-pole evidence and Mars delayed-ground autonomy; not certified astronaut training |
 | [CrewOps research specification](docs/CREWOPS_EVA_REHEARSAL_SPEC.md) | Scenario scope, research hypothesis, evaluation plan and human-factors validation gates |
