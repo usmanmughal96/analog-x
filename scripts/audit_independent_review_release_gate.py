@@ -72,9 +72,11 @@ def build_report(
     unresolved_fields = [key for key, value in notice_values.items() if _is_unresolved(value)]
     placeholder_markers_present = [marker for marker in PLACEHOLDER_MARKERS if marker in notice]
 
-    blind_cases = int(blind_packet.get("cases", {}).get("count", 0))
+    blind_case_rows = blind_packet.get("cases", [])
+    blind_cases = len(blind_case_rows) if isinstance(blind_case_rows, list) else int(blind_case_rows.get("count", 0))
     blind_expected = int(blind_packet.get("sampling", {}).get("cases_per_target", 0)) * 2
-    atfa_cases = int(atfa_packet.get("case_count", 0))
+    atfa_case_rows = atfa_packet.get("cases", [])
+    atfa_cases = int(atfa_packet.get("case_count", len(atfa_case_rows) if isinstance(atfa_case_rows, list) else 0))
     atfa_reviews = int(atfa_packet.get("review_summary", {}).get("reviews_received", 0))
     label_count = int(labels.get("labels", {}).get("count", 0))
     observation_count = int(observations.get("observations", {}).get("count", 0))
