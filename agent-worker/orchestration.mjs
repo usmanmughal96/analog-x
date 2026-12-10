@@ -282,3 +282,44 @@ export function buildDeepAgentTasks(body, agents) {
   }));
 }
 
+/**
+ * Recover a narrowly scoped JSON tool call when a model emits it as text
+ * instead of a structured tool_calls response. Fenced JSON is accepted only
+ * when the entire response is one closed JSON code block.
+ */
+export function parseLeakedToolCalls(text, allowedToolNames) {
+  if (typeof text !== "string") return [];
+  const source = text.trim();
+  let candidate = source;
+  if (source.startsWith("```")) {
+    const fenced = source.match(/^```(?:json)?\\s*([\\s\\S]*?)\\s*```$/i);
+    if (!fenced) return [];
+    candidate = fenced[1].trim();
+  }
+  if (!candidate.startsWith("{") && !candidate.startsWith("[")) return [];
+  let parsed;
+  try { parsed = JSON.parse(candidate); } catch { return []; }
+  const allowed = allowedToolNames instanceof Set
+    ? allowedToolNames
+    : new Set(Array.isArray(allowedToolNames) ? allowedToolNames : []);
+  if (!allowed.size) return [];
+  const items = Array.isArray(parsed) ? parsed : [parsed];
+  return items.slice(0, 3).map(item => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+    const name = item.name || item.function?.name;
+    if (typeof name !== "string" || !allowed.has(name)) return null;
+    let args = item.arguments ?? item.function?.arguments ?? item.parameters;
+    if (typeof args === "string") {
+      try { args = JSON.parse(args); } catch { return null; }
+    }
+    if (args === undefined) {
+      args = { ...item };
+      delete args.name;
+      delete args.id;
+      delete args.type;
+      delete args.function;
+    }
+    if (!args || typeof args !== "object" || Array.isArray(args)) return null;
+    return { name, arguments: args, recovered_from_text: true };
+  }).filter(Boolean);
+}
