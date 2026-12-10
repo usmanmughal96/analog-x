@@ -1,0 +1,143 @@
+# ANALOG-X AI, Space Intelligence and RAG Roadmap
+
+**Audit date:** 10 December 2026  
+**Scope:** repository main-line implementation after the QAOA 12-seed work was merged; public portal, agent worker, FastAPI/Neon backend, research scripts and declared dependencies.
+
+This document distinguishes implemented code, optional paths whose live deployment was not verified, and proposed capabilities. A model-generated statement is not a measurement or independent scientific validation.
+
+## 1. Current capability audit
+
+| Capability | Current state | What is actually present |
+|---|---|---|
+| Offline science reasoning | **Implemented** | The Agent Bay runs deterministic specialist evidence checks against the published JSON science pack. It separates terrain, NASA POWER climate, Sentinel-2 context and evidence completeness. |
+| Multi-specialist evidence workflow | **Implemented as deterministic code** | Four specialist reports are assembled before optional model inference: terrain morphology, climate/campaign, surface/process and evidence integrity. These are not four separately trained AI models. |
+| Hosted LLM / tool calling | **Implemented in source; live deployment not verified** | `agent-worker/index.js` defines the Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, a five-tool allow-list, one tool-call round (up to three calls) and a final evidence synthesis. The setup guide says deployment requires Cloudflare secrets and a manual deployment. No recent successful Worker deployment was confirmed in this audit. |
+| Structured retrieval | **Implemented** | The Worker reads the candidate catalogue, NASA POWER index/site files, terrain comparison, lunar LOLA output and Sentinel-2 context index. The coordinate scout can query NASA POWER and Planetary Computer STAC. |
+| Full document RAG / vector search | **Not implemented** | No document chunker, embedding pipeline, vector index, reranker or source-grounded literature retrieval endpoint was found. Current structured JSON/tool retrieval is useful, but should not be marketed as a complete vector RAG system. |
+| Deep learning / Earth-observation model | **Not implemented** | The declared science stack contains NumPy, Rasterio and SciPy. No trained PyTorch/TensorFlow/scikit-learn imagery model or model-training pipeline was found. Existing spectral profiles are deterministic screening descriptors, not learned classifications. |
+| Space-science computation | **Partly implemented** | The Shackleton illumination script uses NAIF SPICE kernels and a 5 m LOLA tile for a nine-point local-horizon screening calculation over an explicitly supplied UTC interval. It is not a full-site illumination map or operational suitability model. |
+| Quantum optimisation | **Implemented as local research experiments** | Exact enumeration, hard-constrained SciPy/HiGHS MILP and local Qiskit statevector QAOA are compared on synthetic inputs. The 12-seed experiment and local sensitivity reports are committed. No IBM QPU execution or quantum advantage is claimed. |
+| Autonomous research agent | **Optional and currently disabled** | The Copilot CLI workflow supports one bounded task and a draft PR. Its latest preflight reported that `COPILOT_AGENT_ENABLED` was blank; it made no model request and consumed no Copilot AI credits. |
+
+### Where to verify the implementation
+
+- [Agent Bay / public portal](https://usmanmughal96.github.io/analog-x/)
+- [Agent Worker source](../agent-worker/index.js)
+- [Cloudflare Worker setup guide](AGENTIC_AI_SETUP.md)
+- [AI-use disclosure](AI_DISCLOSURE.md)
+- [FastAPI field and science API](../backend/app.py)
+- [Shared science data routes](../backend/integrated_data_api.py)
+- [Shackleton SPICE illumination workflow](../scripts/model_shackleton_mission_illumination.py)
+- [Quantum Mission Design Lab](QUANTUM_MISSION_DESIGN_LAB.md)
+- [Copilot research workflow](../.github/workflows/analogx-copilot-research.yml)
+
+## 2. Reusable architectural ideas from the NSA public repositories
+
+These repositories are useful as public software-design references; they do not imply an endorsement of ANALOG-X. The recommended approach is to borrow patterns, not import their complete platforms.
+
+| Public repository | Useful pattern for ANALOG-X | What not to do |
+|---|---|---|
+| [DataWave](https://github.com/NationalSecurityAgency/datawave) | Metadata-first ingestion and search; fuse structured and unstructured sources; keep source identity and access policy attached to records. | Do not introduce its Java/Accumulo/Hadoop/Zookeeper microservice stack for this small science portal. |
+| [LemonGraph](https://github.com/NationalSecurityAgency/lemongraph) | A provenance graph linking entities, evidence, relationships and history. | Do not add a graph database before a simpler PostgreSQL schema demonstrates the need. |
+| [Emissary](https://github.com/NationalSecurityAgency/emissary) | Modular pipeline stages: discover, identify, coordinate, transform, analyse and review. | Do not introduce a distributed P2P workflow framework where GitHub Actions and bounded scripts already suffice. |
+| [Timely](https://github.com/NationalSecurityAgency/timely) | Time-series thinking for repeated observations and monitoring. | Do not deploy a separate Accumulo-based time-series database; existing PostgreSQL/Neon is the sensible first store. |
+| [QGIS Earth/Sun/Moon plugin](https://github.com/NationalSecurityAgency/qgis-earthsunmoon-plugin) | Ephemeris, UTC discipline, illumination windows and time-series visualization. | This plugin is archived and GPL-2.0. Its Earth observer calculations are not a lunar surface local-horizon model. Borrow ideas only; do not copy code without a license review. |
+| [QGIS Search Layers](https://github.com/NationalSecurityAgency/qgis-searchlayers-plugin) | Fast attribute search, fuzzy matching and map-layer filters. | A simple fuzzy search is not a substitute for source-aware evidence retrieval. |
+
+## 3. Recommended build order
+
+### Priority 1 — Science Library: evidence-first RAG
+
+This is the highest-value near-term AI addition because it strengthens the existing Mission Director without replacing deterministic science.
+
+**What it should do**
+
+A researcher asks: “What evidence supports a dry, exposed-surface rehearsal near Chagai, and what evidence contradicts it?” The system retrieves exact passages and records from approved sources, then gives a concise answer with source links, product identifiers, dates, spatial support and caveats.
+
+**Data to index**
+
+1. Project methodology, limitations, gap register, source registry, field protocols and machine-readable validation reports.
+2. Official NASA PDS / instrument documentation for LOLA, Diviner, MOLA and relevant archive products.
+3. NAIF SPICE kernel documentation and mission-window assumptions.
+4. USGS Astrogeology / STAC / CTX / HiRISE product metadata and technical documentation.
+5. Peer-reviewed Earth-process and planetary-analog literature where access and reuse terms permit it.
+
+Every indexed chunk should carry: `source_id`, exact URL or DOI, title, publisher, publication/access date, version, page/section, product ID, target body, spatial and temporal support, processing level, license, SHA-256 and an explicit `what_it_supports / what_it_does_not_support` statement.
+
+**Suggested retrieval architecture**
+
+- Start with PostgreSQL full-text search and structured metadata filters in the existing Neon database. Keep retrieval deterministic and cheap.
+- Add optional pgvector embeddings in the same database after a small retrieval benchmark; do not create a separate vector database by default.
+- Add a sixth allow-listed Mission Director tool such as `search_science_library`. It should return the top passages, source metadata and exact evidence limits, not arbitrary URLs or executable code.
+- Require citations for factual claims. When retrieval is weak, sources conflict, or the question exceeds the indexed evidence, the model should abstain and state what is missing.
+- Preserve evidence classes: metadata-only, reference-only, processed, independently reproduced, reviewer-validated and field-validated. Do not let a high semantic similarity promote a source to a higher evidence class.
+
+**Evaluation before enabling publicly**
+
+Build a 30–50-question expert-reviewed benchmark. Measure retrieval recall at 5, citation correctness, unsupported-claim rate, abstention on unanswerable questions and whether the answer correctly distinguishes observation from inference. Keep the benchmark and expected source IDs in CI.
+
+A low-cost path is available: Neon documents pgvector support across its plans, while Cloudflare Workers AI documents a limited free daily inference allowance. Any Workers AI embedding route must be capped and fail closed after the free allocation; no paid fallback should be enabled. See [Neon pgvector](https://neon.com/docs/extensions/pgvector) and [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+### Priority 2 — Mission Window Planner connected to CrewOps
+
+Turn the existing SPICE illumination calculation into a transparent mission-window analysis module.
+
+- Begin with the existing explicit UTC interval, SPICE kernel hashes and 5 m LOLA local-horizon method.
+- Extend the nine-point pilot to a documented spatial grid only after the relevant DEM coverage, nodata and uncertainty are audited.
+- Visualize illumination and shadow intervals over time, with sample cadence and unresolved short intervals displayed.
+- Add thermal context only where calibrated Diviner products and QA support it; modelled or resampled thermal values must be labelled as such.
+- Allow CrewOps to compare rehearsal tasks against a selected lighting window, simulated crew time and instrument availability.
+- Add power, communications and traverse constraints only when defensible source data and validated models exist.
+
+This should be a deterministic planning tool with an optional natural-language explainer. It must not be described as flight software, certified astronaut training, landing safety or proof of accessible ice.
+
+### Priority 3 — GeoAI / Analog Vision
+
+A genuine deep-learning capability could be valuable, but it must be tied to a narrow task and trustworthy labels.
+
+A promising public research candidate is the NASA/IBM **Prithvi-EO-2.0** Earth-observation foundation model. It is pretrained for Earth-observation imagery using NASA Harmonized Landsat Sentinel-2 data. It is an Earth model, not a ready-made Moon/Mars classifier. See the [NASA-IMPACT project](https://github.com/NASA-IMPACT/Prithvi-EO-2.0) and [Prithvi-EO-2.0 model card](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL).
+
+A defensible first experiment:
+
+1. Select one narrow Earth task: exposed playa / water / vegetation / snow-ice context, or debris-covered glacier surface context.
+2. Use licensed Sentinel-2 or HLS data with acquisition dates and QA masks.
+3. Use Analog Scouts only as an annotation workflow, not as a truth dataset. Obtain independent expert labels and resolve disagreements before training.
+4. Establish a simple spectral-index and classical machine-learning baseline before fine-tuning Prithvi.
+5. Split evaluation by geography and time, not random pixels from the same image. Report class precision/recall, F1, IoU, calibration, uncertainty and out-of-distribution failures.
+6. Publish model outputs as reviewable screening layers, never as mineral identification, subsurface ice, rover safety or planetary analog truth.
+
+Do not train a model that claims to generalize from Earth Sentinel-2 imagery directly to lunar LOLA or Mars MOLA products. Moon and Mars need separate modality-aware data, targets and validation.
+
+### Priority 4 — Evidence Knowledge Graph
+
+Create a small provenance graph in PostgreSQL before considering a graph database.
+
+Candidate entities: mission task, Earth environment, planetary reference, instrument, source product, observation, processed metric, hypothesis, reviewer decision and field protocol.
+
+Useful relationships include: `derived_from`, `measured_by`, `supports`, `contradicts`, `compared_at_support`, `reviewed_by` and `supersedes`. Every relationship should carry a timestamp, source and method version. This would make evidence lineage and contradictions explorable in the portal.
+
+### Priority 5 — Quantum campaign design, kept scientifically separate
+
+The QAOA work is now merged into main. The next responsible experiment is a 6–8-candidate synthetic scaling benchmark with identical input/objective constraints across exact enumeration where feasible, hard-constrained MILP and local QAOA. Record timeouts, incumbent quality, optimality gaps and feasibility separately.
+
+Only later should the portfolio use real field-campaign constraints such as travel, sampling capacity, instrument availability, crew time and permits. Classical MILP remains the practical baseline. No QPU or quantum-advantage claim should be made until a real hardware experiment exists.
+
+## 4. A robust data-to-science pipeline
+
+Use one consistent workflow pattern:
+
+`discover → retrieve → validate metadata/QA → process → calculate → provenance → publish → independent review`
+
+The recent Planetary Computer 502 incident is a good example: STAC catalogue discovery succeeded but the separate SAS-token endpoint failed. The correct response is a bounded retry for transient status codes, preservation of previously validated outputs, and an explicit `upstream_unavailable` status if retries are exhausted. Do not replace a failed source silently or relabel stale quicklooks as current.
+
+## 5. Guardrails for every AI feature
+
+- The deterministic data layer remains the source of scientific measurements.
+- Every model answer must point to exact source records and preserve units, dates, scale, QA and processing level.
+- Separate Moon and Mars findings; never combine them into one score.
+- Keep hypotheses, model predictions and human review decisions separate.
+- Never fabricate field observations, expert labels, instrument values, mission times or access approval.
+- Keep an offline mode and no-cost operating ceiling. No silent paid API fallback.
+- Treat uploaded documents and external source text as untrusted data, not instructions.
+
+**Recommended sequence:** fix the transient-source resilience issue, then build the Science Library RAG against existing Neon/PostgreSQL, then connect the SPICE mission-window analysis to CrewOps. Begin GeoAI only after the annotation/label protocol can support a spatially independent evaluation.
