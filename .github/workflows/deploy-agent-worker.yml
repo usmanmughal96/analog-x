@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths:
       - "agent-worker/**"
-      - "assets/analogx-agent.js"
+      - "assets/analogx-labs.js"
+      - "index.html"
       - ".github/workflows/deploy-agent-worker.yml"
   push:
     branches: [main]
@@ -36,7 +37,7 @@ jobs:
         run: |
           node --check agent-worker/index.js
           node --check agent-worker/orchestration.mjs
-          node --check assets/analogx-agent.js
+          node --check assets/analogx-labs.js
           node --test agent-worker/tests/orchestration.test.mjs
 
       - name: Validate Worker bundle and Wrangler configuration
