@@ -61,9 +61,9 @@
     "owner_notice_has_no_unresolved_template_markers": false,
     "blind_review_packet_has_expected_case_count": true,
     "atfa_external_packet_has_expected_case_count": true,
-    "atfa_review_count_nonnegative": true,
-    "independent_binary_label_count_nonnegative": true,
-    "field_observation_count_nonnegative": true
+    "no_reviewer_responses_mistaken_for_completed_validation": true,
+    "independent_binary_label_file_is_present_and_counted": true,
+    "field_observation_ledger_is_present_and_counted": true
   },
   "blockers": [
     "Complete the owner-controlled notice fields before inviting reviewers: data_custodian, private_contact_route, retention_period, authorized_access_roles, compensation_arrangement",
