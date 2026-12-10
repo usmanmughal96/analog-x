@@ -128,6 +128,9 @@ def build_pack() -> dict[str, Any]:
             "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
             "license_reported_by_model_card": "Apache-2.0",
             "pretraining_input": "NASA HLS multi-temporal six-band inputs: Blue, Green, Red, Narrow NIR, SWIR, SWIR 2 at 30 m granularity.",
+            "published_input_config": {"frames": 4, "bands_per_frame": 6, "image_size_px": [224, 224], "band_ids": ["B02", "B03", "B04", "B05", "B06", "B07"]},
+            "published_weight_file_size": "approximately 1.34 GB",
+            "inference_stack": ["torch", "torchvision", "timm", "einops", "TerraTorch"],
             "compatibility_status": "not_input_compatible_yet",
             "compatibility_reasons": [
                 "The current pack contains scene-level index summaries, not six-band raster chips.",
