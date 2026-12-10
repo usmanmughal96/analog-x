@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import {
   searchFoundationModels,
   searchFieldMethods,
+  searchRomanEngineeringReference,
+  buildDeepAgentTasks,
   auditGeneratedCitations,
   buildRunManifest
 } from "../orchestration.mjs";
@@ -87,6 +89,39 @@ const fieldMatrix = {
   ]
 };
 
+
+const romanCatalog = {
+  source_count: 2,
+  upstream: { repository: "https://github.com/RomanSpaceTelescope/roman-technical-information", commit: "14a9b0c" },
+  provenance_contract: { evidence_state: "reference_only" },
+  sources: [
+    {
+      id: "roman_orbit",
+      category: "orbit_and_ephemeris",
+      path: "roman_technical_information/data/Observatory/Orbit/RST_103026.oem",
+      format: "CCSDS OEM",
+      use: "Daily-step Earth-J2000 Roman launch scenario ephemeris.",
+      limits: "Roman Earth-Sun L2 ephemeris is not a lunar or Mars trajectory.",
+      url: "https://github.com/RomanSpaceTelescope/roman-technical-information/blob/pinned/RST_103026.oem",
+      evidence_state: "reference_only",
+      source_revision: "14a9b0c",
+      license: "CC0-1.0"
+    },
+    {
+      id: "roman_wfi_qe",
+      category: "instrument_performance_and_calibration",
+      path: "roman_technical_information/data/WideFieldInstrument/FPSPerformance/WFI_Quantum_efficiency.ecsv",
+      format: "ECSV",
+      use: "WFI detector quantum efficiency versus wavelength.",
+      limits: "Not a field spectrometer calibration curve.",
+      url: "https://github.com/RomanSpaceTelescope/roman-technical-information/blob/pinned/WFI_Quantum_efficiency.ecsv",
+      evidence_state: "reference_only",
+      source_revision: "14a9b0c",
+      license: "CC0-1.0"
+    }
+  ]
+};
+
 test("foundation model lookup identifies Earth EO models without claiming inference", () => {
   const result = searchFoundationModels(modelRegistry, {
     query: "exposed surface vegetation Earth observation",
@@ -132,6 +167,37 @@ test("citation audit verifies URL membership only and flags unmatched links", ()
   assert.deepEqual(matched.unmatched_urls, ["https://unknown.example/claim"]);
   assert.equal(matched.scientific_truth_validation, "not_performed");
   assert.equal(matched.independent_expert_review, "not_performed");
+});
+
+
+test("Roman reference lookup preserves pinned revision and reference-only boundaries", () => {
+  const result = searchRomanEngineeringReference(romanCatalog, { query: "Roman orbit ephemeris", limit: 3 });
+  assert.equal(result.status, "reference_matches");
+  assert.equal(result.upstream.commit, "14a9b0c");
+  assert.equal(result.results[0].evidence_state, "reference_only");
+  assert.ok(result.results[0].limits.includes("not a lunar or Mars trajectory"));
+  assert.ok(result.results[0].interpretation_limit.includes("Not Moon/Mars mission evidence"));
+});
+
+test("deep task planning separates role-specific reviews and includes an adversarial reviewer", () => {
+  const tasks = buildDeepAgentTasks({
+    question: "Can this site support a Mars aeolian rehearsal?",
+    mission_target: "Mars",
+    objective: "aeolian sediment transport",
+    evidence_mode: "strict",
+    selected_candidates: ["chagai_small_playas"]
+  }, [
+    { agent: "TERRAIN MORPHOLOGY ANALYST", result: { status: "ready" } },
+    { agent: "CLIMATE & CAMPAIGN PLANNER", result: { status: "ready" } },
+    { agent: "SURFACE / PROCESS ANALYST", result: { status: "limited" } },
+    { agent: "EVIDENCE INTEGRITY OFFICER", result: { status: "gaps" } },
+    { agent: "FIELD OPERATIONS PLANNER", result: { status: "field_plan" } },
+    { agent: "SCIENCE LIBRARY / BM25 RETRIEVAL", result: { status: "retrieved" } }
+  ]);
+  assert.equal(tasks.length, 3);
+  assert.ok(tasks.some(task => task.id === "adversarial_evidence_reviewer"));
+  assert.ok(tasks.find(task => task.id === "campaign_and_field_science_planner").evidence.some(item => item.agent === "FIELD OPERATIONS PLANNER"));
+  assert.ok(tasks.every(task => task.task_context.mission_target === "Mars"));
 });
 
 test("run manifest enforces a bounded, non-actuating workflow record", () => {
