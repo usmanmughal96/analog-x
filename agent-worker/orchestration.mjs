@@ -191,3 +191,75 @@ export function buildRunManifest({ runId, startedAtMs, body, candidates, agents,
     interpretation_limit: "This manifest records software execution and evidence references. It does not certify the scientific result, independent review, mission suitability or AGI-level capability."
   };
 }
+
+
+export function searchRomanEngineeringReference(catalog, args) {
+  const query = String(args?.query || "").trim();
+  if (query.length < 3 || query.length > 320) return { status: "invalid_query", results: [] };
+  const limit = Math.max(1, Math.min(5, Number.isInteger(args?.limit) ? args.limit : 3));
+  const terms = [...new Set(tokens(query))];
+  const sources = Array.isArray(catalog?.sources) ? catalog.sources : [];
+  const ranked = sources.map(source => {
+    const searchable = new Set(tokens(JSON.stringify(source)));
+    const score = terms.reduce((sum, term) => sum + (searchable.has(term) ? 1 : 0), 0);
+    return { source, score };
+  }).filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score || a.source.id.localeCompare(b.source.id))
+    .slice(0, limit);
+  return {
+    status: ranked.length ? "reference_matches" : "no_reference_match",
+    source_count: catalog?.source_count || sources.length,
+    upstream: catalog?.upstream || null,
+    provenance_contract: catalog?.provenance_contract || null,
+    results: ranked.map(({ source, score }) => ({
+      id: source.id,
+      category: source.category,
+      title: String(source.path || "").split("/").pop(),
+      format: source.format,
+      use: source.use,
+      limits: source.limits,
+      url: source.url,
+      evidence_state: source.evidence_state || "reference_only",
+      source_revision: source.source_revision,
+      license: source.license,
+      catalogue_match_score: score,
+      interpretation_limit: "Roman engineering reference only. Not Moon/Mars mission evidence, surface-terrain data, lunar illumination or field-instrument calibration."
+    })),
+    status_note: "Pinned Roman data are a reference-only engineering knowledge base. They are not loaded as current mission parameters for another spacecraft."
+  };
+}
+
+export function buildDeepAgentTasks(body, agents) {
+  const rows = Array.isArray(agents) ? agents : [];
+  const select = names => rows.filter(row => names.some(name => row.agent === name));
+  return [
+    {
+      id: "terrain_and_transferability_challenger",
+      role: "Terrain and transferability challenger",
+      objective: "Check spatial support, terrain evidence, reference comparability and where process transfer fails. Use only attached specialist records. Return supported points, caveats and unknowns with exact source IDs/URLs.",
+      evidence: select(["TERRAIN MORPHOLOGY ANALYST", "EVIDENCE INTEGRITY OFFICER", "SCIENCE LIBRARY / BM25 RETRIEVAL"])
+    },
+    {
+      id: "campaign_and_field_science_planner",
+      role: "Campaign and field science planner",
+      objective: "Assess the named experiment's campaign context and required next Earth-side field measurements. Do not claim fieldwork happened. Separate remote climatology from in-situ observations and list calibration/provenance requirements.",
+      evidence: select(["CLIMATE & CAMPAIGN PLANNER", "SURFACE / PROCESS ANALYST", "FIELD OPERATIONS PLANNER"])
+    },
+    {
+      id: "adversarial_evidence_reviewer",
+      role: "Adversarial evidence reviewer",
+      objective: "Attempt to falsify the proposed conclusion. Identify unsupported claims, missing source coverage, model/domain mismatch, contradictory evidence, uncertainty not propagated and human review required. Do not create a consensus label.",
+      evidence: rows
+    }
+  ].map(task => ({
+    ...task,
+    task_context: {
+      question: body.question,
+      mission_target: body.mission_target,
+      objective: body.objective,
+      evidence_mode: body.evidence_mode || "strict",
+      selected_candidates: body.selected_candidates || []
+    }
+  }));
+}
+
