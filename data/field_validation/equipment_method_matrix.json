@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Pakistan field observation programme",
+  "status": "planning_and_equipment_requirements_only_no_fieldwork",
+  "governance": {
+    "no_sampling_without": [
+      "landowner or competent-authority permission",
+      "protected-area/environmental clearance",
+      "local security and travel clearance",
+      "site-specific risk assessment",
+      "named field lead and emergency plan",
+      "written sample/material transport and export authorisation where applicable"
+    ],
+    "evidence_rule": "Record only measurements actually made. If an instrument, sample, calibration check or method was not used, record not_measured/not_collected rather than estimating a value.",
+    "separation_rule": "Direct observation, instrument measurement, interpretation and external laboratory result must be separate record types.",
+    "raw_data_rule": "Preserve unedited instrument exports, original photographs and chain-of-custody records; compute SHA-256 on raw files before processing."
+  },
+  "measurement_domains": [
+    {
+      "id": "gnss_geodesy",
+      "name": "GNSS position and elevation",
+      "priority": "required_per_station",
+      "equipment": [
+        "Multi-frequency GNSS receiver appropriate to the required survey control; RTK/PPK where a correction service and independent control are available",
+        "Tribrach/pole and stable antenna mount where applicable",
+        "Known control point or check point where available"
+      ],
+      "method": "Record WGS84 latitude/longitude, ellipsoidal height, vertical datum/geoid model if an orthometric height is reported, receiver mode (autonomous/float/fixed/static), satellite/solution quality, occupation duration, antenna height, correction source and baseline. Record each boundary vertex separately.",
+      "calibration_or_check": "Record receiver make/model/serial, firmware, antenna, calibration/service status, correction source, coordinate reference frame/epoch and check-point residuals. Never claim survey-grade accuracy from a phone GPS.",
+      "required_fields": [
+        "instrument_id",
+        "serial_number",
+        "coordinate_method",
+        "latitude_wgs84_deg",
+        "longitude_wgs84_deg",
+        "height_m",
+        "height_reference",
+        "fix_type",
+        "reported_horizontal_accuracy_m",
+        "reported_vertical_accuracy_m",
+        "occupation_start_utc",
+        "occupation_end_utc",
+        "antenna_height_m",
+        "correction_source",
+        "check_point_residual_m"
+      ],
+      "repeat_design": "Repeat a subset of station occupations and boundary vertices using the preregistered duplicate fraction; do not treat repeated readings as independent sites.",
+      "limits": [
+        "GNSS accuracy is not the same as map-boundary accuracy.",
+        "Do not merge DEM elevation with GNSS height unless vertical references are reconciled.",
+        "Coordinate precision must not exceed the weakest survey and georegistration support."
+      ]
+    },
+    {
+      "id": "soil_sediment_sampling",
+      "name": "Soil, sediment and crust samples",
+      "priority": "permission_and_protocol_dependent",
+      "equipment": [
+        "Clean sampling tools appropriate to grain size and sample depth",
+        "Pre-labelled sample bags/jars with tamper-evident seals",
+        "Disposable gloves and contamination-control supplies",
+        "Field balance only where mass is recorded",
+        "Chain-of-custody forms and sample transport containers"
+      ],
+      "method": "Use a preregistered sampling design. Record station and sample IDs, sampling geometry, depth interval, collection method, material description, mass, moisture state, replicate/composite status, photographs, sampler, time and permission. Separate surface scrapings, depth samples and laboratory aliquots.",
+      "calibration_or_check": "Record balance ID and calibration/verification weights, tool cleaning protocol, container tare, sample preservation and any field blanks/duplicates.",
+      "required_fields": [
+        "sample_id",
+        "station_id",
+        "sample_material",
+        "depth_top_cm",
+        "depth_bottom_cm",
+        "sampling_method",
+        "sample_mass_g",
+        "container_id",
+        "seal_id",
+        "collector_id",
+        "collection_time_utc",
+        "permission_reference",
+        "chain_of_custody_events",
+        "raw_photo_ids"
+      ],
+      "repeat_design": "Include field duplicates/blanks only under a predeclared QA plan. Do not blend different landforms or depths into one sample.",
+      "limits": [
+        "No sample collection, digging, coring, disturbance or transport without written authorisation.",
+        "A surface sample cannot establish subsurface resource depth, reserves or planetary equivalence.",
+        "Record sample custody and any export/transport restrictions."
+      ]
+    },
+    {
+      "id": "grain_size",
+      "name": "Grain-size and sediment texture",
+      "priority": "high",
+      "equipment": [
+        "Grain-size comparator/scale and macro-photography scale",
+        "Sieve stack and calibrated shaker/balance where permitted sample mass allows",
+        "Hand lens or field microscope",
+        "Image analysis target/grid with fixed camera geometry"
+      ],
+      "method": "Use a named method and fraction boundaries. For field visual description, record angularity, sorting, clast support, largest observed clast and scale. For sieving, record dry/wet preparation, sieve apertures, sample mass and retained mass for every fraction. Use a documented image-analysis method only as a separately labelled estimate.",
+      "calibration_or_check": "Verify sieve apertures/condition, balance with check weights, image scale and camera geometry. Report mass recovery and missing fraction.",
+      "required_fields": [
+        "method_standard_or_protocol",
+        "sieve_apertures_mm",
+        "initial_dry_mass_g",
+        "fraction_mass_g",
+        "mass_recovery_pct",
+        "sorting_method",
+        "clast_roundness_method",
+        "image_scale_mm_per_pixel"
+      ],
+      "repeat_design": "Run replicate subsamples from a homogenised sample where authorised; retain the original field sample identifier and split history.",
+      "limits": [
+        "Visual grain-size classes are not laboratory particle-size distributions.",
+        "Do not combine different sampling methods or fractions without harmonisation.",
+        "A small sample may not represent a heterogeneous playa or fan."
+      ]
+    },
+    {
+      "id": "mineralogy_geochemistry",
+      "name": "Mineralogical and elemental observations",
+      "priority": "specialist_lab_or_instrument_required",
+      "equipment": [
+        "Portable VNIR/SWIR spectrometer for reflectance spectra",
+        "X-ray fluorescence (XRF) instrument for elemental screening",
+        "Laboratory X-ray diffraction (XRD) for crystalline phase identification",
+        "Raman/FTIR or SEM-EDS where the question and lab support justify them"
+      ],
+      "method": "Keep spectral, elemental and mineral-phase results separate. For reflectance, record illumination/view geometry, distance, integration time, white/dark references and raw spectra. For XRF, record calibration mode, standards, substrate, moisture and detection limits. Use XRD/Raman or another appropriate laboratory method for mineral-phase claims.",
+      "calibration_or_check": "Record instrument model/serial, calibration certificate or standard reference, reference material IDs, blank/standard results, detection/quantification limits and lab method/version.",
+      "required_fields": [
+        "instrument_id",
+        "measurement_mode",
+        "raw_spectrum_or_lab_file_sha256",
+        "reference_standard_id",
+        "white_dark_reference_ids",
+        "integration_time_ms",
+        "measurement_geometry",
+        "calibration_date",
+        "detection_limit",
+        "laboratory_method",
+        "analyst_id"
+      ],
+      "repeat_design": "Collect repeat spectra at preregistered replicates, retain raw curves and do not average away material heterogeneity. External lab duplicates and standards are specified by the lab QA plan.",
+      "limits": [
+        "XRF elemental detection does not by itself identify mineral phases.",
+        "Spectral library matches are hypotheses until independently verified.",
+        "No mineral, brine, ice or resource-grade claim from RGB imagery or an uncalibrated spectrum."
+      ]
+    },
+    {
+      "id": "vegetation_biocrust",
+      "name": "Vegetation and biological soil crust",
+      "priority": "high_where_present",
+      "equipment": [
+        "Fixed-area quadrat or transect tape",
+        "Geotagged nadir camera with scale/color target",
+        "Hand lens; field guide for qualified observer",
+        "Optional chlorophyll/fluorescence instrument only with calibration"
+      ],
+      "method": "Record total cover and cover by observed functional group separately: vascular vegetation, biological crust, bare mineral surface, litter and unknown. Record species only when an appropriately qualified identifier can defend it. Photograph a fixed plot and record season, recent weather and observer.",
+      "calibration_or_check": "Check quadrat dimensions, camera scale/color target and any optical instrument against its calibration/reference. Retain original plot images.",
+      "required_fields": [
+        "plot_area_m2",
+        "transect_length_m",
+        "cover_pct_by_class",
+        "observer_qualification",
+        "seasonal_context",
+        "photo_sha256",
+        "identification_confidence"
+      ],
+      "repeat_design": "Use fixed plot corners/centres for repeat visits; repeat at comparable season or explicitly report seasonal differences.",
+      "limits": [
+        "One station does not establish landscape vegetation cover.",
+        "Do not identify species or microbial community from image model output alone.",
+        "Biocrust and vegetation are Earth ecological processes, not Moon/Mars analog equivalence evidence."
+      ]
+    },
+    {
+      "id": "surface_roughness_slope",
+      "name": "Microtopography, roughness and slope",
+      "priority": "high",
+      "equipment": [
+        "Clinometer or digital inclinometer",
+        "Straightedge/profile gauge or pin meter",
+        "Survey rod and GNSS control",
+        "Close-range photogrammetry rig or terrestrial laser scanner where expertise permits"
+      ],
+      "method": "Record slope angle, aspect and measurement baseline; measure surface profiles at fixed spacing and orientations. For photogrammetry/laser scanning, record control points, camera/scanner geometry, point density, registration residuals and derived DEM resolution.",
+      "calibration_or_check": "Check clinometer against known angle, profile-gauge spacing against a ruler, scale bar dimensions and survey-control residuals.",
+      "required_fields": [
+        "slope_deg",
+        "aspect_deg",
+        "measurement_baseline_m",
+        "profile_spacing_cm",
+        "roughness_metric_and_definition",
+        "roughness_window_m",
+        "point_density",
+        "registration_rmse_m",
+        "derived_grid_size_m"
+      ],
+      "repeat_design": "Repeat profiles at fixed transects and orientations; record between-operator repeats for a subset.",
+      "limits": [
+        "Coarse DEM slope is not a substitute for local surface roughness.",
+        "Do not infer rover traction, bearing strength or mobility from visual roughness alone.",
+        "Report scale/window because roughness depends on measurement support."
+      ]
+    },
+    {
+      "id": "moisture",
+      "name": "Soil/surface moisture",
+      "priority": "method_specific_and_permission_dependent",
+      "equipment": [
+        "Calibrated TDR/capacitance probe suitable for soil texture and salinity",
+        "Gravimetric sample containers, balance and drying method in an authorised lab",
+        "Optional dielectric or conductivity probes with temperature compensation"
+      ],
+      "method": "Record sensor type, insertion/contact geometry, measurement depth, soil texture, temperature, salinity context, units and calibration equation. Gravimetric water content requires sample mass before/after drying under a stated laboratory method.",
+      "calibration_or_check": "Use soil-specific calibration or manufacturer method verified against gravimetric checks; document temperature/salinity corrections and instrument check before/after field session.",
+      "required_fields": [
+        "moisture_method",
+        "measurement_depth_cm",
+        "sensor_id",
+        "calibration_curve_id",
+        "volumetric_or_gravimetric_basis",
+        "water_content_value",
+        "unit",
+        "soil_temperature_c",
+        "salinity_compensation",
+        "uncertainty"
+      ],
+      "repeat_design": "At each preregistered station collect repeated readings at defined positions/depths; report within-station dispersion separately from between-station variation.",
+      "limits": [
+        "Surface appearance is not a moisture measurement.",
+        "Do not equate soil moisture to groundwater, brine or extractable water.",
+        "Avoid using a dielectric sensor in high-salinity material without a validated correction."
+      ]
+    },
+    {
+      "id": "temperature_meteorology",
+      "name": "Air/surface temperature and local weather",
+      "priority": "high",
+      "equipment": [
+        "Calibrated thermistor/thermocouple for contact surface/soil temperature",
+        "Infrared thermometer or radiometer for non-contact surface temperature",
+        "Shielded air-temperature/RH logger",
+        "Anemometer and barometer where required"
+      ],
+      "method": "Record air and surface temperatures as separate observables. For IR measurements record emissivity assumption, spot size/distance, view angle and surface state. For air temperature record sensor height, radiation shielding and exposure. Record wind, humidity and pressure only when measured.",
+      "calibration_or_check": "Record instrument serials, calibration certificates/field comparison, response time, emissivity setting, logger clock check and pre/post deployment checks.",
+      "required_fields": [
+        "air_temperature_c",
+        "surface_temperature_c",
+        "soil_temperature_c",
+        "instrument_id",
+        "sensor_height_m",
+        "surface_emissivity_assumption",
+        "distance_to_spot_m",
+        "view_angle_deg",
+        "relative_humidity_pct",
+        "wind_speed_m_s",
+        "pressure_hpa",
+        "timestamp_utc",
+        "calibration_id"
+      ],
+      "repeat_design": "Use fixed time intervals for short campaigns and return visits; note cloud, wind, shade and recent precipitation. A repeat series is not a climatology.",
+      "limits": [
+        "Air temperature is not surface temperature.",
+        "One field campaign does not represent annual extremes or climate.",
+        "IR spot readings are affected by emissivity, geometry and heterogeneity."
+      ]
+    },
+    {
+      "id": "repeat_calibration",
+      "name": "Repeatability, instrument QA and calibration",
+      "priority": "required_for_quantitative_measurements",
+      "equipment": [
+        "Field standards/reference materials specified by instrument",
+        "Check weights, angle reference, GNSS control or reference targets",
+        "Clock synchronisation source",
+        "Calibration and maintenance log"
+      ],
+      "method": "Pre-register a repeat fraction. Existing paired-site protocol specifies 20% duplicate observations and three repeats per instrument reading; retain these unless a versioned protocol amendment is approved. Preserve raw and processed values, and retain non-detects, failed checks and remeasurements.",
+      "calibration_or_check": "Perform pre-session checks, periodic drift checks and post-session checks. Never silently replace an out-of-tolerance measurement. Record instrument clock offset to UTC.",
+      "required_fields": [
+        "protocol_version",
+        "repeat_fraction",
+        "repeat_group_id",
+        "replicate_index",
+        "calibration_event_id",
+        "pre_check_result",
+        "post_check_result",
+        "clock_offset_s",
+        "instrument_status",
+        "deviation_id"
+      ],
+      "repeat_design": "Keep field duplicates, technical repeats and independent-site replicates in separate categories. Do not count technical repeats as independent sample size.",
+      "limits": [
+        "A field check is not an accredited calibration certificate.",
+        "Calibration does not remove spatial or method uncertainty.",
+        "If checks fail, flag affected readings and rerun analysis with them withheld."
+      ]
+    },
+    {
+      "id": "sample_provenance",
+      "name": "Timestamp, photographs and sample custody",
+      "priority": "required_for_all_records",
+      "equipment": [
+        "UTC-synchronised capture device",
+        "Camera with original-file preservation",
+        "Labels/barcodes, tamper-evident seals and custody log"
+      ],
+      "method": "Use a unique station ID, observation ID, instrument batch ID, photo ID and sample ID. Record collection, transfer, storage, receipt, preparation and analysis events. Preserve original media and raw instrument exports. Generate SHA-256 for every raw file before transformation.",
+      "calibration_or_check": "Check clock offset at start/end of session, verify IDs against manifest, inspect labels/seals and ensure file hashes reproduce after transfer.",
+      "required_fields": [
+        "station_id",
+        "observation_id",
+        "date_utc",
+        "measurement_time_utc",
+        "observer_ids",
+        "instrument_batch_id",
+        "photo_ids",
+        "raw_file_sha256",
+        "sample_id",
+        "custody_events",
+        "permission_reference",
+        "protocol_version",
+        "review_status"
+      ],
+      "repeat_design": "Use append-only event records. Corrections create a new version with author, timestamp and reason; do not overwrite originals.",
+      "limits": [
+        "A timestamp or checksum does not prove measurement accuracy.",
+        "No personal data or sensitive location details should be published without review.",
+        "Keep private identities and exact protected-site coordinates out of public exports where required."
+      ]
+    }
+  ],
+  "study_design": {
+    "paired_site_protocol": "data/field_validation/paired_site_experiment_protocol.json",
+    "existing_repeat_fraction": 0.2,
+    "existing_repeat_readings_per_instrument": 3,
+    "amendment_policy": "Do not change sample size, station placement, primary outcome or repeat fraction after observing results without a timestamped versioned protocol amendment.",
+    "site_statuses": {
+      "chagai_small_playas": "candidate_for_permission_and_reconnaissance",
+      "hamun_i_mashkel": "candidate_for_permission_and_reconnaissance",
+      "koh_i_sultan": "candidate_for_expert_led_geological_reconnaissance",
+      "hispar_glacier": "professional_glacier_team_and_high_hazard_protocol_required"
+    },
+    "current_observation_count": 0
+  },
+  "required_release_gates": [
+    "written permission and safety review",
+    "named qualified field lead and emergency plan",
+    "final station/transect plan and protocol version",
+    "instrument register and calibration/field-check records",
+    "sampling and export permissions where applicable",
+    "UTC timestamp and GNSS accuracy capture",
+    "raw file preservation and SHA-256",
+    "observation validator pass",
+    "independent field-scientist review before any independently_reviewed status"
+  ],
+  "prohibited_claims": [
+    "No field validation claim before approved, actual measurements exist.",
+    "No mineral identification from XRF alone or from satellite indices.",
+    "No subsurface water/brine/resource estimate from surface moisture or appearance.",
+    "No rover mobility or landing safety claim from field roughness/slope alone.",
+    "No Moon/Mars equivalence claim from Earth field observations."
+  ]
+}
