@@ -243,7 +243,11 @@
     const objective = $("axAgentObjective")?.value || "playa";
     const hints = OBJECTIVE_HINTS[objective] || [];
     const selected = selectedCandidateIds();
-    let sites = (catalog.candidate_sites || []).filter(site => (site.mission_targets || []).includes(target));
+    let sites = (catalog.candidate_sites || []).filter(site =>
+      target === "Both"
+        ? ["Moon", "Mars"].some(body => (site.mission_targets || []).includes(body))
+        : (site.mission_targets || []).includes(target)
+    );
     if (selected.length) sites = sites.filter(site => selected.includes(site.id));
     if (!sites.length) {
       setStatus("No candidates match this target and selection. Select at least one eligible candidate.", "error");
@@ -258,7 +262,7 @@
       "DETERMINISTIC OFFLINE EVIDENCE REVIEW",
       "This is a rule-based evidence summary, not an LLM response, model prediction, field validation or calibrated analog score.",
       "",
-      "Target: " + target,
+      "Target: " + target + (target === "Both" ? " (Moon and Mars tags are reported per site; they are not combined into one analogue judgment)" : ""),
       "Experiment objective: " + objectiveText(),
       "Candidates inspected: " + scored.length,
       "Objective phrase matches are simple keyword overlap, not probability or validation.",
@@ -269,6 +273,7 @@
       const terrain = context.terrain || {};
       const s2 = context.sentinel2_scene || {};
       lines.push(site.name + " [" + site.discovery_tier.replaceAll("_", " ") + "]");
+      lines.push("  Mission targets: " + (site.mission_targets || []).join(", "));
       lines.push("  Objective terms matched: " + (matched.join(", ") || "none"));
       lines.push("  Candidate state: " + site.candidate_status);
       lines.push("  Mission tasks: " + (site.rehearsal_tasks || []).join("; "));
