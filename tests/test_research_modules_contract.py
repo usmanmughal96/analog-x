@@ -438,4 +438,3 @@ class PrithviFoundationModelReadinessTests(unittest.TestCase):
         self.assertEqual(eo_models["prithvi-eo-2.0-100m-tl"]["license_status"], "Apache-2.0 (Hugging Face model card)")
         self.assertEqual(wx_models["prithvi-wxc-1.0-2300m"]["license"], "CDLA-Permissive-2.0")
         self.assertEqual(wx_models["prithvi-wxc-1.0-2300m-rollout"]["license"], "Apache-2.0")
-
