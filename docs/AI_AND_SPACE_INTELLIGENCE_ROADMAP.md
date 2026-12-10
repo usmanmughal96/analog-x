@@ -143,6 +143,49 @@ The recent Planetary Computer 502 incident is a good example: STAC catalogue dis
 **Recommended sequence:** fix the transient-source resilience issue, then build the Science Library RAG against existing Neon/PostgreSQL, then connect the SPICE mission-window analysis to CrewOps. Begin GeoAI only after the annotation/label protocol can support a spatially independent evaluation.
 
 
+## 6. Space Intelligence orchestration implementation branch — 10 December 2026
+
+A dedicated implementation branch adds a bounded agent orchestration layer. This section describes work under review, not a claim that the new branch has already been merged or the hosted Worker deployed.
+
+### Actual agent roles
+
+| Role | Execution | Boundary |
+|---|---|---|
+| Terrain morphology | Deterministic analysis | Spatial support and coverage; no safety rating |
+| Climate/campaign | Deterministic NASA POWER interpretation | Climatology, not a weather forecast |
+| Surface/process | Deterministic Sentinel-2 screening | No mineral/ice classification |
+| Evidence integrity | Deterministic QA/provenance checks | Does not create independent review |
+| Science librarian | BM25 retrieval | Relevance is not evidence strength |
+| Model capability adviser | Registry lookup | No weights or inference; Earth-only Prithvi |
+| Field operations planner | Method/equipment lookup | Requirements only, not a field observation |
+| Roman engineering librarian | Ranked lookup over 22 pinned sources | Roman engineering context only |
+| Citation challenger | Exact evidence-URL membership check | Does not prove semantic citation support |
+| Deep terrain challenger | Same hosted LLM under constrained role prompt | Advisory, not independent model/human |
+| Deep campaign planner | Same hosted LLM under constrained role prompt | Advisory, not fieldwork |
+| Deep adversarial reviewer | Same hosted LLM under constrained role prompt | Adversarial pass, not ground truth |
+| Human expert reviewer | Qualified person | Awaiting completed owner notice and actual reviewers |
+
+### Standard and Deep modes
+
+Standard mode uses at most two hosted model calls, one tool round and three tool calls. Deep mode runs three same-model advisory role prompts concurrently, then invokes Mission Director synthesis. Its maximum is five model calls (three role prompts + initial Director + optional final synthesis). Deep mode is more expensive in account quota and is opt-in. Failed/empty role results and disagreements must be preserved.
+
+Each run returns a manifest with mode, model-call count, phase status, candidate count, tool trace and explicit non-actuation flags. The citation audit tests exact URL membership only; source relevance and semantic support still require human review.
+
+### Foundation models
+
+data/ai/foundation_model_registry.json catalogs Prithvi-EO 2.0 and Prithvi-WxC 1.0. Prithvi-EO requires four chronological six-band HLS V2 frames on the published 30 m/224×224 input contract. The existing Pakistan scene-level Sentinel-2 L2A index percentile summaries are not compatible tensors. No checkpoint has been downloaded and no inference/training result is claimed. WxC uses MERRA-2 Earth weather/climate data and is not a lunar/Martian weather model. Model weights should run only in a separate, optional pinned Python/GPU research environment.
+
+### Roman technical references
+
+The Mission Director can search the 22-source Roman reference-only catalogue pinned to upstream commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06. It can inform spacecraft/instrument engineering research (orbit/pointing, WFI detector/PSF/filter/calibration concepts, Coronagraph modes). These values are not transplanted into Moon/Mars or field-instrument operations.
+
+### Hosted endpoint activation
+
+The Worker source is not equivalent to a live service. A real deployment requires owner-managed Cloudflare Actions secrets and a successful deploy step, followed by a health check with ai_enabled: true. The last checked workflow skipped the real deploy because the Cloudflare credentials were empty. No secret should be placed in the browser. Deep mode may exhaust the account's limited free Neuron allocation; there is no paid fallback.
+
+### AGI / superintelligence terminology
+
+The project should use **bounded, source-grounded Space Science Intelligence**. Agentic orchestration, a foundation-model registry, RAG, quantum experiments and parallel LLM roles are significant engineering capabilities but do not demonstrate AGI or artificial superintelligence. The system must continue to separate measurement, inference, hypothesis, model output and human judgement.
 
 ## Prithvi foundation-model readiness — 11 December 2026
 
