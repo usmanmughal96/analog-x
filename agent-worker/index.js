@@ -521,7 +521,7 @@ function scienceTokens(value) {
   return String(value || "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .split(/\\s+/)
+    .split(" ")
     .filter(token => token.length > 2 && !SCIENCE_STOP_WORDS.has(token));
 }
 
