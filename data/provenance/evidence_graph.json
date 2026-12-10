@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "11c67c12e6fc87b7eef3758cd778974e82f65170",
+  "source_registry_git_blob_sha1": "68ff3391f3411bc2a17c2bd283ee535bd6fafe11",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -17,10 +17,10 @@
   },
   "summary": {
     "source_count": 48,
-    "artifact_count": 66,
-    "edge_count": 100,
-    "present_artifact_count": 64,
-    "missing_artifact_count": 2,
+    "artifact_count": 65,
+    "edge_count": 101,
+    "present_artifact_count": 65,
+    "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
   },
@@ -1529,16 +1529,6 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
-      "id": "artifact:data/validation/paad_aeolian_reference_analysis.json",
-      "type": "artifact",
-      "path": "data/validation/paad_aeolian_reference_analysis.json",
-      "availability": "missing_from_checkout",
-      "git_object_type": null,
-      "git_object_sha1": null,
-      "descendant_file_count": 0,
-      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
-    },
-    {
       "id": "artifact:data/validation/paad_candidate_proximity_audit.json",
       "type": "artifact",
       "path": "data/validation/paad_candidate_proximity_audit.json",
@@ -1559,13 +1549,13 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
-      "id": "artifact:data/validation/sciencebase_priority_data/",
+      "id": "artifact:data/validation/sciencebase_priority_data",
       "type": "artifact",
-      "path": "data/validation/sciencebase_priority_data/",
-      "availability": "missing_from_checkout",
-      "git_object_type": null,
-      "git_object_sha1": null,
-      "descendant_file_count": 0,
+      "path": "data/validation/sciencebase_priority_data",
+      "availability": "present",
+      "git_object_type": "tree",
+      "git_object_sha1": "b02849f9ab5ed9cc0d1c1ba3aaccd82dcd701261",
+      "descendant_file_count": 18,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
@@ -2337,9 +2327,9 @@
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
     {
-      "id": "declares:usgs_priority_aeolian_process_reference_bundle:data/validation/sciencebase_priority_data/",
+      "id": "declares:usgs_priority_aeolian_process_reference_bundle:data/validation/sciencebase_priority_data",
       "from": "source:usgs_priority_aeolian_process_reference_bundle",
-      "to": "artifact:data/validation/sciencebase_priority_data/",
+      "to": "artifact:data/validation/sciencebase_priority_data",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
@@ -2351,9 +2341,16 @@
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
     {
-      "id": "declares:usgs_priority_aeolian_process_reference_bundle:data/validation/paad_aeolian_reference_analysis.json",
+      "id": "declares:usgs_priority_aeolian_process_reference_bundle:data/validation/paad_candidate_proximity_audit.json",
       "from": "source:usgs_priority_aeolian_process_reference_bundle",
-      "to": "artifact:data/validation/paad_aeolian_reference_analysis.json",
+      "to": "artifact:data/validation/paad_candidate_proximity_audit.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usgs_priority_aeolian_process_reference_bundle:data/validation/paad_reference_inventory.json",
+      "from": "source:usgs_priority_aeolian_process_reference_bundle",
+      "to": "artifact:data/validation/paad_reference_inventory.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
