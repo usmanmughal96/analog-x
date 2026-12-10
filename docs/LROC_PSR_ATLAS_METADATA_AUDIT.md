@@ -25,7 +25,9 @@ The Shackleton detail page publishes:
 | Coverage (%) | 65 |
 | Data Quality | 1 |
 
-The Atlas list page exposes **Coverage (%)** and **Data Quality** as separate columns. The public detail and list pages inspected here do not define the numeric Data Quality code or its allowed values. The number 1 must therefore remain a literal catalogue field: do not interpret it as high quality, low quality, a pass/fail result, a probability, or a score. Likewise, do not infer the denominator or exact meaning of the Coverage (%) field from its label alone.
+The [Atlas metadata PDF, Table 1](https://lroc.im-ldi.com/atlases/psr/psr.pdf#page=15) defines **Coverage (%)** as the percent of the PSR area with quality NAC coverage; the PDF explains that quality-coverage areas are those where identifiable features can be seen. Thus the published value 65 is a PSR-area image-coverage field. It is not a probability, a general image-quality grade, positional accuracy, DEM quality or scientific confidence. The inspected table does not define the exact pixel mask/threshold or coverage computation implementation for this individual record.
+
+The Atlas list exposes a separate **Data Quality** column, but Table 1 in the public metadata PDF does not define that field or its code values. The public Shackleton detail page reports **Data Quality = 1**. Preserve 1 as a literal catalogue code: do not interpret it as high/low quality, pass/fail, a probability or a score. Ask LROC/ASU for the authoritative data dictionary or written explanation before assigning meaning.
 
 The Atlas entry's centroid is metadata. A centroid falling inside an ANALOG-X AOI is a point-in-polygon check; it is not evidence that the Atlas record's full boundary intersects the AOI. Do not substitute the catalogue area or perimeter for a source polygon.
 
@@ -50,7 +52,7 @@ It is not independent-sensor validation: both mapped products use LOLA-derived t
 ## Remaining clarification
 
 1. Obtain an authoritative LROC/ASU data dictionary or written clarification for the Atlas Data Quality code.
-2. Confirm the exact definition and denominator of Coverage (%) before interpreting it quantitatively.
+2. The PDF defines Coverage (%) as the percentage of the PSR area with identifiable-feature quality NAC coverage; obtain the source implementation/mask details if a pixel-level reproduction is required.
 3. Obtain independent lunar-cartography review of the AOI, source-product lineage, coordinate conventions and polygon comparison.
 4. Continue to treat mission-date illumination and rover/mission suitability as separate evidence gates.
 
