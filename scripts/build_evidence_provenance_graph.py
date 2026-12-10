@@ -19,11 +19,12 @@ OUTPUT = ROOT / "data" / "provenance" / "evidence_graph.json"
 
 def git_object(path: str) -> tuple[str | None, str | None, int]:
     """Return Git object type/OID and descendant file count for a repository path."""
-    target = ROOT / path
-    if not target.exists():
+    normalized = path.rstrip("/")
+    target = ROOT / normalized
+    if not normalized or not target.exists():
         return None, None, 0
     resolved = subprocess.run(
-        ["git", "rev-parse", f"HEAD:{path}"],
+        ["git", "rev-parse", f"HEAD:{normalized}"],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -41,7 +42,7 @@ def git_object(path: str) -> tuple[str | None, str | None, int]:
     if object_type != "tree":
         raise ValueError(f"Unexpected Git object type for {path}: {object_type}")
     listing = subprocess.run(
-        ["git", "ls-tree", "-r", "-z", "--name-only", f"HEAD:{path}"],
+        ["git", "ls-tree", "-r", "-z", "--name-only", f"HEAD:{normalized}"],
         cwd=ROOT,
         check=True,
         capture_output=True,
