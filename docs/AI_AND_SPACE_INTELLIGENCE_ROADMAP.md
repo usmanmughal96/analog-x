@@ -186,3 +186,14 @@ The Worker source is not equivalent to a live service. A real deployment require
 ### AGI / superintelligence terminology
 
 The project should use **bounded, source-grounded Space Science Intelligence**. Agentic orchestration, a foundation-model registry, RAG, quantum experiments and parallel LLM roles are significant engineering capabilities but do not demonstrate AGI or artificial superintelligence. The system must continue to separate measurement, inference, hypothesis, model output and human judgement.
+
+## Prithvi foundation-model readiness — 11 December 2026
+
+The IBM/NASA Hugging Face organisation provides two Earth-domain model families relevant to ANALOG-X:
+
+- **Prithvi-EO-2.0**: HLS V2 Earth-observation foundation models at 30 m, pretrained on four temporal frames and six bands. The 5M tiny-TL model (129 MB checkpoint, Apache-2.0) is suitable for a pipeline smoke test; the 100M-TL model is the first substantive research-backbone candidate after independent task labels and HLS inputs exist.
+- **Prithvi-WxC-1.0**: a 2.3B model trained on 160 MERRA-2 variables. The base card declares CDLA-Permissive-2.0; the rollout card declares Apache-2.0. Its listed checkpoint is approximately 28.4 GB and it is an optional Earth-only GPU/HPC experiment.
+
+The new [model registry](../data/ai/foundation_model_registry.json), [readiness report](../data/ai/foundation_model_readiness.json) and [Prithvi implementation guide](PRITHVI_FOUNDATION_MODELS.md) record the current inputs, model licensing, runtime boundaries and next gates. Current ANALOG-X Pakistan profiles are single-scene Sentinel-2 L2A percentile summaries on 20 m grids; no four-frame HLS tensors or model-specific task labels exist. The MERRA-2 source is metadata-only, not processed tensor data. No checkpoint download, inference, fine-tuning or accuracy evaluation has run.
+
+The first meaningful EO task should be narrow and Earth-only (exposed-surface / vegetation / water / snow context). Establish a transparent spectral-index and classical baseline before a Prithvi head, use independent expert labels and geographic/temporal holdouts, and report per-class metrics and out-of-distribution errors. Do not describe Prithvi as a Moon/Mars classifier, mineralogical model or planetary validation engine. Model outputs can contribute Earth-side context, never planetary ground truth.

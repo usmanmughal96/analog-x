@@ -82,7 +82,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v38"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v39"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
@@ -94,7 +94,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v38"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v39"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
@@ -387,3 +387,54 @@ class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrithviFoundationModelReadinessTests(unittest.TestCase):
+    def test_committed_readiness_report_rebuilds_exactly_from_repo_inputs(self):
+        from scripts.build_foundation_model_readiness import (
+            LABELS, MODEL_REGISTRY, SOURCE_REGISTRY, IMAGERY_INDEX,
+            build_readiness, load_json, repository_paths
+        )
+
+        committed = json.loads((ROOT / "data/ai/foundation_model_readiness.json").read_text(encoding="utf-8"))
+        rebuilt = build_readiness(
+            load_json(MODEL_REGISTRY),
+            load_json(SOURCE_REGISTRY),
+            load_json(IMAGERY_INDEX),
+            load_json(LABELS),
+            repository_paths(),
+        )
+        self.assertEqual(committed, rebuilt)
+
+    def test_prithvi_readiness_refuses_to_promote_sentinel_profiles_to_hls_inputs(self):
+        report = json.loads((ROOT / "data/ai/foundation_model_readiness.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["earth_observation_inventory"]["site_count"], 4)
+        self.assertFalse(report["earth_observation_inventory"]["hls_four_frame_chip_manifest"]["present"])
+        self.assertEqual(report["prithvi_eo"]["task_specific_expert_label_count"], 0)
+        self.assertFalse(report["prithvi_eo"]["current_input_compatible"])
+        self.assertFalse(report["prithvi_eo"]["checkpoint_downloaded"])
+        self.assertFalse(report["prithvi_eo"]["inference_run"])
+        self.assertFalse(report["prithvi_eo"]["quantitative_performance_claimed"])
+        for site in report["earth_observation_inventory"]["sites"]:
+            self.assertEqual(site["analysis_grid_m"], 20)
+            self.assertEqual(site["representation"], "single-scene derived Sentinel-2 L2A index profile")
+
+    def test_prithvi_wxc_requires_processed_merra2_tensors_and_no_moon_mars_claim(self):
+        report = json.loads((ROOT / "data/ai/foundation_model_readiness.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["prithvi_wxc"]["merra2_source_state"], "metadata_only")
+        self.assertFalse(report["prithvi_wxc"]["processed_merra2_tensor_inputs_present"])
+        self.assertFalse(report["prithvi_wxc"]["checkpoint_downloaded"])
+        self.assertFalse(report["prithvi_wxc"]["inference_run"])
+        self.assertFalse(report["readiness_gates"]["ready_for_substantive_fine_tuning"])
+        self.assertTrue(any("No Moon/Mars classifier" in text for text in report["hard_boundaries"]))
+
+    def test_model_registry_records_verified_prithvi_licenses_and_size_boundaries(self):
+        registry = json.loads((ROOT / "data/ai/foundation_model_registry.json").read_text(encoding="utf-8"))
+        families = {item["family_id"]: item for item in registry["families"]}
+        eo_models = {item["id"]: item for item in families["prithvi_eo_2"]["models"]}
+        wx_models = {item["id"]: item for item in families["prithvi_wxc_1"]["models"]}
+        self.assertEqual(eo_models["prithvi-eo-2.0-tiny-tl"]["license_status"], "Apache-2.0 (Hugging Face model card)")
+        self.assertEqual(eo_models["prithvi-eo-2.0-tiny-tl"]["checkpoint_size_approx"], "129 MB")
+        self.assertEqual(eo_models["prithvi-eo-2.0-100m-tl"]["license_status"], "Apache-2.0 (Hugging Face model card)")
+        self.assertEqual(wx_models["prithvi-wxc-1.0-2300m"]["license"], "CDLA-Permissive-2.0")
+        self.assertEqual(wx_models["prithvi-wxc-1.0-2300m-rollout"]["license"], "Apache-2.0")

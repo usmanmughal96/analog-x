@@ -1,5 +1,9 @@
 import copy
+import json
 import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 from scripts.validate_field_measurements import validate_bundle
 
@@ -164,7 +168,7 @@ class FieldMeasurementContractTests(unittest.TestCase):
         bundle = valid_observed_bundle()
         bundle["observations"][0]["measurements"][0]["instrument_id"] = "UNKNOWN-01"
         errors = validate_bundle(bundle)
-        self.assertTrue(any("not a registered instrument" in e for e in errors))
+        self.assertTrue(any("requires a registered instrument" in e for e in errors))
 
     def test_rejects_duplicate_observation_ids_without_treating_repeats_as_independent(self):
         bundle = valid_observed_bundle()
