@@ -21,3 +21,8 @@ Cloud inference is **not active until the project owner** adds `CLOUDFLARE_API_T
 The Agent Bay's deterministic offline engine now inspects the full ten-site curated catalog when no candidate filter is selected. It matches experiment objectives to each candidate's documented rehearsal tasks and environment tags, checks Moon/Mars eligibility, reports NASA POWER / Sentinel-2 / processed terrain / source-reference availability separately, and separates strict evidence-qualified leads from exploratory contextual references. Its ordering is a transparent triage heuristic and is not a similarity percentage or calibrated probability. The optional LLM receives these specialist results and may inspect allow-listed tools; it does not create measurements.
 
 The mission simulator stores educational XP and quiz completion in the browser. These game points do not enter candidate triage, evidence completeness, planetary terrain comparisons or any scientific calculation.
+
+
+## Space Intelligence Council disclosure
+
+The current cloud Council is a bounded multi-agent workflow. Three analyst calls run in parallel, followed by one skeptic call and one final synthesis call. All five use the same Cloudflare-hosted gpt-oss-20b model and deterministic source-linked evidence packet. This creates prompt-specialised perspectives, not independent model diversity or independent expert validation. The offline mode is deterministic and makes zero LLM calls. The system does not claim AGI or superintelligence and does not autonomously perform fieldwork, create scientific labels or certify mission decisions.
