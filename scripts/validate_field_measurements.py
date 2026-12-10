@@ -93,6 +93,16 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
             errors.append(f"sample {sample_id}: permission_reference is required")
         if not isinstance(sample.get("chain_of_custody_events"), list) or not sample["chain_of_custody_events"]:
             errors.append(f"sample {sample_id}: chain_of_custody_events must be non-empty")
+        else:
+            for event_index, event in enumerate(sample["chain_of_custody_events"]):
+                if not valid_utc(event.get("event_time_utc")):
+                    errors.append(f"sample {sample_id}: chain event {event_index} requires an explicit UTC timestamp")
+                for field in ("event_id", "from_person", "to_person", "action", "seal_condition"):
+                    if not event.get(field):
+                        errors.append(f"sample {sample_id}: chain event {event_index} missing {field}")
+        for raw_id in sample.get("raw_file_ids", []):
+            if raw_id not in raw_map:
+                errors.append(f"sample {sample_id}: unregistered raw_file_id {raw_id}")
         if sample.get("depth_top_cm") is not None and sample.get("depth_bottom_cm") is not None:
             if sample["depth_bottom_cm"] < sample["depth_top_cm"]:
                 errors.append(f"sample {sample_id}: depth_bottom_cm is less than depth_top_cm")
@@ -208,7 +218,6 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", default=str(BUNDLE))
-    parser.add_argument("--schema", default="data/field_validation/measurement_record_schema.json")
     args = parser.parse_args()
     path = Path(args.bundle)
     if not path.is_absolute():
