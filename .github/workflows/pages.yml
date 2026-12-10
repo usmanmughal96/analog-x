@@ -238,6 +238,10 @@ jobs:
         run: |
           python scripts/validate_field_observations.py
           python -m unittest tests.test_field_observation_timestamps
+          python scripts/validate_field_measurements.py
+          python scripts/audit_field_measurement_readiness.py --check
+          python -m unittest tests.test_field_measurement_contract -v
+          python -m py_compile scripts/validate_field_measurements.py scripts/audit_field_measurement_readiness.py
           python -m unittest tests.test_pds_search_api
           python -m unittest tests.test_planetary_archive_discovery
           python -m unittest tests.test_lunar_psr_intersection
