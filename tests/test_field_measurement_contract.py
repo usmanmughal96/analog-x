@@ -227,5 +227,38 @@ class FieldMeasurementContractTests(unittest.TestCase):
         self.assertTrue(any("status not_started is inconsistent" in e for e in errors))
 
 
+class FieldMeasurementReadinessTests(unittest.TestCase):
+    def test_readiness_report_rebuilds_exactly_and_does_not_claim_fieldwork(self):
+        from scripts.audit_field_measurement_readiness import (
+            PROTOCOL, MATRIX, CAMPAIGN, LEGACY_LEDGER, MEASUREMENT_BUNDLE,
+            build_readiness, read_json,
+        )
+
+        report = json.loads((ROOT / "data/field_validation/measurement_readiness.json").read_text(encoding="utf-8"))
+        rebuilt = build_readiness(
+            read_json(PROTOCOL), read_json(MATRIX), read_json(CAMPAIGN),
+            read_json(LEGACY_LEDGER), read_json(MEASUREMENT_BUNDLE),
+        )
+        self.assertEqual(report, rebuilt)
+        self.assertEqual(report["status"], "planning_complete_fieldwork_not_started")
+        self.assertEqual(report["planning_state"]["measurement_domain_count"], 10)
+        self.assertEqual(report["planning_state"]["preplanned_station_count"], 12)
+        self.assertFalse(report["field_governance"]["fieldwork_authorized"])
+        self.assertEqual(report["actual_field_evidence"]["legacy_field_observations"], 0)
+        self.assertEqual(report["actual_field_evidence"]["structured_observations"], 0)
+        self.assertEqual(report["actual_field_evidence"]["instrument_register_records"], 0)
+        self.assertEqual(report["actual_field_evidence"]["sample_records"], 0)
+        self.assertEqual(report["actual_field_evidence"]["independently_reviewed_observations"], 0)
+
+    def test_ten_requested_field_domains_are_in_the_method_plan(self):
+        matrix = json.loads((ROOT / "data/field_validation/equipment_method_matrix.json").read_text(encoding="utf-8"))
+        domain_ids = {item["id"] for item in matrix["measurement_domains"]}
+        self.assertTrue({
+            "gnss_geodesy", "soil_sediment_sampling", "grain_size", "mineralogy_geochemistry",
+            "vegetation_biocrust", "surface_roughness_slope", "moisture",
+            "temperature_meteorology", "repeat_calibration", "sample_provenance"
+        }.issubset(domain_ids))
+
+
 if __name__ == "__main__":
     unittest.main()
