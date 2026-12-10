@@ -116,5 +116,125 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("Older packet drafts were kept separate", html)
 
 
+class PlanetaryComputerSasRetryTests(unittest.TestCase):
+    class FakeHTTPError(Exception):
+        pass
+
+    class FakeResponse:
+        def __init__(self, status_code=200, payload=None):
+            self.status_code = status_code
+            self.payload = payload or {}
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise PlanetaryComputerSasRetryTests.FakeHTTPError(
+                    f"{self.status_code} response from test endpoint"
+                )
+
+        def json(self):
+            return self.payload
+
+    class FakeSession:
+        def __init__(self, responses):
+            self.responses = list(responses)
+            self.calls = 0
+
+        def get(self, url, timeout):
+            self.calls += 1
+            self.assertions = (url, timeout)
+            response = self.responses.pop(0)
+            if isinstance(response, Exception):
+                raise response
+            return response
+
+    TOKEN_URL = "https://planetarycomputer.example.test/sas"
+
+    def call_get_sas(self, responses, **kwargs):
+        from scripts.planetary_computer_sas import get_collection_sas
+
+        http = self.FakeSession(responses)
+        delays = []
+        token = get_collection_sas(
+            http.get,
+            self.TOKEN_URL,
+            sleep=delays.append,
+            **kwargs,
+        )
+        return token, http, delays
+
+    def test_sas_token_retries_gateway_error_then_succeeds(self):
+        token, http, delays = self.call_get_sas([
+            self.FakeResponse(502, {"error": "upstream gateway"}),
+            self.FakeResponse(200, {"token": "?sig=valid"}),
+        ])
+
+        self.assertEqual(token, "?sig=valid")
+        self.assertEqual(http.calls, 2)
+        self.assertEqual(delays, [1.0])
+
+    def test_sas_token_retries_rate_limit_and_service_unavailable_with_backoff(self):
+        token, http, delays = self.call_get_sas([
+            self.FakeResponse(429, {"error": "rate limited"}),
+            self.FakeResponse(503, {"error": "service unavailable"}),
+            self.FakeResponse(200, {"token": "sig=valid"}),
+        ])
+
+        self.assertEqual(token, "sig=valid")
+        self.assertEqual(http.calls, 3)
+        self.assertEqual(delays, [1.0, 2.0])
+
+    def test_sas_token_retries_network_exception(self):
+        token, http, delays = self.call_get_sas([
+            OSError("temporary connection failure"),
+            self.FakeResponse(200, {"token": "sig=valid"}),
+        ])
+
+        self.assertEqual(token, "sig=valid")
+        self.assertEqual(http.calls, 2)
+        self.assertEqual(delays, [1.0])
+
+    def test_sas_token_does_not_retry_permanent_client_error(self):
+        from scripts.planetary_computer_sas import get_collection_sas
+
+        http = self.FakeSession([self.FakeResponse(403, {"error": "forbidden"})])
+        delays = []
+        with self.assertRaises(self.FakeHTTPError):
+            get_collection_sas(http.get, self.TOKEN_URL, sleep=delays.append)
+
+        self.assertEqual(http.calls, 1)
+        self.assertEqual(delays, [])
+
+    def test_sas_token_exhausts_bounded_retries_and_preserves_last_http_error(self):
+        from scripts.planetary_computer_sas import get_collection_sas
+
+        http = self.FakeSession([self.FakeResponse(503, {"error": "unavailable"}) for _ in range(4)])
+        delays = []
+        with self.assertRaises(self.FakeHTTPError):
+            get_collection_sas(http.get, self.TOKEN_URL, sleep=delays.append)
+
+        self.assertEqual(http.calls, 4)
+        self.assertEqual(delays, [1.0, 2.0, 4.0])
+
+    def test_sas_token_missing_value_fails_without_retry(self):
+        from scripts.planetary_computer_sas import get_collection_sas
+
+        http = self.FakeSession([self.FakeResponse(200, {"unexpected": "shape"})])
+        delays = []
+        with self.assertRaisesRegex(RuntimeError, "contained no token"):
+            get_collection_sas(http.get, self.TOKEN_URL, sleep=delays.append)
+
+        self.assertEqual(http.calls, 1)
+        self.assertEqual(delays, [])
+
+    def test_sas_retry_arguments_are_validated(self):
+        from scripts.planetary_computer_sas import get_collection_sas
+
+        http = self.FakeSession([])
+        with self.assertRaisesRegex(ValueError, "max_attempts"):
+            get_collection_sas(http.get, self.TOKEN_URL, max_attempts=0)
+        with self.assertRaisesRegex(ValueError, "retry_delay_seconds"):
+            get_collection_sas(http.get, self.TOKEN_URL, retry_delay_seconds=-1)
+
+
 if __name__ == "__main__":
     unittest.main()

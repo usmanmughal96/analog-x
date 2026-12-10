@@ -40,14 +40,25 @@ session.headers.update({"User-Agent":"ANALOG-X/1.0 public Sentinel-2 preview gen
 def utcnow():
  return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
+try:
+ from .planetary_computer_sas import get_collection_sas
+except ImportError:
+ from planetary_computer_sas import get_collection_sas
+
 def get_sas():
- r=session.get(TOKEN_URL,timeout=(20,60))
- r.raise_for_status()
- payload=r.json()
- token=payload.get("token")
- if not token:
-  raise RuntimeError("Planetary Computer SAS token response contained no token")
- return token
+ def report_retry(error, next_attempt, delay):
+  print(
+   f"[Planetary Computer] SAS token request failed ({error}); retrying "
+   f"{next_attempt} in {delay:.1f}s",
+   file=sys.stderr,
+   flush=True,
+  )
+ return get_collection_sas(
+  session.get,
+  TOKEN_URL,
+  timeout=(20,60),
+  on_retry=report_retry,
+)
 
 def signed_href(href,token):
  return href+("&" if "?" in href else "?")+token.lstrip("?&")
