@@ -394,7 +394,7 @@ async function runCloud(){
   const parallel=data.parallel_specialist_reviews||[];
   const parallelHtml=parallel.length?"<h4>PARALLEL ADVISORY REVIEWS (SAME MODEL, NOT HUMAN REVIEW)</h4>"+parallel.map(x=>"<p><b>"+esc(x.role)+" · "+esc(x.status)+"</b><br>"+(x.analysis?formatAgentMarkdown(x.analysis):"<code>"+esc(x.error||"No response")+"</code>")+"</p>").join(""):"";
   renderOutput("<h4>MISSION DIRECTOR DECISION</h4>"+formatAgentMarkdown(data.analysis||"No synthesis returned.")+parallelHtml+"<h4>DETERMINISTIC SPECIALIST FINDINGS</h4>"+(data.agents||[]).map(x=>"<p><b>"+esc(x.agent)+"</b><br><code>"+esc(JSON.stringify(x.result))+"</code></p>").join(""));
-  pill($("axAgentOutputStatus"),data.orchestration_mode==="deep"?"DEEP REVIEW COMPLETE":"CLOUD AGENT COMPLETE","blue");
+  pill($("axAgentOutputStatus"),data.orchestration_mode==="deep"?(completed===3?"DEEP REVIEW COMPLETE":"DEEP REVIEW PARTIAL"):"CLOUD AGENT COMPLETE",completed===3||data.orchestration_mode!=="deep"?"blue":"gold");
   const manifest=data.run_manifest||{};
   const calls=manifest.budgets?.model_calls_completed??data.model_calls??"unknown";
   const completed=parallel.filter(x=>x.status==="advisory_response").length;
