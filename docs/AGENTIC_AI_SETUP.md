@@ -60,3 +60,21 @@ When **Moon + Mars** is selected, the terrain tool returns two independent compa
 ## gpt-oss tool-call reliability
 
 The Mission Director handles both Workers AI's structured tool-call response and the documented gpt-oss edge case where a function call may be returned as JSON text with an empty structured tool-call array. Text recovery is deliberately narrow: it accepts JSON objects/arrays only, rejects any name outside the six-tool allow-list, and passes the recovered arguments through the same server-side tool executor. This is not an unrestricted code-execution path.
+
+
+## Space Intelligence Council (five-call opt-in mode)
+
+The existing standard `POST /analyze` flow remains the default. The new `POST /council` path runs three role-prompted LLM analysts concurrently, then one skeptic review and one Mission Director synthesis. All five calls currently use the same Cloudflare Workers AI model, `@cf/openai/gpt-oss-20b`; this is parallel multi-role orchestration, not independent model diversity or independent scientific review.
+
+The Worker loads the deterministic reports and the versioned Science Library before the council calls. The Roman Observatory/WFI/Coronagraph catalogue is queried separately as `reference_only` engineering context. Council specialist calls have no direct tools or write privileges; all retrieval runs in allow-listed deterministic Worker code. The five-call budget is bounded by `COUNCIL_MODEL_CALL_BUDGET` in `agent-worker/wrangler.toml`. Keep it at 5 unless the role count and budget are changed together and re-evaluated. Cloud provider quota and pricing still apply. A quota error is visible to the caller; there is no silent paid fallback.
+
+The route returns:
+- `council.specialist_reports`: the three role outputs and per-role usage.
+- `council.skeptic_report`: challenge pass and usage.
+- `council.calls_used`, `maximum_model_calls`, and completion status.
+- `council.model_diversity`: explicit disclosure that all roles share one underlying model.
+- `analysis`: final synthesis only when the skeptic and final model calls complete.
+
+If fewer than two specialists complete, the Council abstains from synthesis. If the skeptic fails, the Council withholds the final synthesis. Partial outputs are labelled partial. Offline deterministic mode remains available in the browser; standard mode remains available if Council mode is not enabled or quota is exhausted.
+
+The Council is a research assistant, not AGI, superintelligence, independent expert review, a scientific instrument, a flight system or a mission approval authority. No agent can write the field ledger, create labels, change evidence states, send invitations, perform a purchase or control equipment. Human approval is required for all future side effects.
