@@ -36,7 +36,7 @@ def section_slug(value: str) -> str:
 
 def extract_urls(value: str) -> list[str]:
     found = re.findall(r"https?://[^\s)>\]]+", value)
-    return sorted({item.rstrip(".,;") for item in found})
+    return list(dict.fromkeys(item.rstrip(".,;") for item in found))
 
 
 def split_text(value: str, limit: int = MAX_CHARS) -> list[str]:
