@@ -91,6 +91,15 @@ class LunarMissionWindowRequestTests(unittest.TestCase):
         self.assertIn("sampling_step_minutes must be an integer from 5 to 120", errors)
         self.assertIn("operator_confirmation.confirmation_reference is required", errors)
 
+    def test_committed_mission_window_template_remains_unset(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        request = json.loads((root / "data/moon/mission_window_request.template.json").read_text(encoding="utf-8"))
+        self.assertEqual(request["status"], "awaiting_operator_declared_window")
+        self.assertFalse(validate_request(request)["ready"])
+
 
 if __name__ == "__main__":
     unittest.main()
