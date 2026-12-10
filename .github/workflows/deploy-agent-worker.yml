@@ -1,6 +1,12 @@
 name: Deploy ANALOG-X Agent API (Cloudflare Workers AI)
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agent-worker/**"
+      - "assets/analogx-agent.js"
+      - ".github/workflows/deploy-agent-worker.yml"
   push:
     branches: [main]
     paths:
