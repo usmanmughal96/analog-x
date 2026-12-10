@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Space Intelligence Model Registry",
+  "status": "catalogued_not_downloaded_no_model_inference",
+  "last_researched_utc": "2026-12-11",
+  "registry_policy": {
+    "purpose": "Match a research question to a model whose training domain and input contract are compatible. Cataloguing a model never means it has been downloaded, deployed, run, fine-tuned or validated for ANALOG-X.",
+    "target_scope": "All Prithvi-EO and Prithvi-WxC entries are Earth-observation/weather models. None is a Moon or Mars terrain classifier.",
+    "approval_gate": "Require input contract, preprocessing, license/revision review, compute budget, labels/ground truth where supervised, spatial/temporal holdout, baseline comparison and independent evaluation before inference or training is enabled.",
+    "model_weight_policy": "Do not download multi-gigabyte checkpoints into the public GitHub Pages build, the browser, the Cloudflare Worker bundle or the FastAPI production image. Use a separate optional research runner with pinned revisions and checksums."
+  },
+  "families": [
+    {
+      "family_id": "prithvi_eo_2",
+      "name": "Prithvi-EO-2.0",
+      "publisher": "IBM / NASA / Jülich Supercomputing Centre",
+      "domain": "Earth observation",
+      "training_source": "NASA Harmonized Landsat and Sentinel-2 (HLS) V2",
+      "training_source_resolution_m": 30,
+      "pretraining_sample_count": 4200000,
+      "common_input_contract": {
+        "temporal_frames": 4,
+        "width_px": 224,
+        "height_px": 224,
+        "channels_per_frame": 6,
+        "band_order": [
+          "Blue",
+          "Green",
+          "Red",
+          "Narrow NIR",
+          "SWIR 1",
+          "SWIR 2"
+        ],
+        "hls_band_ids": [
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07"
+        ],
+        "expected_time_order": "chronological",
+        "expected_spatial_contract": "same location and consistent 30 m HLS grid across four timestamps",
+        "coordinate_time_metadata": "Temporal and geolocation encodings are available in TL variants; non-TL variants do not use these learned encodings.",
+        "preprocessing": "Use the pinned model configuration and official HLS reflectance scaling, masks, mean/std and input ordering. Do not feed percentile summaries or arbitrary RGB previews."
+      },
+      "models": [
+        {
+          "id": "prithvi-eo-2.0-tiny-tl",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL",
+          "parameters": "5M",
+          "variant": "temporal_location",
+          "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-tiny-TL",
+          "license_status": "Apache-2.0 (Hugging Face model card)",
+          "analogx_fit": "low-compute compatibility experiment and smoke tests only",
+          "checkpoint_size_approx": "129 MB",
+          "repository_size_approx": "144 MB",
+          "model_card_checked_utc": "2026-12-11",
+          "first_use": "Input-pipeline smoke test only; not a segmentation or mineral classifier out of the box."
+        },
+        {
+          "id": "prithvi-eo-2.0-100m-tl",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL",
+          "parameters": "100M",
+          "variant": "temporal_location",
+          "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL",
+          "license_status": "Apache-2.0 (Hugging Face model card)",
+          "analogx_fit": "preferred first foundation-backbone experiment once HLS stacks and reviewed labels exist",
+          "model_card_checked_utc": "2026-12-11",
+          "first_use": "First substantive EO foundation-backbone comparison after HLS data, task-specific labels and geographic/temporal holdout gates exist."
+        },
+        {
+          "id": "prithvi-eo-2.0-300m",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M",
+          "parameters": "300M",
+          "variant": "base",
+          "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M",
+          "license_status": "Apache-2.0 reported on model card",
+          "analogx_fit": "offline benchmark/backbone comparison; no immediate browser or Worker use"
+        },
+        {
+          "id": "prithvi-eo-2.0-300m-tl",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
+          "parameters": "300M",
+          "variant": "temporal_location",
+          "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL",
+          "license_status": "Apache-2.0 reported on model card",
+          "analogx_fit": "secondary backbone after the 100M-TL baseline"
+        },
+        {
+          "id": "prithvi-eo-2.0-600m",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-600M",
+          "parameters": "600M",
+          "variant": "base",
+          "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M",
+          "license_status": "verify_pinned_model_card",
+          "analogx_fit": "later high-compute experiment, not first integration"
+        },
+        {
+          "id": "prithvi-eo-2.0-600m-tl",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-600M-TL",
+          "parameters": "600M",
+          "variant": "temporal_location",
+          "model_card": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-600M-TL",
+          "license_status": "Apache-2.0 (Hugging Face model card)",
+          "analogx_fit": "later high-compute experiment, not first integration",
+          "model_card_checked_utc": "2026-12-11"
+        }
+      ],
+      "task_models": [
+        {
+          "id": "prithvi-eo-2.0-300m-tl-sen1floods11",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11",
+          "task": "flood segmentation",
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11",
+          "analogx_fit": "flood/water context as an Earth-side environmental exclusion or event layer; not geological or planetary validation"
+        },
+        {
+          "id": "prithvi-eo-2.0-300m-burnscars",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars",
+          "task": "burn-scar segmentation",
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars",
+          "analogx_fit": "post-fire disturbance context only; not a primary analog classifier"
+        },
+        {
+          "id": "prithvi-eo-1.0-100m-multi-temporal-crop-classification",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-1.0-100M-multi-temporal-crop-classification",
+          "task": "crop classification",
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-multi-temporal-crop-classification",
+          "analogx_fit": "vegetation/agriculture exclusion context only; older model generation and input contract must be reviewed"
+        },
+        {
+          "id": "prithvi-eo-1.0-100m-sen1floods11",
+          "repo": "ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11",
+          "task": "flood segmentation",
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11",
+          "analogx_fit": "historical task-specific comparator; do not assume input compatibility with EO-2.0"
+        }
+      ]
+    },
+    {
+      "family_id": "prithvi_wxc_1",
+      "name": "Prithvi-WxC-1.0",
+      "publisher": "IBM / NASA / Oak Ridge National Laboratory",
+      "domain": "Earth weather and climate",
+      "training_source": "NASA MERRA-2",
+      "training_source_variable_count": 160,
+      "models": [
+        {
+          "id": "prithvi-wxc-1.0-2300m",
+          "repo": "ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
+          "parameters": "2.3B",
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M",
+          "license": "CDLA-Permissive-2.0",
+          "input_output_contract": "Two atmospheric state timestamps are input; one timestamp (possibly future) is output. Pretraining used variable input spacing of 3/6/9/12 hours and lead times of 0/6/12/24 hours.",
+          "recommended_scope": "Generic Earth weather/climate representation and reconstruction research; model card recommends this model when the task is not specifically autoregressive forecasting.",
+          "checkpoint_size_approx": "28.4 GB",
+          "input_contract": "Two MERRA-2 atmospheric state timestamps are input; one state timestamp (possibly future) is output. Pretraining input deltas: 3/6/9/12 hours, lead times: 0/6/12/24 hours."
+        },
+        {
+          "id": "prithvi-wxc-1.0-2300m-rollout",
+          "repo": "ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M-rollout",
+          "parameters": "2.3B",
+          "url": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M-rollout",
+          "license": "Apache-2.0",
+          "input_output_contract": "Autoregressive rollout variant; trained with six-hour input spacing and six-hour lead time.",
+          "recommended_scope": "Earth weather/climate forecasting research only after the MERRA-2 preprocessing and evaluation contract is reproduced.",
+          "checkpoint_size_approx": "28.4 GB",
+          "model_card_checked_utc": "2026-12-11",
+          "input_contract": "Two MERRA-2 atmospheric state timestamps are input; one future state timestamp is output. The rollout variant uses six-hour input spacing and six-hour lead time."
+        }
+      ],
+      "analogx_fit": "Potential Earth campaign-window/climate-regime research, not a Moon/Mars weather predictor and not a replacement for NASA POWER or station observations."
+    }
+  ],
+  "analogx_readiness": {
+    "existing_data": "Current Pakistan site profiles are 20 m scene-level Sentinel-2 L2A spectral-index percentile summaries. They are not model-ready HLS raster tensors.",
+    "missing_inputs": [
+      "four-date HLS V2 raster stacks",
+      "band-wise cloud/shadow/snow QA masks",
+      "pinned reflectance scaling and normalization",
+      "geolocation and acquisition-time metadata",
+      "independent expert-adjudicated labels for supervised tasks",
+      "geographic and temporal held-out splits"
+    ],
+    "first_recommended_experiment": "Use Prithvi-EO-2.0-tiny-TL to verify the four-frame HLS preprocessing/input pipeline and one held-out Earth chip without any performance claim. Once task-specific expert labels and geographic/temporal holdouts exist, compare the 100M-TL backbone with spectral-index and classical ML baselines.",
+    "required_metrics": [
+      "per-class precision",
+      "per-class recall",
+      "F1",
+      "IoU for segmentation",
+      "calibration/error analysis",
+      "out-of-distribution failure rate",
+      "geographic and temporal holdout performance"
+    ],
+    "no_training_or_inference_claimed": true,
+    "model_selection_note": "Tiny TL is the lowest-compute 5M-parameter pipeline smoke-test choice (129 MB checkpoint). The 100M-TL model is the first substantive research backbone after data/label gates. Neither is a Moon/Mars classifier.",
+    "wxC_first_use": "Keep Prithvi-WxC as a later Earth-only climate-regime reconstruction experiment. The repository currently has NASA POWER monthly climatology plus CMR metadata discovery, not the normalized 160-variable MERRA-2 tensors and static fields needed for inference."
+  },
+  "runtime_policy": {
+    "cloudflare_workers_ai": "Keep the LLM orchestration and light metadata matching here; do not bundle PyTorch/TerraTorch or multi-GB geospatial weights in the Worker.",
+    "browser": "No foundation-model weights or full-raster inference in the browser.",
+    "recommended_inference_runtime": "Optional pinned Python research runner on a local or hosted GPU; download weights only in that environment after license, checksum, input and budget checks.",
+    "fallback": "If model artifacts or a GPU are unavailable, return an explicit not_run/model_unavailable status; never replace a missing model output with a simulated prediction.",
+    "simulation": "Synthetic tensors and mock outputs may validate software wiring only. They must be marked simulated and never shown as real model predictions.",
+    "model_runner": "No production or research inference runner is currently implemented or verified in this branch. A later optional Python runner must pin TerraTorch/PyTorch, model repository revision and checkpoint SHA-256, validate input contract, and operate outside the Worker/browser."
+  },
+  "global_limitations": [
+    "Prithvi-EO and Prithvi-WxC are Earth models. They are not lunar or Martian science models.",
+    "The existing ANALOG-X spectral percentile JSON cannot be passed directly as input to Prithvi.",
+    "Foundation-model embeddings are features, not labels, probabilities or proof of analog transfer.",
+    "Model predictions require task-specific labels, independent validation and out-of-domain checks.",
+    "A model catalogue entry is not a download, deployment, inference or training result."
+  ]
+}
