@@ -71,6 +71,13 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertNotIn("file_name:file.name", script)
         self.assertIn("opaqueCode", script)
         self.assertIn("point_proximity_tolerance_normalized_coordinate_distance", script)
+        self.assertIn("raw_pairwise_nominal_label_agreement_on_heuristic_point_groups", script)
+        self.assertIn("pairwise_point_label_agreement", script)
+        self.assertIn("not_estimable_no_multi_contributor_point_groups", script)
+        self.assertIn("chance_corrected:false", script)
+        self.assertIn("Candidate point-label agreement", script)
+        self.assertIn("not chance-corrected kappa", script)
+
         self.assertIn('pattern="[A-Za-z0-9_-]{1,40}"', scouts)
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
