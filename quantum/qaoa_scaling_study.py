@@ -25,7 +25,6 @@ def build_scaling_report(
     candidate_counts: tuple[int, ...] = DEFAULT_CANDIDATE_COUNTS,
     problem_seed: int = 20261210,
     qaoa_seeds: tuple[int, ...] = DEFAULT_SEEDS,
-    selected_site_count: int = 2,
     reps: int = 1,
     shots: int = 256,
     maxiter: int = 8,
@@ -38,8 +37,6 @@ def build_scaling_report(
         raise ValueError("candidate counts must be between four and eight for this controlled pilot")
     if len(qaoa_seeds) < 2 or len(qaoa_seeds) != len(set(qaoa_seeds)):
         raise ValueError("At least two distinct QAOA seeds are required")
-    if selected_site_count < 1 or selected_site_count > min(sizes):
-        raise ValueError("selected_site_count must fit every candidate pool")
     if reps < 1 or shots < 1 or maxiter < 1 or milp_time_limit_seconds <= 0:
         raise ValueError("reps, shots, maxiter and MILP time limit must be positive")
 
@@ -109,7 +106,7 @@ def build_scaling_report(
         "experiment_design": {
             "candidate_counts": list(sizes),
             "problem_seed": problem_seed,
-            "selected_site_count": selected_site_count,
+            "selected_site_count": 2,
             "qaoa_seeds": list(qaoa_seeds),
             "reps": reps,
             "shots_per_seed": shots,
@@ -141,7 +138,6 @@ def main() -> int:
     parser.add_argument("--candidate-counts", type=int, nargs="+", default=list(DEFAULT_CANDIDATE_COUNTS))
     parser.add_argument("--problem-seed", type=int, default=20261210)
     parser.add_argument("--qaoa-seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
-    parser.add_argument("--selected-site-count", type=int, default=2)
     parser.add_argument("--reps", type=int, default=1)
     parser.add_argument("--shots", type=int, default=256)
     parser.add_argument("--maxiter", type=int, default=8)
@@ -153,7 +149,6 @@ def main() -> int:
         candidate_counts=tuple(args.candidate_counts),
         problem_seed=args.problem_seed,
         qaoa_seeds=tuple(args.qaoa_seeds),
-        selected_site_count=args.selected_site_count,
         reps=args.reps,
         shots=args.shots,
         maxiter=args.maxiter,
