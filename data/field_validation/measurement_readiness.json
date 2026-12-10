@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Field Measurement Readiness",
+  "status": "planning_complete_fieldwork_not_started",
+  "source_fingerprints": {
+    "protocol_git_blob_sha1": "e7129a2ff2152c41401de44a3cf36db44b05b944",
+    "equipment_matrix_git_blob_sha1": "4e0cc3bd8d361a8e0c9b1712cb27115c80287789",
+    "campaign_plan_git_blob_sha1": "785c0ff0f652eb27978cf7eba49bb0a5702f5cb1",
+    "legacy_ledger_git_blob_sha1": "db18003988016c41dca6933314871750cfee23f8",
+    "measurement_bundle_git_blob_sha1": "11f32867f3506689c731b87413f99b33a0f54729"
+  },
+  "planning_state": {
+    "protocol_present": true,
+    "measurement_domains": [
+      {
+        "domain_id": "gnss_geodesy",
+        "name": "GNSS position and elevation",
+        "priority": "required_per_station",
+        "required_field_count": 15,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "soil_sediment_sampling",
+        "name": "Soil, sediment and crust samples",
+        "priority": "permission_and_protocol_dependent",
+        "required_field_count": 14,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "grain_size",
+        "name": "Grain-size and sediment texture",
+        "priority": "high",
+        "required_field_count": 8,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "mineralogy_geochemistry",
+        "name": "Mineralogical and elemental observations",
+        "priority": "specialist_lab_or_instrument_required",
+        "required_field_count": 11,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "vegetation_biocrust",
+        "name": "Vegetation and biological soil crust",
+        "priority": "high_where_present",
+        "required_field_count": 7,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "surface_roughness_slope",
+        "name": "Microtopography, roughness and slope",
+        "priority": "high",
+        "required_field_count": 9,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "moisture",
+        "name": "Soil/surface moisture",
+        "priority": "method_specific_and_permission_dependent",
+        "required_field_count": 10,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "temperature_meteorology",
+        "name": "Air/surface temperature and local weather",
+        "priority": "high",
+        "required_field_count": 13,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "repeat_calibration",
+        "name": "Repeatability, instrument QA and calibration",
+        "priority": "required_for_quantitative_measurements",
+        "required_field_count": 10,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "sample_provenance",
+        "name": "Timestamp, photographs and sample custody",
+        "priority": "required_for_all_records",
+        "required_field_count": 13,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
+      }
+    ],
+    "measurement_domain_count": 10,
+    "candidate_campaign_count": 4,
+    "preplanned_station_count": 12,
+    "campaign_plan_status": "planned_not_fieldwork",
+    "equipment_matrix_status": "planning_and_equipment_requirements_only_no_fieldwork",
+    "protocol_validation_states": [
+      "not_assessed",
+      "desk_evidence_only",
+      "field_planned",
+      "field_observed_unreviewed",
+      "independently_reviewed",
+      "not_validated"
+    ],
+    "release_gate_descriptions": [
+      "written permission and safety review",
+      "named qualified field lead and emergency plan",
+      "final station/transect plan and protocol version",
+      "instrument register and calibration/field-check records",
+      "sampling and export permissions where applicable",
+      "UTC timestamp and GNSS accuracy capture",
+      "raw file preservation and SHA-256",
+      "observation validator pass",
+      "independent field-scientist review before any independently_reviewed status"
+    ]
+  },
+  "field_governance": {
+    "required_before_fieldwork": [
+      "landowner or competent-authority permission",
+      "protected-area and environmental clearance where applicable",
+      "local security and travel clearance",
+      "site-specific risk assessment and weather review",
+      "named field lead, emergency contacts and communications plan",
+      "instrument identification and calibration/field-check records"
+    ],
+    "checks": [
+      {
+        "requirement": "landowner or competent-authority permission",
+        "documented_in_project_field_record": false,
+        "status": "not_documented"
+      },
+      {
+        "requirement": "protected-area and environmental clearance where applicable",
+        "documented_in_project_field_record": false,
+        "status": "not_documented"
+      },
+      {
+        "requirement": "local security and travel clearance",
+        "documented_in_project_field_record": false,
+        "status": "not_documented"
+      },
+      {
+        "requirement": "site-specific risk assessment and weather review",
+        "documented_in_project_field_record": false,
+        "status": "not_documented"
+      },
+      {
+        "requirement": "named field lead, emergency contacts and communications plan",
+        "documented_in_project_field_record": false,
+        "status": "not_documented"
+      },
+      {
+        "requirement": "instrument identification and calibration/field-check records",
+        "documented_in_project_field_record": false,
+        "status": "not_documented"
+      }
+    ],
+    "fieldwork_authorized": false,
+    "interpretation": "No written permits, local security clearance, named field lead/emergency plan, site risk approval or instrument calibration records are supplied in this repository. This is a documentation gap, not evidence that approvals do not exist outside the project record."
+  },
+  "actual_field_evidence": {
+    "legacy_field_observations": 0,
+    "structured_observations": 0,
+    "instrument_register_records": 0,
+    "sample_records": 0,
+    "raw_file_manifest_records": 0,
+    "independently_reviewed_observations": 0,
+    "gnss_measurements": 0,
+    "soil_sediment_samples": 0,
+    "grain_size_measurements": 0,
+    "mineralogy_spectral_records": 0,
+    "vegetation_biocrust_records": 0,
+    "roughness_slope_records": 0,
+    "moisture_records": 0,
+    "temperature_weather_records": 0,
+    "calibration_records": 0,
+    "repeat_measurement_records": 0
+  },
+  "readiness": {
+    "method_and_equipment_plan_complete": true,
+    "fieldwork_authorized": false,
+    "measurement_bundle_schema_present": true,
+    "measurement_bundle_structural_validation_passed": true,
+    "actual_site_observations_collected": false,
+    "instruments_registered": false,
+    "calibration_records_present": false,
+    "samples_collected": false,
+    "raw_files_with_sha256_manifested": false,
+    "independent_field_scientist_review_received": false
+  },
+  "hard_boundaries": [
+    "A field equipment matrix and campaign plan are preparation, not fieldwork.",
+    "A valid empty measurement bundle is a template, not a physical observation.",
+    "Institutional SUPARCO/APSCO field activities are not ANALOG-X-owned field measurements.",
+    "GNSS, samples, grain size, mineralogy/spectra, vegetation/biocrust, roughness/slope, moisture and temperature remain unmeasured until captured with instrument/method provenance.",
+    "Do not claim independent field validation, mineral resources, water/ice abundance, planetary equivalence, landing safety or rover traversability from the current field status."
+  ],
+  "next_actions": [
+    "Obtain and archive site-specific land access, protected-area/environmental, local security and travel approvals where applicable.",
+    "Assign a competent field lead and safety/emergency plan; keep Hispar restricted to a qualified glacier team with separate hazard controls.",
+    "Create the instrument register with make/model/serial, calibration certificates or field-check records and UTC clock verification.",
+    "Freeze the station/transect plan and protocol version before measurements.",
+    "Capture GNSS coordinates and accuracy, repeat observations, calibration checks, raw files and SHA-256 records using the measurement bundle contract.",
+    "Collect soil/sediment samples only with permission and complete chain of custody; distinguish field data from laboratory results.",
+    "Run both field validators and obtain independent field-scientist review before any independently_reviewed status."
+  ]
+}
