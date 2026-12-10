@@ -23,7 +23,7 @@ The plan is intentionally method-first. A value is entered only when the instrum
 | Repeat/calibration | Pre/post-session checks, reference standards and UTC clock check | Protocol version, 20% duplicate fraction, three readings per instrument measurement, calibration event and failed checks |
 | Provenance | UTC clock, original camera files, labels/seals and SHA-256 | Station/observation/instrument/sample IDs, raw-file checksum, photo IDs, permissions, protocol version and custody |
 
-The machine-readable requirements are in [`equipment_method_matrix.json`](../data/field_validation/equipment_method_matrix.json). The matrix describes suitable instrument classes, not a purchased equipment list or a claim that any instrument has been calibrated.
+The machine-readable requirements are in [`equipment_method_matrix.json`](../data/field_validation/equipment_method_matrix.json). The strict structured capture format, empty bundle and readiness report are documented in [`Field Measurement Record Contract`](FIELD_MEASUREMENT_RECORD_CONTRACT.md). The matrix describes suitable instrument classes, not a purchased equipment list or a claim that any instrument has been calibrated.
 
 ## Existing experiment design
 
