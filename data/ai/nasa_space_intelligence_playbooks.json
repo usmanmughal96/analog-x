@@ -290,6 +290,21 @@
       "name": "NASA 2026 Space Apps Judging and Awards Guide",
       "url": "https://www.spaceappschallenge.org/resources/judging-awards-guide/",
       "use": "Impact, Creativity, Validity, Relevance and Presentation; Global Awards and judging stages."
+    },
+    {
+      "name": "NASA/JPL AEGIS",
+      "url": "https://superintelligence.jpl.nasa.gov/public/projects/aegis/",
+      "use": "Primary example of scientist-prioritised autonomous science target selection."
+    },
+    {
+      "name": "NASA/JPL ASPEN",
+      "url": "https://superintelligence.jpl.nasa.gov/public/projects/aspen/",
+      "use": "Primary example of mission and rover planning / scheduling with replanning."
+    },
+    {
+      "name": "NASA/JPL CLASP",
+      "url": "https://superintelligence.jpl.nasa.gov/public/projects/clasp/",
+      "use": "Primary example of SPICE-informed target coverage scheduling under resources."
     }
   ],
   "policy": {
@@ -346,5 +361,28 @@
       "Improve map interaction, site dossier and a simple guided demo.",
       "Use the judging criteria as a release checklist; do not claim selection or winner likelihood."
     ]
-  }
+  },
+  "nasa_reference_patterns": [
+    {
+      "id": "AEGIS",
+      "name": "Autonomous Exploration for Gathering Increased Science",
+      "url": "https://superintelligence.jpl.nasa.gov/public/projects/aegis/",
+      "nasa_pattern": "Image-based scientific target detection, ranking against scientist-defined priorities and selecting follow-up observations.",
+      "analogx_adaptation": "Recommend and explain Earth image candidates for human scientist review; no instrument pointing or actuation."
+    },
+    {
+      "id": "ASPEN",
+      "name": "Automated Scheduling and Planning Environment",
+      "url": "https://superintelligence.jpl.nasa.gov/public/projects/aspen/",
+      "nasa_pattern": "Constraint-aware mission planning and replanning across spacecraft operations, rover schedules, antennas and coordinated platforms.",
+      "analogx_adaptation": "CrewOps tabletop scheduling under explicit time, crew, equipment, light-window and contingency assumptions."
+    },
+    {
+      "id": "CLASP",
+      "name": "Compressed Large-scale Activity Scheduling and Planning",
+      "url": "https://superintelligence.jpl.nasa.gov/public/projects/clasp/",
+      "nasa_pattern": "Scheduling observation geometry and timing to maximise target coverage under memory/energy constraints, including SPICE-based geometry.",
+      "analogx_adaptation": "Future mission-window and survey-coverage planning; only after target coverage, SPICE geometry and resource inputs are validated."
+    }
+  ]
 }
