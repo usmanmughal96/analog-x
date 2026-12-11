@@ -82,7 +82,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v42"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v43"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
@@ -94,11 +94,12 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v42"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v43"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
             '"./mission-architecture.html"',
+            '"./award-readiness.html"',
             '"./space-intelligence.html"',
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-scouts.js"',
@@ -106,6 +107,7 @@ class ResearchModuleContractTests(unittest.TestCase):
             '"./data/citizen_science/task_manifest.json"',
             '"./data/citizen_science/nasa_companion_projects.json"',
             '"./data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json"',
+            '"./data/awards/2026_global_award_alignment.json"',
             '"./data/ai/space_research_software_catalog.json"',
             '"./data/field_validation/geotechnical_trial_schema.json"',
             '"./data/field_validation/paired_site_experiment_protocol.json"',
