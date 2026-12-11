@@ -1,6 +1,6 @@
 # ANALOG-X AI, Space Intelligence and RAG Roadmap
 
-**Audit date:** 10 December 2026  
+**Audit date:** 11 December 2026  
 **Scope:** repository main-line implementation after the QAOA 12-seed work was merged; public portal, agent worker, FastAPI/Neon backend, research scripts and declared dependencies.
 
 This document distinguishes implemented code, optional paths whose live deployment was not verified, and proposed capabilities. A model-generated statement is not a measurement or independent scientific validation.
@@ -11,7 +11,7 @@ This document distinguishes implemented code, optional paths whose live deployme
 |---|---|---|
 | Offline science reasoning | **Implemented** | The Agent Bay runs deterministic specialist evidence checks against the published JSON science pack. It separates terrain, NASA POWER climate, Sentinel-2 context and evidence completeness. |
 | Multi-specialist evidence workflow | **Implemented as deterministic code** | Four specialist reports are assembled before optional model inference: terrain morphology, climate/campaign, surface/process and evidence integrity. These are not four separately trained AI models. |
-| Hosted LLM / tool calling | **Implemented in source; live deployment not verified** | `agent-worker/index.js` defines the Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, a five-tool allow-list, one tool-call round (up to three calls) and a final evidence synthesis. The setup guide says deployment requires Cloudflare secrets and a manual deployment. No recent successful Worker deployment was confirmed in this audit. |
+| Hosted LLM / tool calling | **Implemented in source; live deployment not verified** | `agent-worker/index.js` defines the Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, a nine-tool allow-list, one tool-call round (up to three calls) and a final evidence synthesis. The setup guide says deployment requires Cloudflare secrets and a manual deployment. The latest inspected deployment workflow passed validation and Wrangler dry-run but skipped the Deploy step because owner-managed Cloudflare credentials were not configured. |
 | Structured retrieval | **Implemented** | The Worker reads the candidate catalogue, NASA POWER index/site files, terrain comparison, lunar LOLA output and Sentinel-2 context index. The coordinate scout can query NASA POWER and Planetary Computer STAC. |
 | Full document RAG / vector search | **Lexical RAG MVP implemented in this workstream** | A reproducible builder indexes eight approved Markdown documents into 161 source-versioned chunks; the Worker preloads three BM25 passages and exposes an allow-listed `search_science_library` tool. No embeddings, vector index, reranker or external literature corpus are included yet. | Test retrieval recall, citation correctness, abstention and source coverage; add pgvector only after a benchmark demonstrates a material benefit. |
 | Deep learning / Earth-observation model | **Not implemented** | The declared science stack contains NumPy, Rasterio and SciPy. No trained PyTorch/TensorFlow/scikit-learn imagery model or model-training pipeline was found. Existing spectral profiles are deterministic screening descriptors, not learned classifications. |
@@ -143,9 +143,9 @@ The recent Planetary Computer 502 incident is a good example: STAC catalogue dis
 **Recommended sequence:** fix the transient-source resilience issue, then build the Science Library RAG against existing Neon/PostgreSQL, then connect the SPICE mission-window analysis to CrewOps. Begin GeoAI only after the annotation/label protocol can support a spatially independent evaluation.
 
 
-## 6. Space Intelligence orchestration implementation branch — 10 December 2026
+## 6. Space Intelligence orchestration — merged to main 11 December 2026
 
-A dedicated implementation branch adds a bounded agent orchestration layer. This section describes work under review, not a claim that the new branch has already been merged or the hosted Worker deployed.
+The bounded orchestration layer is merged to main (PR #100). Its Worker source is present in the default branch. This does not mean the hosted endpoint is deployed: the latest inspected workflow skipped the actual Cloudflare Deploy step because owner-managed credentials were absent.
 
 ### Actual agent roles
 
