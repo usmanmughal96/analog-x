@@ -307,13 +307,23 @@ const currentSuparcoPages = suparcoPortalAudit.pages.filter((page) => !page.id.s
 const legacySuparcoPages = suparcoPortalAudit.pages.filter((page) => page.id.startsWith("legacy_"));
 assert.equal(currentSuparcoPages.length, 6, "Five current theme pages plus the updates page must be audited");
 assert(currentSuparcoPages.every((page) => page.status === "accessible" && page.http_status === 200), "All current SUPARCO / Space 4 Climate pages must remain publicly retrievable");
+const isDocumentedLegacyTransportFailure = (page) => (
+  page.status === "unavailable"
+  && page.http_status === null
+  && /ConnectionError:.*(?:RemoteDisconnected|Connection refused|Connection reset|timed out|Temporary failure in name resolution)/i.test(page.error || "")
+);
 assert(legacySuparcoPages.every((page) => (
   (page.status === "accessible" && page.http_status === 200)
   || (page.status === "unavailable" && /certificate has expired/i.test(page.error || ""))
-)), "Legacy SUPARCO pages may be flagged unavailable only for the documented expired-certificate condition; other failures require review");
-const expiredLegacyCount = legacySuparcoPages.filter((page) => page.status === "unavailable").length;
+  || isDocumentedLegacyTransportFailure(page)
+)), "Legacy SUPARCO pages may be unavailable only for an expired certificate or an explicitly recorded no-response transport failure; HTTP errors and unknown failures require review");
+const expiredLegacyCount = legacySuparcoPages.filter((page) => page.status === "unavailable" && /certificate has expired/i.test(page.error || "")).length;
+const transientLegacyFailures = legacySuparcoPages.filter(isDocumentedLegacyTransportFailure);
 if (expiredLegacyCount > 0) {
   console.warn(`SUPARCO legacy portal TLS warning: ${expiredLegacyCount}/5 old portal pages have expired certificates; the archived data and newer public portal remain separately verified.`);
+}
+if (transientLegacyFailures.length > 0) {
+  console.warn(`SUPARCO legacy portal transient reachability warning: ${transientLegacyFailures.map((page) => page.id).join(", ")} returned no HTTP response. This is recorded as unavailable, not accessible; retry the audit before changing source status.`);
 }
 assert(read("suparco-evidence.html").includes("atmosCity"), "SUPARCO atmospheric data explorer must be present");
 assert(read("suparco-evidence.html").includes("emis_atmospheric_data_2363.csv"), "SUPARCO atmospheric explorer must load the archived CSV");
