@@ -10,7 +10,10 @@
     "independent_binary_labels_received": 0,
     "project_field_observations_received": 0,
     "roc_auc_or_accuracy_claim_allowed": false,
-    "project_field_validation_claim_allowed": false
+    "project_field_validation_claim_allowed": false,
+    "field_observations_in_structured_bundle": 0,
+    "registered_field_instruments": 0,
+    "raw_field_file_records": 0
   },
   "owner_notice": {
     "required_fields": {
@@ -51,6 +54,67 @@
       "expected_cases": 41
     }
   },
+  "label_evaluation_gate": {
+    "status": "awaiting_spatially_blocked_labels",
+    "validation_method": "Same deterministic 20% SHA-256 spatial_group holdout as scripts/validate_analog_labels.py; target-specific gate applied separately to Moon and Mars.",
+    "invalid_record_reason": null,
+    "targets": {
+      "moon": {
+        "label_count": 0,
+        "held_out_spatial_group_count": 0,
+        "held_out_positive_count": 0,
+        "held_out_negative_count": 0,
+        "held_out_positive_spatial_group_count": 0,
+        "held_out_negative_spatial_group_count": 0,
+        "minimum_held_out_spatial_groups": 5,
+        "minimum_held_out_groups_per_class": 2,
+        "eligible_for_spatial_holdout_performance_metrics": false,
+        "gate_reasons": [
+          "requires at least 5 held-out spatial groups",
+          "held-out split must contain both positive and negative labels",
+          "positive labels must occur in at least 2 held-out spatial groups",
+          "negative labels must occur in at least 2 held-out spatial groups"
+        ]
+      },
+      "mars": {
+        "label_count": 0,
+        "held_out_spatial_group_count": 0,
+        "held_out_positive_count": 0,
+        "held_out_negative_count": 0,
+        "held_out_positive_spatial_group_count": 0,
+        "held_out_negative_spatial_group_count": 0,
+        "minimum_held_out_spatial_groups": 5,
+        "minimum_held_out_groups_per_class": 2,
+        "eligible_for_spatial_holdout_performance_metrics": false,
+        "gate_reasons": [
+          "requires at least 5 held-out spatial groups",
+          "held-out split must contain both positive and negative labels",
+          "positive labels must occur in at least 2 held-out spatial groups",
+          "negative labels must occur in at least 2 held-out spatial groups"
+        ]
+      }
+    },
+    "roc_auc_or_accuracy_claim_allowed": false
+  },
+  "field_validation_gate": {
+    "status": "blocked_pending_independently_reviewed_measurements",
+    "legacy_ledger_observation_count": 0,
+    "structured_bundle_observation_count": 0,
+    "registered_instrument_count": 0,
+    "raw_file_record_count": 0,
+    "raw_file_provenance_verified": false,
+    "reasons": [
+      "no project-specific physical field observations are recorded",
+      "legacy observation ledger and structured measurement bundle do not contain the same non-empty observation IDs",
+      "structured measurement bundle is not marked independently_reviewed",
+      "every measurement record must have measurements, registered instruments and independently_reviewed status",
+      "no registered field instruments are present",
+      "raw-file provenance requires IDs, original-file status, UTC capture time and 64-character SHA-256",
+      "field measurements must pass instrument, calibration, method, unit, timestamp and GNSS-location checks"
+    ],
+    "claim_scope_note": "At most, this gate permits scoped statements about the independently reviewed measurements and locations recorded. It does not validate an Earth–Moon/Mars analogy, a candidate ranking, rover safety or a mission requirement.",
+    "project_field_validation_claim_allowed": false
+  },
   "scientific_validation_state": {
     "independent_binary_labels": 0,
     "physical_field_observations": 0,
@@ -61,16 +125,19 @@
     "owner_notice_has_no_unresolved_template_markers": false,
     "blind_review_packet_has_expected_case_count": true,
     "atfa_external_packet_has_expected_case_count": true,
-    "no_reviewer_responses_mistaken_for_completed_validation": true,
-    "independent_binary_label_file_is_present_and_counted": true,
-    "field_observation_ledger_is_present_and_counted": true
+    "review_decision_count_is_non_negative": true,
+    "independent_label_records_pass_provenance_schema": true,
+    "spatial_holdout_performance_gate_passes_for_both_targets": false,
+    "field_observation_ledger_and_measurement_bundle_match": false,
+    "field_measurements_are_independently_reviewed_and_instrumented": false,
+    "raw_file_provenance_is_complete_for_field_validation": false
   },
   "blockers": [
     "Complete the owner-controlled notice fields before inviting reviewers: data_custodian, private_contact_route, retention_period, authorized_access_roles, compensation_arrangement",
     "Remove all unresolved template placeholders from the reviewer notice.",
     "No external ATFA reviews have been received; no reviewer decisions may be claimed.",
-    "Independent analog-label file is empty; no ROC-AUC, accuracy, sensitivity or specificity may be claimed.",
-    "The ANALOG-X physical field-observation ledger is empty; no project-specific field validation may be claimed."
+    "ROC-AUC/accuracy remains withheld until both Moon and Mars pass the predeclared spatial holdout: at least five held-out groups and at least two groups supporting each class.",
+    "Project field-validation claims remain blocked: no project-specific physical field observations are recorded; legacy observation ledger and structured measurement bundle do not contain the same non-empty observation IDs; structured measurement bundle is not marked independently_reviewed; every measurement record must have measurements, registered instruments and independently_reviewed status; no registered field instruments are present; raw-file provenance requires IDs, original-file status, UTC capture time and 64-character SHA-256; field measurements must pass instrument, calibration, method, unit, timestamp and GNSS-location checks"
   ],
   "prohibited_shortcuts": [
     "Do not invent the data custodian, private contact route, retention period, access roles or compensation arrangement.",
