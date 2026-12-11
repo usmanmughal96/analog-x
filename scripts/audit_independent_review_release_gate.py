@@ -185,6 +185,9 @@ def build_report(
         if isinstance(row, dict)
         and row.get("instrument_id")
         and row.get("calibration_status") in {"calibrated", "field_check_passed"}
+        and "calibration_date_utc" in row
+        and "calibration_reference" in row
+        and "field_check_result" in row
         and row.get("make")
         and row.get("model")
         and row.get("serial_number")
@@ -197,13 +200,16 @@ def build_report(
             if not isinstance(row, dict) or row.get("review_status") != "independently_reviewed":
                 measurement_rows_reviewed = False
                 break
-            if not all(row.get(key) for key in ("observation_id", "station_id", "candidate_id")):
+            if not all(row.get(key) for key in ("observation_id", "station_id", "candidate_id", "observation_kind", "interpretation_separation")):
                 measurement_rows_reviewed = False
                 break
             if not _utc_timestamp(row.get("observed_at_utc")) or not _utc_timestamp(row.get("measurement_time_utc")):
                 measurement_rows_reviewed = False
                 break
             if not isinstance(row.get("observer_ids"), list) or not row["observer_ids"]:
+                measurement_rows_reviewed = False
+                break
+            if not all(isinstance(row.get(key), list) for key in ("photo_ids", "sample_ids", "instrument_ids")):
                 measurement_rows_reviewed = False
                 break
             geolocation = row.get("geolocation", {})
@@ -218,6 +224,9 @@ def build_report(
                 and isinstance(geolocation.get("horizontal_accuracy_m"), (int, float))
                 and geolocation["horizontal_accuracy_m"] > 0
                 and geolocation.get("reference_frame")
+                and geolocation.get("coordinate_method")
+                and "height_m" in geolocation
+                and geolocation.get("height_reference")
             ):
                 measurement_rows_reviewed = False
                 break
@@ -241,6 +250,12 @@ def build_report(
                     and item.get("measurement_id")
                     and item.get("method_or_standard")
                     and item.get("measurement_type")
+                    and item.get("domain")
+                    and "value" in item
+                    and "uncertainty" in item
+                    and "repeat_group_id" in item
+                    and "replicate_index" in item
+                    and item.get("replicate_kind")
                     and _utc_timestamp(item.get("measured_at_utc"))
                     and isinstance(unit, str)
                     and unit
