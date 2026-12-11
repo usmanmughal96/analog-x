@@ -49,7 +49,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn('name: "search_planetary_archive"', worker)
         self.assertIn('name: "search_usgs_planetary_ard"', worker)
         self.assertIn("archive_metadata_discovery_only", worker)
-        self.assertIn("metadata_discovery_not_downloaded_not_reprocessed", orchestration)
+        self.assertIn("metadata_discovery_not_downloaded_not_reprocessed", worker)
 
     def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
         script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
