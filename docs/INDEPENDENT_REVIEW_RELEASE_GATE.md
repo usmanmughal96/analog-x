@@ -60,3 +60,9 @@ The release gate intentionally does not change packet statuses, import reviewer 
 The project owner must complete and verify the five notice fields, determine any required institutional/ethics obligations, and provide the finished notice through an appropriate private channel. Only then should reviewers be invited. Raw returns must remain in the owner-controlled private archive; never commit reviewer identities, case keys or raw responses to this repository.
 
 Even when notice completion enables invitations, no scientific performance or field-validation claim becomes permissible automatically. Those require actual external decisions, adjudicated labels or physical observations under their separate evidence protocols.
+
+## Scientific claim gates
+
+The audit does not unlock ROC-AUC or accuracy from a non-empty label file. It reuses the deterministic 20% SHA-256 spatial-group holdout in `scripts/validate_analog_labels.py` and checks Moon and Mars separately. Each target must have at least five held-out spatial groups, both classes in the held-out split, and positive and negative labels represented in at least two held-out groups each. Label records must also pass the independent provenance/schema contract. The current inventory has zero labels and both target gates fail.
+
+A non-empty observation ledger is also insufficient for a field-validation claim. The legacy ledger and structured measurement bundle must contain matching observation IDs; the bundle must be marked `independently_reviewed`; records must carry valid GNSS location, UTC timestamps, measured values linked to registered calibrated/field-checked instruments, and original raw-file records with SHA-256 hashes. Any resulting statement is scoped to the recorded measurements and does not establish planetary analogy, ranking accuracy, rover safety or mission readiness.
