@@ -15,7 +15,9 @@ import {
   buildUsgsStacCollectionsUrl,
   buildUsgsStacSearchUrl,
   normalizeUsgsStacCollections,
-  normalizeUsgsStacSearchResponse
+  normalizeUsgsStacSearchResponse,
+  buildNtrsSearchUrl,
+  normalizeNtrsCitations
 } from "../orchestration.mjs";
 
 const modelRegistry = {
@@ -379,4 +381,52 @@ test("USGS planetary STAC feature normalization preserves scientific metadata bu
   assert.equal(features[0].projection_epsg, 49900);
   assert.equal(features[0].asset_keys.includes("image"), true);
   assert.equal(Object.keys(features[0]).some(key => key.includes("href")), false);
+});
+
+
+test("NASA NTRS search URL uses the documented citation API and a bounded result size", () => {
+  const url = new URL(buildNtrsSearchUrl({ query: "lunar regolith analog mission planning", limit: 99 }));
+  assert.equal(url.origin, "https://ntrs.nasa.gov");
+  assert.equal(url.pathname, "/api/citations/search");
+  assert.equal(url.searchParams.get("q"), "lunar regolith analog mission planning");
+  assert.equal(url.searchParams.get("page.size"), "10");
+  assert.equal(url.searchParams.get("sort.field"), "published");
+  assert.equal(url.searchParams.get("sort.order"), "desc");
+  const injected = new URL(buildNtrsSearchUrl({ query: "Moon&distribution=PRIVATE", limit: 3 }));
+  assert.equal(injected.searchParams.get("distribution"), null);
+  assert.equal(injected.searchParams.get("q"), "Moon&distribution=PRIVATE");
+  assert.throws(() => buildNtrsSearchUrl({ query: " " }), /query/);
+});
+
+test("NASA NTRS citation normalizer keeps provenance metadata and canonical citation pages only", () => {
+  const result = normalizeNtrsCitations({
+    stats: { total: 42 },
+    results: [
+      {
+        id: 20260001234,
+        title: "A field science planning study",
+        abstract: "Methods for selecting and rehearsing planetary field observations.",
+        stiType: "TECHNICAL_MEMORANDUM",
+        stiTypeDetails: "Technical Memorandum",
+        publications: [{ publicationDate: "2026-04-01T00:00:00Z" }],
+        distributionDate: "2026-04-02T00:00:00Z",
+        created: "2026-03-25T00:00:00Z",
+        distribution: "PUBLIC",
+        disseminated: "DOCUMENT_AND_METADATA",
+        center: { code: "JSC", name: "Johnson Space Center" },
+        subjectCategories: ["Lunar and Planetary Science"],
+        authorAffiliations: [{ meta: { author: { name: "Example, A." } } }],
+        downloads: [{ name: "20260001234.pdf", links: { pdf: "/private/fulltext.pdf" } }],
+        private_payload: "must not leak"
+      },
+      { title: "Missing identifier" }
+    ]
+  }, 5);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].id, "20260001234");
+  assert.equal(result[0].authors[0], "Example, A.");
+  assert.equal(result[0].publication_date, "2026-04-01T00:00:00Z");
+  assert.equal(result[0].citation_url, "https://ntrs.nasa.gov/citations/20260001234");
+  assert.equal(result[0].downloads, undefined);
+  assert.equal(result[0].private_payload, undefined);
 });
