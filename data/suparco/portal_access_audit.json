@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-11T10:37:13Z",
+  "generated_at_utc": "2026-12-11T12:09:06Z",
   "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
   "pages": [
     {
@@ -310,34 +310,14 @@
     {
       "id": "legacy_coastal",
       "requested_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
-      "status": "accessible",
-      "http_status": 200,
-      "final_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
-      "content_type": "text/html",
-      "title": "Coastal Dynamics(Pakistan)",
-      "error": null,
-      "same_host_script_count": 12,
-      "candidate_count": 0,
-      "frame_urls": [],
-      "form_actions": [],
-      "same_host_script_urls": [
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chart.umd.min.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/jspdf.umd.min.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/html2canvas.min.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chart.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chartjs-adapter-date-fns.bundle.min.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/bootstrap.bundle.min.js",
-        "https://saccs.sgs-suparco.gov.pk/coastal/libs/georaster-1.6.0.min.js"
-      ],
-      "client_route_contexts": [
-        {
-          "script": "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
-          "route": "GetFeature",
-          "context": "r:function(t){return this.options.preferCanvas&&Ui(t)||Ki(t)}});var Yi=xi.extend({initialize:function(t,e){xi.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=g(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function(){S(this._container,\"mousedown\",this._onMouseDown,this)},removeHooks:function(){k(this._container,\"mousedown\",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){T(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if"
-        }
-      ],
-      "outbound_link_count": 1
+      "status": "unavailable",
+      "http_status": null,
+      "final_url": null,
+      "content_type": null,
+      "title": null,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "same_host_script_count": 0,
+      "candidate_count": 0
     },
     {
       "id": "environment",
