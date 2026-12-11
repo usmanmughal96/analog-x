@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "title": "ANALOG-X 2026 NASA Space Apps Global Award alignment",
+  "updated_at_utc": "2026-12-11",
+  "status": "independent_self_assessment_not_nasa_judging_score_or_award_prediction",
+  "official_judging_criteria": [
+    {
+      "name": "Impact",
+      "question": "What is the quality and scale of the effect, and who benefits?"
+    },
+    {
+      "name": "Creativity",
+      "question": "Is the idea original or a meaningful improvement?"
+    },
+    {
+      "name": "Validity",
+      "question": "Is the science, methodology and evidence valid?"
+    },
+    {
+      "name": "Relevance",
+      "question": "Does the project solve the challenge actually posed?"
+    },
+    {
+      "name": "Presentation",
+      "question": "Can judges understand and inspect the result clearly?"
+    }
+  ],
+  "challenge_fit": {
+    "challenge": "Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars",
+    "core_requirement": "Use open Earth, Moon and Mars data to identify and characterise new terrestrial analogs for future bases or landing sites, then present findings as a map, visualisation or other tool.",
+    "primary_thesis": "ANALOG-X's central challenge response is an evidence-first Earth analog discovery and experiment-transferability system. CrewOps, citizen science, agentic research and quantum optimisation should support that central answer, not obscure it."
+  },
+  "categories": [
+    {
+      "category": "Best Use of Science",
+      "fit": "primary_alignment",
+      "rationale": "The project treats analog selection as a testable scientific question rather than a one-score ranking. It combines target-specific terrain/environment screening, planetary data-quality checks, process-level Earth benchmarks, experiment-level transferability and explicit uncertainty/failure boundaries.",
+      "current_evidence": [
+        "26,475 Copernicus GLO-90 tiles and 5,852,396 regional terrain windows assessed; 1,200 shortlisted candidates per target.",
+        "Land-cover shortlist enrichment 2,391/2,400; 62 exposed-surface leads; 57 climate-proxy passes.",
+        "USGS Grand Canyon and Lees Ferry Earth-process reproductions are descriptive benchmarks, not planetary validation.",
+        "11 planned field-measurement domains, including new geotechnical mobility methods; zero physical field records and zero external review decisions."
+      ],
+      "highest_value_next_proof": [
+        "Run blinded qualified review of representative candidate/experiment pairs after the owner-controlled data-handling notice is complete.",
+        "Add product-specific planetary accuracy/registration uncertainty and independent spatial/temporal holdouts.",
+        "Collect permitted calibrated Earth measurements before upgrading any analog claim."
+      ],
+      "boundary": "A research method and desk evidence are not independent validation or lunar/Martian equivalence."
+    },
+    {
+      "category": "Best Use of Data",
+      "fit": "primary_alignment",
+      "rationale": "The strongest evidence story is the integration of Earth, Moon and Mars products into traceable, scale-aware discovery and screening.",
+      "current_evidence": [
+        "GLO-90 global inventory, NASA POWER climate context and Sentinel-2 surface screening.",
+        "LOLA/MOLA terrain references, Diviner product/QA accounting, lunar illumination context and Mars CTX DTM comparisons.",
+        "49 evidence sources, 73 declared artifacts and 109 source-to-artifact provenance edges.",
+        "Two new read-only archive discovery tools in Worker source: NASA PDS context/collection discovery and USGS Astrogeology ARD STAC collection/item metadata."
+      ],
+      "highest_value_next_proof": [
+        "Test known PDS and USGS STAC queries against stable live examples and retain exact LIDs/collection/item identifiers.",
+        "Calculate AOI-to-product footprint intersection with explicit CRS and antimeridian handling.",
+        "Inspect product labels, calibration, geometric accuracy, processing history, licence and fitness-for-use before ingesting assets."
+      ],
+      "boundary": "Archive metadata discovery is not imagery download, calibration or AOI overlap. GSD is not positional accuracy."
+    },
+    {
+      "category": "Best Use of Technology",
+      "fit": "primary_alignment_but_deployment_gated",
+      "rationale": "ANALOG-X combines deterministic geospatial services, bounded agent-tool orchestration, lexical RAG, reproducible data contracts, CrewOps, citizen-science workflows and local quantum/classical optimisation experiments.",
+      "current_evidence": [
+        "11 allow-listed Worker tool definitions with restricted read/research scope.",
+        "161 BM25 retrieval passages from eight approved documents; no vector search claimed.",
+        "Offline deterministic mode, CrewOps tabletop, Analog Scouts annotation pilot, and Qiskit statevector QAOA with exact/MILP baselines.",
+        "CI validates app, scientific data contracts, backend APIs and Worker orchestration."
+      ],
+      "highest_value_next_proof": [
+        "Deploy and health-check the Cloudflare Worker; owner-managed credentials remain absent and actual hosted LLM is not live.",
+        "Score the 14 AI evaluation cases on real outputs and deterministic baselines.",
+        "Keep QAOA comparisons identical to classical problem instances and report no advantage unless a controlled result establishes it."
+      ],
+      "boundary": "The architecture is not AGI, not an independently multi-model council, not flight software and not a quantum-advantage demonstration."
+    },
+    {
+      "category": "Best Mission Concept",
+      "fit": "supporting_alignment",
+      "rationale": "NASA Moon Base gap mapping, CrewOps rehearsals, local terrain/horizon context and equipment/field measurement planning connect discovery to possible mission-science preparation.",
+      "current_evidence": [
+        "Nine-theme NASA Moon Base architecture-to-Earth-experiment crosswalk with published gap identifiers and non-transferable conditions.",
+        "Four CrewOps offline tabletop scenarios; no astronaut certification.",
+        "11 planned field domains, four campaigns and twelve planned station slots.",
+        "SPICE/site-horizon analysis is exploratory and lacks an operator-declared mission interval."
+      ],
+      "highest_value_next_proof": [
+        "Use an operator-declared UTC scenario interval with versioned SPICE kernels and verified terrain horizon geometry.",
+        "Demonstrate one candidate-to-experiment-to-CrewOps-to-measurement-plan scenario end-to-end.",
+        "Obtain human-factors/mission-operations review of the rehearsal."
+      ],
+      "boundary": "A tabletop scenario is not an approved mission concept, flight plan, landing-site assessment or EVA procedure."
+    },
+    {
+      "category": "Local Impact",
+      "fit": "supporting_alignment_high_potential",
+      "rationale": "The project includes Pakistan candidate environments and local research pathways; impact could come from open geospatial education, field methods, university participation and local capacity for planetary field science.",
+      "current_evidence": [
+        "Chagai, Hamun-i-Mashkel, Koh-i-Sultan and Hispar appear as exploratory Pakistan research leads.",
+        "SUPARCO public data and portal products are catalogued with source limitations; institutional activity is not counted as ANALOG-X fieldwork.",
+        "Analog Scouts can support open learning and provisional annotation; no community pilot or partner outcome is documented."
+      ],
+      "highest_value_next_proof": [
+        "Document a genuine university, school, local research or community partner and what that partner gains.",
+        "Run an accessible educational/annotation pilot with consent and outcome metrics.",
+        "Obtain permits and calibrated field measurements only where authorised; do not imply existing SUPARCO partnership or endorsement."
+      ],
+      "boundary": "Pakistan locations alone do not establish local impact; measurable beneficiaries and outcomes matter."
+    },
+    {
+      "category": "Galactic Impact",
+      "fit": "supporting_alignment",
+      "rationale": "Better analogue discovery and evidence transfer can support future lunar/Mars research preparation, while careful caveats can reduce misuse of weak analogies.",
+      "current_evidence": [
+        "Moon/Mars experiment-transferability framework and global Earth discovery inventory.",
+        "NASA Moon Base research gap crosswalk and crew/citizen/field research prototypes."
+      ],
+      "highest_value_next_proof": [
+        "Show a credible adoption pathway for a research or mission-planning team.",
+        "Validate one experiment-specific use case and state exactly what is transferable."
+      ],
+      "boundary": "Potential future usefulness is not demonstrated planetary mission impact."
+    },
+    {
+      "category": "Global Connection",
+      "fit": "aspirational_alignment",
+      "rationale": "Open source and a citizen-science architecture could connect students and researchers across regions, but the current prototype does not yet prove an active international network.",
+      "current_evidence": [
+        "Public GitHub repository and open research registers.",
+        "Analog Scouts supports local-first independent annotations with governance controls."
+      ],
+      "highest_value_next_proof": [
+        "Run a consented multi-region pilot, report contributor diversity without sensitive personal data, and publish adjudicated results.",
+        "Publish multilingual onboarding or contributor guidance with a real partner network."
+      ],
+      "boundary": "A public repository or a planned citizen-science tool is not evidence of global participation."
+    },
+    {
+      "category": "Best Storytelling Award",
+      "fit": "aspirational_alignment",
+      "rationale": "The 'from a Mars-like place to a testable mission rehearsal' narrative is a strong storytelling frame, but the seven-slide demo should show a compact evidence journey rather than catalogue every subsystem.",
+      "current_evidence": [
+        "Seven-slide demonstration and live portal.",
+        "A candidate-to-experiment-to-crew-rehearsal narrative can connect the core product to its supporting modules."
+      ],
+      "highest_value_next_proof": [
+        "Use one compelling site comparison with a clear map, imagery, evidence, rejected assumptions and next measurement.",
+        "Make uncertainties and failures visually legible instead of adding more text or badges."
+      ],
+      "boundary": "A long feature list is not a coherent story."
+    },
+    {
+      "category": "Art & Technology Award",
+      "fit": "aspirational_alignment",
+      "rationale": "The portal combines maps, planetary imagery, mission visualisation and data science, but a clear authored visual artefact is not yet the defining contribution.",
+      "current_evidence": [
+        "Interactive mapping, Earth/planetary visual comparisons, CrewOps and seven-slide presentation."
+      ],
+      "highest_value_next_proof": [
+        "Create one polished visual narrative or data-art artefact grounded directly in verified science and accessible design.",
+        "Make the visualisation reveal spatial scale, uncertainty and transferability rather than decoration."
+      ],
+      "boundary": "A visually styled dashboard alone does not demonstrate a strong art/technology fusion."
+    },
+    {
+      "category": "Most Inspirational",
+      "fit": "aspirational_alignment",
+      "rationale": "Pakistan's landscapes and the idea of rehearsing future planetary science on Earth can be inspiring, but inspiration should be supported by a clear human story and demonstrable learning or community benefit.",
+      "current_evidence": [
+        "Pakistan exploratory sites and open science/crew/community prototypes."
+      ],
+      "highest_value_next_proof": [
+        "Tell a concise human story about who uses the tool and what they learn or can now do.",
+        "Show authentic community or student outcomes rather than invented testimonials."
+      ],
+      "boundary": "Do not fabricate participant stories, institutional endorsements or outcomes."
+    }
+  ],
+  "judging_release_gates": [
+    "Challenge relevance remains visible in every major screen and slide; the central product is Earth analogue discovery and characterisation.",
+    "Every number shown has a machine-readable source, date, units and spatial support.",
+    "Every Moon/Mars product has a product-level provenance and fitness-for-use statement.",
+    "No physical field validation, external review or QPU inference is implied without a corresponding record.",
+    "The demo is exactly seven slides and presents one complete end-to-end evidence journey.",
+    "The submission's AI and third-party tool usage is disclosed as required; post-deadline repository changes are not represented as an official resubmission."
+  ],
+  "official_references": [
+    {
+      "title": "NASA Space Apps 2026 Judging and Awards Guide",
+      "url": "https://www.spaceappschallenge.org/resources/judging-awards-guide/"
+    },
+    {
+      "title": "NASA Space Apps 2026 Awards",
+      "url": "https://www.spaceappschallenge.org/2026/awards/"
+    },
+    {
+      "title": "Official challenge: Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars",
+      "url": "https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/"
+    }
+  ]
+}
