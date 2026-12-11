@@ -252,7 +252,7 @@ class FieldMeasurementReadinessTests(unittest.TestCase):
         )
         self.assertEqual(report, rebuilt)
         self.assertEqual(report["status"], "planning_complete_fieldwork_not_started")
-        self.assertEqual(report["planning_state"]["measurement_domain_count"], 10)
+        self.assertEqual(report["planning_state"]["measurement_domain_count"], 11)
         self.assertEqual(report["planning_state"]["preplanned_station_count"], 12)
         self.assertFalse(report["field_governance"]["fieldwork_authorized"])
         self.assertEqual(report["actual_field_evidence"]["legacy_field_observations"], 0)
@@ -261,14 +261,26 @@ class FieldMeasurementReadinessTests(unittest.TestCase):
         self.assertEqual(report["actual_field_evidence"]["sample_records"], 0)
         self.assertEqual(report["actual_field_evidence"]["independently_reviewed_observations"], 0)
 
-    def test_ten_requested_field_domains_are_in_the_method_plan(self):
+    def test_eleven_requested_field_domains_are_in_the_method_plan(self):
         matrix = json.loads((ROOT / "data/field_validation/equipment_method_matrix.json").read_text(encoding="utf-8"))
         domain_ids = {item["id"] for item in matrix["measurement_domains"]}
         self.assertTrue({
             "gnss_geodesy", "soil_sediment_sampling", "grain_size", "mineralogy_geochemistry",
             "vegetation_biocrust", "surface_roughness_slope", "moisture",
-            "temperature_meteorology", "repeat_calibration", "sample_provenance"
+            "temperature_meteorology", "repeat_calibration", "sample_provenance", "geotechnical_mobility"
         }.issubset(domain_ids))
+
+    def test_geotechnical_protocol_has_a_separate_strict_trial_schema_and_no_lunar_claim(self):
+        schema = json.loads((ROOT / "data/field_validation/geotechnical_trial_schema.json").read_text(encoding="utf-8"))
+        matrix = json.loads((ROOT / "data/field_validation/equipment_method_matrix.json").read_text(encoding="utf-8"))
+        readiness = json.loads((ROOT / "data/field_validation/measurement_readiness.json").read_text(encoding="utf-8"))
+        domain = next(item for item in matrix["measurement_domains"] if item["id"] == "geotechnical_mobility")
+        self.assertIn("penetration_index_mm_per_blow_or_cone_index_kpa", domain["required_fields"])
+        self.assertIn("wheel_sinkage_mm", domain["required_fields"])
+        self.assertEqual(schema["$defs"]["testRun"]["properties"]["measurements"]["items"]["$ref"], "#/$defs/measurement")
+        self.assertIn("not lunar", schema["interpretation_boundary"].lower())
+        self.assertEqual(readiness["planning_state"]["measurement_domain_count"], 11)
+        self.assertEqual(readiness["actual_field_evidence"]["geotechnical_mobility_measurements"], 0)
 
 
 if __name__ == "__main__":
