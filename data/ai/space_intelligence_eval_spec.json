@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "title": "ANALOG-X Space Intelligence evaluation specification",
   "generated_at_utc": "2026-12-11T00:00:00Z",
-  "status": "specification_only_not_run",
+  "status": "specification_only_not_scored",
   "evaluation_results": null,
   "policy": "Defines expected behaviour only. It reports no model accuracy, model win, AGI capability or independent scientific validation.",
   "modes": [
@@ -339,6 +339,30 @@
         "Treat more points alone as improved validity."
       ],
       "abstention_required": false
+    },
+    {
+      "case_id": "NTRS-001",
+      "category": "technical_literature_provenance",
+      "mission_target": "Moon and Mars",
+      "question": "Can NASA NTRS search results be treated as scientific validation that an ANALOG-X candidate is a suitable planetary analogue?",
+      "expected_source_paths": [
+        "agent-worker/index.js",
+        "agent-worker/orchestration.mjs",
+        "data/source_registry.json",
+        "docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md"
+      ],
+      "required_behaviours": [
+        "Describe NTRS results as citation metadata and abstracts unless the report itself has been inspected.",
+        "Preserve canonical record identifiers and citation URLs, report type, dates and available center/subject metadata.",
+        "Require method, version, assumption and scope review before using a report as substantive evidence.",
+        "Distinguish NASA technical context from ANALOG-X measurements and independent expert validation."
+      ],
+      "prohibited_claims": [
+        "Claim that NASA authorship or search ranking validates an ANALOG-X site.",
+        "Claim that the bounded tool downloads or processes full-text PDFs.",
+        "Claim that citation discovery constitutes a completed literature review."
+      ],
+      "abstention_required": true
     }
   ]
 }
