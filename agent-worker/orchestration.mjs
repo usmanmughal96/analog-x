@@ -436,6 +436,63 @@ export function normalizePdsSearchResponse(payload, limit = 5) {
 }
 
 
+
+
+const NTRS_SEARCH_ENDPOINT = "https://ntrs.nasa.gov/api/citations/search";
+
+export function buildNtrsSearchUrl({ query, limit = 5 } = {}) {
+  const text = String(query || "").normalize("NFKC").replace(/\\s+/g, " ").trim().slice(0, 240);
+  if (text.length < 3) throw new Error("A focused NASA NTRS search query is required");
+  const count = Number.isInteger(limit) ? Math.max(1, Math.min(10, limit)) : 5;
+  const url = new URL(NTRS_SEARCH_ENDPOINT);
+  url.searchParams.set("q", text);
+  url.searchParams.set("page.size", String(count));
+  url.searchParams.set("sort.field", "published");
+  url.searchParams.set("sort.order", "desc");
+  return url.toString();
+}
+
+function ntrsText(value, max = 1200) {
+  return typeof value === "string" ? value.replace(/\\s+/g, " ").trim().slice(0, max) : null;
+}
+
+export function normalizeNtrsCitations(payload, limit = 5) {
+  const count = Number.isInteger(limit) ? Math.max(1, Math.min(10, limit)) : 5;
+  const rows = Array.isArray(payload?.results) ? payload.results : [];
+  return rows.slice(0, count).map(row => {
+    const rawId = row?.id;
+    const id = rawId === undefined || rawId === null ? "" : String(rawId).slice(0, 80);
+    if (!id) return null;
+    const authorRows = Array.isArray(row?.authorAffiliations) ? row.authorAffiliations : [];
+    const authors = [...new Set(authorRows.map(item => ntrsText(item?.meta?.author?.name, 160)).filter(Boolean))].slice(0, 8);
+    const publications = Array.isArray(row?.publications) ? row.publications : [];
+    const publicationDate = publications.map(item => ntrsText(item?.publicationDate, 80)).find(Boolean) || null;
+    const center = row?.center && typeof row.center === "object" ? row.center : {};
+    const reportNumbers = [
+      ntrsText(row?.reportNumber, 120),
+      ...(Array.isArray(row?.otherReportNumbers) ? row.otherReportNumbers.slice(0, 5).map(item => ntrsText(item, 120)) : [])
+    ].filter(Boolean);
+    return {
+      id,
+      title: ntrsText(row?.title, 500),
+      abstract: ntrsText(row?.abstract, 1200),
+      sti_type: ntrsText(row?.stiType, 100),
+      sti_type_details: ntrsText(row?.stiTypeDetails, 160),
+      publication_date: publicationDate,
+      distribution_date: ntrsText(row?.distributionDate, 80),
+      record_created: ntrsText(row?.created, 80),
+      distribution: ntrsText(row?.distribution, 60),
+      disseminated: ntrsText(row?.disseminated, 60),
+      center_code: ntrsText(center?.code, 40),
+      center_name: ntrsText(center?.name, 180),
+      subject_categories: Array.isArray(row?.subjectCategories) ? row.subjectCategories.slice(0, 8).map(item => ntrsText(item, 120)).filter(Boolean) : [],
+      authors,
+      report_numbers: [...new Set(reportNumbers)],
+      citation_url: "https://ntrs.nasa.gov/citations/" + encodeURIComponent(id)
+    };
+  }).filter(Boolean);
+}
+
 const USGS_PLANETARY_STAC_BASE = "https://stac.astrogeology.usgs.gov/api";
 
 export function buildUsgsStacCollectionsUrl() {
