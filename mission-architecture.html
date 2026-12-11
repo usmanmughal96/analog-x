@@ -165,7 +165,7 @@
  <div class="limit"><b>Cannot be transferred directly:</b> PDS4/CCSDS compliance is a formal verification activity; Open MCT is a separate mission-control framework, not a live integration in this portal</div>
  
 </article></div></section>
-<section class="section"><div class="kicker">02 / Four high-priority measurement gaps</div><h2>What is missing from the current field schema.</h2><p class="sub">These are proposed additions or extensions, not collected data. The most important new gap is geotechnical mobility: a DEM and grain-size data do not provide bearing capacity or wheel traction.</p><div class="gapgrid">
+<section class="section"><div class="kicker">02 / Four high-priority measurement gaps</div><h2>What still requires physical measurements.</h2><p class="sub">The geotechnical mobility domain and separate trial schema are now defined, but these are preparation, not collected data. A DEM and grain-size data do not provide bearing capacity or wheel traction; every Earth measurement remains uncollected until permitted, calibrated tests are actually performed.</p><div class="gapgrid">
 <div class="gapcard"><h3>Geotechnical mobility</h3><p>Penetration resistance, shear response, bulk density, bearing capacity, sinkage, slip and obstacles at declared rover-scale support.</p></div>
 <div class="gapcard"><h3>Illumination and power</h3><p>Local horizon, irradiance, shadow fraction, surface temperature and declared battery/payload performance under a transparent test profile.</p></div>
 <div class="gapcard"><h3>Dust and regolith behaviour</h3><p>Particle shape, angularity, cohesion, abrasion, adhesion and contamination under a named Earth test setup; lunar charging remains unreplicated.</p></div>
@@ -181,7 +181,7 @@
 <tr>
  <td><a href="https://nasa-pds.github.io/pds-api/" target="_blank" rel="noopener">NASA Planetary Data System Search API</a><small>planetary_archive_metadata</small></td>
  <td>Discover PDS target, instrument, host, mission/investigation context and corresponding planetary data collections.</td>
- <td><span class="state">read only multistep archive search added to agent worker branch</span><p>Use official API documentation and source LIDs. Results are metadata only; product labels, footprints, processing levels and calibration must be checked before science use.</p></td>
+ <td><span class="state">read-only context and collection discovery in Worker branch; deployment not verified</span><p>Use official API documentation and source LIDs. Results are metadata only; product labels, footprints, processing levels and calibration must be checked before science use.</p></td>
 </tr>
 
 <tr>
@@ -217,7 +217,7 @@
 <tr>
  <td><a href="https://stac.astrogeology.usgs.gov/docs/" target="_blank" rel="noopener">USGS Astrogeology Analysis Ready Data STAC</a><small>planetary_analysis_ready_data</small></td>
  <td>Discover CTX DTMs, HiRISE observations, THEMIS mosaics and lunar Kaguya/LOLA-derived data through a standards-based search API.</td>
- <td><span class="state">current products referenced no live stac tool</span><p>Add a STAC search/projection/accuracy panel and ingest selected assets only after footprint, error, CRS and licence checks.</p></td>
+ <td><span class="state">read-only STAC collection/item discovery in Worker branch; deployment not verified</span><p>Two bounded Worker steps discover collections and item metadata. Add an actual AOI footprint intersection, accuracy/fitness-for-use checks and product provenance before any asset ingestion.</p></td>
 </tr>
 
 <tr>
