@@ -247,6 +247,26 @@
         "GSD is not absolute positional accuracy or feature detectability.",
         "An archive metadata match does not validate an Earth analogue or establish mission safety."
       ]
+    },
+    {
+      "id": "PB-09",
+      "name": "NASA technical literature discovery",
+      "nasa_pattern": "NASA STI/NTRS public citation search and report metadata inspection.",
+      "when_to_use": "A scoped research question needs NASA technical-report context for mission architecture, planetary analog methods, instruments, autonomy, human factors or field operations.",
+      "workflow": [
+        "Write a focused query tied to a target body, instrument, method or mission requirement.",
+        "Search the public NTRS citations endpoint with a bounded result limit.",
+        "Preserve record ID, canonical citation page, title, abstract, publication/distribution date, report type, center, subject categories and authors where present.",
+        "Inspect the report itself, revision, methods, assumptions, references, applicability and distribution/copyright conditions before citing substantive claims.",
+        "Separate historical design context and engineering precedent from current requirements, project measurements and independent validation."
+      ],
+      "current_implementation": "One bounded read-only search_nasa_ntrs Mission Director tool and URL/normalization helpers are implemented in this branch with unit tests. It returns citation metadata and abstracts only; it does not fetch full-text files. Deployment and live-query verification remain pending.",
+      "next_gate": "Run known-query integration checks against NASA's public NTRS API after deployment; verify response-field normalization against current OpenAPI schema; add source-version and human citation-support review before using report contents as evidence.",
+      "prohibited_claims": [
+        "NTRS search rank, NASA authorship or a citation record does not prove that a report supports an ANALOG-X claim.",
+        "Citation metadata and abstract discovery are not full-text ingestion or a completed literature review.",
+        "Historical mission architecture is not automatically a current requirement or a Moon/Mars analogue validation."
+      ]
     }
   ],
   "references": [
