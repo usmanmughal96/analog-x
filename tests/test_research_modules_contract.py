@@ -536,6 +536,16 @@ class IndependentReviewReleaseGateTests(unittest.TestCase):
             "sample_ids": [],
             "instrument_ids": ["instrument-001"],
             "review_status": "independently_reviewed",
+            "review": {
+                "reviewer_id": "reviewer-001",
+                "qualification": "qualified field scientist",
+                "affiliation": "independent institute",
+                "review_time_utc": "2026-12-11T12:00:00Z",
+                "review_scope": "Scoped review of this instrument measurement and its provenance.",
+                "evidence_refs": ["protocol:field-method-v1"],
+                "conflict_of_interest": "None declared",
+                "decision": "accepted_with_scope",
+            },
             "interpretation_separation": "Direct observation, instrument measurement, laboratory result and interpretation are stored as separate fields/records.",
         }
         ledger_record = {"observation_id": "obs-001"}
