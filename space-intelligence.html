@@ -107,6 +107,16 @@ td{color:#d4e3e8}td small{color:var(--muted)}
 </section>
 
 <section class="section">
+ <div class="eyebrow">03A / NASA operational precedents</div><h2>Three useful patterns, adapted safely.</h2>
+ <p class="sub">NASA/JPL examples demonstrate mature, bounded autonomy and planning. ANALOG-X borrows workflow ideas only; these are not NASA integrations, licensed code imports, or equivalents of flight-qualified systems.</p>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">AEGIS · SCIENCE TARGETING</div><h3>Choose the next valuable observation.</h3><p>NASA's AEGIS detects geological targets in rover imagery, ranks them against scientist-defined priorities and selects observations for onboard instruments.</p><div class="meta">ANALOG-X adaptation: source-linked Earth-observation candidates, target/experiment priorities, failure reasons and a human-approved follow-up queue.</div><span class="tag">Target prioritisation</span><span class="tag">No instrument actuation</span><p><a href="https://superintelligence.jpl.nasa.gov/public/projects/aegis/" target="_blank" rel="noopener">NASA/JPL AEGIS case study →</a></p></article>
+  <article class="card"><div class="eyebrow">ASPEN · PLANNING & SCHEDULING</div><h3>Re-plan when constraints change.</h3><p>NASA/JPL's ASPEN framework has been applied to spacecraft, rover, antenna and coordinated-operations scheduling, using models, goals and changing state.</p><div class="meta">ANALOG-X adaptation: CrewOps task sequencing with explicit crew time, equipment, light-window, power and contingency assumptions; compare feasible plans.</div><span class="tag">Constraint-aware planning</span><span class="tag">Tabletop only</span><p><a href="https://superintelligence.jpl.nasa.gov/public/projects/aspen/" target="_blank" rel="noopener">NASA/JPL ASPEN case study →</a></p></article>
+  <article class="card"><div class="eyebrow">CLASP · COVERAGE SCHEDULING</div><h3>Maximise useful coverage within limits.</h3><p>NASA/JPL's CLASP plans pushbroom observation orientation and timing to cover target points while respecting resource constraints, using SPICE geometry.</p><div class="meta">ANALOG-X adaptation: future observation-window and site-survey planning; connect SPICE geometry with time, energy, storage and target coverage only when validated inputs exist.</div><span class="tag">Coverage optimisation</span><span class="tag">Inputs not yet integrated</span><p><a href="https://superintelligence.jpl.nasa.gov/public/projects/clasp/" target="_blank" rel="noopener">NASA/JPL CLASP case study →</a></p></article>
+ </div>
+</section>
+
+<section class="section">
  <div class="eyebrow">04 / NASA systems engineering</div><h2>Use mission architecture to organise capability growth.</h2>
  <div class="tablewrap"><table><thead><tr><th>Architecture lens</th><th>ANALOG-X translation</th><th>What must be proven</th></tr></thead><tbody>
  <tr><td><b>Return</b><br><small>Build capability to support safe crew return and mission operations.</small></td><td>Evidence integrity, source traceability, field protocol, equipment readiness and human approval.</td><td>Quality controls, independent review, calibrated measurements and clear operational limits.</td></tr>
