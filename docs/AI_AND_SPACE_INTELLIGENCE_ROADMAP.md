@@ -187,6 +187,14 @@ The Worker source is not equivalent to a live service. A real deployment require
 
 The project should use **bounded, source-grounded Space Science Intelligence**. Agentic orchestration, a foundation-model registry, RAG, quantum experiments and parallel LLM roles are significant engineering capabilities but do not demonstrate AGI or artificial superintelligence. The system must continue to separate measurement, inference, hypothesis, model output and human judgement.
 
+## NASA / ESA-informed operational playbooks — 11 December 2026
+
+The [Space Intelligence Playbooks portal](../space-intelligence.html) and [machine-readable playbook register](../data/ai/nasa_space_intelligence_playbooks.json) translate public NASA and ESA research patterns into seven ANALOG-X workflows: evidence-first science retrieval, autonomous science target triage, Earth-only Prithvi research, CrewOps planning, citizen-science annotation, calibrated field evidence acquisition and controlled quantum/classical portfolio optimisation.
+
+The playbooks also map NASA's six responsible-AI principles into project review gates: fairness; explainability and transparency; accountability; security and safety; human-centric benefit; and scientific/technical robustness. All six are currently partial gates, not a blanket compliance pass. The page links NASA's 2024 AI use-case inventory, SI-for-Science focus areas, Intelligent Systems Division, NTRS, NASA code catalog, ESA ESSR and NASA-IMPACT model resources.
+
+Implementation boundaries are explicit: no NASA/ESA endorsement, no AGI or superintelligence achievement claim, no mission actuation, no unreviewed field claims, no Prithvi lunar/Martian classifier, and no QPU/quantum-advantage claim. Software reuse must be license-reviewed at the repository/version level.
+
 ## Prithvi foundation-model readiness — 11 December 2026
 
 The IBM/NASA Hugging Face organisation provides two Earth-domain model families relevant to ANALOG-X:
