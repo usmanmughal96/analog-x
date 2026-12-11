@@ -244,6 +244,9 @@ jobs:
               print(f"Valid YAML: {path}")
           PY
 
+      - name: Validate independent-review release gate
+        run: python scripts/audit_independent_review_release_gate.py --check
+
       - name: Validate field evidence, source registry and inline browser scripts
         run: |
           python scripts/validate_field_observations.py
