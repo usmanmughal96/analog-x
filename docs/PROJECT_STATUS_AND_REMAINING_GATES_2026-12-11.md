@@ -15,7 +15,7 @@ There is no single universal field schema for every dataset in the application. 
 
 | Inventory | Count | What it means |
 |---|---:|---|
-| Scientific field-measurement domains | **10** | GNSS, samples, grain size, mineralogy/geochemistry, vegetation/biocrust, roughness/slope, moisture, temperature/weather, calibration/repeats and provenance/review |
+| Scientific field-measurement domains | **11** | Original ten domains plus geotechnical mobility: penetration resistance, shear response, bulk density and controlled wheel/track soil-bin surrogates. Planned only; 0 measurements. |
 | Planned field campaigns | **4** | Candidate campaign plans, not executed field trips |
 | Preplanned station slots | **12** | Planned stations, not measured sites |
 | Strict measurement JSON Schema | **118 property declarations** | 11 top-level properties plus 107 nested property declarations across the reusable definitions |
@@ -29,11 +29,13 @@ There is no single universal field schema for every dataset in the application. 
 | FastAPI record input | **13 explicitly declared base fields** | Pydantic allows additional fields and stores them in the JSON payload; it is not a substitute for the strict nested measurement validator |
 | Registered evidence sources | **49 records** | Each source has provider/state/coverage/limitations and declared artifact links |
 | Source-registry metadata keys | **53 distinct names** | Union of the metadata keys present across source records; individual source records use only a subset |
-| Mission Director tools | **9 allow-listed tools** | Read/research tools, not physical actuation |
+| Mission Director tools | **11 allow-listed tools** | Original nine tools plus read-only NASA PDS context/collection discovery and USGS Astrogeology ARD STAC collection/item metadata discovery. Worker deployment remains unverified; no asset downloads or actuation. |
 | Science Library | **161 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
 | Roman technical references | **22 pinned entries** | Observatory/WFI/Coronagraph engineering reference records |
 | Roman parser fixtures | **3 representative files** | CCSDS OEM 2.0 + two ECSV 1.0 formats pass structural/parser tests; reference-only, not mission or calibration data |
 | Space Intelligence evaluation cases | **14 cases** | Specification only; model evaluations have not yet been run/scored |
+
+**Geotechnical mobility update:** the equipment matrix now includes a planned eleventh domain. The core measurement schema accepts `geotechnical_mobility`, while a separate strict `geotechnical_trial_schema.json` captures cone/shear/density and controlled wheel/track setup. The readiness report records zero such measurements. This does not establish rover mobility or lunar soil equivalence.
 
 **Counting note:** nested property declarations may reuse a property name in different object types. That is why the schema contains 118 property declarations but 111 distinct names. The 13 FastAPI base fields are not added to the 118: that endpoint is a separate transport/storage contract, supports extra JSON payload keys, and does not yet enforce every nested scientific schema rule server-side.
 
