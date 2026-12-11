@@ -65,7 +65,8 @@
     "mission_director_tools_before_pds_integration": 9,
     "nasa_pds_archive_tool_status": "worker_branch_read_only_metadata_discovery_not_deployed",
     "geotechnical_mobility_measurements": 0,
-    "usgs_planetary_ard_tool_status": "worker_branch_read_only_stac_metadata_discovery_not_deployed"
+    "usgs_planetary_ard_tool_status": "worker_branch_read_only_stac_metadata_discovery_not_deployed",
+    "mission_director_tools_current": 11
   },
   "crosswalk": [
     {
@@ -209,13 +210,6 @@
         "gnss_geodesy",
         "repeat_calibration"
       ],
-      "additional_measurements_not_yet_in_10_domain_schema": [
-        "cone penetration resistance",
-        "vane/portable shear strength",
-        "bulk density and bearing capacity",
-        "wheel sinkage, slip ratio and traction under controlled normal load",
-        "obstacle size/spacing at rover-scale support"
-      ],
       "existing_analogx_evidence": [
         "Regional GLO-90 descriptors at approximately 925 m support and separate 5 m LOLA Site04 topography.",
         "USGS aeolian reference datasets include grain-size, moisture, wind and sediment-process information; these are Earth reference datasets, not ANALOG-X field measurements.",
@@ -236,6 +230,13 @@
         "traverse safety",
         "wheel performance on the Moon",
         "slope safety from regional DEM statistics"
+      ],
+      "additional_measurements_not_yet_in_current_domain_contract": [
+        "cone penetration resistance",
+        "vane/portable shear strength",
+        "bulk density and bearing capacity",
+        "wheel sinkage, slip ratio and traction under controlled normal load",
+        "obstacle size/spacing at rover-scale support"
       ]
     },
     {
@@ -370,12 +371,6 @@
         "repeat_calibration",
         "sample_provenance"
       ],
-      "additional_measurements_not_yet_in_10_domain_schema": [
-        "particle shape/angularity and bulk density",
-        "cohesion/shear response",
-        "dust adhesion/contamination on representative materials",
-        "electrostatic charge and abrasion under instrumented conditions"
-      ],
       "existing_analogx_evidence": [
         "USGS PAAD and process-level aeolian datasets provide Earth reference information; Lees Ferry and Grand Canyon analyses are descriptive Earth-study reproductions.",
         "The field-method matrix already plans grain-size, moisture, roughness, sample custody and mineralogical/spectral observations.",
@@ -394,6 +389,12 @@
         "lunar dust simulation validated",
         "lunar regolith properties measured",
         "resource availability inferred from visual imagery"
+      ],
+      "additional_measurements_not_yet_in_current_domain_contract": [
+        "particle shape/angularity and bulk density",
+        "cohesion/shear response",
+        "dust adhesion/contamination on representative materials",
+        "electrostatic charge and abrasion under instrumented conditions"
       ]
     },
     {
@@ -536,7 +537,7 @@
     {
       "id": "GAP-GEO-001",
       "name": "Geotechnical mobility properties",
-      "why": "The current ten-domain field plan does not explicitly capture soil bearing capacity, penetration resistance, cohesion/shear, wheel sinkage or slip. These are central to mobility assessment and cannot be inferred from GLO-90, grain-size bins or moisture alone.",
+      "why": "The new field-method matrix now defines geotechnical mobility, but no physical records yet capture soil bearing capacity, penetration resistance, cohesion/shear, wheel sinkage or slip. These are central to mobility assessment and cannot be inferred from GLO-90, grain-size bins or moisture alone.",
       "proposed_measurements": [
         "cone penetration resistance",
         "vane shear or other named shear method",
@@ -544,8 +545,8 @@
         "wheel/track sinkage and slip under controlled load",
         "clast/boulder obstacle survey at declared scale"
       ],
-      "new_domain_proposal": "geotechnical_mobility",
-      "current_state": "not_in_current_10_domain_measurement_matrix",
+      "new_domain_proposal": "geotechnical_mobility (added to current 11-domain equipment matrix)",
+      "current_state": "geotechnical_mobility_domain_and_trial_schema_added_zero_observations_or_tests",
       "release_gate": "protocol, instrument calibration, field permission, repeated measurements, spatial holdout, external geotechnical review"
     },
     {
