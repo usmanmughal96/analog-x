@@ -1138,6 +1138,28 @@
         "The parser audit validates representative excerpts only; it is not complete upstream-data QA or instrument calibration.",
         "All source and derived records remain reference_only and do not support scientific claim edges."
       ]
+    },
+    {
+      "id": "nasa_ntrs",
+      "name": "NASA Scientific and Technical Information Program — Technical Reports Server",
+      "provider": "NASA STI Program",
+      "state": "planned",
+      "data_type": "Public technical-report citation metadata and abstracts",
+      "resolution": "Not applicable; bibliographic records and abstract text",
+      "coverage": "Public NTRS citation search; record-level distribution, publication date, STI type, center, subject categories and report identifiers vary by record.",
+      "artifacts": [
+        "agent-worker/index.js",
+        "agent-worker/orchestration.mjs",
+        "agent-worker/tests/orchestration.test.mjs"
+      ],
+      "url": "https://ntrs.nasa.gov/",
+      "doi_or_identifier": "NASA NTRS public citations API; OpenAPI https://ntrs.nasa.gov/api/openapi/",
+      "limitations": [
+        "Mission Director integration is implemented in the documentation branch but is not yet deployed or live-query verified.",
+        "Search results are citation metadata and abstracts, not project observations or scientific validation.",
+        "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
+        "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
+      ]
     }
   ]
 }
