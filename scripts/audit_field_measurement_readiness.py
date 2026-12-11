@@ -105,6 +105,7 @@ def build_readiness(
         "roughness_slope_records": domain_counts.get("surface_roughness_slope", 0),
         "moisture_records": domain_counts.get("moisture", 0),
         "temperature_weather_records": domain_counts.get("temperature_meteorology", 0),
+        "geotechnical_mobility_measurements": domain_counts.get("geotechnical_mobility", 0),
         "calibration_records": sum(
             1 for item in instruments
             if item.get("calibration_status") in {"calibrated", "field_check_passed"}
@@ -172,6 +173,7 @@ def build_readiness(
             "Institutional SUPARCO/APSCO field activities are not ANALOG-X-owned field measurements.",
             "GNSS, samples, grain size, mineralogy/spectra, vegetation/biocrust, roughness/slope, moisture and temperature remain unmeasured until captured with instrument/method provenance.",
             "Do not claim independent field validation, mineral resources, water/ice abundance, planetary equivalence, landing safety or rover traversability from the current field status.",
+            "Geotechnical and mobility-surrogate measurements remain unmeasured until recorded under the supplementary protocol with instrument/calibration provenance.",
         ],
         "next_actions": [
             "Obtain and archive site-specific land access, protected-area/environmental, local security and travel approvals where applicable.",
@@ -181,6 +183,7 @@ def build_readiness(
             "Capture GNSS coordinates and accuracy, repeat observations, calibration checks, raw files and SHA-256 records using the measurement bundle contract.",
             "Collect soil/sediment samples only with permission and complete chain of custody; distinguish field data from laboratory results.",
             "Run both field validators and obtain independent field-scientist review before any independently_reviewed status.",
+            "Use the geotechnical mobility protocol only after a separate field/facility risk assessment, competent lead, instrument checks and written permission; record penetration, shear, density or controlled soil-bin trials only when actually performed.",
         ],
     }
 
