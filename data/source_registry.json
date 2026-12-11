@@ -1106,6 +1106,38 @@
         "The catalogue itself is not a unified field-measurement dataset.",
         "Some portal data are restricted or require formal requests; do not infer public access from catalogue visibility."
       ]
+    },
+    {
+      "id": "roman_technical_information_release_1_6_0",
+      "name": "Roman Space Telescope Technical Information — release 1.6.0",
+      "provider": "NASA Roman Space Telescope",
+      "state": "reference_only",
+      "data_type": "mission_engineering_reference",
+      "resolution": "Not spatially applicable; engineering tables, ephemeris examples and detector-response references.",
+      "coverage": "Roman Observatory, Wide Field Instrument and Coronagraph.",
+      "temporal_coverage": "Pinned source release 1.6.0 at commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06. Embedded scenario dates and instrument conditions are Roman-specific.",
+      "url": "https://github.com/RomanSpaceTelescope/roman-technical-information",
+      "doi_or_identifier": "release 1.6.0; commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06",
+      "license": "CC0-1.0 as declared by the pinned upstream LICENSE.md",
+      "retrieved_at_utc": "2026-12-11",
+      "artifacts": [
+        "data/mission_knowledge/roman_technical_reference.json",
+        "data/mission_knowledge/roman_parser_compatibility.json",
+        "docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+        "scripts/validate_roman_reference_fixtures.py",
+        "tests/test_roman_reference_fixtures.py",
+        "tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+        "tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+        "tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt"
+      ],
+      "limitations": [
+        "Roman technical information is a separate astronomical-observatory engineering reference, not Moon/Mars surface evidence.",
+        "Roman OEM Earth-orbit frames, time systems and state vectors must not be reused as lunar or Mars ephemerides.",
+        "Roman slew/settle values are Roman-specific; parser fixtures do not establish rover or lander motion times.",
+        "WFI quantum-efficiency values are detector-specific and do not calibrate ANALOG-X field spectrometers.",
+        "The parser audit validates representative excerpts only; it is not complete upstream-data QA or instrument calibration.",
+        "All source and derived records remain reference_only and do not support scientific claim edges."
+      ]
     }
   ]
 }
