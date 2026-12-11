@@ -94,7 +94,10 @@ def build_report(
 
     # Reuse the exact predeclared 20% SHA-256 spatial-group holdout used by
     # validate_analog_labels.py. A non-empty label file is not a performance gate.
-    from scripts.validate_analog_labels import group_is_held_out, validate_rows
+    try:
+        from .validate_analog_labels import group_is_held_out, validate_rows
+    except ImportError:
+        from validate_analog_labels import group_is_held_out, validate_rows
 
     label_rows_valid = isinstance(label_rows, list)
     label_validation_error = None
