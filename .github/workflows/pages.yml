@@ -78,6 +78,11 @@ jobs:
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
         run: python -m unittest tests.test_research_extensions_contract -v
 
+      - name: Validate Space Intelligence evaluation cases
+        run: |
+          python scripts/validate_agent_eval_spec.py --check
+          python -m unittest tests.test_agent_eval_spec -v
+
       - name: Install and smoke-test the FastAPI backend
         env:
           APP_ENV: test
