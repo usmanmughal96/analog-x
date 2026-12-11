@@ -9,6 +9,33 @@ ANALOG-X has implemented a substantial evidence-processing and research-planning
 
 Several remaining items require new observations, external permissions, an operator-declared mission interval, source-owner clarification or genuinely independent people. Software cannot manufacture those facts.
 
+## System field inventory — exact formal-contract counts
+
+There is no single universal field schema for every dataset in the application. The counts below describe the current formal field-science and evidence contracts, not every column in every raster, CSV, STAC item or third-party product.
+
+| Inventory | Count | What it means |
+|---|---:|---|
+| Scientific field-measurement domains | **10** | GNSS, samples, grain size, mineralogy/geochemistry, vegetation/biocrust, roughness/slope, moisture, temperature/weather, calibration/repeats and provenance/review |
+| Planned field campaigns | **4** | Candidate campaign plans, not executed field trips |
+| Preplanned station slots | **12** | Planned stations, not measured sites |
+| Strict measurement JSON Schema | **118 property declarations** | 11 top-level properties plus 107 nested property declarations across the reusable definitions |
+| Distinct property names in that schema | **111** | Unique names after de-duplicating repeated nested names |
+| Observation definition | **21 properties** | One observation record's station, time, geolocation, linked measurements, provenance, interpretation and review |
+| Measurement definition | **17 properties** | One reading's domain, method, UTC, unit, value, instrument, uncertainty, detection limit, repeats and QA |
+| Geolocation definition | **13 properties** | WGS84 position, accuracy, method, frame/epoch, elevation/reference, GNSS fix and check-point context |
+| Instrument definition | **12 properties** | Identity, model/serial, measurement role, calibration, checks, operator and supported units |
+| Sample definition | **17 properties** | Material, method, depth, mass, collector, time, permissions, container/seal, custody and file links |
+| Other nested definitions | **22 properties** | Uncertainty (5), custody event (6), raw file (8) and reviewer record (8) totals 27; the count is shown separately in the source schema and should not be treated as additional measurement domains |
+| FastAPI record input | **13 explicitly declared base fields** | Pydantic allows additional fields and stores them in the JSON payload; it is not a substitute for the strict nested measurement validator |
+| Registered evidence sources | **48 records** | Each source has provider/state/coverage/limitations and declared artifact links |
+| Source-registry metadata keys | **48 distinct names** | Union of the metadata keys present across source records; individual source records use only a subset |
+| Mission Director tools | **9 allow-listed tools** | Read/research tools, not physical actuation |
+| Science Library | **161 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
+| Roman technical references | **22 pinned entries** | Observatory/WFI/Coronagraph engineering reference records |
+| Space Intelligence evaluation cases | **14 cases** | Specification only; model evaluations have not yet been run/scored |
+
+**Counting note:** nested property declarations may reuse a property name in different object types. That is why the schema contains 118 property declarations but 111 distinct names. The 13 FastAPI base fields are not added to the 118: that endpoint is a separate transport/storage contract, supports extra JSON payload keys, and does not yet enforce every nested scientific schema rule server-side.
+
 ## Current status
 
 | Workstream | Status on 11 Dec 2026 | Evidence and remaining gate |
