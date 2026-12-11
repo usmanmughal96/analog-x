@@ -18,6 +18,7 @@ BLIND_PACKET = ROOT / "data" / "validation" / "independent_analog_review_packet.
 ATFA_PACKET = ROOT / "data" / "validation" / "atfa_external_review_packet.json"
 LABELS = ROOT / "data" / "validation" / "independent_analog_labels.json"
 OBSERVATIONS = ROOT / "data" / "field_validation" / "observations.json"
+MEASUREMENT_BUNDLE = ROOT / "data" / "field_validation" / "measurement_bundle.json"
 OUTPUT = ROOT / "data" / "validation" / "independent_review_release_readiness.json"
 
 REQUIRED_NOTICE_FIELDS = {
@@ -67,6 +68,7 @@ def build_report(
     atfa_packet: dict[str, Any],
     labels: dict[str, Any],
     observations: dict[str, Any],
+    measurement_bundle: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     notice_values = _notice_field_values(notice)
     unresolved_fields = [key for key, value in notice_values.items() if _is_unresolved(value)]
@@ -80,24 +82,134 @@ def build_report(
     atfa_reviews = int(atfa_packet.get("review_summary", {}).get("reviews_received", 0))
     label_rows = labels.get("labels", [])
     observation_rows = observations.get("observations", [])
+    measurement_bundle = measurement_bundle or {}
+    measurement_rows = measurement_bundle.get("observations", [])
+    instrument_rows = measurement_bundle.get("instruments", [])
+    raw_file_rows = measurement_bundle.get("raw_files", [])
     label_count = len(label_rows) if isinstance(label_rows, list) else int(label_rows.get("count", 0))
     observation_count = len(observation_rows) if isinstance(observation_rows, list) else int(observation_rows.get("count", 0))
+    bundle_observation_count = len(measurement_rows) if isinstance(measurement_rows, list) else 0
+    instrument_count = len(instrument_rows) if isinstance(instrument_rows, list) else 0
+    raw_file_count = len(raw_file_rows) if isinstance(raw_file_rows, list) else 0
+
+    # Reuse the exact predeclared 20% SHA-256 spatial-group holdout used by
+    # validate_analog_labels.py. A non-empty label file is not a performance gate.
+    from scripts.validate_analog_labels import group_is_held_out, validate_rows
+
+    label_rows_valid = isinstance(label_rows, list)
+    label_validation_error = None
+    if label_rows_valid:
+        try:
+            validate_rows(label_rows)
+        except (TypeError, ValueError) as error:
+            label_rows_valid = False
+            label_validation_error = str(error)
+
+    label_target_gates: dict[str, Any] = {}
+    for target in ("moon", "mars"):
+        target_rows = [row for row in label_rows if isinstance(row, dict) and row.get("target") == target] if isinstance(label_rows, list) else []
+        groups = sorted({str(row["spatial_group"]) for row in target_rows if isinstance(row.get("spatial_group"), str)})
+        held_out_groups = {group for group in groups if group_is_held_out(group)}
+        test_rows = [row for row in target_rows if row.get("spatial_group") in held_out_groups]
+        positive_groups = {row["spatial_group"] for row in test_rows if row.get("label") == "positive"}
+        negative_groups = {row["spatial_group"] for row in test_rows if row.get("label") == "negative"}
+        positive_count = sum(row.get("label") == "positive" for row in test_rows)
+        negative_count = sum(row.get("label") == "negative" for row in test_rows)
+        reasons: list[str] = []
+        if not label_rows_valid:
+            reasons.append("independent label records fail the required provenance/schema contract")
+        if len(held_out_groups) < 5:
+            reasons.append("requires at least 5 held-out spatial groups")
+        if positive_count == 0 or negative_count == 0:
+            reasons.append("held-out split must contain both positive and negative labels")
+        if len(positive_groups) < 2:
+            reasons.append("positive labels must occur in at least 2 held-out spatial groups")
+        if len(negative_groups) < 2:
+            reasons.append("negative labels must occur in at least 2 held-out spatial groups")
+        label_target_gates[target] = {
+            "label_count": len(target_rows),
+            "held_out_spatial_group_count": len(held_out_groups),
+            "held_out_positive_count": positive_count,
+            "held_out_negative_count": negative_count,
+            "held_out_positive_spatial_group_count": len(positive_groups),
+            "held_out_negative_spatial_group_count": len(negative_groups),
+            "minimum_held_out_spatial_groups": 5,
+            "minimum_held_out_groups_per_class": 2,
+            "eligible_for_spatial_holdout_performance_metrics": not reasons,
+            "gate_reasons": reasons,
+        }
+    auc_allowed = (
+        label_rows_valid
+        and all(item["eligible_for_spatial_holdout_performance_metrics"] for item in label_target_gates.values())
+    )
+
+    # A physical measurement count alone is not a field-validation gate.
+    # Require a matching ledger/bundle record set, explicit independent-review
+    # status, geolocation, measurements, registered instruments and raw files.
+    instrument_ids = {
+        str(row.get("instrument_id"))
+        for row in instrument_rows
+        if isinstance(row, dict) and row.get("instrument_id")
+    } if isinstance(instrument_rows, list) else set()
+    bundle_observation_ids = {
+        str(row.get("observation_id"))
+        for row in measurement_rows
+        if isinstance(row, dict) and row.get("observation_id")
+    } if isinstance(measurement_rows, list) else set()
+    ledger_observation_ids = {
+        str(row.get("observation_id"))
+        for row in observation_rows
+        if isinstance(row, dict) and row.get("observation_id")
+    } if isinstance(observation_rows, list) else set()
+    ledger_and_bundle_match = (
+        bool(ledger_observation_ids)
+        and ledger_observation_ids == bundle_observation_ids
+        and len(ledger_observation_ids) == observation_count == bundle_observation_count
+    )
+    measurement_rows_reviewed = (
+        bool(measurement_rows)
+        and all(
+            isinstance(row, dict)
+            and row.get("review_status") == "independently_reviewed"
+            and isinstance(row.get("measurements"), list)
+            and len(row["measurements"]) > 0
+            and isinstance(row.get("instrument_ids"), list)
+            and len(row["instrument_ids"]) > 0
+            and set(map(str, row["instrument_ids"])).issubset(instrument_ids)
+            for row in measurement_rows
+        )
+    ) if isinstance(measurement_rows, list) else False
+    field_gate_reasons: list[str] = []
+    if observation_count == 0:
+        field_gate_reasons.append("no project-specific physical field observations are recorded")
+    if not ledger_and_bundle_match:
+        field_gate_reasons.append("legacy observation ledger and structured measurement bundle do not contain the same non-empty observation IDs")
+    if measurement_bundle.get("status") != "independently_reviewed":
+        field_gate_reasons.append("structured measurement bundle is not marked independently_reviewed")
+    if not measurement_rows_reviewed:
+        field_gate_reasons.append("every measurement record must have measurements, registered instruments and independently_reviewed status")
+    if instrument_count == 0:
+        field_gate_reasons.append("no registered field instruments are present")
+    if raw_file_count == 0:
+        field_gate_reasons.append("no raw-file provenance records are present")
+    field_validation_claim_allowed = not field_gate_reasons
 
     checks = {
         "owner_notice_has_all_required_fields": not unresolved_fields,
         "owner_notice_has_no_unresolved_template_markers": not placeholder_markers_present,
         "blind_review_packet_has_expected_case_count": blind_cases == 96 and blind_cases == blind_expected,
         "atfa_external_packet_has_expected_case_count": atfa_cases == 41,
-        "no_reviewer_responses_mistaken_for_completed_validation": atfa_reviews >= 0,
-        "independent_binary_label_file_is_present_and_counted": label_count >= 0,
-        "field_observation_ledger_is_present_and_counted": observation_count >= 0,
+        "review_decision_count_is_non_negative": atfa_reviews >= 0,
+        "independent_label_records_pass_provenance_schema": label_rows_valid,
+        "spatial_holdout_performance_gate_passes_for_both_targets": auc_allowed,
+        "field_observation_ledger_and_measurement_bundle_match": ledger_and_bundle_match,
+        "field_measurements_are_independently_reviewed_and_instrumented": measurement_rows_reviewed,
+        "raw_file_provenance_is_present_for_field_validation": raw_file_count > 0,
     }
 
     notice_complete = checks["owner_notice_has_all_required_fields"] and checks["owner_notice_has_no_unresolved_template_markers"]
     packet_instruments_ready = checks["blind_review_packet_has_expected_case_count"] and checks["atfa_external_packet_has_expected_case_count"]
     invitation_allowed = notice_complete and packet_instruments_ready
-    auc_allowed = label_count > 0
-    field_validation_claim_allowed = observation_count > 0
 
     blockers: list[str] = []
     if unresolved_fields:
@@ -108,10 +220,12 @@ def build_report(
         blockers.append("Regenerate or repair the blind and ATFA review packets before external invitations.")
     if atfa_reviews == 0:
         blockers.append("No external ATFA reviews have been received; no reviewer decisions may be claimed.")
-    if label_count == 0:
-        blockers.append("Independent analog-label file is empty; no ROC-AUC, accuracy, sensitivity or specificity may be claimed.")
-    if observation_count == 0:
-        blockers.append("The ANALOG-X physical field-observation ledger is empty; no project-specific field validation may be claimed.")
+    if not label_rows_valid:
+        blockers.append("Independent analog-label records fail provenance/schema validation; performance metrics remain withheld.")
+    if not auc_allowed:
+        blockers.append("ROC-AUC/accuracy remains withheld until both Moon and Mars pass the predeclared spatial holdout: at least five held-out groups and at least two groups supporting each class.")
+    if not field_validation_claim_allowed:
+        blockers.append("Project field-validation claims remain blocked: " + "; ".join(field_gate_reasons))
 
     return {
         "schema_version": "1.0.0",
@@ -130,6 +244,9 @@ def build_report(
             "project_field_observations_received": observation_count,
             "roc_auc_or_accuracy_claim_allowed": auc_allowed,
             "project_field_validation_claim_allowed": field_validation_claim_allowed,
+            "field_observations_in_structured_bundle": bundle_observation_count,
+            "registered_field_instruments": instrument_count,
+            "raw_field_file_records": raw_file_count,
         },
         "owner_notice": {
             "required_fields": notice_values,
@@ -151,6 +268,22 @@ def build_report(
                 "reviewer_decisions_received": atfa_reviews,
                 "expected_cases": 41,
             },
+        },
+        "label_evaluation_gate": {
+            "status": "spatial_holdout_ready_for_both_targets" if auc_allowed else "awaiting_spatially_blocked_labels",
+            "validation_method": "Same deterministic 20% SHA-256 spatial_group holdout as scripts/validate_analog_labels.py; target-specific gate applied separately to Moon and Mars.",
+            "invalid_record_reason": label_validation_error,
+            "targets": label_target_gates,
+            "roc_auc_or_accuracy_claim_allowed": auc_allowed,
+        },
+        "field_validation_gate": {
+            "status": "independently_reviewed_measurements_ready" if field_validation_claim_allowed else "blocked_pending_independently_reviewed_measurements",
+            "legacy_ledger_observation_count": observation_count,
+            "structured_bundle_observation_count": bundle_observation_count,
+            "registered_instrument_count": instrument_count,
+            "raw_file_record_count": raw_file_count,
+            "reasons": field_gate_reasons,
+            "project_field_validation_claim_allowed": field_validation_claim_allowed,
         },
         "scientific_validation_state": {
             "independent_binary_labels": label_count,
@@ -189,6 +322,7 @@ def main() -> int:
         _read_json(ATFA_PACKET),
         _read_json(LABELS),
         _read_json(OBSERVATIONS),
+        _read_json(MEASUREMENT_BUNDLE),
     )
     payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.check:
