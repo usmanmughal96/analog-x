@@ -4,7 +4,7 @@
   "updated_utc": "2026-12-11",
   "scope": "A project-specific implementation guide for ANALOG-X. These are design patterns inspired by public NASA and ESA material, not NASA/ESA approval, affiliation, operational software, or a claim of AGI / artificial superintelligence.",
   "current_project_baseline": {
-    "mission_director_allowlisted_tools": 9,
+    "mission_director_allowlisted_tools": 11,
     "science_library_passages": 161,
     "indexed_project_documents": 8,
     "agent_roles_registered": 13,
@@ -14,12 +14,14 @@
     "evidence_sources": 49,
     "declared_evidence_artifacts": 73,
     "explicit_provenance_edges": 109,
-    "field_measurement_domains": 10,
+    "field_measurement_domains": 11,
     "field_observations": 0,
     "independent_external_review_decisions": 0,
     "cloudflare_hosted_llm_deployment": "not_verified_owner_credentials_required",
     "prithvi_model_inference": "not_run",
-    "ibm_quantum_hardware_jobs": 0
+    "ibm_quantum_hardware_jobs": 0,
+    "nasa_pds_archive_tool_status": "worker_branch_read_only_metadata_discovery_not_deployed",
+    "usgs_planetary_ard_tool_status": "worker_branch_read_only_stac_metadata_discovery_not_deployed"
   },
   "nasa_science_focus_areas": [
     {
@@ -223,6 +225,28 @@
         "No QPU job or quantum advantage is claimed.",
         "Synthetic candidate costs and priorities are not real field logistics."
       ]
+    },
+    {
+      "id": "PB-08",
+      "name": "Planetary archive discovery and data fitness",
+      "nasa_pattern": "PDS4 product context/collection discovery; USGS Astrogeology Analysis Ready Data STAC collection and item discovery; archive metadata, product labels and fitness-for-use review.",
+      "when_to_use": "A researcher needs traceable Moon/Mars imagery or terrain products and must verify their archive provenance before comparing them with an Earth candidate.",
+      "workflow": [
+        "Resolve the target body, mission/instrument/platform context using NASA PDS context products.",
+        "Search matching PDS collections and preserve the exact product LIDs and label file references.",
+        "Discover USGS Astrogeology ARD collections and bounded STAC items for the target/instrument.",
+        "Compare product footprints with an explicitly defined candidate/reference AOI in compatible coordinate systems.",
+        "Inspect projection, ground-sample distance, processing level, geometric accuracy, calibration status, acquisition geometry, version and licence.",
+        "Only then decide whether the product can enter a processing or comparison pipeline; keep discovery metadata separate from measured science."
+      ],
+      "current_implementation": "Two new bounded read-only Worker tools: search_planetary_archive (PDS context-to-collection search) and search_usgs_planetary_ard (USGS ARD STAC collection/item metadata). Neither downloads or calibrates imagery. Worker deployment remains owner-secret gated.",
+      "next_gate": "Run known-query integration tests against live public APIs, persist product-level provenance, add spatial footprint/AOI intersection with CRS validation, and add PDS product-label/processing-accuracy review before any downstream use.",
+      "prohibited_claims": [
+        "A PDS or STAC search result is not an image-processing result.",
+        "Collection membership or a bounding box does not prove AOI overlap without an actual spatial intersection.",
+        "GSD is not absolute positional accuracy or feature detectability.",
+        "An archive metadata match does not validate an Earth analogue or establish mission safety."
+      ]
     }
   ],
   "references": [
@@ -305,6 +329,41 @@
       "name": "NASA/JPL CLASP",
       "url": "https://superintelligence.jpl.nasa.gov/public/projects/clasp/",
       "use": "Primary example of SPICE-informed target coverage scheduling under resources."
+    },
+    {
+      "name": "NASA Moon Base User's Guide — 2026",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf",
+      "use": "Translates Moon Base functional and data gaps into nine bounded research themes and terrestrial experiment ideas; not a compliance assessment."
+    },
+    {
+      "name": "NASA PDS Search API",
+      "url": "https://nasa-pds.github.io/pds-api/",
+      "use": "Read-only PDS4 context, investigation, instrument and collection discovery; product labels must be inspected."
+    },
+    {
+      "name": "USGS Astrogeology Planetary ARD STAC",
+      "url": "https://stac.astrogeology.usgs.gov/docs/reference/api/",
+      "use": "Read-only collection and item metadata discovery, including footprints, dates, GSD and projection metadata."
+    },
+    {
+      "name": "CCSDS 529.1-B-1 Mission Planning and Scheduling Services",
+      "url": "https://ccsds.org/publications/moims/",
+      "use": "September 2026 Blue Book relevant to future interoperable mission planning interfaces; not a conformance claim."
+    },
+    {
+      "name": "FDL LunarFM",
+      "url": "https://lunarfm.trillium.tech/",
+      "use": "Multimodal lunar embedding prior art. Access to the science release is request-gated; no ANALOG-X inference is claimed."
+    },
+    {
+      "name": "Space ROS Lunar Terrain Demo",
+      "url": "https://github.com/space-ros/demos/tree/main/lunar_terrain",
+      "use": "Potential LOLA-DEM and ephemeris-driven Sun rehearsal for a separately tested CrewOps simulation; not yet built."
+    },
+    {
+      "name": "NASA Open MCT API",
+      "url": "https://github.com/nasa/openmct/blob/master/API.md",
+      "use": "Reference for future UTC telemetry adapters and time-series visualisation; not currently embedded."
     }
   ],
   "policy": {
