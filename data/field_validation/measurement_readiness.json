@@ -4,7 +4,7 @@
   "status": "planning_complete_fieldwork_not_started",
   "source_fingerprints": {
     "protocol_git_blob_sha1": "e7129a2ff2152c41401de44a3cf36db44b05b944",
-    "equipment_matrix_git_blob_sha1": "4e0cc3bd8d361a8e0c9b1712cb27115c80287789",
+    "equipment_matrix_git_blob_sha1": "b4e8c323cb94ced21e4acdfea7a2814022f2db09",
     "campaign_plan_git_blob_sha1": "785c0ff0f652eb27978cf7eba49bb0a5702f5cb1",
     "legacy_ledger_git_blob_sha1": "db18003988016c41dca6933314871750cfee23f8",
     "measurement_bundle_git_blob_sha1": "29b2abf113ee089f55add4eb38993ac8ce309f67"
@@ -121,9 +121,20 @@
         "calibration_plan_present": true,
         "repeat_plan_present": true,
         "actual_measurement_records": 0
+      },
+      {
+        "domain_id": "geotechnical_mobility",
+        "name": "Geotechnical and mobility surrogate properties",
+        "priority": "high_for_mobility_rehearsal_not_lunar_trafficability",
+        "required_field_count": 20,
+        "equipment_plan_present": true,
+        "method_plan_present": true,
+        "calibration_plan_present": true,
+        "repeat_plan_present": true,
+        "actual_measurement_records": 0
       }
     ],
-    "measurement_domain_count": 10,
+    "measurement_domain_count": 11,
     "candidate_campaign_count": 4,
     "preplanned_station_count": 12,
     "campaign_plan_status": "planned_not_fieldwork",
@@ -208,7 +219,8 @@
     "moisture_records": 0,
     "temperature_weather_records": 0,
     "calibration_records": 0,
-    "repeat_measurement_records": 0
+    "repeat_measurement_records": 0,
+    "geotechnical_mobility_measurements": 0
   },
   "readiness": {
     "method_and_equipment_plan_complete": true,
@@ -227,7 +239,8 @@
     "A valid empty measurement bundle is a template, not a physical observation.",
     "Institutional SUPARCO/APSCO field activities are not ANALOG-X-owned field measurements.",
     "GNSS, samples, grain size, mineralogy/spectra, vegetation/biocrust, roughness/slope, moisture and temperature remain unmeasured until captured with instrument/method provenance.",
-    "Do not claim independent field validation, mineral resources, water/ice abundance, planetary equivalence, landing safety or rover traversability from the current field status."
+    "Do not claim independent field validation, mineral resources, water/ice abundance, planetary equivalence, landing safety or rover traversability from the current field status.",
+    "Geotechnical and mobility-surrogate measurements remain unmeasured until recorded under the supplementary protocol with instrument/calibration provenance."
   ],
   "next_actions": [
     "Obtain and archive site-specific land access, protected-area/environmental, local security and travel approvals where applicable.",
@@ -236,6 +249,7 @@
     "Freeze the station/transect plan and protocol version before measurements.",
     "Capture GNSS coordinates and accuracy, repeat observations, calibration checks, raw files and SHA-256 records using the measurement bundle contract.",
     "Collect soil/sediment samples only with permission and complete chain of custody; distinguish field data from laboratory results.",
-    "Run both field validators and obtain independent field-scientist review before any independently_reviewed status."
+    "Run both field validators and obtain independent field-scientist review before any independently_reviewed status.",
+    "Use the geotechnical mobility protocol only after a separate field/facility risk assessment, competent lead, instrument checks and written permission; record penetration, shear, density or controlled soil-bin trials only when actually performed."
   ]
 }
