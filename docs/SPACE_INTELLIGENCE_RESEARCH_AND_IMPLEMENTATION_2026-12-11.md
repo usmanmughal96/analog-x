@@ -165,7 +165,7 @@ A mission-specific lunar run still needs a real operator-declared UTC interval, 
 | Capability | Already possible | External input for next live step |
 |---|---|---|
 | Deterministic tools and offline workflows | Available in repository | None, except fresh public source data where required |
-| Cloudflare Mission Director | Worker source, nine tools, bounded Standard/Deep orchestration | Cloudflare account ID and API token in repository secrets; deploy, then verify actual deploy step and /health + /analyze |
+| Cloudflare Mission Director | Worker source, eleven tools, bounded Standard/Deep orchestration | Cloudflare account ID and API token in repository secrets; deploy, then verify actual deploy step and /health + /analyze |
 | Persistent run/evidence store | Neon/PostgreSQL-backed production API exists for field records | Schema and retention design for agent runs; keep keys out of browser |
 | Prithvi-EO inference | Readiness registry and input contract | Four HLS dates per AOI, expert labels, model revision/license, isolated Python/GPU runtime |
 | Roman reference ingestion | 22 pinned references and search tool | Parser fixtures and selected public upstream files; no credential required |
