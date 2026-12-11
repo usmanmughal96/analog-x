@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trace NASA's 2026 Moon Base functional and data gaps to measurable Earth analog experiments, planetary evidence, field methods and open research tools in ANALOG-X.">
+<title>ANALOG-X | NASA Moon Base Research Crosswalk</title>
+<style>
+:root{color-scheme:dark;--bg:#061321;--panel:#0a1d2b;--panel2:#10293a;--line:#20465a;--text:#edf6f8;--muted:#a0b7c2;--cyan:#65d9e8;--mint:#75d6b9;--gold:#e3bd80;--red:#efa594}
+*{box-sizing:border-box}body{margin:0;background:#020912;color:var(--text);font:14px/1.58 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#85dff0;text-decoration:none}a:hover{text-decoration:underline;color:#d1f7fc}
+.wrap{max-width:1220px;margin:0 auto;padding:26px 22px 72px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 23px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.14em}.mark{height:35px;width:35px;border:1px solid #2c7283;border-radius:9px;display:grid;place-items:center;color:var(--cyan)}.nav{font-size:11px;color:var(--muted)}.nav a{margin-left:14px}
+.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:900;margin:34px 0 12px}h1{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.055em;max-width:900px;margin:0}h2{font-size:25px;letter-spacing:-.04em;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}h4{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#91c9d6;margin:16px 0 6px}
+.lede{max-width:920px;font-size:16px;color:#b6cbd3;margin:18px 0}.notice{background:#211e16;border:1px solid #665332;border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;color:#ead9b7;font-size:12px;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 38px}.stat,.card,.gapcard{border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#0c2434,#081724)}.stat{padding:14px}.stat strong{display:block;font-size:26px;letter-spacing:-.04em}.stat span{font-size:10px;color:var(--muted)}
+.section{margin:42px 0}.sub{font-size:12px;color:var(--muted);max-width:880px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:18px;min-width:0}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:var(--cyan);font-weight:900;margin-bottom:10px}.need{color:#d4e4e9;font-size:12px;margin:0 0 12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split p{font-size:11px;color:var(--muted);margin:5px 0}.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{border:1px solid #41606d;border-radius:5px;padding:3px 6px;color:#b4d9df;font:9px ui-monospace,monospace}.card ul{padding-left:17px;margin:5px 0;color:#d4e3e8;font-size:11px}.card li{margin:4px 0}.card p{font-size:11px;color:var(--muted)}.gap{margin-top:10px;padding:10px 12px;background:#281f15;border:1px solid #6a5331;border-radius:7px;color:#eed9b3;font-size:11px}.limit{margin-top:10px;padding:10px 12px;background:#0d2931;border:1px solid #25535d;border-radius:7px;color:#b9d9db;font-size:11px}.prohibited{font-size:10px!important;color:#efb29f!important}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:850px;background:#081a28;font-size:11px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #1b3a4b}th{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#9dc8d1;background:#0d2636}td{color:#d1e0e6}td small{display:block;color:#7998a7;margin-top:4px;font-size:9px;text-transform:uppercase}.state{display:inline-block;border:1px solid #45636e;border-radius:5px;padding:3px 6px;color:#c5dce3;font-size:9px;margin-bottom:5px}
+.gapgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gapcard{padding:15px}.gapcard h3{color:#f0d2a0}.gapcard p{font-size:11px;color:var(--muted);margin:5px 0}
+.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7896a4;font-size:10px}
+@media(max-width:760px){.wrap{padding:18px 13px 55px}.top{align-items:flex-start;flex-direction:column}.nav a{margin:0 12px 0 0}.stats,.grid,.gapgrid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}@media(max-width:500px){.stats,.grid,.gapgrid{grid-template-columns:1fr}}
+</style>
+</head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="mark">AX</div><div>ANALOG-X <span style="display:block;font-size:8px;color:#7895a4;letter-spacing:.12em;margin-top:3px">MISSION ARCHITECTURE CROSSWALK</span></div></div>
+<nav class="nav"><a href="./index.html">Mission Control</a><a href="./space-intelligence.html">Space Intelligence</a><a href="./demo.html">Seven-slide demo</a></nav></header>
+<div class="kicker">NASA 2026 architecture · Earth analog research translation</div>
+<h1>From Moon Base knowledge gaps to testable Earth experiments.</h1>
+<p class="lede">ANALOG-X maps NASA's published lunar South Pole needs into measurable Earth-analogue research tasks, using the project's existing terrain, field, archive, crew and evidence systems. The goal is not to claim that an Earth site is the Moon; it is to identify which methods can be rehearsed on Earth, what they can measure, and where the analogy breaks.</p>
+<div class="notice"><b>Scope:</b> This is an independent research crosswalk, not a NASA deliverable, endorsement, formal requirements compliance assessment or claim that ANALOG-X closes NASA's gaps. NASA's architecture-driven data gaps are an evolving snapshot, not a comprehensive or prioritised list. Earth tests cannot reproduce lunar gravity, vacuum, radiation, electrostatic dust charging, thermal cycles or lunar geology.</div>
+<div class="stats">
+ <div class="stat"><strong>5,852,396</strong><span>regional terrain windows assessed</span></div>
+ <div class="stat"><strong>9</strong><span>NASA architecture themes mapped</span></div>
+ <div class="stat"><strong>10</strong><span>existing field measurement domains</span></div>
+ <div class="stat"><strong>0</strong><span>ANALOG-X physical field observations</span></div>
+</div>
+<section class="section"><div class="kicker">01 / Architecture-to-experiment mapping</div><h2>Nine mission themes, explicit evidence boundaries.</h2><p class="sub">Each card records the relevant NASA functional/data gap identifiers, experiments that can be conducted in terrestrial analog settings, current ANALOG-X evidence, missing measurements and the next verification gate.</p><div class="grid">
+<article class="card">
+ <div class="eyebrow">MB-01 · Landing-site ground truth, mapping and surface context</div>
+ <p class="need">Phase 1 identifies establishing ground truth for Moon Base landing sites as an objective. The guide highlights the South Pole's extreme topography, high mountains, deep craters, terrain diversity and the need for higher-resolution imagery, mapping, regolith properties and resource locations.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-A-103 L</span><span>FN-U-103 L</span><span>DN 001 L</span><span>DN 002 L</span><span>DN 003 L</span><span>DN 004 L</span><span>DN 005 L</span><span>DN 006 L</span><span>DN 007 L</span><span>DN 008 L</span><span>DN 009 L</span><span>DN 010 L</span><span>DN 013 L</span><span>DN 014 L</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>regional remote sensing and planetary terrain processing implemented field ground truth absent</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Compare regional DEM descriptors with field-surveyed slope, relief, surface roughness and mapped geomorphic units.</li><li>Measure how accurately orbital imagery identifies landform boundaries, exposed surfaces and field-observable materials.</li><li>Quantify map-to-ground registration and positional uncertainty at explicitly declared spatial support.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> gnss_geodesy, surface_roughness_slope, sample_provenance, repeat_calibration</p>
+ <p>Register representative sites and transects; acquire geodetically controlled observations; compare field and image-derived classes using blinded holdouts and report positional/semantic error.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> ground-control-point residuals by image/DEM source; boulder/obstacle inventories with mapped minimum detectable size; sub-meter transect roughness and rock-abundance observations</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> lunar gravity; vacuum; radiation; electrostatic dust; lunar surface material composition</div>
+ <p class="prohibited"><b>Do not claim:</b> landing-site suitability; landing safety; complete surface ground truth; validated lunar resource location</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-02 · Autonomous reconnaissance, target selection and uncrewed operations</div>
+ <p class="need">Autonomous systems and robotics support remote surveys, reconnaissance, resource identification, manipulation/logistics and operation during uncrewed periods. NASA identifies robotic payload handling, carrier interfaces, remote control and safeguards near crew as Phase 1 functional needs.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-A-104 L</span><span>FN-A-105 L</span><span>FN-A-201 L</span><span>FN-A-302 L</span><span>FN-A-401 L</span><span>FN-M-401 L</span><span>FN-M-501 L</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>decision support and tabletop rehearsal prototypes no robotics actuation</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Prioritise satellite observations for scientist review using objective-specific criteria and expose rejected targets and reasons.</li><li>Rehearse delayed-ground decision procedures, task handover, equipment constraints and human approval in tabletop field exercises.</li><li>Benchmark repeatability of target ranking and the effect of missing, cloudy or low-quality imagery.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> sample_provenance, temperature_meteorology, surface_roughness_slope</p>
+ <p>Run a human-in-the-loop, blinded target-selection exercise; record operator interventions, task completion and repeatability against a fixed test set.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> robot perception ground-truth annotations; task completion and intervention logs; payload handling force/torque and failure-event records</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> lunar link geometry and latency; space-rated robotics reliability; vacuum/thermal/radiation environment; actual lunar manipulation mechanics</div>
+ <p class="prohibited"><b>Do not claim:</b> autonomous rover operation; robotic payload handling; flight software; autonomous mission command</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-03 · Mobility, traversability and local surface mechanics</div>
+ <p class="need">NASA describes small utility rovers and hoppers for science/reconnaissance/resource discovery and larger crewed/uncrewed rovers. Functional gaps include local mobility in sunlit/non-PSR areas and permanently shadowed regions, plus reconnaissance and resource operations.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-M-302 L</span><span>FN-M-304 L</span><span>FN-A-103 L</span><span>FN-U-103 L</span><span>DN 008 L</span><span>DN 009 L</span><span>DN 010 L</span><span>DN 011 L</span><span>DN 012 L</span><span>DN 013 L</span><span>DN 015 L</span><span>DN 016 L</span><span>DN 019 L</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>regional terrain descriptors available rover scale mechanics not measured</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Measure terrain roughness, slope and sediment properties along explicitly surveyed short transects.</li><li>Run a controlled, permissioned wheel/track surrogate test on selected Earth materials to measure sinkage, slip and drawbar response under stated loads.</li><li>Compare remote terrain descriptors with ground measurements without translating Earth gravity or soil mechanics directly to lunar performance.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> grain_size, surface_roughness_slope, moisture, gnss_geodesy, repeat_calibration</p>
+ <p>Add a geotechnical/mobility measurement sub-schema and safe, permissioned surrogate protocol; collect replicated transect tests; keep Earth and lunar mechanics as separate model domains.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> cone penetration resistance; vane/portable shear strength; bulk density and bearing capacity; wheel sinkage, slip ratio and traction under controlled normal load; obstacle size/spacing at rover-scale support</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> one-sixth gravity; vacuum; lunar regolith grain angularity and cohesion; thermal cycling; electrostatic charging</div>
+ <p class="prohibited"><b>Do not claim:</b> rover trafficability; traverse safety; wheel performance on the Moon; slope safety from regional DEM statistics</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-04 · Illumination, power generation/storage and thermal survival</div>
+ <p class="need">The guide states that low solar elevation causes dramatic shadows, constrains solar power and exposes systems to prolonged extreme cold and darkness. A stated capability target is 5 kW generation/storage and survival through 120+ hours of darkness.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-P 101 L</span><span>FN-P 102 L</span><span>FN-P-301L</span><span>FN-P-401L</span><span>FN-P-402 L</span><span>DN 005 L</span><span>DN-019 L</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>historical lunar illumination and modelled thermal context no power system demonstration</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Rehearse terrain-horizon survey methods and quantify how local relief changes Earth-site solar exposure.</li><li>Collect co-located, time-stamped air/surface temperature and local meteorology to evaluate field-instrument and campaign constraints.</li><li>Use CrewOps to schedule tasks against a declared illumination interval and energy/time budgets, with all lunar assumptions labelled as simulation inputs.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> temperature_meteorology, surface_roughness_slope, gnss_geodesy, repeat_calibration</p>
+ <p>Use a declared UTC mission interval and versioned ephemeris/terrain; validate horizon geometry; collect synchronized field irradiance/temperature; test energy scheduling only with declared battery/payload parameters.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> measured direct/diffuse irradiance and shadow fraction by horizon sector; instrumented battery discharge/charge cycles and thermal response under a declared test profile; co-located surface-temperature profiles</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> 120+ hour lunar darkness; radiative lunar night; vacuum thermal behaviour; solar incidence and albedo in polar terrain; radioisotope thermal-generator performance</div>
+ <p class="prohibited"><b>Do not claim:</b> lunar power autonomy; 5 kW system demonstration; 120-hour night survival; mission-date landing/illumination clearance</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-05 · Communications, positioning, navigation and timing</div>
+ <p class="need">NASA identifies surface-to-Earth and surface-to-surface communications, wayfinding, sample/resource location and PNT services as foundational surface capabilities.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-C 101 L</span><span>FN-C 103 L</span><span>FN-C 105 L</span><span>FN-C-201 L</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>coordinate provenance contract and offline capture only no pnt or comms system</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Test field position provenance and coordinate-frame documentation across GNSS, map and imagery sources.</li><li>Rehearse offline-first field data capture, delayed synchronisation and conflict-safe handover.</li><li>Evaluate line-of-sight survey methods as a method exercise, without equating Earth radio/GNSS availability with lunar PNT.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> gnss_geodesy, sample_provenance, repeat_calibration</p>
+ <p>Add explicit frame/epoch/time-drift validation cases and, if an approved test exists, measure communications latency and outages on an Earth field exercise.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> communications coverage/latency/packet-loss survey; time synchronisation offset and drift records; local navigation error and reference-frame transformation validation</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> lunar orbital relay coverage; lunar multipath and RF environment; lack of Earth GNSS; relativistic/time-system mission corrections</div>
+ <p class="prohibited"><b>Do not claim:</b> lunar navigation capability; surface relay network; PNT service performance</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-06 · Regolith properties, dust mechanics and material handling</div>
+ <p class="need">NASA identifies regolith properties, geotechnical behaviour, dust mechanics and dust-tolerant operation as information needs. The guide describes lunar dust as abrasive and electrostatic and notes effects on equipment, connectors and surface operations.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>DN 008 L</span><span>DN 009 L</span><span>DN 010 L</span><span>DN 011 L</span><span>DN 012 L</span><span>DN 013 L</span><span>DN 015 L</span><span>DN 016 L</span><span>DN 019 L</span><span>#0505</span><span>#0605</span><span>#0903</span><span>#0807</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>earth process reference evidence and field protocols no analogx material samples</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Use named Earth aeolian/process references to study grain-size distribution, moisture-dependent threshold behaviour, sorting and surface change.</li><li>Design permissioned, contained material-handling and dust-mitigation surrogate experiments with quantified particle size, mass balance and equipment contamination endpoints.</li><li>Keep Earth atmospheric transport and moisture response separate from lunar vacuum/electrostatic dust behaviour.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> grain_size, moisture, surface_roughness_slope, mineralogy_geochemistry, repeat_calibration, sample_provenance</p>
+ <p>Add a geotechnical/material properties supplement to the field schema; define sample permissions, blanks, duplicates, sieve or image-analysis QA, and a separate dust test fixture. Obtain independent laboratory review.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> particle shape/angularity and bulk density; cohesion/shear response; dust adhesion/contamination on representative materials; electrostatic charge and abrasion under instrumented conditions</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> vacuum; electrostatic charging under lunar conditions; one-sixth gravity; radiation and thermal cycling; actual lunar regolith composition</div>
+ <p class="prohibited"><b>Do not claim:</b> lunar dust simulation validated; lunar regolith properties measured; resource availability inferred from visual imagery</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-07 · Resource mapping, mineralogy and in-situ resource utilisation</div>
+ <p class="need">NASA links resource identification to reconnaissance and ISRU. The guide says local resource use requires detailed knowledge of resource availability and systems to extract/process resources.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-U-103 L</span><span>FN-A-103 L</span><span>DN 006 L</span><span>DN-007 L</span><span>#0601</span><span>#0603</span><span>#0604</span><span>#0605</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>candidate hypotheses and protocol design only no analogx samples or assays</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Rehearse mapping-to-sample workflows at an authorised Earth site, separating orbital spectral screening, in-situ measurements and laboratory mineral identification.</li><li>Compare calibrated field spectra with standards and laboratory XRD/Raman results when a permitted sample is available.</li><li>Track sample provenance, location, depth, method, uncertainty and chain of custody.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> mineralogy_geochemistry, soil_sediment_sampling, grain_size, gnss_geodesy, sample_provenance, repeat_calibration</p>
+ <p>Obtain permissions and a qualified field lead; collect representative samples with chain of custody; run calibrated spectra and independent lab mineralogy/geochemistry; validate remote-sensing hypotheses on spatial holdouts.</p>
+ 
+ <div class="limit"><b>Cannot be transferred directly:</b> lunar ore/resource distribution; lunar volatile chemistry; vacuum extraction conditions; lunar regolith stratigraphy</div>
+ <p class="prohibited"><b>Do not claim:</b> lunar water/ice abundance; mineral-resource reserve; economic ISRU feasibility; Moon/Mars mineral classification from Prithvi or RGB imagery</p>
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-08 · Crew factors, sustained operations, logistics and independent operation</div>
+ <p class="need">NASA's Mars-forward considerations include independent operations, human/robot interaction, astronaut autonomy, human factors, logistics strategies, dust tolerance and planetary protection.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><span>FN-A-302 L</span><span>FN-A-401 L</span><span>DN 008 L</span><span>DN 009 L</span><span>DN 010 L</span><span>DN 011 L</span><span>DN 012 L</span><span>DN 013 L</span><span>DN 015 L</span><span>DN 016 L</span><span>DN 019 L</span></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>tabletop and contributor prototypes no astronaut or field trial validation</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Use CrewOps to rehearse bounded science tasks, interruptions, communications delay assumptions and human decision points.</li><li>Test field team checklists, handover, data loss recovery and logistics traceability during approved Earth field exercises.</li><li>Use Analog Scouts only for provisional annotations with independent replication and expert adjudication.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> sample_provenance, temperature_meteorology, repeat_calibration</p>
+ <p>Have human-factors and field-science experts review scenarios; run a small consented pilot and report completion, workload, intervention and error rates.</p>
+ <div class="gap"><b>Not yet in the 10-domain schema:</b> human-factors task workload and intervention metrics; logistics inventory and repair-event data; planetary-protection/contamination-control audit fields</div>
+ <div class="limit"><b>Cannot be transferred directly:</b> spaceflight physiology; partial gravity and EVA suit mobility; radiation; multi-month isolation and confinement; actual lunar logistics</div>
+ 
+</article>
+
+<article class="card">
+ <div class="eyebrow">MB-09 · Interoperable research data, archive and mission operations</div>
+ <p class="need">NASA expects systems developed by multiple providers to share compatible interfaces and standards. Evidence and mission planning must remain traceable across products, teams and software.</p>
+ <div class="split">
+  <div><h4>NASA reference IDs</h4><p class="chips"><em>No individual gap ID listed in this crosswalk</em></p></div>
+  <div><h4>ANALOG-X evidence state</h4><p>internal schema and provenance implemented partial pds discovery added no standards conformance claim</p></div>
+ </div>
+ <h4>Earth analogue experiments</h4><ul><li>Maintain one UTC/provenance/equipment/sample/observation model for field packages.</li><li>Map archive search identifiers to source records and retain exact PDS LIDs, product labels and version references.</li><li>Export time-series field observations as Open MCT-compatible telemetry metadata/data in a future adapter.</li></ul>
+ <h4>Measurements and next verification</h4><p><b>Current measurement domains:</b> sample_provenance, repeat_calibration</p>
+ <p>Add formal PDS4 package export validation, a CCSDS-inspired evidence package manifest and an Open MCT UTC telemetry adapter; run conformance tools before any standards alignment claim.</p>
+ 
+ <div class="limit"><b>Cannot be transferred directly:</b> PDS4/CCSDS compliance is a formal verification activity; Open MCT is a separate mission-control framework, not a live integration in this portal</div>
+ 
+</article></div></section>
+<section class="section"><div class="kicker">02 / Four high-priority measurement gaps</div><h2>What is missing from the current field schema.</h2><p class="sub">These are proposed additions or extensions, not collected data. The most important new gap is geotechnical mobility: a DEM and grain-size data do not provide bearing capacity or wheel traction.</p><div class="gapgrid">
+<div class="gapcard"><h3>Geotechnical mobility</h3><p>Penetration resistance, shear response, bulk density, bearing capacity, sinkage, slip and obstacles at declared rover-scale support.</p></div>
+<div class="gapcard"><h3>Illumination and power</h3><p>Local horizon, irradiance, shadow fraction, surface temperature and declared battery/payload performance under a transparent test profile.</p></div>
+<div class="gapcard"><h3>Dust and regolith behaviour</h3><p>Particle shape, angularity, cohesion, abrasion, adhesion and contamination under a named Earth test setup; lunar charging remains unreplicated.</p></div>
+<div class="gapcard"><h3>Human/robot operations</h3><p>Operator workload, intervention rate, task time/error, handover integrity and delay resilience in consented, human-reviewed exercises.</p></div>
+</div></section>
+<section class="section"><div class="kicker">03 / Software, standards and data assets</div><h2>Audited resources and their adoption status.</h2><p class="sub">These resources were checked for concrete project relevance. “Catalogue only” means identified and documented, not installed. Licences and data-use terms must be checked at the exact version and product level.</p><div class="tablebox"><table><thead><tr><th>Resource</th><th>Potential ANALOG-X use</th><th>Current position / adoption gate</th></tr></thead><tbody>
+<tr>
+ <td><a href="https://www.nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf" target="_blank" rel="noopener">NASA Moon Base User's Guide</a><small>architecture_requirements_context</small></td>
+ <td>Mission-driven crosswalk from Moon Base functional/data gaps into Earth-analog experiments and field-measurement protocols.</td>
+ <td><span class="state">read and mapped to moon base crosswalk</span><p>Cite and map the official guide; do not rebrand NASA objectives as ANALOG-X requirements or claim NASA gap closure.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://nasa-pds.github.io/pds-api/" target="_blank" rel="noopener">NASA Planetary Data System Search API</a><small>planetary_archive_metadata</small></td>
+ <td>Discover PDS target, instrument, host, mission/investigation context and corresponding planetary data collections.</td>
+ <td><span class="state">read only multistep archive search added to agent worker branch</span><p>Use official API documentation and source LIDs. Results are metadata only; product labels, footprints, processing levels and calibration must be checked before science use.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://pds-imaging.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL PDS Imaging Node</a><small>planetary_imaging_archive</small></td>
+ <td>Discover imaging archives and source product context for Moon/Mars remote-sensing comparisons.</td>
+ <td><span class="state">catalogued reference not directly integrated</span><p>Prefer the official PDS Registry search for machine-readable discovery and use the Imaging Node interface for collection/product follow-up.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/NASA-PDS/peppi" target="_blank" rel="noopener">NASA PDS Engineering Python Package Interface (peppi)</a><small>python_client_and_mcp</small></td>
+ <td>Candidate Python client and local research/MCP access for PDS data discovery.</td>
+ <td><span class="state">repository audited not installed</span><p>Evaluate package version, Python runtime, transport and API coverage before adopting; local stdio MCP is not directly deployable inside a Cloudflare Worker.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/NASA-PDS/pds-mcp-server" target="_blank" rel="noopener">NASA PDS MCP Server</a><small>agentic_archive_search_reference</small></td>
+ <td>Reference implementation for multistep PDS context resolution and collection search; informed ANALOG-X's read-only worker tool.</td>
+ <td><span class="state">design pattern adapted no code copied</span><p>Retain attribution and API-level separation; do not assume repo benchmark scores are ANALOG-X results.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/NASA-PDS/validate" target="_blank" rel="noopener">NASA PDS Validate</a><small>product_validation</small></td>
+ <td>Validate formal PDS4 labels/products or PDS3 volumes if ANALOG-X later publishes an archive-ready planetary evidence package.</td>
+ <td><span class="state">future ci candidate not installed</span><p>Add a pinned CLI/container CI step only after creating an actual PDS4 product package. It is not a validator for arbitrary ANALOG-X JSON files.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/NASA-PDS/pds4-information-model" target="_blank" rel="noopener">PDS4 Information Model and Imaging/Geometry dictionaries</a><small>metadata_and_coordinate_semantics</small></td>
+ <td>Map product metadata, coordinate frames, imaging geometry, calibration and processing-level descriptors to data lineage records.</td>
+ <td><span class="state">reference only</span><p>Create a field crosswalk and validate selected labels; do not claim PDS4 conformance without the PDS tools.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://stac.astrogeology.usgs.gov/docs/" target="_blank" rel="noopener">USGS Astrogeology Analysis Ready Data STAC</a><small>planetary_analysis_ready_data</small></td>
+ <td>Discover CTX DTMs, HiRISE observations, THEMIS mosaics and lunar Kaguya/LOLA-derived data through a standards-based search API.</td>
+ <td><span class="state">current products referenced no live stac tool</span><p>Add a STAC search/projection/accuracy panel and ingest selected assets only after footprint, error, CRS and licence checks.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://www.usgs.gov/centers/astrogeology-science-center" target="_blank" rel="noopener">USGS PILOT, Astropedia, ISIS and Map-a-Planet</a><small>planetary_image_processing_and_catalogs</small></td>
+ <td>Planetary image locating, cartographic products, calibrated imagery processing, map projection and spectral analysis.</td>
+ <td><span class="state">research tools catalogued not installed</span><p>For an actual product pipeline, pin ISIS version and processing recipe, retain original PDS labels and validate camera/geometry/calibration history.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/DOI-USGS/pyhat" target="_blank" rel="noopener">USGS PyHAT — Python Hyperspectral Analysis Tool</a><small>spectroscopy</small></td>
+ <td>Potential Earth analog hyperspectral / spectral-library analysis where calibrated spectra and independent reference materials are available.</td>
+ <td><span class="state">future research candidate</span><p>Check current repository maintenance and licence; never infer mineral phases from Sentinel-2 indices or uncalibrated spectra.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://lunarfm.trillium.tech/" target="_blank" rel="noopener">LunarFM — FDL/Trillium lunar foundation model</a><small>planetary_multimodal_foundation_model_prior_art</small></td>
+ <td>Relevant prior art for multimodal lunar embeddings across orbital imagery, elevation, gravity and spectral sources; inspires spatially aware multimodal candidate discovery.</td>
+ <td><span class="state">research prior art science release access requires request not integrated</span><p>Request science-release terms, model weights, training provenance and licences. Benchmark only against defined tasks/labels and do not treat embeddings as scientific truth or planetary ground truth.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://huggingface.co/nasa-impact" target="_blank" rel="noopener">NASA-IMPACT / IBM Prithvi Earth Observation foundation models</a><small>earth_observation_foundation_model</small></td>
+ <td>Earth-side surface-context segmentation/classification after compatible four-frame HLS V2 inputs and independent task labels are available.</td>
+ <td><span class="state">registry and input readiness only no inference</span><p>Keep Earth-only. Establish spectral/classical baselines and spatial/temporal holdouts before inference or fine-tuning.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/space-ros/demos/tree/main/lunar_terrain" target="_blank" rel="noopener">Space ROS Lunar Terrain Gazebo Demo</a><small>robotics_simulation</small></td>
+ <td>Potential Shackleton-area rover rehearsal using LOLA-derived DEM and ephemeris-driven Sun model; directly relevant to CrewOps and lighting/mobility experiments.</td>
+ <td><span class="state">repository readme audited not built</span><p>Separate optional ROS2/Gazebo/Docker simulation environment; validate DEM resolution, georegistration, sun ephemeris and terrain physics. Do not present its output as flight validation.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/space-ros/demos" target="_blank" rel="noopener">Space ROS Curiosity and Nav2 demos</a><small>rover_navigation_simulation</small></td>
+ <td>Potential Mars terrain navigation rehearsal to study route planning, map inputs, obstacle representation and operator supervision.</td>
+ <td><span class="state">repository readme audited not built</span><p>Use only in a separately pinned ROS2/Gazebo environment; keep simulated robot navigation separate from ANALOG-X terrain screening and actual rover performance.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://nasa.github.io/openmct/" target="_blank" rel="noopener">NASA Open Mission Control Technologies</a><small>mission_telemetry_visualisation</small></td>
+ <td>Potential separate mission/field telemetry workspace for time-series instrument readings, field sessions and CrewOps event timelines.</td>
+ <td><span class="state">api audited not embedded</span><p>Build an adapter using Object Provider, Telemetry Provider and UTC Time Conductor conventions; keep the current static portal and API data contract independent.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://ccsds.org/publications/moims/" target="_blank" rel="noopener">CCSDS 529.1-B-1 Mission Planning and Scheduling Services</a><small>mission_planning_interoperability</small></td>
+ <td>New September 2026 recommended standard relevant to interoperable mission planning/scheduling interfaces and future CrewOps data exchange.</td>
+ <td><span class="state">requirements crosswalk only no conformance</span><p>Review the published standard and map CrewOps task/resource/time structures; a crosswalk is not conformance or certification.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://ccsds.org/" target="_blank" rel="noopener">CCSDS Mission Operations Common Services and information-management standards</a><small>mission_data_interoperability</small></td>
+ <td>Design reference for typed mission events, source identifiers, timestamps, command/telemetry separation and archive interoperability.</td>
+ <td><span class="state">architecture reference only</span><p>Define an internal evidence-bundle manifest and standards crosswalk; do not claim CCSDS compliance without a formal implementation and verification.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://code.nasa.gov/" target="_blank" rel="noopener">NASA Open Source Software Catalog</a><small>open_source_discovery</small></td>
+ <td>Discover NASA-released software relevant to image registration, remote sensing, mapping and mission visualization.</td>
+ <td><span class="state">catalogue audited licenses require per repo review</span><p>Check active upstream release, exact repository licence, dependency notices and software release approval before using code.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://essr.esa.int/" target="_blank" rel="noopener">ESA European Space Software Repository</a><small>space_software_reuse</small></td>
+ <td>Discover European space software and license terms that may support engineering or mission systems work.</td>
+ <td><span class="state">catalogue reference public access limited</span><p>The public portal exposes limited material; full catalogue access and registration may be restricted by ESA eligibility. Do not download or reuse restricted entries without authorised access and licence review.</p></td>
+</tr>
+
+<tr>
+ <td><a href="https://github.com/NASA-IMPACT/hls-project" target="_blank" rel="noopener">NASA/USGS Harmonized Landsat and Sentinel-2</a><small>earth_observation_timeseries</small></td>
+ <td>Produce harmonised four-frame/30 m Earth-side time series suitable for the Prithvi-EO input readiness path.</td>
+ <td><span class="state">target data source not yet ingested as hls tensors</span><p>Create validated HLS V2 temporal stacks, preserve Fmask and reflectance scaling, then compare spectral/classical baselines and independent labels.</p></td>
+</tr></tbody></table></div></section>
+<section class="section"><div class="kicker">04 / Research implementation sequence</div><h2>Build toward a defensible mission-science result.</h2><ol class="sub" style="font-size:12px;line-height:1.9;color:#d4e3e8"><li><b>Verify archive provenance:</b> use PDS registry context/collection identifiers; validate product labels, footprints, calibration and reference frames.</li><li><b>Improve planetary product QA:</b> add USGS Astrogeology STAC asset discovery and accuracy/fitness-for-use metadata to the existing CTX/HiRISE workflows.</li><li><b>Add mobility ground truth:</b> define and permission a geotechnical measurement protocol, then compare field values with image/DEM descriptors.</li><li><b>Build a real lunar rehearsal:</b> evaluate the Space ROS LOLA/Shackleton Gazebo demo and verify DEM/ephemeris provenance before linking it to CrewOps.</li><li><b>Prepare time-series operations views:</b> design an Open MCT adapter for future UTC field observations and CrewOps events.</li><li><b>Standardise exports:</b> make an auditable evidence-bundle manifest, run PDS Validate for PDS4 exports, and complete a CCSDS crosswalk before any conformance claim.</li><li><b>Benchmark foundation models:</b> request LunarFM science release terms, verify model/data licences, and test only against task-specific independent labels.</li></ol></section>
+<section class="section"><div class="kicker">05 / Machine-readable research registers</div><p class="sub"><a href="./data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json">NASA Moon Base crosswalk JSON</a> · <a href="./data/ai/space_research_software_catalog.json">software/data source catalogue JSON</a> · <a href="./docs/NASA_MOON_BASE_ANALOG_CROSSWALK_2026.md">crosswalk methodology and references</a></p></section>
+<footer class="footer"><span>ANALOG-X · Independent research prototype · Not a NASA or ESA product</span><span><a href="./index.html">Return to Mission Control</a> · Updated 11 December 2026</span></footer>
+</div></body></html>
