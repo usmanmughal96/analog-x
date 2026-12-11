@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
   "title": "ANALOG-X space research software and data-source audit",
-  "updated_at_utc": "2026-12-11T13:30:00Z",
+  "updated_at_utc": "2026-12-11T13:40:00Z",
   "scope": "Curated resource audit for the Earth–Moon–Mars analogue challenge. An asset's existence in a catalogue or public repository does not prove current support, mission suitability, legal reuse rights or integration into ANALOG-X. Review repository status, version, licence, provenance and data fitness before adoption.",
   "summary": {
-    "sources_audited": 18,
+    "sources_audited": 20,
     "direct_or_existing_implementation": [
-      "NASA PDS Search API metadata discovery tool in Worker branch"
+      "NASA PDS Search API read-only target/context-to-collection discovery tool in Worker branch",
+      "USGS Astrogeology Planetary ARD read-only STAC collection/item discovery tool in Worker branch"
     ],
     "implementation_candidates": [
-      "USGS Astrogeology ARD STAC",
       "Space ROS lunar terrain simulation",
       "Open MCT UTC telemetry adapter",
       "PDS Validate for future PDS4 exports",
@@ -43,7 +43,7 @@
       "repository_url": "https://github.com/NASA-PDS",
       "api_url": "https://pds.nasa.gov/api/search/1/",
       "project_use": "Discover PDS target, instrument, host, mission/investigation context and corresponding planetary data collections.",
-      "integration_state": "read_only_multistep_archive_search_added_to_agent_worker_branch",
+      "integration_state": "read_only_multistep_archive_search_added_to_agent_worker_branch_not_deployed",
       "reuse_action": "Use official API documentation and source LIDs. Results are metadata only; product labels, footprints, processing levels and calibration must be checked before science use."
     },
     {
@@ -99,8 +99,8 @@
       "url": "https://stac.astrogeology.usgs.gov/docs/",
       "api_url": "https://stac.astrogeology.usgs.gov/docs/reference/api/",
       "project_use": "Discover CTX DTMs, HiRISE observations, THEMIS mosaics and lunar Kaguya/LOLA-derived data through a standards-based search API.",
-      "integration_state": "current_products_referenced_no_live_stac_tool",
-      "reuse_action": "Add a STAC search/projection/accuracy panel and ingest selected assets only after footprint, error, CRS and licence checks."
+      "integration_state": "read_only_collection_and_item_search_added_to_agent_worker_branch_not_deployed",
+      "reuse_action": "Two bounded Worker steps search collections and items; returned metadata only. Add AOI footprint intersection, accuracy/fitness-for-use checks and product provenance before ingesting assets."
     },
     {
       "id": "USGS-PILOT-ISIS",
