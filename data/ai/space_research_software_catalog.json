@@ -1,13 +1,14 @@
 {
   "schema_version": "1.0.0",
   "title": "ANALOG-X space research software and data-source audit",
-  "updated_at_utc": "2026-12-11T13:40:00Z",
+  "updated_at_utc": "2026-12-11",
   "scope": "Curated resource audit for the Earth–Moon–Mars analogue challenge. An asset's existence in a catalogue or public repository does not prove current support, mission suitability, legal reuse rights or integration into ANALOG-X. Review repository status, version, licence, provenance and data fitness before adoption.",
   "summary": {
-    "sources_audited": 20,
+    "sources_audited": 21,
     "direct_or_existing_implementation": [
       "NASA PDS Search API read-only target/context-to-collection discovery tool in Worker branch",
-      "USGS Astrogeology Planetary ARD read-only STAC collection/item discovery tool in Worker branch"
+      "USGS Astrogeology Planetary ARD read-only STAC collection/item discovery tool in Worker branch",
+      "NASA NTRS public citation/abstract search helper and bounded read-only Mission Director tool (branch implementation; deployment/live verification pending)"
     ],
     "implementation_candidates": [
       "Space ROS lunar terrain simulation",
@@ -214,6 +215,16 @@
       "project_use": "Produce harmonised four-frame/30 m Earth-side time series suitable for the Prithvi-EO input readiness path.",
       "integration_state": "target_data_source_not_yet_ingested_as_hls_tensors",
       "reuse_action": "Create validated HLS V2 temporal stacks, preserve Fmask and reflectance scaling, then compare spectral/classical baselines and independent labels."
+    },
+    {
+      "id": "NASA-NTRS-STI-API",
+      "name": "NASA Scientific and Technical Information — NTRS API",
+      "category": "technical_literature_citation_discovery",
+      "url": "https://ntrs.nasa.gov/api/openapi/",
+      "repository_url": "https://ntrs.nasa.gov/",
+      "project_use": "Find NASA technical reports, conference papers and related technical literature relevant to planetary science, mission architecture, analog fieldwork, autonomy and instrument operations; preserve citation identity and report metadata.",
+      "integration_state": "bounded_read_only_citation_search_implemented_in_branch_deployment_pending",
+      "reuse_action": "Use the public citations search endpoint with bounded result count. Return citation page, report ID, title, abstract, publication/distribution dates, STI type, center, subject categories and authors when present. Do not bulk-download full text, infer scientific support from search rank or treat NASA authorship as endorsement."
     }
   ],
   "recommended_sequence": [
