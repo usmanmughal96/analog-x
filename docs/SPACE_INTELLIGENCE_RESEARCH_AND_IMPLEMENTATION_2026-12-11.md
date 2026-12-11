@@ -144,7 +144,7 @@ No QPU result, quantum advantage or speedup should be claimed unless repeatable 
 The repository pins Roman Technical Information release 1.6.0, upstream commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06, and a 22-source selected catalogue. Three representative source excerpts (CCSDS OEM, slew/settle ECSV and WFI QE ECSV) now pass parser-compatibility contracts; see [the report](../data/mission_knowledge/roman_parser_compatibility.json). NASA describes this as technical information for the Roman observatory, WFI and Coronagraph; its v1.6 release is dated 24 July 2026.
 
 Strongest further uses:
-- Parse a Roman CCSDS OEM file as a regression fixture for ephemeris metadata, epoch, frame, units and provenance.
+- Expand the passing Roman OEM excerpt test into a complete CCSDS parser regression suite for ephemeris metadata, epoch, frame, units and provenance.
 - Ingest WFI ECSV/PSF/filter/QE/calibration records into a generic instrument metadata schema.
 - Model versioned spacecraft/instrument capability records.
 - Use slew/settle/visibility tables to test generic scheduling algorithms while keeping Roman-specific constants separate.
