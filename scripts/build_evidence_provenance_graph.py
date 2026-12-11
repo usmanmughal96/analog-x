@@ -17,19 +17,32 @@ REGISTRY = ROOT / "data" / "source_registry.json"
 OUTPUT = ROOT / "data" / "provenance" / "evidence_graph.json"
 
 
-def git_object(path: str) -> tuple[str | None, str | None, int]:
-    """Return Git object type/OID and descendant file count for a repository path."""
-    normalized = path.rstrip("/")
-    target = ROOT / normalized
-    if not normalized or not target.exists():
-        return None, None, 0
-    resolved = subprocess.run(
-        ["git", "rev-parse", f"HEAD:{normalized}"],
+def git_index_tree() -> str:
+    """Return the Git tree for the current index (including staged refreshes)."""
+    return subprocess.run(
+        ["git", "write-tree"],
         cwd=ROOT,
         check=True,
         capture_output=True,
         text=True,
     ).stdout.strip()
+
+
+def git_object(path: str, tree_sha: str) -> tuple[str | None, str | None, int]:
+    """Return Git object type/OID and descendant count from one index snapshot."""
+    normalized = path.rstrip("/")
+    if not normalized:
+        return None, None, 0
+    try:
+        resolved = subprocess.run(
+            ["git", "rev-parse", f"{tree_sha}:{normalized}"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except subprocess.CalledProcessError:
+        return None, None, 0
     object_type = subprocess.run(
         ["git", "cat-file", "-t", resolved],
         cwd=ROOT,
@@ -42,7 +55,7 @@ def git_object(path: str) -> tuple[str | None, str | None, int]:
     if object_type != "tree":
         raise ValueError(f"Unexpected Git object type for {path}: {object_type}")
     listing = subprocess.run(
-        ["git", "ls-tree", "-r", "-z", "--name-only", f"HEAD:{normalized}"],
+        ["git", "ls-tree", "-r", "-z", "--name-only", f"{tree_sha}:{normalized}"],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -50,8 +63,11 @@ def git_object(path: str) -> tuple[str | None, str | None, int]:
     count = sum(1 for item in listing.split(bytes([0])) if item)
     return object_type, resolved, count
 
-
 def build_graph(registry: dict[str, Any]) -> dict[str, Any]:
+    # Resolve every artifact against one snapshot. Dynamic workflows stage their
+    # refreshed outputs before invoking this builder, so the graph fingerprints
+    # the same content that will be committed with the report.
+    tree_sha = git_index_tree()
     states = registry.get("evidence_states", {})
     sources = registry.get("sources", [])
     if not isinstance(sources, list):
@@ -98,7 +114,7 @@ def build_graph(registry: dict[str, Any]) -> dict[str, Any]:
             artifact_path = artifact_path.strip()
             artifact_id = f"artifact:{artifact_path}"
             if artifact_path not in artifact_index:
-                object_type, object_sha1, file_count = git_object(artifact_path)
+                object_type, object_sha1, file_count = git_object(artifact_path, tree_sha)
                 artifact_node = {
                     "id": artifact_id,
                     "type": "artifact",
@@ -129,7 +145,7 @@ def build_graph(registry: dict[str, Any]) -> dict[str, Any]:
         "project": "ANALOG-X Evidence Provenance Graph",
         "status": "source_registry_artifact_links_only",
         "source_registry_git_blob_sha1": subprocess.run(
-            ["git", "rev-parse", "HEAD:data/source_registry.json"],
+            ["git", "rev-parse", f"{tree_sha}:data/source_registry.json"],
             cwd=ROOT, check=True, capture_output=True, text=True,
         ).stdout.strip(),
         "source_state_definitions": states,
