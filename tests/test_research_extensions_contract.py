@@ -51,6 +51,18 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("archive_metadata_discovery_only", worker)
         self.assertIn("metadata_discovery_not_downloaded_not_reprocessed", worker)
 
+    def test_award_readiness_covers_all_ten_categories_and_five_judging_criteria(self):
+        page = (ROOT / "award-readiness.html").read_text(encoding="utf-8")
+        data = json.loads((ROOT / "data/awards/2026_global_award_alignment.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["categories"]), 10)
+        self.assertEqual(len(data["official_judging_criteria"]), 5)
+        self.assertIn("Best Use of Science", page)
+        self.assertIn("Best Use of Data", page)
+        self.assertIn("Local Impact", page)
+        self.assertIn("not a NASA", page.lower())
+        self.assertIn("award-readiness.html", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("award-readiness.html", (ROOT / "service-worker.js").read_text(encoding="utf-8"))
+
     def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
         script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
         protocol = (ROOT / "docs/ANALOG_SCOUTS_PROTOCOL.md").read_text(encoding="utf-8")
