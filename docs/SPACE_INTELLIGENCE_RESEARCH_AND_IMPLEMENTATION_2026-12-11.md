@@ -18,7 +18,7 @@ The goal is not to make one LLM claim it is superintelligent. The goal is a syst
 | Deterministic science specialists | Terrain morphology, NASA POWER climate/campaign context, Sentinel-2 surface screening and evidence-integrity checks | Code-defined analyses; not separate trained AI models |
 | Mission Director | Optional Cloudflare Workers AI endpoint using one hosted model and an allow-listed tool loop | Worker code is in the repository; live deployment requires owner-controlled credentials and endpoint verification |
 | Specialist orchestration | Standard and Deep modes; Deep dispatches three role prompts concurrently | The three roles use the same hosted model. They are advisory prompts, not independent models or human specialists. |
-| Tools | Nine allow-listed science/catalogue tools, one tool round and at most three tool calls | No mission commands, physical actuation or automatic reviewer invitations |
+| Tools | Eleven allow-listed tools, one tool round and at most three tool calls | The original nine science tools plus read-only NASA PDS context/collection discovery and USGS Astrogeology ARD STAC collection/item discovery; no asset download, mission commands or physical actuation |
 | Science Library | BM25 retrieval with 161 versioned passages across eight project documents | Lexical retrieval only; no embedding/vector index, external literature corpus or scientific truth score |
 | Run provenance | Bounded run manifest, tool trace, candidate list and exact URL-membership audit | URL presence does not prove that it supports a sentence. Manifests are returned to the caller, not yet a complete persisted evaluation corpus. |
 | Earth foundation models | Prithvi-EO 2.0 and Prithvi-WxC model catalogue/readiness | No checkpoint download, inference, fine-tuning or accuracy result. Prithvi is Earth-domain context, not a lunar/Martian classifier. |
@@ -26,6 +26,8 @@ The goal is not to make one LLM claim it is superintelligent. The goal is a syst
 | Roman | 22 pinned engineering-reference entries from Roman Observatory, WFI and Coronagraph source families | Reference-only. Not Moon/Mars physics, a live mission ephemeris service or field-instrument calibration. |
 | Human/citizen science | CrewOps tabletop mission-science exercises and Analog Scouts local annotation pilot | Not certified astronaut training; no consensus or independent labels are claimed. |
 | Field operations | Measurement methods, equipment matrix, strict measurement contract and empty capture bundle | No physical ANALOG-X field records, instrument calibration or samples. |
+
+Two archive-discovery tools have now been added to the Worker source: `search_planetary_archive` performs bounded PDS context-to-collection resolution; `search_usgs_planetary_ard` discovers USGS Astrogeology STAC collections/items and returns selected metadata (footprint, date, platform, instrument, GSD and projection). Both are read-only, metadata-only and not live until the Worker is deployed. Neither downloads, calibrates or validates imagery. Product footprint/AOI intersection and product-level accuracy/calibration review remain separate gates.
 
 The main orchestration is in agent-worker/index.js and agent-worker/orchestration.mjs. The architecture and disclosure documents remain the authority for model/tool limits.
 
