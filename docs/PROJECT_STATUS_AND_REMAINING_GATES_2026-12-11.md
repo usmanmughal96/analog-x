@@ -25,7 +25,7 @@ There is no single universal field schema for every dataset in the application. 
 | Geolocation definition | **13 properties** | WGS84 position, accuracy, method, frame/epoch, elevation/reference, GNSS fix and check-point context |
 | Instrument definition | **12 properties** | Identity, model/serial, measurement role, calibration, checks, operator and supported units |
 | Sample definition | **17 properties** | Material, method, depth, mass, collector, time, permissions, container/seal, custody and file links |
-| Other nested definitions | **22 properties** | Uncertainty (5), custody event (6), raw file (8) and reviewer record (8) totals 27; the count is shown separately in the source schema and should not be treated as additional measurement domains |
+| Other nested definitions | **27 properties** | Uncertainty (5), custody event (6), raw file (8) and reviewer record (8) are reusable nested structures, separate from measurement domains |
 | FastAPI record input | **13 explicitly declared base fields** | Pydantic allows additional fields and stores them in the JSON payload; it is not a substitute for the strict nested measurement validator |
 | Registered evidence sources | **48 records** | Each source has provider/state/coverage/limitations and declared artifact links |
 | Source-registry metadata keys | **48 distinct names** | Union of the metadata keys present across source records; individual source records use only a subset |
