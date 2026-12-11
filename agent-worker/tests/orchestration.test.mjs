@@ -271,9 +271,9 @@ test("NASA PDS context URL is GET-compatible, keyword-encoded and bounded", () =
   assert.equal(url.origin, "https://pds.nasa.gov");
   assert.equal(url.pathname, "/api/search/1/products");
   assert.equal(url.searchParams.get("limit"), "10");
-  assert.equal(url.searchParams.get("keywords"), 'Mars " OR product_class eq "Product_Collection"');
+  assert.equal(url.searchParams.get("keywords"), "Mars OR product_class eq Product_Collection");
   assert.match(url.searchParams.get("q"), /product_class eq "Product_Context"/);
-  assert.match(url.searchParams.get("q"), /context:target:\\*/);
+  assert.match(url.searchParams.get("q"), /context:target:\*/);
   assert.throws(() => buildPdsContextSearchUrl({ contextType: "collection", keywords: "Mars" }), /Unsupported/);
 });
 
