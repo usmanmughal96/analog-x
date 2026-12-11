@@ -502,16 +502,67 @@ class IndependentReviewReleaseGateTests(unittest.TestCase):
         measurement_bundle = copy.deepcopy(measurement_bundle)
         record = {
             "observation_id": "obs-001",
-            "review_status": "independently_reviewed",
-            "measurements": [{"measurement_id": "m-001", "value": 1.2, "unit": "mm"}],
+            "station_id": "station-001",
+            "candidate_id": "candidate-001",
+            "observed_at_utc": "2026-12-10T12:00:00Z",
+            "measurement_time_utc": "2026-12-10T12:01:00Z",
+            "observer_ids": ["observer-001"],
+            "observation_kind": "instrument_measurement",
+            "geolocation": {
+                "latitude_wgs84_deg": 25.0,
+                "longitude_wgs84_deg": 66.0,
+                "horizontal_accuracy_m": 0.5,
+                "coordinate_method": "rtk",
+                "reference_frame": "WGS 84",
+                "height_m": None,
+                "height_reference": "not_measured",
+            },
+            "measurements": [{
+                "measurement_id": "m-001",
+                "domain": "grain_size",
+                "status": "measured",
+                "measurement_type": "quantitative_instrument",
+                "method_or_standard": "documented field method",
+                "measured_at_utc": "2026-12-10T12:01:00Z",
+                "unit": "mm",
+                "value": 1.2,
+                "instrument_id": "instrument-001",
+                "repeat_group_id": "repeat-001",
+                "replicate_index": 1,
+                "replicate_kind": "single",
+            }],
+            "photo_ids": [],
+            "sample_ids": [],
             "instrument_ids": ["instrument-001"],
+            "review_status": "independently_reviewed",
+            "interpretation_separation": "Direct observation, instrument measurement, laboratory result and interpretation are stored as separate fields/records.",
         }
         ledger_record = {"observation_id": "obs-001"}
         observations["observations"] = [ledger_record]
         measurement_bundle["status"] = "independently_reviewed"
         measurement_bundle["observations"] = [record]
-        measurement_bundle["instruments"] = [{"instrument_id": "instrument-001"}]
-        measurement_bundle["raw_files"] = [{"raw_file_id": "raw-001"}]
+        measurement_bundle["instruments"] = [{
+            "instrument_id": "instrument-001",
+            "make": "Example",
+            "model": "Field Meter",
+            "serial_number": "SERIAL-001",
+            "measurement_role": "grain size",
+            "calibration_status": "calibrated",
+            "calibration_date_utc": "2026-12-01T00:00:00Z",
+            "calibration_reference": "CAL-001",
+            "field_check_result": "passed",
+            "operator_id": "operator-001",
+            "units_supported": ["mm"],
+        }]
+        measurement_bundle["raw_files"] = [{
+            "raw_file_id": "raw-001",
+            "relative_path_or_uri": "raw/field-reading.csv",
+            "sha256": "a" * 64,
+            "media_type": "text/csv",
+            "captured_at_utc": "2026-12-10T12:01:00Z",
+            "created_by": "operator-001",
+            "is_original_unmodified": True,
+        }]
         report = build_report(notice, blind, atfa, labels, observations, measurement_bundle)
         self.assertTrue(report["readiness"]["project_field_validation_claim_allowed"])
         self.assertTrue(report["field_validation_gate"]["project_field_validation_claim_allowed"])
