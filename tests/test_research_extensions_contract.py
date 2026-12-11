@@ -27,10 +27,13 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
             self.assertIn(phrase, slides[5])
-        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "9 bounded tools", "14 evaluation cases", "3 parser fixtures", "118 schema property slots"):
+        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "9 bounded tools", "14 evaluation cases", "3 parser fixtures", "118 schema property slots", "11 field domains", "PDS", "USGS ARD"):
             self.assertIn(phrase, slides[5])
         self.assertIn("PROTOTYPES", slides[6])
         self.assertIn("quantum advantage", slides[6].lower())
+        self.assertIn("mission-architecture.html", demo)
+        self.assertIn("NASA PDS", demo)
+        self.assertIn("11 field domains", demo)
 
     def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
         script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
@@ -87,7 +90,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v41"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v42"', service_worker)
         app_files = service_worker.split("const DATA_FILES", 1)[0]
         self.assertIn('"./demo.html"', app_files)
         data_files = service_worker.split("const DATA_FILES", 1)[1]
