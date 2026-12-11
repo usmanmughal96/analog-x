@@ -200,6 +200,21 @@ def build_report(
             if not isinstance(row, dict) or row.get("review_status") != "independently_reviewed":
                 measurement_rows_reviewed = False
                 break
+            review = row.get("review")
+            if not (
+                isinstance(review, dict)
+                and review.get("reviewer_id")
+                and review.get("qualification")
+                and review.get("affiliation")
+                and _utc_timestamp(review.get("review_time_utc"))
+                and review.get("review_scope")
+                and isinstance(review.get("evidence_refs"), list)
+                and len(review["evidence_refs"]) > 0
+                and review.get("conflict_of_interest") is not None
+                and review.get("decision") == "accepted_with_scope"
+            ):
+                measurement_rows_reviewed = False
+                break
             if not all(row.get(key) for key in ("observation_id", "station_id", "candidate_id", "observation_kind", "interpretation_separation")):
                 measurement_rows_reviewed = False
                 break
@@ -286,7 +301,7 @@ def build_report(
     if measurement_bundle.get("status") != "independently_reviewed":
         field_gate_reasons.append("structured measurement bundle is not marked independently_reviewed")
     if not measurement_rows_reviewed:
-        field_gate_reasons.append("every measurement record must have measurements, registered instruments and independently_reviewed status")
+        field_gate_reasons.append("every measurement record must have measurements, registered instruments and an accepted_with_scope independent reviewer decision")
     if instrument_count == 0:
         field_gate_reasons.append("no registered field instruments are present")
     if not raw_files_verified:
