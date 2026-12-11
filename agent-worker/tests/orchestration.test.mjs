@@ -7,7 +7,11 @@ import {
   searchRomanEngineeringReference,
   buildDeepAgentTasks,
   auditGeneratedCitations,
-  buildRunManifest
+  buildRunManifest,
+  buildPdsContextSearchUrl,
+  buildPdsCollectionSearchUrl,
+  normalizePdsSearchResponse,
+  isValidPdsContextLid
 } from "../orchestration.mjs";
 
 const modelRegistry = {
@@ -256,3 +260,67 @@ test("Deep manifest records five-call ceiling and advisory parallel reviews", ()
   assert.equal(manifest.phases.find(x => x.id === "independent_human_review").status, "not_performed");
 });
 
+
+
+test("NASA PDS context URL is GET-compatible, keyword-encoded and bounded", () => {
+  const url = new URL(buildPdsContextSearchUrl({
+    contextType: "target",
+    keywords: 'Mars " OR product_class eq "Product_Collection"',
+    limit: 99
+  }));
+  assert.equal(url.origin, "https://pds.nasa.gov");
+  assert.equal(url.pathname, "/api/search/1/products");
+  assert.equal(url.searchParams.get("limit"), "10");
+  assert.equal(url.searchParams.get("keywords"), 'Mars " OR product_class eq "Product_Collection"');
+  assert.match(url.searchParams.get("q"), /product_class eq "Product_Context"/);
+  assert.match(url.searchParams.get("q"), /context:target:\\*/);
+  assert.throws(() => buildPdsContextSearchUrl({ contextType: "collection", keywords: "Mars" }), /Unsupported/);
+});
+
+test("NASA PDS collection URL accepts validated context LIDs only", () => {
+  const url = new URL(buildPdsCollectionSearchUrl({
+    targetLids: [
+      "urn:nasa:pds:context:target:planet.mars::1.0",
+      "https://evil.example/inject"
+    ],
+    instrumentLids: ["urn:nasa:pds:context:instrument:mro.hirise"],
+    keywords: "calibrated imagery",
+    limit: 4
+  }));
+  const query = url.searchParams.get("q");
+  assert.match(query, /product_class eq "Product_Collection"/);
+  assert.match(query, /ref_lid_target eq "urn:nasa:pds:context:target:planet.mars"/);
+  assert.match(query, /ref_lid_instrument eq "urn:nasa:pds:context:instrument:mro.hirise"/);
+  assert.doesNotMatch(query, /evil|https/);
+  assert.equal(url.searchParams.get("keywords"), "calibrated imagery");
+  assert.equal(url.searchParams.get("limit"), "4");
+  assert.throws(() => buildPdsCollectionSearchUrl({ targetLids: ["https://evil.example"] }), /validated/);
+});
+
+test("NASA PDS results are reduced to source metadata fields", () => {
+  const records = normalizePdsSearchResponse({
+    data: [
+      {
+        title: "Mars HiRISE calibrated collection",
+        lid: "urn:nasa:pds:context:collection:some.bundle",
+        product_class: "Product_Collection",
+        ref_lid_target: "urn:nasa:pds:context:target:planet.mars",
+        ops: { secret: "not exposed" },
+        arbitrary_private_field: "must not leak"
+      },
+      { arbitrary_private_field: "no PDS identity" }
+    ]
+  }, 5);
+  assert.equal(records.length, 1);
+  assert.equal(records[0].title, "Mars HiRISE calibrated collection");
+  assert.equal(records[0].ref_lid_target, "urn:nasa:pds:context:target:planet.mars");
+  assert.equal(records[0].arbitrary_private_field, undefined);
+  assert.equal(records[0].ops, undefined);
+});
+
+test("PDS context identifiers reject wrong types and unsafe identifiers", () => {
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars", "target"), true);
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars::1.0", "target"), true);
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:instrument:mro.hirise", "target"), false);
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars OR true", "target"), false);
+});
