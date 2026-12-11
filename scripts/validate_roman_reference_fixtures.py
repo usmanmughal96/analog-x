@@ -66,7 +66,9 @@ def parse_ecsv_excerpt(path: Path, expected_columns: int) -> dict[str, Any]:
     for line in lines:
         match = re.match(r"^#\s*-\s*\{name:\s*(.*?),\s*unit:\s*([^,}]*),", line)
         if match:
-            metadata_rows.append((match.group(1).strip(), match.group(2).strip().strip("'\\"")))
+            raw_unit = match.group(2).strip()
+            unit = raw_unit.strip(chr(39)).strip(chr(34))
+            metadata_rows.append((match.group(1).strip(), unit))
     data_start = next((i for i, line in enumerate(lines) if line and not line.startswith("#")), None)
     if data_start is None:
         raise ValueError(f"{path.name} has no CSV header")
