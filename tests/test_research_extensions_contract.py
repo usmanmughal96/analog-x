@@ -27,7 +27,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
             self.assertIn(phrase, slides[5])
-        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "9 bounded tools", "14 evaluation cases", "3 parser fixtures", "118 schema property slots", "11 field domains", "PDS", "USGS ARD"):
+        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "9 bounded tools", "14 evaluation cases", "3 parser fixtures", "118 schema property slots", "11 field domains", "PDS", "USGS Astrogeology ARD"):
             self.assertIn(phrase, slides[5])
         self.assertIn("PROTOTYPES", slides[6])
         self.assertIn("quantum advantage", slides[6].lower())
