@@ -34,7 +34,10 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("quantum advantage", slides[6].lower())
         self.assertIn("mission-architecture.html", demo)
         self.assertIn("NASA PDS", demo)
+        self.assertIn("NASA NTRS", demo)
+        self.assertIn("15 evaluation cases", slides[5])
         self.assertIn("11 field domains", demo)
+        self.assertIn("NASA NTRS", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_mission_architecture_crosswalk_and_archive_tools_are_explicit(self):
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -47,6 +50,10 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("geotechnical_mobility", crosswalk)
         self.assertIn("Nine workflows", playbooks)
         self.assertIn("PB-08", playbooks)
+        self.assertIn("PB-09", playbooks)
+        self.assertIn("NASA NTRS", playbooks)
+        self.assertIn('name: "search_nasa_ntrs"', worker)
+        self.assertIn("buildNtrsSearchUrl", orchestration)
         self.assertIn('name: "search_planetary_archive"', worker)
         self.assertIn('name: "search_usgs_planetary_ard"', worker)
         self.assertIn("archive_metadata_discovery_only", worker)
