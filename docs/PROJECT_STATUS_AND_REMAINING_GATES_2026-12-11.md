@@ -59,7 +59,7 @@ The LROC Shackleton record confirms the raw value 1 alongside coverage and geome
 
 ## Work that can continue without inventing observations
 
-1. Re-run the failed Earth-observation refresh after the upstream Planetary Computer SAS-token endpoint recovers. The 11 December attempt returned repeated HTTP 502 responses during Sentinel-2 quicklook retrieval; preserve prior validated outputs until a complete run passes.
+1. Re-run the failed Earth-observation refresh after the upstream Planetary Computer SAS-token endpoint recovers. The 11 December attempt returned repeated HTTP 502 responses during Sentinel-2 quicklook retrieval; preserve prior validated outputs until a complete run passes. The same audit window recorded a no-response `RemoteDisconnected` for the legacy Coastal page; the validator now recognises this exact class of transient transport failure while continuing to require every current Space 4 Climate page to return HTTP 200.
 2. Finish and archive the controlled 4/6/8-candidate exact/MILP/local-QAOA scaling study. It is synthetic optimisation research, not planetary validation.
 3. Expand Site04 sampling after a DEM coverage/support audit; publish checkpoint locations, coverage and uncertainty rather than merely increasing point count.
 4. Add Diviner model-fit/calibration uncertainty only when source-native diagnostics support it.
