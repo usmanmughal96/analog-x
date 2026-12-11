@@ -32,6 +32,7 @@ There is no single universal field schema for every dataset in the application. 
 | Mission Director tools | **9 allow-listed tools** | Read/research tools, not physical actuation |
 | Science Library | **161 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
 | Roman technical references | **22 pinned entries** | Observatory/WFI/Coronagraph engineering reference records |
+| Roman parser fixtures | **3 representative files** | CCSDS OEM 2.0 + two ECSV 1.0 formats pass structural/parser tests; reference-only, not mission or calibration data |
 | Space Intelligence evaluation cases | **14 cases** | Specification only; model evaluations have not yet been run/scored |
 
 **Counting note:** nested property declarations may reuse a property name in different object types. That is why the schema contains 118 property declarations but 111 distinct names. The 13 FastAPI base fields are not added to the 118: that endpoint is a separate transport/storage contract, supports extra JSON payload keys, and does not yet enforce every nested scientific schema rule server-side.
