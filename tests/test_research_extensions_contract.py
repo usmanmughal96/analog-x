@@ -60,7 +60,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("Best Use of Science", page)
         self.assertIn("Best Use of Data", page)
         self.assertIn("Local Impact", page)
-        self.assertIn("not a NASA", page.lower())
+        self.assertIn("not nasa scores", page.lower())
         self.assertIn("award-readiness.html", (ROOT / "index.html").read_text(encoding="utf-8"))
         self.assertIn("award-readiness.html", (ROOT / "service-worker.js").read_text(encoding="utf-8"))
 
