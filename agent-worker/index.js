@@ -1,4 +1,4 @@
-import { searchFoundationModels, searchFieldMethods, searchRomanEngineeringReference, buildDeepAgentTasks, auditGeneratedCitations, buildRunManifest, buildPdsContextSearchUrl, buildPdsCollectionSearchUrl, normalizePdsSearchResponse, buildUsgsStacCollectionsUrl, buildUsgsStacSearchUrl, normalizeUsgsStacCollections, normalizeUsgsStacSearchResponse } from "./orchestration.mjs";
+import { searchFoundationModels, searchFieldMethods, searchRomanEngineeringReference, buildDeepAgentTasks, auditGeneratedCitations, buildRunManifest, buildPdsContextSearchUrl, buildPdsCollectionSearchUrl, normalizePdsSearchResponse, buildUsgsStacCollectionsUrl, buildUsgsStacSearchUrl, normalizeUsgsStacCollections, normalizeUsgsStacSearchResponse, buildNtrsSearchUrl, normalizeNtrsCitations } from "./orchestration.mjs";
 
 const MODEL = "@cf/openai/gpt-oss-20b";
 const DEFAULT_DATA_BASE = "https://usmanmughal96.github.io/analog-x";
@@ -140,6 +140,18 @@ const TOOL_DEFINITIONS = [
       },
       required: ["target_body"]
     }
+  },
+  {
+    name: "search_nasa_ntrs",
+    description: "Search NASA's public Technical Reports Server for citation metadata relevant to planetary science, analog research, mission architecture, autonomy or field operations. Returns bounded citation records, abstracts, report identifiers and canonical NTRS citation pages; it does not download full text, validate a claim or substitute for expert review.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Focused technical-literature query, 3 to 240 characters." },
+        limit: { type: "integer", minimum: 1, maximum: 10 }
+      },
+      required: ["query"]
+    }
   }
 ];
 
@@ -209,6 +221,58 @@ async function fetchUsgsStacJson(url) {
   });
   if (!response.ok) return { status: "upstream_http_error", status_code: response.status, payload: null };
   return { status: "search_completed", payload: await response.json() };
+}
+
+async function searchNasaNtrs(args = {}) {
+  const query = String(args.query || "").trim().slice(0, 240);
+  if (query.length < 3) return { status: "invalid_query", query, results: [] };
+  const limit = Number.isInteger(args.limit) ? Math.max(1, Math.min(10, args.limit)) : 5;
+  const url = buildNtrsSearchUrl({ query, limit });
+  try {
+    const response = await fetch(url, {
+      headers: { "Accept": "application/json", "User-Agent": "ANALOG-X-Agent/1.0" },
+      signal: AbortSignal.timeout(12000),
+      cf: { cacheTtl: 1800, cacheEverything: true }
+    });
+    if (!response.ok) {
+      return {
+        status: "upstream_http_error",
+        status_code: response.status,
+        query,
+        results: [],
+        provenance: { provider: "NASA Scientific and Technical Information Program", api_url: "https://ntrs.nasa.gov/api/citations/search" },
+        limits: ["An upstream error is not evidence that no relevant NASA technical reports exist."]
+      };
+    }
+    const payload = await response.json();
+    return {
+      status: "citation_search_completed",
+      query,
+      total_matches: Number.isFinite(Number(payload?.stats?.total)) ? Number(payload.stats.total) : null,
+      returned_count: normalizeNtrsCitations(payload, limit).length,
+      results: normalizeNtrsCitations(payload, limit),
+      provenance: {
+        provider: "NASA Scientific and Technical Information (STI) Program",
+        api_url: "https://ntrs.nasa.gov/api/citations/search",
+        documentation: "https://ntrs.nasa.gov/api/openapi/",
+        record_policy: "Canonical citation pages are returned; full-text documents are not downloaded."
+      },
+      interpretation_limits: [
+        "NTRS search results are citation metadata and abstracts, not ANALOG-X measurements or independent validation.",
+        "A NASA-hosted report may still be historical, mission-specific, preliminary or outside the requested scientific scope; inspect its methods, revision, assumptions and cited sources.",
+        "Record distribution and copyright conditions must be checked before reusing or redistributing full text."
+      ]
+    };
+  } catch (error) {
+    return {
+      status: "upstream_unavailable",
+      query,
+      results: [],
+      error: String(error?.message || error).slice(0, 180),
+      provenance: { provider: "NASA Scientific and Technical Information (STI) Program", api_url: "https://ntrs.nasa.gov/api/citations/search" },
+      limits: ["Retry the public service later; network failure is not evidence that no relevant reports exist."]
+    };
+  }
 }
 
 async function searchUsgsPlanetaryArd(args = {}) {
@@ -863,6 +927,8 @@ async function executeTool(name, args, context, missionTarget, candidateIds, env
       return searchPlanetaryArchive(args);
     case "search_usgs_planetary_ard":
       return searchUsgsPlanetaryArd(args);
+    case "search_nasa_ntrs":
+      return searchNasaNtrs(args);
     default:
       throw new Error("Tool not allow-listed: " + name);
   }
@@ -995,6 +1061,7 @@ async function runMissionAgent(env, body, context, candidateIds, agents) {
     "Use the field-method registry to propose measurements and calibration checks only. Never imply a sample, GNSS station, repeat measurement or field observation exists unless a recorded observation proves it.",
     "Use search_planetary_archive for read-only PDS archive discovery when Moon/Mars imagery, instruments or mission collections are relevant. It resolves PDS target context, optionally instruments/platforms/investigations, then queries matching collections. Treat results as metadata-only; verify product labels, footprint, processing level, calibration, geometry and reference frame before using a product as evidence.",
     "Use search_usgs_planetary_ard for read-only USGS Astrogeology STAC discovery when Moon/Mars analysis-ready observations or terrain products are relevant. It can identify collections and return footprint/date/platform/instrument/gsd/projection metadata; it does not download or validate the product. Do not claim AOI intersection until a footprint intersection is actually calculated in compatible coordinates.",
+    "Use search_nasa_ntrs when NASA technical reports or historical engineering literature may help answer a scoped question. Treat results as citation metadata and abstracts only: prefer canonical citation pages, inspect report date/revision, methods, assumptions and applicability, and do not download full text or treat NASA authorship/search rank as validation.",
     "Distinguish each software agent role from an independent trained model. The deterministic specialists are not separate LLMs. Do not describe this bounded orchestrator as AGI or superintelligence.",
     "Do not issue mission commands or external side effects. Escalate physical operations, labels, expert-review and safety decisions to qualified humans.",
     "If the user supplies a new Earth coordinate, call scout_earth_coordinate before assessing it. Never invent coordinates; request them only when the task lacks a supplied location.",
@@ -1097,7 +1164,7 @@ export default {
         service: "ANALOG-X Agent API", model: MODEL,
         free_tier_note: "Cloudflare Workers AI Free allocation is limited to 10,000 Neurons/day; requests may be throttled or fail when the account quota is exhausted.",
         data_base_url: env.DATA_BASE_URL || DEFAULT_DATA_BASE,
-        capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval", "IBM-NASA Prithvi model-compatibility registry", "field equipment and calibration method lookup", "bounded run manifests and citation-membership audit", "Roman engineering reference lookup", "optional deep multi-agent review mode", "read-only NASA PDS target/instrument/mission context and collection discovery", "read-only USGS Astrogeology planetary ARD STAC collection and item discovery"],
+        capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval", "IBM-NASA Prithvi model-compatibility registry", "field equipment and calibration method lookup", "bounded run manifests and citation-membership audit", "Roman engineering reference lookup", "optional deep multi-agent review mode", "read-only NASA PDS target/instrument/mission context and collection discovery", "read-only USGS Astrogeology planetary ARD STAC collection and item discovery", "read-only NASA NTRS technical citation and abstract search"],
         version: "1.5.0"
       }, 200, cors);
     }
