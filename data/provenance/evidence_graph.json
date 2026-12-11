@@ -1082,6 +1082,57 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:nasa_ntrs",
+      "type": "source",
+      "source_id": "nasa_ntrs",
+      "name": "NASA Scientific and Technical Information Program — Technical Reports Server",
+      "provider": "NASA STI Program",
+      "evidence_state": "planned",
+      "evidence_state_definition": "Integration or processing is designed but not yet executed/verified.",
+      "data_type": "Public technical-report citation metadata and abstracts",
+      "resolution": "Not applicable; bibliographic records and abstract text",
+      "coverage": "Public NTRS citation search; record-level distribution, publication date, STI type, center, subject categories and report identifiers vary by record.",
+      "url": "https://ntrs.nasa.gov/",
+      "doi_or_identifier": "NASA NTRS public citations API; OpenAPI https://ntrs.nasa.gov/api/openapi/",
+      "limitations": [
+        "Mission Director integration is implemented in the documentation branch but is not yet deployed or live-query verified.",
+        "Search results are citation metadata and abstracts, not project observations or scientific validation.",
+        "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
+        "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "artifact:agent-worker/index.js",
+      "type": "artifact",
+      "path": "agent-worker/index.js",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "356c4da4395c285bce8e96b0c9617f11356b2796",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:agent-worker/orchestration.mjs",
+      "type": "artifact",
+      "path": "agent-worker/orchestration.mjs",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "ab1f015363bb2447d84e178979cce7521b1f2a62",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:agent-worker/tests/orchestration.test.mjs",
+      "type": "artifact",
+      "path": "agent-worker/tests/orchestration.test.mjs",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "4e0298f414ccc898d39fdae338b35e6a4b286c86",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/global_discovery/global_discovery.json",
       "type": "artifact",
       "path": "data/global_discovery/global_discovery.json",
@@ -1810,57 +1861,6 @@
       "git_object_sha1": "8ca690dcadf2bf8613faa876760a1d4088565fb4",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
-    },
-    {
-      "id": "source:nasa_ntrs",
-      "type": "source",
-      "source_id": "nasa_ntrs",
-      "name": "NASA Scientific and Technical Information Program — Technical Reports Server",
-      "provider": "NASA STI Program",
-      "evidence_state": "planned",
-      "evidence_state_definition": "Integration or processing is designed but not yet executed/verified.",
-      "data_type": "Public technical-report citation metadata and abstracts",
-      "resolution": "Not applicable; bibliographic records and abstract text",
-      "coverage": "Public NTRS citation search; record-level distribution, publication date, STI type, center, subject categories and report identifiers vary by record.",
-      "url": "https://ntrs.nasa.gov/",
-      "doi_or_identifier": "NASA NTRS public citations API; OpenAPI https://ntrs.nasa.gov/api/openapi/",
-      "limitations": [
-        "Mission Director integration is implemented in the documentation branch but is not yet deployed or live-query verified.",
-        "Search results are citation metadata and abstracts, not project observations or scientific validation.",
-        "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
-        "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
-      ],
-      "source_registry_path": "data/source_registry.json"
-    },
-    {
-      "id": "artifact:agent-worker/index.js",
-      "type": "artifact",
-      "path": "agent-worker/index.js",
-      "availability": "present",
-      "git_object_type": "blob",
-      "git_object_sha1": "356c4da4395c285bce8e96b0c9617f11356b2796",
-      "descendant_file_count": 1,
-      "checksum_semantics": "Git object SHA-1 identifies the repository blob; it is not a SHA-256 checksum of raw scientific pixels."
-    },
-    {
-      "id": "artifact:agent-worker/orchestration.mjs",
-      "type": "artifact",
-      "path": "agent-worker/orchestration.mjs",
-      "availability": "present",
-      "git_object_type": "blob",
-      "git_object_sha1": "ab1f015363bb2447d84e178979cce7521b1f2a62",
-      "descendant_file_count": 1,
-      "checksum_semantics": "Git object SHA-1 identifies the repository blob; it is not a SHA-256 checksum of raw scientific pixels."
-    },
-    {
-      "id": "artifact:agent-worker/tests/orchestration.test.mjs",
-      "type": "artifact",
-      "path": "agent-worker/tests/orchestration.test.mjs",
-      "availability": "present",
-      "git_object_type": "blob",
-      "git_object_sha1": "4e0298f414ccc898d39fdae338b35e6a4b286c86",
-      "descendant_file_count": 1,
-      "checksum_semantics": "Git object SHA-1 identifies the repository blob; it is not a SHA-256 checksum of raw scientific pixels."
     }
   ],
   "edges": [
