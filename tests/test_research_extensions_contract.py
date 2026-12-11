@@ -17,7 +17,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
             "--submit-hardware-job",
             "No IBM QPU job or quantum advantage is claimed.",
             "118 property slots (111 distinct names)",
-            "14 source-grounded benchmark cases",
+            "15 source-grounded benchmark cases",
             "3 representative OEM/ECSV parser fixtures pass",
         ):
             self.assertIn(phrase, readme)
@@ -28,7 +28,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
             self.assertIn(phrase, slides[5])
-        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "9 bounded tools", "14 evaluation cases", "3 parser fixtures", "118 schema property slots", "11 field domains", "PDS", "USGS Astrogeology ARD"):
+        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "12 bounded tools", "15 evaluation cases", "3 parser fixtures", "118 schema property slots", "11 field domains", "PDS", "USGS Astrogeology ARD"):
             self.assertIn(phrase, slides[5])
         self.assertIn("PROTOTYPES", slides[6])
         self.assertIn("quantum advantage", slides[6].lower())
@@ -45,7 +45,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("mission-architecture.html", index_html)
         self.assertIn("NASA Moon Base User", crosswalk)
         self.assertIn("geotechnical_mobility", crosswalk)
-        self.assertIn("Eight workflows", playbooks)
+        self.assertIn("Nine workflows", playbooks)
         self.assertIn("PB-08", playbooks)
         self.assertIn('name: "search_planetary_archive"', worker)
         self.assertIn('name: "search_usgs_planetary_ard"', worker)
