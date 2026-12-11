@@ -527,6 +527,7 @@ class IndependentReviewReleaseGateTests(unittest.TestCase):
                 "unit": "mm",
                 "value": 1.2,
                 "instrument_id": "instrument-001",
+                "uncertainty": None,
                 "repeat_group_id": "repeat-001",
                 "replicate_index": 1,
                 "replicate_kind": "single",
