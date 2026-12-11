@@ -141,7 +141,7 @@ No QPU result, quantum advantage or speedup should be claimed unless repeatable 
 
 ## 7. Roman Space Telescope: engineering knowledge and parser validation
 
-The repository already pins Roman Technical Information release 1.6.0, upstream commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06, and a 22-source selected catalogue. NASA describes this as technical information for the Roman observatory, WFI and Coronagraph; its v1.6 release is dated 24 July 2026.
+The repository pins Roman Technical Information release 1.6.0, upstream commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06, and a 22-source selected catalogue. Three representative source excerpts (CCSDS OEM, slew/settle ECSV and WFI QE ECSV) now pass parser-compatibility contracts; see [the report](../data/mission_knowledge/roman_parser_compatibility.json). NASA describes this as technical information for the Roman observatory, WFI and Coronagraph; its v1.6 release is dated 24 July 2026.
 
 Strongest further uses:
 - Parse a Roman CCSDS OEM file as a regression fixture for ephemeris metadata, epoch, frame, units and provenance.
@@ -178,7 +178,7 @@ A mission-specific lunar run still needs a real operator-declared UTC interval, 
 2. Execute the new agent benchmark against deterministic-only, Standard and Deep modes; include blind semantic citation review. Promote a mode only if it improves measured performance without weakening abstention.
 3. Operationalize the Mission Director with owner-managed Cloudflare deployment, restricted tools, rate limits, run storage and health checks.
 4. Benchmark BM25; add structured tables and section IDs; only add embeddings/pgvector if retrieval/citation tests improve.
-5. Integrate Roman OEM/ECSV parser fixtures for time/frame/unit/provenance handling.
+5. **Expand the now-passing Roman parser fixtures:** the pinned OEM/ECSV excerpts validate time/frame/units and detector-column handling. Next parse complete pinned files with a full CCSDS/ECSV library and retain Roman-only namespaces; no Roman values enter planetary or field evidence.
 6. Run an Earth-only Prithvi pilot with HLS time stacks, independent labels and held-out regions.
 7. Finish QAOA scaling: exact/MILP/QAOA same-input comparison; then one approved IBM Open Plan run if the owner provides credentials.
 8. Activate independent review and one permitted field campaign. No labels or field-validation claims until actual records and qualified decisions exist.
