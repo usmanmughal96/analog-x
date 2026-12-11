@@ -434,3 +434,62 @@ export function normalizePdsSearchResponse(payload, limit = 5) {
     return result;
   }).filter(row => row.lid || row.title);
 }
+
+
+const USGS_PLANETARY_STAC_BASE = "https://stac.astrogeology.usgs.gov/api";
+
+export function buildUsgsStacCollectionsUrl() {
+  return USGS_PLANETARY_STAC_BASE + "/collections";
+}
+
+export function buildUsgsStacSearchUrl({ collectionId, limit = 5 } = {}) {
+  const id = String(collectionId || "");
+  if (!/^[A-Za-z0-9._-]{2,100}$/.test(id)) {
+    throw new Error("A valid USGS planetary STAC collection ID is required");
+  }
+  const url = new URL(USGS_PLANETARY_STAC_BASE + "/search");
+  url.searchParams.set("collections", id);
+  url.searchParams.set("limit", String(pdsLimit(limit)));
+  return url.toString();
+}
+
+export function normalizeUsgsStacCollections(payload, targetBody = "Mars", keywords = "", limit = 5) {
+  const rows = Array.isArray(payload?.collections) ? payload.collections : [];
+  const bodyTerms = targetBody === "Moon" ? ["moon", "lunar"] : targetBody === "Mars" ? ["mars"] : ["moon", "lunar", "mars"];
+  const terms = tokens(keywords);
+  return rows.map(collection => {
+    const id = String(collection?.id || "");
+    const title = String(collection?.title || "");
+    const description = String(collection?.description || "");
+    const haystack = (id + " " + title + " " + description + " " + (collection?.keywords || []).join(" ")).toLowerCase();
+    const bodyMatch = bodyTerms.some(term => haystack.includes(term));
+    const score = terms.reduce((sum, term) => sum + (haystack.includes(term) ? 1 : 0), 0);
+    return { id, title, description, license: collection?.license || null, keywords: Array.isArray(collection?.keywords) ? collection.keywords.slice(0, 12) : [], body_match: bodyMatch, keyword_match_score: score };
+  }).filter(collection => collection.id && collection.body_match)
+    .sort((a, b) => b.keyword_match_score - a.keyword_match_score || a.id.localeCompare(b.id))
+    .slice(0, pdsLimit(limit));
+}
+
+export function normalizeUsgsStacSearchResponse(payload, limit = 5) {
+  const features = Array.isArray(payload?.features) ? payload.features : [];
+  return features.slice(0, pdsLimit(limit)).map(feature => {
+    const properties = feature?.properties || {};
+    const projectedEpsg = properties["proj:epsg"];
+    return {
+      id: String(feature?.id || "").slice(0, 240),
+      collection: String(feature?.collection || "").slice(0, 160),
+      bbox: Array.isArray(feature?.bbox) ? feature.bbox.slice(0, 6).map(Number).filter(Number.isFinite) : null,
+      geometry_type: feature?.geometry?.type || null,
+      datetime: properties.datetime || null,
+      start_datetime: properties.start_datetime || null,
+      end_datetime: properties.end_datetime || null,
+      platform: properties.platform || null,
+      instruments: Array.isArray(properties.instruments) ? properties.instruments.slice(0, 8) : [],
+      gsd_m: Number.isFinite(Number(properties.gsd)) ? Number(properties.gsd) : null,
+      projection_epsg: projectedEpsg ?? null,
+      cloud_cover_percent: Number.isFinite(Number(properties["eo:cloud_cover"])) ? Number(properties["eo:cloud_cover"]) : null,
+      processing_level: properties["processing:level"] || null,
+      asset_keys: Object.keys(feature?.assets || {}).slice(0, 20)
+    };
+  }).filter(feature => feature.id);
+}
