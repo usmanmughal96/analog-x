@@ -52,7 +52,7 @@
     "shortlisted_candidates_per_target": 1200,
     "surface_screen_leads": 62,
     "climate_proxy_passes": 57,
-    "field_measurement_domains": 10,
+    "field_measurement_domains": 11,
     "schema_property_declarations": 118,
     "distinct_schema_property_names": 111,
     "planned_campaigns": 4,
@@ -63,7 +63,9 @@
     "field_samples": 0,
     "independent_external_review_decisions": 0,
     "mission_director_tools_before_pds_integration": 9,
-    "nasa_pds_archive_tool_status": "implemented_in_worker_branch_read_only_metadata_discovery_not_live_until_worker_deployment"
+    "nasa_pds_archive_tool_status": "worker_branch_read_only_metadata_discovery_not_deployed",
+    "geotechnical_mobility_measurements": 0,
+    "usgs_planetary_ard_tool_status": "worker_branch_read_only_stac_metadata_discovery_not_deployed"
   },
   "crosswalk": [
     {
@@ -217,10 +219,11 @@
       "existing_analogx_evidence": [
         "Regional GLO-90 descriptors at approximately 925 m support and separate 5 m LOLA Site04 topography.",
         "USGS aeolian reference datasets include grain-size, moisture, wind and sediment-process information; these are Earth reference datasets, not ANALOG-X field measurements.",
-        "No rover mobility test, instrumented traverse or site-specific soil-strength measurement exists."
+        "No rover mobility test, instrumented traverse or site-specific soil-strength measurement exists.",
+        "A new geotechnical_mobility field-method domain and supplementary strict trial schema are now defined for penetration, shear, density and controlled wheel/track surrogates; no physical test has been performed."
       ],
-      "current_status": "regional_terrain_descriptors_available_rover_scale_mechanics_not_measured",
-      "next_verification": "Add a geotechnical/mobility measurement sub-schema and safe, permissioned surrogate protocol; collect replicated transect tests; keep Earth and lunar mechanics as separate model domains.",
+      "current_status": "regional_terrain_descriptors_and_supplementary_geotechnical_trial_schema_defined_no_field_measurements",
+      "next_verification": "Obtain separate permissions and a qualified geotechnical lead; instrument and calibrate the selected methods; collect repeated soil-property and controlled test-lane data; report scale and uncertainty; keep Earth and lunar mechanics as separate domains.",
       "non_transferable_conditions": [
         "one-sixth gravity",
         "vacuum",
@@ -378,8 +381,8 @@
         "The field-method matrix already plans grain-size, moisture, roughness, sample custody and mineralogical/spectral observations.",
         "No ANALOG-X physical samples or calibrated particle-mechanics results exist."
       ],
-      "current_status": "earth_process_reference_evidence_and_field_protocols_no_analogx_material_samples",
-      "next_verification": "Add a geotechnical/material properties supplement to the field schema; define sample permissions, blanks, duplicates, sieve or image-analysis QA, and a separate dust test fixture. Obtain independent laboratory review.",
+      "current_status": "earth_process_reference_evidence_and_11_domain_field_plan_with_geotechnical_addendum_no_analogx_samples",
+      "next_verification": "Use the new geotechnical mobility protocol and schema only after permissions and a safe controlled test setup exist; collect grain-size, density, moisture, shear/penetration and any permitted dust/abrasion observations with calibration, blanks, replicates and independent review.",
       "non_transferable_conditions": [
         "vacuum",
         "electrostatic charging under lunar conditions",
@@ -518,7 +521,8 @@
       "existing_analogx_evidence": [
         "118 declared JSON Schema property slots, 111 distinct names; 49 evidence source records, 73 artifacts and 109 explicit provenance edges.",
         "A read-only PDS archive context/collection discovery tool is implemented in the Worker branch; it returns metadata only.",
-        "Roman parser fixtures validate representative CCSDS OEM and ECSV formats but do not establish system-wide CCSDS/PDS4 compliance."
+        "Roman parser fixtures validate representative CCSDS OEM and ECSV formats but do not establish system-wide CCSDS/PDS4 compliance.",
+        "The Worker branch now includes read-only PDS and USGS ARD STAC metadata discovery tools; their live deployment is not verified and no product images are ingested."
       ],
       "current_status": "internal_schema_and_provenance_implemented_partial_pds_discovery_added_no_standards_conformance_claim",
       "next_verification": "Add formal PDS4 package export validation, a CCSDS-inspired evidence package manifest and an Open MCT UTC telemetry adapter; run conformance tools before any standards alignment claim.",
@@ -591,5 +595,14 @@
     "No NASA system requirements or official closure claims are asserted.",
     "No Moon/Mars mission operation, rover traverse, power system, PNT, communications or hardware control is implemented.",
     "No Earth analogue is treated as a physical replica of the lunar South Pole or a direct substitute for mission-specific environmental data."
-  ]
+  ],
+  "research_implementation_status": {
+    "nasa_pds_tool": "implemented_in_worker_branch_read_only_metadata_only_not_deployed",
+    "usgs_astrogeology_ard_tool": "implemented_in_worker_branch_read_only_stac_metadata_only_not_deployed",
+    "mission_architecture_crosswalk": "documented_and_published_in_branch",
+    "geotechnical_mobility_domain": "planned_method_and_schema_added_zero_observations",
+    "open_mct_adapter": "not_implemented",
+    "space_ros_simulation": "not_built_or_validated",
+    "ccsds_pds4_conformance": "not_claimed_no_validated_package"
+  }
 }
