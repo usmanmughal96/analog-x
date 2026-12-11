@@ -299,5 +299,52 @@
     "human_approval_required_for_real_world_action": true,
     "agi_or_superintelligence_achievement_claimed": false,
     "nasa_or_esa_endorsement_claimed": false
+  },
+  "competition": {
+    "snapshot_date": "2026-12-11",
+    "challenge": "Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars",
+    "judging_criteria": [
+      "Impact",
+      "Creativity",
+      "Validity",
+      "Relevance",
+      "Presentation"
+    ],
+    "public_comparators": [
+      {
+        "name": "TerraNova",
+        "url": "https://github.com/Yakiyo/terra-nova",
+        "reported_public_capabilities": [
+          "78,247 land cells at 0.5-degree resolution",
+          "nine predictor conditions",
+          "seven built-in lunar/Mars target profiles",
+          "reported ROC-AUC against catalogue analogs and humid negative controls",
+          "interactive 3D globe, local terrain viewer, EVA traverse waypoints and mission dossier"
+        ],
+        "snapshot_limit": "Public repository claims are not equivalent to independent field validation."
+      },
+      {
+        "name": "Earth Analog Explorer",
+        "url": "https://github.com/azrialahmad/earth-analog-explorer",
+        "reported_public_capabilities": [
+          "30 curated/scanned candidate sites",
+          "terrain score separated from low-sun and bare-ground context",
+          "interactive weight sliders and 3D comparison",
+          "top-N stability under weight/value perturbation",
+          "explicitly bounded region scan, not a global Earth search"
+        ],
+        "snapshot_limit": "Its own README documents unresolved terrain-reader corrections and a strip-shaped window issue in shipped values."
+      }
+    ],
+    "project_position": "ANALOG-X differentiates on multi-million-window terrain discovery, source/provenance traceability, environmental exclusion logic, experiment transferability, planned field acquisition, CrewOps and citizen-science prototypes. Its material weakness versus strong peers is the absence of independent expert decisions and ANALOG-X physical field observations, plus less tightly integrated site-level traverse/mission dossier UX.",
+    "nominee_status": "Do_not_infer_from_public_peer_comparisons; verify each project against official 2026 Global Nominees roster.",
+    "winner_strategy": [
+      "Prioritise challenge fit and scientific validity over feature count.",
+      "Deliver one complete candidate-to-experiment-to-crew-rehearsal-to-measurement workflow.",
+      "Demonstrate rank stability, data uncertainty, clear rejection reasons and honest limits.",
+      "Secure at least one qualified independent scientific review if governance and schedule allow.",
+      "Improve map interaction, site dossier and a simple guided demo.",
+      "Use the judging criteria as a release checklist; do not claim selection or winner likelihood."
+    ]
   }
 }
