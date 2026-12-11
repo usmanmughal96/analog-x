@@ -11,7 +11,11 @@ import {
   buildPdsContextSearchUrl,
   buildPdsCollectionSearchUrl,
   normalizePdsSearchResponse,
-  isValidPdsContextLid
+  isValidPdsContextLid,
+  buildUsgsStacCollectionsUrl,
+  buildUsgsStacSearchUrl,
+  normalizeUsgsStacCollections,
+  normalizeUsgsStacSearchResponse
 } from "../orchestration.mjs";
 
 const modelRegistry = {
@@ -323,4 +327,56 @@ test("PDS context identifiers reject wrong types and unsafe identifiers", () => 
   assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars::1.0", "target"), true);
   assert.equal(isValidPdsContextLid("urn:nasa:pds:context:instrument:mro.hirise", "target"), false);
   assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars OR true", "target"), false);
+});
+
+
+test("USGS planetary ARD STAC collection and item URLs use the documented API and bounded limits", () => {
+  assert.equal(buildUsgsStacCollectionsUrl(), "https://stac.astrogeology.usgs.gov/api/collections");
+  const url = new URL(buildUsgsStacSearchUrl({ collectionId: "mro_hirise_uncontrolled_observations", limit: 99 }));
+  assert.equal(url.origin, "https://stac.astrogeology.usgs.gov");
+  assert.equal(url.pathname, "/api/search");
+  assert.equal(url.searchParams.get("collections"), "mro_hirise_uncontrolled_observations");
+  assert.equal(url.searchParams.get("limit"), "10");
+  assert.throws(() => buildUsgsStacSearchUrl({ collectionId: "../unsafe" }), /valid/);
+});
+
+test("USGS planetary collection ranking is target-aware and keyword-bounded", () => {
+  const collections = normalizeUsgsStacCollections({
+    collections: [
+      { id: "mro_hirise_uncontrolled_observations", title: "Mars HiRISE", description: "Uncontrolled images", license: "varies" },
+      { id: "kaguya_monoscopic_uncontrolled_observations", title: "Kaguya lunar images", description: "Moon observations" },
+      { id: "galileo_europa", title: "Europa images", description: "Jupiter moon" }
+    ]
+  }, "Mars", "HiRISE", 5);
+  assert.equal(collections.length, 1);
+  assert.equal(collections[0].id, "mro_hirise_uncontrolled_observations");
+  assert.equal(collections[0].keyword_match_score > 0, true);
+  assert.equal(collections[0].body_match, true);
+});
+
+test("USGS planetary STAC feature normalization preserves scientific metadata but not asset URLs", () => {
+  const features = normalizeUsgsStacSearchResponse({
+    numberMatched: 1,
+    features: [{
+      id: "CTX_DTM_001",
+      collection: "mro_ctx_dtm",
+      bbox: [12, -5, 13, -4],
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: {
+        datetime: "2025-01-01T00:00:00Z",
+        platform: "MRO",
+        instruments: ["CTX"],
+        gsd: 6,
+        "proj:epsg": 49900,
+        "eo:cloud_cover": 0
+      },
+      assets: { image: { href: "https://example.org/image.tif" }, metadata: { href: "https://example.org/label.xml" } }
+    }]
+  }, 3);
+  assert.equal(features.length, 1);
+  assert.equal(features[0].id, "CTX_DTM_001");
+  assert.equal(features[0].gsd_m, 6);
+  assert.equal(features[0].projection_epsg, 49900);
+  assert.equal(features[0].asset_keys.includes("image"), true);
+  assert.equal(Object.keys(features[0]).some(key => key.includes("href")), false);
 });
