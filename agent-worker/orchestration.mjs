@@ -323,3 +323,114 @@ export function parseLeakedToolCalls(text, allowedToolNames) {
     return { name, arguments: args, recovered_from_text: true };
   }).filter(Boolean);
 }
+
+
+const PDS_SEARCH_ENDPOINT = "https://pds.nasa.gov/api/search/1/products";
+const PDS_CONTEXT_TYPES = new Set(["target", "instrument", "instrument_host", "investigation"]);
+const PDS_RESULT_FIELDS = [
+  "title",
+  "lid",
+  "product_class",
+  "pds:Target.pds:type",
+  "pds:Instrument.pds:type",
+  "pds:Time_Coordinates.pds:start_date_time",
+  "pds:Time_Coordinates.pds:stop_date_time",
+  "ref_lid_target",
+  "ref_lid_instrument",
+  "ref_lid_instrument_host",
+  "ref_lid_investigation",
+  "ops:Label_File_Info.ops:file_ref"
+];
+
+function safePdsKeyword(value, maxLength = 100) {
+  return String(value || "")
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N} ._+-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function pdsLimit(value, fallback = 5) {
+  const number = Number(value);
+  return Number.isInteger(number) ? Math.max(1, Math.min(10, number)) : fallback;
+}
+
+export function isValidPdsContextLid(value, expectedType) {
+  if (!PDS_CONTEXT_TYPES.has(expectedType) || typeof value !== "string") return false;
+  const lid = value.split("::", 1)[0];
+  return new RegExp("^urn:nasa:pds:context:" + expectedType + ":[A-Za-z0-9._-]+$").test(lid);
+}
+
+export function buildPdsContextSearchUrl({ contextType, keywords, limit = 5 } = {}) {
+  if (!PDS_CONTEXT_TYPES.has(contextType)) throw new Error("Unsupported PDS context type");
+  const keyword = safePdsKeyword(keywords);
+  if (!keyword) throw new Error("A PDS context search keyword is required");
+  const url = new URL(PDS_SEARCH_ENDPOINT);
+  url.searchParams.set("q", '(product_class eq "Product_Context" and lid like "urn:nasa:pds:context:' + contextType + ':*")');
+  url.searchParams.set("keywords", keyword);
+  url.searchParams.set("fields", contextType === "target"
+    ? "title,lid,pds:Target.pds:type"
+    : contextType === "instrument"
+      ? "title,lid,pds:Instrument.pds:type"
+      : "title,lid");
+  url.searchParams.set("limit", String(pdsLimit(limit)));
+  return url.toString();
+}
+
+function validLids(values, type) {
+  return [...new Set((Array.isArray(values) ? values : [])
+    .filter(value => isValidPdsContextLid(value, type))
+    .map(value => value.split("::", 1)[0]))].slice(0, 3);
+}
+
+export function buildPdsCollectionSearchUrl({
+  targetLids = [],
+  instrumentLids = [],
+  hostLids = [],
+  investigationLids = [],
+  keywords = "",
+  limit = 5
+} = {}) {
+  const groups = [
+    ["ref_lid_target", validLids(targetLids, "target")],
+    ["ref_lid_instrument", validLids(instrumentLids, "instrument")],
+    ["ref_lid_instrument_host", validLids(hostLids, "instrument_host")],
+    ["ref_lid_investigation", validLids(investigationLids, "investigation")]
+  ].filter(([, lids]) => lids.length).map(([field, lids]) => {
+    const clauses = lids.map(lid => field + ' eq "' + lid + '"');
+    return clauses.length === 1 ? "(" + clauses[0] + ")" : "(" + clauses.join(" or ") + ")";
+  });
+  if (!groups.length) throw new Error("At least one validated PDS context LID is required");
+  const url = new URL(PDS_SEARCH_ENDPOINT);
+  url.searchParams.set("q", '(product_class eq "Product_Collection" and ' + groups.join(" and ") + ")");
+  const keyword = safePdsKeyword(keywords);
+  if (keyword) url.searchParams.set("keywords", keyword);
+  url.searchParams.set("fields", PDS_RESULT_FIELDS.join(","));
+  url.searchParams.set("limit", String(pdsLimit(limit)));
+  return url.toString();
+}
+
+function pdsFieldValue(value) {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return String(value).slice(0, 1200);
+  }
+  if (Array.isArray(value)) {
+    return value.slice(0, 8).map(item => pdsFieldValue(item)).filter(Boolean);
+  }
+  return null;
+}
+
+export function normalizePdsSearchResponse(payload, limit = 5) {
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+  return rows.slice(0, pdsLimit(limit)).map(row => {
+    const result = {};
+    for (const field of PDS_RESULT_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(row || {}, field)) {
+        const value = pdsFieldValue(row[field]);
+        if (value !== null && value !== "") result[field] = value;
+      }
+    }
+    return result;
+  }).filter(row => row.lid || row.title);
+}
