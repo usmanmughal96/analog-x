@@ -27,9 +27,9 @@ There is no single universal field schema for every dataset in the application. 
 | Sample definition | **17 properties** | Material, method, depth, mass, collector, time, permissions, container/seal, custody and file links |
 | Other nested definitions | **27 properties** | Uncertainty (5), custody event (6), raw file (8) and reviewer record (8) are reusable nested structures, separate from measurement domains |
 | FastAPI record input | **13 explicitly declared base fields** | Pydantic allows additional fields and stores them in the JSON payload; it is not a substitute for the strict nested measurement validator |
-| Registered evidence sources | **49 records** | Each source has provider/state/coverage/limitations and declared artifact links |
+| Registered evidence sources | **50 records** | Each source has provider/state/coverage/limitations and declared artifact links |
 | Source-registry metadata keys | **53 distinct names** | Union of the metadata keys present across source records; individual source records use only a subset |
-| Mission Director tools | **11 allow-listed tools** | Original nine tools plus read-only NASA PDS context/collection discovery and USGS Astrogeology ARD STAC collection/item metadata discovery. Worker deployment remains unverified; no asset downloads or actuation. |
+| Mission Director tools | **12 allow-listed tools** | Original nine tools plus read-only NASA PDS context/collection discovery and USGS Astrogeology ARD STAC collection/item metadata discovery. Worker deployment remains unverified; no asset downloads or actuation. |
 | Science Library | **161 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
 | Roman technical references | **22 pinned entries** | Observatory/WFI/Coronagraph engineering reference records |
 | Roman parser fixtures | **3 representative files** | CCSDS OEM 2.0 + two ECSV 1.0 formats pass structural/parser tests; reference-only, not mission or calibration data |
@@ -49,7 +49,7 @@ There is no single universal field schema for every dataset in the application. 
 | Field equipment and measurement planning | Planning implemented | Four candidate campaigns, twelve preplanned station slots, eleven measurement domains and their equipment/method/check requirements. Field authorization and governance evidence are not recorded. |
 | Actual field observations | Not started | Measurement bundle contains zero observations, zero registered instruments, zero calibration records, zero samples and zero raw-file manifests. |
 | Independent expert review | Review instruments prepared; reviews not received | 96 blind terrain cases and 41 ATFA site-by-experiment cases. Zero returned external decisions and zero independently adjudicated binary labels. The owner-controlled data-handling notice remains incomplete; invitations remain blocked. |
-| Reproducible evidence record | Core provenance graph implemented; refresh defect fixed | 49 sources, 73 declared artifacts and 109 explicit source-to-artifact edges. All 73 artifacts are present. PR #106 merged the single-index-snapshot builder and updates the SUPARCO refresh workflow to rebuild the graph after refreshing audit data. Zero scientific claim nodes and zero inferred supports/contradicts edges. |
+| Reproducible evidence record | Core provenance graph implemented; refresh defect fixed | 50 sources, 73 declared artifacts and 112 explicit source-to-artifact edges. All 73 artifacts are present. PR #106 merged the single-index-snapshot builder and updates the SUPARCO refresh workflow to rebuild the graph after refreshing audit data. Zero scientific claim nodes and zero inferred supports/contradicts edges. |
 | GNSS survey measurements | Protocol ready; no measurements | Requires a permitted campaign, survey-grade receiver, reference/check point, occupation/repeat design, instrument log and calibrated uncertainty. Phone GPS is not survey-grade. |
 | Soil and sediment sampling | Protocol ready; no samples | Requires land/environmental permission, sample IDs, collection method, custody, storage, laboratory chain and disposal plan. |
 | Grain-size distributions | Protocol ready; no ANALOG-X samples | Requires authorized representative samples, calibrated sieve/balance or validated laser method, replicates and mass-balance reporting. Existing USGS reference distributions are not project field samples. |
@@ -126,3 +126,7 @@ Not supported: “globally validated analogs”, “field validated”, “indep
 - Reviewer gates: docs/INDEPENDENT_REVIEWER_GUIDE.md and docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md
 - Provenance graph: data/provenance/evidence_graph.json and docs/EVIDENCE_PROVENANCE_GRAPH.md
 - Provenance refresh fix: merged PR #106
+
+## NASA NTRS addition — branch status
+
+The Mission Director source now contains a twelfth bounded tool, `search_nasa_ntrs`, using NASA STI's public citations search endpoint. URL construction and response normalization are covered by Worker unit tests. The tool returns citation metadata and abstracts only, with canonical citation pages; it does not download full text or validate claims. It is not yet deployed or live-query verified. Source registry state remains `planned` until an operational query and response audit are completed.
