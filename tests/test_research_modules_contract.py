@@ -392,6 +392,76 @@ class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
         self.assertIn("Do not issue mission commands or external side effects", worker)
 
 
+
+class IndependentReviewReleaseGateTests(unittest.TestCase):
+    def _inputs(self):
+        import json
+
+        notice = (ROOT / "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md").read_text(encoding="utf-8")
+        blind = json.loads((ROOT / "data/validation/independent_analog_review_packet.json").read_text(encoding="utf-8"))
+        atfa = json.loads((ROOT / "data/validation/atfa_external_review_packet.json").read_text(encoding="utf-8"))
+        labels = json.loads((ROOT / "data/validation/independent_analog_labels.json").read_text(encoding="utf-8"))
+        observations = json.loads((ROOT / "data/field_validation/observations.json").read_text(encoding="utf-8"))
+        return notice, blind, atfa, labels, observations
+
+    def test_committed_review_release_gate_rebuilds_exactly_and_blocks_invitations(self):
+        import json
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations = self._inputs()
+        committed = json.loads((ROOT / "data/validation/independent_review_release_readiness.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed, build_report(notice, blind, atfa, labels, observations))
+        self.assertEqual(committed["status"], "blocked_pending_owner_notice_completion")
+        self.assertFalse(committed["readiness"]["external_invitations_allowed"])
+        self.assertFalse(committed["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertFalse(committed["readiness"]["project_field_validation_claim_allowed"])
+        self.assertEqual(committed["readiness"]["external_atfa_reviews_received"], 0)
+        self.assertEqual(committed["readiness"]["independent_binary_labels_received"], 0)
+        self.assertEqual(committed["readiness"]["project_field_observations_received"], 0)
+
+    def test_five_owner_controlled_notice_fields_are_required(self):
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations = self._inputs()
+        report = build_report(notice, blind, atfa, labels, observations)
+        self.assertEqual(
+            set(report["owner_notice"]["unresolved_fields"]),
+            {"data_custodian", "private_contact_route", "retention_period", "authorized_access_roles", "compensation_arrangement"},
+        )
+        self.assertEqual(report["review_instruments"]["blind_terrain_packet"]["cases"], 96)
+        self.assertEqual(report["review_instruments"]["atfa_packet"]["cases"], 41)
+        self.assertTrue(report["readiness"]["review_packet_instruments_ready"])
+
+    def test_gate_counts_future_label_and_field_records_from_arrays(self):
+        import copy
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations = self._inputs()
+        labels = copy.deepcopy(labels)
+        observations = copy.deepcopy(observations)
+        labels["labels"].append({"candidate_id": "external-reviewed-case"})
+        observations["observations"].append({"station_id": "field-station-001"})
+        report = build_report(notice, blind, atfa, labels, observations)
+        self.assertEqual(report["readiness"]["independent_binary_labels_received"], 1)
+        self.assertEqual(report["readiness"]["project_field_observations_received"], 1)
+        self.assertTrue(report["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertTrue(report["readiness"]["project_field_validation_claim_allowed"])
+
+    def test_completed_notice_does_not_create_labels_or_field_validation(self):
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations = self._inputs()
+        notice = notice.replace("[name or role to be supplied by the project owner]", "Project custodian role")
+        notice = notice.replace("[maintainer-controlled address or other secure route]", "Private contact channel confirmed by owner")
+        notice = notice.replace("[specific period or event to be agreed and disclosed before invitations]", "Retention period confirmed by owner before invitations")
+        notice = notice.replace("[list roles, not public credentials]", "Project owner only")
+        notice = notice.replace('[state the actual arrangement, or "none" if confirmed]', "None (confirmed by owner)")
+        report = build_report(notice, blind, atfa, labels, observations)
+        self.assertTrue(report["readiness"]["owner_notice_complete"])
+        self.assertTrue(report["readiness"]["external_invitations_allowed"])
+        self.assertFalse(report["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertFalse(report["readiness"]["project_field_validation_claim_allowed"])
+
 if __name__ == "__main__":
     unittest.main()
 
