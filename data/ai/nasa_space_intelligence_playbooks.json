@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0.0",
+  "title": "NASA / ESA-informed Space Intelligence playbooks",
+  "updated_utc": "2026-12-11",
+  "scope": "A project-specific implementation guide for ANALOG-X. These are design patterns inspired by public NASA and ESA material, not NASA/ESA approval, affiliation, operational software, or a claim of AGI / artificial superintelligence.",
+  "current_project_baseline": {
+    "mission_director_allowlisted_tools": 9,
+    "science_library_passages": 161,
+    "indexed_project_documents": 8,
+    "agent_roles_registered": 13,
+    "specialist_deterministic_reports": 4,
+    "deep_mode_advisory_roles_same_hosted_model": 3,
+    "evaluation_cases_specified_not_scored": 14,
+    "evidence_sources": 49,
+    "declared_evidence_artifacts": 73,
+    "explicit_provenance_edges": 109,
+    "field_measurement_domains": 10,
+    "field_observations": 0,
+    "independent_external_review_decisions": 0,
+    "cloudflare_hosted_llm_deployment": "not_verified_owner_credentials_required",
+    "prithvi_model_inference": "not_run",
+    "ibm_quantum_hardware_jobs": 0
+  },
+  "nasa_science_focus_areas": [
+    {
+      "id": "prediction_forecasting",
+      "name": "Prediction and forecasting",
+      "project_application": "Only introduce forecasts after time-series inputs, target-specific baselines, holdouts and uncertainty evaluation exist. Current NASA POWER output is climatology context, not a forecast."
+    },
+    {
+      "id": "open_science",
+      "name": "Open science",
+      "project_application": "Expose searchable sources, data lineage, transformations, units, processing level, uncertainty and reproducible exports. Keep retrieval relevance separate from evidence strength."
+    },
+    {
+      "id": "cross_science_collaboration",
+      "name": "Collaboration across sciences",
+      "project_application": "Join geology, geomorphology, remote sensing, climate, astronaut operations and field methods through shared site/experiment identifiers and provenance, without collapsing distinct evidence types."
+    },
+    {
+      "id": "secure_infrastructure",
+      "name": "Secure and scalable infrastructure",
+      "project_application": "Keep provider credentials server-side, use bounded tools and quotas, record model/runtime versions, protect field records and preserve an offline deterministic path."
+    }
+  ],
+  "responsible_ai_principles": [
+    {
+      "id": "fairness",
+      "name": "Fair",
+      "operational_gate": "Audit geographic coverage, candidate selection, missing-data patterns and whether the model/system disadvantages underrepresented regions or contributors.",
+      "current_status": "partially_addressed",
+      "evidence_or_gap": "Candidate coverage and unresolved rows are reported; a geographic bias / coverage audit and a documented fairness review remain."
+    },
+    {
+      "id": "explainability_transparency",
+      "name": "Explainable and transparent",
+      "operational_gate": "Show inputs, units, scale, source versions, calculations, confidence limits, model identity and why a tool or recommendation was selected.",
+      "current_status": "partially_addressed",
+      "evidence_or_gap": "Deterministic metrics, source references and provenance graph exist; citation URL membership does not establish semantic support for every claim."
+    },
+    {
+      "id": "accountability",
+      "name": "Accountable",
+      "operational_gate": "Identify a responsible human owner, approval boundary, reviewer, immutable run manifest and correction path for every consequential workflow.",
+      "current_status": "partially_addressed",
+      "evidence_or_gap": "Run manifests and review gates are designed; external reviewer decisions and some owner-controlled governance fields remain outstanding."
+    },
+    {
+      "id": "security_safety",
+      "name": "Secure and safe",
+      "operational_gate": "Keep credentials off the browser, scope tool permissions, rate-limit services, validate inputs, defend against prompt injection and prohibit unreviewed physical or mission actuation.",
+      "current_status": "partially_addressed",
+      "evidence_or_gap": "Server-side credential design, allow-listed tools and non-actuation flags exist; hosted deployment, abuse hardening and full threat testing remain."
+    },
+    {
+      "id": "human_centric",
+      "name": "Human-centric and societally beneficial",
+      "operational_gate": "Keep astronauts, field scientists, local communities and mission operators in control; support accessibility, informed consent, privacy and local benefit.",
+      "current_status": "partially_addressed",
+      "evidence_or_gap": "CrewOps and Analog Scouts are prototypes with human review boundaries; neither is certified astronaut training nor an approved citizen-science study."
+    },
+    {
+      "id": "scientific_technical_robustness",
+      "name": "Scientifically and technically robust",
+      "operational_gate": "Test reproducibility, external validity, uncertainty, spatial/temporal holdouts, out-of-distribution cases, failure modes and abstention.",
+      "current_status": "partially_addressed",
+      "evidence_or_gap": "Numerous data and software checks exist; 14 AI evaluation cases are specified but not scored, field observations are zero and independent expert decisions are zero."
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "PB-01",
+      "name": "Evidence-first science question",
+      "nasa_pattern": "NASA Science open-science workflows; NTRS technical literature; source-aware research support.",
+      "when_to_use": "A scientist asks which evidence supports a site, process, candidate or experiment decision.",
+      "workflow": [
+        "Translate the question into a target body, site, experiment and decision scope.",
+        "Retrieve source-versioned passages and structured records.",
+        "Run deterministic specialist checks before language-model synthesis.",
+        "Return claim-by-claim source links, units, spatial support, QA state, uncertainty and contradictions.",
+        "Abstain when evidence is missing or metadata-only; request human review for interpretation."
+      ],
+      "current_implementation": "Four deterministic specialist reports, nine allow-listed Mission Director tools, 161 BM25 passages from eight project documents, and a source/provenance register.",
+      "next_gate": "Run the 14-case evaluation set; add semantic citation-support review and measure retrieval recall / unsupported-claim rate.",
+      "prohibited_claims": [
+        "BM25 relevance is not evidence strength.",
+        "URL presence is not proof that a citation supports a statement.",
+        "An LLM summary is not an independent scientific review."
+      ]
+    },
+    {
+      "id": "PB-02",
+      "name": "Autonomous science target triage",
+      "nasa_pattern": "AEGIS-style science-target prioritization: identify candidate targets, compare against scientist-defined priorities and recommend follow-up observations.",
+      "when_to_use": "A research team needs to prioritize Earth analog windows or select imagery / observations for human inspection.",
+      "workflow": [
+        "Define target science objectives and exclusion criteria with a human scientist.",
+        "Rank candidate observations using deterministic, auditable metrics.",
+        "Expose feature contributions, rejected candidates, data gaps and source quality.",
+        "Let a human approve the shortlist and observation request.",
+        "Record the decision and resulting observation provenance."
+      ],
+      "current_implementation": "Global GLO-90 terrain inventory and bounded candidate screening; source and evidence states remain visible.",
+      "next_gate": "Add geologic/process-specific evidence, refresh the inventory, test rank stability and obtain independent scientific review.",
+      "prohibited_claims": [
+        "No autonomous spacecraft tasking or instrument commands.",
+        "A ranking is not landing safety or planetary equivalence."
+      ]
+    },
+    {
+      "id": "PB-03",
+      "name": "Earth-observation foundation model",
+      "nasa_pattern": "NASA-IMPACT / IBM-NASA Prithvi-EO multi-temporal Earth-observation foundation model workflow.",
+      "when_to_use": "A narrowly scoped Earth-side surface-context task can benefit from multi-date satellite imagery.",
+      "workflow": [
+        "Build four chronological HLS V2 observations on a consistent 30 m grid.",
+        "Validate six-band order, reflectance scaling, masks, CRS, timestamps and geolocation.",
+        "Create independent expert labels and geographic / temporal holdouts.",
+        "Compare spectral-index and classical baselines before Prithvi fine-tuning or inference.",
+        "Report per-class metrics, calibration, uncertainty and out-of-distribution errors."
+      ],
+      "current_implementation": "Prithvi model registry and readiness audit; current Pakistan inputs are single-scene Sentinel-2 L2A profiles, not compatible four-frame HLS tensors.",
+      "next_gate": "Create HLS stacks and independent Earth-task labels, then run a pinned local smoke test and benchmark.",
+      "prohibited_claims": [
+        "Prithvi is Earth-domain; it is not a Moon/Mars classifier.",
+        "No checkpoint download, inference, fine-tuning or accuracy result is currently claimed.",
+        "Do not infer mineralogy, brine or subsurface ice from a generic Earth surface model."
+      ]
+    },
+    {
+      "id": "PB-04",
+      "name": "Crew mission planning and EVA rehearsal",
+      "nasa_pattern": "ASPEN / CLASP / Mars2020 onboard planning concepts; NASA Moon-to-Mars Return, Explore, Sustain architecture.",
+      "when_to_use": "A crew or mission-science team needs to sequence a tabletop field exercise against declared time, lighting, equipment and science constraints.",
+      "workflow": [
+        "Enter an operator-declared UTC interval, target, crew assumptions and approved task list.",
+        "Check geometry / illumination inputs and data coverage before planning.",
+        "Sequence activities against crew time, consumables, instrument constraints and contingency slack.",
+        "Present alternatives, assumptions and risk flags to a human operator.",
+        "Export an exercise-only handover; do not transmit commands."
+      ],
+      "current_implementation": "CrewOps tabletop scenarios and exploratory SPICE/local-horizon analysis; current calendar baseline is not an operator-declared mission window.",
+      "next_gate": "Supply actual mission interval and geometry assumptions; expand terrain support only with audited DEM coverage and uncertainty.",
+      "prohibited_claims": [
+        "CrewOps is not certified astronaut training or flight software.",
+        "A simulation is not operational mission approval.",
+        "Never invent mission dates or assume a lighting window."
+      ]
+    },
+    {
+      "id": "PB-05",
+      "name": "Citizen science annotation and adjudication",
+      "nasa_pattern": "Open-science participation, reproducible annotation and independent human review.",
+      "when_to_use": "Contributors classify imagery, describe surface features or flag evidence for a later expert review.",
+      "workflow": [
+        "Publish the source image, license, task definition and annotation guide.",
+        "Train contributors on examples and uncertainty / abstention labels.",
+        "Blind independent annotations and preserve individual records.",
+        "Measure inter-rater agreement without treating it as truth.",
+        "Use qualified adjudication and publish only governed, consented labels."
+      ],
+      "current_implementation": "Analog Scouts local-first annotation pilot, checksums and contributor-quality logic; labels are provisional.",
+      "next_gate": "Complete privacy, image-rights and contributor-governance checks; run a small blinded pilot and obtain expert adjudication.",
+      "prohibited_claims": [
+        "No consensus labels or independent ground truth are currently claimed.",
+        "Contributor agreement alone does not establish scientific correctness."
+      ]
+    },
+    {
+      "id": "PB-06",
+      "name": "Field evidence acquisition and sensor QA",
+      "nasa_pattern": "NASA intelligent systems / decision-support practice combined with rigorous scientific instrument and data provenance.",
+      "when_to_use": "A field campaign is approved and real GNSS, sample, spectral, moisture, temperature or terrain measurements are to be collected.",
+      "workflow": [
+        "Verify land access, environmental permissions, local security, risk assessment and named field lead.",
+        "Register instruments, methods, calibration and field checks.",
+        "Freeze station/transect plan and protocol version.",
+        "Capture UTC, GNSS accuracy, units, uncertainty, repeats, sample custody and raw-file hashes.",
+        "Validate the bundle and obtain an independent field-scientist review."
+      ],
+      "current_implementation": "Ten measurement domains, four planned campaigns, twelve station slots, a strict 118-property-declaration schema and an empty capture bundle.",
+      "next_gate": "Obtain authorization and collect actual calibrated measurements; current project observation count is zero.",
+      "prohibited_claims": [
+        "A plan or empty schema is not fieldwork.",
+        "Do not claim field-validated analogs without physical records and independent review."
+      ]
+    },
+    {
+      "id": "PB-07",
+      "name": "Mission portfolio optimisation experiment",
+      "nasa_pattern": "NASA mission-planning / scheduling practice with an independently checked optimisation baseline.",
+      "when_to_use": "A team needs to select a bounded set of candidate sites or experiments under explicit budget and count constraints.",
+      "workflow": [
+        "Freeze a versioned problem instance with human-approved priorities and costs.",
+        "Solve by exact enumeration where feasible and by a hard-constrained classical MILP.",
+        "Run local QAOA on the identical QUBO only as a research comparator.",
+        "Report feasibility, optimality gap, shot feasibility, seeds, depth, runtime and solver limits.",
+        "Use IBM hardware only after account, cost, backend and matched-baseline gates are met."
+      ],
+      "current_implementation": "Exact enumeration, SciPy/HiGHS MILP, local Qiskit statevector QAOA, sensitivity and reproducibility experiments.",
+      "next_gate": "Improve QAOA feasibility and scale studies; optional IBM QPU test needs owner-provided IBM Quantum account/API credentials.",
+      "prohibited_claims": [
+        "No QPU job or quantum advantage is claimed.",
+        "Synthetic candidate costs and priorities are not real field logistics."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "NASA Super Intelligence",
+      "url": "https://www.nasa.gov/super-intelligence/",
+      "use": "NASA's published framing of AI/SI use across missions, research, planning and autonomy."
+    },
+    {
+      "name": "NASA 2024 AI Use Cases",
+      "url": "https://www.nasa.gov/organizations/ocio/dt/super-intelligence/2024-ai-use-cases/",
+      "use": "AEGIS, AutoNav, MLNav, terrain-relative navigation, ASPEN, AWARE, CLASP, Mars2020 planning and SensorWeb examples."
+    },
+    {
+      "name": "NASA Super Intelligence for Science",
+      "url": "https://science.nasa.gov/super-intelligence-science/",
+      "use": "Prediction and forecasting; open science; collaboration across sciences; secure infrastructure."
+    },
+    {
+      "name": "NASA SI Ethics",
+      "url": "https://www.nasa.gov/nasa-super-intelligence-ethics/",
+      "use": "NASA's six responsible-AI/SI principles and practitioner questions."
+    },
+    {
+      "name": "NASA NTRS ethical AI framework",
+      "url": "https://ntrs.nasa.gov/citations/20210012886",
+      "use": "Technical memorandum describing fairness, explainability, accountability, security/safety, human-centric benefit, and scientific/technical robustness."
+    },
+    {
+      "name": "NASA Intelligent Systems Division: Autonomous Systems & Robotics",
+      "url": "https://www.nasa.gov/intelligent-systems-division/autonomous-systems-and-robotics/",
+      "use": "Adjustable autonomy, planning/scheduling, computer vision, decision support, multi-agent systems, geospatial systems and human-robot interaction."
+    },
+    {
+      "name": "NASA Moon-to-Mars Architecture Definition Document",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/08/moon-to-mars-architecture-definition-document-esdmd-001.pdf",
+      "use": "Return, Explore and Sustain capability evolution; mission systems and operations."
+    },
+    {
+      "name": "NASA Technical Reports Server",
+      "url": "https://ntrs.nasa.gov/",
+      "use": "Search authoritative technical reports; record report identifiers and revision details."
+    },
+    {
+      "name": "NASA Open Source Software Catalog",
+      "url": "https://code.nasa.gov/",
+      "use": "Find NASA code cleared through NASA's software release approval process; check the repository's own license and version."
+    },
+    {
+      "name": "ESA European Space Software Repository",
+      "url": "https://essr.esa.int/",
+      "use": "Discover reusable space software and license metadata; access to the full repository is restricted."
+    },
+    {
+      "name": "NASA-IMPACT on Hugging Face",
+      "url": "https://huggingface.co/nasa-impact",
+      "use": "Discover NASA-IMPACT model and dataset work; verify each model card, license, inputs and intended task."
+    },
+    {
+      "name": "NASA-IMPACT Prithvi-EO-2.0 source repository",
+      "url": "https://github.com/NASA-IMPACT/Prithvi-EO-2.0",
+      "use": "Model architecture, input contracts and Earth-observation fine-tuning examples."
+    },
+    {
+      "name": "NASA 2026 Space Apps Judging and Awards Guide",
+      "url": "https://www.spaceappschallenge.org/resources/judging-awards-guide/",
+      "use": "Impact, Creativity, Validity, Relevance and Presentation; Global Awards and judging stages."
+    }
+  ],
+  "policy": {
+    "no_paid_fallback": true,
+    "offline_deterministic_mode_preserved": true,
+    "mission_or_hardware_actuation_enabled": false,
+    "human_approval_required_for_real_world_action": true,
+    "agi_or_superintelligence_achievement_claimed": false,
+    "nasa_or_esa_endorsement_claimed": false
+  }
+}
