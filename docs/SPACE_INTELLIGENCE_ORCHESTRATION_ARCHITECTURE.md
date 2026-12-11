@@ -1,6 +1,6 @@
 # ANALOG-X Space Intelligence Orchestration Architecture
 
-**Implementation status:** bounded multi-specialist orchestration is implemented in the Worker source branch and being tested. The hosted Worker is not live until owner-managed Cloudflare credentials are configured and a real deployment is verified.
+**Implementation status (11 December 2026):** bounded multi-specialist orchestration is merged to main (PR #100) and covered by repository tests. The source is implemented; the hosted Worker is not verified live because the latest deployment workflow skipped the Deploy step pending owner-managed Cloudflare credentials.
 
 ## 1. What this system is
 
