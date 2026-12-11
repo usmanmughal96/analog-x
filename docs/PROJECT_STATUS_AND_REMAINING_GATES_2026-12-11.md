@@ -30,7 +30,7 @@ There is no single universal field schema for every dataset in the application. 
 | Registered evidence sources | **50 records** | Each source has provider/state/coverage/limitations and declared artifact links |
 | Source-registry metadata keys | **53 distinct names** | Union of the metadata keys present across source records; individual source records use only a subset |
 | Mission Director tools | **12 allow-listed tools** | Original nine science tools plus read-only NASA PDS context/collection discovery, USGS Astrogeology ARD STAC collection/item metadata discovery and NASA NTRS citation/abstract search. Worker deployment remains unverified; no asset downloads, full-text downloads or actuation. |
-| Science Library | **161 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
+| Science Library | **165 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
 | Roman technical references | **22 pinned entries** | Observatory/WFI/Coronagraph engineering reference records |
 | Roman parser fixtures | **3 representative files** | CCSDS OEM 2.0 + two ECSV 1.0 formats pass structural/parser tests; reference-only, not mission or calibration data |
 | Space Intelligence evaluation cases | **14 cases** | Specification only; model evaluations have not yet been run/scored |
