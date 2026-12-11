@@ -6,6 +6,8 @@ on:
       - ".github/workflows/audit-suparco-public-portals.yml"
       - "scripts/audit_suparco_portals.py"
       - "scripts/audit_suparco_emis_quality.py"
+      - "scripts/build_evidence_provenance_graph.py"
+      - "data/source_registry.json"
       - "tests/test_suparco_emis_quality_audit.py"
       - "data/suparco/api_responses/emis_atmospheric_data_2363.csv"
       - "data/suparco/api_responses/emis_wfs_describe_emis_atmospheric_data.xsd"
@@ -41,12 +43,14 @@ jobs:
           python -m unittest tests.test_suparco_emis_quality_audit
           python scripts/audit_suparco_portals.py
           python scripts/audit_suparco_emis_quality.py
-      - name: Commit endpoint audit report when changed
+      - name: Commit endpoint audit and provenance graph when changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/suparco/portal_access_audit.json data/suparco/emis_quality_audit.json
-          if git diff --cached --quiet -- data/suparco/portal_access_audit.json data/suparco/emis_quality_audit.json; then
+          python scripts/build_evidence_provenance_graph.py
+          git add data/provenance/evidence_graph.json
+          if git diff --cached --quiet; then
             echo "No SUPARCO portal audit changes."
           else
             git commit -m "Refresh public SUPARCO portal endpoint audit"
