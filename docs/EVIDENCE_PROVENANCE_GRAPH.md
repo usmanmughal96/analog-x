@@ -38,7 +38,7 @@ python scripts/build_evidence_provenance_graph.py
 python scripts/build_evidence_provenance_graph.py --check
 ```
 
-The builder resolves each declared path against Git objects. File paths point to blob objects; directory paths point to tree objects and record a descendant file count. The recorded SHA-1 is a Git object identifier, not a SHA-256 checksum of the raster or scientific measurement payload.
+When source or artifact files have changed, stage those inputs first with git add before building the graph. The builder resolves all paths against one Git index tree snapshot, so the output fingerprints the exact staged files that will be committed with it rather than the previous HEAD. Dynamic refresh workflows must stage refreshed outputs, rebuild the graph, then stage the graph itself. This avoids a stale provenance graph when a scheduled job updates a registered artifact and the graph in the same commit. File paths point to blob objects; directory paths point to tree objects and record a descendant file count. The recorded SHA-1 is a Git object identifier, not a SHA-256 checksum of the raster or scientific measurement payload.
 
 The builder fails on:
 - duplicate or missing source IDs,
