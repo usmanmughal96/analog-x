@@ -1,9 +1,9 @@
 "use strict";
-const CACHE_VERSION="analogx-offline-v42";
+const CACHE_VERSION="analogx-offline-v43";
 const APP_CACHE=CACHE_VERSION+"-app";
 const DATA_CACHE=CACHE_VERSION+"-data";
 const APP_FILES=[
- "./","./index.html","./demo.html","./space-intelligence.html","./mission-architecture.html","./award-readiness.html","./transferability.html","./discovery.html","./global-discovery.html","./field-validation.html","./mission-readiness.html","./aeolian-process.html","./independent-review.html","./suparco-evidence.html","./manifest.webmanifest",
+ "./","./index.html","./demo.html","./space-intelligence.html","./mission-architecture.html","./award-readiness.html","./award-readiness.html","./transferability.html","./discovery.html","./global-discovery.html","./field-validation.html","./mission-readiness.html","./aeolian-process.html","./independent-review.html","./suparco-evidence.html","./manifest.webmanifest",
  "./assets/analogx-labs.js?v=20261115-offline",
  "./assets/analogx-labs.css?v=20261115-offline",
  "./assets/analogx-scout.css?v=20261114-portalfix",
