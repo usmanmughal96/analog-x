@@ -166,3 +166,5 @@ python scripts/audit_independent_review_release_gate.py --check
 ```
 
 This is a process-readiness check, not an ethics approval or an independent scientific review. The owner must supply and verify the notice fields and any required institutional/ethics arrangements. The gate never sends invitations, edits reviewer packets, creates labels or changes the physical observation ledger.
+
+A non-empty label/observation file does not unlock a metric or validation claim: the release audit requires the existing per-target spatial-group holdout (five held-out groups, at least two supporting each class) and an independently reviewed, GNSS/instrument/raw-file backed measurement bundle. See [Independent Review Release Gate](INDEPENDENT_REVIEW_RELEASE_GATE.md).
