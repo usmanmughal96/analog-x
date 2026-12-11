@@ -5,7 +5,7 @@
   "scope": "A project-specific implementation guide for ANALOG-X. These are design patterns inspired by public NASA and ESA material, not NASA/ESA approval, affiliation, operational software, or a claim of AGI / artificial superintelligence.",
   "current_project_baseline": {
     "mission_director_allowlisted_tools": 12,
-    "science_library_passages": 161,
+    "science_library_passages": 165,
     "indexed_project_documents": 8,
     "agent_roles_registered": 13,
     "specialist_deterministic_reports": 4,
@@ -103,7 +103,7 @@
         "Return claim-by-claim source links, units, spatial support, QA state, uncertainty and contradictions.",
         "Abstain when evidence is missing or metadata-only; request human review for interpretation."
       ],
-      "current_implementation": "Four deterministic specialist reports, nine allow-listed Mission Director tools, 161 BM25 passages from eight project documents, and a source/provenance register.",
+      "current_implementation": "Four deterministic specialist reports, nine allow-listed Mission Director tools, 165 BM25 passages from eight project documents, and a source/provenance register.",
       "next_gate": "Run the 15-case evaluation set; add semantic citation-support review and measure retrieval recall / unsupported-claim rate.",
       "prohibited_claims": [
         "BM25 relevance is not evidence strength.",
