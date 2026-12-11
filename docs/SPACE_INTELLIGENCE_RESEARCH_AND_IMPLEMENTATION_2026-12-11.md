@@ -200,3 +200,9 @@ A mission-specific lunar run still needs a real operator-declared UTC interval, 
 - [LROC Shackleton PSR Atlas record](https://lroc.im-ldi.com/atlases/psr/SP_896450_1282030) — confirms the published Data Quality value; the record does not define its code semantics.
 
 **Product wording:** “bounded, source-grounded Space Science Intelligence” is supported by the present system. “AGI achieved”, “superintelligence achieved”, “independent autonomous scientist” and “autonomous mission control” are not.
+
+## 11. NASA NTRS technical literature discovery
+
+The branch adds a twelfth allow-listed Mission Director tool, `search_nasa_ntrs`, backed by NASA STI's public `/api/citations/search` endpoint. The implementation bounds queries to 240 characters and results to ten; normalizes record ID, title, abstract, report type, dates, center, subject categories, authors and report numbers; and emits canonical `https://ntrs.nasa.gov/citations/{id}` links. It deliberately omits download URLs and arbitrary response fields.
+
+The official NTRS OpenAPI lists GET/POST citation search and record/download endpoints. ANALOG-X uses citation search only. No full-text download, bulk ingest, embedding index or scientific support judgement is implemented. The integration is in branch source with unit tests; it is not yet deployed or live-query verified. See [NTRS OpenAPI](https://ntrs.nasa.gov/api/openapi/) and [NASA STI API documentation](https://www.sti.nasa.gov/docs/20221122_OpenAPI_Documentation.pdf).
