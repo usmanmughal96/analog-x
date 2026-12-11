@@ -35,6 +35,22 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("NASA PDS", demo)
         self.assertIn("11 field domains", demo)
 
+    def test_mission_architecture_crosswalk_and_archive_tools_are_explicit(self):
+        index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        crosswalk = (ROOT / "mission-architecture.html").read_text(encoding="utf-8")
+        playbooks = (ROOT / "space-intelligence.html").read_text(encoding="utf-8")
+        worker = (ROOT / "agent-worker/index.js").read_text(encoding="utf-8")
+        orchestration = (ROOT / "agent-worker/orchestration.mjs").read_text(encoding="utf-8")
+        self.assertIn("mission-architecture.html", index_html)
+        self.assertIn("NASA Moon Base User", crosswalk)
+        self.assertIn("geotechnical_mobility", crosswalk)
+        self.assertIn("Eight workflows", playbooks)
+        self.assertIn("PB-08", playbooks)
+        self.assertIn('name: "search_planetary_archive"', worker)
+        self.assertIn('name: "search_usgs_planetary_ard"', worker)
+        self.assertIn("archive_metadata_discovery_only", worker)
+        self.assertIn("metadata_discovery_not_downloaded_not_reprocessed", orchestration)
+
     def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
         script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
         protocol = (ROOT / "docs/ANALOG_SCOUTS_PROTOCOL.md").read_text(encoding="utf-8")
