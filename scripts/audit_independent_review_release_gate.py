@@ -166,19 +166,100 @@ def build_report(
         and ledger_observation_ids == bundle_observation_ids
         and len(ledger_observation_ids) == observation_count == bundle_observation_count
     )
-    measurement_rows_reviewed = (
-        bool(measurement_rows)
-        and all(
-            isinstance(row, dict)
-            and row.get("review_status") == "independently_reviewed"
-            and isinstance(row.get("measurements"), list)
-            and len(row["measurements"]) > 0
-            and isinstance(row.get("instrument_ids"), list)
-            and len(row["instrument_ids"]) > 0
-            and set(map(str, row["instrument_ids"])).issubset(instrument_ids)
-            for row in measurement_rows
-        )
-    ) if isinstance(measurement_rows, list) else False
+    def _utc_timestamp(value: Any) -> bool:
+        if not isinstance(value, str) or not value.endswith("Z"):
+            return False
+        try:
+            from datetime import datetime
+            datetime.fromisoformat(value[:-1] + "+00:00")
+            return True
+        except ValueError:
+            return False
+
+    valid_instruments = {
+        str(row.get("instrument_id")): row
+        for row in instrument_rows
+        if isinstance(row, dict)
+        and row.get("instrument_id")
+        and row.get("calibration_status") in {"calibrated", "field_check_passed"}
+        and row.get("make")
+        and row.get("model")
+        and row.get("serial_number")
+        and row.get("operator_id")
+        and isinstance(row.get("units_supported"), list)
+    } if isinstance(instrument_rows, list) else {}
+    measurement_rows_reviewed = bool(measurement_rows) and len(valid_instruments) == instrument_count
+    if measurement_rows_reviewed:
+        for row in measurement_rows:
+            if not isinstance(row, dict) or row.get("review_status") != "independently_reviewed":
+                measurement_rows_reviewed = False
+                break
+            if not all(row.get(key) for key in ("observation_id", "station_id", "candidate_id")):
+                measurement_rows_reviewed = False
+                break
+            if not _utc_timestamp(row.get("observed_at_utc")) or not _utc_timestamp(row.get("measurement_time_utc")):
+                measurement_rows_reviewed = False
+                break
+            if not isinstance(row.get("observer_ids"), list) or not row["observer_ids"]:
+                measurement_rows_reviewed = False
+                break
+            geolocation = row.get("geolocation", {})
+            if not isinstance(geolocation, dict):
+                measurement_rows_reviewed = False
+                break
+            if not (
+                isinstance(geolocation.get("latitude_wgs84_deg"), (int, float))
+                and -90 <= geolocation["latitude_wgs84_deg"] <= 90
+                and isinstance(geolocation.get("longitude_wgs84_deg"), (int, float))
+                and -180 <= geolocation["longitude_wgs84_deg"] <= 180
+                and isinstance(geolocation.get("horizontal_accuracy_m"), (int, float))
+                and geolocation["horizontal_accuracy_m"] > 0
+                and geolocation.get("reference_frame")
+            ):
+                measurement_rows_reviewed = False
+                break
+            measurements = row.get("measurements")
+            if not isinstance(measurements, list) or not measurements:
+                measurement_rows_reviewed = False
+                break
+            linked_instruments = set(map(str, row.get("instrument_ids", [])))
+            if not linked_instruments or not linked_instruments.issubset(valid_instruments):
+                measurement_rows_reviewed = False
+                break
+            for item in measurements:
+                if not isinstance(item, dict):
+                    measurement_rows_reviewed = False
+                    break
+                instrument_id = str(item.get("instrument_id") or "")
+                instrument = valid_instruments.get(instrument_id)
+                unit = item.get("unit")
+                if not (
+                    item.get("status") == "measured"
+                    and item.get("measurement_id")
+                    and item.get("method_or_standard")
+                    and item.get("measurement_type")
+                    and _utc_timestamp(item.get("measured_at_utc"))
+                    and isinstance(unit, str)
+                    and unit
+                    and instrument_id in linked_instruments
+                    and instrument is not None
+                    and unit in instrument.get("units_supported", [])
+                ):
+                    measurement_rows_reviewed = False
+                    break
+            if not measurement_rows_reviewed:
+                break
+    raw_files_verified = bool(raw_file_rows) and all(
+        isinstance(row, dict)
+        and row.get("raw_file_id")
+        and row.get("relative_path_or_uri")
+        and isinstance(row.get("sha256"), str)
+        and re.fullmatch(r"[0-9a-fA-F]{64}", row["sha256"])
+        and _utc_timestamp(row.get("captured_at_utc"))
+        and row.get("created_by")
+        and row.get("is_original_unmodified") is True
+        for row in raw_file_rows
+    ) if isinstance(raw_file_rows, list) else False
     field_gate_reasons: list[str] = []
     if observation_count == 0:
         field_gate_reasons.append("no project-specific physical field observations are recorded")
@@ -190,8 +271,10 @@ def build_report(
         field_gate_reasons.append("every measurement record must have measurements, registered instruments and independently_reviewed status")
     if instrument_count == 0:
         field_gate_reasons.append("no registered field instruments are present")
-    if raw_file_count == 0:
-        field_gate_reasons.append("no raw-file provenance records are present")
+    if not raw_files_verified:
+        field_gate_reasons.append("raw-file provenance requires IDs, original-file status, UTC capture time and 64-character SHA-256")
+    if not measurement_rows_reviewed:
+        field_gate_reasons.append("field measurements must pass instrument, calibration, method, unit, timestamp and GNSS-location checks")
     field_validation_claim_allowed = not field_gate_reasons
 
     checks = {
@@ -204,7 +287,7 @@ def build_report(
         "spatial_holdout_performance_gate_passes_for_both_targets": auc_allowed,
         "field_observation_ledger_and_measurement_bundle_match": ledger_and_bundle_match,
         "field_measurements_are_independently_reviewed_and_instrumented": measurement_rows_reviewed,
-        "raw_file_provenance_is_present_for_field_validation": raw_file_count > 0,
+        "raw_file_provenance_is_complete_for_field_validation": raw_files_verified,
     }
 
     notice_complete = checks["owner_notice_has_all_required_fields"] and checks["owner_notice_has_no_unresolved_template_markers"]
@@ -282,7 +365,9 @@ def build_report(
             "structured_bundle_observation_count": bundle_observation_count,
             "registered_instrument_count": instrument_count,
             "raw_file_record_count": raw_file_count,
+            "raw_file_provenance_verified": raw_files_verified,
             "reasons": field_gate_reasons,
+            "claim_scope_note": "At most, this gate permits scoped statements about the independently reviewed measurements and locations recorded. It does not validate an Earth–Moon/Mars analogy, a candidate ranking, rover safety or a mission requirement.",
             "project_field_validation_claim_allowed": field_validation_claim_allowed,
         },
         "scientific_validation_state": {
