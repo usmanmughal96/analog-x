@@ -11,8 +11,8 @@ The original reproducible primary builder remains unchanged:
 | Index | Source documents | Passages | Role |
 |---|---:|---:|---|
 | Primary Science Library | 8 | 166 | Existing source-versioned BM25 corpus |
-| Supplemental Science Library | 11 | 187 | Newly indexed project methods, source protocols, review/governance and mission-workflow documents |
-| Combined catalogue | **19** | **353** | Primary plus supplemental source/chunk records |
+| Supplemental Science Library | 11 | 188 | Newly indexed project methods, source protocols, review/governance and mission-workflow documents |
+| Combined catalogue | **19** | **354** | Primary plus supplemental source/chunk records |
 
 The supplemental builder is `scripts/build_science_library_supplement.py`. It indexes the project README and the field-measurement contract, lunar south-pole evidence plan, Prithvi readiness guide, Roman references, global-discovery/validation guide, Space Intelligence architecture, independent-review guide, reviewer data-handling notice, independent-label protocol and 11 December Space Intelligence implementation report.
 
