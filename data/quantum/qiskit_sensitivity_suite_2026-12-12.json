@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "title": "12 December 2026 completed local Qiskit sensitivity suite",
+  "status": "completed_exploratory_local_statevector_suite",
+  "provenance": {
+    "workflow_run_id": 49008697466,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49008697466",
+    "artifacts": {
+      "matched_qaoa_milp": 16631766176,
+      "penalty_sensitivity": 16631629552,
+      "local_statevector": 16631599198,
+      "twelve_seed_initialization": 16631534481,
+      "classical_milp_scaling": 16631297305,
+      "four_seed_initialization_sensitivity": 16631269635,
+      "optimizer_convergence": 16630689784
+    }
+  },
+  "hardware": {
+    "qiskit_client_primitives_imported": true,
+    "pilot_circuit_built": true,
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false,
+    "device_noise_modelled": false,
+    "quantum_advantage_claimed": false
+  },
+  "matched_qaoa_milp": {
+    "candidate_count": 4,
+    "qubo_variables": 8,
+    "exact_combinations_checked": 6,
+    "exact_and_milp_match": true,
+    "milp_proved_optimal": true,
+    "qaoa_seeds": [
+      7,
+      42
+    ],
+    "shots_per_seed": 512,
+    "reps": 1,
+    "exact_recoveries": 0,
+    "mean_feasible_shot_fraction": 0.0234375,
+    "best_feasible_energy_gap_from_exact": 0.24549999998998828
+  },
+  "optimizer_budget_convergence": {
+    "candidate_count": 4,
+    "exact_and_milp_match": true,
+    "qaoa_seeds": [
+      7,
+      42
+    ],
+    "shots_per_run": 512,
+    "budgets": [
+      {
+        "maxiter": 4,
+        "exact_recoveries": 0,
+        "seed_count": 2,
+        "mean_feasible_shot_fraction": 0.02734375,
+        "best_feasible_gap_from_exact": 0.24549999998998828
+      },
+      {
+        "maxiter": 20,
+        "exact_recoveries": 1,
+        "seed_count": 2,
+        "mean_feasible_shot_fraction": 0.0380859375,
+        "best_feasible_gap_from_exact": 0
+      },
+      {
+        "maxiter": 60,
+        "exact_recoveries": 1,
+        "seed_count": 2,
+        "mean_feasible_shot_fraction": 0.0380859375,
+        "best_feasible_gap_from_exact": 0
+      }
+    ],
+    "interpretation": "The 20-evaluation budget improved the observed best feasible result versus four evaluations; 60 evaluations added no observed improvement. This is one synthetic problem and two seeds."
+  },
+  "paired_initialization_12_seed": {
+    "candidate_count": 4,
+    "seeds": [
+      5,
+      7,
+      13,
+      19,
+      23,
+      37,
+      42,
+      59,
+      73,
+      89,
+      101,
+      107
+    ],
+    "shots_per_seed": 512,
+    "maxiter": 20,
+    "fixed": {
+      "exact_recoveries": 12,
+      "total_runs": 12,
+      "mean_feasible_shot_fraction": 0.022298177083333332,
+      "mean_best_feasible_gap_from_exact": 0,
+      "runs_with_any_feasible_sample": 12
+    },
+    "seeded_random": {
+      "exact_recoveries": 9,
+      "total_runs": 12,
+      "mean_feasible_shot_fraction": 0.026692708333333332,
+      "mean_best_feasible_gap_from_exact": 0.18124999999660454,
+      "runs_with_any_feasible_sample": 12
+    },
+    "interpretation": "Fixed starts reached the finite-input exact optimum in all 12 starts, while seeded-random starts did so in 9/12. Random starts produced a slightly higher mean feasible-shot fraction, but three runs retained a nonzero best-feasible gap. All 12 seeds vary initialization on one synthetic problem, not 12 independent problem instances."
+  },
+  "random_initialization_sensitivity_4_seed": {
+    "candidate_count": 4,
+    "seeds": [
+      7,
+      19,
+      42,
+      101
+    ],
+    "shots_per_seed": 1200,
+    "maxiter": 45,
+    "exact_recoveries": 4,
+    "total_runs": 4,
+    "mean_feasible_shot_fraction": 0.050416666666666665,
+    "minimum_feasible_shot_fraction": 0.01,
+    "maximum_feasible_shot_fraction": 0.11083333333333334,
+    "interpretation": "All four seeded-random starts recovered the same finite-input exact portfolio in this four-site example. This does not establish general optimizer reliability."
+  },
+  "penalty_sensitivity": {
+    "candidate_count": 4,
+    "seed": 7,
+    "shots_per_setting": 1200,
+    "maxiter": 45,
+    "exact_portfolio_recovered_at_all_penalties": true,
+    "settings": [
+      {
+        "penalty_weight": 25,
+        "feasible_shots": 79,
+        "shots": 1200,
+        "feasible_shot_fraction": 0.06583333333333333,
+        "exact_best_sample": true
+      },
+      {
+        "penalty_weight": 100,
+        "feasible_shots": 75,
+        "shots": 1200,
+        "feasible_shot_fraction": 0.0625,
+        "exact_best_sample": true
+      },
+      {
+        "penalty_weight": 1000,
+        "feasible_shots": 66,
+        "shots": 1200,
+        "feasible_shot_fraction": 0.055,
+        "exact_best_sample": true
+      }
+    ],
+    "interpretation": "On this single fixed seed/problem, lower tested penalties produced higher feasible-shot fractions. All settings still had the same exact portfolio as their best feasible sample. This is not a generally optimal penalty recommendation."
+  },
+  "local_statevector_reference": {
+    "candidate_count": 4,
+    "qubo_variables": 7,
+    "initialization": "fixed",
+    "seed": 7,
+    "shots": 1200,
+    "maxiter": 45,
+    "feasible_shots": 66,
+    "feasible_shot_fraction": 0.055,
+    "best_feasible_matches_exact": true,
+    "selected_sites": [
+      "hamun_i_mashkel",
+      "koh_i_sultan"
+    ],
+    "exact_combinations_checked": 6,
+    "feasible_combinations": 5,
+    "required_objectives_covered": 6,
+    "required_objectives_uncovered": [
+      "cryosphere",
+      "debris_cover",
+      "remote_sensing_validation"
+    ],
+    "interpretation": "Exact optimality applies only to the supplied candidate set, analyst-set priorities, abstract costs and QUBO coefficients; it is not a globally optimal field campaign or scientific analog ranking."
+  },
+  "classical_milp_scaling": {
+    "time_limit_seconds_per_case": 10,
+    "cases": [
+      {
+        "candidate_count": 4,
+        "status": "optimal",
+        "proved_optimal": true,
+        "exact_cross_check": true,
+        "mip_relative_gap": 0,
+        "solve_time_seconds": 0.006584
+      },
+      {
+        "candidate_count": 12,
+        "status": "optimal",
+        "proved_optimal": true,
+        "exact_cross_check": true,
+        "mip_relative_gap": 0,
+        "solve_time_seconds": 0.589867
+      },
+      {
+        "candidate_count": 24,
+        "status": "optimal",
+        "proved_optimal": true,
+        "exact_cross_check": true,
+        "mip_relative_gap": 0,
+        "solve_time_seconds": 4.399601
+      },
+      {
+        "candidate_count": 40,
+        "status": "limit_reached",
+        "proved_optimal": false,
+        "feasible_incumbent_available": true,
+        "exact_enumeration_performed": false,
+        "mip_relative_gap": 1.0706358654884471,
+        "solve_time_seconds": 10.007408
+      }
+    ],
+    "interpretation": "The 40-candidate incumbent is feasible but not a proven optimum; relative gap is approximately 107.1%."
+  },
+  "interpretation_limits": [
+    "All optimisation studies use synthetic or illustrative inputs and analyst-supplied objective coefficients.",
+    "Exact optimality is only for the finite problem instance and does not validate site analogy, field logistics, access or mission suitability.",
+    "The 12-seed study varies initialization on one problem and is not 12 independent problem instances.",
+    "QAOA uses ideal local Qiskit statevector primitives. No IBM QPU, hardware noise or hardware job was used.",
+    "No speedup or quantum advantage is claimed."
+  ]
+}
