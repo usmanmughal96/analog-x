@@ -221,6 +221,8 @@ def build_report() -> dict[str, Any]:
             "implementation": "Deterministic Python mirror of searchScienceLibrary in agent-worker/index.js",
             "parameters": {"k1": 1.2, "b": 0.75, "title_term_boost": 1.5, "exact_phrase_bonus": 2.0},
             "ranking_unit": "passage",
+            "live_worker_max_results": 5,
+            "offline_audit_max_results": MAX_RESULTS,
             "metric_unit": "expected Markdown source document present among top-k ranked passages",
         },
         "metrics_at_k": summary,
