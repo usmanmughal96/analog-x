@@ -2,7 +2,7 @@
 
 ## Executive result
 
-The published Pages corpus contains 19 versioned Markdown documents and 353 passages: the original primary index (8 documents / 166 passages) plus the supplemental index (11 documents / 187 passages). A deterministic offline audit used the evaluation specification's 15 questions and its 17 expected Markdown source references.
+The published Pages corpus contains 19 versioned Markdown documents and 354 passages: the original primary index (8 documents / 166 passages) plus the supplemental index (11 documents / 188 passages). A deterministic offline audit used the evaluation specification's 15 questions and its 17 expected Markdown source references.
 
 All 17 expected Markdown references are present in the catalogue (100% document-presence coverage). However, presence is not retrieval. With the current BM25 ranking logic mirrored from `agent-worker/index.js`, only **12 of 17 expected source references (70.6%)** appear among the top five passages.
 
@@ -60,7 +60,7 @@ This report does **not** measure:
 - retrieval of non-Markdown sources such as JSON data, APIs or code;
 - live production Worker behavior with the new supplemental index.
 
-The Cloudflare Worker source supports an optional supplemental-index merge, but its production deployment remains gated on the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. The Pages bundle is published; the new 353-passage runtime path must not be described as deployed until the Worker is actually released and smoke-tested.
+The Cloudflare Worker source supports an optional supplemental-index merge, but its production deployment remains gated on the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. The Pages bundle is published; the new 354-passage runtime path must not be described as deployed until the Worker is actually released and smoke-tested.
 
 ## Next retrieval improvements
 
