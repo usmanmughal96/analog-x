@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from scripts.build_science_library import SOURCES as PRIMARY_SOURCES
 from scripts.build_science_library_supplement import MAX_CHARS, SOURCES, build_index, git_blob_sha1
@@ -36,7 +37,7 @@ class ScienceLibrarySupplementTests(unittest.TestCase):
         self.assertEqual(len(first["sources"]), len(EXPECTED_SUPPLEMENTAL_PATHS))
         self.assertEqual({row["path"] for row in first["sources"]}, EXPECTED_SUPPLEMENTAL_PATHS)
 
-        root = __import__("pathlib").Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parents[1]
         for source in first["sources"]:
             raw = (root / source["path"]).read_bytes()
             self.assertEqual(source["blob_sha1"], git_blob_sha1(raw))
