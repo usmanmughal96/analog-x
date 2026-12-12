@@ -128,8 +128,8 @@ permissions:
   contents: write
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('analogx-pr-{0}-{1}', github.workflow, github.event.pull_request.number) || 'analogx-repository-data-publish' }}
-  queue: max
-  cancel-in-progress: false
+  # A new PR head supersedes its stale long-running validation; main publishers stay serialized.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   scientific-tests:
     if: github.event_name == 'pull_request'
@@ -180,6 +180,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_scientific_validation_gate_snapshot.py' -v
 
       - name: Run bounded ScienceBase / TADP metadata discovery
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/discover_sciencebase_terrestrial_analog_data.py \
             --page-size 20 \
@@ -222,6 +223,7 @@ jobs:
           }, indent=2))
           PY
       - name: Preserve ScienceBase metadata discovery as CI evidence
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: sciencebase-terrestrial-analog-discovery-${{ github.run_id }}
@@ -230,12 +232,14 @@ jobs:
           retention-days: 30
 
       - name: Download allowlisted USGS priority CSV datasets
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/fetch_sciencebase_priority_data.py \
             --discovery-json /tmp/sciencebase_terrestrial_analog_discovery.json \
             --output-dir /tmp/sciencebase_priority_data \
             --report /tmp/sciencebase_priority_data_inventory.json
       - name: Build PAAD representative-point layer and shortlist proximity audit
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/analyze_paad_aeolian_reference.py \
             --csv "/tmp/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv" \
@@ -243,11 +247,13 @@ jobs:
             --geojson /tmp/paad_aeolian_reference_sites.geojson \
             --report /tmp/paad_aeolian_reference_analysis.json
       - name: Summarize USGS aeolian process measurements and sample crosswalks
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/analyze_usgs_aeolian_process_data.py \
             --input-dir /tmp/sciencebase_priority_data \
             --output /tmp/usgs_aeolian_process_reference_analysis.json
       - name: Verify paired-location dry-down analysis and no-label safeguards
+        if: github.event_name != 'pull_request'
         run: |
           python - <<'PY'
           import json
@@ -311,6 +317,7 @@ jobs:
           PY
 
       - name: Preserve USGS priority source CSVs and audit as CI evidence
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: sciencebase-priority-source-data-${{ github.run_id }}
@@ -340,19 +347,23 @@ jobs:
             data/validation/usgs_aeolian_process_reference_analysis.json
 
       - name: Restore verified Site04 LOLA 5 m source cache
+        if: github.event_name != 'pull_request'
         uses: actions/cache@v4
         with:
           path: data/raw/lola_site04_5m
           key: analogx-lola-site04-5m-pgda-v1
       - name: Verify original Site04 LOLA source rasters for lunar baseline
+        if: github.event_name != 'pull_request'
         run: python scripts/rebuild_shackleton_lola_5m.py
       - name: Compute exploratory 2027 Shackleton calendar-year baseline
+        if: github.event_name != 'pull_request'
         run: |
           python -m scripts.build_lunar_calendar_baseline \
             --year 2027 \
             --step-minutes 60 \
             --output /tmp/shackleton_2027_calendar_year_illumination_baseline.json
       - name: Verify exploratory lunar baseline identity and safeguards
+        if: github.event_name != 'pull_request'
         run: |
           python - <<'PY'
           import json
@@ -388,6 +399,7 @@ jobs:
           }, indent=2))
           PY
       - name: Preserve lunar calendar-year baseline as CI evidence
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: shackleton-2027-calendar-year-illumination-baseline-${{ github.run_id }}
@@ -524,11 +536,13 @@ jobs:
           retention-days: 30
 
       - name: Fetch and verify the complete USGS analog point inventory
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/fetch_usgs_analog_reference.py \
             --output /tmp/usgs_terrestrial_analog_sites.geojson \
             --metadata-output /tmp/usgs_terrestrial_analog_sites_metadata.json
       - name: Query controlled CTX DTMs in the original and wider Nili search boxes
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/discover_nili_patera_ctx_dtms.py \
             --output /tmp/nili_patera_ctx_dtm_discovery.json
@@ -546,15 +560,19 @@ jobs:
 
       # Only the MOLA source pair is cached; CTX COGs are read remotely by spatial window.
       - name: Restore shared PDS MOLA 64 ppd cache
+        if: github.event_name != 'pull_request'
         uses: actions/cache@v4
         with:
           path: data/raw/mars/nili_hirise_mola
           key: analogx-nili-patera-hirise-mola-64ppd-v1
       - name: Process top co-located CTX DTM COGs and compare with observed MOLA
+        if: github.event_name != 'pull_request'
         run: python scripts/process_nili_patera_ctx_dtms.py --discovery-json /tmp/nili_patera_ctx_dtm_discovery.json --output /tmp/nili_patera_ctx_dtm_processed.json --max-products 2
       - name: Build compact CTX dashboard summary
+        if: github.event_name != 'pull_request'
         run: python scripts/build_ctx_dtm_dashboard_summary.py --input /tmp/nili_patera_ctx_dtm_processed.json --output /tmp/nili_patera_ctx_dtm_dashboard_summary.json
       - name: Verify CTX DTM and MOLA report
+        if: github.event_name != 'pull_request'
         run: |
           python - <<'PY'
           import json
@@ -604,6 +622,7 @@ jobs:
           print("CTX dashboard projection matches the full processed report.")
           PY
       - name: Preserve processed CTX DTM and MOLA dashboard reports
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: nili-patera-ctx-dtm-processed
@@ -614,6 +633,7 @@ jobs:
           retention-days: 30
 
       - name: Audit SUPARCO EMIS WFS series provenance and candidate-site coverage
+        if: github.event_name != 'pull_request'
         run: |
           python scripts/audit_suparco_emis_quality.py --output /tmp/emis_quality_audit.json
           python - <<'PY'
@@ -660,6 +680,7 @@ jobs:
           }, indent=2))
           PY
       - name: Preserve SUPARCO EMIS provenance audit
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: suparco-emis-quality-audit-${{ github.run_id }}
@@ -668,6 +689,7 @@ jobs:
           retention-days: 30
 
       - name: Preserve CTX DTM discovery as CI evidence
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: nili-patera-ctx-dtm-discovery-${{ github.run_id }}
