@@ -287,12 +287,12 @@ The 12-seed expansion remains a single synthetic input and ideal local-statevect
 
 ## Controlled 4/6/8-candidate scaling study
 
-The next size-sensitivity experiment holds the two-site cardinality, deterministic objective builder, one-layer QAOA depth, QAOA seeds (7 and 42), 256 shots per seed and COBYLA eight-evaluation cap fixed while increasing only the size of each synthetic candidate pool (4, 6 and 8). At each size, exact feasible-subset enumeration and a hard-constrained SciPy/HiGHS MILP are run against the exact same finite input before local QAOA. The workflow fails closed unless MILP proves optimality and matches the exact objective for every case.
+The next size-sensitivity experiment holds the two-site cardinality, deterministic objective builder, one-layer QAOA depth, QAOA seeds (7 and 42), **64 shots per seed and a two-evaluation COBYLA cap** fixed while increasing only the size of each synthetic candidate pool (4, 6 and 8). This is an intentionally bounded feasibility/scaling pilot after the 8-candidate case exceeded the previous 45-minute job limit at the eight-iteration/256-shot budget. At each size, exact feasible-subset enumeration and a hard-constrained SciPy/HiGHS MILP are run against the exact same finite input before local QAOA. The workflow fails closed unless MILP proves optimality and matches the exact objective for every case. The shared small budget makes 4/6/8 runs comparable with one another; it is not an optimizer-convergence result and must not be compared for solution quality with the separate higher-budget four-candidate convergence study.
 
 Run locally from the repository root:
 
 ```bash
-python quantum/qaoa_scaling_study.py --candidate-counts 4 6 8 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 256 --maxiter 8 --milp-time-limit-seconds 20 --output /tmp/analogx_qaoa_scaling.json
+python quantum/qaoa_scaling_study.py --candidate-counts 4 6 8 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 2 --milp-time-limit-seconds 20 --output /tmp/analogx_qaoa_scaling.json
 python -m unittest tests.test_qaoa_scaling_study -v
 ```
 
