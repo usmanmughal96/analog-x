@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T14:08:16+00:00",
-  "repository_commit_before_manifest_commit": "3d4acd58bd0c6b3a4946deae1e461773994828fd",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-12T15:13:11+00:00",
+  "repository_commit_before_manifest_commit": "39d36ee6dedd04b4f69d3d09931a4b0048e684ff",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 527,
+  "file_count": 528,
   "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 80607,
-      "sha256": "beec35f54030c97c240d2692e330183017e170bdc5d376120b6f6d98f900a1a1",
+      "size_bytes": 81304,
+      "sha256": "69986302d478f341d2256ea702ab7ee8cb608fe851c407918442dc76afccdde9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -986,8 +986,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 56334,
-      "sha256": "45c2518ef316512be2f6e92549b0b3f41ff40b58fc8cc7cc202841a8d4c3e097",
+      "size_bytes": 56563,
+      "sha256": "b6c5066cef37ecb1331bcbaf982d834f45aee8f7204e859997062678b82d59c9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2145,7 +2145,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "7535e4184e84ed3b1b76453dfc31b29aa09ce792bb3ed4a4e905536260bae32e",
+      "sha256": "aa5dd442db3f7af2215236354b6b0af11a162a80c09bd97624146c9c596a4be4",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2918,8 +2918,8 @@
     },
     {
       "path": "docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md",
-      "size_bytes": 29208,
-      "sha256": "c9a73d13bf5fc2f99774fb29b5e55b6a1027712720e252859056c6025d9851a7",
+      "size_bytes": 31100,
+      "sha256": "f9096fc728b5c4337b86d1d401e9b0ce3d90b692bae1eba45e093a2c649793df",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3259,6 +3259,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/SCIENCE_LIBRARY_COVERAGE_EXPANSION_2026-12-12.md",
+      "size_bytes": 4533,
+      "sha256": "20c273670e4f8d3d83bbf408519bdaa96df61762f7e1f93621c3845d2f2112b2",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
       "size_bytes": 52634,
       "sha256": "34bc4db85d37eae511858c27a1693d7e897d21590c600f8108833aa889296ee4",
@@ -3566,8 +3572,8 @@
     },
     {
       "path": ".github/workflows/qaoa-scaling-study.yml",
-      "size_bytes": 8544,
-      "sha256": "edce8c1646b4da17a3370aa9536f01980ddcf9c43ddf1d965f69c89c4f215cac",
+      "size_bytes": 8489,
+      "sha256": "fdf6d729c92c21af63e326587fec282ba13035f3ff5b7a2dafecd96f80ec283b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
