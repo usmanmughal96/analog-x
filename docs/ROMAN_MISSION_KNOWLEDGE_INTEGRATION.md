@@ -1,6 +1,6 @@
 # Roman Mission Knowledge Integration
 
-**Status:** pinned external engineering-reference catalogue implemented. No Roman payload is copied into the operational science layer, and no Roman numerical parameter is used as a lunar/Mars physical input.
+**Status (11 December 2026):** pinned external engineering-reference catalogue implemented; three representative OEM/ECSV parser fixtures now pass. No Roman payload is copied into the operational science layer, and no Roman numerical parameter is used as a lunar/Mars physical input.
 
 ## Source snapshot
 
@@ -24,9 +24,21 @@ The machine-readable catalogue is [`data/mission_knowledge/roman_technical_refer
 
 1. **Mission knowledge layer.** Make the selected Roman tables queryable by the Evidence Library, with a source hash and exact upstream revision attached. This tests how ANALOG-X will ingest technical manuals, telemetry formats and engineering tables for other missions later.
 2. **Operations planner schema.** Use Roman slew/settle and roll/visibility tables as test fixtures for a generic planner schema: action, time cost, pointing/attitude constraints, power/thermal constraints, instrument mode, calibration state and source revision. Do not reuse Roman timings as Moon/Mars numbers.
-3. **Ephemeris and time parser.** Add validation fixtures for CCSDS OEM headers, time systems, reference frames, interpolation step and source-scenario labels. Real lunar illumination still uses NAIF SPICE kernels and lunar terrain data; Roman OEM files are only parser fixtures.
+3. **Ephemeris and time parser.** The first compatibility smoke test now validates a pinned CCSDS OEM header, time system, reference frame, interpolation fields and six-component state-vector row. Expand to a full CCSDS library-backed parser with complete files, time-scale conversion tests and source-scenario labels. Real lunar illumination still uses NAIF SPICE kernels and lunar terrain data; Roman OEM files remain parser fixtures.
 4. **Instrument QA patterns.** Use the WFI performance tables to demonstrate how sensor response, persistence, noise, temperature and calibration context should remain attached to observations. Actual Analog-X instruments still require their own calibration certificates and response curves.
-5. **Agent tools.** The Space Intelligence Council can call a read-only `search_mission_knowledge` tool for Roman references when the question concerns observatory operations or instrument engineering. The tool must label this as cross-mission engineering context and must reject use as a planetary surface evidence source.
+5. **Agent tools.** The Space Intelligence Mission Director has a read-only Roman reference lookup for observatory/instrument engineering. It must label the result as cross-mission context and reject use as planetary surface evidence.
+
+## Parser compatibility test — completed
+
+Three version-pinned text excerpts now test the real upstream file formats without copying Roman physical parameters into ANALOG-X operations:
+
+| Pinned source | Parser checks | Result |
+|---|---|---|
+| `RST_103026.oem` | CCSDS OEM 2.0 header, metadata block, Earth centre, EME2000 frame, UTC time system and six-component state-vector row | Pass |
+| `SlewSettle.ecsv` | ECSV 1.0 datatype metadata, `Angle` / `Time` column order, degree/second units and numeric rows | Pass |
+| `WFI_Quantum_efficiency.ecsv` | ECSV 1.0 metadata, wavelength plus 18 SCU columns, nm/unit declarations and numeric row | Pass |
+
+The fixtures live under `tests/fixtures/roman/`; the deterministic checker is `scripts/validate_roman_reference_fixtures.py`, its test is `tests/test_roman_reference_fixtures.py`, and the result is `data/mission_knowledge/roman_parser_compatibility.json`. These are **format compatibility tests using representative excerpts**, not a complete parser conformance suite, full table validation, calibration validation or independent mission-operations validation. The OEM example remains a Roman Earth-orbit scenario, the slew table remains Roman-specific, and WFI QE remains detector-specific.
 
 ## Why this must remain separate from planetary evidence
 

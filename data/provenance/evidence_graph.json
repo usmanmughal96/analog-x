@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "9fda6d90ca95b76ec7e5ee9e0f44cb39b9e9e93d",
+  "source_registry_git_blob_sha1": "25c644991801c9fcf8c51fc5cfeb6709ee7779bf",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -16,10 +16,10 @@
     "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
   },
   "summary": {
-    "source_count": 48,
-    "artifact_count": 65,
-    "edge_count": 101,
-    "present_artifact_count": 65,
+    "source_count": 50,
+    "artifact_count": 76,
+    "edge_count": 112,
+    "present_artifact_count": 76,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1059,6 +1059,80 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:roman_technical_information_release_1_6_0",
+      "type": "source",
+      "source_id": "roman_technical_information_release_1_6_0",
+      "name": "Roman Space Telescope Technical Information — release 1.6.0",
+      "provider": "NASA Roman Space Telescope",
+      "evidence_state": "reference_only",
+      "evidence_state_definition": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
+      "data_type": "mission_engineering_reference",
+      "resolution": "Not spatially applicable; engineering tables, ephemeris examples and detector-response references.",
+      "coverage": "Roman Observatory, Wide Field Instrument and Coronagraph.",
+      "url": "https://github.com/RomanSpaceTelescope/roman-technical-information",
+      "doi_or_identifier": "release 1.6.0; commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06",
+      "limitations": [
+        "Roman technical information is a separate astronomical-observatory engineering reference, not Moon/Mars surface evidence.",
+        "Roman OEM Earth-orbit frames, time systems and state vectors must not be reused as lunar or Mars ephemerides.",
+        "Roman slew/settle values are Roman-specific; parser fixtures do not establish rover or lander motion times.",
+        "WFI quantum-efficiency values are detector-specific and do not calibrate ANALOG-X field spectrometers.",
+        "The parser audit validates representative excerpts only; it is not complete upstream-data QA or instrument calibration.",
+        "All source and derived records remain reference_only and do not support scientific claim edges."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "source:nasa_ntrs",
+      "type": "source",
+      "source_id": "nasa_ntrs",
+      "name": "NASA Scientific and Technical Information Program — Technical Reports Server",
+      "provider": "NASA STI Program",
+      "evidence_state": "planned",
+      "evidence_state_definition": "Integration or processing is designed but not yet executed/verified.",
+      "data_type": "Public technical-report citation metadata and abstracts",
+      "resolution": "Not applicable; bibliographic records and abstract text",
+      "coverage": "Public NTRS citation search; record-level distribution, publication date, STI type, center, subject categories and report identifiers vary by record.",
+      "url": "https://ntrs.nasa.gov/",
+      "doi_or_identifier": "NASA NTRS public citations API; OpenAPI https://ntrs.nasa.gov/api/openapi/",
+      "limitations": [
+        "Mission Director integration is implemented in the documentation branch but is not yet deployed or live-query verified.",
+        "Search results are citation metadata and abstracts, not project observations or scientific validation.",
+        "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
+        "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "artifact:agent-worker/index.js",
+      "type": "artifact",
+      "path": "agent-worker/index.js",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "356c4da4395c285bce8e96b0c9617f11356b2796",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:agent-worker/orchestration.mjs",
+      "type": "artifact",
+      "path": "agent-worker/orchestration.mjs",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "ab1f015363bb2447d84e178979cce7521b1f2a62",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:agent-worker/tests/orchestration.test.mjs",
+      "type": "artifact",
+      "path": "agent-worker/tests/orchestration.test.mjs",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "4e0298f414ccc898d39fdae338b35e6a4b286c86",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/global_discovery/global_discovery.json",
       "type": "artifact",
       "path": "data/global_discovery/global_discovery.json",
@@ -1115,6 +1189,26 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "f328ccb613bef74f749b5f4925d1bb07b23e35f5",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/mission_knowledge/roman_parser_compatibility.json",
+      "type": "artifact",
+      "path": "data/mission_knowledge/roman_parser_compatibility.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "dfb367eaaa8b4bdfe3e23da5ad01dc1f967fac56",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/mission_knowledge/roman_technical_reference.json",
+      "type": "artifact",
+      "path": "data/mission_knowledge/roman_technical_reference.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "a9c0ddface1d5ad8513d116b8d2edaa91d99d23e",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1224,7 +1318,7 @@
       "path": "data/nasa/epic_latest.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "64bc62a18e7298754639b77695a75a2de8b2c541",
+      "git_object_sha1": "2bb29dd55f8bdbdfcb92a0ea15fdc32e4c2c2239",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1234,7 +1328,7 @@
       "path": "data/pakistan",
       "availability": "present",
       "git_object_type": "tree",
-      "git_object_sha1": "117938c20375ad120dde9736d5b6b58645369bf0",
+      "git_object_sha1": "69e0fa13a2caff1da861dddf4a587b73e0bceafc",
       "descendant_file_count": 21,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1244,7 +1338,7 @@
       "path": "data/pakistan/quicklooks",
       "availability": "present",
       "git_object_type": "tree",
-      "git_object_sha1": "c733f0d243c0622a23852ba1088b3b8dbe0fe47b",
+      "git_object_sha1": "21e728c5a42dc0027e7adcdf8b3d21053b643682",
       "descendant_file_count": 5,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1669,6 +1763,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+      "type": "artifact",
+      "path": "docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "f1e2da206221058bf98071cbf3f87c0c3a8519e6",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
       "type": "artifact",
       "path": "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
@@ -1699,12 +1803,62 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:scripts/validate_roman_reference_fixtures.py",
+      "type": "artifact",
+      "path": "scripts/validate_roman_reference_fixtures.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "c39916e5d50bbec4edc83f702aab06d5c25ca114",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:suparco-evidence.html",
       "type": "artifact",
       "path": "suparco-evidence.html",
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "4cb9bad367abdeaa5768fcf658cd5c8e333953ca",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+      "type": "artifact",
+      "path": "tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "d2aece468b3d2ce8081152d9c4d51705def03d43",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+      "type": "artifact",
+      "path": "tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "ce8cec5153dfabb89ee0d683a5d3ccc4d9c030c3",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt",
+      "type": "artifact",
+      "path": "tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "4fa659bac87188dfcb0c3f4628d3e8bb868747a2",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/test_roman_reference_fixtures.py",
+      "type": "artifact",
+      "path": "tests/test_roman_reference_fixtures.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "8ca690dcadf2bf8613faa876760a1d4088565fb4",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     }
@@ -2414,6 +2568,83 @@
       "id": "declares:gsp_geodata_portal_catalogue:docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md",
       "from": "source:gsp_geodata_portal_catalogue",
       "to": "artifact:docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:data/mission_knowledge/roman_technical_reference.json",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:data/mission_knowledge/roman_technical_reference.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:data/mission_knowledge/roman_parser_compatibility.json",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:data/mission_knowledge/roman_parser_compatibility.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:scripts/validate_roman_reference_fixtures.py",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:scripts/validate_roman_reference_fixtures.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:tests/test_roman_reference_fixtures.py",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:tests/test_roman_reference_fixtures.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:roman_technical_information_release_1_6_0:tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt",
+      "from": "source:roman_technical_information_release_1_6_0",
+      "to": "artifact:tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_ntrs:agent-worker/index.js",
+      "from": "source:nasa_ntrs",
+      "to": "artifact:agent-worker/index.js",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_ntrs:agent-worker/orchestration.mjs",
+      "from": "source:nasa_ntrs",
+      "to": "artifact:agent-worker/orchestration.mjs",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_ntrs:agent-worker/tests/orchestration.test.mjs",
+      "from": "source:nasa_ntrs",
+      "to": "artifact:agent-worker/tests/orchestration.test.mjs",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }

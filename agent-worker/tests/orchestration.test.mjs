@@ -7,7 +7,17 @@ import {
   searchRomanEngineeringReference,
   buildDeepAgentTasks,
   auditGeneratedCitations,
-  buildRunManifest
+  buildRunManifest,
+  buildPdsContextSearchUrl,
+  buildPdsCollectionSearchUrl,
+  normalizePdsSearchResponse,
+  isValidPdsContextLid,
+  buildUsgsStacCollectionsUrl,
+  buildUsgsStacSearchUrl,
+  normalizeUsgsStacCollections,
+  normalizeUsgsStacSearchResponse,
+  buildNtrsSearchUrl,
+  normalizeNtrsCitations
 } from "../orchestration.mjs";
 
 const modelRegistry = {
@@ -256,3 +266,167 @@ test("Deep manifest records five-call ceiling and advisory parallel reviews", ()
   assert.equal(manifest.phases.find(x => x.id === "independent_human_review").status, "not_performed");
 });
 
+
+
+test("NASA PDS context URL is GET-compatible, keyword-encoded and bounded", () => {
+  const url = new URL(buildPdsContextSearchUrl({
+    contextType: "target",
+    keywords: 'Mars " OR product_class eq "Product_Collection"',
+    limit: 99
+  }));
+  assert.equal(url.origin, "https://pds.nasa.gov");
+  assert.equal(url.pathname, "/api/search/1/products");
+  assert.equal(url.searchParams.get("limit"), "10");
+  assert.equal(url.searchParams.get("keywords"), "Mars OR product_class eq Product_Collection");
+  assert.match(url.searchParams.get("q"), /product_class eq "Product_Context"/);
+  assert.match(url.searchParams.get("q"), /context:target:\*/);
+  assert.throws(() => buildPdsContextSearchUrl({ contextType: "collection", keywords: "Mars" }), /Unsupported/);
+});
+
+test("NASA PDS collection URL accepts validated context LIDs only", () => {
+  const url = new URL(buildPdsCollectionSearchUrl({
+    targetLids: [
+      "urn:nasa:pds:context:target:planet.mars::1.0",
+      "https://evil.example/inject"
+    ],
+    instrumentLids: ["urn:nasa:pds:context:instrument:mro.hirise"],
+    keywords: "calibrated imagery",
+    limit: 4
+  }));
+  const query = url.searchParams.get("q");
+  assert.match(query, /product_class eq "Product_Collection"/);
+  assert.match(query, /ref_lid_target eq "urn:nasa:pds:context:target:planet.mars"/);
+  assert.match(query, /ref_lid_instrument eq "urn:nasa:pds:context:instrument:mro.hirise"/);
+  assert.doesNotMatch(query, /evil|https/);
+  assert.equal(url.searchParams.get("keywords"), "calibrated imagery");
+  assert.equal(url.searchParams.get("limit"), "4");
+  assert.throws(() => buildPdsCollectionSearchUrl({ targetLids: ["https://evil.example"] }), /validated/);
+});
+
+test("NASA PDS results are reduced to source metadata fields", () => {
+  const records = normalizePdsSearchResponse({
+    data: [
+      {
+        title: "Mars HiRISE calibrated collection",
+        lid: "urn:nasa:pds:context:collection:some.bundle",
+        product_class: "Product_Collection",
+        ref_lid_target: "urn:nasa:pds:context:target:planet.mars",
+        ops: { secret: "not exposed" },
+        arbitrary_private_field: "must not leak"
+      },
+      { arbitrary_private_field: "no PDS identity" }
+    ]
+  }, 5);
+  assert.equal(records.length, 1);
+  assert.equal(records[0].title, "Mars HiRISE calibrated collection");
+  assert.equal(records[0].ref_lid_target, "urn:nasa:pds:context:target:planet.mars");
+  assert.equal(records[0].arbitrary_private_field, undefined);
+  assert.equal(records[0].ops, undefined);
+});
+
+test("PDS context identifiers reject wrong types and unsafe identifiers", () => {
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars", "target"), true);
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars::1.0", "target"), true);
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:instrument:mro.hirise", "target"), false);
+  assert.equal(isValidPdsContextLid("urn:nasa:pds:context:target:planet.mars OR true", "target"), false);
+});
+
+
+test("USGS planetary ARD STAC collection and item URLs use the documented API and bounded limits", () => {
+  assert.equal(buildUsgsStacCollectionsUrl(), "https://stac.astrogeology.usgs.gov/api/collections");
+  const url = new URL(buildUsgsStacSearchUrl({ collectionId: "mro_hirise_uncontrolled_observations", limit: 99 }));
+  assert.equal(url.origin, "https://stac.astrogeology.usgs.gov");
+  assert.equal(url.pathname, "/api/search");
+  assert.equal(url.searchParams.get("collections"), "mro_hirise_uncontrolled_observations");
+  assert.equal(url.searchParams.get("limit"), "10");
+  assert.throws(() => buildUsgsStacSearchUrl({ collectionId: "../unsafe" }), /valid/);
+});
+
+test("USGS planetary collection ranking is target-aware and keyword-bounded", () => {
+  const collections = normalizeUsgsStacCollections({
+    collections: [
+      { id: "mro_hirise_uncontrolled_observations", title: "Mars HiRISE", description: "Uncontrolled images", license: "varies" },
+      { id: "kaguya_monoscopic_uncontrolled_observations", title: "Kaguya lunar images", description: "Moon observations" },
+      { id: "galileo_europa", title: "Europa images", description: "Jupiter moon" }
+    ]
+  }, "Mars", "HiRISE", 5);
+  assert.equal(collections.length, 1);
+  assert.equal(collections[0].id, "mro_hirise_uncontrolled_observations");
+  assert.equal(collections[0].keyword_match_score > 0, true);
+  assert.equal(collections[0].body_match, true);
+});
+
+test("USGS planetary STAC feature normalization preserves scientific metadata but not asset URLs", () => {
+  const features = normalizeUsgsStacSearchResponse({
+    numberMatched: 1,
+    features: [{
+      id: "CTX_DTM_001",
+      collection: "mro_ctx_dtm",
+      bbox: [12, -5, 13, -4],
+      geometry: { type: "Polygon", coordinates: [] },
+      properties: {
+        datetime: "2025-01-01T00:00:00Z",
+        platform: "MRO",
+        instruments: ["CTX"],
+        gsd: 6,
+        "proj:epsg": 49900,
+        "eo:cloud_cover": 0
+      },
+      assets: { image: { href: "https://example.org/image.tif" }, metadata: { href: "https://example.org/label.xml" } }
+    }]
+  }, 3);
+  assert.equal(features.length, 1);
+  assert.equal(features[0].id, "CTX_DTM_001");
+  assert.equal(features[0].gsd_m, 6);
+  assert.equal(features[0].projection_epsg, 49900);
+  assert.equal(features[0].asset_keys.includes("image"), true);
+  assert.equal(Object.keys(features[0]).some(key => key.includes("href")), false);
+});
+
+
+test("NASA NTRS search URL uses the documented citation API and a bounded result size", () => {
+  const url = new URL(buildNtrsSearchUrl({ query: "lunar regolith analog mission planning", limit: 99 }));
+  assert.equal(url.origin, "https://ntrs.nasa.gov");
+  assert.equal(url.pathname, "/api/citations/search");
+  assert.equal(url.searchParams.get("q"), "lunar regolith analog mission planning");
+  assert.equal(url.searchParams.get("page.size"), "10");
+  assert.equal(url.searchParams.get("sort.field"), "published");
+  assert.equal(url.searchParams.get("sort.order"), "desc");
+  const injected = new URL(buildNtrsSearchUrl({ query: "Moon&distribution=PRIVATE", limit: 3 }));
+  assert.equal(injected.searchParams.get("distribution"), null);
+  assert.equal(injected.searchParams.get("q"), "Moon&distribution=PRIVATE");
+  assert.throws(() => buildNtrsSearchUrl({ query: " " }), /query/);
+});
+
+test("NASA NTRS citation normalizer keeps provenance metadata and canonical citation pages only", () => {
+  const result = normalizeNtrsCitations({
+    stats: { total: 42 },
+    results: [
+      {
+        id: 20260001234,
+        title: "A field science planning study",
+        abstract: "Methods for selecting and rehearsing planetary field observations.",
+        stiType: "TECHNICAL_MEMORANDUM",
+        stiTypeDetails: "Technical Memorandum",
+        publications: [{ publicationDate: "2026-04-01T00:00:00Z" }],
+        distributionDate: "2026-04-02T00:00:00Z",
+        created: "2026-03-25T00:00:00Z",
+        distribution: "PUBLIC",
+        disseminated: "DOCUMENT_AND_METADATA",
+        center: { code: "JSC", name: "Johnson Space Center" },
+        subjectCategories: ["Lunar and Planetary Science"],
+        authorAffiliations: [{ meta: { author: { name: "Example, A." } } }],
+        downloads: [{ name: "20260001234.pdf", links: { pdf: "/private/fulltext.pdf" } }],
+        private_payload: "must not leak"
+      },
+      { title: "Missing identifier" }
+    ]
+  }, 5);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].id, "20260001234");
+  assert.equal(result[0].authors[0], "Example, A.");
+  assert.equal(result[0].publication_date, "2026-04-01T00:00:00Z");
+  assert.equal(result[0].citation_url, "https://ntrs.nasa.gov/citations/20260001234");
+  assert.equal(result[0].downloads, undefined);
+  assert.equal(result[0].private_payload, undefined);
+});

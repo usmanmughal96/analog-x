@@ -1,0 +1,545 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://usmanmughal96.github.io/analog-x/data/field_validation/geotechnical_trial_schema.json",
+  "title": "ANALOG-X geotechnical and mobility-surrogate trial record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trial_id",
+    "status",
+    "created_at_utc",
+    "candidate_id",
+    "site_id",
+    "protocol_version",
+    "test_design",
+    "soil_state",
+    "instrument_register",
+    "test_runs",
+    "raw_files",
+    "interpretation",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned_not_authorized",
+        "authorized_not_started",
+        "test_observed_unreviewed",
+        "independently_reviewed",
+        "not_validated"
+      ]
+    },
+    "created_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "candidate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "site_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "protocol_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_design": {
+      "$ref": "#/$defs/testDesign"
+    },
+    "soil_state": {
+      "$ref": "#/$defs/soilState"
+    },
+    "instrument_register": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instrument"
+      }
+    },
+    "test_runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/testRun"
+      }
+    },
+    "raw_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rawFile"
+      }
+    },
+    "interpretation": {
+      "type": "string"
+    },
+    "review_status": {
+      "enum": [
+        "not_reviewed",
+        "independent_review_pending",
+        "independently_reviewed",
+        "rejected",
+        "not_applicable"
+      ]
+    },
+    "reviewer_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reviewer_code",
+          "review_date_utc",
+          "scope",
+          "decision"
+        ],
+        "properties": {
+          "reviewer_code": {
+            "type": "string"
+          },
+          "review_date_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "accept",
+              "accept_with_limitations",
+              "reject",
+              "abstain"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "testDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method_id",
+        "location_type",
+        "replicate_plan",
+        "permissions_reference",
+        "risk_assessment_reference",
+        "test_lane_or_soil_bin"
+      ],
+      "properties": {
+        "method_id": {
+          "enum": [
+            "dynamic_cone_penetration",
+            "static_cone_penetration",
+            "vane_shear",
+            "small_shear_box",
+            "bulk_density_core",
+            "instrumented_single_wheel_bin",
+            "instrumented_track_bin",
+            "other_declared_method"
+          ]
+        },
+        "location_type": {
+          "enum": [
+            "controlled_soil_bin",
+            "prepared_test_lane",
+            "authorized_field_station",
+            "laboratory"
+          ]
+        },
+        "test_lane_or_soil_bin": {
+          "type": "string"
+        },
+        "test_footprint_length_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "test_footprint_width_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "test_depth_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "permissions_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_assessment_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replicate_plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "soilState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_description",
+        "soil_preparation",
+        "moisture_state",
+        "layer_thickness_m",
+        "bulk_density_method"
+      ],
+      "properties": {
+        "material_description": {
+          "type": "string"
+        },
+        "soil_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "soil_preparation": {
+          "type": "string"
+        },
+        "moisture_state": {
+          "type": "string"
+        },
+        "water_content_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "water_content_unit": {
+          "enum": [
+            "percent_mass",
+            "percent_volume",
+            "kg_per_kg",
+            "m3_per_m3",
+            "not_measured"
+          ]
+        },
+        "layer_thickness_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "bulk_density_method": {
+          "type": "string"
+        },
+        "particle_size_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id",
+        "make",
+        "model",
+        "serial_number",
+        "measurement_role",
+        "calibration_status",
+        "calibration_reference",
+        "pre_check_result",
+        "post_check_result",
+        "units_supported"
+      ],
+      "properties": {
+        "instrument_id": {
+          "type": "string"
+        },
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "serial_number": {
+          "type": "string"
+        },
+        "measurement_role": {
+          "type": "string"
+        },
+        "calibration_status": {
+          "enum": [
+            "calibrated",
+            "field_check_passed",
+            "out_of_calibration",
+            "not_checked"
+          ]
+        },
+        "calibration_date_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "calibration_reference": {
+          "type": "string"
+        },
+        "pre_check_result": {
+          "type": "string"
+        },
+        "post_check_result": {
+          "type": "string"
+        },
+        "units_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "value",
+        "unit",
+        "method",
+        "measured_at_utc",
+        "uncertainty_value",
+        "uncertainty_unit",
+        "instrument_id"
+      ],
+      "properties": {
+        "metric": {
+          "enum": [
+            "penetration_depth",
+            "penetration_force",
+            "blow_count",
+            "penetration_index",
+            "cone_index",
+            "shear_strength",
+            "bulk_density_wet",
+            "bulk_density_dry",
+            "water_content",
+            "normal_load",
+            "wheel_sinkage",
+            "slip_ratio",
+            "drawbar_pull",
+            "travel_speed",
+            "wheel_rotation_speed",
+            "obstacle_height",
+            "surface_slope",
+            "other_declared_metric"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "measured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "uncertainty_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uncertainty_unit": {
+          "type": "string"
+        },
+        "instrument_id": {
+          "type": "string"
+        },
+        "replicate_group_id": {
+          "type": "string"
+        },
+        "replicate_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "testRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "run_start_utc",
+        "run_end_utc",
+        "configuration",
+        "measurements"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "run_start_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "run_end_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wheel_diameter_mm",
+            "wheel_width_mm",
+            "normal_load_n",
+            "travel_speed_m_s",
+            "pass_count",
+            "reset_between_replicates"
+          ],
+          "properties": {
+            "wheel_diameter_mm": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "wheel_width_mm": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "normal_load_n": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "travel_speed_m_s": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "pass_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "reset_between_replicates": {
+              "type": "boolean"
+            },
+            "track_or_tire_description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "soil_compaction_description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        }
+      }
+    },
+    "rawFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_id",
+        "relative_path_or_uri",
+        "sha256",
+        "media_type",
+        "captured_at_utc",
+        "is_original_unmodified"
+      ],
+      "properties": {
+        "file_id": {
+          "type": "string"
+        },
+        "relative_path_or_uri": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "captured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "is_original_unmodified": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "interpretation_boundary": "Earth geotechnical and mobility-surrogate measurements only. They are not lunar/Martian soil properties, rover performance predictions, traverse-safety findings or mission certification."
+}

@@ -333,6 +333,53 @@
         "No personal data or sensitive location details should be published without review.",
         "Keep private identities and exact protected-site coordinates out of public exports where required."
       ]
+    },
+    {
+      "id": "geotechnical_mobility",
+      "name": "Geotechnical and mobility surrogate properties",
+      "priority": "high_for_mobility_rehearsal_not_lunar_trafficability",
+      "equipment": [
+        "Dynamic cone penetrometer or other declared penetration-resistance instrument appropriate to the material and test depth",
+        "Handheld vane shear or small shear-box apparatus only where soil type, drainage and method assumptions are appropriate",
+        "Known-volume core/cutter and calibrated balance for bulk density where sampling is permitted",
+        "Instrumented single-wheel or track test fixture in a controlled prepared soil bin; no vehicle deployment on sensitive field terrain",
+        "Calibrated load cell, displacement sensor, wheel speed/rotation encoder and dimensional standards for controlled mobility trials",
+        "GNSS/control survey and profile gauge for test-lane geometry, slope and obstacle context"
+      ],
+      "method": "Separate in-situ soil characterization from controlled soil-bin mobility tests. For penetration, record force or blows against depth and the exact device/energy/geometry; for shear, record the selected method and soil applicability; for bulk density, record sample volume, wet/dry mass and water-content method; for wheel/track surrogates, measure sinkage, slip ratio and drawbar response under a declared normal load, wheel geometry, travel speed, soil preparation and moisture condition. Record one metric per measurement row; retain the full trial configuration and replicate table in the supplementary geotechnical trial record.",
+      "calibration_or_check": "Record instrument make/model/serial, manufacturer or lab calibration/verification, check weights/known loads, force/displacement sensor zero and span, wheel dimensions, speed/encoder check, soil-bin dimensions, balance check weights, volume standard, clock verification and pre/post-test checks. A field check must not be labelled an accredited calibration.",
+      "required_fields": [
+        "method_id",
+        "instrument_id",
+        "serial_number",
+        "station_or_test_lane_id",
+        "test_depth_mm",
+        "penetration_force_n_or_blow_count",
+        "penetration_index_mm_per_blow_or_cone_index_kpa",
+        "shear_strength_kpa",
+        "bulk_density_kg_m3",
+        "water_content_value",
+        "water_content_basis",
+        "wheel_diameter_mm",
+        "wheel_width_mm",
+        "normal_load_n",
+        "wheel_sinkage_mm",
+        "slip_ratio",
+        "drawbar_pull_n",
+        "travel_speed_m_s",
+        "soil_preparation_description",
+        "replicate_index",
+        "replicate_group_id",
+        "test_footprint_dimensions_m"
+      ],
+      "repeat_design": "Use a preregistered spatial replicate plan and technical repeats. Keep technical repeats, separate test lanes and independent sites distinct. For soil-bin tests, document soil source, layer thickness, compaction/preparation procedure, moisture conditioning, number of passes, wheel/track setup and reset between trials. Do not average away failure or surface heterogeneity.",
+      "limits": [
+        "Do not infer bearing capacity, shear strength, sinkage, slip or traction from GLO-90/LOLA/MOLA terrain descriptors, grain-size distributions, optical imagery or moisture proxies alone.",
+        "A vane shear result is not valid for every soil type; state whether the material and drainage assumptions fit the selected method.",
+        "Do not conduct wheel/track tests on protected, fragile, unstable or culturally sensitive terrain; use a permitted controlled test facility or prepared test lane.",
+        "Earth gravity, atmosphere, water content, mineralogy and soil preparation differ from lunar regolith and Mars conditions.",
+        "Earth mobility surrogates do not certify lunar/Martian rover traversability, slope safety or vehicle performance."
+      ]
     }
   ],
   "study_design": {

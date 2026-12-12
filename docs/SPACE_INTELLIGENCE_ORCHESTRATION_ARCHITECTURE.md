@@ -1,6 +1,6 @@
 # ANALOG-X Space Intelligence Orchestration Architecture
 
-**Implementation status:** bounded multi-specialist orchestration is implemented in the Worker source branch and being tested. The hosted Worker is not live until owner-managed Cloudflare credentials are configured and a real deployment is verified.
+**Implementation status (11 December 2026):** bounded multi-specialist orchestration is merged to main (PR #100) and covered by repository tests. The source is implemented; the hosted Worker is not verified live because the latest deployment workflow skipped the Deploy step pending owner-managed Cloudflare credentials.
 
 ## 1. What this system is
 
@@ -22,7 +22,7 @@ It is not AGI or artificial superintelligence. The software does not possess gen
 | Citation audit | Deterministic evidence URL membership check | Detects URLs absent from the evidence bundle; does not prove semantic support or source correctness |
 | Human review | Blind terrain and ATFA review instruments; private multi-rater intake | No external decisions or independent binary labels are present until qualified people submit them |
 
-The Worker currently exposes nine allow-listed tools: candidate inventory, terrain comparison, campaign windows, coordinate scouting, surface evidence, Science Library search, Prithvi model search, field-method search and Roman engineering-reference search. It performs one tool-call round with at most three tool calls.
+The Worker currently exposes eleven allow-listed tools: the original nine science/research tools plus `search_planetary_archive` (NASA PDS context-to-collection discovery) and `search_usgs_planetary_ard` (USGS Astrogeology ARD STAC collection/item metadata). It performs one tool-call round with at most three tool calls. The two archive tools are read-only and metadata-only; they do not download, calibrate or assess products.
 
 ## 2. Standard and Deep modes
 

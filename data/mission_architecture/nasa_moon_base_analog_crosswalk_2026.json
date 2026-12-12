@@ -1,0 +1,609 @@
+{
+  "schema_version": "1.0.0",
+  "title": "NASA Moon Base User's Guide to ANALOG-X Earth-analog research crosswalk",
+  "generated_at_utc": "2026-12-11T13:30:00Z",
+  "status": "research_mapping_not_nasa_endorsed_not_a_requirements_compliance_assessment",
+  "source_documents": [
+    {
+      "title": "Moon Base User's Guide — Architecture Resources",
+      "publication_date": "2026-04",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf",
+      "source_page": "https://www.nasa.gov/architecture-definition/",
+      "relevant_pages": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "use": "Phase 1 functional gaps, South Pole environment, capability targets, data and technology challenges, and Mars-forward considerations."
+    },
+    {
+      "title": "NASA Architecture Definition — 2026 resources",
+      "url": "https://www.nasa.gov/architecture-definition/",
+      "use": "Current architecture resource index, including the Moon Base User's Guide and evolving Architecture-Driven Data Gaps."
+    },
+    {
+      "title": "NASA NextSTEP-3 B: Moon Base Demonstrations",
+      "url": "https://www.nasa.gov/general/nextstep-3-b-moon-base-demonstrations/",
+      "publication_date": "2026-06-30",
+      "use": "External signal that NASA is actively seeking demonstrations addressing architecture gaps, including infrastructure, power systems, communications and PNT."
+    },
+    {
+      "title": "NASA Architecture-Driven Data Gaps — NTRS record",
+      "url": "https://ntrs.nasa.gov/citations/20250010951",
+      "use": "Background on data gaps as measurable information needs. The User's Guide's own gap tables should be consulted for current Moon Base mappings."
+    }
+  ],
+  "interpretation_rules": [
+    "This crosswalk translates NASA-published needs into possible Earth-analogue research and verification tasks; it does not establish that ANALOG-X closes or satisfies NASA gaps.",
+    "An Earth analog can test methods, workflows, environmental response, measurement protocols and selected engineering hypotheses. It cannot reproduce lunar vacuum, one-sixth gravity, electrostatic dust charging, radiation, lunar-day thermal cycles or lunar resource geology.",
+    "NASA's architecture-driven data-gap catalogue is a snapshot and is not comprehensive or listed in priority order. ANALOG-X does not assign NASA priority to any gap.",
+    "Functional-gap and data-gap identifiers below are transcribed in NASA's displayed formatting; formatting variants such as spaces and hyphens are preserved rather than silently normalised.",
+    "Desk-derived raster/catalogue evidence, a field plan and a simulation are distinct evidence states. No physical ANALOG-X field measurements are currently recorded."
+  ],
+  "current_analogx_baseline": {
+    "terrain_inventory_tiles": 26475,
+    "terrain_windows_evaluated": 5852396,
+    "shortlisted_candidates_per_target": 1200,
+    "surface_screen_leads": 62,
+    "climate_proxy_passes": 57,
+    "field_measurement_domains": 11,
+    "schema_property_declarations": 118,
+    "distinct_schema_property_names": 111,
+    "planned_campaigns": 4,
+    "planned_station_slots": 12,
+    "physical_field_observations": 0,
+    "registered_field_instruments": 0,
+    "calibration_records": 0,
+    "field_samples": 0,
+    "independent_external_review_decisions": 0,
+    "mission_director_tools_before_pds_integration": 9,
+    "nasa_pds_archive_tool_status": "worker_branch_read_only_metadata_discovery_not_deployed",
+    "geotechnical_mobility_measurements": 0,
+    "usgs_planetary_ard_tool_status": "worker_branch_read_only_stac_metadata_discovery_not_deployed",
+    "mission_director_tools_current": 11
+  },
+  "crosswalk": [
+    {
+      "id": "MB-01",
+      "theme": "Landing-site ground truth, mapping and surface context",
+      "nasa_architecture_need": "Phase 1 identifies establishing ground truth for Moon Base landing sites as an objective. The guide highlights the South Pole's extreme topography, high mountains, deep craters, terrain diversity and the need for higher-resolution imagery, mapping, regolith properties and resource locations.",
+      "nasa_functional_gap_ids": [
+        "FN-A-103 L",
+        "FN-U-103 L"
+      ],
+      "nasa_data_gap_ids": [
+        "DN 001 L",
+        "DN 002 L",
+        "DN 003 L",
+        "DN 004 L",
+        "DN 005 L",
+        "DN 006 L",
+        "DN 007 L",
+        "DN 008 L",
+        "DN 009 L",
+        "DN 010 L",
+        "DN 013 L",
+        "DN 014 L"
+      ],
+      "earth_analog_experiments": [
+        "Compare regional DEM descriptors with field-surveyed slope, relief, surface roughness and mapped geomorphic units.",
+        "Measure how accurately orbital imagery identifies landform boundaries, exposed surfaces and field-observable materials.",
+        "Quantify map-to-ground registration and positional uncertainty at explicitly declared spatial support."
+      ],
+      "required_measurement_domains": [
+        "gnss_geodesy",
+        "surface_roughness_slope",
+        "sample_provenance",
+        "repeat_calibration"
+      ],
+      "additional_measurements_not_yet_in_10_domain_schema": [
+        "ground-control-point residuals by image/DEM source",
+        "boulder/obstacle inventories with mapped minimum detectable size",
+        "sub-meter transect roughness and rock-abundance observations"
+      ],
+      "existing_analogx_evidence": [
+        "26,475-tile Copernicus GLO-90 inventory and 5,852,396 regional terrain windows.",
+        "Separate 5 m LOLA Site04 and 80 m LOLA Shackleton context, MOLA Nili Patera terrain reference, and two CTX DTM comparison studies.",
+        "Environmental screen retains 62 exposed-surface leads; this remains desk screening, not surface ground truth."
+      ],
+      "current_status": "regional_remote_sensing_and_planetary_terrain_processing_implemented_field_ground_truth_absent",
+      "next_verification": "Register representative sites and transects; acquire geodetically controlled observations; compare field and image-derived classes using blinded holdouts and report positional/semantic error.",
+      "non_transferable_conditions": [
+        "lunar gravity",
+        "vacuum",
+        "radiation",
+        "electrostatic dust",
+        "lunar surface material composition"
+      ],
+      "prohibited_claims": [
+        "landing-site suitability",
+        "landing safety",
+        "complete surface ground truth",
+        "validated lunar resource location"
+      ]
+    },
+    {
+      "id": "MB-02",
+      "theme": "Autonomous reconnaissance, target selection and uncrewed operations",
+      "nasa_architecture_need": "Autonomous systems and robotics support remote surveys, reconnaissance, resource identification, manipulation/logistics and operation during uncrewed periods. NASA identifies robotic payload handling, carrier interfaces, remote control and safeguards near crew as Phase 1 functional needs.",
+      "nasa_functional_gap_ids": [
+        "FN-A-104 L",
+        "FN-A-105 L",
+        "FN-A-201 L",
+        "FN-A-302 L",
+        "FN-A-401 L",
+        "FN-M-401 L",
+        "FN-M-501 L"
+      ],
+      "nasa_data_gap_ids": [],
+      "earth_analog_experiments": [
+        "Prioritise satellite observations for scientist review using objective-specific criteria and expose rejected targets and reasons.",
+        "Rehearse delayed-ground decision procedures, task handover, equipment constraints and human approval in tabletop field exercises.",
+        "Benchmark repeatability of target ranking and the effect of missing, cloudy or low-quality imagery."
+      ],
+      "required_measurement_domains": [
+        "sample_provenance",
+        "temperature_meteorology",
+        "surface_roughness_slope"
+      ],
+      "additional_measurements_not_yet_in_10_domain_schema": [
+        "robot perception ground-truth annotations",
+        "task completion and intervention logs",
+        "payload handling force/torque and failure-event records"
+      ],
+      "existing_analogx_evidence": [
+        "Global terrain candidate triage with explicit land-cover screening and ranking-sensitivity diagnostics.",
+        "Mission Director with deterministic specialists and allow-listed research tools; NASA PDS context-to-collection search is implemented as a read-only Worker tool in this branch.",
+        "CrewOps has four offline tabletop scenarios, including Mars delayed-ground autonomy; it is not robot control or astronaut certification."
+      ],
+      "current_status": "decision_support_and_tabletop_rehearsal_prototypes_no_robotics_actuation",
+      "next_verification": "Run a human-in-the-loop, blinded target-selection exercise; record operator interventions, task completion and repeatability against a fixed test set.",
+      "non_transferable_conditions": [
+        "lunar link geometry and latency",
+        "space-rated robotics reliability",
+        "vacuum/thermal/radiation environment",
+        "actual lunar manipulation mechanics"
+      ],
+      "prohibited_claims": [
+        "autonomous rover operation",
+        "robotic payload handling",
+        "flight software",
+        "autonomous mission command"
+      ]
+    },
+    {
+      "id": "MB-03",
+      "theme": "Mobility, traversability and local surface mechanics",
+      "nasa_architecture_need": "NASA describes small utility rovers and hoppers for science/reconnaissance/resource discovery and larger crewed/uncrewed rovers. Functional gaps include local mobility in sunlit/non-PSR areas and permanently shadowed regions, plus reconnaissance and resource operations.",
+      "nasa_functional_gap_ids": [
+        "FN-M-302 L",
+        "FN-M-304 L",
+        "FN-A-103 L",
+        "FN-U-103 L"
+      ],
+      "nasa_data_gap_ids": [
+        "DN 008 L",
+        "DN 009 L",
+        "DN 010 L",
+        "DN 011 L",
+        "DN 012 L",
+        "DN 013 L",
+        "DN 015 L",
+        "DN 016 L",
+        "DN 019 L"
+      ],
+      "earth_analog_experiments": [
+        "Measure terrain roughness, slope and sediment properties along explicitly surveyed short transects.",
+        "Run a controlled, permissioned wheel/track surrogate test on selected Earth materials to measure sinkage, slip and drawbar response under stated loads.",
+        "Compare remote terrain descriptors with ground measurements without translating Earth gravity or soil mechanics directly to lunar performance."
+      ],
+      "required_measurement_domains": [
+        "grain_size",
+        "surface_roughness_slope",
+        "moisture",
+        "gnss_geodesy",
+        "repeat_calibration"
+      ],
+      "existing_analogx_evidence": [
+        "Regional GLO-90 descriptors at approximately 925 m support and separate 5 m LOLA Site04 topography.",
+        "USGS aeolian reference datasets include grain-size, moisture, wind and sediment-process information; these are Earth reference datasets, not ANALOG-X field measurements.",
+        "No rover mobility test, instrumented traverse or site-specific soil-strength measurement exists.",
+        "A new geotechnical_mobility field-method domain and supplementary strict trial schema are now defined for penetration, shear, density and controlled wheel/track surrogates; no physical test has been performed."
+      ],
+      "current_status": "regional_terrain_descriptors_and_supplementary_geotechnical_trial_schema_defined_no_field_measurements",
+      "next_verification": "Obtain separate permissions and a qualified geotechnical lead; instrument and calibrate the selected methods; collect repeated soil-property and controlled test-lane data; report scale and uncertainty; keep Earth and lunar mechanics as separate domains.",
+      "non_transferable_conditions": [
+        "one-sixth gravity",
+        "vacuum",
+        "lunar regolith grain angularity and cohesion",
+        "thermal cycling",
+        "electrostatic charging"
+      ],
+      "prohibited_claims": [
+        "rover trafficability",
+        "traverse safety",
+        "wheel performance on the Moon",
+        "slope safety from regional DEM statistics"
+      ],
+      "additional_measurements_not_yet_in_current_domain_contract": [
+        "cone penetration resistance",
+        "vane/portable shear strength",
+        "bulk density and bearing capacity",
+        "wheel sinkage, slip ratio and traction under controlled normal load",
+        "obstacle size/spacing at rover-scale support"
+      ]
+    },
+    {
+      "id": "MB-04",
+      "theme": "Illumination, power generation/storage and thermal survival",
+      "nasa_architecture_need": "The guide states that low solar elevation causes dramatic shadows, constrains solar power and exposes systems to prolonged extreme cold and darkness. A stated capability target is 5 kW generation/storage and survival through 120+ hours of darkness.",
+      "nasa_functional_gap_ids": [
+        "FN-P 101 L",
+        "FN-P 102 L",
+        "FN-P-301L",
+        "FN-P-401L",
+        "FN-P-402 L"
+      ],
+      "nasa_data_gap_ids": [
+        "DN 005 L",
+        "DN-019 L"
+      ],
+      "earth_analog_experiments": [
+        "Rehearse terrain-horizon survey methods and quantify how local relief changes Earth-site solar exposure.",
+        "Collect co-located, time-stamped air/surface temperature and local meteorology to evaluate field-instrument and campaign constraints.",
+        "Use CrewOps to schedule tasks against a declared illumination interval and energy/time budgets, with all lunar assumptions labelled as simulation inputs."
+      ],
+      "required_measurement_domains": [
+        "temperature_meteorology",
+        "surface_roughness_slope",
+        "gnss_geodesy",
+        "repeat_calibration"
+      ],
+      "additional_measurements_not_yet_in_10_domain_schema": [
+        "measured direct/diffuse irradiance and shadow fraction by horizon sector",
+        "instrumented battery discharge/charge cycles and thermal response under a declared test profile",
+        "co-located surface-temperature profiles"
+      ],
+      "existing_analogx_evidence": [
+        "Historical 2010–2011 LROC WAC illumination-frequency evidence, not mission-date forecasting.",
+        "Diviner PRP metadata/QA and model-derived thermal context with explicit processing limitations.",
+        "Exploratory local horizon/SPICE workflows; no operator-declared mission interval or operational energy system test."
+      ],
+      "current_status": "historical_lunar_illumination_and_modelled_thermal_context_no_power_system_demonstration",
+      "next_verification": "Use a declared UTC mission interval and versioned ephemeris/terrain; validate horizon geometry; collect synchronized field irradiance/temperature; test energy scheduling only with declared battery/payload parameters.",
+      "non_transferable_conditions": [
+        "120+ hour lunar darkness",
+        "radiative lunar night",
+        "vacuum thermal behaviour",
+        "solar incidence and albedo in polar terrain",
+        "radioisotope thermal-generator performance"
+      ],
+      "prohibited_claims": [
+        "lunar power autonomy",
+        "5 kW system demonstration",
+        "120-hour night survival",
+        "mission-date landing/illumination clearance"
+      ]
+    },
+    {
+      "id": "MB-05",
+      "theme": "Communications, positioning, navigation and timing",
+      "nasa_architecture_need": "NASA identifies surface-to-Earth and surface-to-surface communications, wayfinding, sample/resource location and PNT services as foundational surface capabilities.",
+      "nasa_functional_gap_ids": [
+        "FN-C 101 L",
+        "FN-C 103 L",
+        "FN-C 105 L",
+        "FN-C-201 L"
+      ],
+      "nasa_data_gap_ids": [],
+      "earth_analog_experiments": [
+        "Test field position provenance and coordinate-frame documentation across GNSS, map and imagery sources.",
+        "Rehearse offline-first field data capture, delayed synchronisation and conflict-safe handover.",
+        "Evaluate line-of-sight survey methods as a method exercise, without equating Earth radio/GNSS availability with lunar PNT."
+      ],
+      "required_measurement_domains": [
+        "gnss_geodesy",
+        "sample_provenance",
+        "repeat_calibration"
+      ],
+      "additional_measurements_not_yet_in_10_domain_schema": [
+        "communications coverage/latency/packet-loss survey",
+        "time synchronisation offset and drift records",
+        "local navigation error and reference-frame transformation validation"
+      ],
+      "existing_analogx_evidence": [
+        "Field record schema includes WGS84 coordinates, height reference, fix type, accuracy, UTC and provenance fields.",
+        "Offline-first field capture workflows and a Vercel/FastAPI storage path have passed their current API/contract checks.",
+        "No radio relay, lunar PNT or communications performance test is implemented."
+      ],
+      "current_status": "coordinate_provenance_contract_and_offline_capture_only_no_pnt_or_comms_system",
+      "next_verification": "Add explicit frame/epoch/time-drift validation cases and, if an approved test exists, measure communications latency and outages on an Earth field exercise.",
+      "non_transferable_conditions": [
+        "lunar orbital relay coverage",
+        "lunar multipath and RF environment",
+        "lack of Earth GNSS",
+        "relativistic/time-system mission corrections"
+      ],
+      "prohibited_claims": [
+        "lunar navigation capability",
+        "surface relay network",
+        "PNT service performance"
+      ]
+    },
+    {
+      "id": "MB-06",
+      "theme": "Regolith properties, dust mechanics and material handling",
+      "nasa_architecture_need": "NASA identifies regolith properties, geotechnical behaviour, dust mechanics and dust-tolerant operation as information needs. The guide describes lunar dust as abrasive and electrostatic and notes effects on equipment, connectors and surface operations.",
+      "nasa_functional_gap_ids": [],
+      "nasa_data_gap_ids": [
+        "DN 008 L",
+        "DN 009 L",
+        "DN 010 L",
+        "DN 011 L",
+        "DN 012 L",
+        "DN 013 L",
+        "DN 015 L",
+        "DN 016 L",
+        "DN 019 L"
+      ],
+      "nasa_technology_gap_ids": [
+        "#0505",
+        "#0605",
+        "#0903",
+        "#0807"
+      ],
+      "earth_analog_experiments": [
+        "Use named Earth aeolian/process references to study grain-size distribution, moisture-dependent threshold behaviour, sorting and surface change.",
+        "Design permissioned, contained material-handling and dust-mitigation surrogate experiments with quantified particle size, mass balance and equipment contamination endpoints.",
+        "Keep Earth atmospheric transport and moisture response separate from lunar vacuum/electrostatic dust behaviour."
+      ],
+      "required_measurement_domains": [
+        "grain_size",
+        "moisture",
+        "surface_roughness_slope",
+        "mineralogy_geochemistry",
+        "repeat_calibration",
+        "sample_provenance"
+      ],
+      "existing_analogx_evidence": [
+        "USGS PAAD and process-level aeolian datasets provide Earth reference information; Lees Ferry and Grand Canyon analyses are descriptive Earth-study reproductions.",
+        "The field-method matrix already plans grain-size, moisture, roughness, sample custody and mineralogical/spectral observations.",
+        "No ANALOG-X physical samples or calibrated particle-mechanics results exist."
+      ],
+      "current_status": "earth_process_reference_evidence_and_11_domain_field_plan_with_geotechnical_addendum_no_analogx_samples",
+      "next_verification": "Use the new geotechnical mobility protocol and schema only after permissions and a safe controlled test setup exist; collect grain-size, density, moisture, shear/penetration and any permitted dust/abrasion observations with calibration, blanks, replicates and independent review.",
+      "non_transferable_conditions": [
+        "vacuum",
+        "electrostatic charging under lunar conditions",
+        "one-sixth gravity",
+        "radiation and thermal cycling",
+        "actual lunar regolith composition"
+      ],
+      "prohibited_claims": [
+        "lunar dust simulation validated",
+        "lunar regolith properties measured",
+        "resource availability inferred from visual imagery"
+      ],
+      "additional_measurements_not_yet_in_current_domain_contract": [
+        "particle shape/angularity and bulk density",
+        "cohesion/shear response",
+        "dust adhesion/contamination on representative materials",
+        "electrostatic charge and abrasion under instrumented conditions"
+      ]
+    },
+    {
+      "id": "MB-07",
+      "theme": "Resource mapping, mineralogy and in-situ resource utilisation",
+      "nasa_architecture_need": "NASA links resource identification to reconnaissance and ISRU. The guide says local resource use requires detailed knowledge of resource availability and systems to extract/process resources.",
+      "nasa_functional_gap_ids": [
+        "FN-U-103 L",
+        "FN-A-103 L"
+      ],
+      "nasa_data_gap_ids": [
+        "DN 006 L",
+        "DN-007 L"
+      ],
+      "nasa_technology_gap_ids": [
+        "#0601",
+        "#0603",
+        "#0604",
+        "#0605"
+      ],
+      "earth_analog_experiments": [
+        "Rehearse mapping-to-sample workflows at an authorised Earth site, separating orbital spectral screening, in-situ measurements and laboratory mineral identification.",
+        "Compare calibrated field spectra with standards and laboratory XRD/Raman results when a permitted sample is available.",
+        "Track sample provenance, location, depth, method, uncertainty and chain of custody."
+      ],
+      "required_measurement_domains": [
+        "mineralogy_geochemistry",
+        "soil_sediment_sampling",
+        "grain_size",
+        "gnss_geodesy",
+        "sample_provenance",
+        "repeat_calibration"
+      ],
+      "existing_analogx_evidence": [
+        "Chagai and Hamun-i-Mashkel are exploratory evaporite/playa leads; Koh-i-Sultan is a regional volcanic/alteration research lead.",
+        "Sentinel-2 profiles and literature are context only; no ANALOG-X sample, calibrated spectrum or lab assay exists.",
+        "NASA-IMPACT Prithvi is registered for Earth-side surface context only, not mineral/ice detection."
+      ],
+      "current_status": "candidate_hypotheses_and_protocol_design_only_no_analogx_samples_or_assays",
+      "next_verification": "Obtain permissions and a qualified field lead; collect representative samples with chain of custody; run calibrated spectra and independent lab mineralogy/geochemistry; validate remote-sensing hypotheses on spatial holdouts.",
+      "non_transferable_conditions": [
+        "lunar ore/resource distribution",
+        "lunar volatile chemistry",
+        "vacuum extraction conditions",
+        "lunar regolith stratigraphy"
+      ],
+      "prohibited_claims": [
+        "lunar water/ice abundance",
+        "mineral-resource reserve",
+        "economic ISRU feasibility",
+        "Moon/Mars mineral classification from Prithvi or RGB imagery"
+      ]
+    },
+    {
+      "id": "MB-08",
+      "theme": "Crew factors, sustained operations, logistics and independent operation",
+      "nasa_architecture_need": "NASA's Mars-forward considerations include independent operations, human/robot interaction, astronaut autonomy, human factors, logistics strategies, dust tolerance and planetary protection.",
+      "nasa_functional_gap_ids": [
+        "FN-A-302 L",
+        "FN-A-401 L"
+      ],
+      "nasa_data_gap_ids": [
+        "DN 008 L",
+        "DN 009 L",
+        "DN 010 L",
+        "DN 011 L",
+        "DN 012 L",
+        "DN 013 L",
+        "DN 015 L",
+        "DN 016 L",
+        "DN 019 L"
+      ],
+      "earth_analog_experiments": [
+        "Use CrewOps to rehearse bounded science tasks, interruptions, communications delay assumptions and human decision points.",
+        "Test field team checklists, handover, data loss recovery and logistics traceability during approved Earth field exercises.",
+        "Use Analog Scouts only for provisional annotations with independent replication and expert adjudication."
+      ],
+      "required_measurement_domains": [
+        "sample_provenance",
+        "temperature_meteorology",
+        "repeat_calibration"
+      ],
+      "additional_measurements_not_yet_in_10_domain_schema": [
+        "human-factors task workload and intervention metrics",
+        "logistics inventory and repair-event data",
+        "planetary-protection/contamination-control audit fields"
+      ],
+      "existing_analogx_evidence": [
+        "CrewOps: four offline tabletop scenarios with event logs and interruption exercises; not certified astronaut training.",
+        "Analog Scouts: local-first annotation with source hashes and contributor quality gates; no consensus or NASA affiliation.",
+        "Field readiness contract preserves permission, safety, calibration, UTC, provenance and reviewer gates."
+      ],
+      "current_status": "tabletop_and_contributor_prototypes_no_astronaut_or_field_trial_validation",
+      "next_verification": "Have human-factors and field-science experts review scenarios; run a small consented pilot and report completion, workload, intervention and error rates.",
+      "non_transferable_conditions": [
+        "spaceflight physiology",
+        "partial gravity and EVA suit mobility",
+        "radiation",
+        "multi-month isolation and confinement",
+        "actual lunar logistics"
+      ]
+    },
+    {
+      "id": "MB-09",
+      "theme": "Interoperable research data, archive and mission operations",
+      "nasa_architecture_need": "NASA expects systems developed by multiple providers to share compatible interfaces and standards. Evidence and mission planning must remain traceable across products, teams and software.",
+      "nasa_functional_gap_ids": [],
+      "nasa_data_gap_ids": [],
+      "related_standards_and_patterns": [
+        "PDS4 product labels and archive search",
+        "CCSDS 529.1-B-1 mission planning/scheduling services (September 2026)",
+        "CCSDS Mission Operations Common Services",
+        "CCSDS OAIS data-archive concepts",
+        "Open MCT telemetry object/provider/time-conductor interfaces"
+      ],
+      "earth_analog_experiments": [
+        "Maintain one UTC/provenance/equipment/sample/observation model for field packages.",
+        "Map archive search identifiers to source records and retain exact PDS LIDs, product labels and version references.",
+        "Export time-series field observations as Open MCT-compatible telemetry metadata/data in a future adapter."
+      ],
+      "required_measurement_domains": [
+        "sample_provenance",
+        "repeat_calibration"
+      ],
+      "existing_analogx_evidence": [
+        "118 declared JSON Schema property slots, 111 distinct names; 49 evidence source records, 73 artifacts and 109 explicit provenance edges.",
+        "A read-only PDS archive context/collection discovery tool is implemented in the Worker branch; it returns metadata only.",
+        "Roman parser fixtures validate representative CCSDS OEM and ECSV formats but do not establish system-wide CCSDS/PDS4 compliance.",
+        "The Worker branch now includes read-only PDS and USGS ARD STAC metadata discovery tools; their live deployment is not verified and no product images are ingested."
+      ],
+      "current_status": "internal_schema_and_provenance_implemented_partial_pds_discovery_added_no_standards_conformance_claim",
+      "next_verification": "Add formal PDS4 package export validation, a CCSDS-inspired evidence package manifest and an Open MCT UTC telemetry adapter; run conformance tools before any standards alignment claim.",
+      "non_transferable_conditions": [
+        "PDS4/CCSDS compliance is a formal verification activity",
+        "Open MCT is a separate mission-control framework, not a live integration in this portal"
+      ]
+    }
+  ],
+  "critical_missing_measurements": [
+    {
+      "id": "GAP-GEO-001",
+      "name": "Geotechnical mobility properties",
+      "why": "The new field-method matrix now defines geotechnical mobility, but no physical records yet capture soil bearing capacity, penetration resistance, cohesion/shear, wheel sinkage or slip. These are central to mobility assessment and cannot be inferred from GLO-90, grain-size bins or moisture alone.",
+      "proposed_measurements": [
+        "cone penetration resistance",
+        "vane shear or other named shear method",
+        "bulk density",
+        "wheel/track sinkage and slip under controlled load",
+        "clast/boulder obstacle survey at declared scale"
+      ],
+      "new_domain_proposal": "geotechnical_mobility (added to current 11-domain equipment matrix)",
+      "current_state": "geotechnical_mobility_domain_and_trial_schema_added_zero_observations_or_tests",
+      "release_gate": "protocol, instrument calibration, field permission, repeated measurements, spatial holdout, external geotechnical review"
+    },
+    {
+      "id": "GAP-ILLUM-001",
+      "name": "Power and illumination ground truth",
+      "why": "Historical WAC illumination frequency and local horizon analysis are not a mission-date observation window or measured energy-survival test.",
+      "proposed_measurements": [
+        "local horizon profile",
+        "irradiance and shadow duration",
+        "synchronized surface temperature",
+        "battery/payload energy profile under explicit assumptions"
+      ],
+      "current_state": "remote_context_only_no_power_system_demo",
+      "release_gate": "operator-declared interval, validated ephemeris/terrain, instrument QA, energy-model verification"
+    },
+    {
+      "id": "GAP-REG-001",
+      "name": "Dust and regolith behaviour",
+      "why": "Earth aeolian threshold data do not reproduce lunar vacuum, electrostatic charging, radiation, thermal cycling or one-sixth gravity.",
+      "proposed_measurements": [
+        "particle shape",
+        "size distribution",
+        "bulk density",
+        "cohesion/shear",
+        "adhesion/abrasion in a named test setup"
+      ],
+      "current_state": "earth_reference_datasets_only_no_analogx_samples",
+      "release_gate": "safe contained test plan, material provenance, calibration, replicate design, independent materials review"
+    },
+    {
+      "id": "GAP-ARCH-001",
+      "name": "Human/robot interoperability",
+      "why": "CrewOps is a tabletop simulation and Agent Bay tools are read-only. No robot, instrument or mission-control interface is connected.",
+      "proposed_measurements": [
+        "operator workload",
+        "intervention frequency",
+        "task time/error",
+        "handover integrity",
+        "communications-delay robustness"
+      ],
+      "current_state": "tabletop_only_no_hardware_or_astronaut_validation",
+      "release_gate": "human-factors protocol, consent, independent expert review, separate hardware safety assurance"
+    }
+  ],
+  "release_boundaries": [
+    "No physical observations, samples, instrument registrations or calibration records have been added by this crosswalk.",
+    "No NASA system requirements or official closure claims are asserted.",
+    "No Moon/Mars mission operation, rover traverse, power system, PNT, communications or hardware control is implemented.",
+    "No Earth analogue is treated as a physical replica of the lunar South Pole or a direct substitute for mission-specific environmental data."
+  ],
+  "research_implementation_status": {
+    "nasa_pds_tool": "implemented_in_worker_branch_read_only_metadata_only_not_deployed",
+    "usgs_astrogeology_ard_tool": "implemented_in_worker_branch_read_only_stac_metadata_only_not_deployed",
+    "mission_architecture_crosswalk": "documented_and_published_in_branch",
+    "geotechnical_mobility_domain": "planned_method_and_schema_added_zero_observations",
+    "open_mct_adapter": "not_implemented",
+    "space_ros_simulation": "not_built_or_validated",
+    "ccsds_pds4_conformance": "not_claimed_no_validated_package"
+  }
+}

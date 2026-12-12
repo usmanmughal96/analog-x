@@ -284,3 +284,18 @@ The 12-seed expansion remains a single synthetic input and ideal local-statevect
 - Test QAOA on deliberately small instances first; use hardware only when access, budget and an experiment plan are approved.
 - Do not feed the global candidate ranking into quantum optimisation as if it were validated ground truth.
 - A site portfolio recommendation does not authorise travel or establish field access, analog transferability, safety or mission suitability.
+
+## Controlled 4/6/8-candidate scaling study
+
+The next size-sensitivity experiment holds the two-site cardinality, deterministic objective builder, one-layer QAOA depth, QAOA seeds (7 and 42), 256 shots per seed and COBYLA eight-evaluation cap fixed while increasing only the size of each synthetic candidate pool (4, 6 and 8). At each size, exact feasible-subset enumeration and a hard-constrained SciPy/HiGHS MILP are run against the exact same finite input before local QAOA. The workflow fails closed unless MILP proves optimality and matches the exact objective for every case.
+
+Run locally from the repository root:
+
+```bash
+python quantum/qaoa_scaling_study.py --candidate-counts 4 6 8 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 256 --maxiter 8 --milp-time-limit-seconds 20 --output /tmp/analogx_qaoa_scaling.json
+python -m unittest tests.test_qaoa_scaling_study -v
+```
+
+The dedicated [QAOA scaling workflow](../.github/workflows/qaoa-scaling-study.yml) executes the full sweep twice under different `PYTHONHASHSEED` values, byte-compares the JSON and preserves a 30-day artifact. The machine-readable report preserves candidate count, QUBO variable count, exact combinations checked, MILP status/gap/nodes, QAOA seed outcomes, feasible-shot fractions and best-feasible gaps. Wall-clock times are not included in the byte-reproducible report.
+
+This is a synthetic algorithm-size diagnostic only. The candidate pools at different sizes are separately generated; comparisons are matched within each size, not cross-size physical-location matches. Exact optimality is only for each finite synthetic input. Ideal statevector QAOA is not hardware execution, and the study does not claim speedup or quantum advantage. No actual travel, sampling, permits, crew or field-logistics observations are encoded.

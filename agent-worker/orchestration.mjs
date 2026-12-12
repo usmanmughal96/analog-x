@@ -323,3 +323,230 @@ export function parseLeakedToolCalls(text, allowedToolNames) {
     return { name, arguments: args, recovered_from_text: true };
   }).filter(Boolean);
 }
+
+
+const PDS_SEARCH_ENDPOINT = "https://pds.nasa.gov/api/search/1/products";
+const PDS_CONTEXT_TYPES = new Set(["target", "instrument", "instrument_host", "investigation"]);
+const PDS_RESULT_FIELDS = [
+  "title",
+  "lid",
+  "product_class",
+  "pds:Target.pds:type",
+  "pds:Instrument.pds:type",
+  "pds:Time_Coordinates.pds:start_date_time",
+  "pds:Time_Coordinates.pds:stop_date_time",
+  "ref_lid_target",
+  "ref_lid_instrument",
+  "ref_lid_instrument_host",
+  "ref_lid_investigation",
+  "ops:Label_File_Info.ops:file_ref"
+];
+
+function safePdsKeyword(value, maxLength = 100) {
+  return String(value || "")
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N} ._+-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function pdsLimit(value, fallback = 5) {
+  const number = Number(value);
+  return Number.isInteger(number) ? Math.max(1, Math.min(10, number)) : fallback;
+}
+
+export function isValidPdsContextLid(value, expectedType) {
+  if (!PDS_CONTEXT_TYPES.has(expectedType) || typeof value !== "string") return false;
+  const lid = value.split("::", 1)[0];
+  return new RegExp("^urn:nasa:pds:context:" + expectedType + ":[A-Za-z0-9._-]+$").test(lid);
+}
+
+export function buildPdsContextSearchUrl({ contextType, keywords, limit = 5 } = {}) {
+  if (!PDS_CONTEXT_TYPES.has(contextType)) throw new Error("Unsupported PDS context type");
+  const keyword = safePdsKeyword(keywords);
+  if (!keyword) throw new Error("A PDS context search keyword is required");
+  const url = new URL(PDS_SEARCH_ENDPOINT);
+  url.searchParams.set("q", '(product_class eq "Product_Context" and lid like "urn:nasa:pds:context:' + contextType + ':*")');
+  url.searchParams.set("keywords", keyword);
+  url.searchParams.set("fields", contextType === "target"
+    ? "title,lid,pds:Target.pds:type"
+    : contextType === "instrument"
+      ? "title,lid,pds:Instrument.pds:type"
+      : "title,lid");
+  url.searchParams.set("limit", String(pdsLimit(limit)));
+  return url.toString();
+}
+
+function validLids(values, type) {
+  return [...new Set((Array.isArray(values) ? values : [])
+    .filter(value => isValidPdsContextLid(value, type))
+    .map(value => value.split("::", 1)[0]))].slice(0, 3);
+}
+
+export function buildPdsCollectionSearchUrl({
+  targetLids = [],
+  instrumentLids = [],
+  hostLids = [],
+  investigationLids = [],
+  keywords = "",
+  limit = 5
+} = {}) {
+  const groups = [
+    ["ref_lid_target", validLids(targetLids, "target")],
+    ["ref_lid_instrument", validLids(instrumentLids, "instrument")],
+    ["ref_lid_instrument_host", validLids(hostLids, "instrument_host")],
+    ["ref_lid_investigation", validLids(investigationLids, "investigation")]
+  ].filter(([, lids]) => lids.length).map(([field, lids]) => {
+    const clauses = lids.map(lid => field + ' eq "' + lid + '"');
+    return clauses.length === 1 ? "(" + clauses[0] + ")" : "(" + clauses.join(" or ") + ")";
+  });
+  if (!groups.length) throw new Error("At least one validated PDS context LID is required");
+  const url = new URL(PDS_SEARCH_ENDPOINT);
+  url.searchParams.set("q", '(product_class eq "Product_Collection" and ' + groups.join(" and ") + ")");
+  const keyword = safePdsKeyword(keywords);
+  if (keyword) url.searchParams.set("keywords", keyword);
+  url.searchParams.set("fields", PDS_RESULT_FIELDS.join(","));
+  url.searchParams.set("limit", String(pdsLimit(limit)));
+  return url.toString();
+}
+
+function pdsFieldValue(value) {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return String(value).slice(0, 1200);
+  }
+  if (Array.isArray(value)) {
+    return value.slice(0, 8).map(item => pdsFieldValue(item)).filter(Boolean);
+  }
+  return null;
+}
+
+export function normalizePdsSearchResponse(payload, limit = 5) {
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+  return rows.slice(0, pdsLimit(limit)).map(row => {
+    const result = {};
+    for (const field of PDS_RESULT_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(row || {}, field)) {
+        const value = pdsFieldValue(row[field]);
+        if (value !== null && value !== "") result[field] = value;
+      }
+    }
+    return result;
+  }).filter(row => row.lid || row.title);
+}
+
+
+
+
+const NTRS_SEARCH_ENDPOINT = "https://ntrs.nasa.gov/api/citations/search";
+
+export function buildNtrsSearchUrl({ query, limit = 5 } = {}) {
+  const text = String(query || "").normalize("NFKC").replace(/\\s+/g, " ").trim().slice(0, 240);
+  if (text.length < 3) throw new Error("A focused NASA NTRS search query is required");
+  const count = Number.isInteger(limit) ? Math.max(1, Math.min(10, limit)) : 5;
+  const url = new URL(NTRS_SEARCH_ENDPOINT);
+  url.searchParams.set("q", text);
+  url.searchParams.set("page.size", String(count));
+  url.searchParams.set("sort.field", "published");
+  url.searchParams.set("sort.order", "desc");
+  return url.toString();
+}
+
+function ntrsText(value, max = 1200) {
+  return typeof value === "string" ? value.replace(/\\s+/g, " ").trim().slice(0, max) : null;
+}
+
+export function normalizeNtrsCitations(payload, limit = 5) {
+  const count = Number.isInteger(limit) ? Math.max(1, Math.min(10, limit)) : 5;
+  const rows = Array.isArray(payload?.results) ? payload.results : [];
+  return rows.slice(0, count).map(row => {
+    const rawId = row?.id;
+    const id = rawId === undefined || rawId === null ? "" : String(rawId).slice(0, 80);
+    if (!id) return null;
+    const authorRows = Array.isArray(row?.authorAffiliations) ? row.authorAffiliations : [];
+    const authors = [...new Set(authorRows.map(item => ntrsText(item?.meta?.author?.name, 160)).filter(Boolean))].slice(0, 8);
+    const publications = Array.isArray(row?.publications) ? row.publications : [];
+    const publicationDate = publications.map(item => ntrsText(item?.publicationDate, 80)).find(Boolean) || null;
+    const center = row?.center && typeof row.center === "object" ? row.center : {};
+    const reportNumbers = [
+      ntrsText(row?.reportNumber, 120),
+      ...(Array.isArray(row?.otherReportNumbers) ? row.otherReportNumbers.slice(0, 5).map(item => ntrsText(item, 120)) : [])
+    ].filter(Boolean);
+    return {
+      id,
+      title: ntrsText(row?.title, 500),
+      abstract: ntrsText(row?.abstract, 1200),
+      sti_type: ntrsText(row?.stiType, 100),
+      sti_type_details: ntrsText(row?.stiTypeDetails, 160),
+      publication_date: publicationDate,
+      distribution_date: ntrsText(row?.distributionDate, 80),
+      record_created: ntrsText(row?.created, 80),
+      distribution: ntrsText(row?.distribution, 60),
+      disseminated: ntrsText(row?.disseminated, 60),
+      center_code: ntrsText(center?.code, 40),
+      center_name: ntrsText(center?.name, 180),
+      subject_categories: Array.isArray(row?.subjectCategories) ? row.subjectCategories.slice(0, 8).map(item => ntrsText(item, 120)).filter(Boolean) : [],
+      authors,
+      report_numbers: [...new Set(reportNumbers)],
+      citation_url: "https://ntrs.nasa.gov/citations/" + encodeURIComponent(id)
+    };
+  }).filter(Boolean);
+}
+
+const USGS_PLANETARY_STAC_BASE = "https://stac.astrogeology.usgs.gov/api";
+
+export function buildUsgsStacCollectionsUrl() {
+  return USGS_PLANETARY_STAC_BASE + "/collections";
+}
+
+export function buildUsgsStacSearchUrl({ collectionId, limit = 5 } = {}) {
+  const id = String(collectionId || "");
+  if (!/^[A-Za-z0-9._-]{2,100}$/.test(id)) {
+    throw new Error("A valid USGS planetary STAC collection ID is required");
+  }
+  const url = new URL(USGS_PLANETARY_STAC_BASE + "/search");
+  url.searchParams.set("collections", id);
+  url.searchParams.set("limit", String(pdsLimit(limit)));
+  return url.toString();
+}
+
+export function normalizeUsgsStacCollections(payload, targetBody = "Mars", keywords = "", limit = 5) {
+  const rows = Array.isArray(payload?.collections) ? payload.collections : [];
+  const bodyTerms = targetBody === "Moon" ? ["moon", "lunar"] : targetBody === "Mars" ? ["mars"] : ["moon", "lunar", "mars"];
+  const terms = tokens(keywords);
+  return rows.map(collection => {
+    const id = String(collection?.id || "");
+    const title = String(collection?.title || "");
+    const description = String(collection?.description || "");
+    const haystack = (id + " " + title + " " + description + " " + (collection?.keywords || []).join(" ")).toLowerCase();
+    const bodyMatch = bodyTerms.some(term => haystack.includes(term));
+    const score = terms.reduce((sum, term) => sum + (haystack.includes(term) ? 1 : 0), 0);
+    return { id, title, description, license: collection?.license || null, keywords: Array.isArray(collection?.keywords) ? collection.keywords.slice(0, 12) : [], body_match: bodyMatch, keyword_match_score: score };
+  }).filter(collection => collection.id && collection.body_match)
+    .sort((a, b) => b.keyword_match_score - a.keyword_match_score || a.id.localeCompare(b.id))
+    .slice(0, pdsLimit(limit));
+}
+
+export function normalizeUsgsStacSearchResponse(payload, limit = 5) {
+  const features = Array.isArray(payload?.features) ? payload.features : [];
+  return features.slice(0, pdsLimit(limit)).map(feature => {
+    const properties = feature?.properties || {};
+    const projectedEpsg = properties["proj:epsg"];
+    return {
+      id: String(feature?.id || "").slice(0, 240),
+      collection: String(feature?.collection || "").slice(0, 160),
+      bbox: Array.isArray(feature?.bbox) ? feature.bbox.slice(0, 6).map(Number).filter(Number.isFinite) : null,
+      geometry_type: feature?.geometry?.type || null,
+      datetime: properties.datetime || null,
+      start_datetime: properties.start_datetime || null,
+      end_datetime: properties.end_datetime || null,
+      platform: properties.platform || null,
+      instruments: Array.isArray(properties.instruments) ? properties.instruments.slice(0, 8) : [],
+      gsd_m: Number.isFinite(Number(properties.gsd)) ? Number(properties.gsd) : null,
+      projection_epsg: projectedEpsg ?? null,
+      cloud_cover_percent: Number.isFinite(Number(properties["eo:cloud_cover"])) ? Number(properties["eo:cloud_cover"]) : null,
+      processing_level: properties["processing:level"] || null,
+      asset_keys: Object.keys(feature?.assets || {}).slice(0, 20)
+    };
+  }).filter(feature => feature.id);
+}
