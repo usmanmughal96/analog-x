@@ -23,14 +23,6 @@ SOURCES = (
     ("docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md", "reviewer_data_handling_notice", "Reviewer Data Handling Notice Template", "review_governance", ["Earth","Moon","Mars"]),
     ("docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md", "independent_label_validation", "Independent Analog-Label Validation Protocol", "validation_protocol", ["Earth","Moon","Mars"]),
     ("docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md", "space_intelligence_research_implementation", "Space Intelligence Research and Implementation", "system_architecture", ["Earth","Moon","Mars"]),
-    ("docs/METHODOLOGY.md", "methodology", "ANALOG-X Methodology", "methodology", ["Earth", "Moon", "Mars"]),
-    ("docs/LIMITATIONS.md", "limitations", "ANALOG-X Limitations", "limitations", ["Earth", "Moon", "Mars"]),
-    ("docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md", "validation_gaps", "Scientific Validation Gap Register", "validation_status", ["Earth", "Moon", "Mars"]),
-    ("docs/SCIENTIFIC_VALIDATION_NEXT_SPRINT.md", "validation_sprint", "Scientific Validation Next Sprint", "validation_status", ["Earth", "Moon", "Mars"]),
-    ("docs/MARS_CTX_DTM_QUALITY_REVIEW.md", "mars_ctx_review", "Nili Patera CTX DTM Quality Review", "instrument_product_review", ["Mars"]),
-    ("docs/ANALOG_SCOUTS_PROTOCOL.md", "analog_scouts_protocol", "Analog Scouts Protocol", "citizen_science_protocol", ["Earth", "Moon", "Mars"]),
-    ("docs/CREWOPS_EVA_REHEARSAL_SPEC.md", "crewops_spec", "CrewOps EVA Rehearsal Specification", "mission_rehearsal_protocol", ["Moon", "Mars"]),
-    ("docs/QUANTUM_MISSION_DESIGN_LAB.md", "quantum_lab", "Quantum Mission Design Lab", "optimisation_method_report", ["Earth", "Moon", "Mars"]),
 )
 MAX_CHARS = 1700
 
