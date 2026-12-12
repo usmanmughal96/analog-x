@@ -136,8 +136,8 @@ def main() -> int:
     payload = json.dumps(build_index(), ensure_ascii=False, indent=2) + "\n"
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8") != payload:
-            raise SystemExit("Science Library index is stale; run python scripts/build_science_library.py")
-        print("Science Library index is current.")
+            raise SystemExit("Supplemental Science Library index is stale; run python scripts/build_science_library_supplement.py")
+        print("Supplemental Science Library index is current.")
         return 0
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(payload, encoding="utf-8")
