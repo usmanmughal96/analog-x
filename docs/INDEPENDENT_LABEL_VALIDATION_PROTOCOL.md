@@ -80,3 +80,5 @@ A ranking-ready global dataset (schema 1.1.0) is a prerequisite for a reproducib
 ## Current status
 
 The first blind review packet is a sampling instrument only; no independent label records are currently supplied. ANALOG-X must not claim a validated AUC, accuracy, sensitivity, specificity or planetary analog success rate.
+
+Current independent-review status snapshot (12 December 2026): the 96 blinded terrain-morphology cases (48 Moon and 48 Mars) and 41 ATFA site-track cases are prepared review packets, not completed external expert validation. Zero external reviewer decisions have been received; zero independent binary labels and zero adjudicated outcomes are recorded. Packet preparation and reviewer tooling are not returned decisions or ground truth. The reviewer data-handling notice is incomplete; identifiable outreach and response intake remain gated until the owner-controlled custodian, private contact route, authorized archive-access roles and retention/deletion details are completed and disclosed.

@@ -2,28 +2,41 @@
 
 ## Executive result
 
-The published Pages corpus contains 19 versioned Markdown documents and 354 passages: the original primary index (8 documents / 166 passages) plus the supplemental index (11 documents / 188 passages). A deterministic offline audit used the evaluation specification's 15 questions and its 17 expected Markdown source references.
+The updated Pages corpus contains **19 versioned Markdown documents and 355 passages**: the original primary index (8 documents / 166 passages) plus the supplemental index (11 documents / 189 passages). A deterministic offline audit used the evaluation specification's 15 questions and its 17 expected Markdown source references.
 
-All 17 expected Markdown references are present in the catalogue (100% document-presence coverage). However, presence is not retrieval. With the current BM25 ranking logic mirrored from `agent-worker/index.js`, only **12 of 17 expected source references (70.6%)** appear among the top five passages.
+All 17 expected Markdown references are present in the catalogue (100% document-presence coverage). More importantly, source-local reviewer-status documentation now makes the three expected reviewer documents retrievable for `REVIEW-001`. The latest raw BM25 scorer mirror records **15 / 17 expected source references (88.2%) in the top five** and **17 / 17 (100%) in the offline top ten**.
 
-| Ranked passage cutoff | Expected Markdown sources retrieved | Micro recall | Cases with every expected Markdown source retrieved |
-|---:|---:|---:|---:|
-| Top 1 | 6 / 17 | 35.3% | 6 / 15 |
-| Top 3 | 11 / 17 | 64.7% | 11 / 15 |
-| Top 5 | 12 / 17 | 70.6% | 12 / 15 |
-| Top 10 | 14 / 17 | 82.4% | 14 / 15 |
+| Ranked passage cutoff | Expected Markdown sources retrieved | Micro recall | Macro case recall | Cases with every expected Markdown source |
+|---:|---:|---:|---:|---:|
+| Top 1 | 7 / 17 | 41.2% | 0.4222 | 6 / 15 |
+| Top 3 | 13 / 17 | 76.5% | 0.7778 | 11 / 15 |
+| Top 5 | 15 / 17 | 88.2% | 0.8667 | 13 / 15 |
+| Top 10 | 17 / 17 | 100% | 1.0000 | 15 / 15 |
 
-Macro-average case recall is 0.40, 0.7333, 0.80 and 0.9333 at the respective cutoffs. The @10 result is an offline extension of the same scoring function for diagnosis: the Worker tool itself is capped at five results.
+The raw top-five source recall increased from the earlier 12 / 17 (70.6%) baseline after the reviewer guide received a dedicated, dated status passage. The Worker retrieval API itself remains capped at five results; top-ten recall is an offline diagnostic extension of the same scoring function, not a deployed API capability.
 
-## Cases that need retrieval work
+## Reviewer status and retrieval improvement
+
+The expected documents for `REVIEW-001` now rank as follows:
+
+| Expected source document | Raw BM25 rank |
+|---|---:|
+| `docs/INDEPENDENT_REVIEWER_GUIDE.md` | **1** |
+| `docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md` | **2** |
+| `docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md` | **5** |
+
+All three expected sources are now within the five-result window. This improvement came from adding a concise, dated status passage to the reviewer guide and reinforcing the same factual state in the notice template and label-validation protocol; the BM25 scoring parameters and live Worker ranking policy were not changed.
+
+The status text distinguishes prepared packets from returned evidence: **96 blinded terrain-morphology cases and 41 ATFA site-track cases are prepared review packets only; zero external reviewer decisions, zero independent binary labels and zero adjudicated outcomes have been received.** The reviewer data-handling notice is still incomplete. Identifiable reviewer invitations or returns remain gated until the owner-controlled custodian, private contact route, authorized archive-access roles and retention/deletion details are completed and the finished notice is supplied.
+
+The two remaining raw top-five source misses are:
 
 | Case | Expected source position / issue | Diagnosis |
 |---|---|---|
-| MOON-DIVINER-001 | Lunar evidence-plan document ranks 6th | The source is present, but the current top-five passage window excludes it. |
-| GLOBAL-001 | README ranks 7th | The global discovery guide ranks ahead of the README; the expected README source is present just outside top five. |
-| REVIEW-001 | All three expected reviewer documents are absent from the top ten (and from the inspected top twenty) | General validation-gap and sprint documents dominate the query. Reviewer-specific source material is not surfaced by the current lexical query. |
+| `MOON-DIVINER-001` | Lunar evidence-plan document ranks 6th | The source is present but remains just outside the Worker's top-five passage limit. |
+| `GLOBAL-001` | README ranks 7th | The global discovery material ranks ahead of the README; the expected source appears outside the top five. |
 
-The other 12 cases retrieve all their expected Markdown documents in the top five. This does not establish that the returned passage semantically supports the answer; it measures source-document presence within the ranked passage list only.
+This result does **not** imply that external review has occurred, that a reviewer was contacted, or that the review packets contain independent labels.
 
 ## Reproducibility
 
@@ -35,39 +48,37 @@ The generated report is published in the Pages artifact at:
 
 `data/ai/science_library_retrieval_baseline_2026-12-12.json`
 
-## Exploratory source-diversity candidate
+## Experimental source-diversity candidate
 
-A non-deployed ranking selector was tested against the same 15-case specification: scan the full BM25 ranking and keep the highest-ranked passage from each distinct source document until five sources are selected. It does not change the BM25 scores; it changes which passages occupy the five slots.
+A separate, non-deployed ranking selector scans the full BM25 ranking and keeps the highest-ranked passage from each distinct source document until five sources are selected. It does not change BM25 scores; it changes which passages occupy the five slots.
 
 | Selector | Expected sources in top five | Micro source recall | Cases with every expected source |
 |---|---:|---:|---:|
-| Current raw BM25 baseline | 12 / 17 | 70.6% | 12 / 15 |
-| One passage per source document | **14 / 17** | **82.4%** | **14 / 15** |
+| Current raw BM25 baseline | 15 / 17 | 88.2% | 13 / 15 |
+| One passage per source document | **17 / 17** | **100%** | **15 / 15** |
 
-The candidate brings the expected lunar evidence-plan source into the five-result set for `MOON-DIVINER-001` and brings the README into the five-result set for `GLOBAL-001`. It still retrieves **0 / 3** expected sources for `REVIEW-001`; the reviewer-specific documents remain below the candidate's selected five.
+The selector now retrieves all three expected reviewer sources and brings the Diviner and global README sources into its five distinct-source slots. This is still an **exploratory same-spec result**, not independent validation: it is tested against the same 15 questions used to observe it and may overfit their source/query patterns. It is not enabled in the Worker and is not a production ranking change. Before considering deployment, test on independently authored held-out reviewer questions, measure evidence precision and semantic claim support, and check no-hit/abstention behaviour. Also verify that source diversity does not suppress complementary passages when one document genuinely contains the needed evidence.
 
-This is an encouraging but **exploratory same-spec result**, not an independent validation. The source selector was inspected on the same 15 cases used to report the baseline, and it could overfit their query/source pattern. It is not enabled in the Worker and is not represented as a production improvement. Before deployment, test on independently authored held-out reviewer questions, measure evidence precision and semantic claim support, and check no-hit/abstention behaviour. Also verify that source diversity does not suppress multiple complementary passages when one document genuinely contains the needed evidence.
-
-The Pages JSON report stores the experimental candidate and per-case outcomes separately from the deployed BM25 baseline, so the two results cannot be confused.
+The Pages JSON report stores the experimental candidate and per-case outcomes separately from the raw BM25 baseline so the two results cannot be confused.
 
 ## What this result does not say
 
 This report does **not** measure:
 
 - model-answer accuracy or quality (the 15-case evaluation remains unscored);
-- semantic citation support or whether the cited passage entails a particular claim;
+- semantic citation support or whether the cited passage entails a generated claim;
 - scientific evidence strength, independent expert agreement or analog validity;
 - retrieval of non-Markdown sources such as JSON data, APIs or code;
-- live production Worker behavior with the new supplemental index.
+- live production Worker behaviour with the new supplemental index.
 
-The Cloudflare Worker source supports an optional supplemental-index merge, but its production deployment remains gated on the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. The Pages bundle is published; the new 354-passage runtime path must not be described as deployed until the Worker is actually released and smoke-tested.
+The Cloudflare Worker source supports an optional supplemental-index merge, but its production deployment remains gated on the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. The Pages bundle is published; the new 355-passage corpus must not be described as live production Worker retrieval until the Worker is actually released and smoke-tested.
 
 ## Next retrieval improvements
 
-1. Inspect and revise the REVIEW-001 expected-source mapping and query terms with a domain reviewer; do not change benchmark expectations merely to improve a score.
-2. Evaluate source-aware diversification so multiple passages from one broad gap-register document do not crowd out reviewer-specific material.
-3. Test lightweight query normalization and domain synonym expansion (for example, blind/blinded and reviewer/reviewers) against a held-out question set. Do not tune exclusively on these 15 cases.
+1. Obtain independently authored held-out questions from qualified reviewers; keep benchmark expectations fixed and do not tune only on these 15 cases.
+2. Inspect whether each retrieved passage semantically supports the expected claim, including source revisions and limitations.
+3. Validate the one-passage-per-source selector on the held-out set before any production ranking change; measure evidence precision, no-hit/abstention behaviour and whether complementary passages are lost.
 4. Preserve a separate source-span/claim-support review stage. URL membership and BM25 rank remain insufficient for scientific validation.
-5. Keep BM25 as the baseline. Add embeddings, vector search or a reranker only after a controlled comparison shows measured improvement on held-out questions without harming abstention and provenance.
+5. Keep BM25 as the baseline. Add embeddings, vector search or a reranker only after a controlled held-out comparison shows measured improvement without harming provenance or abstention.
 
-**Interpretation:** the index now has complete expected-Markdown source presence, but retrieval remains imperfect. This is a measurable baseline for the next RAG iteration—not a claim of validated scientific intelligence.
+**Interpretation:** expected Markdown source presence is complete, raw top-five retrieval is improved to 88.2%, and all expected documents appear in the offline top ten. The source-diversity candidate reaches 100% top-five source recall on the same specification but is not held-out validated or deployed. None of these retrieval metrics establishes answer accuracy or scientific validation.
