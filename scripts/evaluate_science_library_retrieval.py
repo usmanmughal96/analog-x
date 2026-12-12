@@ -14,8 +14,13 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from scripts.build_science_library import build_index as build_primary_index
-from scripts.build_science_library_supplement import build_index as build_supplemental_index
+try:
+    from .build_science_library import build_index as build_primary_index
+    from .build_science_library_supplement import build_index as build_supplemental_index
+except ImportError:
+    # Support direct execution in GitHub Actions as well as package-style test imports.
+    from build_science_library import build_index as build_primary_index
+    from build_science_library_supplement import build_index as build_supplemental_index
 
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_SPEC = ROOT / "data" / "ai" / "space_intelligence_eval_spec.json"
