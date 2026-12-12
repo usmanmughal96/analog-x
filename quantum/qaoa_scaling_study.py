@@ -26,8 +26,8 @@ def build_scaling_report(
     problem_seed: int = 20261210,
     qaoa_seeds: tuple[int, ...] = DEFAULT_SEEDS,
     reps: int = 1,
-    shots: int = 256,
-    maxiter: int = 8,
+    shots: int = 64,
+    maxiter: int = 2,
     milp_time_limit_seconds: float = 20.0,
 ) -> dict[str, Any]:
     sizes = tuple(int(x) for x in candidate_counts)
@@ -114,6 +114,8 @@ def build_scaling_report(
             "milp_time_limit_seconds": milp_time_limit_seconds,
             "objective_definition": "The same deterministic portfolio objective builder is used by exact enumeration, hard-constrained MILP and local QAOA for each finite candidate pool.",
             "cross_size_comparability": "Candidate pools are independently generated synthetic cases at each size. Solver comparisons are matched within each case, not between the identities of candidates across sizes.",
+            "budget_profile": "bounded_scaling_pilot",
+            "budget_profile_note": "The same deliberately small COBYLA iteration cap and shot count are applied at every candidate count so the 4/6/8 results are directly matched on computational budget. This is a feasibility/scaling pilot, not an optimizer-convergence or final solution-quality study.",
         },
         "cases": cases,
         "interpretation_limits": [
@@ -123,6 +125,7 @@ def build_scaling_report(
             "QAOA uses ideal local statevector simulation; no IBM QPU, device noise, hardware queue, calibration or hardware job is involved.",
             "Feasible-shot fraction and best-feasible gap are separate outcomes; neither alone establishes practical solver performance.",
             "This is a small-instance scaling diagnostic, not a speedup, quantum advantage, field campaign recommendation or planetary science result.",
+            "The bounded scaling workflow uses two COBYLA iterations and 64 shots at every candidate count. Results should not be compared for optimizer convergence against the separate 20/60-iteration four-candidate studies.",
         ],
         "hardware": {
             "qiskit_hardware_used": False,

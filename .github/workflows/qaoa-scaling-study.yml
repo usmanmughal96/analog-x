@@ -111,7 +111,7 @@ jobs:
         run: python -m unittest tests.test_qaoa_scaling_study -v
       - name: Run matched ${{ matrix.candidate_count }}-candidate exact/MILP/QAOA study
         run: |
-          python quantum/qaoa_scaling_study.py --candidate-counts ${{ matrix.candidate_count }} --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 256 --maxiter 8 --milp-time-limit-seconds 20 --output /tmp/analogx_qaoa_scaling_${{ matrix.candidate_count }}.json
+          python quantum/qaoa_scaling_study.py --candidate-counts ${{ matrix.candidate_count }} --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 2 --milp-time-limit-seconds 20 --output /tmp/analogx_qaoa_scaling_${{ matrix.candidate_count }}.json
           python - <<'PY'
           import json
           import os
@@ -125,8 +125,8 @@ jobs:
           assert report["experiment_design"]["candidate_counts"] == [candidate_count]
           assert report["experiment_design"]["selected_site_count"] == 2
           assert report["experiment_design"]["qaoa_seeds"] == [7, 42]
-          assert report["experiment_design"]["shots_per_seed"] == 256
-          assert report["experiment_design"]["cobyla_maxiter"] == 8
+          assert report["experiment_design"]["shots_per_seed"] == 64
+          assert report["experiment_design"]["cobyla_maxiter"] == 2
           assert report["hardware"]["qiskit_hardware_used"] is False
           assert report["hardware"]["hardware_job_submitted"] is False
           assert report["hardware"]["quantum_advantage_claimed"] is False
@@ -140,7 +140,7 @@ jobs:
           assert case["local_qaoa"]["quantum_advantage_claimed"] is False
           assert case["local_qaoa"]["summary"]["seed_count"] == 2
           for seed in case["local_qaoa"]["seed_results"]:
-              assert seed["shots"] == 256
+              assert seed["shots"] == 64
               assert 0.0 <= seed["feasible_shot_fraction"] <= 1.0
               assert seed["energy_gap_from_exact"] is None or seed["energy_gap_from_exact"] >= -1e-7
               if seed["best_feasible_sample"] is not None:
