@@ -49,7 +49,8 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
     def test_full_corpus_retrieval_baseline_and_source_presence(self) -> None:
         report = build_report()
         self.assertEqual(report["corpus"]["combined_documents"], 19)
-        self.assertEqual(report["corpus"]["combined_passages"], 353)
+        self.assertEqual(report["corpus"]["supplemental_passages"], 188)
+        self.assertEqual(report["corpus"]["combined_passages"], 354)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
@@ -76,6 +77,26 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
             rank is None
             for rank in cases["REVIEW-001"]["expected_source_ranks_in_top10"].values()
         ))
+
+        # Exploratory source diversification: one highest-ranked passage per source.
+        # This is measured on the same evaluation specification and is not deployed.
+        candidate = report["experimental_source_diversity_candidate"]
+        self.assertEqual(candidate["status"], "exploratory_same_spec_not_held_out_or_deployed")
+        self.assertEqual(candidate["metrics"]["retrieved_expected_source_references"], 14)
+        self.assertEqual(candidate["metrics"]["expected_source_references"], 17)
+        self.assertEqual(candidate["metrics"]["micro_recall"], 0.823529)
+        self.assertEqual(candidate["metrics"]["macro_case_recall"], 0.933333)
+        self.assertEqual(candidate["metrics"]["cases_with_all_expected_sources_in_top_k"], 14)
+        self.assertEqual(
+            candidate["per_case"]["MOON-DIVINER-001"]["retrieved_expected_sources"], 1
+        )
+        self.assertEqual(
+            candidate["per_case"]["GLOBAL-001"]["retrieved_expected_sources"], 1
+        )
+        self.assertEqual(
+            candidate["per_case"]["REVIEW-001"]["retrieved_expected_sources"], 0
+        )
+        self.assertIn("held-out benchmark", candidate["caution"])
 
     def test_report_is_byte_for_byte_deterministic(self) -> None:
         self.assertEqual(build_report(), build_report())

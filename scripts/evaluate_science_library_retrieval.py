@@ -58,7 +58,7 @@ def search_science_library(library: dict[str, Any], query: str, target_body: str
         return []
 
     target = target_body if target_body in {"Earth", "Moon", "Mars", "Both"} else "Both"
-    limit = max(1, min(10, int(limit)))
+    limit = max(1, min(len(chunks), int(limit)))
     terms = list(dict.fromkeys(science_tokens(query)))
     if not terms:
         return []
@@ -127,6 +127,29 @@ def search_science_library(library: dict[str, Any], query: str, target_body: str
     ]
 
 
+def select_distinct_source_results(
+    ranked_results: list[dict[str, Any]], limit: int = 5
+) -> list[dict[str, Any]]:
+    """Experimental selector: keep the highest-ranked passage from each source.
+
+    This is a source-diversity diagnostic, not the deployed Worker retrieval
+    policy. It scans the full BM25 ranking and returns up to one passage per
+    Markdown document so one long document cannot occupy every result slot.
+    """
+    selected: list[dict[str, Any]] = []
+    seen_sources: set[str] = set()
+    for result in ranked_results:
+        source_path = result.get("source_path")
+        if not isinstance(source_path, str) or source_path in seen_sources:
+            continue
+        selected.append(result)
+        seen_sources.add(source_path)
+        if len(selected) >= max(1, int(limit)):
+            break
+    return selected
+
+
+
 def build_report() -> dict[str, Any]:
     primary = build_primary_index()
     supplemental = build_supplemental_index()
@@ -154,8 +177,15 @@ def build_report() -> dict[str, Any]:
 
         mission_target = case.get("mission_target", "System")
         target_filter = mission_target if mission_target in {"Earth", "Moon", "Mars"} else "Both"
-        top = search_science_library(combined, case.get("question", ""), target_filter, MAX_RESULTS)
+        question = case.get("question", "")
+        top = search_science_library(combined, question, target_filter, MAX_RESULTS)
         top_paths = [result["source_path"] for result in top]
+        all_ranked = search_science_library(
+            combined, question, target_filter, len(combined["chunks"])
+        )
+        diversified_top5 = select_distinct_source_results(all_ranked, limit=5)
+        diversified_paths = [result["source_path"] for result in diversified_top5]
+        diversified_found = sum(1 for path in indexed if path in diversified_paths)
         ranks = {
             path: (top_paths.index(path) + 1 if path in top_paths else None)
             for path in indexed
@@ -179,6 +209,14 @@ def build_report() -> dict[str, Any]:
             "expected_source_ranks_in_top10": ranks,
             "recall_at_k": recall,
             "top10_passages": top,
+            "experimental_source_diversity_top5": {
+                "selector": "one highest-ranked BM25 passage per distinct source document",
+                "retrieved_expected_sources": diversified_found,
+                "expected_sources": len(indexed),
+                "recall": round(diversified_found / len(indexed), 6) if indexed else None,
+                "source_paths": diversified_paths,
+                "passages": diversified_top5,
+            },
         })
 
     summary: dict[str, Any] = {}
@@ -200,6 +238,42 @@ def build_report() -> dict[str, Any]:
             "cases_with_all_expected_sources_in_top_k": cases_all,
             "case_count": len(case_results),
         }
+
+    diversified_matched = sum(
+        row["experimental_source_diversity_top5"]["retrieved_expected_sources"]
+        for row in case_results
+    )
+    diversified_complete = sum(
+        1 for row in case_results
+        if row["experimental_source_diversity_top5"]["recall"] == 1.0
+    )
+    diversified_macro = sum(
+        row["experimental_source_diversity_top5"]["recall"] or 0.0
+        for row in case_results
+    ) / max(1, len(case_results))
+    source_diversity_candidate = {
+        "status": "exploratory_same_spec_not_held_out_or_deployed",
+        "selector": "Scan the complete BM25 ranking; keep the highest-ranked passage from each distinct source document until five results are selected.",
+        "top_k": 5,
+        "metrics": {
+            "retrieved_expected_source_references": diversified_matched,
+            "expected_source_references": all_expected,
+            "micro_recall": round(diversified_matched / all_expected, 6) if all_expected else None,
+            "macro_case_recall": round(diversified_macro, 6),
+            "cases_with_all_expected_sources_in_top_k": diversified_complete,
+            "case_count": len(case_results),
+        },
+        "per_case": {
+            row["case_id"]: {
+                "retrieved_expected_sources": row["experimental_source_diversity_top5"]["retrieved_expected_sources"],
+                "expected_sources": row["experimental_source_diversity_top5"]["expected_sources"],
+                "recall": row["experimental_source_diversity_top5"]["recall"],
+                "source_paths": row["experimental_source_diversity_top5"]["source_paths"],
+            }
+            for row in case_results
+        },
+        "caution": "This selector is evaluated on the same 15-case specification used to observe it. Treat the improvement as an exploratory candidate only; do not deploy without an independently authored held-out benchmark and checks for semantic support, evidence precision and abstention.",
+    }
 
     indexed_cases = sum(1 for row in case_results if row["expected_markdown_sources"])
     return {
@@ -233,6 +307,7 @@ def build_report() -> dict[str, Any]:
             "metric_unit": "expected Markdown source document present among top-k ranked passages",
         },
         "metrics_at_k": summary,
+        "experimental_source_diversity_candidate": source_diversity_candidate,
         "per_case": case_results,
         "interpretation_limits": [
             "Source-presence coverage is not passage recall or ranking quality.",

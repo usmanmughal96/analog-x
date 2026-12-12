@@ -2,7 +2,7 @@
 
 ## Executive result
 
-The published Pages corpus contains 19 versioned Markdown documents and 353 passages: the original primary index (8 documents / 166 passages) plus the supplemental index (11 documents / 187 passages). A deterministic offline audit used the evaluation specification's 15 questions and its 17 expected Markdown source references.
+The published Pages corpus contains 19 versioned Markdown documents and 354 passages: the original primary index (8 documents / 166 passages) plus the supplemental index (11 documents / 188 passages). A deterministic offline audit used the evaluation specification's 15 questions and its 17 expected Markdown source references.
 
 All 17 expected Markdown references are present in the catalogue (100% document-presence coverage). However, presence is not retrieval. With the current BM25 ranking logic mirrored from `agent-worker/index.js`, only **12 of 17 expected source references (70.6%)** appear among the top five passages.
 
@@ -35,6 +35,21 @@ The generated report is published in the Pages artifact at:
 
 `data/ai/science_library_retrieval_baseline_2026-12-12.json`
 
+## Exploratory source-diversity candidate
+
+A non-deployed ranking selector was tested against the same 15-case specification: scan the full BM25 ranking and keep the highest-ranked passage from each distinct source document until five sources are selected. It does not change the BM25 scores; it changes which passages occupy the five slots.
+
+| Selector | Expected sources in top five | Micro source recall | Cases with every expected source |
+|---|---:|---:|---:|
+| Current raw BM25 baseline | 12 / 17 | 70.6% | 12 / 15 |
+| One passage per source document | **14 / 17** | **82.4%** | **14 / 15** |
+
+The candidate brings the expected lunar evidence-plan source into the five-result set for `MOON-DIVINER-001` and brings the README into the five-result set for `GLOBAL-001`. It still retrieves **0 / 3** expected sources for `REVIEW-001`; the reviewer-specific documents remain below the candidate's selected five.
+
+This is an encouraging but **exploratory same-spec result**, not an independent validation. The source selector was inspected on the same 15 cases used to report the baseline, and it could overfit their query/source pattern. It is not enabled in the Worker and is not represented as a production improvement. Before deployment, test on independently authored held-out reviewer questions, measure evidence precision and semantic claim support, and check no-hit/abstention behaviour. Also verify that source diversity does not suppress multiple complementary passages when one document genuinely contains the needed evidence.
+
+The Pages JSON report stores the experimental candidate and per-case outcomes separately from the deployed BM25 baseline, so the two results cannot be confused.
+
 ## What this result does not say
 
 This report does **not** measure:
@@ -45,7 +60,7 @@ This report does **not** measure:
 - retrieval of non-Markdown sources such as JSON data, APIs or code;
 - live production Worker behavior with the new supplemental index.
 
-The Cloudflare Worker source supports an optional supplemental-index merge, but its production deployment remains gated on the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. The Pages bundle is published; the new 353-passage runtime path must not be described as deployed until the Worker is actually released and smoke-tested.
+The Cloudflare Worker source supports an optional supplemental-index merge, but its production deployment remains gated on the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. The Pages bundle is published; the new 354-passage runtime path must not be described as deployed until the Worker is actually released and smoke-tested.
 
 ## Next retrieval improvements
 
