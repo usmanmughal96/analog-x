@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "title": "12 December 2026 bounded QAOA scaling and solver-status snapshot",
+  "status": "partial_4_and_6_completed_8_candidate_run_pending",
+  "generated_from": {
+    "main_commit": "2fff24a2970584b0f101785780f19df997243d62",
+    "qaoa_scaling_workflow_run": 49008698184,
+    "qaoa_scaling_workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49008698184",
+    "candidate_reports": [
+      {
+        "candidate_count": 4,
+        "artifact_id": 16631034407,
+        "artifact_name": "analogx-qaoa-scaling-4-49008698184"
+      },
+      {
+        "candidate_count": 6,
+        "artifact_id": 16631488228,
+        "artifact_name": "analogx-qaoa-scaling-6-49008698184"
+      }
+    ],
+    "classical_milp_workflow_run": 49008697466,
+    "classical_milp_artifact_id": 16631297305,
+    "matched_qaoa_artifact_id": 16631766176,
+    "convergence_artifact_id": 16630689784
+  },
+  "bounded_scaling_design": {
+    "synthetic_problem_seed": 20261210,
+    "candidate_counts": [
+      4,
+      6,
+      8
+    ],
+    "selected_site_count": 2,
+    "qaoa_seeds": [
+      7,
+      42
+    ],
+    "qaoa_repetitions": 1,
+    "shots_per_seed": 64,
+    "cobyla_maxiter": 2,
+    "solver_comparison": [
+      "exact_feasible_subset_enumeration",
+      "hard_constrained_scipy_highs_milp",
+      "local_qiskit_statevector_qaoa"
+    ],
+    "qaoa_noise_modelled": false,
+    "qpu_used": false,
+    "hardware_job_submitted": false,
+    "quantum_advantage_claimed": false,
+    "comparability_note": "Candidate pools are independently generated synthetic cases. Solver comparisons are matched within each candidate pool, not between candidate identities across sizes. This is a low-budget feasibility/scaling pilot, not a convergence study."
+  },
+  "completed_candidate_results": [
+    {
+      "candidate_count": 4,
+      "qubo_binary_variables": 8,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 6,
+        "feasible_combinations": 6,
+        "optimal_objective": -11.315999999991618,
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_004"
+        ]
+      },
+      "milp": {
+        "status": "optimal",
+        "proved_optimal": true,
+        "matches_exact": true,
+        "mip_relative_gap": 0,
+        "binary_variables": 10,
+        "mip_node_count": 1,
+        "objective_energy": -11.315999999991618
+      },
+      "local_qaoa": {
+        "status": "completed_two_seed_pilot",
+        "seeds": [
+          7,
+          42
+        ],
+        "exact_optimum_recovered_runs": 0,
+        "seed_count": 2,
+        "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+        "feasible_shot_fraction": {
+          "minimum": 0.015625,
+          "mean": 0.0234375,
+          "maximum": 0.03125
+        },
+        "runs_with_any_feasible_sample": 2,
+        "seed_results": [
+          {
+            "seed": 7,
+            "feasible_shots": 1,
+            "shots": 64,
+            "feasible_shot_fraction": 0.015625,
+            "energy_gap_from_exact": 0.24549999998998828,
+            "best_feasible_sites": [
+              "synthetic_site_001",
+              "synthetic_site_002"
+            ],
+            "optimizer_success": false
+          },
+          {
+            "seed": 42,
+            "feasible_shots": 2,
+            "shots": 64,
+            "feasible_shot_fraction": 0.03125,
+            "energy_gap_from_exact": 1.683999999979278,
+            "best_feasible_sites": [
+              "synthetic_site_001",
+              "synthetic_site_003"
+            ],
+            "optimizer_success": false
+          }
+        ]
+      }
+    },
+    {
+      "candidate_count": 6,
+      "qubo_binary_variables": 10,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 15,
+        "feasible_combinations": 15,
+        "optimal_objective": -9.506499999988591,
+        "selected_sites": [
+          "synthetic_site_002",
+          "synthetic_site_005"
+        ]
+      },
+      "milp": {
+        "status": "optimal",
+        "proved_optimal": true,
+        "matches_exact": true,
+        "mip_relative_gap": 0,
+        "binary_variables": 21,
+        "mip_node_count": 1,
+        "objective_energy": -9.506499999988591
+      },
+      "local_qaoa": {
+        "status": "completed_two_seed_pilot",
+        "seeds": [
+          7,
+          42
+        ],
+        "exact_optimum_recovered_runs": 0,
+        "seed_count": 2,
+        "best_feasible_energy_gap_from_exact": 2.5164999999833526,
+        "feasible_shot_fraction": {
+          "minimum": 0,
+          "mean": 0.0078125,
+          "maximum": 0.015625
+        },
+        "runs_with_any_feasible_sample": 1,
+        "seed_results": [
+          {
+            "seed": 7,
+            "feasible_shots": 0,
+            "shots": 64,
+            "feasible_shot_fraction": 0,
+            "energy_gap_from_exact": null,
+            "best_feasible_sites": null,
+            "optimizer_success": false
+          },
+          {
+            "seed": 42,
+            "feasible_shots": 1,
+            "shots": 64,
+            "feasible_shot_fraction": 0.015625,
+            "energy_gap_from_exact": 2.5164999999833526,
+            "best_feasible_sites": [
+              "synthetic_site_002",
+              "synthetic_site_006"
+            ],
+            "optimizer_success": false
+          }
+        ]
+      }
+    }
+  ],
+  "pending_candidate_result": {
+    "candidate_count": 8,
+    "status": "running_at_snapshot",
+    "workflow_job_id": 150742356015,
+    "workflow_job_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49008698184",
+    "last_observed_step": "Run matched 8-candidate exact/MILP/QAOA study",
+    "result_artifact_created": false,
+    "exact_milp_or_qaoa_outcome": null,
+    "instruction": "Do not infer or extrapolate an 8-candidate result from the 4- and 6-candidate outputs. Update this file only after the independent 8-candidate job uploads its JSON artifact."
+  },
+  "separate_higher_budget_convergence_study": {
+    "source_artifact_id": 16630689784,
+    "input": "one synthetic four-candidate, eight-variable QUBO",
+    "seeds": [
+      7,
+      42
+    ],
+    "reps": 1,
+    "shots": 512,
+    "optimizer_budgets": [
+      4,
+      20,
+      60
+    ],
+    "exact_optimum": -11.315999999991618,
+    "milp_proved_optimal_and_matched_exact": true,
+    "results": [
+      {
+        "maxiter": 4,
+        "exact_recoveries": 0,
+        "seed_count": 2,
+        "best_feasible_gap": 0.24549999998998828,
+        "mean_feasible_shot_fraction": 0.02734375,
+        "all_runs_have_feasible_sample": true
+      },
+      {
+        "maxiter": 20,
+        "exact_recoveries": 1,
+        "seed_count": 2,
+        "best_feasible_gap": 0,
+        "mean_feasible_shot_fraction": 0.0380859375,
+        "all_runs_have_feasible_sample": true
+      },
+      {
+        "maxiter": 60,
+        "exact_recoveries": 1,
+        "seed_count": 2,
+        "best_feasible_gap": 0,
+        "mean_feasible_shot_fraction": 0.0380859375,
+        "all_runs_have_feasible_sample": true
+      }
+    ],
+    "interpretation": "On this one fixed toy problem, the 20-evaluation budget improved over the four-evaluation cap; 60 evaluations did not improve the observed best results. Two seeds do not establish general optimizer performance."
+  },
+  "classical_milp_scaling": {
+    "source_artifact_id": 16631297305,
+    "time_limit_seconds_per_case": 10,
+    "results": [
+      {
+        "candidate_count": 4,
+        "status": "optimal",
+        "proved_optimal": true,
+        "exact_cross_check": true,
+        "solve_time_seconds": 0.0066,
+        "mip_relative_gap": 0
+      },
+      {
+        "candidate_count": 12,
+        "status": "optimal",
+        "proved_optimal": true,
+        "exact_cross_check": true,
+        "solve_time_seconds": 0.5899,
+        "mip_relative_gap": 0
+      },
+      {
+        "candidate_count": 24,
+        "status": "optimal",
+        "proved_optimal": true,
+        "exact_cross_check": true,
+        "solve_time_seconds": 4.3996,
+        "mip_relative_gap": 0
+      },
+      {
+        "candidate_count": 40,
+        "status": "limit_reached",
+        "proved_optimal": false,
+        "feasible_incumbent_available": true,
+        "solve_time_seconds": 10.0074,
+        "mip_relative_gap": 1.0706358654884471,
+        "exact_enumeration_performed": false
+      }
+    ],
+    "interpretation": "The 40-candidate incumbent is feasible but not a proven optimum; its reported relative MIP gap is about 107.1%. Do not label all four cases solved optimally."
+  },
+  "interpretation_limits": [
+    "The 4/6 and pending 8-candidate cases use synthetic candidates and analyst-defined objective coefficients, not measured field logistics or verified planetary analog evidence.",
+    "Exact enumeration and MILP validate only each finite synthetic input and declared objective.",
+    "The bounded two-seed QAOA pilot is not an optimizer-convergence study; the separate 4-candidate 4/20/60 study addresses optimizer budget on one fixed toy problem.",
+    "QAOA runs use ideal local Qiskit statevector simulation; no IBM QPU, hardware noise, queue, calibration or hardware job is involved.",
+    "No quantum speedup or quantum advantage is claimed.",
+    "The separate Qiskit 12-seed initialization and sensitivity workflow is still running at this snapshot; do not imply all experiments in that workflow are complete."
+  ]
+}
