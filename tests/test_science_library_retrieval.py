@@ -98,6 +98,24 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         )
         self.assertIn("held-out benchmark", candidate["caution"])
 
+    def test_reviewer_status_and_owner_notice_gate_are_explicit(self) -> None:
+        guide = (ROOT / "docs/INDEPENDENT_REVIEWER_GUIDE.md").read_text(encoding="utf-8").lower()
+        notice = (ROOT / "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md").read_text(encoding="utf-8").lower()
+        protocol = (ROOT / "docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md").read_text(encoding="utf-8").lower()
+
+        for document in (guide, notice, protocol):
+            self.assertIn("96 blind", document)
+            self.assertIn("41 atfa", document)
+            self.assertIn("zero", document)
+            self.assertIn("independent binary labels", document)
+            self.assertIn("notice", document)
+        self.assertIn("zero external reviewer decisions", notice)
+        self.assertIn("zero adjudicated outcomes", protocol)
+        self.assertIn("retention/deletion", notice)
+        self.assertIn("private contact route", guide)
+        self.assertIn("prepared review packets only", guide)
+        self.assertIn("not completed external expert validation", protocol)
+
     def test_report_is_byte_for_byte_deterministic(self) -> None:
         self.assertEqual(build_report(), build_report())
 
