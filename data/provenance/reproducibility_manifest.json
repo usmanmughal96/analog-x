@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T18:46:09+00:00",
-  "repository_commit_before_manifest_commit": "5c7661d0f8dc3d455998d72e81ed2d6d32349343",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-12T18:51:01+00:00",
+  "repository_commit_before_manifest_commit": "b4abea2af2a9075fee9bfadd81de62a1456bb766",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 534,
+  "file_count": 535,
   "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
@@ -2217,7 +2217,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "91a0609ea213ed6633bf72031be5cdd674c19313391e16ba4dab8fe8a9beb57d",
+      "sha256": "0113b5ba9e7f065c5c30119656695cc91144c320b8cbe6318cda03fea850a9a7",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3602,8 +3602,8 @@
     },
     {
       "path": ".github/workflows/qaoa-scaling-study.yml",
-      "size_bytes": 8486,
-      "sha256": "ccbc710368557e8f45b17ee88fdf00e7833191140dc4e82495d2806f496d3176",
+      "size_bytes": 11116,
+      "sha256": "234fe0d94a7a63279bfca1c4a917915e8a2c0afe52881730eba0032ae98caf16",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3880,6 +3880,12 @@
       "path": "tests/test_public_robustness_report.py",
       "size_bytes": 6619,
       "sha256": "636a63f28eb834f9b9537592bde1e6521cbfdcb2468f2bc4896f39f3ded1dfb8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_qaoa_classical_baseline.py",
+      "size_bytes": 1876,
+      "sha256": "a826856d75b8cd8a7e95b2f405f7dfdfe32a6d976f25e9c824a0b471617f8e6d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
