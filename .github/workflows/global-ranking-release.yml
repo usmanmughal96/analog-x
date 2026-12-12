@@ -698,6 +698,7 @@ jobs:
           retention-days: 30
 
       - name: Preserve fetched USGS analog source files as CI evidence
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: usgs-terrestrial-analog-reference-${{ github.run_id }}
