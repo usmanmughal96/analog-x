@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T10:32:45+00:00",
-  "repository_commit_before_manifest_commit": "7e898ac4821ce5e89d5741655fe9e53503b8b416",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-12T13:33:33+00:00",
+  "repository_commit_before_manifest_commit": "cfc0f885acb10538e40b9513bc63935bb7599469",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 503,
-  "source_registry_sha256": "6badc7c65af85dcbfafbb39c04220038d27027adbc0d07e7af27ab1d26406f81",
+  "file_count": 525,
+  "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -924,25 +924,70 @@
         "The catalogue itself is not a unified field-measurement dataset.",
         "Some portal data are restricted or require formal requests; do not infer public access from catalogue visibility."
       ]
+    },
+    {
+      "id": "roman_technical_information_release_1_6_0",
+      "state": "reference_only",
+      "provider": "NASA Roman Space Telescope",
+      "name": "Roman Space Telescope Technical Information \u2014 release 1.6.0",
+      "url": "https://github.com/RomanSpaceTelescope/roman-technical-information",
+      "doi_or_identifier": "release 1.6.0; commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06",
+      "artifacts": [
+        "data/mission_knowledge/roman_technical_reference.json",
+        "data/mission_knowledge/roman_parser_compatibility.json",
+        "docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
+        "scripts/validate_roman_reference_fixtures.py",
+        "tests/test_roman_reference_fixtures.py",
+        "tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+        "tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+        "tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt"
+      ],
+      "limitations": [
+        "Roman technical information is a separate astronomical-observatory engineering reference, not Moon/Mars surface evidence.",
+        "Roman OEM Earth-orbit frames, time systems and state vectors must not be reused as lunar or Mars ephemerides.",
+        "Roman slew/settle values are Roman-specific; parser fixtures do not establish rover or lander motion times.",
+        "WFI quantum-efficiency values are detector-specific and do not calibrate ANALOG-X field spectrometers.",
+        "The parser audit validates representative excerpts only; it is not complete upstream-data QA or instrument calibration.",
+        "All source and derived records remain reference_only and do not support scientific claim edges."
+      ]
+    },
+    {
+      "id": "nasa_ntrs",
+      "state": "planned",
+      "provider": "NASA STI Program",
+      "name": "NASA Scientific and Technical Information Program \u2014 Technical Reports Server",
+      "url": "https://ntrs.nasa.gov/",
+      "doi_or_identifier": "NASA NTRS public citations API; OpenAPI https://ntrs.nasa.gov/api/openapi/",
+      "artifacts": [
+        "agent-worker/index.js",
+        "agent-worker/orchestration.mjs",
+        "agent-worker/tests/orchestration.test.mjs"
+      ],
+      "limitations": [
+        "Mission Director integration is implemented in the documentation branch but is not yet deployed or live-query verified.",
+        "Search results are citation metadata and abstracts, not project observations or scientific validation.",
+        "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
+        "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 74685,
-      "sha256": "1951b44869e25b96bb3542b23e398b438b0da108c8e3c071dfce92cafc78baec",
+      "size_bytes": 80607,
+      "sha256": "beec35f54030c97c240d2692e330183017e170bdc5d376120b6f6d98f900a1a1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "index.html",
-      "size_bytes": 171914,
-      "sha256": "7fc5593b68ce29d2cd74f438e027b7956b04d1243635866341984471172ff075",
+      "size_bytes": 172400,
+      "sha256": "f8fe0138e837ac578ad62f8be9ba0b2f751bbd3ca812311aa54649217d90a5e7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "demo.html",
-      "size_bytes": 54406,
-      "sha256": "f59c9d1d54a63cb0cbe878db1b45ca6e1f9978acfec5e2a4e7a385a3e85bc247",
+      "size_bytes": 56334,
+      "sha256": "45c2518ef316512be2f6e92549b0b3f41ff40b58fc8cc7cc202841a8d4c3e097",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -971,8 +1016,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 7105,
-      "sha256": "51547e6425d4313d53143a4343aab2d22b094f4a721db53bcea81a36f0af8c10",
+      "size_bytes": 7614,
+      "sha256": "f5f156f138e5b2fffa4fdc4fe63c74bc763c3185f72c84d42c5cd0d13ea4cf98",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -996,7 +1041,7 @@
     {
       "path": "data/ai/foundation_model_readiness.json",
       "size_bytes": 11734,
-      "sha256": "d2245b0e3754f8019811ee44181b086f9ef2223355bf206a0f3447aac27552ad",
+      "sha256": "6888a13963e596162f3261dc391fe7de23a0b5453aade4c2c4f61b2ba1c1f4bd",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1006,9 +1051,33 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/ai/nasa_space_intelligence_playbooks.json",
+      "size_bytes": 29545,
+      "sha256": "57cc673341f50b60b50df63fac78d58c4f41cf9f6f9cfd6a87cddef7aac6634f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/ai/space_intelligence_eval_spec.json",
+      "size_bytes": 16147,
+      "sha256": "cb76fa5d2bd501d86896d68d2cf4d4fafcf4ec280df9832361afaecb4bcf9145",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/ai/space_research_software_catalog.json",
+      "size_bytes": 16862,
+      "sha256": "7c6f510c08e8fe2e21a95dcbeadb084abfc35bc26b2eb36d131685920330dc76",
+      "evidence_class_hint": "metadata_only"
+    },
+    {
       "path": "data/analog_benchmark/regional_window_scan.json",
       "size_bytes": 1006807,
       "sha256": "00b16cbf27f3745b621e6e6d4c5d158f893a75b546546073631849a38b084387",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/awards/2026_global_award_alignment.json",
+      "size_bytes": 14189,
+      "sha256": "1236a45af0cf8d95fdbc9eac207d9130c27e92ec0185892ec7a7438bf1a9547e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1043,8 +1112,14 @@
     },
     {
       "path": "data/field_validation/equipment_method_matrix.json",
-      "size_bytes": 20106,
-      "sha256": "a4cbc76c7693deb290cf2211262bb7bc0e9b05be7d3c847f7b17857f08477a2d",
+      "size_bytes": 24021,
+      "sha256": "f88baca710724cc1590d1a2104080c55f29368a5e34df4bcc869ee784f96b2fd",
+      "evidence_class_hint": "field_evidence_ledger"
+    },
+    {
+      "path": "data/field_validation/geotechnical_trial_schema.json",
+      "size_bytes": 12360,
+      "sha256": "bdbd240713671157cc78b7f592bb33b44cd672ee5dacf7e4b981db8c69513f5f",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
@@ -1055,14 +1130,14 @@
     },
     {
       "path": "data/field_validation/measurement_readiness.json",
-      "size_bytes": 10107,
-      "sha256": "ab2aa0173d11eced6fe91a2a1a401e70837d40538fc828a4b4336db806131194",
+      "size_bytes": 11004,
+      "sha256": "603053173840590bf1a29b1ae5955d9bad74f028f55064deb2a779fbd935a548",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
       "path": "data/field_validation/measurement_record_schema.json",
-      "size_bytes": 18211,
-      "sha256": "83aef479e3cff5f9443274365d7f92721954a294011dddd882ee31687ad064d1",
+      "size_bytes": 18248,
+      "sha256": "d24347b5dd2d978db1becf673134d292546aea8f3db46348037010eecaf682c5",
       "evidence_class_hint": "field_evidence_ledger"
     },
     {
@@ -1141,6 +1216,18 @@
       "path": "data/mars/nili_patera_hirise_local.json",
       "size_bytes": 61217,
       "sha256": "a03773d19f53262118d612e09733325abaaf78c23f2088d0b57c6833ef29a765",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json",
+      "size_bytes": 32079,
+      "sha256": "fab020e469f2810b989a66a885dd4d9b91996c19c638484879da9856c83479a1",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/mission_knowledge/roman_parser_compatibility.json",
+      "size_bytes": 2860,
+      "sha256": "5699d0d54d00048c4cc3ecc8b930130891d111b20f2a2e3e31fb47c2dee8f79a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1271,14 +1358,14 @@
     },
     {
       "path": "data/nasa/epic_latest.json",
-      "size_bytes": 1003,
-      "sha256": "ac920972789d2c4bd1c5edfbe45dec805caa9a59b735556cdbfd119eada7cff7",
+      "size_bytes": 1001,
+      "sha256": "b0bec208c8e1b8ba66b8bdb500cb96371e3be9729f3ed98ff8584125712e0b13",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3496934,
-      "sha256": "2c7789d81d4d3900eddbe995efca18227904a6b5b7d610f32b5f1e1d913db105",
+      "size_bytes": 3353178,
+      "sha256": "67648be37a34741f5bd92277ade8c5e5689586e19b97ddaffebdfb4331a031f1",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1499,8 +1586,8 @@
     },
     {
       "path": "data/pakistan/public_scene_catalog.json",
-      "size_bytes": 882569,
-      "sha256": "3f740298c31b044f056c675b024037ec38042cd2d5210f704d9a6f969c421c99",
+      "size_bytes": 883260,
+      "sha256": "6bfa00c321c6629786b1eecf2b1c8a43a0268be2958b813e36da5849cf455877",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1524,7 +1611,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "2ee573b4cb8e0150db353eeca707b9c11da8aec414efe8da9c0efb5395ac6212",
+      "sha256": "2b4d3979a2c47f3128dafa2649969b7fba11f08de1568733260042f8f9234089",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1625,8 +1712,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 159028,
-      "sha256": "79437168608f229358748bb82e16bf9e63ae1558a4bf45d1937b8e8b0ec0541f",
+      "size_bytes": 172624,
+      "sha256": "95c13f8111a46388b4336b572842a66b4db31584bffe6ce49c6cc02f52850234",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1679,14 +1766,14 @@
     },
     {
       "path": "data/science_library/index.json",
-      "size_bytes": 263340,
-      "sha256": "ec6bbe6ccfd063fa29e83178e8a360028fca68d42a216de5b455b788a48bb4a2",
+      "size_bytes": 271841,
+      "sha256": "1c1e1519f0f13af42ac421a6b2915419329b9d5bc83e6b94b8fd1579ea185afb",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 74893,
-      "sha256": "6badc7c65af85dcbfafbb39c04220038d27027adbc0d07e7af27ab1d26406f81",
+      "size_bytes": 78502,
+      "sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1949,8 +2036,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 78055,
-      "sha256": "e94922de167cca91eef0736b014e19f4f7645d6b1db59de5ddaa2cd13aeb4ed6",
+      "size_bytes": 80160,
+      "sha256": "d9deca863d0e07d084cfcf680a83bb782770cb0c5797cf7c0c9857f777fa0092",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2058,7 +2145,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "cf01cd2faa91917eb5e17098e590660b821d113e45ce80fcb9f02cc2f5b950ef",
+      "sha256": "7535e4184e84ed3b1b76453dfc31b29aa09ce792bb3ed4a4e905536260bae32e",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2071,6 +2158,12 @@
       "path": "data/validation/independent_analog_review_packet.json",
       "size_bytes": 95040,
       "sha256": "e923450a37e5cd7b9dd58b80c4c60621f52903b80ce7330ea87f247e12fac8a7",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/independent_review_release_readiness.json",
+      "size_bytes": 9017,
+      "sha256": "4fae21f2623d34d446c8a8a1fe0019120c9bfbe88306591c8c3707b3c7c5fba5",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2333,8 +2426,14 @@
     },
     {
       "path": "scripts/audit_field_measurement_readiness.py",
-      "size_bytes": 11259,
-      "sha256": "7404348f603f6df96480b62188b70a06bf396b683b362c38027fb050cbdea79f",
+      "size_bytes": 11783,
+      "sha256": "2e4697f1ab601202a1bdbc298f3ba61c87459bc10b7e4e14343a78fa125257de",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/audit_independent_review_release_gate.py",
+      "size_bytes": 25093,
+      "sha256": "91f32acc8f5ad1362c427f1448241d32f5ba4d3f665e463066b34661d250dda9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2710,6 +2809,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/validate_agent_eval_spec.py",
+      "size_bytes": 3913,
+      "sha256": "0328110f8fb8fbe42bc6dfa862add758fb17d38340d1124114e1471e923f1fb2",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/validate_analog_labels.py",
       "size_bytes": 13362,
       "sha256": "3921d60d97282bebc0bd43f4bd98dc50aff1be20847a63f4ededbd0892a612db",
@@ -2753,8 +2858,14 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 58433,
-      "sha256": "dc0f62461564a2872aa0b5ba227636edc65123593027770579c6be573b27a18d",
+      "size_bytes": 62383,
+      "sha256": "b90224edc111002fc5bbdb49f83b3acb66bf3fd459021aa4c6ba32d08591c684",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/validate_roman_reference_fixtures.py",
+      "size_bytes": 6568,
+      "sha256": "12f4c414b19b219d057440e1c8600cc30d58348020fe25bf0deef976fa292a05",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2801,8 +2912,8 @@
     },
     {
       "path": "docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md",
-      "size_bytes": 20902,
-      "sha256": "451bc9a2ebc2e294b436b965df5c71e958e99586b6ff0d28fc8d22b0e9c9936d",
+      "size_bytes": 29208,
+      "sha256": "c9a73d13bf5fc2f99774fb29b5e55b6a1027712720e252859056c6025d9851a7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2927,8 +3038,8 @@
     },
     {
       "path": "docs/FIELD_EQUIPMENT_AND_MEASUREMENT_PLAN.md",
-      "size_bytes": 6015,
-      "sha256": "e0f2d0778208d2230057fe7032f27adf752977e38a8f44573a5215d743b5c5b9",
+      "size_bytes": 6876,
+      "sha256": "840f2bb472a85be328a2de51f09db21b99866f12fff1c892421e810aad91be89",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2941,6 +3052,12 @@
       "path": "docs/GEOAI_MODEL_READINESS.md",
       "size_bytes": 5459,
       "sha256": "6912880b86570700508480e99f6f65801cb1461f3aaf93b48c4cea29d330356f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/GEOTECHNICAL_MOBILITY_MEASUREMENT_PROTOCOL.md",
+      "size_bytes": 4720,
+      "sha256": "571455d4bfff30aa5fb1607c3198ee336b096bf807fa6edbc1a6da7412280692",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2977,6 +3094,12 @@
       "path": "docs/INDEPENDENT_REVIEW_MULTI_RATER_WORKFLOW.md",
       "size_bytes": 8326,
       "sha256": "b522309fd2f5fb5ebbc4127101878933f0d4710a310aad60f2669175417b3d1c",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/INDEPENDENT_REVIEW_RELEASE_GATE.md",
+      "size_bytes": 4790,
+      "sha256": "c7910be87c1407a83a3138c896db6b343d43be00a4a994110bad9f7ff934288f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3076,9 +3199,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/PROJECT_STATUS_AND_REMAINING_GATES_2026-12-11.md",
+      "size_bytes": 18324,
+      "sha256": "e0f7c0ed2f1aa76a7ab5b1b74d183f2166b08b0c3c3181f109580d5312bfa9da",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
-      "size_bytes": 30177,
-      "sha256": "d7efa25e9e0d56de291ea03229e2e516e1c810320f2f26d3f251076d3e4c5661",
+      "size_bytes": 32000,
+      "sha256": "3bb92194d86e33e47ff3b3b8a0b9d0a891c6632c173e33dd9f9f896be6b8234f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3113,8 +3242,8 @@
     },
     {
       "path": "docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md",
-      "size_bytes": 6472,
-      "sha256": "45ca18802bc278e9dbb373cf2fc645f317b96a52dea8b885c07d51cd38492e04",
+      "size_bytes": 7860,
+      "sha256": "725007396cd16df62ffcfa86c35b7a4d6b901fddfa5130c42c2c87a1ddd41223",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3125,14 +3254,14 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 51077,
-      "sha256": "7e8b1484f1ada3a26bab52e92bb0450bfc714645bb6973711054df505a4afbc6",
+      "size_bytes": 52634,
+      "sha256": "34bc4db85d37eae511858c27a1693d7e897d21590c600f8108833aa889296ee4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_NEXT_SPRINT.md",
-      "size_bytes": 20652,
-      "sha256": "e7236cbd981b2c92c6691e2c59b4a3c7bb5dcd42dbe0d51e328cee3e12e4c218",
+      "size_bytes": 22509,
+      "sha256": "8ac859b87f57c86016fc188aad87b0d8de7ea1dce386f3e7fad956e5b7cc7188",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3149,8 +3278,14 @@
     },
     {
       "path": "docs/SPACE_INTELLIGENCE_ORCHESTRATION_ARCHITECTURE.md",
-      "size_bytes": 13672,
-      "sha256": "767f58b90ebfcc8cccd336d518cbe76cf9020c58324de1bdb5c33adce2903bf7",
+      "size_bytes": 14816,
+      "sha256": "669cb80055d755daa35fcf652896d3a97ac2095c8089ec181ec526b0931b1a65",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md",
+      "size_bytes": 21820,
+      "sha256": "fa9469d269f39d219f9be780e0d6cface83c603f92d97447c3b539aa85b3e61c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3341,8 +3476,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 41481,
-      "sha256": "23fad13e7abb588b69784f1eed9a5b3b76f0f8d764a70a6d9eca95afee34eb39",
+      "size_bytes": 42706,
+      "sha256": "9180d66adc3caf6538b372f42af1e3f8732f56060c5eeab8a0858f9099becb4b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3383,8 +3518,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 15970,
-      "sha256": "243a1c6d5647d3537e516b3609484e5e7571bc3ac5ae60bd584e6871f2a5649a",
+      "size_bytes": 16513,
+      "sha256": "78b941dfd34626a8d9c725ef1d1b14c091bd2f95542a73c4b891b6f95dea765a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3424,9 +3559,15 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/qaoa-scaling-study.yml",
+      "size_bytes": 8544,
+      "sha256": "edce8c1646b4da17a3370aa9536f01980ddcf9c43ddf1d965f69c89c4f215cac",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/qiskit-runtime-smoke.yml",
-      "size_bytes": 22903,
-      "sha256": "020232067f7399927962e0fded84c56b790a662194155f8eec4fac3b4b7b2bae",
+      "size_bytes": 26266,
+      "sha256": "e56fe929329e896a90d81f04b5d9437cf8b9e1222a27ef0923302da7233f656b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3439,6 +3580,30 @@
       "path": ".github/workflows/server-continuity-watch.yml",
       "size_bytes": 7688,
       "sha256": "6d93ff659685ba4c82435557d3afdb21b5a2aad99e6df33a06f56c4d64c8bf4a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/fixtures/roman/RST_103026.oem.excerpt.txt",
+      "size_bytes": 738,
+      "sha256": "b9e5f510c4bac3144c1f8109d5184a6204516013967ca0c5637f2ac19810a4f8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
+      "size_bytes": 280,
+      "sha256": "457aa3935ca744b0b753ec60b68332ad254559c90d0dd38e321d7d534c1e6bad",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt",
+      "size_bytes": 2117,
+      "sha256": "2a391b3bc806185d5e3a69255b5455c5562d34c232ba0c2220ec9901b73d8fcc",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_agent_eval_spec.py",
+      "size_bytes": 1636,
+      "sha256": "f05a5086a81c274e650926098c8f2f0aae3265c4a95e4b131e46cb5385b59079",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3503,8 +3668,8 @@
     },
     {
       "path": "tests/test_field_measurement_contract.py",
-      "size_bytes": 12245,
-      "sha256": "30a4a350417928ebba7e6dbe692a5334fca50f317a2a881b0d42dc99d7a73ebb",
+      "size_bytes": 13399,
+      "sha256": "ab2e95f266e26a9c6ac9a7f924d5e680cc01d3c7622476c4588165ab82a3bf2e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3688,6 +3853,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_qaoa_scaling_study.py",
+      "size_bytes": 2373,
+      "sha256": "8dd2a6125e3b4ead70dfc0fcccd8da8ec4659ff1dda0a618dfe09c7fb641754f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_quantitative_rank_sensitivity.py",
       "size_bytes": 9553,
       "sha256": "b2918f8b40db7d915a2df455d4ca027cd493c048cacba02b0ada706cfb220fe2",
@@ -3719,20 +3890,26 @@
     },
     {
       "path": "tests/test_research_extensions_contract.py",
-      "size_bytes": 7402,
-      "sha256": "293eb535117974e49ef7a66b9b270560ee446931870f4a42f9cf9df551447d26",
+      "size_bytes": 10241,
+      "sha256": "9f68f9c693f65e050c23ff7721347849219f7ee96c81e887478dd8136b8855b7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 27455,
-      "sha256": "f2c2455970078d1e45c57f4061808dd5c977a088577b36482167fdca9798ed4b",
+      "size_bytes": 39651,
+      "sha256": "e637845bbba354dacfe7e482f6eddbc5c61fb07af6a65cb3801294c2b50eacdc",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_phase_pack.py",
       "size_bytes": 5296,
       "sha256": "1a6eae4923b1e189832205f065aababc1610d1ecc74ca3b450e6060e828fcce3",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_roman_reference_fixtures.py",
+      "size_bytes": 1630,
+      "sha256": "82104973860398a4fde9616528484713d981cfe28d0b44297cd52f4940309d79",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3875,20 +4052,20 @@
     },
     {
       "path": "agent-worker/index.js",
-      "size_bytes": 50230,
-      "sha256": "e33d790384bf058d5864d23ba198b70e09a626c5aed9226044dc5c6c775b8935",
+      "size_bytes": 66049,
+      "sha256": "56ef5f5efb751b98713a209785029211f8561972669cee7ac76b29221e572b9b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "agent-worker/orchestration.mjs",
-      "size_bytes": 15265,
-      "sha256": "8b81d962810bfef3fa76a5b9171d64d9f84e090b11e6ad31f88acacb1c111bf7",
+      "size_bytes": 25451,
+      "sha256": "e223e56b2d8492d88fc943d7323c332ae540b4bc371e78f723242743e07bcc0f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "agent-worker/tests/orchestration.test.mjs",
-      "size_bytes": 11257,
-      "sha256": "75724e73f64e2a7ac9e591d6c28648e73698aff6832aa6802ac36f71a0402e63",
+      "size_bytes": 19369,
+      "sha256": "996cdc8b30b8a0ea93e31df70cff56d051f95ee47d89e708631e625f778a3353",
       "evidence_class_hint": "method_or_documentation"
     },
     {
