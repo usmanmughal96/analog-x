@@ -296,6 +296,19 @@ python quantum/qaoa_scaling_study.py --candidate-counts 4 6 8 --problem-seed 202
 python -m unittest tests.test_qaoa_scaling_study -v
 ```
 
-The dedicated [QAOA scaling workflow](../.github/workflows/qaoa-scaling-study.yml) executes the full sweep twice under different `PYTHONHASHSEED` values, byte-compares the JSON and preserves a 30-day artifact. The machine-readable report preserves candidate count, QUBO variable count, exact combinations checked, MILP status/gap/nodes, QAOA seed outcomes, feasible-shot fractions and best-feasible gaps. Wall-clock times are not included in the byte-reproducible report.
+The dedicated [QAOA scaling workflow](../.github/workflows/qaoa-scaling-study.yml) runs independent 4-, 6- and 8-candidate matrix jobs with fail-fast disabled and preserves one 30-day artifact per size. The bounded 4-candidate PR smoke is run twice under different `PYTHONHASHSEED` values and byte-compared; the full scaling matrix is not duplicated. The machine-readable reports preserve candidate count, QUBO variable count, exact combinations checked, MILP status/gap/nodes, QAOA seed outcomes, feasible-shot fractions and best-feasible gaps. Wall-clock times are not included in the bounded pilot reports.
 
 This is a synthetic algorithm-size diagnostic only. The candidate pools at different sizes are separately generated; comparisons are matched within each size, not cross-size physical-location matches. Exact optimality is only for each finite synthetic input. Ideal statevector QAOA is not hardware execution, and the study does not claim speedup or quantum advantage. No actual travel, sampling, permits, crew or field-logistics observations are encoded.
+
+
+## Reproduced bounded pilot results — 12 December 2026
+
+The first two per-size reports from the uniform bounded scaling matrix are now preserved in [the machine-readable partial status snapshot](../data/quantum/qaoa_bounded_scaling_pilot_2026-12-12.json) and [the consolidated research results note](QUANTUM_RESEARCH_RESULTS_2026-12-12.md).
+
+| Candidate count | Exact / MILP | Local QAOA (2 seeds) | Result |
+|---:|---|---|---|
+| 4 | Six feasible subsets enumerated; MILP proves and matches exact energy (-11.3160) | 0/2 exact recoveries; both seeds return feasible samples; best gap 0.2455 | Classical reference passes; low-budget QAOA did not reach optimum |
+| 6 | Fifteen feasible subsets enumerated; MILP proves and matches exact energy (-9.5065) | 0/2 exact recoveries; only one seed returns a feasible sample; best gap 2.5165 | Classical reference passes; local QAOA feasibility is inconsistent |
+| 8 | Not yet reported | Not yet reported | Separate job remains in progress; no result should be inferred |
+
+The 4-candidate higher-budget convergence study remains separate: at a 20-evaluation COBYLA budget one of two seeds found the exact toy optimum; the 60-evaluation setting produced the same observed outcomes and added no improvement. The 40-candidate classical MILP stress case reached its 10-second limit with a feasible incumbent and a relative gap of approximately 1.071; it did not prove optimality. These results are synthetic optimization-method diagnostics, not field-campaign recommendations or quantum advantage evidence.
