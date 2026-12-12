@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+import unittest
+
+from scripts.evaluate_science_library_retrieval import (
+    ROOT,
+    build_report,
+    science_tokens,
+    search_science_library,
+)
+
+
+class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
+    def test_tokenizer_matches_worker_stopword_contract(self) -> None:
+        self.assertEqual(
+            science_tokens("NASA's DIVINER thermal-model uncertainty, field-Teams!"),
+            ["nasa", "diviner", "thermal", "model", "uncertainty", "field", "teams"],
+        )
+
+    def test_target_filter_and_tie_break_are_deterministic(self) -> None:
+        library = {
+            "chunks": [
+                {
+                    "chunk_id": "z-earth", "source_path": "earth.md",
+                    "source_title": "Evidence", "section": "Climate",
+                    "target_scope": ["Earth"], "text": "NASA climate thermal evidence",
+                },
+                {
+                    "chunk_id": "a-moon", "source_path": "moon.md",
+                    "source_title": "Evidence", "section": "Climate",
+                    "target_scope": ["Moon"], "text": "NASA climate thermal evidence",
+                },
+            ]
+        }
+        moon = search_science_library(library, "NASA climate thermal evidence", "Moon", 5)
+        both = search_science_library(library, "NASA climate thermal evidence", "Both", 5)
+        invalid_target = search_science_library(library, "NASA climate thermal evidence", "System", 5)
+        self.assertEqual([row["source_path"] for row in moon], ["moon.md"])
+        self.assertEqual([row["chunk_id"] for row in both], ["a-moon", "z-earth"])
+        self.assertEqual([row["chunk_id"] for row in invalid_target], ["a-moon", "z-earth"])
+
+    def test_python_mirror_parameters_stay_aligned_with_worker(self) -> None:
+        worker = (ROOT / "agent-worker" / "index.js").read_text(encoding="utf-8")
+        self.assertIn('const k1 = 1.2, b = 0.75;', worker)
+        self.assertIn('if (row.titleTokens.includes(term)) score += idf * 1.5;', worker)
+        self.assertIn('if (row.chunk.text.toLowerCase().includes(query.toLowerCase())) score += 2.0;', worker)
+        self.assertIn('Math.max(1, Math.min(5,', worker)
+
+    def test_full_corpus_retrieval_baseline_and_source_presence(self) -> None:
+        report = build_report()
+        self.assertEqual(report["corpus"]["combined_documents"], 19)
+        self.assertEqual(report["corpus"]["combined_passages"], 353)
+        self.assertEqual(report["evaluation_spec"]["case_count"], 15)
+        self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
+        self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
+        self.assertEqual(report["evaluation_spec"]["markdown_source_presence_coverage"], 1.0)
+
+        at5 = report["metrics_at_k"]["5"]
+        self.assertEqual(at5["retrieved_expected_source_references"], 12)
+        self.assertEqual(at5["expected_source_references"], 17)
+        self.assertEqual(at5["micro_recall"], 0.705882)
+        self.assertEqual(at5["macro_case_recall"], 0.8)
+        self.assertEqual(at5["cases_with_all_expected_sources_in_top_k"], 12)
+
+        at10 = report["metrics_at_k"]["10"]
+        self.assertEqual(at10["retrieved_expected_source_references"], 14)
+        self.assertEqual(at10["micro_recall"], 0.823529)
+        self.assertEqual(at10["macro_case_recall"], 0.933333)
+        self.assertEqual(at10["cases_with_all_expected_sources_in_top_k"], 14)
+
+        cases = {row["case_id"]: row for row in report["per_case"]}
+        diviner_path = "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
+        self.assertEqual(cases["MOON-DIVINER-001"]["expected_source_ranks_in_top10"][diviner_path], 6)
+        self.assertEqual(cases["GLOBAL-001"]["expected_source_ranks_in_top10"]["README.md"], 7)
+        self.assertTrue(all(
+            rank is None
+            for rank in cases["REVIEW-001"]["expected_source_ranks_in_top10"].values()
+        ))
+
+    def test_report_is_byte_for_byte_deterministic(self) -> None:
+        self.assertEqual(build_report(), build_report())
+
+
+if __name__ == "__main__":
+    unittest.main()
