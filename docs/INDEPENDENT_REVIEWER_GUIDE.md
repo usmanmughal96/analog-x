@@ -76,6 +76,10 @@ The repository owner then uses the following commands from the repository root:
 The analysis uses spatial groups rather than randomly splitting neighboring windows. ROC-AUC is withheld unless the held-out groups contain both positive and negative labels and meet the validator's minimum group requirements. Any resulting metric is exploratory and specific to the declared criterion and label set—not universal model accuracy.
 
 ## Reviewer invitation text
+## Current independent-review status — 12 December 2026
+
+The question “Can the 96 blind cases and 41 ATFA cases be described as completed external expert validation?” must be answered **no**. The 96 terrain-morphology cases and 41 ATFA site-track cases are prepared review packets only. Zero external expert decisions have been received; zero independent binary labels and zero adjudicated outcomes have been recorded. Packet preparation, invitation templates, a reviewer desk and case packets are not returned expert decisions, completed peer review, external expert validation or adjudication. The reviewer data-handling notice remains incomplete: the owner-controlled custodian, private contact route, authorized archive-access roles and retention/deletion details must be completed before identifiable reviewer invitations or returns.
+
 
 **Subject:** Independent blind review request — ANALOG-X planetary terrain-morphology cases
 
