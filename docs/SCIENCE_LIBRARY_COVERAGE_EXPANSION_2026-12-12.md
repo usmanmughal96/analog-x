@@ -33,7 +33,7 @@ The validator now fails CI when an expected Markdown source is missing from the 
 
 ## Runtime and deployment boundary
 
-The Pages workflow builds and packages the supplemental index, and the 12 December production Pages release completed successfully. The Cloudflare Worker source contains a backward-compatible optional fetch/merge for the supplemental index. However, the GitHub Actions Cloudflare deployment step was skipped because the required `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets were not configured. Therefore, the static Pages artifact is confirmed published, but a new production Worker rollout and live runtime use of all 353 passages are **not** claimed.
+The Pages workflow builds and packages the supplemental index, and the 12 December production Pages release completed successfully. The Cloudflare Worker source contains a backward-compatible optional fetch/merge for the supplemental index. However, the GitHub Actions Cloudflare deployment step was skipped because the required `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets were not configured. Therefore, the static Pages artifact is confirmed published, but a new production Worker rollout and live runtime use of all 354 passages are **not** claimed.
 
 Hosted LLM inference remains inactive. No vector index, embeddings, reranker, live LLM benchmark or model-answer evaluation was added by this change.
 
