@@ -33,7 +33,7 @@ There is no single universal field schema for every dataset in the application. 
 | Science Library | **166 BM25 passages** | Eight approved project documents; lexical retrieval, not a vector index or scientific truth score |
 | Roman technical references | **22 pinned entries** | Observatory/WFI/Coronagraph engineering reference records |
 | Roman parser fixtures | **3 representative files** | CCSDS OEM 2.0 + two ECSV 1.0 formats pass structural/parser tests; reference-only, not mission or calibration data |
-| Space Intelligence evaluation cases | **14 cases** | Specification only; model evaluations have not yet been run/scored |
+| Space Intelligence evaluation cases | **15 cases** | Specification only; model evaluations have not yet been run/scored |
 
 **Geotechnical mobility update:** the equipment matrix now includes a planned eleventh domain. The core measurement schema accepts `geotechnical_mobility`, while a separate strict `geotechnical_trial_schema.json` captures cone/shear/density and controlled wheel/track setup. The readiness report records zero such measurements. This does not establish rover mobility or lunar soil equivalence.
 
