@@ -49,44 +49,44 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
     def test_full_corpus_retrieval_baseline_and_source_presence(self) -> None:
         report = build_report()
         self.assertEqual(report["corpus"]["combined_documents"], 19)
-        self.assertEqual(report["corpus"]["supplemental_passages"], 188)
-        self.assertEqual(report["corpus"]["combined_passages"], 354)
+        self.assertEqual(report["corpus"]["supplemental_passages"], 189)
+        self.assertEqual(report["corpus"]["combined_passages"], 355)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["markdown_source_presence_coverage"], 1.0)
 
         at5 = report["metrics_at_k"]["5"]
-        self.assertEqual(at5["retrieved_expected_source_references"], 12)
+        self.assertEqual(at5["retrieved_expected_source_references"], 15)
         self.assertEqual(at5["expected_source_references"], 17)
-        self.assertEqual(at5["micro_recall"], 0.705882)
-        self.assertEqual(at5["macro_case_recall"], 0.8)
-        self.assertEqual(at5["cases_with_all_expected_sources_in_top_k"], 12)
+        self.assertEqual(at5["micro_recall"], 0.882353)
+        self.assertEqual(at5["macro_case_recall"], 0.866667)
+        self.assertEqual(at5["cases_with_all_expected_sources_in_top_k"], 13)
 
         at10 = report["metrics_at_k"]["10"]
-        self.assertEqual(at10["retrieved_expected_source_references"], 14)
-        self.assertEqual(at10["micro_recall"], 0.823529)
-        self.assertEqual(at10["macro_case_recall"], 0.933333)
-        self.assertEqual(at10["cases_with_all_expected_sources_in_top_k"], 14)
+        self.assertEqual(at10["retrieved_expected_source_references"], 17)
+        self.assertEqual(at10["micro_recall"], 1.0)
+        self.assertEqual(at10["macro_case_recall"], 1.0)
+        self.assertEqual(at10["cases_with_all_expected_sources_in_top_k"], 15)
 
         cases = {row["case_id"]: row for row in report["per_case"]}
         diviner_path = "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
         self.assertEqual(cases["MOON-DIVINER-001"]["expected_source_ranks_in_top10"][diviner_path], 6)
         self.assertEqual(cases["GLOBAL-001"]["expected_source_ranks_in_top10"]["README.md"], 7)
-        self.assertTrue(all(
-            rank is None
-            for rank in cases["REVIEW-001"]["expected_source_ranks_in_top10"].values()
-        ))
+        review_ranks = cases["REVIEW-001"]["expected_source_ranks_in_top10"]
+        self.assertEqual(review_ranks["docs/INDEPENDENT_REVIEWER_GUIDE.md"], 1)
+        self.assertEqual(review_ranks["docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md"], 2)
+        self.assertEqual(review_ranks["docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md"], 4)
 
         # Exploratory source diversification: one highest-ranked passage per source.
         # This is measured on the same evaluation specification and is not deployed.
         candidate = report["experimental_source_diversity_candidate"]
         self.assertEqual(candidate["status"], "exploratory_same_spec_not_held_out_or_deployed")
-        self.assertEqual(candidate["metrics"]["retrieved_expected_source_references"], 14)
+        self.assertEqual(candidate["metrics"]["retrieved_expected_source_references"], 17)
         self.assertEqual(candidate["metrics"]["expected_source_references"], 17)
-        self.assertEqual(candidate["metrics"]["micro_recall"], 0.823529)
-        self.assertEqual(candidate["metrics"]["macro_case_recall"], 0.933333)
-        self.assertEqual(candidate["metrics"]["cases_with_all_expected_sources_in_top_k"], 14)
+        self.assertEqual(candidate["metrics"]["micro_recall"], 1.0)
+        self.assertEqual(candidate["metrics"]["macro_case_recall"], 1.0)
+        self.assertEqual(candidate["metrics"]["cases_with_all_expected_sources_in_top_k"], 15)
         self.assertEqual(
             candidate["per_case"]["MOON-DIVINER-001"]["retrieved_expected_sources"], 1
         )
@@ -94,7 +94,7 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
             candidate["per_case"]["GLOBAL-001"]["retrieved_expected_sources"], 1
         )
         self.assertEqual(
-            candidate["per_case"]["REVIEW-001"]["retrieved_expected_sources"], 0
+            candidate["per_case"]["REVIEW-001"]["retrieved_expected_sources"], 3
         )
         self.assertIn("held-out benchmark", candidate["caution"])
 
