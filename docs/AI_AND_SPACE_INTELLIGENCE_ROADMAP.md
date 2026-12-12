@@ -1,6 +1,6 @@
 # ANALOG-X AI, Space Intelligence and RAG Roadmap
 
-**Audit date:** 11 December 2026  
+**Audit date:** 12 December 2026  
 **Scope:** repository main-line implementation after the QAOA 12-seed work was merged; public portal, agent worker, FastAPI/Neon backend, research scripts and declared dependencies.
 
 This document distinguishes implemented code, optional paths whose live deployment was not verified, and proposed capabilities. A model-generated statement is not a measurement or independent scientific validation.
@@ -11,8 +11,8 @@ This document distinguishes implemented code, optional paths whose live deployme
 |---|---|---|
 | Offline science reasoning | **Implemented** | The Agent Bay runs deterministic specialist evidence checks against the published JSON science pack. It separates terrain, NASA POWER climate, Sentinel-2 context and evidence completeness. |
 | Multi-specialist evidence workflow | **Implemented as deterministic code** | Four specialist reports are assembled before optional model inference: terrain morphology, climate/campaign, surface/process and evidence integrity. These are not four separately trained AI models. |
-| Hosted LLM / tool calling | **Implemented in source; live deployment not verified** | `agent-worker/index.js` defines the Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, an eleven-tool allow-list, one tool-call round (up to three calls) and a final evidence synthesis. The setup guide says deployment requires Cloudflare secrets and a manual deployment. The latest inspected deployment workflow passed validation and Wrangler dry-run but skipped the Deploy step because owner-managed Cloudflare credentials were not configured. |
-| Structured retrieval | **Implemented** | The Worker reads the candidate catalogue, NASA POWER index/site files, terrain comparison, lunar LOLA output and Sentinel-2 context index. The coordinate scout can query NASA POWER and Planetary Computer STAC. Two additional read-only tools now discover NASA PDS context/collections and USGS Astrogeology ARD STAC collections/items; they return metadata only and do not download or validate images. |
+| Hosted LLM / tool calling | **Implemented in source; live deployment not verified** | `agent-worker/index.js` defines the Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, a 12-tool allow-list, one tool-call round (up to three calls) and a final evidence synthesis. The setup guide says deployment requires Cloudflare secrets and a manual deployment. The latest inspected deployment workflow passed validation and Wrangler dry-run but skipped the Deploy step because owner-managed Cloudflare credentials were not configured. |
+| Structured retrieval | **Implemented** | The Worker reads the candidate catalogue, NASA POWER index/site files, terrain comparison, lunar LOLA output and Sentinel-2 context index. The coordinate scout can query NASA POWER and Planetary Computer STAC. Three additional read-only tools discover NASA PDS context/collections, USGS Astrogeology ARD STAC collections/items, and NASA NTRS technical citation/abstract metadata. They do not download or validate planetary imagery or ingest full NTRS reports. |
 | Full document RAG / vector search | **Lexical RAG MVP implemented in this workstream** | A reproducible builder indexes eight approved Markdown documents into 166 source-versioned chunks; the Worker preloads three BM25 passages and exposes an allow-listed `search_science_library` tool. No embeddings, vector index, reranker or external literature corpus are included yet. | Test retrieval recall, citation correctness, abstention and source coverage; add pgvector only after a benchmark demonstrates a material benefit. |
 | Deep learning / Earth-observation model | **Not implemented** | The declared science stack contains NumPy, Rasterio and SciPy. No trained PyTorch/TensorFlow/scikit-learn imagery model or model-training pipeline was found. Existing spectral profiles are deterministic screening descriptors, not learned classifications. |
 | Space-science computation | **Partly implemented** | The Shackleton illumination script uses NAIF SPICE kernels and a 5 m LOLA tile for a nine-point local-horizon screening calculation over an explicitly supplied UTC interval. It is not a full-site illumination map or operational suitability model. |
@@ -145,7 +145,7 @@ The recent Planetary Computer 502 incident is a good example: STAC catalogue dis
 
 ## 6. Space Intelligence orchestration — merged to main 11 December 2026
 
-The bounded orchestration layer is merged to main (PR #100). Its Worker source is present in the default branch. This does not mean the hosted endpoint is deployed: the latest inspected workflow skipped the actual Cloudflare Deploy step because owner-managed credentials were absent.
+The bounded orchestration layer is present in repository source. PR #107 consolidates the latest science, agent, reviewer-gate and research additions. This does not mean hosted inference is live: the current release deliberately leaves the optional hosted Worker inactive; offline deterministic portal capabilities remain available.
 
 ### Actual agent roles
 
@@ -208,8 +208,38 @@ The first meaningful EO task should be narrow and Earth-only (exposed-surface / 
 
 ## NASA NTRS literature discovery — implementation note (11 December 2026)
 
-The Mission Director branch now includes `search_nasa_ntrs`, a bounded read-only search of the NASA STI/NTRS citations API. It normalizes canonical citation URLs, report identifiers, title/abstract, report type, dates, NASA center, subject categories, authors and report numbers. It returns at most ten records and does not fetch PDFs or infer claim support.
+The current Worker source includes `search_nasa_ntrs`, a bounded read-only search of the NASA STI/NTRS citations API. It normalizes canonical citation URLs, report identifiers, title/abstract, report type, dates, NASA center, subject categories, authors and report numbers. It returns at most ten records and does not fetch PDFs or infer claim support.
 
 This is a useful addition to the Science Library because NASA technical reports can supply engineering precedent, mission architecture context and instrument/operations methods that are not necessarily journal-indexed. It must remain a literature-discovery step: check report revision, methods, assumptions, references, applicability and reuse terms. NASA authorship and NTRS search rank are not endorsements or validation of ANALOG-X results.
 
 The NTRS endpoint and parameters are documented in the [official OpenAPI page](https://ntrs.nasa.gov/api/openapi/) and [NASA STI API guide](https://www.sti.nasa.gov/docs/20221122_OpenAPI_Documentation.pdf). The helper, tool and tests are in the current branch; deployment and live API verification remain pending.
+
+
+## 7. Frontier research intelligence and the superintelligence question — 12 December 2026
+
+### Honest maturity assessment
+
+ANALOG-X currently demonstrates **bounded, source-grounded Space Science Intelligence**, not AGI or artificial superintelligence. The portal's active value is its deterministic science layer, curated BM25 retrieval, structured source/metadata discovery, reproducible QA, specialist method lookups and human approval gates. The optional Mission Director/Deep-mode Worker source exists but is not activated in this release. The 15-case evaluation is a specification only: status is specification_only_not_run and evaluation_results is null, so there are no measured model scores to quote.
+
+Current inventory: **14 registered agent roles**, **12 allow-listed Worker tool definitions in source**, **166 versioned BM25 passages** across eight approved project documents, **nine operational playbooks**, and **15 evaluation cases** awaiting execution and human scoring. The 12 tools include the science tools plus NASA PDS, USGS Astrogeology ARD and NASA NTRS metadata discovery. Not all source tools are available through a live hosted endpoint while that integration is inactive.
+
+### Research programme — ordered by evidence maturity
+
+1. **Measure the current baseline.** Execute the 15-case evaluation in deterministic-only mode first. Add 30–50 expert-authored questions with expected source IDs. Record tool-selection and argument correctness, evidence coverage, retrieval recall@5, exact URL membership, semantic citation support, unsupported-claim rate, abstention precision/recall, latency and usage. Have domain reviewers score scientific reasoning blind to mode. Do not turn a test specification into a model-accuracy claim.
+2. **Build an auditable Science Library.** Expand from eight project documents to primary NASA/USGS/ESA/NAIF technical material and permitted literature. Store immutable source identifiers, revision/access dates, licenses, page/section anchors, spatial/temporal support, processing level, hashes and explicit support/non-support statements. Benchmark hybrid lexical and structured retrieval first; add pgvector only if measured retrieval quality improves over BM25.
+3. **Create genuinely independent scientific challenge.** Separate hypothesis generation, source retrieval, contradiction search, code/method review and uncertainty audit. Same-model role prompts remain correlated advisory views. Independence requires distinct models or qualified humans, blinding, predeclared criteria, conflict disclosure and traceable reviewer decisions. No majority vote substitutes for evidence.
+4. **Add task-specific GeoAI on Earth first.** Start with one narrow exposed-surface / vegetation / water / snow-context task. Acquire compatible multi-temporal HLS data, test pinned Prithvi weights only in an isolated optional Python environment, and compare with spectral and classical baselines. Require expert labels, geographic and temporal holdouts, per-class metrics, calibration and out-of-distribution analysis. Do not transfer an Earth EO model directly to Moon or Mars.
+5. **Connect research reasoning to deterministic mission planning.** Integrate declared UTC windows, SPICE/local-horizon outputs, CrewOps timelines, equipment/method readiness and explicit contingencies. The model may explain and propose alternatives; a human operator retains decision authority. No instrument, rover or spacecraft commands are permitted.
+6. **Build reproducible research execution, not uncontrolled self-modification.** Run proposed analyses in a sandbox with pinned inputs, code, dependencies and compute budgets. Require tests, source citations, reproducible artifacts and human approval before merging code or publishing science outputs. No online self-training on unverified reviewer feedback.
+7. **Evaluate generality before making stronger intelligence claims.** A credible future AGI/superintelligence research claim would require broad independent assessments across unfamiliar domains, long-horizon tasks, causal/scientific reasoning, reliable tool use, uncertainty calibration, contradiction handling, robust abstention, adversarial security, reproducibility and measurable performance against strong human/expert baselines. These conditions are not met today.
+
+### Release gates
+
+- Every generated claim is traceable to source records and their evidence maturity; retrieval relevance never upgrades evidence strength.
+- Scientific predictions require held-out data and human-reviewed labels; field-validation statements require independent, instrument-linked project observations.
+- Deep-mode model agreement is not independence; human review remains separate.
+- Moon, Mars and Earth model domains remain separate unless a defined transfer experiment supports a specific cross-domain claim.
+- No self-modifying production code, physical actuation, reviewer invitation, evidence-ledger mutation or public scientific conclusion without explicit human approval.
+- Offline operation and a no-paid-fallback budget remain first-class requirements.
+
+**Positioning:** “frontier Space Science Intelligence research” is a defensible ambition. “Superintelligence achieved”, “AGI” or “autonomous scientist” is not a present-tense product claim.
