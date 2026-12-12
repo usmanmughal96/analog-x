@@ -22,7 +22,7 @@ It is not AGI or artificial superintelligence. The software does not possess gen
 | Citation audit | Deterministic evidence URL membership check | Detects URLs absent from the evidence bundle; does not prove semantic support or source correctness |
 | Human review | Blind terrain and ATFA review instruments; private multi-rater intake | No external decisions or independent binary labels are present until qualified people submit them |
 
-The Worker currently exposes 12 allow-listed tool definitions in source: the original nine science/research tools plus `search_planetary_archive` (NASA PDS context-to-collection discovery) and `search_usgs_planetary_ard` (USGS Astrogeology ARD STAC collection/item metadata). It performs one tool-call round with at most three tool calls. The archive and NTRS tools are read-only metadata discovery; they do not download, calibrate or assess planetary products, or ingest full-text reports. Hosted inference is not active in this release.
+The Worker source defines 12 allow-listed tool definitions: the original nine science/research tools plus `search_planetary_archive` (NASA PDS context-to-collection discovery), `search_usgs_planetary_ard` (USGS Astrogeology ARD STAC collection/item metadata), and `search_nasa_ntrs` (NASA STI/NTRS citation and abstract metadata). The source allows one tool-call round with at most three tool calls. Archive and NTRS discovery are metadata-only; they do not download, calibrate or assess planetary products, or ingest full-text reports. Hosted inference is not active in this release.
 
 ### Current capability inventory
 
