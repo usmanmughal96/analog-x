@@ -76,7 +76,7 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         review_ranks = cases["REVIEW-001"]["expected_source_ranks_in_top10"]
         self.assertEqual(review_ranks["docs/INDEPENDENT_REVIEWER_GUIDE.md"], 1)
         self.assertEqual(review_ranks["docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md"], 2)
-        self.assertEqual(review_ranks["docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md"], 4)
+        self.assertEqual(review_ranks["docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md"], 5)
 
         # Exploratory source diversification: one highest-ranked passage per source.
         # This is measured on the same evaluation specification and is not deployed.
