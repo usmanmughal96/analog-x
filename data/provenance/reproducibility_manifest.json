@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T15:27:24+00:00",
-  "repository_commit_before_manifest_commit": "36d3a011e9e52b8801f5b4bf32506c06d5812882",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-12T15:39:52+00:00",
+  "repository_commit_before_manifest_commit": "1375f5215b5e674dd8512ea288341254b7b22db9",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 81569,
-      "sha256": "5a1bd98c53fc3805336ad9881b81f5f676114e64778312778483438579097ee1",
+      "size_bytes": 81673,
+      "sha256": "d8876caa8ff4d6e323a97ae891cf4f86367dfee97a77335b128d582648802fbb",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -986,8 +986,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 56676,
-      "sha256": "0454eefbc737a410685e0ddf4acfa2f17955151eec867b754ed0fc59f52b6c67",
+      "size_bytes": 56802,
+      "sha256": "d9724ab8e4ecb87a109d35e224faaf385f7c913d310427dc2f91da4eaddfc76d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2205,7 +2205,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "bfc7ac5303f1d8952186df4f473d02c23c68439eb2743bda75fe53796312c952",
+      "sha256": "c58f9ba35bcb57c0f85326c9921548fdd46e7c78bc13819a9366ced435d3db3a",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2648,8 +2648,8 @@
     },
     {
       "path": "scripts/evaluate_science_library_retrieval.py",
-      "size_bytes": 11358,
-      "sha256": "0c00e7b94825c4c1e67b62602c3e87f5e968c8395939ebcc328ef55fdb97ac44",
+      "size_bytes": 15139,
+      "sha256": "abe5d7b84efa1759a736d80fc027ced18d361b4cca9c0d18d2272ca50b2f0e3b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2924,8 +2924,8 @@
     },
     {
       "path": "docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md",
-      "size_bytes": 32295,
-      "sha256": "7329a38ad14eb07ee29167f8a6d3ff1da1121758a0669f7674c57da884671abc",
+      "size_bytes": 32866,
+      "sha256": "7e5a21180e05af4bb0fe7587627aa754d48d77cf2b2fa43ba7a0ea33bfe00c78",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3267,13 +3267,13 @@
     {
       "path": "docs/SCIENCE_LIBRARY_COVERAGE_EXPANSION_2026-12-12.md",
       "size_bytes": 4533,
-      "sha256": "20c273670e4f8d3d83bbf408519bdaa96df61762f7e1f93621c3845d2f2112b2",
+      "sha256": "3d66cdfe2543b023f104e6fea138358cd2de7f64fbb3b47a955582a1678896e4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SCIENCE_LIBRARY_RETRIEVAL_AUDIT_2026-12-12.md",
-      "size_bytes": 4867,
-      "sha256": "d70f37aa080e799df2fb491a69912aa78545f3e824c59859d6b08c555ba2eb1a",
+      "size_bytes": 6569,
+      "sha256": "15fde9d3bc1410f3ba312b67497942000505f22f845244dd634b39ee41492618",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3944,8 +3944,8 @@
     },
     {
       "path": "tests/test_science_library_retrieval.py",
-      "size_bytes": 4173,
-      "sha256": "da384bdc82ac36b1c6907c4b9257568c61b52059364148f1cafd2503118d484b",
+      "size_bytes": 5424,
+      "sha256": "afa4335a116de2d0ae3349850555ef1f2f530fec5076732d39077cde5b71b9d7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
