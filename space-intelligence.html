@@ -59,15 +59,15 @@ td{color:#d4e3e8}td small{color:var(--muted)}
  <div class="brand"><div class="mark">AX</div><div>ANALOG-X <span style="display:block;color:#789aaa;font-size:8px;font-weight:650;margin-top:3px">SPACE INTELLIGENCE PLAYBOOKS</span></div></div>
  <nav class="nav"><a href="./index.html">Mission Control</a><a href="./crewops.html">CrewOps</a><a href="./analog-scouts.html">Analog Scouts</a><a href="./mission-architecture.html">Moon Base crosswalk</a><a href="./award-readiness.html">Award alignment</a><a href="./demo.html">Demo</a></nav>
 </header>
-<div class="kicker">Research operating system · 11 December 2026</div>
+<div class="kicker">Research operating system · 12 December 2026</div>
 <h1>Space Intelligence, built around evidence.</h1>
 <p class="lede">A practical set of reusable playbooks for turning planetary data, scientific literature, mission constraints and human observations into traceable research decisions.</p>
 <div class="notice"><b>Scope and terminology.</b> This page adapts public NASA and ESA research patterns for an independent ANALOG-X project. It does not imply NASA/ESA endorsement. The system is currently bounded, source-grounded Space Intelligence—not demonstrated AGI or artificial superintelligence. NASA's current terminology page describes its agency communications context; terminology alone is not evidence that any particular system has achieved superintelligence.</div>
 <div class="stats">
- <div class="stat"><strong>11</strong><span>Bounded tools · 9 science + 2 archive metadata</span></div>
+ <div class="stat"><strong>12</strong><span>Allow-listed tools in Worker source · 9 science + PDS + USGS ARD + NTRS</span></div>
  <div class="stat"><strong>166</strong><span>BM25 passages · eight project documents</span></div>
- <div class="stat"><strong>13</strong><span>Registered agent roles, including human review</span></div>
- <div class="stat"><strong>14</strong><span>Evaluation cases specified · not scored</span></div>
+ <div class="stat"><strong>14</strong><span>Registered roles · includes human review</span></div>
+ <div class="stat"><strong>15</strong><span>Evaluation cases specified · not scored</span></div>
 </div>
 
 <section class="section">
@@ -147,7 +147,23 @@ td{color:#d4e3e8}td small{color:var(--muted)}
   <div class="run"><b>Require human approval</b><p>Domain experts approve interpretations; operators approve real-world actions.</p></div>
   <div class="run"><b>Publish the run record</b><p>Record versions, tools, sources, assumptions, test results and unresolved limits.</p></div>
  </div>
- <div class="callout"><b>Current AI status:</b> four deterministic specialist reports are implemented. Three Deep-mode roles are parallel prompts to the same hosted model—not independent agents or independent reviewers. The Worker code exists, but its live Cloudflare deployment has not been verified. The fourteen-case evaluation specification remains unrun and unscored.</div>
+ <div class="callout"><b>Current AI status · 12 December:</b> the portal's deterministic evidence specialists and source-grounded retrieval are implemented. The Worker source contains a 12-tool allow-list and bounded Standard/Deep orchestration, but hosted model inference is not activated in this release. Deep mode uses three role prompts to the same model—not independent foundation models or reviewers. The 15-case evaluation is a specification only; it has not been scored.</div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">05A / Frontier research intelligence</div>
+ <h2>A credible path to much stronger scientific AI.</h2>
+ <p class="sub">ANALOG-X is an evidence-grounded research assistant and mission-science workflow prototype. “Superintelligence” is a long-term research ambition, not a current capability or a claim of AGI.</p>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">NOW · IMPLEMENTED</div><h3>Deterministic science intelligence</h3><p>Four reproducible science specialists, source/version-aware BM25 retrieval, 12 allow-listed tool definitions, planetary archive metadata discovery, Roman technical-reference lookup, foundation-model readiness lookup and field-method planning.</p><div class="meta">14 registered roles · 166 BM25 passages · 15 unscored evaluation cases</div><span class="tag">Source and data layer</span></article>
+  <article class="card"><div class="eyebrow">NEXT · EVIDENCE RAG</div><h3>Research memory with proof</h3><p>Benchmark retrieval against 30–50 expert-reviewed questions; add semantic citation adjudication, contradiction retrieval, abstention and source-version lineage. Consider pgvector only if a measured benchmark beats the lexical baseline.</p><div class="meta">Measure recall@5, citation support, unsupported-claim rate, abstention quality and source freshness.</div><span class="tag">Evaluation before expansion</span></article>
+  <article class="card"><div class="eyebrow">THEN · SPECIALIST RESEARCH TEAM</div><h3>Independent scientific challenge</h3><p>Separate hypothesis generation, counter-evidence search, methods review, uncertainty audit and reproducibility checking. Same-model role prompts remain advisory; independence requires distinct model or human review and blind evaluation.</p><div class="meta">No model vote becomes scientific ground truth. Qualified people adjudicate consequential claims.</div><span class="tag">Human-reviewed</span></article>
+  <article class="card"><div class="eyebrow">DOMAIN AI · GEOAI</div><h3>Earth observation models, correctly scoped</h3><p>Test Prithvi only on a narrow Earth task with four chronological HLS frames, six-band input, expert labels and geography/time holdouts. Keep lunar and Martian modalities and evaluation separate.</p><div class="meta">No checkpoint download, inference, fine-tuning or validated accuracy result yet.</div><span class="tag">Readiness only today</span></article>
+  <article class="card"><div class="eyebrow">MISSION SCIENCE · CREWOPS</div><h3>Plan experiments, not commands</h3><p>Connect SPICE/terrain evidence, CrewOps task sequences, equipment availability and declared UTC mission windows. Expose uncertainty, contingencies and transferable/non-transferable conditions.</p><div class="meta">Tabletop rehearsal only; no certified astronaut training, flight software or vehicle actuation.</div><span class="tag">Human-in-the-loop</span></article>
+  <article class="card"><div class="eyebrow">LONG-TERM · ASSURANCE</div><h3>Test generalisation before stronger claims</h3><p>Require independent domain review, out-of-distribution testing, calibrated uncertainty, adversarial robustness, reproducible long-horizon task evaluation and transparent failure reporting across scientific domains.</p><div class="meta">No AGI or superintelligence milestone is met by agent count, tool count, model size or a fluent answer.</div><span class="tag">Research gate, not a promise</span></article>
+ </div>
+ <div class="notice"><b>Capability boundary:</b> no general-purpose autonomous scientist, self-improving intelligence, independent model council, scientifically validated foundation-model inference, external expert labels, project field measurements or quantum hardware advantage is currently demonstrated. Hosted LLM activation is intentionally outside this release; deterministic offline capability remains available.</div>
+ <div class="callout"><b>Plan and status:</b> <a href="./docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md">AI and Space Intelligence roadmap</a> · <a href="./docs/SPACE_INTELLIGENCE_ORCHESTRATION_ARCHITECTURE.md">orchestration architecture</a> · <a href="./data/ai/space_intelligence_eval_spec.json">15-case evaluation specification</a> · <a href="./data/ai/agent_registry.json">14-role registry</a></div>
 </section>
 
 <section class="section">
@@ -187,7 +203,7 @@ td{color:#d4e3e8}td small{color:var(--muted)}
   <div class="ref"><a href="./data/ai/nasa_space_intelligence_playbooks.json">ANALOG-X · Machine-readable playbooks</a><p>Downloadable source catalog, gates, workflows and implementation boundaries.</p></div>
  </div>
 </section>
-<footer class="foot"><span>ANALOG-X · Independent research prototype · Not a NASA or ESA product</span><span><a href="./index.html">Return to Mission Control</a> · Updated 11 Dec 2026</span></footer>
+<footer class="foot"><span>ANALOG-X · Independent research prototype · Not a NASA or ESA product</span><span><a href="./index.html">Return to Mission Control</a> · Updated 12 Dec 2026</span></footer>
 </div>
 </body>
 </html>
