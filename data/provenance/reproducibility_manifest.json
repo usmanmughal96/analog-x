@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T15:40:07+00:00",
-  "repository_commit_before_manifest_commit": "4afb531ec1e26ee15b38eb1ba749c996df029969",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-12T18:14:58+00:00",
+  "repository_commit_before_manifest_commit": "2fff24a2970584b0f101785780f19df997243d62",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 81673,
-      "sha256": "d8876caa8ff4d6e323a97ae891cf4f86367dfee97a77335b128d582648802fbb",
+      "size_bytes": 81756,
+      "sha256": "59869b6f82edafde19c91fc507222a106d7409ef00f123c4246c3ab2409f2818",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1766,8 +1766,8 @@
     },
     {
       "path": "data/science_library/index.json",
-      "size_bytes": 271841,
-      "sha256": "1c1e1519f0f13af42ac421a6b2915419329b9d5bc83e6b94b8fd1579ea185afb",
+      "size_bytes": 272235,
+      "sha256": "c9a300ddc8029270930542784142781d7f30eef1c92a4ad8b29f310a58e274f0",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2205,7 +2205,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "c58f9ba35bcb57c0f85326c9921548fdd46e7c78bc13819a9366ced435d3db3a",
+      "sha256": "85eadc9ef42b124a648bc3f5ef66a41f22f78451ea8527b9cb3477fa3055576c",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3218,8 +3218,8 @@
     },
     {
       "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
-      "size_bytes": 32000,
-      "sha256": "3bb92194d86e33e47ff3b3b8a0b9d0a891c6632c173e33dd9f9f896be6b8234f",
+      "size_bytes": 32394,
+      "sha256": "6dd71bdf4c62adf7804051265225491a2919c0ddbaa7a26c8439de71af5234d0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3584,8 +3584,8 @@
     },
     {
       "path": ".github/workflows/qaoa-scaling-study.yml",
-      "size_bytes": 8489,
-      "sha256": "fdf6d729c92c21af63e326587fec282ba13035f3ff5b7a2dafecd96f80ec283b",
+      "size_bytes": 8486,
+      "sha256": "ccbc710368557e8f45b17ee88fdf00e7833191140dc4e82495d2806f496d3176",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3878,8 +3878,8 @@
     },
     {
       "path": "tests/test_qaoa_scaling_study.py",
-      "size_bytes": 2373,
-      "sha256": "8dd2a6125e3b4ead70dfc0fcccd8da8ec4659ff1dda0a618dfe09c7fb641754f",
+      "size_bytes": 2654,
+      "sha256": "cec6d8a9034ec21eb266cd8d16eacc14cf8e7c029273a6327d24370282f9fb39",
       "evidence_class_hint": "method_or_documentation"
     },
     {
