@@ -355,6 +355,14 @@ assert.equal(releaseGateReport.readiness.external_invitations_allowed, false, "E
 assert.equal(releaseGateReport.readiness.independent_binary_labels_received, 0, "No independent labels may be fabricated");
 assert.equal(releaseGateReport.readiness.project_field_observations_received, 0, "No project field observations may be fabricated");
 assert(spaceIntelligenceHtml.includes("4/6/8-candidate sweep") && spaceIntelligenceHtml.includes("hash-seed reruns") && spaceIntelligenceHtml.includes("No QPU / advantage claim"), "Quantum portal card must describe the bounded reproducible synthetic scaling study and its limits");
+const spaceAgentRegistry = JSON.parse(read("data/ai/agent_registry.json"));
+const spaceEvaluationSpec = JSON.parse(read("data/ai/space_intelligence_eval_spec.json"));
+assert.equal(spaceAgentRegistry.agents.length, 14, "Space Intelligence agent registry must report fourteen registered roles");
+assert.equal(spaceEvaluationSpec.cases.length, 15, "Space Intelligence evaluation specification must retain fifteen cases");
+assert.equal(spaceEvaluationSpec.status, "specification_only_not_run", "Evaluation cases must not be presented as scored model results");
+assert(spaceIntelligenceHtml.includes('<strong>12</strong>') && spaceIntelligenceHtml.includes('<strong>166</strong>') && spaceIntelligenceHtml.includes('<strong>14</strong>') && spaceIntelligenceHtml.includes('<strong>15</strong>'), "Space Intelligence portal inventory must match its 12-tool, 166-passage, 14-role and 15-case source registers");
+assert(spaceIntelligenceHtml.includes("A credible path to much stronger scientific AI") && spaceIntelligenceHtml.includes("not a current capability or a claim of AGI"), "Space Intelligence portal must distinguish the frontier research ambition from current AGI/superintelligence capability");
+assert(spaceIntelligenceHtml.includes("30–50 expert-reviewed questions") && spaceIntelligenceHtml.includes("same model") && spaceIntelligenceHtml.includes("No AGI or superintelligence milestone"), "Frontier AI roadmap must state measurable evidence gates and same-model independence limits");
 assert(readinessHtml.includes("50.53%") && readinessHtml.includes("9.154%"), "Mission readiness page must preserve MOLA and LOLA coverage caveats");
 assert(readinessHtml.includes("nili_patera_hirise") && readinessHtml.includes("marsHiriseData") && readinessHtml.includes("data/mars/nili_patera_hirise_local.json"), "Mission readiness terrain explorer must expose the processed HiRISE/MOLA local study");
 assert(read("service-worker.js").includes("./data/mars/nili_patera_hirise_local.json"), "Offline cache must include the processed HiRISE/MOLA local terrain report");
