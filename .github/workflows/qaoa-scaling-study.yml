@@ -20,16 +20,80 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
-  # Cancel obsolete PR-head experiments; keep non-PR runs serialized without cancellation.
+  # A new PR head supersedes old checks. Main-branch research runs stay serialized.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  scaling-study:
+  pr-contract-and-smoke:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Install pinned local quantum dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r quantum/requirements.txt
+      - name: Run QAOA scaling contract tests
+        run: python -m unittest tests.test_qaoa_scaling_study -v
+      - name: Run bounded four-candidate exact/MILP/QAOA smoke twice
+        run: |
+          PYTHONHASHSEED=17 python quantum/qaoa_scaling_study.py --candidate-counts 4 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 3 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_pr_smoke_a.json
+          PYTHONHASHSEED=991 python quantum/qaoa_scaling_study.py --candidate-counts 4 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 3 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_pr_smoke_b.json
+          cmp /tmp/analogx_qaoa_pr_smoke_a.json /tmp/analogx_qaoa_pr_smoke_b.json
+          cp /tmp/analogx_qaoa_pr_smoke_a.json /tmp/analogx_qaoa_pr_smoke.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("/tmp/analogx_qaoa_pr_smoke.json").read_text(encoding="utf-8"))
+          assert report["status"] == "controlled_synthetic_scaling_sweep_completed"
+          assert report["experiment_design"]["candidate_counts"] == [4]
+          assert report["experiment_design"]["qaoa_seeds"] == [7, 42]
+          assert report["experiment_design"]["shots_per_seed"] == 64
+          assert report["hardware"]["qiskit_hardware_used"] is False
+          assert report["hardware"]["hardware_job_submitted"] is False
+          assert report["hardware"]["quantum_advantage_claimed"] is False
+          case = report["cases"][0]
+          assert case["milp"]["proved_optimal"] is True
+          assert case["milp"]["matches_exact"] is True
+          assert case["local_qaoa"]["summary"]["seed_count"] == 2
+          for seed in case["local_qaoa"]["seed_results"]:
+              assert seed["shots"] == 64
+              assert 0.0 <= seed["feasible_shot_fraction"] <= 1.0
+              assert seed["energy_gap_from_exact"] is None or seed["energy_gap_from_exact"] >= -1e-7
+              if seed["best_feasible_sample"] is not None:
+                  assert seed["best_feasible_sample"]["selected_count"] == 2
+                  assert seed["best_feasible_sample"]["budget_slack_residual"] == 0
+          print(json.dumps({
+              "candidate_count": 4,
+              "qubits": case["qubo_binary_variable_count"],
+              "exact_combinations_checked": case["exact"]["combinations_checked"],
+              "milp_status": case["milp"]["status"],
+              "qaoa_exact_recoveries": case["local_qaoa"]["summary"]["exact_energy_recovered_runs"],
+              "feasible_shot_fraction": case["local_qaoa"]["summary"]["feasible_shot_fraction"],
+              "repeat_hash_seeds_match": True,
+              "hardware_job_submitted": False,
+          }, indent=2))
+          PY
+      - name: Preserve bounded PR smoke report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-pr-smoke-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_pr_smoke.json
+          if-no-files-found: error
+          retention-days: 30
+
+  scaling-study:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
