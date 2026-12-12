@@ -4,6 +4,8 @@
 
 This notice is for people considering an independent technical review of ANALOG-X terrain-morphology or ATFA site × experiment claims. Participation is voluntary. The review is a request for critical technical feedback, not an endorsement.
 
+Current independent-review status snapshot (12 December 2026): the 96 blinded terrain-morphology cases and 41 ATFA site-track cases are prepared review packets only. Zero external reviewer decisions have been received and zero independent binary labels or adjudicated outcomes are recorded. Prepared packets are not completed external expert validation. The data-handling notice is incomplete: do not solicit or import identifiable reviewer returns until the maintainer completes the custodian, private contact route, authorized archive-access roles and retention/deletion details and supplies the final notice to each reviewer.
+
 ## Information that may be submitted
 
 A completed response may contain the reviewer's name, affiliation, domain qualification, conflict-of-interest declaration, review timestamp, case-level judgement, confidence, rationale, cited sources, missing-evidence notes and suggested rule changes. Do not include home addresses, personal phone numbers, private correspondence, sensitive personal information or confidential material.
