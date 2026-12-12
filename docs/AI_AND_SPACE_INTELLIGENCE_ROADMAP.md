@@ -1,7 +1,7 @@
 # ANALOG-X AI, Space Intelligence and RAG Roadmap
 
 **Audit date:** 12 December 2026  
-**Scope:** repository main-line implementation after the QAOA 12-seed work was merged; public portal, agent worker, FastAPI/Neon backend, research scripts and declared dependencies.
+**Scope:** repository implementation and current PR #107 consolidation state, including the QAOA 12-seed research work; public portal, agent worker, FastAPI/Neon backend, research scripts and declared dependencies.
 
 This document distinguishes implemented code, optional paths whose live deployment was not verified, and proposed capabilities. A model-generated statement is not a measurement or independent scientific validation.
 
@@ -11,7 +11,7 @@ This document distinguishes implemented code, optional paths whose live deployme
 |---|---|---|
 | Offline science reasoning | **Implemented** | The Agent Bay runs deterministic specialist evidence checks against the published JSON science pack. It separates terrain, NASA POWER climate, Sentinel-2 context and evidence completeness. |
 | Multi-specialist evidence workflow | **Implemented as deterministic code** | Four specialist reports are assembled before optional model inference: terrain morphology, climate/campaign, surface/process and evidence integrity. These are not four separately trained AI models. |
-| Hosted LLM / tool calling | **Implemented in source; live deployment not verified** | `agent-worker/index.js` defines the Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, a 12-tool allow-list, one tool-call round (up to three calls) and a final evidence synthesis. The setup guide says deployment requires Cloudflare secrets and a manual deployment. The latest inspected deployment workflow passed validation and Wrangler dry-run but skipped the Deploy step because owner-managed Cloudflare credentials were not configured. |
+| Hosted LLM / tool calling | **Source implemented; inactive in this release** | `agent-worker/index.js` defines the optional Cloudflare Workers AI model `@cf/openai/gpt-oss-20b`, a 12-tool allow-list, one tool-call round (up to three calls) and final evidence synthesis. The public portal's active AI path remains deterministic/offline; this release does not expose hosted model inference. |
 | Structured retrieval | **Implemented** | The Worker reads the candidate catalogue, NASA POWER index/site files, terrain comparison, lunar LOLA output and Sentinel-2 context index. The coordinate scout can query NASA POWER and Planetary Computer STAC. Three additional read-only tools discover NASA PDS context/collections, USGS Astrogeology ARD STAC collections/items, and NASA NTRS technical citation/abstract metadata. They do not download or validate planetary imagery or ingest full NTRS reports. |
 | Full document RAG / vector search | **Lexical RAG MVP implemented in this workstream** | A reproducible builder indexes eight approved Markdown documents into 166 source-versioned chunks; the Worker preloads three BM25 passages and exposes an allow-listed `search_science_library` tool. No embeddings, vector index, reranker or external literature corpus are included yet. | Test retrieval recall, citation correctness, abstention and source coverage; add pgvector only after a benchmark demonstrates a material benefit. |
 | Deep learning / Earth-observation model | **Not implemented** | The declared science stack contains NumPy, Rasterio and SciPy. No trained PyTorch/TensorFlow/scikit-learn imagery model or model-training pipeline was found. Existing spectral profiles are deterministic screening descriptors, not learned classifications. |
@@ -143,7 +143,7 @@ The recent Planetary Computer 502 incident is a good example: STAC catalogue dis
 **Recommended sequence:** fix the transient-source resilience issue, then build the Science Library RAG against existing Neon/PostgreSQL, then connect the SPICE mission-window analysis to CrewOps. Begin GeoAI only after the annotation/label protocol can support a spatially independent evaluation.
 
 
-## 6. Space Intelligence orchestration — merged to main 11 December 2026
+## 6. Space Intelligence orchestration — implementation status 12 December 2026
 
 The bounded orchestration layer is present in repository source. PR #107 consolidates the latest science, agent, reviewer-gate and research additions. This does not mean hosted inference is live: the current release deliberately leaves the optional hosted Worker inactive; offline deterministic portal capabilities remain available.
 
