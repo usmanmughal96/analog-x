@@ -17,6 +17,12 @@ class SpaceIntelligenceEvaluationSpecTests(unittest.TestCase):
         self.assertIsNone(self.payload["evaluation_results"])
         self.assertGreaterEqual(len(self.payload["cases"]), 10)
 
+
+    def test_all_evaluation_markdown_sources_are_in_the_combined_library(self) -> None:
+        errors = validate_spec(self.payload, ROOT)
+        missing = [error for error in errors if "evaluation Markdown source is not indexed" in error]
+        self.assertEqual(missing, [])
+
     def test_duplicate_case_ids_fail_closed(self) -> None:
         payload = copy.deepcopy(self.payload)
         payload["cases"][1]["case_id"] = payload["cases"][0]["case_id"]
