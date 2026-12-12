@@ -16,6 +16,11 @@ on:
     paths:
       - "quantum/**"
       - ".github/workflows/qiskit-runtime-smoke.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  # Cancel obsolete PR-head experiments; keep non-PR runs serialized without cancellation.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:
