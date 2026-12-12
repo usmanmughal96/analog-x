@@ -215,6 +215,8 @@ def build_report() -> dict[str, Any]:
             "combined_passages": len(combined["chunks"]),
         },
         "evaluation_spec": {
+            "schema_version": spec.get("schema_version"),
+            "status": spec.get("status"),
             "case_count": len(case_results),
             "expected_markdown_source_references": all_expected,
             "indexed_markdown_source_references": all_indexed,
