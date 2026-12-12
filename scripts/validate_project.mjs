@@ -486,10 +486,17 @@ for (const workflowPath of publisherWorkflowPaths) {
     workflow.includes("analogx-repository-data-publish"),
     `Generated-data publisher is missing the shared concurrency group: ${workflowPath}`
   );
-  assert(
-    workflow.includes("queue: max") && workflow.includes("cancel-in-progress: false"),
-    `Generated-data publisher must queue all runs without cancelling the active publisher: ${workflowPath}`
-  );
+  if (workflowPath === ".github/workflows/global-ranking-release.yml") {
+    assert(
+      workflow.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}") && !workflow.includes("queue: max"),
+      "Global ranking PR validation must supersede stale PR runs while main data publishers remain serialized"
+    );
+  } else {
+    assert(
+      workflow.includes("queue: max") && workflow.includes("cancel-in-progress: false"),
+      `Generated-data publisher must queue all runs without cancelling the active publisher: ${workflowPath}`
+    );
+  }
   assert(
     workflow.includes("ref: main"),
     `Generated-data publisher must check out the current main branch before building: ${workflowPath}`
