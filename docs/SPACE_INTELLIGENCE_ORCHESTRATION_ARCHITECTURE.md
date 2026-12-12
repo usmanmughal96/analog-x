@@ -1,6 +1,6 @@
 # ANALOG-X Space Intelligence Orchestration Architecture
 
-**Implementation status:** bounded multi-specialist orchestration is implemented in the Worker source branch and being tested. The hosted Worker is not live until owner-managed Cloudflare credentials are configured and a real deployment is verified.
+**Implementation status (12 December 2026):** deterministic specialists, source-grounded retrieval, research registries and portal disclosures are implemented in repository source. The hosted Worker/LLM path is intentionally inactive in this release; the available portal capability is deterministic/offline. PR #107 is the current consolidation branch.
 
 ## 1. What this system is
 
@@ -14,7 +14,7 @@ It is not AGI or artificial superintelligence. The software does not possess gen
 |---|---|---|
 | Science data | NASA POWER; Copernicus DEM; MOLA/LOLA; Sentinel-2; Diviner; USGS source bundles; curated Pakistan candidates | Source-specific resolution, coverage, QA and age are carried through; metadata and browse-only data are not treated as processed science arrays |
 | Deterministic specialists | Terrain morphology, climate/campaign, surface/process and evidence-integrity reports | These are code-defined analyses, not four separately trained AI models |
-| Science Library | Static, versioned BM25 index (161 passages across eight project documents) | Lexical relevance is retrieval order, not evidence strength; no vector index or external literature corpus is present |
+| Science Library | Static, versioned BM25 index (166 passages across eight project documents) | Lexical relevance is retrieval order, not evidence strength; no vector index or external literature corpus is present |
 | Model capability advisor | IBM/NASA Prithvi model registry | Compares domain/input/compute requirements only; does not download weights or run inference |
 | Field operations planner | Existing field equipment/method matrix | Planning requirements only; no project field observations or samples are created |
 | Roman knowledge lookup | 22 commit-pinned engineering references | Reference-only observatory engineering context; not Moon/Mars terrain or field-instrument calibration |
@@ -22,7 +22,15 @@ It is not AGI or artificial superintelligence. The software does not possess gen
 | Citation audit | Deterministic evidence URL membership check | Detects URLs absent from the evidence bundle; does not prove semantic support or source correctness |
 | Human review | Blind terrain and ATFA review instruments; private multi-rater intake | No external decisions or independent binary labels are present until qualified people submit them |
 
-The Worker currently exposes nine allow-listed tools: candidate inventory, terrain comparison, campaign windows, coordinate scouting, surface evidence, Science Library search, Prithvi model search, field-method search and Roman engineering-reference search. It performs one tool-call round with at most three tool calls.
+The Worker source defines 12 allow-listed tool definitions: the original nine science/research tools plus `search_planetary_archive` (NASA PDS context-to-collection discovery), `search_usgs_planetary_ard` (USGS Astrogeology ARD STAC collection/item metadata), and `search_nasa_ntrs` (NASA STI/NTRS citation and abstract metadata). The source allows one tool-call round with at most three tool calls. Archive and NTRS discovery are metadata-only; they do not download, calibrate or assess planetary products, or ingest full-text reports. Hosted inference is not active in this release.
+
+### Current capability inventory
+
+- **14 registered roles** in the machine-readable agent registry; several are deterministic advisers or human-review roles rather than separately trained models.
+- **Nine operational playbooks** in the portal; their status describes implementation, not NASA readiness or certification.
+- **15 unscored evaluation cases** in the Space Intelligence evaluation specification; no model results or accuracy scores are recorded.
+- **No foundation-model inference**, supervised GeoAI training, IBM QPU job, independent external labels or project physical field observations are currently demonstrated.
+- Deep mode's three advisory calls use the same hosted model. They are not an independent model council or substitute for external expert review.
 
 ## 2. Standard and Deep modes
 

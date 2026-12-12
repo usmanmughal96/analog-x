@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "status": "parser_compatibility_passed_reference_only",
+  "upstream": {
+    "repository": "https://github.com/RomanSpaceTelescope/roman-technical-information",
+    "release_version": "1.6.0",
+    "commit": "14a9b0c98b0da723d0f2e4c6277956183c1fdd06",
+    "declared_license": "CC0-1.0"
+  },
+  "fixture_scope": "Small representative text excerpts from three upstream files; not full-data QA, instrument validation or a live ephemeris.",
+  "formats": {
+    "ccsds_oem": {
+      "format": "CCSDS OEM 2.0",
+      "metadata_fields": [
+        "CENTER_NAME",
+        "INTERPOLATION",
+        "INTERPOLATION_DEGREE",
+        "OBJECT_ID",
+        "OBJECT_NAME",
+        "REF_FRAME",
+        "START_TIME",
+        "STOP_TIME",
+        "TIME_SYSTEM",
+        "USEABLE_START_TIME",
+        "USEABLE_STOP_TIME"
+      ],
+      "object_name": "RST 103026",
+      "center_name": "Earth",
+      "reference_frame": "EME2000",
+      "time_system": "UTC",
+      "state_vector_rows_checked": 1,
+      "state_vector_components_per_row": 6,
+      "reference_only": true
+    },
+    "ecsv_slew_settle": {
+      "format": "ECSV 1.0 / CSV",
+      "column_count": 2,
+      "columns": [
+        "Angle",
+        "Time"
+      ],
+      "units_by_column": {
+        "Angle": "deg",
+        "Time": "s"
+      },
+      "data_rows_checked": 2,
+      "reference_only": true
+    },
+    "ecsv_wfi_quantum_efficiency": {
+      "format": "ECSV 1.0 / CSV",
+      "column_count": 19,
+      "columns": [
+        "wavelength",
+        "SCU 1",
+        "SCU 2",
+        "SCU 3",
+        "SCU 4",
+        "SCU 5",
+        "SCU 6",
+        "SCU 7",
+        "SCU 8",
+        "SCU 9",
+        "SCU 10",
+        "SCU 11",
+        "SCU 12",
+        "SCU 13",
+        "SCU 14",
+        "SCU 15",
+        "SCU 16",
+        "SCU 17",
+        "SCU 18"
+      ],
+      "units_by_column": {
+        "wavelength": "nm",
+        "SCU 1": "",
+        "SCU 2": "",
+        "SCU 3": "",
+        "SCU 4": "",
+        "SCU 5": "",
+        "SCU 6": "",
+        "SCU 7": "",
+        "SCU 8": "",
+        "SCU 9": "",
+        "SCU 10": "",
+        "SCU 11": "",
+        "SCU 12": "",
+        "SCU 13": "",
+        "SCU 14": "",
+        "SCU 15": "",
+        "SCU 16": "",
+        "SCU 17": "",
+        "SCU 18": ""
+      },
+      "data_rows_checked": 1,
+      "reference_only": true
+    }
+  },
+  "reuse_boundaries": [
+    "Roman OEM centre/frame/epoch are Roman Earth-orbit metadata, not lunar or Mars ephemeris inputs.",
+    "Roman slew/settle times are format and scheduling-algorithm fixtures; numeric constants are not rover or lander movement times.",
+    "Roman WFI QE values are detector-specific and do not calibrate ANALOG-X field spectrometers.",
+    "All records remain reference_only; no Roman numerical values enter the planetary science or field measurement evidence layers."
+  ]
+}

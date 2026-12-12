@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "title": "ANALOG-X space research software and data-source audit",
+  "updated_at_utc": "2026-12-11",
+  "scope": "Curated resource audit for the Earth–Moon–Mars analogue challenge. An asset's existence in a catalogue or public repository does not prove current support, mission suitability, legal reuse rights or integration into ANALOG-X. Review repository status, version, licence, provenance and data fitness before adoption.",
+  "summary": {
+    "sources_audited": 21,
+    "direct_or_existing_implementation": [
+      "NASA PDS Search API read-only target/context-to-collection discovery tool in Worker branch",
+      "USGS Astrogeology Planetary ARD read-only STAC collection/item discovery tool in Worker branch",
+      "NASA NTRS public citation/abstract search helper and bounded read-only Mission Director tool (branch implementation; deployment/live verification pending)"
+    ],
+    "implementation_candidates": [
+      "Space ROS lunar terrain simulation",
+      "Open MCT UTC telemetry adapter",
+      "PDS Validate for future PDS4 exports",
+      "CCSDS 529.1-B-1 planning interface crosswalk"
+    ],
+    "research_prior_art_only": [
+      "FDL LunarFM",
+      "NASA Prithvi as Earth-only model family"
+    ],
+    "access_limited_or_license_review_required": [
+      "ESA ESSR full catalogue",
+      "NASA/USGS/third-party data products subject to per-product terms"
+    ]
+  },
+  "sources": [
+    {
+      "id": "NASA-MOON-BASE-USER-GUIDE-2026",
+      "name": "NASA Moon Base User's Guide",
+      "category": "architecture_requirements_context",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf",
+      "repository_url": "https://www.nasa.gov/architecture-definition/",
+      "project_use": "Mission-driven crosswalk from Moon Base functional/data gaps into Earth-analog experiments and field-measurement protocols.",
+      "integration_state": "read_and_mapped_to_moon_base_crosswalk",
+      "reuse_action": "Cite and map the official guide; do not rebrand NASA objectives as ANALOG-X requirements or claim NASA gap closure."
+    },
+    {
+      "id": "NASA-PDS-SEARCH-API",
+      "name": "NASA Planetary Data System Search API",
+      "category": "planetary_archive_metadata",
+      "url": "https://nasa-pds.github.io/pds-api/",
+      "repository_url": "https://github.com/NASA-PDS",
+      "api_url": "https://pds.nasa.gov/api/search/1/",
+      "project_use": "Discover PDS target, instrument, host, mission/investigation context and corresponding planetary data collections.",
+      "integration_state": "read_only_multistep_archive_search_added_to_agent_worker_branch_not_deployed",
+      "reuse_action": "Use official API documentation and source LIDs. Results are metadata only; product labels, footprints, processing levels and calibration must be checked before science use."
+    },
+    {
+      "id": "NASA-PDS-IMAGING-NODE",
+      "name": "NASA/JPL PDS Imaging Node",
+      "category": "planetary_imaging_archive",
+      "url": "https://pds-imaging.jpl.nasa.gov/",
+      "repository_url": "https://github.com/NASA-PDS",
+      "project_use": "Discover imaging archives and source product context for Moon/Mars remote-sensing comparisons.",
+      "integration_state": "catalogued_reference_not_directly_integrated",
+      "reuse_action": "Prefer the official PDS Registry search for machine-readable discovery and use the Imaging Node interface for collection/product follow-up."
+    },
+    {
+      "id": "NASA-PDS-PEPPI",
+      "name": "NASA PDS Engineering Python Package Interface (peppi)",
+      "category": "python_client_and_mcp",
+      "repository_url": "https://github.com/NASA-PDS/peppi",
+      "project_use": "Candidate Python client and local research/MCP access for PDS data discovery.",
+      "integration_state": "repository_audited_not_installed",
+      "reuse_action": "Evaluate package version, Python runtime, transport and API coverage before adopting; local stdio MCP is not directly deployable inside a Cloudflare Worker."
+    },
+    {
+      "id": "NASA-PDS-MCP",
+      "name": "NASA PDS MCP Server",
+      "category": "agentic_archive_search_reference",
+      "repository_url": "https://github.com/NASA-PDS/pds-mcp-server",
+      "project_use": "Reference implementation for multistep PDS context resolution and collection search; informed ANALOG-X's read-only worker tool.",
+      "integration_state": "design_pattern_adapted_no_code_copied",
+      "reuse_action": "Retain attribution and API-level separation; do not assume repo benchmark scores are ANALOG-X results."
+    },
+    {
+      "id": "NASA-PDS-VALIDATE",
+      "name": "NASA PDS Validate",
+      "category": "product_validation",
+      "repository_url": "https://github.com/NASA-PDS/validate",
+      "project_use": "Validate formal PDS4 labels/products or PDS3 volumes if ANALOG-X later publishes an archive-ready planetary evidence package.",
+      "integration_state": "future_ci_candidate_not_installed",
+      "reuse_action": "Add a pinned CLI/container CI step only after creating an actual PDS4 product package. It is not a validator for arbitrary ANALOG-X JSON files."
+    },
+    {
+      "id": "NASA-PDS-INFO-MODEL",
+      "name": "PDS4 Information Model and Imaging/Geometry dictionaries",
+      "category": "metadata_and_coordinate_semantics",
+      "repository_url": "https://github.com/NASA-PDS/pds4-information-model",
+      "project_use": "Map product metadata, coordinate frames, imaging geometry, calibration and processing-level descriptors to data lineage records.",
+      "integration_state": "reference_only",
+      "reuse_action": "Create a field crosswalk and validate selected labels; do not claim PDS4 conformance without the PDS tools."
+    },
+    {
+      "id": "USGS-ARD-STAC",
+      "name": "USGS Astrogeology Analysis Ready Data STAC",
+      "category": "planetary_analysis_ready_data",
+      "url": "https://stac.astrogeology.usgs.gov/docs/",
+      "api_url": "https://stac.astrogeology.usgs.gov/docs/reference/api/",
+      "project_use": "Discover CTX DTMs, HiRISE observations, THEMIS mosaics and lunar Kaguya/LOLA-derived data through a standards-based search API.",
+      "integration_state": "read_only_collection_and_item_search_added_to_agent_worker_branch_not_deployed",
+      "reuse_action": "Two bounded Worker steps search collections and items; returned metadata only. Add AOI footprint intersection, accuracy/fitness-for-use checks and product provenance before ingesting assets."
+    },
+    {
+      "id": "USGS-PILOT-ISIS",
+      "name": "USGS PILOT, Astropedia, ISIS and Map-a-Planet",
+      "category": "planetary_image_processing_and_catalogs",
+      "url": "https://www.usgs.gov/centers/astrogeology-science-center",
+      "repository_url": "https://github.com/DOI-USGS/ISIS3",
+      "project_use": "Planetary image locating, cartographic products, calibrated imagery processing, map projection and spectral analysis.",
+      "integration_state": "research_tools_catalogued_not_installed",
+      "reuse_action": "For an actual product pipeline, pin ISIS version and processing recipe, retain original PDS labels and validate camera/geometry/calibration history."
+    },
+    {
+      "id": "USGS-PYHAT",
+      "name": "USGS PyHAT — Python Hyperspectral Analysis Tool",
+      "category": "spectroscopy",
+      "repository_url": "https://github.com/DOI-USGS/pyhat",
+      "project_use": "Potential Earth analog hyperspectral / spectral-library analysis where calibrated spectra and independent reference materials are available.",
+      "integration_state": "future_research_candidate",
+      "reuse_action": "Check current repository maintenance and licence; never infer mineral phases from Sentinel-2 indices or uncalibrated spectra."
+    },
+    {
+      "id": "FDL-LUNARFM",
+      "name": "LunarFM — FDL/Trillium lunar foundation model",
+      "category": "planetary_multimodal_foundation_model_prior_art",
+      "url": "https://lunarfm.trillium.tech/",
+      "paper_url": "https://lunarfm.trillium.tech/",
+      "project_use": "Relevant prior art for multimodal lunar embeddings across orbital imagery, elevation, gravity and spectral sources; inspires spatially aware multimodal candidate discovery.",
+      "integration_state": "research_prior_art_science_release_access_requires_request_not_integrated",
+      "reuse_action": "Request science-release terms, model weights, training provenance and licences. Benchmark only against defined tasks/labels and do not treat embeddings as scientific truth or planetary ground truth."
+    },
+    {
+      "id": "NASA-IMPACT-PRITHVI",
+      "name": "NASA-IMPACT / IBM Prithvi Earth Observation foundation models",
+      "category": "earth_observation_foundation_model",
+      "url": "https://huggingface.co/nasa-impact",
+      "repository_url": "https://github.com/NASA-IMPACT/Prithvi-EO-2.0",
+      "project_use": "Earth-side surface-context segmentation/classification after compatible four-frame HLS V2 inputs and independent task labels are available.",
+      "integration_state": "registry_and_input_readiness_only_no_inference",
+      "reuse_action": "Keep Earth-only. Establish spectral/classical baselines and spatial/temporal holdouts before inference or fine-tuning."
+    },
+    {
+      "id": "SPACE-ROS-LUNAR",
+      "name": "Space ROS Lunar Terrain Gazebo Demo",
+      "category": "robotics_simulation",
+      "repository_url": "https://github.com/space-ros/demos/tree/main/lunar_terrain",
+      "project_use": "Potential Shackleton-area rover rehearsal using LOLA-derived DEM and ephemeris-driven Sun model; directly relevant to CrewOps and lighting/mobility experiments.",
+      "integration_state": "repository_readme_audited_not_built",
+      "reuse_action": "Separate optional ROS2/Gazebo/Docker simulation environment; validate DEM resolution, georegistration, sun ephemeris and terrain physics. Do not present its output as flight validation."
+    },
+    {
+      "id": "SPACE-ROS-NAV2",
+      "name": "Space ROS Curiosity and Nav2 demos",
+      "category": "rover_navigation_simulation",
+      "repository_url": "https://github.com/space-ros/demos",
+      "project_use": "Potential Mars terrain navigation rehearsal to study route planning, map inputs, obstacle representation and operator supervision.",
+      "integration_state": "repository_readme_audited_not_built",
+      "reuse_action": "Use only in a separately pinned ROS2/Gazebo environment; keep simulated robot navigation separate from ANALOG-X terrain screening and actual rover performance."
+    },
+    {
+      "id": "OPEN-MCT",
+      "name": "NASA Open Mission Control Technologies",
+      "category": "mission_telemetry_visualisation",
+      "url": "https://nasa.github.io/openmct/",
+      "repository_url": "https://github.com/nasa/openmct",
+      "project_use": "Potential separate mission/field telemetry workspace for time-series instrument readings, field sessions and CrewOps event timelines.",
+      "integration_state": "api_audited_not_embedded",
+      "reuse_action": "Build an adapter using Object Provider, Telemetry Provider and UTC Time Conductor conventions; keep the current static portal and API data contract independent."
+    },
+    {
+      "id": "CCSDS-529",
+      "name": "CCSDS 529.1-B-1 Mission Planning and Scheduling Services",
+      "category": "mission_planning_interoperability",
+      "url": "https://ccsds.org/publications/moims/",
+      "project_use": "New September 2026 recommended standard relevant to interoperable mission planning/scheduling interfaces and future CrewOps data exchange.",
+      "integration_state": "requirements_crosswalk_only_no_conformance",
+      "reuse_action": "Review the published standard and map CrewOps task/resource/time structures; a crosswalk is not conformance or certification."
+    },
+    {
+      "id": "CCSDS-MOIMS",
+      "name": "CCSDS Mission Operations Common Services and information-management standards",
+      "category": "mission_data_interoperability",
+      "url": "https://ccsds.org/",
+      "project_use": "Design reference for typed mission events, source identifiers, timestamps, command/telemetry separation and archive interoperability.",
+      "integration_state": "architecture_reference_only",
+      "reuse_action": "Define an internal evidence-bundle manifest and standards crosswalk; do not claim CCSDS compliance without a formal implementation and verification."
+    },
+    {
+      "id": "NASA-CODE-CATALOG",
+      "name": "NASA Open Source Software Catalog",
+      "category": "open_source_discovery",
+      "url": "https://code.nasa.gov/",
+      "repository_url": "https://github.com/nasa/Open-Source-Catalog",
+      "project_use": "Discover NASA-released software relevant to image registration, remote sensing, mapping and mission visualization.",
+      "integration_state": "catalogue_audited_licenses_require_per_repo_review",
+      "reuse_action": "Check active upstream release, exact repository licence, dependency notices and software release approval before using code."
+    },
+    {
+      "id": "ESA-ESSR",
+      "name": "ESA European Space Software Repository",
+      "category": "space_software_reuse",
+      "url": "https://essr.esa.int/",
+      "project_use": "Discover European space software and license terms that may support engineering or mission systems work.",
+      "integration_state": "catalogue_reference_public_access_limited",
+      "reuse_action": "The public portal exposes limited material; full catalogue access and registration may be restricted by ESA eligibility. Do not download or reuse restricted entries without authorised access and licence review."
+    },
+    {
+      "id": "NASA-HLS",
+      "name": "NASA/USGS Harmonized Landsat and Sentinel-2",
+      "category": "earth_observation_timeseries",
+      "repository_url": "https://github.com/NASA-IMPACT/hls-project",
+      "project_use": "Produce harmonised four-frame/30 m Earth-side time series suitable for the Prithvi-EO input readiness path.",
+      "integration_state": "target_data_source_not_yet_ingested_as_hls_tensors",
+      "reuse_action": "Create validated HLS V2 temporal stacks, preserve Fmask and reflectance scaling, then compare spectral/classical baselines and independent labels."
+    },
+    {
+      "id": "NASA-NTRS-STI-API",
+      "name": "NASA Scientific and Technical Information — NTRS API",
+      "category": "technical_literature_citation_discovery",
+      "url": "https://ntrs.nasa.gov/api/openapi/",
+      "repository_url": "https://ntrs.nasa.gov/",
+      "project_use": "Find NASA technical reports, conference papers and related technical literature relevant to planetary science, mission architecture, analog fieldwork, autonomy and instrument operations; preserve citation identity and report metadata.",
+      "integration_state": "bounded_read_only_citation_search_implemented_in_branch_deployment_pending",
+      "reuse_action": "Use the public citations search endpoint with bounded result count. Return citation page, report ID, title, abstract, publication/distribution dates, STI type, center, subject categories and authors when present. Do not bulk-download full text, infer scientific support from search rank or treat NASA authorship as endorsement."
+    }
+  ],
+  "recommended_sequence": [
+    {
+      "order": 1,
+      "item": "PDS archive search",
+      "reason": "Direct planetary archive metadata discovery is implemented in the Worker branch; verify it against a fixed set of known target/instrument collections in CI and at runtime."
+    },
+    {
+      "order": 2,
+      "item": "USGS Astrogeology STAC search",
+      "reason": "Add product footprints and DTM/orthoimage accuracy metadata to the existing Mars terrain QA workflow."
+    },
+    {
+      "order": 3,
+      "item": "Geotechnical mobility protocol",
+      "reason": "Fill an identified gap in the existing ten-domain field plan before claiming rover-relevant Earth field science."
+    },
+    {
+      "order": 4,
+      "item": "Space ROS lunar terrain simulation",
+      "reason": "Use a real LOLA DEM and ephemeris-driven Sun for a demonstrable but explicitly simulation-only lunar field rehearsal."
+    },
+    {
+      "order": 5,
+      "item": "Open MCT telemetry adapter",
+      "reason": "Use UTC time-series metadata to visualise actual future field observations and CrewOps events in a separate mission-ops view."
+    },
+    {
+      "order": 6,
+      "item": "PDS4/CCSDS crosswalk and validator",
+      "reason": "Only after a formal, versioned research evidence bundle is prepared; run appropriate validators and avoid compliance claims."
+    },
+    {
+      "order": 7,
+      "item": "LunarFM benchmark",
+      "reason": "Request access to the released science package, verify terms, then evaluate its embeddings on labelled tasks rather than using model similarity as truth."
+    }
+  ]
+}

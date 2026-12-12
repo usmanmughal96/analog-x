@@ -16,12 +16,82 @@ on:
     paths:
       - "quantum/**"
       - ".github/workflows/qiskit-runtime-smoke.yml"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  # Cancel obsolete PR-head experiments; keep non-PR runs serialized without cancellation.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:
-  qiskit-api-smoke:
+  pr-contract-and-smoke:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Install optional Qiskit integration dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r quantum/requirements.txt
+      - name: Run QUBO, MILP and QAOA regression tests
+        run: |
+          python -m unittest tests.test_field_campaign_qubo -v
+          python -m unittest tests.test_quantum_milp_baseline -v
+          python -m unittest tests.test_matched_qaoa_milp_benchmark -v
+          python -m unittest tests.test_qaoa_convergence_study -v
+          python -m unittest tests.test_qaoa_initialization_seed_study -v
+          python -m unittest tests.test_scientific_validation_gate_snapshot -v
+      - name: Import current IBM client-side primitives and build the pilot QAOA circuit
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import qiskit
+          import qiskit_ibm_runtime
+          from qiskit.circuit.library import QAOAAnsatz
+          from qiskit_ibm_runtime import QiskitRuntimeService, Estimator, Sampler
+          from quantum.field_campaign_qubo import build_model
+          from quantum.qaoa_runner import to_sparse_pauli_op
+
+          problem = json.loads(Path("quantum/examples/pakistan_field_campaign.json").read_text(encoding="utf-8"))
+          model = build_model(problem)
+          observable = to_sparse_pauli_op(model)
+          ansatz = QAOAAnsatz(cost_operator=observable, reps=1)
+
+          assert len(model["variable_order"]) == ansatz.num_qubits
+          assert len(observable) > 0
+          assert Estimator is not None and Sampler is not None and QiskitRuntimeService is not None
+          report = {
+              "qiskit_version": qiskit.__version__,
+              "qiskit_ibm_runtime_version": qiskit_ibm_runtime.__version__,
+              "client_side_estimator_imported": Estimator.__module__.startswith("qiskit_ibm_runtime"),
+              "client_side_sampler_imported": Sampler.__module__.startswith("qiskit_ibm_runtime"),
+              "qubo_variables": len(model["variable_order"]),
+              "qaoa_qubits": ansatz.num_qubits,
+              "pauli_terms": len(observable),
+              "hardware_job_submitted": False,
+              "quantum_advantage_claimed": False
+          }
+          Path("/tmp/analogx_qiskit_pr_smoke.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Preserve Qiskit client/circuit PR smoke report
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qiskit-pr-smoke-${{ github.run_id }}
+          path: /tmp/analogx_qiskit_pr_smoke.json
+          if-no-files-found: error
+          retention-days: 30
+
+  qiskit-api-smoke:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

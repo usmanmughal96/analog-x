@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NASA and ESA-informed, evidence-first Space Intelligence playbooks for ANALOG-X: agent workflows, responsible AI gates, mission planning, Earth observation, field science and quantum optimisation.">
+<title>ANALOG-X | Space Intelligence Playbooks</title>
+<style>
+:root{color-scheme:dark;--bg:#061321;--panel:#0a1e2d;--panel2:#0d2637;--line:#1d4358;--text:#edf6f8;--muted:#9ab2bf;--cyan:#5bd7eb;--mint:#75d8bd;--gold:#e4bd7d;--red:#e9a18d}
+*{box-sizing:border-box}body{margin:0;background:#020811;color:var(--text);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8bdef0;text-decoration:none}a:hover{color:#d2f7ff;text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:900;letter-spacing:.13em}.mark{height:35px;width:35px;border:1px solid #31758a;border-radius:9px;display:grid;place-items:center;color:var(--cyan)}
+.nav{font-size:11px;color:var(--muted)}.nav a{margin-left:14px}
+.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:900;margin:32px 0 12px}
+h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.055em;line-height:1.02;margin:0;max-width:850px}
+h2{font-size:25px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px;color:#e9f5f7}
+.lede{max-width:850px;color:#b5cbd3;font-size:17px;margin:18px 0 18px}
+.notice{border:1px solid #66522f;border-left:3px solid var(--gold);background:#221d15;padding:14px 16px;border-radius:8px;color:#ead9b6;font-size:12px;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 40px}
+.stat,.card,.principle,.ref{background:linear-gradient(145deg,#0b2232,#071725);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.stat strong{font-size:28px;display:block;letter-spacing:-.04em}.stat span{font-size:10px;color:var(--muted)}
+.section{margin:42px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+.sub{color:var(--muted);font-size:12px;max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{padding:19px}.eyebrow{font-size:9px;letter-spacing:.14em;color:var(--cyan);font-weight:900;margin-bottom:8px;text-transform:uppercase}
+.card p,.principle p{color:var(--muted);font-size:12px;margin:8px 0}
+.meta{font-size:10px;color:#a5c6d0;margin:12px 0 8px}.tag{display:inline-block;border:1px solid #315a6c;border-radius:99px;padding:4px 8px;color:#a7dce7;font-size:9px;margin:3px 4px 0 0}
+.steps{margin:10px 0 0;padding-left:18px;color:#d1e2e8;font-size:11px}.steps li{padding:3px 0}
+.callout{background:#0c2632;border:1px solid #265d62;border-radius:9px;padding:13px 15px;color:#c6e9e1;font-size:12px;margin-top:12px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.principle{padding:15px}.principle h3{font-size:13px}
+.status{font-size:9px;color:var(--gold);letter-spacing:.08em;font-weight:900;text-transform:uppercase}
+.focus{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.focus .card{padding:15px}.focus p{font-size:11px}
+.runbook{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.run{border:1px solid var(--line);border-radius:10px;background:#081b2b;padding:13px;counter-increment:step}
+.run:before{content:counter(step,decimal-leading-zero);display:block;color:var(--gold);font-size:11px;font-weight:900;margin-bottom:8px}
+.run b{font-size:11px}.run p{font-size:10px;color:var(--muted);margin:6px 0 0}
+.judging{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.judging div{border:1px solid var(--line);border-radius:9px;padding:11px;background:#081b2b}
+.judging b{display:block;font-size:12px}.judging span{font-size:9px;color:var(--muted)}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ref{padding:12px}.ref a{font-weight:750;font-size:11px}.ref p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:11px;min-width:700px;background:#081b2a}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #1b3b4e}
+th{color:#9cc4d0;background:#0d2637;font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+td{color:#d4e3e8}td small{color:var(--muted)}
+.foot{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:#7794a3;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:850px){.stats,.focus,.runbook{grid-template-columns:repeat(2,1fr)}.principles{grid-template-columns:repeat(2,1fr)}.judging{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{padding:18px 14px 55px}.top{align-items:flex-start;flex-direction:column}.nav a{margin:0 12px 0 0}.grid,.refs{grid-template-columns:1fr}.stats,.focus,.runbook,.principles{grid-template-columns:1fr 1fr}.judging{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark">AX</div><div>ANALOG-X <span style="display:block;color:#789aaa;font-size:8px;font-weight:650;margin-top:3px">SPACE INTELLIGENCE PLAYBOOKS</span></div></div>
+ <nav class="nav"><a href="./index.html">Mission Control</a><a href="./crewops.html">CrewOps</a><a href="./analog-scouts.html">Analog Scouts</a><a href="./mission-architecture.html">Moon Base crosswalk</a><a href="./award-readiness.html">Award alignment</a><a href="./demo.html">Demo</a></nav>
+</header>
+<div class="kicker">Research operating system · 12 December 2026</div>
+<h1>Space Intelligence, built around evidence.</h1>
+<p class="lede">A practical set of reusable playbooks for turning planetary data, scientific literature, mission constraints and human observations into traceable research decisions.</p>
+<div class="notice"><b>Scope and terminology.</b> This page adapts public NASA and ESA research patterns for an independent ANALOG-X project. It does not imply NASA/ESA endorsement. The system is currently bounded, source-grounded Space Intelligence—not demonstrated AGI or artificial superintelligence. NASA's current terminology page describes its agency communications context; terminology alone is not evidence that any particular system has achieved superintelligence.</div>
+<div class="stats">
+ <div class="stat"><strong>12</strong><span>Allow-listed tools in Worker source · 9 science + PDS + USGS ARD + NTRS</span></div>
+ <div class="stat"><strong>166</strong><span>BM25 passages · eight project documents</span></div>
+ <div class="stat"><strong>14</strong><span>Registered roles · includes human review</span></div>
+ <div class="stat"><strong>15</strong><span>Evaluation cases specified · not scored</span></div>
+</div>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">01 / Research playbooks</div><h2>Nine workflows, one evidence standard.</h2><p class="sub">Each playbook defines when to use it, an operational sequence, what ANALOG-X already has, and the next evidence gate. Status describes current implementation, not NASA readiness.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">PB-01 · SCIENCE RAG</div><h3>Evidence-first science question</h3><p>Translate a research question into a bounded target, retrieve source-versioned material, run deterministic checks first, then synthesize with citations and explicit uncertainty.</p><div class="meta">Current: 12 allow-listed tools (9 science + PDS/USGS/NTRS read-only discovery; NTRS deployment pending) · 166 BM25 passages · 50 source records · 76 artifacts · 112 provenance edges</div><ol class="steps"><li>Scope target body, site and experiment.</li><li>Retrieve exact passages and structured data.</li><li>Run deterministic specialist checks.</li><li>Return claim-level citations, QA and limitations.</li><li>Abstain or request human review when evidence is weak.</li></ol><span class="tag">MVP implemented</span><span class="tag">Semantic citation review pending</span></article>
+  <article class="card"><div class="eyebrow">PB-02 · AUTONOMOUS SCIENCE TRIAGE</div><h3>Prioritise the next observation</h3><p>Inspired by NASA's AEGIS science-target selection: recommend what deserves a closer look, based on scientist-defined objectives—not autonomous instrument commands.</p><div class="meta">Current: global GLO-90 discovery and auditable candidate screening</div><ol class="steps"><li>Set human-approved objectives and exclusion rules.</li><li>Rank observations using deterministic evidence.</li><li>Expose rejected leads, gaps and instability.</li><li>Require scientist approval of the shortlist.</li><li>Record the follow-up observation and provenance.</li></ol><span class="tag">Screening implemented</span><span class="tag">Independent review pending</span></article>
+  <article class="card"><div class="eyebrow">PB-03 · EARTH FOUNDATION MODELS</div><h3>Prithvi Earth-observation workflow</h3><p>Use NASA-IMPACT / IBM-NASA Prithvi as an Earth-side model experiment only after the actual multi-temporal input and label contracts are satisfied.</p><div class="meta">Current: model registry and readiness report; no checkpoint download or inference</div><ol class="steps"><li>Assemble four chronological HLS V2 frames at 30 m.</li><li>Validate six-band order, scale, masks, CRS and time.</li><li>Create independently reviewed labels and spatial/temporal holdouts.</li><li>Compare spectral and classical baselines.</li><li>Evaluate a pinned Prithvi model with calibrated metrics.</li></ol><span class="tag">Readiness only</span><span class="tag">Earth domain only</span></article>
+  <article class="card"><div class="eyebrow">PB-04 · CREWOPS / MISSION PLANNING</div><h3>Schedule a science rehearsal</h3><p>Apply planning and scheduling concepts seen in NASA mission systems, connected to the Moon-to-Mars Return, Explore and Sustain capability evolution.</p><div class="meta">Current: tabletop CrewOps scenarios and exploratory SPICE/site-horizon analysis</div><ol class="steps"><li>Use an operator-declared UTC interval and mission assumptions.</li><li>Check geometry, lighting and terrain-data support.</li><li>Sequence science tasks against crew time and equipment.</li><li>Show contingencies and alternatives for human approval.</li><li>Export exercise-only handover material, not commands.</li></ol><span class="tag">Prototype</span><span class="tag">Mission interval required</span></article>
+  <article class="card"><div class="eyebrow">PB-05 · OPEN SCIENCE</div><h3>Citizen annotation and adjudication</h3><p>Make image interpretation participatory but scientifically governed: blinded contributors, source rights, separate individual labels and qualified adjudication.</p><div class="meta">Current: Analog Scouts local-first pilot; no consensus labels</div><ol class="steps"><li>Publish source, license, task guide and examples.</li><li>Train contributors and support uncertain / abstain labels.</li><li>Blind independent annotations.</li><li>Measure agreement without declaring truth.</li><li>Obtain expert adjudication before using labels as evidence.</li></ol><span class="tag">Pilot</span><span class="tag">Governance gate</span></article>
+  <article class="card"><div class="eyebrow">PB-06 · FIELD EVIDENCE</div><h3>Acquire calibrated field measurements</h3><p>Turn a planned campaign into defensible evidence only after permits, safety, instrument registration, calibration and sample custody are in place.</p><div class="meta">Current: 11 planned domains · 4 campaign plans · 12 planned stations · 118 core schema declarations</div><ol class="steps"><li>Verify access, safety and a named field lead.</li><li>Register instruments, methods and calibration.</li><li>Freeze stations and protocol version.</li><li>Capture UTC, GNSS accuracy, units, uncertainty, repeats and hashes.</li><li>Validate records and obtain independent review.</li></ol><span class="tag">Planning complete</span><span class="tag">0 field observations</span></article>
+  <article class="card"><div class="eyebrow">PB-07 · QUANTUM / CLASSICAL</div><h3>Optimise a mission portfolio</h3><p>Keep QAOA as an experimental comparator against exact enumeration and a hard-constrained classical MILP baseline.</p><div class="meta">Current: reproducible synthetic 4/6/8-candidate sweep; exact enumeration + hard-constrained SciPy/HiGHS MILP + local statevector QAOA, with two seeds per size and hash-seed reruns.</div><ol class="steps"><li>Freeze a versioned problem and approved constraints.</li><li>Run exact enumeration when tractable.</li><li>Cross-check the MILP formulation.</li><li>Compare QAOA feasibility, gap, seeds and runtime.</li><li>Use IBM QPU only with a matched hardware protocol.</li></ol><span class="tag">Synthetic local simulation</span><span class="tag">No QPU / advantage claim</span><div class="meta"><a href="https://github.com/usmanmughal96/analog-x/actions/workflows/qaoa-scaling-study.yml" target="_blank" rel="noopener">Open reproducible scaling workflow ↗</a></div></article>
+  <article class="card"><div class="eyebrow">PB-08 · PLANETARY ARCHIVES</div><h3>Discover products before comparing them.</h3><p>Use NASA PDS context/collection discovery and USGS Astrogeology ARD STAC to find Moon/Mars products with traceable identifiers and acquisition metadata.</p><div class="meta">Current: two bounded read-only Worker tools; no imagery download, calibration or AOI intersection result</div><ol class="steps"><li>Resolve target, instrument, platform and investigation context.</li><li>Search matching PDS collections and preserve LIDs/label references.</li><li>Discover USGS ARD collections and bounded STAC items.</li><li>Check product footprint, CRS, processing, geometric accuracy and calibration.</li><li>Only then admit the product into a separately validated analysis pipeline.</li></ol><span class="tag">Metadata discovery in Worker source</span><span class="tag">Deployment not verified</span></article>
+<article class="card"><div class="eyebrow">PB-09 · NASA NTRS TECHNICAL LITERATURE</div><h3>Find engineering precedent without mistaking it for validation.</h3><p>Search NASA STI/NTRS citation metadata and abstracts for relevant technical reports, then inspect the actual report, methods, revision and applicability before using it.</p><div class="meta">Current: bounded read-only search_nasa_ntrs tool and normalizer in branch · deployment/live query pending</div><ol class="steps"><li>Scope the query to a body, instrument, mission or method.</li><li>Retrieve up to ten citation records with canonical NTRS pages.</li><li>Preserve record ID, dates, report type, center and subject metadata.</li><li>Inspect report methods, assumptions, revision, references and reuse terms.</li><li>Keep historical engineering context separate from project observations and independent validation.</li></ol><span class="tag">Branch implementation</span><span class="tag">Not a full-text literature review</span></article>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">01A / Mission architecture to Earth research</div>
+ <h2>Translate Moon Base gaps into measurable Earth experiments.</h2>
+ <p class="sub">A new nine-theme crosswalk links NASA's 2026 Moon Base User's Guide to ANALOG-X evidence, the 11-domain field plan, missing geotechnical/illumination/communications measurements and the environmental limits that Earth analogs cannot reproduce. It is a research mapping, not a NASA compliance assessment.</p>
+ <div class="callout"><b>New research workspace:</b> <a href="./mission-architecture.html">Open the NASA Moon Base research crosswalk</a> · <a href="./data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json">Machine-readable gap map</a> · <a href="./data/ai/space_research_software_catalog.json">20-source software/data audit</a></div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">02 / Responsible intelligence</div><h2>Six governance gates.</h2>
+ <p class="sub">Adapted from NASA's Framework for the Ethical Use of AI and its current SI ethics material. These are review questions for ANALOG-X—not a claim that all gates have passed.</p>
+ <div class="principles">
+  <article class="principle"><h3>01 · Fairness</h3><p>Are regions, site types, seasons and contributors represented? Are missing data and screening exclusions visible?</p><div class="status">Partially addressed · coverage audit needed</div></article>
+  <article class="principle"><h3>02 · Explainability</h3><p>Can a reviewer inspect sources, units, transformations, model identity, uncertainty and the reason for a recommendation?</p><div class="status">Partially addressed · claim-level audit needed</div></article>
+  <article class="principle"><h3>03 · Accountability</h3><p>Is a human owner named? Is there a review trail, correction path and approval boundary for consequential decisions?</p><div class="status">Partially addressed · external review pending</div></article>
+  <article class="principle"><h3>04 · Security and safety</h3><p>Are credentials server-side, tools allow-listed, prompts treated as untrusted, and real-world actions prevented without approval?</p><div class="status">Partially addressed · deployment/threat testing pending</div></article>
+  <article class="principle"><h3>05 · Human-centric benefit</h3><p>Do astronauts, field teams and communities retain control, privacy, informed participation and the ability to challenge outputs?</p><div class="status">Partially addressed · pilot governance needed</div></article>
+  <article class="principle"><h3>06 · Scientific robustness</h3><p>Are results reproducible and calibrated, with independent labels, holdouts, uncertainty, failure analysis and abstention tests?</p><div class="status">Partially addressed · evaluation unscored</div></article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">03 / NASA Science strategy</div><h2>Four focus areas mapped to the portal.</h2>
+ <div class="focus">
+  <article class="card"><h3>Prediction & forecasting</h3><p>Introduce predictive products only after time-series inputs, forecast baselines, holdouts and calibration exist. Current POWER summaries are climatology, not forecasts.</p></article>
+  <article class="card"><h3>Open science</h3><p>Expose source discovery, data lineage, processing, units, QA, reproducible methods and exports. Keep source relevance distinct from evidential strength.</p></article>
+  <article class="card"><h3>Cross-science collaboration</h3><p>Connect geology, terrain, climate, EO, field science and human factors through shared identifiers while preserving different evidence classes.</p></article>
+  <article class="card"><h3>Secure infrastructure</h3><p>Keep provider secrets off the browser, record model and source versions, enforce quotas and preserve deterministic offline operation.</p></article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">03A / NASA operational precedents</div><h2>Three useful patterns, adapted safely.</h2>
+ <p class="sub">NASA/JPL examples demonstrate mature, bounded autonomy and planning. ANALOG-X borrows workflow ideas only; these are not NASA integrations, licensed code imports, or equivalents of flight-qualified systems.</p>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">AEGIS · SCIENCE TARGETING</div><h3>Choose the next valuable observation.</h3><p>NASA's AEGIS detects geological targets in rover imagery, ranks them against scientist-defined priorities and selects observations for onboard instruments.</p><div class="meta">ANALOG-X adaptation: source-linked Earth-observation candidates, target/experiment priorities, failure reasons and a human-approved follow-up queue.</div><span class="tag">Target prioritisation</span><span class="tag">No instrument actuation</span><p><a href="https://superintelligence.jpl.nasa.gov/public/projects/aegis/" target="_blank" rel="noopener">NASA/JPL AEGIS case study →</a></p></article>
+  <article class="card"><div class="eyebrow">ASPEN · PLANNING & SCHEDULING</div><h3>Re-plan when constraints change.</h3><p>NASA/JPL's ASPEN framework has been applied to spacecraft, rover, antenna and coordinated-operations scheduling, using models, goals and changing state.</p><div class="meta">ANALOG-X adaptation: CrewOps task sequencing with explicit crew time, equipment, light-window, power and contingency assumptions; compare feasible plans.</div><span class="tag">Constraint-aware planning</span><span class="tag">Tabletop only</span><p><a href="https://superintelligence.jpl.nasa.gov/public/projects/aspen/" target="_blank" rel="noopener">NASA/JPL ASPEN case study →</a></p></article>
+  <article class="card"><div class="eyebrow">CLASP · COVERAGE SCHEDULING</div><h3>Maximise useful coverage within limits.</h3><p>NASA/JPL's CLASP plans pushbroom observation orientation and timing to cover target points while respecting resource constraints, using SPICE geometry.</p><div class="meta">ANALOG-X adaptation: future observation-window and site-survey planning; connect SPICE geometry with time, energy, storage and target coverage only when validated inputs exist.</div><span class="tag">Coverage optimisation</span><span class="tag">Inputs not yet integrated</span><p><a href="https://superintelligence.jpl.nasa.gov/public/projects/clasp/" target="_blank" rel="noopener">NASA/JPL CLASP case study →</a></p></article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">04 / NASA systems engineering</div><h2>Use mission architecture to organise capability growth.</h2>
+ <div class="tablewrap"><table><thead><tr><th>Architecture lens</th><th>ANALOG-X translation</th><th>What must be proven</th></tr></thead><tbody>
+ <tr><td><b>Return</b><br><small>Build capability to support safe crew return and mission operations.</small></td><td>Evidence integrity, source traceability, field protocol, equipment readiness and human approval.</td><td>Quality controls, independent review, calibrated measurements and clear operational limits.</td></tr>
+ <tr><td><b>Explore</b><br><small>Validate science, technology and surface operations.</small></td><td>Experiment-level transferability, CrewOps rehearsals, illumination/terrain context and approved field science.</td><td>Operator-declared mission windows, representative terrain support, task-specific experiments and human-factors evaluation.</td></tr>
+ <tr><td><b>Sustain</b><br><small>Develop longer-duration presence and resource capabilities.</small></td><td>Longitudinal monitoring, repeat field observations and carefully bounded ISRU research questions.</td><td>Time series, real samples, laboratory measurements and independent domain review—not imagery-only inference.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">05 / Operational agent runbook</div><h2>From question to auditable research output.</h2>
+ <div class="runbook">
+  <div class="run"><b>Scope the decision</b><p>Set target, body, spatial scale, experiment and what the system must not decide.</p></div>
+  <div class="run"><b>Check source rights</b><p>Verify provenance, license, source revision, coverage, quality and date.</p></div>
+  <div class="run"><b>Run deterministic baselines</b><p>Calculate first; preserve units, uncertainty and failed/absent data.</p></div>
+  <div class="run"><b>Select compatible models</b><p>Check model domain, input contract, license, compute and readiness.</p></div>
+  <div class="run"><b>Use bounded tools</b><p>Allow-list calls, cap rounds and outputs, defend against untrusted source instructions.</p></div>
+  <div class="run"><b>Challenge the answer</b><p>Check citations, conflicts, missing evidence, scope and abstention cases.</p></div>
+  <div class="run"><b>Require human approval</b><p>Domain experts approve interpretations; operators approve real-world actions.</p></div>
+  <div class="run"><b>Publish the run record</b><p>Record versions, tools, sources, assumptions, test results and unresolved limits.</p></div>
+ </div>
+ <div class="callout"><b>Current AI status · 12 December:</b> the portal's deterministic evidence specialists and source-grounded retrieval are implemented. The Worker source contains a 12-tool allow-list and bounded Standard/Deep orchestration, but hosted model inference is not activated in this release. Deep mode uses three role prompts to the same model—not independent foundation models or reviewers. The 15-case evaluation is a specification only; it has not been scored.</div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">05A / Frontier research intelligence</div>
+ <h2>A credible path to much stronger scientific AI.</h2>
+ <p class="sub">ANALOG-X is an evidence-grounded research assistant and mission-science workflow prototype. “Superintelligence” is a long-term research ambition, not a current capability or a claim of AGI.</p>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">NOW · IMPLEMENTED</div><h3>Deterministic science intelligence</h3><p>Four reproducible science specialists, source/version-aware BM25 retrieval, 12 allow-listed tool definitions, planetary archive metadata discovery, Roman technical-reference lookup, foundation-model readiness lookup and field-method planning.</p><div class="meta">14 registered roles · 166 BM25 passages · 15 unscored evaluation cases</div><span class="tag">Source and data layer</span></article>
+  <article class="card"><div class="eyebrow">NEXT · EVIDENCE RAG</div><h3>Research memory with proof</h3><p>Benchmark retrieval against 30–50 expert-reviewed questions; add semantic citation adjudication, contradiction retrieval, abstention and source-version lineage. Consider pgvector only if a measured benchmark beats the lexical baseline.</p><div class="meta">Measure recall@5, citation support, unsupported-claim rate, abstention quality and source freshness.</div><span class="tag">Evaluation before expansion</span></article>
+  <article class="card"><div class="eyebrow">THEN · SPECIALIST RESEARCH TEAM</div><h3>Independent scientific challenge</h3><p>Separate hypothesis generation, counter-evidence search, methods review, uncertainty audit and reproducibility checking. Same-model role prompts remain advisory; independence requires distinct model or human review and blind evaluation.</p><div class="meta">No model vote becomes scientific ground truth. Qualified people adjudicate consequential claims.</div><span class="tag">Human-reviewed</span></article>
+  <article class="card"><div class="eyebrow">DOMAIN AI · GEOAI</div><h3>Earth observation models, correctly scoped</h3><p>Test Prithvi only on a narrow Earth task with four chronological HLS frames, six-band input, expert labels and geography/time holdouts. Keep lunar and Martian modalities and evaluation separate.</p><div class="meta">No checkpoint download, inference, fine-tuning or validated accuracy result yet.</div><span class="tag">Readiness only today</span></article>
+  <article class="card"><div class="eyebrow">MISSION SCIENCE · CREWOPS</div><h3>Plan experiments, not commands</h3><p>Connect SPICE/terrain evidence, CrewOps task sequences, equipment availability and declared UTC mission windows. Expose uncertainty, contingencies and transferable/non-transferable conditions.</p><div class="meta">Tabletop rehearsal only; no certified astronaut training, flight software or vehicle actuation.</div><span class="tag">Human-in-the-loop</span></article>
+  <article class="card"><div class="eyebrow">LONG-TERM · ASSURANCE</div><h3>Test generalisation before stronger claims</h3><p>Require independent domain review, out-of-distribution testing, calibrated uncertainty, adversarial robustness, reproducible long-horizon task evaluation and transparent failure reporting across scientific domains.</p><div class="meta">No AGI or superintelligence milestone is met by agent count, tool count, model size or a fluent answer.</div><span class="tag">Research gate, not a promise</span></article>
+ </div>
+ <div class="notice"><b>Capability boundary:</b> no general-purpose autonomous scientist, self-improving intelligence, independent model council, scientifically validated foundation-model inference, external expert labels, project field measurements or quantum hardware advantage is currently demonstrated. Hosted LLM activation is intentionally outside this release; deterministic offline capability remains available.</div>
+ <div class="callout"><b>Plan and status:</b> <a href="./docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md">AI and Space Intelligence roadmap</a> · <a href="./docs/SPACE_INTELLIGENCE_ORCHESTRATION_ARCHITECTURE.md">orchestration architecture</a> · <a href="./data/ai/space_intelligence_eval_spec.json">15-case evaluation specification</a> · <a href="./data/ai/agent_registry.json">14-role registry</a></div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">06 / Challenge strategy</div><h2>What judges will score—and where to concentrate.</h2>
+ <p class="sub">NASA Space Apps 2026 evaluates projects on Impact, Creativity, Validity, Relevance and Presentation. Extra modules help only when they strengthen the challenge answer and are demonstrated clearly.</p>
+ <div class="judging" style="margin:14px 0">
+  <div><b>Impact</b><span>Who benefits and what changes?</span></div><div><b>Creativity</b><span>What is genuinely distinctive?</span></div><div><b>Validity</b><span>Are the science and evidence sound?</span></div><div><b>Relevance</b><span>Does it solve this challenge?</span></div><div><b>Presentation</b><span>Can a judge grasp it fast?</span></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>Dimension</th><th>ANALOG-X</th><th><a href="https://github.com/Yakiyo/terra-nova" target="_blank" rel="noopener">TerraNova</a></th><th><a href="https://github.com/azrialahmad/earth-analog-explorer" target="_blank" rel="noopener">Earth Analog Explorer</a></th></tr></thead><tbody>
+ <tr><td><b>Discovery scale</b></td><td>26,475 GLO-90 tiles; 5.85M terrain windows, ~925 m analysis support; shortlist 1,200 per target.</td><td>78,247 global land cells at 0.5° (~55 km at equator).</td><td>30 curated / scanned sites; scan covers known-site areas plus 11 selected regions, not all Earth.</td></tr>
+ <tr><td><b>Signals and targets</b></td><td>Terrain, land-cover screen, NASA POWER climate context, lunar and Mars evidence, ten-site experiment-transferability catalogue.</td><td>Nine predictor conditions, seven built-in Moon/Mars target profiles, including polar, lava-tube and ice-rich profiles.</td><td>Three primary terrain measures; low-sun and bare-ground context shown separately from terrain score.</td></tr>
+ <tr><td><b>Validation / robustness</b></td><td>Source QA, ranking sensitivity, USGS process references and structured field/reviewer protocols; zero physical observations and zero independent external decisions.</td><td>Repository reports ROC-AUC vs catalogued analogs and humid negative controls, plus dataset-agreement diagnostics. These are project benchmarks, not independent field truth.</td><td>Reports top-N rank stability under weight/value perturbations and documents known data/method limitations.</td></tr>
+ <tr><td><b>Mission use / experience</b></td><td>Evidence graph, transferability, CrewOps rehearsals, Analog Scouts, field capture and quantum mission design prototypes.</td><td>Strong 3D globe, local DEM terrain viewer (~150 m), EVA traverse waypoint analysis and printable mission dossier.</td><td>Strong focused UI: interactive 3D comparisons, weights sliders, target switching and AI Q&A.</td></tr>
+ <tr><td><b>Best next move for ANALOG-X</b></td><td>Turn the broad research system into one judge-visible, end-to-end experiment with clear map flow, proof, caveats and an observable human decision.</td><td>Close the gap in site-level operational inspection and traverse rehearsal; strengthen task-specific, independently reviewed evidence.</td><td>Match the simplicity and responsiveness of its core comparison UX while retaining the wider evidence pipeline.</td></tr>
+ </tbody></table></div>
+ <p class="sub" style="margin-top:9px">This is a repository-level snapshot, not an objective score or rank. Spatial supports differ materially: a 0.5° cell, a 30-site catalogue and a ~925 m terrain window are not directly interchangeable.</p>
+ <div class="notice"><b>Global Nominee caveat:</b> These are publicly visible same-challenge projects, not a verified nominee list. NASA's Global Nominees advance to expert Global Judging; the current public search did not expose a reliable challenge-filtered roster. Check the <a href="https://www.spaceappschallenge.org/2026/awards/global-nominees/" target="_blank" rel="noopener">official 2026 Global Nominees page</a> before assigning nominee status. This audit cannot predict finalist selection or winner outcomes.</div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">07 / Source library</div><h2>NASA, ESA and open research references.</h2><p class="sub">NASA Technical Reports Server (NTRS) · <a href="https://ntrs.nasa.gov/api/openapi/" target="_blank" rel="noopener">public API documentation</a> · citation metadata and abstracts only; branch implementation pending deployment.</p>
+ <p class="sub">Use primary agency reports and project repositories where possible. Check revision date, scope, license and data domain before reusing any software or model.</p>
+ <div class="refs">
+  <div class="ref"><a href="https://www.nasa.gov/super-intelligence/" target="_blank" rel="noopener">NASA · Super Intelligence</a><p>NASA's current agency framing for mission, science and autonomy applications.</p></div>
+  <div class="ref"><a href="https://www.nasa.gov/organizations/ocio/dt/super-intelligence/2024-ai-use-cases/" target="_blank" rel="noopener">NASA · 2024 AI Use Cases</a><p>AEGIS, AutoNav, MLNav, mission planning and SensorWeb examples.</p></div>
+  <div class="ref"><a href="https://science.nasa.gov/super-intelligence-science/" target="_blank" rel="noopener">NASA Science · SI for Science</a><p>Prediction, open science, cross-science collaboration and infrastructure.</p></div>
+  <div class="ref"><a href="https://www.nasa.gov/nasa-super-intelligence-ethics/" target="_blank" rel="noopener">NASA · SI Ethics</a><p>Responsible use and six guiding principles.</p></div>
+  <div class="ref"><a href="https://ntrs.nasa.gov/citations/20210012886" target="_blank" rel="noopener">NTRS · NASA Ethical AI Framework</a><p>Technical memorandum with practitioner questions and six principles.</p></div>
+  <div class="ref"><a href="https://www.nasa.gov/intelligent-systems-division/autonomous-systems-and-robotics/" target="_blank" rel="noopener">NASA · Autonomous Systems & Robotics</a><p>Adjustable autonomy, planning, scheduling, vision, decision support and human-robot interaction.</p></div>
+  <div class="ref"><a href="https://www.nasa.gov/architecture/" target="_blank" rel="noopener">NASA · Architecture</a><p>Architecture resources and mission systems thinking.</p></div>
+  <div class="ref"><a href="https://ntrs.nasa.gov/" target="_blank" rel="noopener">NASA · Technical Reports Server</a><p>Search technical memoranda, reports and conference papers by identifier.</p></div>
+  <div class="ref"><a href="https://code.nasa.gov/" target="_blank" rel="noopener">NASA · Open Source Code Catalog</a><p>NASA-cleared code catalog; still verify each repository license and release.</p></div>
+  <div class="ref"><a href="https://essr.esa.int/" target="_blank" rel="noopener">ESA · European Space Software Repository</a><p>Space software reuse and license information; guest access is limited.</p></div>
+  <div class="ref"><a href="https://huggingface.co/nasa-impact" target="_blank" rel="noopener">Hugging Face · NASA-IMPACT</a><p>Models, research and data-science work; inspect individual cards and licenses.</p></div>
+  <div class="ref"><a href="https://github.com/NASA-IMPACT/Prithvi-EO-2.0" target="_blank" rel="noopener">NASA-IMPACT · Prithvi-EO-2.0</a><p>Multi-temporal Earth observation model and published fine-tuning examples.</p></div>
+  <div class="ref"><a href="https://www.spaceappschallenge.org/resources/judging-awards-guide/" target="_blank" rel="noopener">NASA Space Apps · 2026 Judging Guide</a><p>Five judging criteria and award-stage process.</p></div>
+  <div class="ref"><a href="./data/ai/nasa_space_intelligence_playbooks.json">ANALOG-X · Machine-readable playbooks</a><p>Downloadable source catalog, gates, workflows and implementation boundaries.</p></div>
+ </div>
+</section>
+<footer class="foot"><span>ANALOG-X · Independent research prototype · Not a NASA or ESA product</span><span><a href="./index.html">Return to Mission Control</a> · Updated 12 Dec 2026</span></footer>
+</div>
+</body>
+</html>

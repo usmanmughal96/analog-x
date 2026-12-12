@@ -78,6 +78,16 @@ jobs:
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
         run: python -m unittest tests.test_research_extensions_contract -v
 
+      - name: Validate Space Intelligence evaluation cases
+        run: |
+          python scripts/validate_agent_eval_spec.py --check
+          python -m unittest tests.test_agent_eval_spec -v
+
+      - name: Validate Roman OEM and ECSV reference fixtures
+        run: |
+          python scripts/validate_roman_reference_fixtures.py --check
+          python -m unittest tests.test_roman_reference_fixtures -v
+
       - name: Install and smoke-test the FastAPI backend
         env:
           APP_ENV: test
@@ -233,6 +243,9 @@ jobs:
               yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
               print(f"Valid YAML: {path}")
           PY
+
+      - name: Validate independent-review release gate
+        run: python scripts/audit_independent_review_release_gate.py --check
 
       - name: Validate field evidence, source registry and inline browser scripts
         run: |

@@ -82,7 +82,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v39"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v46"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
@@ -94,15 +94,22 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v39"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v46"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
+            '"./mission-architecture.html"',
+            '"./award-readiness.html"',
+            '"./space-intelligence.html"',
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-scouts.js"',
             '"./data/crewops/scenario_manifest.json"',
             '"./data/citizen_science/task_manifest.json"',
             '"./data/citizen_science/nasa_companion_projects.json"',
+            '"./data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json"',
+            '"./data/awards/2026_global_award_alignment.json"',
+            '"./data/ai/space_research_software_catalog.json"',
+            '"./data/field_validation/geotechnical_trial_schema.json"',
             '"./data/field_validation/paired_site_experiment_protocol.json"',
             '"./data/validation/lees_ferry_longitudinal_response.json"',
             '"./data/quantum/local_qaoa_ci_benchmark_2026-12-07.json"',
@@ -383,6 +390,208 @@ class SpaceIntelligenceOrchestrationContractTests(unittest.TestCase):
         self.assertIn("field_instruments_triggered: false", module)
         self.assertIn("independent_human_review: false", module)
         self.assertIn("Do not issue mission commands or external side effects", worker)
+
+
+
+class IndependentReviewReleaseGateTests(unittest.TestCase):
+    def _inputs(self):
+        import json
+
+        notice = (ROOT / "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md").read_text(encoding="utf-8")
+        blind = json.loads((ROOT / "data/validation/independent_analog_review_packet.json").read_text(encoding="utf-8"))
+        atfa = json.loads((ROOT / "data/validation/atfa_external_review_packet.json").read_text(encoding="utf-8"))
+        labels = json.loads((ROOT / "data/validation/independent_analog_labels.json").read_text(encoding="utf-8"))
+        observations = json.loads((ROOT / "data/field_validation/observations.json").read_text(encoding="utf-8"))
+        measurement_bundle = json.loads((ROOT / "data/field_validation/measurement_bundle.json").read_text(encoding="utf-8"))
+        return notice, blind, atfa, labels, observations, measurement_bundle
+
+    def test_committed_review_release_gate_rebuilds_exactly_and_blocks_invitations(self):
+        import json
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations, measurement_bundle = self._inputs()
+        committed = json.loads((ROOT / "data/validation/independent_review_release_readiness.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed, build_report(notice, blind, atfa, labels, observations, measurement_bundle))
+        self.assertEqual(committed["status"], "blocked_pending_owner_notice_completion")
+        self.assertFalse(committed["readiness"]["external_invitations_allowed"])
+        self.assertFalse(committed["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertFalse(committed["readiness"]["project_field_validation_claim_allowed"])
+        self.assertEqual(committed["readiness"]["external_atfa_reviews_received"], 0)
+        self.assertEqual(committed["readiness"]["independent_binary_labels_received"], 0)
+        self.assertEqual(committed["readiness"]["project_field_observations_received"], 0)
+
+    def test_five_owner_controlled_notice_fields_are_required(self):
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations, measurement_bundle = self._inputs()
+        report = build_report(notice, blind, atfa, labels, observations, measurement_bundle)
+        self.assertEqual(
+            set(report["owner_notice"]["unresolved_fields"]),
+            {"data_custodian", "private_contact_route", "retention_period", "authorized_access_roles", "compensation_arrangement"},
+        )
+        self.assertEqual(report["review_instruments"]["blind_terrain_packet"]["cases"], 96)
+        self.assertEqual(report["review_instruments"]["atfa_packet"]["cases"], 41)
+        self.assertTrue(report["readiness"]["review_packet_instruments_ready"])
+
+    def test_one_label_and_one_observation_do_not_unlock_validation_claims(self):
+        import copy
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations, measurement_bundle = self._inputs()
+        labels = copy.deepcopy(labels)
+        observations = copy.deepcopy(observations)
+        labels["labels"].append({
+            "target": "moon", "candidate_id": "one-example", "label": "positive",
+            "spatial_group": "one-held-out-block", "evidence_ref": "doi:example",
+            "reviewer": "independent reviewer", "review_date_utc": "2026-12-10T12:00:00Z",
+            "criterion_version": "terrain_morphology_transfer_v1",
+            "review_scope": "One example only; not sufficient for held-out evaluation.",
+            "reviewer_confidence_1_to_5": 4, "reviewer_independence_attested": True,
+            "core_terrain_index": 60.0,
+        })
+        observations["observations"].append({"observation_id": "one-field-record"})
+        report = build_report(notice, blind, atfa, labels, observations, measurement_bundle)
+        self.assertEqual(report["readiness"]["independent_binary_labels_received"], 1)
+        self.assertEqual(report["readiness"]["project_field_observations_received"], 1)
+        self.assertFalse(report["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertFalse(report["readiness"]["project_field_validation_claim_allowed"])
+        self.assertFalse(report["label_evaluation_gate"]["targets"]["moon"]["eligible_for_spatial_holdout_performance_metrics"])
+
+    def test_spatial_holdout_claim_gate_requires_five_groups_and_two_per_class_for_each_target(self):
+        from scripts.audit_independent_review_release_gate import build_report
+        import hashlib
+
+        notice, blind, atfa, labels, observations, measurement_bundle = self._inputs()
+        rows = []
+        for target in ("moon", "mars"):
+            groups = []
+            counter = 0
+            while len(groups) < 5:
+                group = f"{target}-review-block-{counter}"
+                counter += 1
+                if int(hashlib.sha256(group.encode("utf-8")).hexdigest()[:8], 16) % 5 == 0:
+                    groups.append(group)
+            class_for_group = ["positive", "positive", "negative", "negative", "positive"]
+            for index, (group, label) in enumerate(zip(groups, class_for_group)):
+                rows.append({
+                    "target": target,
+                    "candidate_id": f"{target}-candidate-{index}",
+                    "label": label,
+                    "spatial_group": group,
+                    "evidence_ref": f"doi:example/{target}/{index}",
+                    "reviewer": "independent reviewer",
+                    "review_date_utc": "2026-12-10T12:00:00Z",
+                    "criterion_version": "terrain_morphology_transfer_v1",
+                    "review_scope": "Predeclared target-specific terrain criterion.",
+                    "reviewer_confidence_1_to_5": 4,
+                    "reviewer_independence_attested": True,
+                    "core_terrain_index": 55.0 + index,
+                })
+        labels["labels"] = rows
+        report = build_report(notice, blind, atfa, labels, observations, measurement_bundle)
+        self.assertTrue(report["label_evaluation_gate"]["targets"]["moon"]["eligible_for_spatial_holdout_performance_metrics"])
+        self.assertTrue(report["label_evaluation_gate"]["targets"]["mars"]["eligible_for_spatial_holdout_performance_metrics"])
+        self.assertTrue(report["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+
+    def test_field_claim_requires_matched_independently_reviewed_measurement_bundle(self):
+        from scripts.audit_independent_review_release_gate import build_report
+        import copy
+
+        notice, blind, atfa, labels, observations, measurement_bundle = self._inputs()
+        observations = copy.deepcopy(observations)
+        measurement_bundle = copy.deepcopy(measurement_bundle)
+        record = {
+            "observation_id": "obs-001",
+            "station_id": "station-001",
+            "candidate_id": "candidate-001",
+            "observed_at_utc": "2026-12-10T12:00:00Z",
+            "measurement_time_utc": "2026-12-10T12:01:00Z",
+            "observer_ids": ["observer-001"],
+            "observation_kind": "instrument_measurement",
+            "geolocation": {
+                "latitude_wgs84_deg": 25.0,
+                "longitude_wgs84_deg": 66.0,
+                "horizontal_accuracy_m": 0.5,
+                "coordinate_method": "rtk",
+                "reference_frame": "WGS 84",
+                "height_m": None,
+                "height_reference": "not_measured",
+            },
+            "measurements": [{
+                "measurement_id": "m-001",
+                "domain": "grain_size",
+                "status": "measured",
+                "measurement_type": "quantitative_instrument",
+                "method_or_standard": "documented field method",
+                "measured_at_utc": "2026-12-10T12:01:00Z",
+                "unit": "mm",
+                "value": 1.2,
+                "instrument_id": "instrument-001",
+                "uncertainty": None,
+                "repeat_group_id": "repeat-001",
+                "replicate_index": 1,
+                "replicate_kind": "single",
+            }],
+            "photo_ids": [],
+            "sample_ids": [],
+            "instrument_ids": ["instrument-001"],
+            "review_status": "independently_reviewed",
+            "review": {
+                "reviewer_id": "reviewer-001",
+                "qualification": "qualified field scientist",
+                "affiliation": "independent institute",
+                "review_time_utc": "2026-12-11T12:00:00Z",
+                "review_scope": "Scoped review of this instrument measurement and its provenance.",
+                "evidence_refs": ["protocol:field-method-v1"],
+                "conflict_of_interest": "None declared",
+                "decision": "accepted_with_scope",
+            },
+            "interpretation_separation": "Direct observation, instrument measurement, laboratory result and interpretation are stored as separate fields/records.",
+        }
+        ledger_record = {"observation_id": "obs-001"}
+        observations["observations"] = [ledger_record]
+        measurement_bundle["status"] = "independently_reviewed"
+        measurement_bundle["observations"] = [record]
+        measurement_bundle["instruments"] = [{
+            "instrument_id": "instrument-001",
+            "make": "Example",
+            "model": "Field Meter",
+            "serial_number": "SERIAL-001",
+            "measurement_role": "grain size",
+            "calibration_status": "calibrated",
+            "calibration_date_utc": "2026-12-01T00:00:00Z",
+            "calibration_reference": "CAL-001",
+            "field_check_result": "passed",
+            "operator_id": "operator-001",
+            "units_supported": ["mm"],
+        }]
+        measurement_bundle["raw_files"] = [{
+            "raw_file_id": "raw-001",
+            "relative_path_or_uri": "raw/field-reading.csv",
+            "sha256": "a" * 64,
+            "media_type": "text/csv",
+            "captured_at_utc": "2026-12-10T12:01:00Z",
+            "created_by": "operator-001",
+            "is_original_unmodified": True,
+        }]
+        report = build_report(notice, blind, atfa, labels, observations, measurement_bundle)
+        self.assertTrue(report["readiness"]["project_field_validation_claim_allowed"])
+        self.assertTrue(report["field_validation_gate"]["project_field_validation_claim_allowed"])
+
+    def test_completed_notice_does_not_create_labels_or_field_validation(self):
+        from scripts.audit_independent_review_release_gate import build_report
+
+        notice, blind, atfa, labels, observations, measurement_bundle = self._inputs()
+        notice = notice.replace("[name or role to be supplied by the project owner]", "Project custodian role")
+        notice = notice.replace("[maintainer-controlled address or other secure route]", "Private contact channel confirmed by owner")
+        notice = notice.replace("[specific period or event to be agreed and disclosed before invitations]", "Retention period confirmed by owner before invitations")
+        notice = notice.replace("[list roles, not public credentials]", "Project owner only")
+        notice = notice.replace('[state the actual arrangement, or "none" if confirmed]', "None (confirmed by owner)")
+        report = build_report(notice, blind, atfa, labels, observations, measurement_bundle)
+        self.assertTrue(report["readiness"]["owner_notice_complete"])
+        self.assertTrue(report["readiness"]["external_invitations_allowed"])
+        self.assertFalse(report["readiness"]["roc_auc_or_accuracy_claim_allowed"])
+        self.assertFalse(report["readiness"]["project_field_validation_claim_allowed"])
 
 
 if __name__ == "__main__":

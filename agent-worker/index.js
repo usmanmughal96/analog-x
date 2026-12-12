@@ -1,4 +1,4 @@
-import { searchFoundationModels, searchFieldMethods, searchRomanEngineeringReference, buildDeepAgentTasks, auditGeneratedCitations, buildRunManifest } from "./orchestration.mjs";
+import { searchFoundationModels, searchFieldMethods, searchRomanEngineeringReference, buildDeepAgentTasks, auditGeneratedCitations, buildRunManifest, buildPdsContextSearchUrl, buildPdsCollectionSearchUrl, normalizePdsSearchResponse, buildUsgsStacCollectionsUrl, buildUsgsStacSearchUrl, normalizeUsgsStacCollections, normalizeUsgsStacSearchResponse, buildNtrsSearchUrl, normalizeNtrsCitations } from "./orchestration.mjs";
 
 const MODEL = "@cf/openai/gpt-oss-20b";
 const DEFAULT_DATA_BASE = "https://usmanmughal96.github.io/analog-x";
@@ -111,6 +111,47 @@ const TOOL_DEFINITIONS = [
       },
       required: ["query"]
     }
+  },
+  {
+    name: "search_planetary_archive",
+    description: "Perform bounded, read-only multistep discovery in NASA's Planetary Data System (PDS): resolve Moon/Mars target context, optionally resolve instrument/platform/mission context, then search matching PDS collections. Returns archive metadata and identifiers only—not downloaded or calibrated images, scientific interpretation, or proof of site suitability.",
+    parameters: {
+      type: "object",
+      properties: {
+        target_body: { type: "string", enum: ["Moon", "Mars", "Both"] },
+        query: { type: "string", description: "Optional focused collection keyword, e.g. calibrated imagery, polar, geology, dune, maximum 100 characters." },
+        instrument_keywords: { type: "string", description: "Optional instrument name, e.g. HiRISE, CTX, LROC NAC, Mini-RF." },
+        host_keywords: { type: "string", description: "Optional instrument-host name, e.g. Mars Reconnaissance Orbiter or Lunar Reconnaissance Orbiter." },
+        investigation_keywords: { type: "string", description: "Optional mission/investigation name." },
+        limit: { type: "integer", minimum: 1, maximum: 10 }
+      },
+      required: ["target_body"]
+    }
+  },
+  {
+    name: "search_usgs_planetary_ard",
+    description: "Discover Moon/Mars planetary Analysis Ready Data from the USGS Astrogeology STAC API. Resolves target-matching collections and queries a small number of collections for item metadata such as footprint, observation date, platform, instrument, ground-sample distance and projection. Read-only metadata discovery; does not download, calibrate, validate or interpret imagery.",
+    parameters: {
+      type: "object",
+      properties: {
+        target_body: { type: "string", enum: ["Moon", "Mars", "Both"] },
+        collection_keywords: { type: "string", description: "Optional collection search terms such as HiRISE, CTX DTM, THEMIS, Kaguya, LOLA." },
+        limit: { type: "integer", minimum: 1, maximum: 10 }
+      },
+      required: ["target_body"]
+    }
+  },
+  {
+    name: "search_nasa_ntrs",
+    description: "Search NASA's public Technical Reports Server for citation metadata relevant to planetary science, analog research, mission architecture, autonomy or field operations. Returns bounded citation records, abstracts, report identifiers and canonical NTRS citation pages; it does not download full text, validate a claim or substitute for expert review.",
+    parameters: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Focused technical-literature query, 3 to 240 characters." },
+        limit: { type: "integer", minimum: 1, maximum: 10 }
+      },
+      required: ["query"]
+    }
   }
 ];
 
@@ -154,6 +195,223 @@ async function fetchJson(base, path) {
   });
   if (!response.ok) throw new Error("Evidence fetch failed (" + response.status + "): " + path);
   return response.json();
+}
+
+async function fetchPdsSearch(url) {
+  const response = await fetch(url, {
+    headers: { "Accept": "application/json", "User-Agent": "ANALOG-X-Agent/1.0" },
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) {
+    return { status: "upstream_http_error", status_code: response.status, products: [] };
+  }
+  const payload = await response.json();
+  return {
+    status: "search_completed",
+    products: normalizePdsSearchResponse(payload, 10),
+    summary: payload?.summary && typeof payload.summary === "object"
+      ? payload.summary : null
+  };
+}
+
+async function fetchUsgsStacJson(url) {
+  const response = await fetch(url, {
+    headers: { "Accept": "application/geo+json, application/json", "User-Agent": "ANALOG-X-Agent/1.0" },
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) return { status: "upstream_http_error", status_code: response.status, payload: null };
+  return { status: "search_completed", payload: await response.json() };
+}
+
+async function searchNasaNtrs(args = {}) {
+  const query = String(args.query || "").trim().slice(0, 240);
+  if (query.length < 3) return { status: "invalid_query", query, results: [] };
+  const limit = Number.isInteger(args.limit) ? Math.max(1, Math.min(10, args.limit)) : 5;
+  const url = buildNtrsSearchUrl({ query, limit });
+  try {
+    const response = await fetch(url, {
+      headers: { "Accept": "application/json", "User-Agent": "ANALOG-X-Agent/1.0" },
+      signal: AbortSignal.timeout(12000),
+      cf: { cacheTtl: 1800, cacheEverything: true }
+    });
+    if (!response.ok) {
+      return {
+        status: "upstream_http_error",
+        status_code: response.status,
+        query,
+        results: [],
+        provenance: { provider: "NASA Scientific and Technical Information Program", api_url: "https://ntrs.nasa.gov/api/citations/search" },
+        limits: ["An upstream error is not evidence that no relevant NASA technical reports exist."]
+      };
+    }
+    const payload = await response.json();
+    return {
+      status: "citation_search_completed",
+      query,
+      total_matches: Number.isFinite(Number(payload?.stats?.total)) ? Number(payload.stats.total) : null,
+      returned_count: normalizeNtrsCitations(payload, limit).length,
+      results: normalizeNtrsCitations(payload, limit),
+      provenance: {
+        provider: "NASA Scientific and Technical Information (STI) Program",
+        api_url: "https://ntrs.nasa.gov/api/citations/search",
+        documentation: "https://ntrs.nasa.gov/api/openapi/",
+        record_policy: "Canonical citation pages are returned; full-text documents are not downloaded."
+      },
+      interpretation_limits: [
+        "NTRS search results are citation metadata and abstracts, not ANALOG-X measurements or independent validation.",
+        "A NASA-hosted report may still be historical, mission-specific, preliminary or outside the requested scientific scope; inspect its methods, revision, assumptions and cited sources.",
+        "Record distribution and copyright conditions must be checked before reusing or redistributing full text."
+      ]
+    };
+  } catch (error) {
+    return {
+      status: "upstream_unavailable",
+      query,
+      results: [],
+      error: String(error?.message || error).slice(0, 180),
+      provenance: { provider: "NASA Scientific and Technical Information (STI) Program", api_url: "https://ntrs.nasa.gov/api/citations/search" },
+      limits: ["Retry the public service later; network failure is not evidence that no relevant reports exist."]
+    };
+  }
+}
+
+async function searchUsgsPlanetaryArd(args = {}) {
+  const targetBody = ["Moon", "Mars", "Both"].includes(args.target_body) ? args.target_body : "Mars";
+  const keywords = String(args.collection_keywords || "").trim().slice(0, 100);
+  const limit = Number.isInteger(args.limit) ? Math.max(1, Math.min(10, args.limit)) : 5;
+  const collectionsResponse = await fetchUsgsStacJson(buildUsgsStacCollectionsUrl());
+  if (collectionsResponse.status !== "search_completed") {
+    return {
+      status: "upstream_unavailable",
+      target_body: targetBody,
+      status_code: collectionsResponse.status_code,
+      provenance: {
+        provider: "USGS Astrogeology Science Center",
+        api_base: "https://stac.astrogeology.usgs.gov/api",
+        documentation: "https://stac.astrogeology.usgs.gov/docs/reference/api/"
+      },
+      limits: ["USGS planetary STAC collection discovery could not be completed. Retry before inferring no data are available."]
+    };
+  }
+  const collectionMatches = normalizeUsgsStacCollections(collectionsResponse.payload, targetBody, keywords, 3);
+  const itemSearches = await Promise.all(collectionMatches.map(async collection => {
+    const result = await fetchUsgsStacJson(buildUsgsStacSearchUrl({
+      collectionId: collection.id,
+      limit
+    }));
+    return {
+      collection,
+      status: result.status,
+      status_code: result.status_code || null,
+      number_matched: Number.isFinite(Number(result.payload?.numberMatched)) ? Number(result.payload.numberMatched) : null,
+      features: result.status === "search_completed"
+        ? normalizeUsgsStacSearchResponse(result.payload, limit) : []
+    };
+  }));
+  const itemCount = itemSearches.reduce((sum, item) => sum + item.features.length, 0);
+  return {
+    status: collectionMatches.length ? (itemCount ? "planetary_ard_items_found" : "collections_found_items_empty_or_unavailable") : "no_target_collection_match",
+    target_body: targetBody,
+    collection_keywords: keywords || null,
+    collection_count: collectionMatches.length,
+    returned_item_count: itemCount,
+    collections: collectionMatches,
+    item_searches: itemSearches,
+    provenance: {
+      provider: "USGS Astrogeology Science Center Analysis Ready Data",
+      api_base: "https://stac.astrogeology.usgs.gov/api",
+      api_documentation: "https://stac.astrogeology.usgs.gov/docs/reference/api/",
+      discovery_tutorial: "https://stac.astrogeology.usgs.gov/docs/tutorials/cli/",
+      access_mode: "read_only_STAC_GET",
+      data_state: "metadata_discovery_not_downloaded_not_reprocessed"
+    },
+    limits: [
+      "A STAC collection or item match does not prove it intersects an ANALOG-X candidate AOI unless a product footprint has been explicitly intersected with a declared AOI in a compatible coordinate reference system.",
+      "Ground-sample distance and projection metadata are not a substitute for product-specific accuracy, calibration, photogrammetry or fitness-for-use reports.",
+      "Returned asset keys are names only; no imagery or ancillary files are downloaded.",
+      "Verify the collection's documentation, processing history, positional accuracy, licence and original PDS labels before scientific use."
+    ]
+  };
+}
+
+async function searchPlanetaryArchive(args = {}) {
+  const targetBody = ["Moon", "Mars", "Both"].includes(args.target_body) ? args.target_body : "Mars";
+  const targets = targetBody === "Both" ? ["Moon", "Mars"] : [targetBody];
+  const limit = Number.isInteger(args.limit) ? Math.max(1, Math.min(10, args.limit)) : 5;
+  const query = String(args.query || "").trim().slice(0, 100);
+  const instrumentKeyword = String(args.instrument_keywords || "").trim().slice(0, 100);
+  const hostKeyword = String(args.host_keywords || "").trim().slice(0, 100);
+  const investigationKeyword = String(args.investigation_keywords || "").trim().slice(0, 100);
+
+  const targetContextRows = await Promise.all(targets.map(async target => {
+    const result = await fetchPdsSearch(buildPdsContextSearchUrl({
+      contextType: "target", keywords: target, limit: 5
+    }));
+    return { target, ...result };
+  }));
+  const [instrumentContext, hostContext, investigationContext] = await Promise.all([
+    instrumentKeyword
+      ? fetchPdsSearch(buildPdsContextSearchUrl({ contextType: "instrument", keywords: instrumentKeyword, limit: 5 }))
+      : Promise.resolve({ status: "not_requested", products: [] }),
+    hostKeyword
+      ? fetchPdsSearch(buildPdsContextSearchUrl({ contextType: "instrument_host", keywords: hostKeyword, limit: 5 }))
+      : Promise.resolve({ status: "not_requested", products: [] }),
+    investigationKeyword
+      ? fetchPdsSearch(buildPdsContextSearchUrl({ contextType: "investigation", keywords: investigationKeyword, limit: 5 }))
+      : Promise.resolve({ status: "not_requested", products: [] })
+  ]);
+  const collections = await Promise.all(targetContextRows.map(async row => {
+    const targetLids = row.products.map(item => item.lid).filter(Boolean);
+    if (!targetLids.length) {
+      return { target_body: row.target, status: "no_target_context_match", products: [] };
+    }
+    const url = buildPdsCollectionSearchUrl({
+      targetLids,
+      instrumentLids: instrumentContext.products.map(item => item.lid).filter(Boolean),
+      hostLids: hostContext.products.map(item => item.lid).filter(Boolean),
+      investigationLids: investigationContext.products.map(item => item.lid).filter(Boolean),
+      keywords: query,
+      limit
+    });
+    return { target_body: row.target, ...await fetchPdsSearch(url) };
+  }));
+  const count = collections.reduce((sum, item) => sum + item.products.length, 0);
+  const upstreamFailures = [ ...targetContextRows, instrumentContext, hostContext, investigationContext, ...collections ]
+    .filter(item => item.status === "upstream_http_error").length;
+  return {
+    status: count ? "collection_matches" : upstreamFailures ? "partial_or_unavailable" : "no_collection_matches",
+    target_body: targetBody,
+    requested_filters: {
+      collection_keywords: query || null,
+      instrument_keywords: instrumentKeyword || null,
+      host_keywords: hostKeyword || null,
+      investigation_keywords: investigationKeyword || null
+    },
+    target_context: targetContextRows.map(item => ({
+      target_body: item.target,
+      status: item.status,
+      results: item.products
+    })),
+    instrument_context: { status: instrumentContext.status, results: instrumentContext.products },
+    host_context: { status: hostContext.status, results: hostContext.products },
+    investigation_context: { status: investigationContext.status, results: investigationContext.products },
+    collections,
+    collection_count: count,
+    provenance: {
+      provider: "NASA Planetary Data System",
+      api_base: "https://pds.nasa.gov/api/search/1/",
+      api_documentation: "https://nasa-pds.github.io/pds-api/",
+      query_documentation: "https://nasa-pds.github.io/pds-api/guides/search/endpoints.html",
+      access_mode: "read_only_GET",
+      data_state: "archive_metadata_discovery_only"
+    },
+    limits: [
+      "Search results are PDS archive metadata, not downloaded or calibrated imagery.",
+      "Inspect each product label, observation geometry, processing level, projection, coordinate reference, calibration status and product-specific documentation before scientific comparison.",
+      "A collection match does not establish that an observation covers the chosen ANALOG-X AOI or supports a scientific claim.",
+      "The API may return incomplete or empty results; PDS documentation explicitly warns that examples can return empty results or 404 when services are not populated."
+    ]
+  };
 }
 
 function powerFileFor(siteId) {
@@ -665,6 +923,12 @@ async function executeTool(name, args, context, missionTarget, candidateIds, env
       return searchFieldMethods(context.fieldMethods, args);
     case "search_roman_engineering_reference":
       return searchRomanEngineeringReference(context.romanReferences, args);
+    case "search_planetary_archive":
+      return searchPlanetaryArchive(args);
+    case "search_usgs_planetary_ard":
+      return searchUsgsPlanetaryArd(args);
+    case "search_nasa_ntrs":
+      return searchNasaNtrs(args);
     default:
       throw new Error("Tool not allow-listed: " + name);
   }
@@ -795,6 +1059,9 @@ async function runMissionAgent(env, body, context, candidateIds, agents) {
     "Search the versioned Science Library for method, limitation, source and review context when it can ground the answer. Cite the exact source links and sections returned. BM25 relevance is not evidence strength, and a retrieved passage does not override instrument QA or the gap register.",
     "Use the foundation-model registry only to assess task/domain/input compatibility. Prithvi-EO and Prithvi-WxC are Earth models, not Moon/Mars models. A catalogue match is not a prediction, download, inference or validation result.",
     "Use the field-method registry to propose measurements and calibration checks only. Never imply a sample, GNSS station, repeat measurement or field observation exists unless a recorded observation proves it.",
+    "Use search_planetary_archive for read-only PDS archive discovery when Moon/Mars imagery, instruments or mission collections are relevant. It resolves PDS target context, optionally instruments/platforms/investigations, then queries matching collections. Treat results as metadata-only; verify product labels, footprint, processing level, calibration, geometry and reference frame before using a product as evidence.",
+    "Use search_usgs_planetary_ard for read-only USGS Astrogeology STAC discovery when Moon/Mars analysis-ready observations or terrain products are relevant. It can identify collections and return footprint/date/platform/instrument/gsd/projection metadata; it does not download or validate the product. Do not claim AOI intersection until a footprint intersection is actually calculated in compatible coordinates.",
+    "Use search_nasa_ntrs when NASA technical reports or historical engineering literature may help answer a scoped question. Treat results as citation metadata and abstracts only: prefer canonical citation pages, inspect report date/revision, methods, assumptions and applicability, and do not download full text or treat NASA authorship/search rank as validation.",
     "Distinguish each software agent role from an independent trained model. The deterministic specialists are not separate LLMs. Do not describe this bounded orchestrator as AGI or superintelligence.",
     "Do not issue mission commands or external side effects. Escalate physical operations, labels, expert-review and safety decisions to qualified humans.",
     "If the user supplies a new Earth coordinate, call scout_earth_coordinate before assessing it. Never invent coordinates; request them only when the task lacks a supplied location.",
@@ -897,7 +1164,7 @@ export default {
         service: "ANALOG-X Agent API", model: MODEL,
         free_tier_note: "Cloudflare Workers AI Free allocation is limited to 10,000 Neurons/day; requests may be throttled or fail when the account quota is exhausted.",
         data_base_url: env.DATA_BASE_URL || DEFAULT_DATA_BASE,
-        capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval", "IBM-NASA Prithvi model-compatibility registry", "field equipment and calibration method lookup", "bounded run manifests and citation-membership audit", "Roman engineering reference lookup", "optional deep multi-agent review mode"],
+        capabilities: ["global coordinate scout", "NASA POWER live climatology", "Sentinel-2 L2A STAC discovery", "Copernicus DEM STAC discovery", "multi-agent evidence analysis", "function calling", "candidate inventory", "Earth-Moon-Mars terrain comparison", "versioned Science Library BM25 retrieval", "IBM-NASA Prithvi model-compatibility registry", "field equipment and calibration method lookup", "bounded run manifests and citation-membership audit", "Roman engineering reference lookup", "optional deep multi-agent review mode", "read-only NASA PDS target/instrument/mission context and collection discovery", "read-only USGS Astrogeology planetary ARD STAC collection and item discovery", "read-only NASA NTRS technical citation and abstract search"],
         version: "1.5.0"
       }, 200, cors);
     }

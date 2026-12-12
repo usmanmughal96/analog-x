@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,9 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
             "IBM_QUANTUM_INSTANCE",
             "--submit-hardware-job",
             "No IBM QPU job or quantum advantage is claimed.",
+            "118 property slots (111 distinct names)",
+            "15 source-grounded benchmark cases",
+            "3 representative OEM/ECSV parser fixtures pass",
         ):
             self.assertIn(phrase, readme)
 
@@ -24,10 +28,48 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         for phrase in ("CREWOPS", "ANALOG SCOUTS", "QUANTUM MISSION DESIGN"):
             self.assertIn(phrase, slides[5])
-        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed."):
+        for phrase in ("Local simulation needs no IBM account.", "No consensus labels are claimed.", "14 registered roles", "12 tool definitions in Worker source", "15 evaluation cases", "3 parser fixtures", "118 schema property slots", "11 field domains", "PDS", "USGS Astrogeology ARD", "hosted LLM and GeoAI inference are not enabled", "Superintelligence remains a research ambition"):
             self.assertIn(phrase, slides[5])
         self.assertIn("PROTOTYPES", slides[6])
         self.assertIn("quantum advantage", slides[6].lower())
+        self.assertIn("mission-architecture.html", demo)
+        self.assertIn("NASA PDS", demo)
+        self.assertIn("NASA NTRS", demo)
+        self.assertIn("15 evaluation cases", slides[5])
+        self.assertIn("11 field domains", demo)
+        self.assertIn("NASA NTRS", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_mission_architecture_crosswalk_and_archive_tools_are_explicit(self):
+        index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        crosswalk = (ROOT / "mission-architecture.html").read_text(encoding="utf-8")
+        playbooks = (ROOT / "space-intelligence.html").read_text(encoding="utf-8")
+        worker = (ROOT / "agent-worker/index.js").read_text(encoding="utf-8")
+        orchestration = (ROOT / "agent-worker/orchestration.mjs").read_text(encoding="utf-8")
+        self.assertIn("mission-architecture.html", index_html)
+        self.assertIn("NASA Moon Base User", crosswalk)
+        self.assertIn("geotechnical_mobility", crosswalk)
+        self.assertIn("Nine workflows", playbooks)
+        self.assertIn("PB-08", playbooks)
+        self.assertIn("PB-09", playbooks)
+        self.assertIn("NASA NTRS", playbooks)
+        self.assertIn('name: "search_nasa_ntrs"', worker)
+        self.assertIn("buildNtrsSearchUrl", orchestration)
+        self.assertIn('name: "search_planetary_archive"', worker)
+        self.assertIn('name: "search_usgs_planetary_ard"', worker)
+        self.assertIn("archive_metadata_discovery_only", worker)
+        self.assertIn("metadata_discovery_not_downloaded_not_reprocessed", worker)
+
+    def test_award_readiness_covers_all_ten_categories_and_five_judging_criteria(self):
+        page = (ROOT / "award-readiness.html").read_text(encoding="utf-8")
+        data = json.loads((ROOT / "data/awards/2026_global_award_alignment.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["categories"]), 10)
+        self.assertEqual(len(data["official_judging_criteria"]), 5)
+        self.assertIn("Best Use of Science", page)
+        self.assertIn("Best Use of Data", page)
+        self.assertIn("Local Impact", page)
+        self.assertIn("not nasa scores", page.lower())
+        self.assertIn("award-readiness.html", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("award-readiness.html", (ROOT / "service-worker.js").read_text(encoding="utf-8"))
 
     def test_scouts_loads_versioned_manifest_and_validates_annotation_geometry(self):
         script = (ROOT / "assets/analogx-scouts.js").read_text(encoding="utf-8")
@@ -84,7 +126,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v39"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v46"', service_worker)
         app_files = service_worker.split("const DATA_FILES", 1)[0]
         self.assertIn('"./demo.html"', app_files)
         data_files = service_worker.split("const DATA_FILES", 1)[1]

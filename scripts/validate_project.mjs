@@ -307,13 +307,23 @@ const currentSuparcoPages = suparcoPortalAudit.pages.filter((page) => !page.id.s
 const legacySuparcoPages = suparcoPortalAudit.pages.filter((page) => page.id.startsWith("legacy_"));
 assert.equal(currentSuparcoPages.length, 6, "Five current theme pages plus the updates page must be audited");
 assert(currentSuparcoPages.every((page) => page.status === "accessible" && page.http_status === 200), "All current SUPARCO / Space 4 Climate pages must remain publicly retrievable");
+const isDocumentedLegacyTransportFailure = (page) => (
+  page.status === "unavailable"
+  && page.http_status === null
+  && /ConnectionError:.*(?:RemoteDisconnected|Connection refused|Connection reset|timed out|Temporary failure in name resolution)/i.test(page.error || "")
+);
 assert(legacySuparcoPages.every((page) => (
   (page.status === "accessible" && page.http_status === 200)
   || (page.status === "unavailable" && /certificate has expired/i.test(page.error || ""))
-)), "Legacy SUPARCO pages may be flagged unavailable only for the documented expired-certificate condition; other failures require review");
-const expiredLegacyCount = legacySuparcoPages.filter((page) => page.status === "unavailable").length;
+  || isDocumentedLegacyTransportFailure(page)
+)), "Legacy SUPARCO pages may be unavailable only for an expired certificate or an explicitly recorded no-response transport failure; HTTP errors and unknown failures require review");
+const expiredLegacyCount = legacySuparcoPages.filter((page) => page.status === "unavailable" && /certificate has expired/i.test(page.error || "")).length;
+const transientLegacyFailures = legacySuparcoPages.filter(isDocumentedLegacyTransportFailure);
 if (expiredLegacyCount > 0) {
   console.warn(`SUPARCO legacy portal TLS warning: ${expiredLegacyCount}/5 old portal pages have expired certificates; the archived data and newer public portal remain separately verified.`);
+}
+if (transientLegacyFailures.length > 0) {
+  console.warn(`SUPARCO legacy portal transient reachability warning: ${transientLegacyFailures.map((page) => page.id).join(", ")} returned no HTTP response. This is recorded as unavailable, not accessible; retry the audit before changing source status.`);
 }
 assert(read("suparco-evidence.html").includes("atmosCity"), "SUPARCO atmospheric data explorer must be present");
 assert(read("suparco-evidence.html").includes("emis_atmospheric_data_2363.csv"), "SUPARCO atmospheric explorer must load the archived CSV");
@@ -336,7 +346,23 @@ const operationalDoc = read("docs/OPERATIONAL_READINESS_AND_VALIDATION.md");
 const reviewerGuide = read("docs/INDEPENDENT_REVIEWER_GUIDE.md");
 const validationReport = JSON.parse(read("data/validation/quantitative_validation.json"));
 const blindPacket = JSON.parse(read("data/validation/independent_analog_review_packet.json"));
+const releaseGateReport = JSON.parse(read("data/validation/independent_review_release_readiness.json"));
+const spaceIntelligenceHtml = read("space-intelligence.html");
 assert(readinessHtml.includes("operational suitability not established"), "Mission readiness page must state the current rover-suitability boundary");
+assert(readinessHtml.includes("releaseGateData") && readinessHtml.includes("releaseGateStatus") && readinessHtml.includes("independent_review_release_readiness.json"), "Mission readiness page must surface the fail-closed owner-notice release gate");
+assert.equal(releaseGateReport.readiness.owner_notice_complete, false, "Current owner notice must remain incomplete until the project owner supplies all required fields");
+assert.equal(releaseGateReport.readiness.external_invitations_allowed, false, "External invitations must remain blocked while the owner notice is incomplete");
+assert.equal(releaseGateReport.readiness.independent_binary_labels_received, 0, "No independent labels may be fabricated");
+assert.equal(releaseGateReport.readiness.project_field_observations_received, 0, "No project field observations may be fabricated");
+assert(spaceIntelligenceHtml.includes("4/6/8-candidate sweep") && spaceIntelligenceHtml.includes("hash-seed reruns") && spaceIntelligenceHtml.includes("No QPU / advantage claim"), "Quantum portal card must describe the bounded reproducible synthetic scaling study and its limits");
+const spaceAgentRegistry = JSON.parse(read("data/ai/agent_registry.json"));
+const spaceEvaluationSpec = JSON.parse(read("data/ai/space_intelligence_eval_spec.json"));
+assert.equal(spaceAgentRegistry.agents.length, 14, "Space Intelligence agent registry must report fourteen registered roles");
+assert.equal(spaceEvaluationSpec.cases.length, 15, "Space Intelligence evaluation specification must retain fifteen cases");
+assert.equal(spaceEvaluationSpec.status, "specification_only_not_run", "Evaluation cases must not be presented as scored model results");
+assert(spaceIntelligenceHtml.includes('<strong>12</strong>') && spaceIntelligenceHtml.includes('<strong>166</strong>') && spaceIntelligenceHtml.includes('<strong>14</strong>') && spaceIntelligenceHtml.includes('<strong>15</strong>'), "Space Intelligence portal inventory must match its 12-tool, 166-passage, 14-role and 15-case source registers");
+assert(spaceIntelligenceHtml.includes("A credible path to much stronger scientific AI") && spaceIntelligenceHtml.includes("not a current capability or a claim of AGI"), "Space Intelligence portal must distinguish the frontier research ambition from current AGI/superintelligence capability");
+assert(spaceIntelligenceHtml.includes("30–50 expert-reviewed questions") && spaceIntelligenceHtml.includes("same model") && spaceIntelligenceHtml.includes("No AGI or superintelligence milestone"), "Frontier AI roadmap must state measurable evidence gates and same-model independence limits");
 assert(readinessHtml.includes("50.53%") && readinessHtml.includes("9.154%"), "Mission readiness page must preserve MOLA and LOLA coverage caveats");
 assert(readinessHtml.includes("nili_patera_hirise") && readinessHtml.includes("marsHiriseData") && readinessHtml.includes("data/mars/nili_patera_hirise_local.json"), "Mission readiness terrain explorer must expose the processed HiRISE/MOLA local study");
 assert(read("service-worker.js").includes("./data/mars/nili_patera_hirise_local.json"), "Offline cache must include the processed HiRISE/MOLA local terrain report");
@@ -468,10 +494,17 @@ for (const workflowPath of publisherWorkflowPaths) {
     workflow.includes("analogx-repository-data-publish"),
     `Generated-data publisher is missing the shared concurrency group: ${workflowPath}`
   );
-  assert(
-    workflow.includes("queue: max") && workflow.includes("cancel-in-progress: false"),
-    `Generated-data publisher must queue all runs without cancelling the active publisher: ${workflowPath}`
-  );
+  if (workflowPath === ".github/workflows/global-ranking-release.yml") {
+    assert(
+      workflow.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}") && !workflow.includes("queue: max"),
+      "Global ranking PR validation must supersede stale PR runs while main data publishers remain serialized"
+    );
+  } else {
+    assert(
+      workflow.includes("queue: max") && workflow.includes("cancel-in-progress: false"),
+      `Generated-data publisher must queue all runs without cancelling the active publisher: ${workflowPath}`
+    );
+  }
   assert(
     workflow.includes("ref: main"),
     `Generated-data publisher must check out the current main branch before building: ${workflowPath}`
