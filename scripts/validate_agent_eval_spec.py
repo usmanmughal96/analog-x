@@ -7,6 +7,14 @@ import json
 from pathlib import Path
 from typing import Any
 
+try:
+    from .build_science_library import SOURCES as PRIMARY_LIBRARY_SOURCES
+    from .build_science_library_supplement import SOURCES as SUPPLEMENTAL_LIBRARY_SOURCES
+except ImportError:
+    # Support both package-style imports in unit tests and direct script execution in CI.
+    from build_science_library import SOURCES as PRIMARY_LIBRARY_SOURCES
+    from build_science_library_supplement import SOURCES as SUPPLEMENTAL_LIBRARY_SOURCES
+
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "data" / "ai" / "space_intelligence_eval_spec.json"
 
@@ -29,6 +37,18 @@ def validate_spec(payload: dict[str, Any], root: Path = ROOT) -> list[str]:
     if not isinstance(cases, list) or len(cases) < 10:
         errors.append("at least 10 evaluation cases are required")
         return errors
+
+    indexed_markdown_paths = {
+        source[0] for source in (*PRIMARY_LIBRARY_SOURCES, *SUPPLEMENTAL_LIBRARY_SOURCES)
+    }
+    expected_markdown_paths = {
+        source_path
+        for case in cases if isinstance(case, dict)
+        for source_path in case.get("expected_source_paths", [])
+        if isinstance(source_path, str) and source_path.lower().endswith(".md")
+    }
+    for source_path in sorted(expected_markdown_paths - indexed_markdown_paths):
+        errors.append(f"evaluation Markdown source is not indexed: {source_path}")
 
     seen: set[str] = set()
     for index, case in enumerate(cases):

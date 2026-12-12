@@ -78,10 +78,13 @@ jobs:
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
         run: python -m unittest tests.test_research_extensions_contract -v
 
-      - name: Validate Space Intelligence evaluation cases
+      - name: Validate Space Intelligence evaluation cases and library source coverage
         run: |
           python scripts/validate_agent_eval_spec.py --check
           python -m unittest tests.test_agent_eval_spec -v
+          python -m unittest tests.test_science_library_supplement -v
+          python scripts/build_science_library_supplement.py
+          python scripts/build_science_library_supplement.py --check
 
       - name: Validate Roman OEM and ECSV reference fixtures
         run: |
@@ -318,6 +321,14 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Build supplemental Science Library for Worker retrieval
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Generate the supplemental Science Library
+        run: |
+          python scripts/build_science_library_supplement.py
+          test -s data/science_library/supplemental_index.json
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
