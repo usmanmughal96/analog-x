@@ -23,7 +23,7 @@ The expected documents for `REVIEW-001` now rank as follows:
 |---|---:|
 | `docs/INDEPENDENT_REVIEWER_GUIDE.md` | **1** |
 | `docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md` | **2** |
-| `docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md` | **4** |
+| `docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md` | **5** |
 
 All three expected sources are now within the five-result window. This improvement came from adding a concise, dated status passage to the reviewer guide and reinforcing the same factual state in the notice template and label-validation protocol; the BM25 scoring parameters and live Worker ranking policy were not changed.
 
