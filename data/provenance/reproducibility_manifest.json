@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T18:27:29+00:00",
-  "repository_commit_before_manifest_commit": "398d67a61f4073e383f4784cb190d13897fb4ed1",
+  "generated_at_utc": "2026-12-12T18:45:55+00:00",
+  "repository_commit_before_manifest_commit": "f47884107c75c1b52fe3c6588e3a124cad080f72",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 531,
+  "file_count": 534,
   "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 81899,
-      "sha256": "1c008851353d04a3814ea8a0eded0af534d89f595865d1869621bd4381805475",
+      "size_bytes": 82595,
+      "sha256": "7799518b4e8fa5de8bd10b8e49e886ee47d9998e164a73f5ae9e3c6c3b9dc9d0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -986,8 +986,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 56924,
-      "sha256": "6fec7b1723b4efbf529def948293a96d6f1ed9bbe2aa590b9c83638ab9fff75e",
+      "size_bytes": 57157,
+      "sha256": "3ec708cfd28f30def9ccaf64d49b37d9f6103aa329aebf3ed629aacefa4b8b61",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1741,6 +1741,12 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/quantum/qaoa_bounded_scaling_pilot_2026-12-12.json",
+      "size_bytes": 9491,
+      "sha256": "6f8d1ac46d65b1b757baf8a57cf60e5e6aba16aabb30e748de1494dca3791056",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/quantum/qaoa_convergence_study_2026-12-09.json",
       "size_bytes": 10712,
       "sha256": "56a77e207ae6a722762f0a756c77a2a1b63ab9bcaf5c894e6d03dca8977a044a",
@@ -1765,9 +1771,15 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/quantum/qiskit_sensitivity_suite_2026-12-12.json",
+      "size_bytes": 7553,
+      "sha256": "7b7c0f88d9ea758844396deebc9a2c77b2145ffac458f1cab9cd1c953e31fc4f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/science_library/index.json",
-      "size_bytes": 272235,
-      "sha256": "c9a300ddc8029270930542784142781d7f30eef1c92a4ad8b29f310a58e274f0",
+      "size_bytes": 274544,
+      "sha256": "5ea1c93d38e17131245282c0c17e55b8647cde0c0cc7f53c0ed07cea65ff6be3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2925,7 +2937,7 @@
     {
       "path": "docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md",
       "size_bytes": 33628,
-      "sha256": "27f3ad58079e9f7972c145626baaa0d2c2c7af80b4848a4d97816fc9b8659d06",
+      "sha256": "dd12eb13f390ab24d6b6f60aeda761a63d52a2a905e21f7d37372cce9a8e4e46",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3218,8 +3230,14 @@
     },
     {
       "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
-      "size_bytes": 32394,
-      "sha256": "6dd71bdf4c62adf7804051265225491a2919c0ddbaa7a26c8439de71af5234d0",
+      "size_bytes": 34079,
+      "sha256": "622d9ecb3726fb8b32408e054bd33d647d802e98412b5ab6625824a5de11302d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/QUANTUM_RESEARCH_RESULTS_2026-12-12.md",
+      "size_bytes": 9706,
+      "sha256": "b04addd4f991b13893214cb0b7c7f821c347209832337ab64660b311d979c50c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3267,13 +3285,13 @@
     {
       "path": "docs/SCIENCE_LIBRARY_COVERAGE_EXPANSION_2026-12-12.md",
       "size_bytes": 5428,
-      "sha256": "00f288c219b28c269dfeb735e91a68224299647349387936b4d569ccc32d55e8",
+      "sha256": "b36621fa98c550328ba2b695fe55f5fe1986a80f2b6c0ddab3d623c878bce023",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "docs/SCIENCE_LIBRARY_RETRIEVAL_AUDIT_2026-12-12.md",
       "size_bytes": 7614,
-      "sha256": "197710e3720e3e7ca18cb781df65ee6c9aa2b4cd8175e7061fcd6e27779d54cf",
+      "sha256": "a3c95dbbeb5ec247e9d1f57f76d557004a0b458c4391f83a49f12fc15058d0bd",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3945,7 +3963,7 @@
     {
       "path": "tests/test_science_library_retrieval.py",
       "size_bytes": 6670,
-      "sha256": "15da3be34acff90970341de2c02eead718bda68fa0aaa6bf71636f954e5f4f15",
+      "sha256": "a45f323a8307362ca27316ed82493725998d5a90f12770161a10e939adaa51f5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
