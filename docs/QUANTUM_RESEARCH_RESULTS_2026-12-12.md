@@ -54,6 +54,26 @@ The classical stress benchmark is a distinct run with a 10-second time limit per
 
 The 40-candidate result must not be labelled solved optimally. A feasible incumbent and a large relative gap are not a certificate of the optimum.
 
+
+
+## Completed Qiskit sensitivity workflow — 12 December 2026
+
+The broader [Qiskit local experiment workflow](https://github.com/usmanmughal96/analog-x/actions/runs/49008697466) completed successfully, preserving seven experiment artefacts and reproducing the deterministic JSON outputs. All work remained on local Qiskit statevector primitives; the workflow imported the IBM client-side APIs and built a pilot circuit, but **no IBM QPU job was submitted** and no device noise was modelled.
+
+| Experiment | Completed result | Interpretation |
+|---|---|---|
+| Matched exact / MILP / local-QAOA four-candidate pilot | Exact enumeration and MILP agree; 0/2 QAOA seeds recover the exact optimum; mean feasible-shot fraction 2.34%; best feasible gap 0.2455 | Low feasible sampling and two-seed pilot do not show QAOA beating the classical reference |
+| Optimizer-budget convergence | At 4 evaluations: 0/2 exact; at 20 and 60: 1/2 exact, 3.81% mean feasible shots; 60 adds no improvement over 20 | More evaluations improved this single toy input; plateau after 20 |
+| Fixed vs random initialization, 12 paired seeds | Fixed starts: 12/12 exact recoveries, 2.23% mean feasible-shot fraction. Seeded-random: 9/12 exact recoveries, 2.67% mean feasible-shot fraction | Random starts sampled feasible shots slightly more often, but three runs retained a nonzero best-feasible gap; one synthetic problem only |
+| Seeded-random initialization sensitivity, four seeds | 4/4 starts recovered the finite-input exact portfolio; mean feasible-shot fraction 5.04% (range 1.00–11.08%) | Positive result on one small synthetic problem, not a reliability guarantee |
+| Penalty sensitivity, one seed and three penalty weights | Weights 25/100/1000 gave 6.58%/6.25%/5.50% feasible-shot fractions; all produced the same exact best-feasible portfolio | Lower penalties increased feasible sampling in this single setting; not a universal penalty recommendation |
+| Local fixed-start statevector reference | 7-qubit / 1,200-shot run: 66 feasible shots (5.50%); best feasible sample matches finite-input exact | The exact site pair covered 6 of 9 declared required objective tags; cryosphere, debris-cover and remote-sensing-validation tags remained uncovered |
+| Classical MILP stress test | 4, 12 and 24 candidates proven optimal; 40 candidates hit the 10-second limit with a feasible incumbent and relative gap 1.0706 | 40-candidate result is not proven optimal; a feasible incumbent is not a proof |
+
+All exact recoveries above refer only to the supplied four-site synthetic QUBO and its analyst-defined coefficients. The twelve seeds are initialization trials on one problem, not twelve independent problems. The local statevector baseline's selected pair—Hamun-i-Mashkel and Koh-i-Sultan—is only the finite-input objective optimum; it is not a field-campaign recommendation, validated planetary analog or approved field plan.
+
+The consolidated [machine-readable Qiskit suite summary](../data/quantum/qiskit_sensitivity_suite_2026-12-12.json) records the completed metrics and artefact provenance. The 4/6/8 bounded scaling matrix remains separate: 4 and 6 candidate reports are complete; the 8-candidate job had not yet uploaded a report at the time of this snapshot. Do not merge the two experiment budgets or infer the missing 8-candidate result.
+
 ## Reproducibility artefacts
 
 The source workflow uploads a separate artifact per candidate count. The 4- and 6-candidate artefacts are currently preserved in [workflow 49008698184](https://github.com/usmanmughal96/analog-x/actions/runs/49008698184). The completed matched comparison, separate convergence and classical MILP reports are also retained as workflow artefacts:
