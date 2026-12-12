@@ -20,16 +20,6 @@ SOURCES = (
     ("docs/ANALOG_SCOUTS_PROTOCOL.md", "analog_scouts_protocol", "Analog Scouts Protocol", "citizen_science_protocol", ["Earth", "Moon", "Mars"]),
     ("docs/CREWOPS_EVA_REHEARSAL_SPEC.md", "crewops_spec", "CrewOps EVA Rehearsal Specification", "mission_rehearsal_protocol", ["Moon", "Mars"]),
     ("docs/QUANTUM_MISSION_DESIGN_LAB.md", "quantum_lab", "Quantum Mission Design Lab", "optimisation_method_report", ["Earth", "Moon", "Mars"]),
-    ("docs/FIELD_MEASUREMENT_RECORD_CONTRACT.md", "field_measurement_contract", "Field Measurement Record Contract and Readiness", "field_protocol", ["Earth"]),
-    ("docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md", "lunar_south_pole_operations", "Lunar South-Pole Operations Evidence Plan", "instrument_product_review", ["Moon"]),
-    ("docs/PRITHVI_FOUNDATION_MODELS.md", "prithvi_foundation_models", "IBM/NASA Prithvi Foundation Models", "model_readiness", ["Earth"]),
-    ("docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md", "roman_mission_knowledge", "Roman Mission Knowledge Integration", "engineering_reference", ["Earth", "Moon", "Mars"]),
-    ("docs/GLOBAL_DISCOVERY_AND_VALIDATION.md", "global_discovery_validation", "Global Discovery, Quantitative Validation & Field Evidence", "validation_status", ["Earth", "Moon", "Mars"]),
-    ("docs/SPACE_INTELLIGENCE_ORCHESTRATION_ARCHITECTURE.md", "space_intelligence_architecture", "Space Intelligence Orchestration Architecture", "system_architecture", ["Earth", "Moon", "Mars"]),
-    ("docs/INDEPENDENT_REVIEWER_GUIDE.md", "independent_reviewer_guide", "Independent Reviewer Guide", "review_protocol", ["Earth", "Moon", "Mars"]),
-    ("docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md", "reviewer_data_handling_notice", "Reviewer Data Handling Notice Template", "review_governance", ["Earth", "Moon", "Mars"]),
-    ("docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md", "independent_label_validation", "Independent Analog-Label Validation Protocol", "validation_protocol", ["Earth", "Moon", "Mars"]),
-    ("docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md", "space_intelligence_research_implementation", "Space Intelligence Research and Implementation", "system_architecture", ["Earth", "Moon", "Mars"]),
 )
 MAX_CHARS = 1700
 
