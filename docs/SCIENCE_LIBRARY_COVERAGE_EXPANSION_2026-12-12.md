@@ -12,7 +12,7 @@ The original reproducible primary builder remains unchanged:
 |---|---:|---:|---|
 | Primary Science Library | 8 | 166 | Existing source-versioned BM25 corpus |
 | Supplemental Science Library | 11 | 189 | Newly indexed project methods, source protocols, review/governance and mission-workflow documents |
-| Combined catalogue | **19** | **355** | Primary plus supplemental source/chunk records |
+| Combined catalogue | **19** | **356** | Primary plus supplemental source/chunk records |
 
 The supplemental builder is `scripts/build_science_library_supplement.py`. It indexes the project README and the field-measurement contract, lunar south-pole evidence plan, Prithvi readiness guide, Roman references, global-discovery/validation guide, Space Intelligence architecture, independent-review guide, reviewer data-handling notice, independent-label protocol and 11 December Space Intelligence implementation report.
 
@@ -33,7 +33,7 @@ The validator now fails CI when an expected Markdown source is missing from the 
 
 ## Runtime and deployment boundary
 
-The Pages workflow builds and packages the supplemental index, and the latest production Pages release completed successfully. The dated reviewer-status passage adds one chunk, so the published corpus contains 19 documents / 355 passages. The Cloudflare Worker source contains a backward-compatible optional fetch/merge for the supplemental index. However, the GitHub Actions Cloudflare deployment step was skipped because the required `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets were not configured. Therefore, the static Pages artifact is confirmed published, but a new production Worker rollout and live runtime use of all 355 passages are **not** claimed.
+The Pages workflow builds and packages the supplemental index, and the latest production Pages release completed successfully. The dated reviewer-status passage adds one chunk, so the published corpus contains 19 documents / 356 passages. The Cloudflare Worker source contains a backward-compatible optional fetch/merge for the supplemental index. However, the GitHub Actions Cloudflare deployment step was skipped because the required `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets were not configured. Therefore, the static Pages artifact is confirmed published, but a new production Worker rollout and live runtime use of all 356 passages are **not** claimed.
 
 Hosted LLM inference remains inactive. No vector index, embeddings, reranker, live LLM benchmark or model-answer evaluation was added by this change.
 
