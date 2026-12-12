@@ -7,8 +7,13 @@ import json
 from pathlib import Path
 from typing import Any
 
-from scripts.build_science_library import SOURCES as PRIMARY_LIBRARY_SOURCES
-from scripts.build_science_library_supplement import SOURCES as SUPPLEMENTAL_LIBRARY_SOURCES
+try:
+    from .build_science_library import SOURCES as PRIMARY_LIBRARY_SOURCES
+    from .build_science_library_supplement import SOURCES as SUPPLEMENTAL_LIBRARY_SOURCES
+except ImportError:
+    # Support both package-style imports in unit tests and direct script execution in CI.
+    from build_science_library import SOURCES as PRIMARY_LIBRARY_SOURCES
+    from build_science_library_supplement import SOURCES as SUPPLEMENTAL_LIBRARY_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "data" / "ai" / "space_intelligence_eval_spec.json"
