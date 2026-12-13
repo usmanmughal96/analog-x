@@ -204,22 +204,6 @@
       "classical_checkpoint_artifact_id": 16632827851
     }
   ],
-  "pending_candidate_result": {
-    "candidate_count": 8,
-    "status": "cancelled_without_qaoa_result",
-    "workflow_run_id": 49012459919,
-    "workflow_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49012459919",
-    "workflow_job_id": 150757717401,
-    "workflow_job_conclusion": "cancelled",
-    "configured_job_timeout_minutes": 45,
-    "last_observed_step": "Run matched 8-candidate exact/MILP/QAOA study",
-    "result_artifact_created": false,
-    "qaoa_outcome": null,
-    "classical_checkpoint_available": true,
-    "classical_checkpoint_file": "qaoa_classical_scaling_checkpoint_2026-12-12.json",
-    "classical_checkpoint_artifact_id": 16633735681,
-    "instruction": "Do not infer a QAOA 8-candidate outcome. The independent exact/MILP result is complete and recorded separately; no QAOA report was uploaded."
-  },
   "separate_higher_budget_convergence_study": {
     "source_artifact_id": 16630689784,
     "input": "one synthetic four-candidate, eight-variable QUBO",
@@ -426,10 +410,20 @@
       }
     }
   ],
-  "qaoa_8_job_status": {
-    "status": "cancelled_no_qaoa_artifact",
+  "qaoa_8_candidate_result": {
+    "candidate_count": 8,
+    "status": "cancelled_without_qaoa_result",
     "workflow_run_id": 49012459919,
+    "workflow_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49012459919",
     "workflow_job_id": 150757717401,
-    "artifact_id": null
+    "workflow_job_conclusion": "cancelled",
+    "configured_job_timeout_minutes": 45,
+    "last_observed_step": "Run matched 8-candidate exact/MILP/QAOA study",
+    "result_artifact_created": false,
+    "qaoa_outcome": null,
+    "classical_checkpoint_available": true,
+    "classical_checkpoint_file": "qaoa_classical_scaling_checkpoint_2026-12-12.json",
+    "classical_checkpoint_artifact_id": 16633735681,
+    "instruction": "Do not infer a QAOA 8-candidate outcome. The independent exact/MILP result is complete and recorded separately; no QAOA report was uploaded."
   }
 }
