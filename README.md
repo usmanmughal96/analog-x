@@ -357,7 +357,7 @@ Canonical source states live in [data/source_registry.json](data/source_registry
 
 ## Public-evidence scientific desk review — 13 December 2026
 
-A structured AI-assisted desk review has cross-checked the public project snapshot against NASA Space Apps judging guidance, USGS terrestrial-analogue resources, a NASA-supported analogue-site assessment framework, and published Chagai / Hamun-i-Mashkel / Hispar research. It identifies strengths, scientific risks, provisional criterion assessments, site-specific evidence boundaries and a prioritised action register.
+A structured AI-assisted desk review has cross-checked the public project snapshot against NASA Space Apps judging guidance, USGS terrestrial-analogue resources, a published analogue-site assessment framework, and published Chagai / Hamun-i-Mashkel / Hispar research. It identifies strengths, scientific risks, provisional criterion assessments, site-specific evidence boundaries and a prioritised action register.
 
 **This is not an independent human review, a NASA assessment, or an endorsement.** The repository still records 96 terrain cases and 41 ATFA cases with zero external decisions, and zero ANALOG-X physical field records. The desk review is not a reviewer decision and is not included in those counts.
 
