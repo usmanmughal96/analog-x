@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "title": "12 December 2026 independent exact-enumeration / MILP 4/6/8 candidate checkpoints",
+  "report_type": "independent_exact_milp_classical_scaling_checkpoint",
+  "status": "classical_baselines_completed",
+  "generated_from": {
+    "repository_commit": "b4abea2af2a9075fee9bfadd81de62a1456bb766",
+    "github_actions_run_id": 49012459919,
+    "github_actions_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49012459919",
+    "workflow_file": ".github/workflows/qaoa-scaling-study.yml",
+    "classical_jobs": [
+      {
+        "candidate_count": 4,
+        "job_id": 150757717657,
+        "artifact_id": 16632937748,
+        "artifact_name": "analogx-classical-baseline-4-49012459919"
+      },
+      {
+        "candidate_count": 6,
+        "job_id": 150757717614,
+        "artifact_id": 16632827851,
+        "artifact_name": "analogx-classical-baseline-6-49012459919"
+      },
+      {
+        "candidate_count": 8,
+        "job_id": 150757717593,
+        "artifact_id": 16633735681,
+        "artifact_name": "analogx-classical-baseline-8-49012459919"
+      }
+    ],
+    "qaoa_jobs": [
+      {
+        "candidate_count": 4,
+        "job_id": 150757717567,
+        "status": "success",
+        "artifact_id": 16633089444
+      },
+      {
+        "candidate_count": 6,
+        "job_id": 150757717574,
+        "status": "success",
+        "artifact_id": 16633627805
+      },
+      {
+        "candidate_count": 8,
+        "job_id": 150757717401,
+        "status": "cancelled",
+        "artifact_id": null
+      }
+    ]
+  },
+  "experiment_design": {
+    "problem_seed": 20261210,
+    "candidate_counts": [
+      4,
+      6,
+      8
+    ],
+    "selected_site_count": 2,
+    "milp_time_limit_seconds": 20,
+    "solvers": [
+      "exact_feasible_subset_enumeration",
+      "hard_constrained_scipy_highs_milp"
+    ],
+    "all_cases_milp_proved_optimal_and_matched_exact": true,
+    "qaoa_runs_are_separate_and_not_implied_by_this_checkpoint": true
+  },
+  "cases": [
+    {
+      "candidate_count": 4,
+      "synthetic_seed": 20261210,
+      "selected_site_count": 2,
+      "budget_units": 15,
+      "qubo_binary_variable_count": 8,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 6,
+        "feasible_combinations": 6,
+        "optimal_objective": -11.315999999991618,
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_004"
+        ]
+      },
+      "milp": {
+        "solver": "scipy.optimize.milp / HiGHS",
+        "status": "optimal",
+        "status_code": 0,
+        "proved_optimal": true,
+        "matches_exact": true,
+        "objective_energy": -11.315999999991618,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "binary_variables": 10,
+        "site_variables": 4,
+        "pair_product_auxiliary_variables": 6,
+        "constraint_rows": 20,
+        "scipy_version": "1.18.1"
+      },
+      "provenance": {
+        "workflow_run_id": 49012459919,
+        "classical_artifact_id": 16632937748,
+        "qaoa_artifact_id": 16633089444
+      }
+    },
+    {
+      "candidate_count": 6,
+      "synthetic_seed": 20261210,
+      "selected_site_count": 2,
+      "budget_units": 12,
+      "qubo_binary_variable_count": 10,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 15,
+        "feasible_combinations": 15,
+        "optimal_objective": -9.506499999988591,
+        "selected_sites": [
+          "synthetic_site_002",
+          "synthetic_site_005"
+        ]
+      },
+      "milp": {
+        "solver": "scipy.optimize.milp / HiGHS",
+        "status": "optimal",
+        "status_code": 0,
+        "proved_optimal": true,
+        "matches_exact": true,
+        "objective_energy": -9.506499999988591,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "binary_variables": 21,
+        "site_variables": 6,
+        "pair_product_auxiliary_variables": 15,
+        "constraint_rows": 47,
+        "scipy_version": "1.18.1"
+      },
+      "provenance": {
+        "workflow_run_id": 49012459919,
+        "classical_artifact_id": 16632827851,
+        "qaoa_artifact_id": 16633627805
+      }
+    },
+    {
+      "candidate_count": 8,
+      "synthetic_seed": 20261210,
+      "selected_site_count": 2,
+      "budget_units": 11,
+      "qubo_binary_variable_count": 12,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 28,
+        "feasible_combinations": 27,
+        "optimal_objective": -12.882999999987078,
+        "selected_sites": [
+          "synthetic_site_003",
+          "synthetic_site_006"
+        ]
+      },
+      "milp": {
+        "solver": "scipy.optimize.milp / HiGHS",
+        "status": "optimal",
+        "status_code": 0,
+        "proved_optimal": true,
+        "matches_exact": true,
+        "objective_energy": -12.882999999987078,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "binary_variables": 36,
+        "site_variables": 8,
+        "pair_product_auxiliary_variables": 28,
+        "constraint_rows": 86,
+        "scipy_version": "1.18.1"
+      },
+      "provenance": {
+        "workflow_run_id": 49012459919,
+        "classical_artifact_id": 16633735681,
+        "qaoa_artifact_id": null
+      }
+    }
+  ],
+  "interpretation_limits": [
+    "Candidate pools, objective tags, priorities and abstract costs are synthetic.",
+    "Exact enumeration and MILP prove only the supplied finite mathematical model and declared objective.",
+    "This file contains no QAOA output; the 8-candidate QAOA job was cancelled and uploaded no report.",
+    "The exact/MILP checkpoint does not establish quantum advantage, field suitability, analog validity, or measured campaign logistics.",
+    "A solver-optimal result is only optimal for the supplied finite input and model coefficients."
+  ]
+}
