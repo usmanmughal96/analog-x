@@ -1,5 +1,6 @@
 import inspect
 import unittest
+from unittest.mock import patch
 
 from quantum.qaoa_scaling_study import build_scaling_report
 
@@ -11,15 +12,26 @@ class QaoaScalingStudyTests(unittest.TestCase):
         self.assertEqual(signature.parameters["maxiter"].default, 2)
 
     def test_small_scaling_case_is_matched_and_hardware_free(self):
-        report = build_scaling_report(
-            candidate_counts=(4,),
-            problem_seed=20261210,
-            qaoa_seeds=(7, 42),
-            reps=1,
-            shots=8,
-            maxiter=1,
-            milp_time_limit_seconds=10.0,
-        )
+        from qiskit.circuit.library import QAOAAnsatz as RealQAOAAnsatz
+
+        with patch(
+            "qiskit.circuit.library.QAOAAnsatz",
+            wraps=RealQAOAAnsatz,
+        ) as ansatz_factory:
+            report = build_scaling_report(
+                candidate_counts=(4,),
+                problem_seed=20261210,
+                qaoa_seeds=(7, 42),
+                reps=1,
+                shots=8,
+                maxiter=1,
+                milp_time_limit_seconds=10.0,
+            )
+    
+    
+        self.assertEqual(len(ansatz_factory.call_args_list), 2)
+        for call in ansatz_factory.call_args_list:
+            self.assertIs(call.kwargs.get("flatten"), True)
 
         self.assertEqual(report["status"], "controlled_synthetic_scaling_sweep_completed")
         self.assertEqual(report["experiment_design"]["candidate_counts"], [4])
