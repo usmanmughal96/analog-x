@@ -44,7 +44,9 @@ def run_local_qaoa(
         ) from exc
 
     observable = to_sparse_pauli_op(model)
-    ansatz = QAOAAnsatz(cost_operator=observable, reps=reps)
+    # Qiskit recommends flatten=True for execution; nested ansatz gates can make
+    # parameter binding disproportionately expensive as the QUBO grows.
+    ansatz = QAOAAnsatz(cost_operator=observable, reps=reps, flatten=True)
     # Sort by stable parameter name so bindings do not depend on process hash order.
     parameters = sorted(ansatz.parameters, key=lambda parameter: parameter.name)
     if len(parameters) != 2 * reps:
