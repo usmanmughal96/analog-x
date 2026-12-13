@@ -714,3 +714,57 @@ class EvidenceProvenanceGraphContractTests(unittest.TestCase):
         self.assertTrue(all(node["type"] in {"source", "artifact"} for node in graph["nodes"]))
         self.assertIn("partially_processed", states)
         self.assertIn("coverage/completeness remains partial", states["partially_processed"])
+
+class QuantumScalingCheckpointContractTests(unittest.TestCase):
+    def test_independent_exact_milp_checkpoint_covers_4_6_8(self):
+        checkpoint = json.loads(
+            (ROOT / "data/quantum/qaoa_classical_scaling_checkpoint_2026-12-12.json").read_text()
+        )
+        pilot = json.loads(
+            (ROOT / "data/quantum/qaoa_bounded_scaling_pilot_2026-12-12.json").read_text()
+        )
+
+        self.assertEqual(checkpoint["status"], "classical_baselines_completed")
+        self.assertEqual(checkpoint["experiment_design"]["candidate_counts"], [4, 6, 8])
+        self.assertEqual(
+            [case["exact"]["combinations_checked"] for case in checkpoint["cases"]],
+            [6, 15, 28],
+        )
+        self.assertEqual(
+            [case["candidate_count"] for case in checkpoint["cases"]],
+            [4, 6, 8],
+        )
+        for case in checkpoint["cases"]:
+            self.assertTrue(case["milp"]["proved_optimal"])
+            self.assertTrue(case["milp"]["matches_exact"])
+            self.assertEqual(case["milp"]["mip_relative_gap"], 0)
+            self.assertAlmostEqual(
+                case["exact"]["optimal_objective"],
+                case["milp"]["objective_energy"],
+                places=8,
+            )
+
+        eight = checkpoint["cases"][2]
+        self.assertEqual(eight["qubo_binary_variable_count"], 12)
+        self.assertEqual(eight["exact"]["feasible_combinations"], 27)
+        self.assertEqual(eight["milp"]["binary_variables"], 36)
+        self.assertEqual(eight["milp"]["pair_product_auxiliary_variables"], 28)
+        self.assertEqual(eight["milp"]["constraint_rows"], 86)
+        self.assertIsNone(eight["provenance"]["qaoa_artifact_id"])
+        self.assertNotIn("local_qaoa", eight)
+
+        self.assertEqual(
+            pilot["status"],
+            "partial_qaoa_4_and_6_completed_qaoa_8_cancelled_classical_4_6_8_completed",
+        )
+        self.assertEqual(
+            pilot["qaoa_8_candidate_result"]["status"],
+            "cancelled_without_qaoa_result",
+        )
+        self.assertEqual(
+            pilot["qaoa_8_candidate_result"]["workflow_job_conclusion"],
+            "cancelled",
+        )
+        self.assertFalse(pilot["qaoa_8_candidate_result"]["result_artifact_created"])
+        self.assertTrue(pilot["qaoa_8_candidate_result"]["classical_checkpoint_available"])
+

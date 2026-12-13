@@ -1,7 +1,7 @@
 # ANALOG-X AI, Space Intelligence and RAG Roadmap
 
-**Audit date:** 12 December 2026  
-**Scope:** repository implementation and current PR #107 consolidation state, including the QAOA 12-seed research work; public portal, agent worker, FastAPI/Neon backend, research scripts and declared dependencies.
+**Audit date:** 13 December 2026  
+**Scope:** current `main` after PRs #107–#117, including the expanded Science Library and retrieval audit, independent QAOA/classical checkpoints, provenance manifest, public portal, Worker source, FastAPI/Neon backend and research scripts.
 
 This document distinguishes implemented code, optional paths whose live deployment was not verified, and proposed capabilities. A model-generated statement is not a measurement or independent scientific validation.
 
@@ -118,7 +118,7 @@ Useful relationships include: `derived_from`, `measured_by`, `supports`, `contra
 
 ### Priority 5 — Quantum campaign design, kept scientifically separate
 
-The QAOA work is now merged into main. The next responsible experiment is a 6–8-candidate synthetic scaling benchmark with identical input/objective constraints across exact enumeration where feasible, hard-constrained MILP and local QAOA. Record timeouts, incumbent quality, optimality gaps and feasibility separately.
+The bounded synthetic scaling study now has complete exact-enumeration/HiGHS MILP checkpoints at 4, 6 and 8 candidates. Local QAOA produced two-seed reports at 4 and 6 (0/2 exact recoveries at both sizes); the 8-candidate QAOA job was cancelled without a report. The next responsible experiment is to profile statevector construction/evaluation and test a deliberately smaller 8-candidate QAOA budget separately. Keep exact/MILP outcomes as the trusted finite-input baseline, and record cancellations, feasibility and gaps separately.
 
 Only later should the portfolio use real field-campaign constraints such as travel, sampling capacity, instrument availability, crew time and permits. Classical MILP remains the practical baseline. No QPU or quantum-advantage claim should be made until a real hardware experiment exists.
 
