@@ -21,11 +21,11 @@ NASA Space Apps lists five judging criteria—Impact, Creativity, Validity, Rele
 
 | Criterion | Indicative desk rating | Evidence supporting the rating | Main reservation |
 |---|---:|---|---|
-| Impact | 4 / 5 | Links open planetary/Earth data to researchable field experiments; Pakistan locations create a possible local research pathway; the workflow could help students and scientists inspect evidence and gaps. | No project-specific field campaign, adopted partner workflow, measured user outcome or demonstrated operational saving is documented. |
+| Impact | 3 / 5 | Links open planetary/Earth data to researchable field experiments; the Pakistan candidates create a plausible local research pathway. | No project-specific field campaign, adopted partner workflow, measured user outcome or demonstrated operational saving is documented. |
 | Creativity | 4 / 5 | ATFA failure analysis, experiment-level planning, separate evidence states, CrewOps and Analog Scouts create a distinctive combination. | The novelty claim should be framed around integration and traceable failure analysis, not as the first planetary analog tool; comparable public platforms exist. |
 | Validity | 3 / 5 | Source provenance, reproducibility, explicit scale statements, QA reports and fail-closed review gates are substantial strengths. | Independent labels and physical observations are absent; ranking sensitivity is material; several target products are modelled or historical; global terrain support is not rover scale. |
 | Relevance | 5 / 5 | Directly addresses the challenge of identifying and characterising Earth locations relevant to permanent lunar-base and Mars mission contexts. | The application should keep planetary task relevance ahead of peripheral capabilities such as quantum computing. |
-| Presentation | 4 / 5 | Working public portal, seven-slide demo, inspectable repository, and explicit done/open/next distinctions. | Dense technical slides and many modules risk obscuring the one-sentence scientific contribution for a non-specialist judge. |
+| Presentation | 3 / 5 | Working public portal, seven-slide demo, inspectable repository, and explicit done/open/next distinctions. | Dense technical slides, small amounts of content per slide and many modules risk obscuring the core scientific contribution for a non-specialist judge. |
 
 No aggregate score is calculated. The scale is ordinal, the ratings are provisional, and no official NASA weighting or judge calibration is available to this desk review.
 
@@ -96,7 +96,7 @@ Analog Scouts is a useful local-first annotation prototype, but it should not cl
 
 ## 5. External literature implications for the design
 
-Stern et al. (2025), in a NASA-supported *Journal of Geophysical Research: Planets* review framework for Ocean Worlds analog sites, argue that field-site choice should be driven by the science question or engineering goal, then traced through required observables, measurements/instrumentation, sampling and logistics, and explicit limits. The framework stresses spatial heterogeneity, temporal variability, statistical sufficiency, access, permitting, safety and community engagement. It is Ocean-Worlds-focused, so ANALOG-X should cite it as a **methodological analogue-assessment framework**, not as direct Moon/Mars validation.
+Stern et al. (2025), in an open-access *Journal of Geophysical Research: Planets* review framework for Ocean Worlds analog sites, argue that field-site choice should be driven by the science question or engineering goal, then traced through required observables, measurements/instrumentation, sampling and logistics, and explicit limits. The framework stresses spatial heterogeneity, temporal variability, statistical sufficiency, access, permitting, safety and community engagement. It is Ocean-Worlds-focused, so ANALOG-X should cite it as a **methodological analogue-assessment framework**, not as direct Moon/Mars validation.
 
 The framework suggests a concrete upgrade to ANALOG-X: every field experiment should contain a short science-traceability record:
 
@@ -141,7 +141,47 @@ All field activity requires separate land access, permits, safety review, local 
 
 > Moon and Mars analogues are task-specific: a place that looks similar can still fail the experiment. ANALOG-X connects open Earth and planetary data to candidate environments, shows where each comparison breaks, and turns those gaps into testable field measurements. Its global terrain inventory is a screening layer—not a rover-safety map—and its Pakistan locations are research leads, not claimed planetary twins. The outcome is a reproducible mission-rehearsal plan that shows what we know, what we do not, and what to measure next.
 
-## 9. Final desk-review decision
+## 9. Comparative scan of public competing project artifacts
+
+This is a **repository/documentation benchmark**, not a judging result. It compares public descriptions and implementation claims visible in competitor READMEs. The metrics below are self-reported by those teams unless separately confirmed by a cited source; methods, code and data would need independent reproduction before any scientific ranking.
+
+| Public project | Publicly described strength | Evidence/claim disclosed by the project | Critical comparison with ANALOG-X |
+|---|---|---|---|
+| [TwinWorlds](https://github.com/TayyabXtreme/Twin_World_Nasa_Space_APP_Challenge_2026) | Large multi-target browser platform, broad agency-data inventory, learned feature weights, AI guide and 3D globe. | README describes 354,342 land cells, 16 planetary targets and 33 datasets. It reports cluster stability ARI 0.86 ± 0.12; its learned-weight model reports leave-one-pair-out Recall@top 5% of 17%, versus 22% for hand-set weights. | Strong breadth and visual storytelling. Its own reported learned-weight result does not beat the hand-set baseline; the README’s self-reported measures are not independent confirmation. ANALOG-X offers deeper explicit data-release accounting, failure-boundary documentation and review gates, but has fewer planetary target profiles in its published evidence snapshot. |
+| [TerraNova](https://github.com/KraKEn-bit/TerraNova) | Global 3D search, nine environmental/terrain criteria, explainable scoring, traverse and mission dossier. | README describes 78,247 land cells at 0.5° (~55 km near the equator) and reports ROC-AUC 1.00 against 16 catalogued analog sites versus humid/vegetated negative controls. | Strong global browsing and understandable benchmark display. AUC separates broad analog-like/barren controls from humid/vegetated controls; it is not proof of specific Moon/Mars site suitability. ANALOG-X has finer ~925 m regional terrain context and a larger GLO-90 inventory, with more explicit statements about independent validation not yet being available. |
+| [ODYSSEY](https://github.com/MahmoudAdelbghany/ODYSSEY) | Experiment-first mission planning, deterministic evidence tools, 31 dimensions, evidence-gap explanations and offline workflow. | README reports 39 curated sites, 107 screened candidates and 80 generated regions; 119 automated tests passing; ML surrogates predict a domain rubric, not independent ground truth. | The closest conceptual competitor to ANALOG-X's task-first approach and a strong benchmark for demo clarity. ODYSSEY is more explicit about experiment-to-requirement decomposition; ANALOG-X's differentiator is its global screening scale, ATFA failure analysis, reproducibility artifacts, Pakistan field leads and specialized evidence workspaces. |
+| [Earth's Moon twins — Team Shoemaker](https://shoemaker-spaceapps.github.io/demo/) | Focused lunar-south-pole analogue work with high-resolution terrain/rock context and validation-oriented analysis. | Public project description reports 22,147 Earth terrain windows, 13 lunar locations, 65 robust candidates and a combined terrain/rock AUC of 0.92. These remain team-reported results pending reproduction. | The strongest narrow lunar-science comparator in this scan. ANALOG-X is broader across Moon and Mars and mission/field workflow, but should not claim superiority in lunar site discrimination without reproducing the competitor's benchmark under comparable targets, labels, support and holdout design. |
+| [Earth Analog Explorer](https://github.com/azrialahmad/earth-analog-explorer) | Clear 3D terrain comparisons, low-sun mismatch context, adjustable weighting and AI analysis interface. | README describes 30 sites and three terrain metrics; it openly notes that a terrain-window crop issue affected published values and that full regeneration is pending. | Strong user-facing explanation of a bounded terrain model. ANALOG-X has broader data and science scope; the competitor is a useful example of honestly documenting a release caveat and explaining the score to users. |
+
+### What this comparison means
+
+1. There is no single “largest project” metric that settles the competition. TwinWorlds has a very large cell count and broad target inventory; TerraNova has an understandable negative-control ROC presentation; ODYSSEY has a compelling task-to-experiment story; Team Shoemaker has a strong focused lunar benchmark.
+2. ANALOG-X's most defensible position is **breadth with explicit failure analysis and reproducible evidence accounting**, not a claim to have the highest accuracy or best planetary ranking.
+3. To strengthen the case, reproduce one competitor-style benchmark only where the underlying labels are scientifically appropriate. Do not compare TerraNova's barren-versus-humid separation AUC with ANALOG-X's currently withheld independent analogue AUC as though they measured the same outcome.
+4. The final demo should borrow ODYSSEY's clarity of task → requirements → site → gap → next measurement, and Team Shoemaker's focus on a scientifically bounded question, while retaining ANALOG-X's broader Earth–Moon–Mars and field-validation story.
+
+## 10. Final desk-review decision
+
+**Recommendation: advance as a strong research prototype; do not describe as independently validated or operationally mission-ready.**
+
+The project should protect the credibility it has earned through transparent limitations. The most important evidence that could change this assessment is not more feature count: it is qualified external reviewer decisions, spatially independent validation, calibrated and permitted field observations, and a demonstrated experiment in which the evidence changes a real site or campaign decision.
+
+## 11. References
+
+1. NASA Space Apps Challenge, [2026 Judging & Awards Guide](https://www.spaceappschallenge.org/resources/judging-awards-guide/) (five criteria; global judging phases and award definitions).
+2. NASA Space Apps Challenge, [2026 Project Submission Guide](https://www.spaceappschallenge.org/resources/project-submission-guide/) (project communication and demo guidance).
+3. U.S. Geological Survey, [Terrestrial Analogs: Using Earth to Study Space](https://www.usgs.gov/science/science-explorer/planetary-science/terrestrial-analogs) (uses in science, training, instrument testing, traverse planning and field simulation).
+4. Hunter, M. A. (2020), USGS, [Known Terrestrial Analog Sites for Planetary Science](https://doi.org/10.5066/P9J72921), DOI: 10.5066/P9J72921 (public reference point layer of known planetary analog sites).
+5. Stern, J. C., Graham, H. V., Burcar, B., Martin, E. S., Noell, A., Hand, K., et al. (2025), [A Comprehensive Framework for Assessing Terrestrial Analogue Field Sites for Ocean Worlds](https://doi.org/10.1029/2024JE008803), *Journal of Geophysical Research: Planets*, 130, e2024JE008803. DOI: 10.1029/2024JE008803. Methodological framework; Ocean Worlds scope.
+6. Khalil, Y. S., Ashraf, M., Wenyuan, L., Liu, L., & Azeem, M. (2024), [Mapping of Alteration Minerals to Find New Porphyry Copper-Gold Targets in Chagai Belt, Balochistan](https://geologica.gov.pk/volume8/29/04/2024/mapping-of-alteration-minerals-to-find-new-porphyry-copper-gold-targets-in-chagai-belt-balochistan-using-false-color-composite-spectr-alangle-mapper-field-sampling-and-spectral-measurement-technique/2245/), *GEOLOGICA*, Vol. 8, Article 1.
+7. NASA Technical Reports Server, [Playas and possible related saline deposits](https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf) (historical discussion of Hamun-i-Mashkhel; hypotheses and transport uncertainty, not modern field confirmation).
+8. Qureshi, J. A., Ali, S., Khan, G., Bano, I., & Hussain, S. (2021), [Inter-Decadal Dynamics of Glacier Area and Supra-glacial Lakes Over Hispar Glacier, Western Karakoram](https://psa.pastic.gov.pk/article/137244/inter-decadal-dynamics-of-glacier-area-and-supra-glacial-lakes-over-hispar), *International Journal of Economic and Environmental Geology*, 12(3), 18–24.
+9. Rashid, I., Abdullah, T., Glasser, N. F., Naz, H., & Romshoo, S. A. (2018), [Surge of Hispar Glacier, Pakistan, between 2013 and 2017 detected from remote sensing observations](https://doi.org/10.1016/j.geomorph.2017.12.018), *Geomorphology*. DOI: 10.1016/j.geomorph.2017.12.018.
+10. [Assessing Potential Landing Sites With Favorable Illumination and Accessible, Potentially Volatile-Rich Permanently Shadowed Regions Within Artemis Candidate Landing Regions](https://doi.org/10.1029/2025JE009434), *Journal of Geophysical Research: Planets* (2026). DOI: 10.1029/2025JE009434.
+11. U.S. Geological Survey, [Grand Canyon topographic-change, vegetation-change and aeolian drift-potential data release](https://doi.org/10.5066/P13RVYDL) (14 October 2026; six sites, annual lidar and nearby wind-station context).
+
+**Access date for web references:** 13 December 2026.
+
 
 **Recommendation: advance as a strong research prototype; do not describe as independently validated or operationally mission-ready.**
 
