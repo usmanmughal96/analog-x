@@ -181,24 +181,3 @@ The project should protect the credibility it has earned through transparent lim
 11. U.S. Geological Survey, [Grand Canyon topographic-change, vegetation-change and aeolian drift-potential data release](https://doi.org/10.5066/P13RVYDL) (14 October 2026; six sites, annual lidar and nearby wind-station context).
 
 **Access date for web references:** 13 December 2026.
-
-
-**Recommendation: advance as a strong research prototype; do not describe as independently validated or operationally mission-ready.**
-
-The project should protect the credibility it has earned through transparent limitations. The most important evidence that could change this assessment is not more feature count: it is qualified external reviewer decisions, spatially independent validation, calibrated and permitted field observations, and a demonstrated experiment in which the evidence changes a real site or campaign decision.
-
-## 10. References
-
-1. NASA Space Apps Challenge, [2026 Judging & Awards Guide](https://www.spaceappschallenge.org/resources/judging-awards-guide/) (five criteria; global judging phases and award definitions).
-2. NASA Space Apps Challenge, [2026 Project Submission Guide](https://www.spaceappschallenge.org/resources/project-submission-guide/) (project communication and demo guidance).
-3. U.S. Geological Survey, [Terrestrial Analogs: Using Earth to Study Space](https://www.usgs.gov/science/science-explorer/planetary-science/terrestrial-analogs) (uses in science, training, instrument testing, traverse planning and field simulation).
-4. Hunter, M. A. (2020), USGS, [Known Terrestrial Analog Sites for Planetary Science](https://doi.org/10.5066/P9J72921), DOI: 10.5066/P9J72921 (public reference point layer of known planetary analog sites).
-5. Stern, J. C., Graham, H. V., Burcar, B., Martin, E. S., Noell, A., Hand, K., et al. (2025), [A Comprehensive Framework for Assessing Terrestrial Analogue Field Sites for Ocean Worlds](https://doi.org/10.1029/2024JE008803), *Journal of Geophysical Research: Planets*, 130, e2024JE008803. DOI: 10.1029/2024JE008803. Methodological framework; Ocean Worlds scope.
-6. Khalil, Y. S., Ashraf, M., Wenyuan, L., Liu, L., & Azeem, M. (2024), [Mapping of Alteration Minerals to Find New Porphyry Copper-Gold Targets in Chagai Belt, Balochistan](https://geologica.gov.pk/volume8/29/04/2024/mapping-of-alteration-minerals-to-find-new-porphyry-copper-gold-targets-in-chagai-belt-balochistan-using-false-color-composite-spectr-alangle-mapper-field-sampling-and-spectral-measurement-technique/2245/), *GEOLOGICA*, Vol. 8, Article 1.
-7. NASA Technical Reports Server, [Playas and possible related saline deposits](https://ntrs.nasa.gov/api/citations/19740023693/downloads/19740023693.pdf) (historical discussion of Hamun-i-Mashkhel; hypotheses and transport uncertainty, not modern field confirmation).
-8. Qureshi, J. A., Ali, S., Khan, G., Bano, I., & Hussain, S. (2021), [Inter-Decadal Dynamics of Glacier Area and Supra-glacial Lakes Over Hispar Glacier, Western Karakoram](https://psa.pastic.gov.pk/article/137244/inter-decadal-dynamics-of-glacier-area-and-supra-glacial-lakes-over-hispar), *International Journal of Economic and Environmental Geology*, 12(3), 18–24.
-9. Rashid, I., Abdullah, T., Glasser, N. F., Naz, H., & Romshoo, S. A. (2018), [Surge of Hispar Glacier, Pakistan, between 2013 and 2017 detected from remote sensing observations](https://doi.org/10.1016/j.geomorph.2017.12.018), *Geomorphology*. DOI: 10.1016/j.geomorph.2017.12.018.
-10. [Assessing Potential Landing Sites With Favorable Illumination and Accessible, Potentially Volatile-Rich Permanently Shadowed Regions Within Artemis Candidate Landing Regions](https://doi.org/10.1029/2025JE009434), *Journal of Geophysical Research: Planets* (2026). DOI: 10.1029/2025JE009434.
-11. U.S. Geological Survey, [Grand Canyon topographic-change, vegetation-change and aeolian drift-potential data release](https://doi.org/10.5066/P13RVYDL) (14 October 2026; six sites, annual lidar and nearby wind-station context).
-
-**Access date for web references:** 13 December 2026.
