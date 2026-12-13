@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-13T05:15:57+00:00",
-  "repository_commit_before_manifest_commit": "004cd8453c4822ba5248411d8d45a5f87908cc5c",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-13T08:35:34+00:00",
+  "repository_commit_before_manifest_commit": "87859fefa254735aae96c33711efdec4465e25ee",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 539,
+  "file_count": 540,
   "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
@@ -2223,7 +2223,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "466ca59ce77895b2fedbc52324399ee3f5d748537125cec68bf72c411153c741",
+      "sha256": "41f21bf0b1ce0fbed0a437066da17d554f05e737065c02ca7e1a9836efd2fdd3",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3062,8 +3062,14 @@
     },
     {
       "path": "docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md",
-      "size_bytes": 4672,
-      "sha256": "5dda273265ec364e5ad2cb6fa8e7287bcecb43b8b8d57d528c99e855adef22ae",
+      "size_bytes": 4920,
+      "sha256": "b9fb176b81ad9aae855c087c3644e72312d5afa89780c73e250ddbacae0d9883",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/EXTERNAL_REVIEWER_OUTREACH_SHORTLIST_2026-12-13.md",
+      "size_bytes": 8323,
+      "sha256": "6b832b131430fb95febb488cc9c8cc5fb69b634425d8e2615c1443a11bb9f30d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
