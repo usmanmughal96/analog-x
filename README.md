@@ -28,6 +28,10 @@ Built for the **NASA Space Apps Challenge 2026** · Participant project · **Tea
 
 ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
 
+**Review resources:** [AI-assisted public-evidence desk review](docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md) · [independent expert invitation draft (owner completion required)](docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md).
+
+
+
 ### Headline finding: the environmental screen rejects most assessed terrain-only leads
 
 The completed Copernicus GLO-90 inventory processed **26,475 / 26,475 land tiles** and evaluated **5,852,396 terrain windows**, retaining 1,200 candidates per target. The latest committed environmental-screen build (generated 2 December 2026) processed **2,391 / 2,400 retained candidate windows (99.625%)** with the 2023 Impact Observatory / Esri land-cover layer. The remaining nine have no usable land-cover record; cloud-obscured and low-validity observations are tracked separately as unresolved, not treated as failures.
