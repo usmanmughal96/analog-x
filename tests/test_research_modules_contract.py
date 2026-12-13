@@ -758,13 +758,13 @@ class QuantumScalingCheckpointContractTests(unittest.TestCase):
             "partial_qaoa_4_and_6_completed_qaoa_8_cancelled_classical_4_6_8_completed",
         )
         self.assertEqual(
-            pilot["pending_candidate_result"]["status"],
+            pilot["qaoa_8_candidate_result"]["status"],
             "cancelled_without_qaoa_result",
         )
         self.assertEqual(
-            pilot["pending_candidate_result"]["workflow_job_conclusion"],
+            pilot["qaoa_8_candidate_result"]["workflow_job_conclusion"],
             "cancelled",
         )
-        self.assertFalse(pilot["pending_candidate_result"]["result_artifact_created"])
-        self.assertTrue(pilot["pending_candidate_result"]["classical_checkpoint_available"])
+        self.assertFalse(pilot["qaoa_8_candidate_result"]["result_artifact_created"])
+        self.assertTrue(pilot["qaoa_8_candidate_result"]["classical_checkpoint_available"])
 
