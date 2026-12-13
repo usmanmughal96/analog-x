@@ -2,6 +2,8 @@
 
 **Status: draft only. Do not send until the project owner completes the reviewer data-handling notice and confirms the compensation/access terms.**
 
+For a source-backed list of potential contacts and their appropriate review scopes, see the [independent reviewer outreach shortlist](EXTERNAL_REVIEWER_OUTREACH_SHORTLIST_2026-12-13.md). No one on that list has been contacted or agreed to review.
+
 ## Subject
 
 Request for independent technical review of ANALOG-X planetary-analogue research workflow
