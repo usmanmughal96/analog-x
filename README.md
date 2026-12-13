@@ -28,7 +28,9 @@ Built for the **NASA Space Apps Challenge 2026** · Participant project · **Tea
 
 ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
 
-**Public-evidence review (13 December 2026):** an AI-assisted scientific desk review cross-checks the current public release against NASA/USGS guidance and published regional research. It is explicitly **not** an independent human peer review or NASA endorsement. Read the [desk review and action register](docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md) and the [independent reviewer invitation draft](docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md).
+**Review resources:** [AI-assisted public-evidence desk review](docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md) · [independent expert invitation draft (owner completion required)](docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md).
+
+
 
 ### Headline finding: the environmental screen rejects most assessed terrain-only leads
 
@@ -354,15 +356,6 @@ Authoritative API reference: [NASA NTRS OpenAPI](https://ntrs.nasa.gov/api/opena
 ANALOG-X is a research and field-planning prototype, not an operational mission-safety tool. It has two distinct discovery scopes: a completed global Copernicus GLO-90 land-inventory screen (26,475 tiles; 5,852,396 windows) and a finer selected-region GLO-30 analysis across ten curated environments (7,290 windows). The curated ten-site atlas is not itself an exhaustive global GLO-30 search. ~925 m comparison terrain does not resolve rover-scale hazards; the selected MOLA window is coverage-limited; no mineral assays, independent labels, ANALOG-X physical field observations, rover trials or safety certifications are claimed.
 
 Canonical source states live in [data/source_registry.json](data/source_registry.json). See [data sources](docs/DATA_SOURCES.md), [limitations](docs/LIMITATIONS.md) and the [Independent Operational Evidence Phase](docs/INDEPENDENT_OPERATIONAL_EVIDENCE_PHASE.md).
-
-## Public-evidence scientific desk review — 13 December 2026
-
-A structured AI-assisted desk review has cross-checked the public project snapshot against NASA Space Apps judging guidance, USGS terrestrial-analogue resources, a published analogue-site assessment framework, and published Chagai / Hamun-i-Mashkel / Hispar research. It identifies strengths, scientific risks, provisional criterion assessments, site-specific evidence boundaries and a prioritised action register.
-
-**This is not an independent human review, a NASA assessment, or an endorsement.** The repository still records 96 terrain cases and 41 ATFA cases with zero external decisions, and zero ANALOG-X physical field records. The desk review is not a reviewer decision and is not included in those counts.
-
-- [Read the public-evidence scientific desk review](docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md)
-- [Independent reviewer invitation draft — owner completion required before sending](docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md)
 
 ## Next research phase: mission-operational evidence
 
