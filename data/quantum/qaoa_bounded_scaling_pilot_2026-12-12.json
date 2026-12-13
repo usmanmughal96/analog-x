@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Quantum Mission Design Lab",
   "title": "12 December 2026 bounded QAOA scaling and solver-status snapshot",
-  "status": "partial_4_and_6_completed_8_candidate_run_pending",
+  "status": "partial_qaoa_4_and_6_completed_qaoa_8_cancelled_classical_4_6_8_completed",
   "generated_from": {
     "main_commit": "2fff24a2970584b0f101785780f19df997243d62",
     "qaoa_scaling_workflow_run": 49008698184,
@@ -10,19 +10,40 @@
     "candidate_reports": [
       {
         "candidate_count": 4,
-        "artifact_id": 16631034407,
-        "artifact_name": "analogx-qaoa-scaling-4-49008698184"
+        "artifact_id": 16633089444,
+        "artifact_name": "analogx-qaoa-scaling-4-49012459919"
       },
       {
         "candidate_count": 6,
-        "artifact_id": 16631488228,
-        "artifact_name": "analogx-qaoa-scaling-6-49008698184"
+        "artifact_id": 16633627805,
+        "artifact_name": "analogx-qaoa-scaling-6-49012459919"
       }
     ],
     "classical_milp_workflow_run": 49008697466,
     "classical_milp_artifact_id": 16631297305,
     "matched_qaoa_artifact_id": 16631766176,
-    "convergence_artifact_id": 16630689784
+    "convergence_artifact_id": 16630689784,
+    "latest_scaling_workflow_run": 49012459919,
+    "latest_scaling_workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49012459919",
+    "latest_repository_commit": "b4abea2af2a9075fee9bfadd81de62a1456bb766",
+    "classical_checkpoint_workflow_run": 49012459919,
+    "classical_checkpoint_artifacts": [
+      {
+        "candidate_count": 4,
+        "artifact_id": 16632937748,
+        "artifact_name": "analogx-classical-baseline-4-49012459919"
+      },
+      {
+        "candidate_count": 6,
+        "artifact_id": 16632827851,
+        "artifact_name": "analogx-classical-baseline-6-49012459919"
+      },
+      {
+        "candidate_count": 8,
+        "artifact_id": 16633735681,
+        "artifact_name": "analogx-classical-baseline-8-49012459919"
+      }
+    ]
   },
   "bounded_scaling_design": {
     "synthetic_problem_seed": 20261210,
@@ -114,7 +135,9 @@
             "optimizer_success": false
           }
         ]
-      }
+      },
+      "qaoa_artifact_id": 16633089444,
+      "classical_checkpoint_artifact_id": 16632937748
     },
     {
       "candidate_count": 6,
@@ -176,18 +199,26 @@
             "optimizer_success": false
           }
         ]
-      }
+      },
+      "qaoa_artifact_id": 16633627805,
+      "classical_checkpoint_artifact_id": 16632827851
     }
   ],
   "pending_candidate_result": {
     "candidate_count": 8,
-    "status": "running_at_snapshot",
-    "workflow_job_id": 150742356015,
-    "workflow_job_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49008698184",
+    "status": "cancelled_without_qaoa_result",
+    "workflow_run_id": 49012459919,
+    "workflow_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49012459919",
+    "workflow_job_id": 150757717401,
+    "workflow_job_conclusion": "cancelled",
+    "configured_job_timeout_minutes": 45,
     "last_observed_step": "Run matched 8-candidate exact/MILP/QAOA study",
     "result_artifact_created": false,
-    "exact_milp_or_qaoa_outcome": null,
-    "instruction": "Do not infer or extrapolate an 8-candidate result from the 4- and 6-candidate outputs. Update this file only after the independent 8-candidate job uploads its JSON artifact."
+    "qaoa_outcome": null,
+    "classical_checkpoint_available": true,
+    "classical_checkpoint_file": "qaoa_classical_scaling_checkpoint_2026-12-12.json",
+    "classical_checkpoint_artifact_id": 16633735681,
+    "instruction": "Do not infer a QAOA 8-candidate outcome. The independent exact/MILP result is complete and recorded separately; no QAOA report was uploaded."
   },
   "separate_higher_budget_convergence_study": {
     "source_artifact_id": 16630689784,
@@ -279,6 +310,126 @@
     "The bounded two-seed QAOA pilot is not an optimizer-convergence study; the separate 4-candidate 4/20/60 study addresses optimizer budget on one fixed toy problem.",
     "QAOA runs use ideal local Qiskit statevector simulation; no IBM QPU, hardware noise, queue, calibration or hardware job is involved.",
     "No quantum speedup or quantum advantage is claimed.",
-    "The separate Qiskit 12-seed initialization and sensitivity workflow is still running at this snapshot; do not imply all experiments in that workflow are complete."
-  ]
+    "The separate Qiskit 12-seed initialization and sensitivity workflow is still running at this snapshot; do not imply all experiments in that workflow are complete.",
+    "The 8-candidate exact/MILP checkpoint completed and proved the finite-input optimum, but the separate 8-candidate QAOA job was cancelled without uploading a report."
+  ],
+  "classical_checkpoint_results": [
+    {
+      "candidate_count": 4,
+      "synthetic_seed": 20261210,
+      "selected_site_count": 2,
+      "budget_units": 15,
+      "qubo_binary_variable_count": 8,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 6,
+        "feasible_combinations": 6,
+        "optimal_objective": -11.315999999991618,
+        "selected_sites": [
+          "synthetic_site_001",
+          "synthetic_site_004"
+        ]
+      },
+      "milp": {
+        "solver": "scipy.optimize.milp / HiGHS",
+        "status": "optimal",
+        "status_code": 0,
+        "proved_optimal": true,
+        "matches_exact": true,
+        "objective_energy": -11.315999999991618,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "binary_variables": 10,
+        "site_variables": 4,
+        "pair_product_auxiliary_variables": 6,
+        "constraint_rows": 20,
+        "scipy_version": "1.18.1"
+      },
+      "provenance": {
+        "workflow_run_id": 49012459919,
+        "classical_artifact_id": 16632937748,
+        "qaoa_artifact_id": 16633089444
+      }
+    },
+    {
+      "candidate_count": 6,
+      "synthetic_seed": 20261210,
+      "selected_site_count": 2,
+      "budget_units": 12,
+      "qubo_binary_variable_count": 10,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 15,
+        "feasible_combinations": 15,
+        "optimal_objective": -9.506499999988591,
+        "selected_sites": [
+          "synthetic_site_002",
+          "synthetic_site_005"
+        ]
+      },
+      "milp": {
+        "solver": "scipy.optimize.milp / HiGHS",
+        "status": "optimal",
+        "status_code": 0,
+        "proved_optimal": true,
+        "matches_exact": true,
+        "objective_energy": -9.506499999988591,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "binary_variables": 21,
+        "site_variables": 6,
+        "pair_product_auxiliary_variables": 15,
+        "constraint_rows": 47,
+        "scipy_version": "1.18.1"
+      },
+      "provenance": {
+        "workflow_run_id": 49012459919,
+        "classical_artifact_id": 16632827851,
+        "qaoa_artifact_id": 16633627805
+      }
+    },
+    {
+      "candidate_count": 8,
+      "synthetic_seed": 20261210,
+      "selected_site_count": 2,
+      "budget_units": 11,
+      "qubo_binary_variable_count": 12,
+      "exact": {
+        "status": "optimal_for_this_finite_input",
+        "combinations_checked": 28,
+        "feasible_combinations": 27,
+        "optimal_objective": -12.882999999987078,
+        "selected_sites": [
+          "synthetic_site_003",
+          "synthetic_site_006"
+        ]
+      },
+      "milp": {
+        "solver": "scipy.optimize.milp / HiGHS",
+        "status": "optimal",
+        "status_code": 0,
+        "proved_optimal": true,
+        "matches_exact": true,
+        "objective_energy": -12.882999999987078,
+        "mip_relative_gap": 0,
+        "mip_node_count": 1,
+        "binary_variables": 36,
+        "site_variables": 8,
+        "pair_product_auxiliary_variables": 28,
+        "constraint_rows": 86,
+        "scipy_version": "1.18.1"
+      },
+      "provenance": {
+        "workflow_run_id": 49012459919,
+        "classical_artifact_id": 16633735681,
+        "qaoa_artifact_id": null
+      }
+    }
+  ],
+  "qaoa_8_job_status": {
+    "status": "cancelled_no_qaoa_artifact",
+    "workflow_run_id": 49012459919,
+    "workflow_job_id": 150757717401,
+    "artifact_id": null
+  }
 }
