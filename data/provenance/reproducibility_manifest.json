@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-12T18:51:01+00:00",
-  "repository_commit_before_manifest_commit": "b4abea2af2a9075fee9bfadd81de62a1456bb766",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-13T03:50:41+00:00",
+  "repository_commit_before_manifest_commit": "4aa17c93c16f14cd95f231a989f5e29f65826bc9",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 535,
+  "file_count": 536,
   "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 82595,
-      "sha256": "7799518b4e8fa5de8bd10b8e49e886ee47d9998e164a73f5ae9e3c6c3b9dc9d0",
+      "size_bytes": 82340,
+      "sha256": "b92a3c2f5792071dee6da06878ba8a20b7d1195e6efad815dadb49930a8d3d3d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -986,8 +986,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 57157,
-      "sha256": "3ec708cfd28f30def9ccaf64d49b37d9f6103aa329aebf3ed629aacefa4b8b61",
+      "size_bytes": 57438,
+      "sha256": "6927911a94db4395a5477d9f3860afec3e8b2779c38ae6d1cb22ecabd0d891b9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1742,8 +1742,14 @@
     },
     {
       "path": "data/quantum/qaoa_bounded_scaling_pilot_2026-12-12.json",
-      "size_bytes": 9491,
-      "sha256": "6f8d1ac46d65b1b757baf8a57cf60e5e6aba16aabb30e748de1494dca3791056",
+      "size_bytes": 14266,
+      "sha256": "295c1918335e2dca81f0016dd33ddd084711018d8513269a4da41423d2e6a4d8",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/quantum/qaoa_classical_scaling_checkpoint_2026-12-12.json",
+      "size_bytes": 5941,
+      "sha256": "ea5a120c0a0176db6dd413b88b6bc6f3725d4f87e3845df9c44a9a1c3ea52142",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2157,7 +2163,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "2e478bf8f63fe5962897a846a7e73f61a8119dfaca3eb5f6c5d6159a8c3ab4e2",
+      "sha256": "dafd0c301bb717a809b68c9e161d676d51969aea01ffee563876c7ac4aa67990",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2936,8 +2942,8 @@
     },
     {
       "path": "docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md",
-      "size_bytes": 33628,
-      "sha256": "dd12eb13f390ab24d6b6f60aeda761a63d52a2a905e21f7d37372cce9a8e4e46",
+      "size_bytes": 33869,
+      "sha256": "b1c090bfaa40863003fc62a7f308a42ce7babaeb3d3a0f7847d02c89622d3daa",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3224,8 +3230,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS_AND_REMAINING_GATES_2026-12-11.md",
-      "size_bytes": 18324,
-      "sha256": "e0f7c0ed2f1aa76a7ab5b1b74d183f2166b08b0c3c3181f109580d5312bfa9da",
+      "size_bytes": 18522,
+      "sha256": "8d9ce5db3eb01e0cb5631d6425dc9eb5b4c775b09aff0ebd3ea4a8161793881a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3236,8 +3242,8 @@
     },
     {
       "path": "docs/QUANTUM_RESEARCH_RESULTS_2026-12-12.md",
-      "size_bytes": 9706,
-      "sha256": "b04addd4f991b13893214cb0b7c7f821c347209832337ab64660b311d979c50c",
+      "size_bytes": 11679,
+      "sha256": "d7dba417861ed163b06dbe8671cb47abfb783e864f17a7ab3e1c8a3617a84ce4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3944,8 +3950,8 @@
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 39651,
-      "sha256": "e637845bbba354dacfe7e482f6eddbc5c61fb07af6a65cb3801294c2b50eacdc",
+      "size_bytes": 42004,
+      "sha256": "b5a4d6cd7d58f28daa9bd356c3e891ac0ed5d9d05b82addaf33cfc22c19f7d52",
       "evidence_class_hint": "method_or_documentation"
     },
     {
