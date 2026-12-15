@@ -49,8 +49,8 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
     def test_full_corpus_retrieval_baseline_and_source_presence(self) -> None:
         report = build_report()
         self.assertEqual(report["corpus"]["combined_documents"], 19)
-        self.assertEqual(report["corpus"]["supplemental_passages"], 189)
-        self.assertEqual(report["corpus"]["combined_passages"], 356)
+        self.assertEqual(report["corpus"]["supplemental_passages"], 192)
+        self.assertEqual(report["corpus"]["combined_passages"], 359)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
