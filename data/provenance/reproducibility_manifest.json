@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-15T18:29:56+00:00",
-  "repository_commit_before_manifest_commit": "b71309b64b4ca4a5e725b95d46ba5c2c1f603628",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-15T18:33:29+00:00",
+  "repository_commit_before_manifest_commit": "997330567bbbd9f1f39bb70924ace94587b9e1d6",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 85786,
-      "sha256": "7bcec23a6b2779edd233ca3b0a608e2fa32ac0ff576a700b77ec14bde2205c9e",
+      "size_bytes": 85940,
+      "sha256": "6befc591d62426b14b0a5acf07c3d892a4acc01f7102f3c3f1f75c5651b71e97",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2247,7 +2247,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "2eb0f5176b51cafbf091fe1c8cef6d2ff799a5cd0c8c66a620eada6fdacde260",
+      "sha256": "8359aa25f114e814694f30f10463d04e985c3ad65cfec8592c737d88ccb6f2be",
       "evidence_class_hint": "processed_or_derived"
     },
     {
