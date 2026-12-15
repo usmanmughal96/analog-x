@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "title": "14 December 2026 paired-seed QAOA convergence and solution-quality follow-up",
+  "status": "completed_six_synthetic_runs",
+  "generated_date": "2026-12-14",
+  "provenance": {
+    "workflow_run_id": 49306984398,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49306984398",
+    "workflow_file": ".github/workflows/qaoa-quality-followup.yml",
+    "source_commit": "2dbbe7103479bef7669263845e07d32fbae57908",
+    "artifacts": {
+      "candidate_4": 16762171793,
+      "candidate_6": 16762506654,
+      "candidate_8": 16762977745
+    },
+    "all_three_candidate_jobs_successful": true,
+    "confirmation_run": {
+      "workflow_run_id": 49307597731,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49307597731",
+      "confirming_commit": "c326c86d613d3c17974d88ee64559363919481ac",
+      "artifacts": {
+        "candidate_4": 16761888185,
+        "candidate_6": 16762522357,
+        "candidate_8": 16761952517
+      },
+      "confirmation_result": "All six seed-level exact gaps, feasible-shot counts, and actual objective-evaluation counts matched the original successful run. Runner-dependent wall-clock timings were not pooled with the original snapshot."
+    },
+    "single_runner_confirmation": {
+      "workflow_run_id": 49364512513,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49364512513",
+      "artifact_id": 16797885111,
+      "source_commit": "9b033bf305728641fe6fa5fb2aa512a2659ef088",
+      "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+      "dependency_lock": "quantum/requirements-lock-ubuntu-26.04-py312.txt",
+      "result": "The two seeded_random results at each candidate size matched the earlier six-run quality report exactly: 4/6 exact recoveries. Both fixed and seeded_random were executed on the same runner in this workflow, enabling a valid within-candidate initialization comparison.",
+      "same_runner_replay_checks": 6,
+      "objective_trace_max_delta": 0,
+      "sample_distributions_identical": true,
+      "statevector_preflight_max_delta": 0
+    },
+    "twelve_seed_single_runner_extension": {
+      "workflow_run_id": 49365439130,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49365439130",
+      "artifact_id": 16796561702,
+      "artifact_name": "analogx-qaoa-single-runner-comparison-49365439130",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "dependency_lock": "quantum/requirements-lock-ubuntu-26.04-py312.txt",
+      "initialization_results_report": "data/quantum/qaoa_initialization_comparison_2026-12-14.json",
+      "result": "The seeded-random 2-seed pilot (4/6) was extended to 12 seeds per candidate size on one runner, yielding 15/36 exact recoveries across the three candidate pools.",
+      "supersedes_two_seed_snapshot": true
+    },
+    "intel_host_replication": {
+      "workflow_run_id": 49366304633,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49366304633",
+      "artifact_id": 16796742164,
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "result": {
+        "fixed_exact_recoveries": 16,
+        "runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "feasible_shots": {
+        "fixed": 330,
+        "seeded_random": 299,
+        "total_shots_per_method": 18432
+      },
+      "same_runner_replay_pairs": 6,
+      "all_replays_identical": true
+    },
+    "intel_8573c_replication": {
+      "workflow_run_id": 49366304633,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49366304633",
+      "artifact_id": 16796742164,
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "results": {
+        "fixed_exact_recoveries": 16,
+        "fixed_runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "feasible_shots": {
+        "fixed": 330,
+        "seeded_random": 299,
+        "total_shots_per_method": 18432
+      },
+      "same_runner_replay_pairs": 6,
+      "all_replays_identical": true
+    },
+    "intel_8370c_latest_head_replication": {
+      "workflow_run_id": 49367296394,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49367296394",
+      "artifact_id": 16798592841,
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "results": {
+        "fixed_exact_recoveries": 16,
+        "fixed_runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "within_host_replay_pairs": 6,
+      "all_replays_identical": true,
+      "same_as_intel_8573c_objective_traces": true,
+      "same_as_intel_8573c_sample_distributions": true
+    },
+    "intel_6975pc_latest_head_replication": {
+      "workflow_run_id": 49368260789,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49368260789",
+      "artifact_id": 16798347227,
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "results": {
+        "fixed_exact_recoveries": 16,
+        "fixed_runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "same_runner_replay_pairs": 6,
+      "all_replays_identical": true,
+      "same_as_intel_8573c_and_8370c_objective_traces": true,
+      "same_as_intel_8573c_and_8370c_sample_distributions": true
+    }
+  },
+  "experiment_design": {
+    "synthetic_problem_seed": 20261210,
+    "candidate_counts": [
+      4,
+      6,
+      8
+    ],
+    "selected_site_count": 2,
+    "qaoa_repetitions": 1,
+    "initialization": "seeded_random",
+    "qaoa_seeds": [
+      7,
+      42
+    ],
+    "cobyla_maxiter": 20,
+    "shots_per_seed": 512,
+    "milp_time_limit_seconds": 10,
+    "execution": "Two seeds run sequentially in one process for each candidate count.",
+    "objective_function": "Same deterministic synthetic objective builder as exact enumeration and hard-constrained SciPy/HiGHS MILP.",
+    "hardware": {
+      "qiskit_hardware_used": false,
+      "hardware_job_submitted": false,
+      "device_noise_modelled": false,
+      "quantum_advantage_claimed": false
+    }
+  },
+  "cases": [
+    {
+      "candidate_count": 4,
+      "qubits": 8,
+      "exact_combinations_checked": 6,
+      "exact_objective": -11.315999999991618,
+      "milp": {
+        "status": "optimal",
+        "proved_optimal": true,
+        "relative_gap": 0,
+        "solver_time_ms": [
+          7.877,
+          11.769
+        ]
+      },
+      "runs": [
+        {
+          "seed": 7,
+          "objective_evaluations": 18,
+          "optimizer_iterations": 18,
+          "optimizer_success": true,
+          "feasible_shots": 6,
+          "shots": 512,
+          "feasible_shot_fraction": 0.01171875,
+          "best_feasible_energy_gap_from_exact": 0,
+          "exact_optimum_recovered": true,
+          "local_qaoa_total_ms": 430.41,
+          "sampling_elapsed_ms": 9.452,
+          "objective_elapsed_ms": [
+            6.642,
+            6.003,
+            5.95,
+            6.693,
+            6.673,
+            6.452,
+            6.868,
+            5.885,
+            7.005,
+            6.667,
+            5.93,
+            6.783,
+            6.918,
+            6.187,
+            10.987,
+            8.565,
+            8.504,
+            8.61
+          ]
+        },
+        {
+          "seed": 42,
+          "objective_evaluations": 19,
+          "optimizer_iterations": 19,
+          "optimizer_success": true,
+          "feasible_shots": 14,
+          "shots": 512,
+          "feasible_shot_fraction": 0.02734375,
+          "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+          "exact_optimum_recovered": false,
+          "local_qaoa_total_ms": 175.517,
+          "sampling_elapsed_ms": 6.553,
+          "objective_elapsed_ms": [
+            5.979,
+            5.773,
+            5.846,
+            5.751,
+            5.887,
+            5.89,
+            5.831,
+            5.902,
+            6.07,
+            6.969,
+            7.067,
+            5.917,
+            5.914,
+            7.176,
+            7.163,
+            6.864,
+            7.239,
+            6.953,
+            6.712
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_count": 6,
+      "qubits": 10,
+      "exact_combinations_checked": 15,
+      "exact_objective": -9.506499999988591,
+      "milp": {
+        "status": "optimal",
+        "proved_optimal": true,
+        "relative_gap": 0,
+        "solver_time_ms": [
+          17.275,
+          17.16
+        ]
+      },
+      "runs": [
+        {
+          "seed": 7,
+          "objective_evaluations": 19,
+          "optimizer_iterations": 19,
+          "optimizer_success": true,
+          "feasible_shots": 13,
+          "shots": 512,
+          "feasible_shot_fraction": 0.025390625,
+          "best_feasible_energy_gap_from_exact": 0,
+          "exact_optimum_recovered": true,
+          "local_qaoa_total_ms": 435.289,
+          "sampling_elapsed_ms": 10.85,
+          "objective_elapsed_ms": [
+            8.69,
+            7.707,
+            7.715,
+            8.087,
+            7.913,
+            8.008,
+            7.925,
+            7.797,
+            8.103,
+            7.886,
+            7.904,
+            7.928,
+            7.965,
+            8.229,
+            7.993,
+            8.112,
+            8.211,
+            8.261,
+            8.157
+          ]
+        },
+        {
+          "seed": 42,
+          "objective_evaluations": 19,
+          "optimizer_iterations": 19,
+          "optimizer_success": true,
+          "feasible_shots": 9,
+          "shots": 512,
+          "feasible_shot_fraction": 0.017578125,
+          "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+          "exact_optimum_recovered": false,
+          "local_qaoa_total_ms": 207.207,
+          "sampling_elapsed_ms": 10.439,
+          "objective_elapsed_ms": [
+            7.732,
+            7.663,
+            7.741,
+            8.031,
+            7.992,
+            8.022,
+            7.863,
+            7.608,
+            7.878,
+            7.863,
+            7.919,
+            7.92,
+            7.856,
+            8.337,
+            8.799,
+            8.456,
+            8.285,
+            8.436,
+            8.167
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_count": 8,
+      "qubits": 12,
+      "exact_combinations_checked": 28,
+      "exact_feasible_combinations": 27,
+      "exact_objective": -12.882999999987078,
+      "milp": {
+        "status": "optimal",
+        "proved_optimal": true,
+        "relative_gap": 0,
+        "solver_time_ms": [
+          15.022,
+          14.185
+        ]
+      },
+      "runs": [
+        {
+          "seed": 7,
+          "objective_evaluations": 20,
+          "optimizer_iterations": 20,
+          "optimizer_success": false,
+          "feasible_shots": 4,
+          "shots": 512,
+          "feasible_shot_fraction": 0.0078125,
+          "best_feasible_energy_gap_from_exact": 0,
+          "exact_optimum_recovered": true,
+          "local_qaoa_total_ms": 375.654,
+          "sampling_elapsed_ms": 24.031,
+          "objective_elapsed_ms": [
+            8.06,
+            7.238,
+            7.067,
+            7.151,
+            7.192,
+            7.226,
+            7.24,
+            7.388,
+            7.254,
+            7.32,
+            7.348,
+            7.207,
+            7.236,
+            7.236,
+            7.319,
+            8.025,
+            7.368,
+            7.36,
+            7.396,
+            7.378
+          ]
+        },
+        {
+          "seed": 42,
+          "objective_evaluations": 20,
+          "optimizer_iterations": 20,
+          "optimizer_success": false,
+          "feasible_shots": 4,
+          "shots": 512,
+          "feasible_shot_fraction": 0.0078125,
+          "best_feasible_energy_gap_from_exact": 0,
+          "exact_optimum_recovered": true,
+          "local_qaoa_total_ms": 202.58,
+          "sampling_elapsed_ms": 20.503,
+          "objective_elapsed_ms": [
+            7.078,
+            7.429,
+            7.252,
+            7.391,
+            7.327,
+            7.216,
+            7.342,
+            7.543,
+            7.5,
+            7.4,
+            7.305,
+            7.414,
+            7.424,
+            7.535,
+            7.59,
+            7.414,
+            7.585,
+            7.648,
+            7.545,
+            7.661
+          ]
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "total_runs": 6,
+    "exact_optimum_recoveries": 4,
+    "exact_optimum_recovery_rate": 0.666667,
+    "exact_recoveries_by_candidate_count": {
+      "4": 1,
+      "6": 1,
+      "8": 2
+    },
+    "qaoa_feasible_shots_by_run": [
+      6,
+      14,
+      13,
+      9,
+      4,
+      4
+    ],
+    "total_shots_per_run": 512,
+    "feasible_shot_fraction_range": [
+      0.0078125,
+      0.02734375
+    ],
+    "milp_optimality_proved_all_six_runs": true,
+    "milp_relative_gap_all_six_runs": 0,
+    "objective_evaluations_by_run": [
+      18,
+      19,
+      19,
+      19,
+      20,
+      20
+    ]
+  },
+  "interpretation": {
+    "improvement": "With a higher 20-evaluation budget and 512 shots, the best feasible sample equalled the finite-input exact optimum in four of six seed/candidate-size runs. Both 8-candidate seeds recovered the exact optimum in their sampled feasible sets.",
+    "missed_cases": "The 4-candidate seed 42 retained a 0.2455 objective gap; the 6-candidate seed 42 retained a 0.5830 gap.",
+    "low_feasibility": "Only 4–14 of 512 shots were feasible in each run (0.78%–2.73%). Exact recovery here means that at least one sampled feasible bitstring matched the finite exact optimum; it does not mean the optimizer reliably finds it.",
+    "early_stopping": "COBYLA stopped after 18–20 objective evaluations under a maxiter of 20. The recorded count varies because early termination is allowed; the workflow checks the actual count rather than requiring a fixed call total.",
+    "optimizer_flag": "The 8-candidate optimizer reported success=false at the evaluation cap, although its best feasible sampled bitstring matched exact enumeration in both seeds. The termination flag and sampled-solution quality are distinct measures.",
+    "runtime": "Each run completed in the current CI environment. First-run/import effects make total local_qaoa wall times variable; event-level objective and sampler traces are more useful than total wall time.",
+    "twelve_seed_extension": "The earlier two-seed pilot is preliminary. The subsequent 12-seed single-runner comparison is the broader seeded-random quality evidence: 15/36 exact recoveries (8/12 at four candidates, 5/12 at six, 2/12 at eight). See qaoa_initialization_comparison_2026-12-14.json for the matched fixed-versus-random results.",
+    "cross_host_sensitivity": "The AMD EPYC 7763 run gave 14/36 fixed and 15/36 seeded-random recoveries. Three Intel Xeon hosts (8573C, 8370C, 6975P-C) each gave 16/36 for both methods; the Intel runs reproduced all 72 objective traces and sample distributions exactly across host models. The AMD/Intel pair differed in later optimizer trajectories. Results are host-specific and not pooled."
+  },
+  "interpretation_limits": [
+    "Two seeds per candidate count are a small exploratory pilot, not a statistically reliable estimate of expected solution quality.",
+    "All sites, objective coefficients, priorities and costs are synthetic.",
+    "Exact enumeration and HiGHS prove the finite synthetic mathematical optimum only.",
+    "The QAOA simulator is an ideal local Qiskit statevector path; no IBM QPU, noise model, hardware queue or calibration is used.",
+    "No speedup, quantum advantage, field-campaign recommendation, mission approval or planetary analogue validity is demonstrated."
+  ]
+}

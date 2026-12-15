@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 try:
     from .field_campaign_qubo import build_model, solve_exact
@@ -27,6 +28,7 @@ def run_local_qaoa(
     maxiter: int = 80,
     seed: int = 7,
     initialization: str = "fixed",
+    progress_callback: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     if reps < 1 or shots < 1 or maxiter < 1:
         raise ValueError("reps, shots and maxiter must be positive")
@@ -43,12 +45,29 @@ def run_local_qaoa(
             "Install quantum/requirements.txt to run the local Qiskit statevector experiment."
         ) from exc
 
+    def emit_progress(event: str, **details: Any) -> None:
+        if progress_callback is not None:
+            progress_callback({"event": event, **details})
+
+    operator_started = time.perf_counter()
     observable = to_sparse_pauli_op(model)
+    operator_build_ms = (time.perf_counter() - operator_started) * 1000.0
+
     # Qiskit recommends flatten=True for execution; nested ansatz gates can make
     # parameter binding disproportionately expensive as the QUBO grows.
+    ansatz_started = time.perf_counter()
     ansatz = QAOAAnsatz(cost_operator=observable, reps=reps, flatten=True)
+    ansatz_build_ms = (time.perf_counter() - ansatz_started) * 1000.0
     # Sort by stable parameter name so bindings do not depend on process hash order.
     parameters = sorted(ansatz.parameters, key=lambda parameter: parameter.name)
+    emit_progress(
+        "circuit_prepared",
+        operator_build_ms=round(operator_build_ms, 3),
+        ansatz_build_ms=round(ansatz_build_ms, 3),
+        qubit_count=ansatz.num_qubits,
+        parameter_count=len(parameters),
+        pauli_term_count=len(observable),
+    )
     if len(parameters) != 2 * reps:
         raise RuntimeError(
             f"Expected {2 * reps} QAOA parameters for reps={reps}; received {len(parameters)}"
@@ -60,15 +79,37 @@ def run_local_qaoa(
     objective_trace: list[float] = []
 
     def objective(values: Any) -> float:
+        evaluation = len(objective_trace) + 1
+        objective_started = time.perf_counter()
+        emit_progress("objective_started", evaluation=evaluation)
+
+        binding_started = time.perf_counter()
         bound = ansatz.assign_parameters(
             {parameter: float(value) for parameter, value in zip(parameters, values)},
             inplace=False,
         )
+        binding_ms = (time.perf_counter() - binding_started) * 1000.0
+        emit_progress(
+            "objective_parameters_bound",
+            evaluation=evaluation,
+            binding_ms=round(binding_ms, 3),
+        )
+
+        expectation_started = time.perf_counter()
         pub_result = estimator.run([(bound, observable)]).result()[0]
         energy = float(np.asarray(pub_result.data.evs).item())
+        expectation_ms = (time.perf_counter() - expectation_started) * 1000.0
         if not np.isfinite(energy):
             raise ValueError("StatevectorEstimator returned a non-finite objective value")
         objective_trace.append(energy)
+        emit_progress(
+            "objective_completed",
+            evaluation=evaluation,
+            binding_ms=round(binding_ms, 3),
+            expectation_ms=round(expectation_ms, 3),
+            objective_elapsed_ms=round((time.perf_counter() - objective_started) * 1000.0, 3),
+            expected_energy=energy,
+        )
         return energy
 
     # The default matches the hardware runner convention; seeded_random enables a
@@ -77,12 +118,66 @@ def run_local_qaoa(
         initial = np.asarray([np.pi / 2] * reps + [np.pi] * reps, dtype=float)
     else:
         initial = np.random.default_rng(seed).uniform(0.0, 2.0 * np.pi, size=2 * reps)
+    # Qiskit's reference StatevectorEstimator is exact for unitary circuits.
+    # Verify that premise in-process before handing the objective to COBYLA.
+    # This isolates estimator stochasticity from optimizer/platform sensitivity.
+    preflight_bound = ansatz.assign_parameters(
+        {parameter: float(value) for parameter, value in zip(parameters, initial)},
+        inplace=False,
+    )
+    preflight_values = []
+    preflight_started = time.perf_counter()
+    for _ in range(2):
+        preflight_result = estimator.run([(preflight_bound, observable)]).result()[0]
+        preflight_values.append(float(np.asarray(preflight_result.data.evs).item()))
+    preflight_elapsed_ms = (time.perf_counter() - preflight_started) * 1000.0
+    preflight_delta = abs(preflight_values[0] - preflight_values[1])
+    non_unitary_operations = [
+        instruction.operation.name
+        for instruction in ansatz.data
+        if instruction.operation.name in {"measure", "reset", "initialize"}
+    ]
+    emit_progress(
+        "statevector_determinism_preflight",
+        repeated_expectation_values=preflight_values,
+        max_absolute_delta=preflight_delta,
+        elapsed_ms=round(preflight_elapsed_ms, 3),
+        non_unitary_operations=non_unitary_operations,
+        expected_to_be_exact=not non_unitary_operations,
+    )
+    if non_unitary_operations:
+        raise RuntimeError(
+            "The local QAOA objective circuit must be unitary before measurement; "
+            f"found {non_unitary_operations}"
+        )
+    if preflight_delta > 1e-10:
+        raise RuntimeError(
+            "Repeated exact statevector expectations differed by more than 1e-10; "
+            "refusing to optimize a non-reproducible objective."
+        )
+
+    emit_progress(
+        "optimizer_started",
+        optimizer="SciPy COBYLA",
+        maxiter=maxiter,
+        seed=seed,
+        initialization=initialization,
+    )
+    optimization_started = time.perf_counter()
     optimization = minimize(
         objective,
         initial,
         method="COBYLA",
         options={"maxiter": maxiter, "rhobeg": 0.5},
         tol=1e-3,
+    )
+    optimization_elapsed_ms = (time.perf_counter() - optimization_started) * 1000.0
+    emit_progress(
+        "optimizer_completed",
+        elapsed_ms=round(optimization_elapsed_ms, 3),
+        objective_evaluations=len(objective_trace),
+        iterations=int(getattr(optimization, "nit", len(objective_trace))),
+        success=bool(optimization.success),
     )
 
     optimized = ansatz.assign_parameters(
@@ -92,8 +187,17 @@ def run_local_qaoa(
     measured = optimized.copy()
     measured.measure_all()
     sampler = StatevectorSampler(seed=seed, default_shots=shots)
+    emit_progress("sampling_started", shots=shots)
+    sampling_started = time.perf_counter()
     sampled_result = sampler.run([(measured,)]).result()[0]
+    sampling_elapsed_ms = (time.perf_counter() - sampling_started) * 1000.0
     counts = sampled_result.data.meas.get_counts()
+    emit_progress(
+        "sampling_completed",
+        elapsed_ms=round(sampling_elapsed_ms, 3),
+        shots=sum(int(count) for count in counts.values()),
+        distinct_bitstrings=len(counts),
+    )
     total_shots = sum(int(count) for count in counts.values())
     if total_shots <= 0:
         raise RuntimeError("Local Qiskit sampler returned no measurement shots")
@@ -109,7 +213,15 @@ def run_local_qaoa(
 
     feasible_counts = sum(row["count"] for row in samples if row["feasible"])
     feasible_samples = [row for row in samples if row["feasible"]]
+    emit_progress("exact_baseline_started")
+    exact_started = time.perf_counter()
     exact = solve_exact(model)
+    exact_elapsed_ms = (time.perf_counter() - exact_started) * 1000.0
+    emit_progress(
+        "exact_baseline_completed",
+        elapsed_ms=round(exact_elapsed_ms, 3),
+        combinations_checked=exact["combinations_checked"],
+    )
     best = feasible_samples[0] if feasible_samples else None
     exact_energy = float(exact["qubo_energy"])
     energy_gap = (
@@ -152,6 +264,7 @@ def run_local_qaoa(
             "feasible_shot_fraction": feasible_counts / total_shots,
             "best_feasible_sample": best,
             "top_samples": samples[:10],
+            "all_samples": samples,
         },
         "classical_exact_baseline": exact,
         "comparison": {

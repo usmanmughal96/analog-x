@@ -1,0 +1,90 @@
+name: Science Library retrieval and content audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "demo.html"
+      - "docs/**"
+      - "data/ai/space_intelligence_eval_spec.json"
+      - "scripts/build_science_library.py"
+      - "scripts/build_science_library_supplement.py"
+      - "scripts/evaluate_science_library_retrieval.py"
+      - "tests/test_science_library_retrieval.py"
+      - "tests/test_science_library_supplement.py"
+      - ".github/workflows/science-library-content-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "demo.html"
+      - "docs/**"
+      - "data/ai/space_intelligence_eval_spec.json"
+      - "scripts/build_science_library.py"
+      - "scripts/build_science_library_supplement.py"
+      - "scripts/evaluate_science_library_retrieval.py"
+      - "tests/test_science_library_retrieval.py"
+      - "tests/test_science_library_supplement.py"
+      - ".github/workflows/science-library-content-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  retrieval-and-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Run source-versioning and BM25 retrieval regression tests
+        run: python -m unittest tests.test_science_library_supplement tests.test_science_library_retrieval -v
+      - name: Check primary Science Library index
+        run: python scripts/build_science_library.py --check
+      - name: Rebuild supplemental README index in the CI workspace
+        run: python scripts/build_science_library_supplement.py
+      - name: Generate the current 15-case retrieval audit
+        run: python scripts/evaluate_science_library_retrieval.py --output /tmp/analogx_science_library_retrieval.json
+      - name: Validate README, ScienceBase evidence and seven-slide demo snapshot
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          demo = Path("demo.html").read_text(encoding="utf-8")
+          sciencebase = Path("docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md").read_text(encoding="utf-8")
+          audit = json.loads(Path("/tmp/analogx_science_library_retrieval.json").read_text(encoding="utf-8"))
+          assert "## Evidence snapshot — 14 December 2026" in readme
+          assert "5 CC0 releases · 18 CSVs · 279,351 bytes" in readme
+          sections = re.findall(r"<section\b[^>]*>([\s\S]*?)</section>", demo, flags=re.I)
+          assert len(sections) == 7
+          assert "EVIDENCE & DATA AUDIT 14 DEC 2026" in demo
+          assert "0/6 exact optima" in demo
+          assert "published on `main`" in sciencebase
+          assert "18 CSVs" in sciencebase
+          assert audit["corpus"]["combined_documents"] == 19
+          assert audit["corpus"]["combined_passages"] == 356
+          assert audit["evaluation_spec"]["case_count"] == 15
+          assert audit["evaluation_spec"]["expected_markdown_source_references"] == 17
+          assert audit["evaluation_spec"]["indexed_markdown_source_references"] == 17
+          print(json.dumps({
+              "demo_slides": len(sections),
+              "science_library": audit["corpus"],
+              "retrieval_at_5": audit["metrics_at_k"]["5"],
+              "readme_snapshot": "2026-12-14",
+              "sciencebase_csvs": 18
+          }, indent=2))
+          PY
+      - name: Preserve current retrieval audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-science-library-content-audit-${{ github.run_id }}
+          path: /tmp/analogx_science_library_retrieval.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -106,4 +106,88 @@ The broader Qiskit workflow `49008697466` was still running its 12-seed paired i
 - No real QPU, hardware noise, calibration, hardware queue or hardware execution was used.
 - No quantum speedup, advantage, flight use, field-campaign authorization or planetary analog validity follows from these studies.
 
-**Current conclusion:** exact enumeration and classical MILP prove the finite-input optimum at 4, 6 and 8 candidates. Low-budget local QAOA recovered none of the exact optima at 4 or 6, and the 8-candidate run was cancelled without a report. The next quantum task is to profile and redesign the 8-candidate runtime path before another full run—not to extrapolate a QAOA result from the classical checkpoint. No quantum speedup or advantage is demonstrated.
+**Current conclusion:** exact enumeration and hard-constrained MILP prove the finite-input optimum at 4, 6 and 8 candidates. The original 12 December low-budget QAOA pilot recovered 0/2 optima at 4 and 6; its 8-candidate QAOA job was cancelled without a report. The 14 December 64-shot runtime repeat completed all six 4/6/8 seed runs but recovered 0/6 optima; the old 45-minute cancellation was not reproduced, and its original cause is unknown. A separate 20-evaluation / 512-shot follow-up recovered the exact finite optimum in 4/6 seed runs, but feasible-shot fractions remained low (0.78%–2.73%) and two runs retained nonzero objective gaps. No QPU execution, speedup or quantum advantage is demonstrated.
+
+## Bounded runtime-only QAOA profile — 14 December 2026
+
+A dedicated workflow, `.github/workflows/qaoa-runtime-profile.yml`, now runs a runtime-only profile for the 4-, 6- and 8-candidate synthetic inputs on a main-branch change to the profiling code or by manual dispatch. It records separate timings for problem generation, QUBO construction, sparse-Pauli construction, flattened ansatz construction, parameter binding, one statevector expectation, measurement-circuit construction and a small statevector sample.
+
+This is deliberately **not** an optimizer run: it performs zero COBYLA iterations, does not produce a QAOA solution-quality result, submits no IBM job and makes no speedup/advantage claim.
+
+The PR validation run [49300558638](https://github.com/usmanmughal96/analog-x/actions/runs/49300558638) completed the 4/6/8 circuit profiles using one estimator call and 16 shots. It recorded 8/10/12 qubits and 37/56/79 Pauli terms; the expectation phase took 5.685/6.456/9.511 ms and 16-shot sampling 6.913/11.259/30.747 ms. These are single-run timings, not averages. The machine-readable [profile](../data/quantum/qaoa_runtime_profile_2026-12-14.json) retains provenance.
+
+## Paired-seed instrumented optimizer runtime follow-up — 14 December 2026
+
+Workflow [49304553379](https://github.com/usmanmughal96/analog-x/actions/runs/49304553379) repeated the original bounded configuration **sequentially in one process per candidate size**: synthetic seed 20261210, QAOA seeds 7 and 42, one layer, 64 shots and a two-iteration COBYLA cap. All six runs completed; each made four objective evaluations. Exact enumeration and MILP matched at all sizes, and all six MILP runs proved optimal with zero relative gap.
+
+| Candidates | Qubits | Seed | COBYLA phase (ms) | Slowest objective call (ms) | 64-shot sampler (ms) | Feasible shots | Gap from exact |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 8 | 7 | 34.853 | 7.022 | 5.585 | 1/64 | 0.2455 |
+| 4 | 8 | 42 | 31.200 | 7.321 | 4.898 | 2/64 | 1.6840 |
+| 6 | 10 | 7 | 22.158 | 4.512 | 5.449 | 0/64 | — |
+| 6 | 10 | 42 | 18.378 | 3.902 | 5.596 | 1/64 | 2.5165 |
+| 8 | 12 | 7 | 36.974 | 8.202 | 22.206 | 0/64 | — |
+| 8 | 12 | 42 | 30.712 | 7.041 | 18.404 | 1/64 | 3.6390 |
+
+Parameter binding remained below 0.15 ms per objective call. HiGHS solver-reported times were 8.0/7.8 ms (4 candidates), 10.8/11.8 ms (6), and 12.9/12.6 ms (8). Across all six QAOA runs there were **zero exact-optimum recoveries**; four runs produced at least one feasible sample, but their best samples remained above the exact objective. COBYLA did not report convergence in these deliberately tiny-budget runs.
+
+**Runtime conclusion:** the previous 12 December 8-candidate Actions job was cancelled at its 45-minute limit without uploading a QAOA result. The 14 December paired-seed rerun completed both seeds back-to-back for 4/6/8; the 8-candidate optimizer phase took about 31–37 ms per seed. Thus the old 45-minute behavior was **not reproduced** under the current pinned CI environment. The cancelled run has no phase telemetry, so its original cause cannot be established. This is a runtime diagnostic only—not evidence of useful optimizer quality, quantum advantage or a mission-planning result.
+
+The complete objective-call traces, solver timings and workflow/artifact provenance are preserved in [`data/quantum/qaoa_optimizer_runtime_study_2026-12-14.json`](../data/quantum/qaoa_optimizer_runtime_study_2026-12-14.json).
+
+## Paired-seed higher-budget QAOA quality follow-up — 14 December 2026
+
+The separate [quality-follow-up workflow](https://github.com/usmanmughal96/analog-x/actions/runs/49306984398) reran the same synthetic 4/6/8 candidate pools with one QAOA layer, seeds 7 and 42, **512 shots per seed** and a **20-evaluation COBYLA budget**. Both seeds ran sequentially in one process for each candidate size. Exact enumeration and HiGHS MILP matched and proved optimality for all six finite-input cases, all with zero MILP relative gap.
+
+| Candidates | Seed | Objective evaluations | Feasible shots | Feasible-shot rate | Best feasible gap from exact | Exact optimum sampled? |
+|---:|---:|---:|---:|---:|---:|---|
+| 4 | 7 | 18 | 6 / 512 | 1.17% | 0 | Yes |
+| 4 | 42 | 19 | 14 / 512 | 2.73% | 0.2455 | No |
+| 6 | 7 | 19 | 13 / 512 | 2.54% | 0 | Yes |
+| 6 | 42 | 19 | 9 / 512 | 1.76% | 0.5830 | No |
+| 8 | 7 | 20 | 4 / 512 | 0.78% | 0 | Yes |
+| 8 | 42 | 20 | 4 / 512 | 0.78% | 0 | Yes |
+
+**Result:** four of six seed runs sampled the exact finite-input optimum: one of two at four candidates, one of two at six, and both eight-candidate seeds. The two missed cases retained objective gaps of 0.2455 and 0.5830. Feasible sampling remained sparse, only four to fourteen of 512 shots per run. This is a better best-feasible result than the two-iteration pilot, but it does **not** establish reliable optimizer performance.
+
+COBYLA stopped after 18–20 evaluations, rather than using exactly 20 in every run. It reported `success=false` at both eight-candidate seeds even though each run's best feasible bitstring matched the exact enumerated optimum. Optimizer termination status and sampled solution quality are separate measures; neither should be simplified into a binary “QAOA succeeded” claim.
+
+The six-run metrics are preserved in [`data/quantum/qaoa_quality_followup_2026-12-14.json`](../data/quantum/qaoa_quality_followup_2026-12-14.json). The original quality run [49306984398](https://github.com/usmanmughal96/analog-x/actions/runs/49306984398) was followed by a successful latest-head confirmation [49307597731](https://github.com/usmanmughal96/analog-x/actions/runs/49307597731); all six exact-gap, feasible-shot and evaluation-count outcomes matched. Runner-dependent wall-clock timings are kept as separate snapshots, not pooled. The experiment still uses a single synthetic problem seed per candidate size, two optimizer seeds and ideal local statevector simulation. No IBM QPU, hardware noise, speedup, quantum advantage, field-campaign recommendation or planetary analog validity is demonstrated.
+
+
+
+## Fixed versus seeded-random initialization — 14 December 2026
+
+## Controlled 12-seed runs and cross-host sensitivity
+
+Four separate single-runner [12-seed experiments](https://github.com/usmanmughal96/analog-x/actions/runs/49365439130) ([Intel 8573C](https://github.com/usmanmughal96/analog-x/actions/runs/49366304633), [Intel 8370C](https://github.com/usmanmughal96/analog-x/actions/runs/49367296394), and [latest Intel 6975P-C](https://github.com/usmanmughal96/analog-x/actions/runs/49368260789)) each executed the same 72 primary cases: 12 optimizer seeds, candidate pools of 4/6/8, fixed and seeded-random starts, one QAOA layer, a 20-evaluation COBYLA cap, 512 shots, fully pinned dependencies and single-thread numerical settings. Each run also repeated seed 42 in two fresh processes for each of the six cells.
+
+| CPU host | Candidates | Fixed exact recoveries | Seeded-random exact recoveries |
+|---|---:|---:|---:|
+| AMD EPYC 7763 | 4 | 11 / 12 | 8 / 12 |
+| AMD EPYC 7763 | 6 | 2 / 12 | 5 / 12 |
+| AMD EPYC 7763 | 8 | 1 / 12 | 2 / 12 |
+| **AMD total** | | **14 / 36** | **15 / 36** |
+| Intel Xeon Platinum 8573C | 4 | 11 / 12 | 9 / 12 |
+| Intel Xeon Platinum 8573C | 6 | 2 / 12 | 3 / 12 |
+| Intel Xeon Platinum 8573C | 8 | 3 / 12 | 4 / 12 |
+| **Intel 8573C total** | | **16 / 36** | **16 / 36** |
+| Intel Xeon Platinum 8370C | 4 | 11 / 12 | 9 / 12 |
+| Intel Xeon Platinum 8370C | 6 | 2 / 12 | 3 / 12 |
+| Intel Xeon Platinum 8370C | 8 | 3 / 12 | 4 / 12 |
+| **Intel 8370C total** | | **16 / 36** | **16 / 36** |
+| Intel Xeon 6975P-C | 4 | 11 / 12 | 9 / 12 |
+| Intel Xeon 6975P-C | 6 | 2 / 12 | 3 / 12 |
+| Intel Xeon 6975P-C | 8 | 3 / 12 | 4 / 12 |
+| **Intel 6975P-C total** | | **16 / 36** | **16 / 36** |
+
+Feasible-shot rates stayed low. AMD: 1.60% fixed and 1.56% random. Each Intel run: 1.79% fixed and 1.62% random. The eight-candidate feasible-shot proportions were especially low on every host.
+
+**Interpretation:** the three Intel Xeon runner models reproduced all 72 primary objective traces and complete sample distributions exactly. The AMD EPYC run differed from the Intel 8573C run: 20/72 initial statevector expectations differed by at most (5.82\times10^{-11}), 54/72 full COBYLA objective traces diverged, and 11/72 ended with different evaluation counts. The cause is not isolated, but the CPU host is a measurable numerical covariate.
+
+All six same-host seed-42 replay pairs matched exactly on each run. Thus the experiment is reproducible within a captured host environment; it is not fully host-independent. Across AMD, fixed reached exact in 14/36 and random in 15/36. Across all three Intel runs, each method reached exact in 16/36 every time. There is no stable CPU-independent initialization winner, and the separate host datasets must not be pooled.
+
+The machine-readable [comparison report](../data/quantum/qaoa_initialization_comparison_2026-12-14.json) preserves all host results, 72 seed-level cases per host, CPU/package fingerprints, replay checks, cross-host differences and limitations. The earlier split-job matrix is superseded because fixed/random jobs were assigned to different CPU models. The preliminary two-seed result is also superseded.
+
+Twelve seeds per method/candidate size remain repeated starts on one deterministic synthetic problem per size—not independent environments or mission scenarios. Exact enumeration and MILP prove only those finite synthetic models. No IBM QPU, hardware noise, speedup, quantum advantage, field-campaign recommendation or planetary analog validity is demonstrated.
+
