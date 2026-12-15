@@ -1,24 +1,39 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-14T09:09:42Z",
+  "generated_at_utc": "2026-12-15T15:07:17Z",
   "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
   "pages": [
     {
       "id": "legacy_emis",
       "requested_url": "https://saccs.sgs-suparco.gov.pk/emis/",
-      "status": "http_error",
-      "http_status": 503,
+      "status": "accessible",
+      "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/emis/",
       "content_type": "text/html",
-      "title": "503 Service Unavailable",
+      "title": "AtmosAware (Pakistan)",
       "error": null,
-      "same_host_script_count": 0,
-      "candidate_count": 0,
+      "same_host_script_count": 25,
+      "candidate_count": 1,
       "frame_urls": [],
       "form_actions": [],
-      "same_host_script_urls": [],
-      "client_route_contexts": [],
-      "outbound_link_count": 0
+      "same_host_script_urls": [
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/leaflet.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/jspdf.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/html2canvas.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/chart.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/chartjs-adapter-date-fns.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/js/ds.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/js/mobile.js",
+        "https://saccs.sgs-suparco.gov.pk/emis/libs/bootstrap.bundle.min.js"
+      ],
+      "client_route_contexts": [
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/emis/libs/leaflet.js",
+          "route": "GetFeature",
+          "context": "r:function(t){return this.options.preferCanvas&&Ui(t)||Ki(t)}});var Yi=xi.extend({initialize:function(t,e){xi.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=g(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function(){S(this._container,\"mousedown\",this._onMouseDown,this)},removeHooks:function(){k(this._container,\"mousedown\",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){T(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if"
+        }
+      ],
+      "outbound_link_count": 9
     },
     {
       "id": "legacy_geoforestry",
@@ -295,19 +310,34 @@
     {
       "id": "legacy_coastal",
       "requested_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
-      "status": "http_error",
-      "http_status": 503,
+      "status": "accessible",
+      "http_status": 200,
       "final_url": "https://saccs.sgs-suparco.gov.pk/coastal/",
       "content_type": "text/html",
-      "title": "503 Service Unavailable",
+      "title": "Coastal Dynamics(Pakistan)",
       "error": null,
-      "same_host_script_count": 0,
+      "same_host_script_count": 12,
       "candidate_count": 0,
       "frame_urls": [],
       "form_actions": [],
-      "same_host_script_urls": [],
-      "client_route_contexts": [],
-      "outbound_link_count": 0
+      "same_host_script_urls": [
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chart.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/jspdf.umd.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/html2canvas.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chart.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/chartjs-adapter-date-fns.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/bootstrap.bundle.min.js",
+        "https://saccs.sgs-suparco.gov.pk/coastal/libs/georaster-1.6.0.min.js"
+      ],
+      "client_route_contexts": [
+        {
+          "script": "https://saccs.sgs-suparco.gov.pk/coastal/libs/leaflet.js",
+          "route": "GetFeature",
+          "context": "r:function(t){return this.options.preferCanvas&&Ui(t)||Ki(t)}});var Yi=xi.extend({initialize:function(t,e){xi.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=g(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function(){S(this._container,\"mousedown\",this._onMouseDown,this)},removeHooks:function(){k(this._container,\"mousedown\",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){T(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if"
+        }
+      ],
+      "outbound_link_count": 1
     },
     {
       "id": "environment",
@@ -591,6 +621,13 @@
       "kind": "same_host_script"
     },
     {
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/5/13/22",
+      "found_on": [
+        "legacy_emis"
+      ],
+      "kind": "link_or_form"
+    },
+    {
       "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
       "found_on": [
         "legacy_geoforestry"
@@ -610,7 +647,7 @@
       "kind": "inline_script"
     }
   ],
-  "candidate_count": 15,
+  "candidate_count": 16,
   "reuse_license_verified": false,
   "bulk_data_downloaded": false,
   "ingestion_policy": "Do not ingest candidates until endpoint ownership, public access, schema, coordinate reference system, timestamps, QA, licensing and data-volume constraints are reviewed."
