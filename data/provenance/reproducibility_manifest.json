@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-15T14:58:54+00:00",
-  "repository_commit_before_manifest_commit": "93f948f21e629adda15cf6238fec61e58097f5fe",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-15T18:24:00+00:00",
+  "repository_commit_before_manifest_commit": "c22cad70884685bb2ff7f96b30b94eb322c86a09",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 540,
+  "file_count": 549,
   "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
   "source_registry_records": [
     {
@@ -974,8 +974,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 82569,
-      "sha256": "9d7b5896b1c70b6dd498672d123ca12659d7f55628e4938a8404c76345c222d4",
+      "size_bytes": 85786,
+      "sha256": "36821290d30345995b511cd2564333fc3f1c9e7e2a44cfce20867af8dfaa54e7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -986,8 +986,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 57455,
-      "sha256": "fbd947ca7c3c2c70a35d8b98fc77a6d75448cbdc380c566167c915f484c9e599",
+      "size_bytes": 58560,
+      "sha256": "09a31fbb34731e4821415b2c8446e64392b4ed8c2f33be0bef627dcaceaf34e4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1359,13 +1359,13 @@
     {
       "path": "data/nasa/epic_latest.json",
       "size_bytes": 1003,
-      "sha256": "9e8174866700363d6c62df4e047ad8107315ef8a7f26ec6de0d50f6c51c2a315",
+      "sha256": "d244271783bdba509092e237c7cd98b5bbfb043690c954147734e40c1f9e74df",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3400024,
-      "sha256": "b173238d75e966f7b15b1e8f69287207613aab81c73765b4fdd13805b39d228e",
+      "size_bytes": 3437769,
+      "sha256": "491ea1d5714dd791dd28a92b0ca25915dc806c4ed544dc903b08839f68239f71",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1587,7 +1587,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 883260,
-      "sha256": "94764e7a27b76e109684addafa13833f262b1e5da40bc3d432f561a0bc54f167",
+      "sha256": "72b6852099e5408e3e7b937adf3c50b4df94598a3521bf94418a2c8b66567fa6",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1611,7 +1611,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "33fce8767598f0ec71360e941181c5a22ed146172e0ad943e77a828f317584ec",
+      "sha256": "a190da2abe3397ad0d1e82739a38bd145d2adce299f00b0c93cb220404e24d08",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -1713,7 +1713,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 172624,
-      "sha256": "ca10e12a85047c7c886cc589758c288a1583669b19ea3990cef23f862ed02407",
+      "sha256": "ea65abb22ef09406ec7e160654c3559a61012ee491cad972dd5f4486b61bbd70",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1759,6 +1759,12 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/quantum/qaoa_initialization_comparison_2026-12-14.json",
+      "size_bytes": 63205,
+      "sha256": "f4191247920d428191a64e31295c1e6a0b977aa01b125323b54c080fe25f1658",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/quantum/qaoa_initialization_seed_study_12seed_2026-12-09.json",
       "size_bytes": 7073,
       "sha256": "5d977deddc0ef3b6f32ca82327629b3b57bde5795cf23051d51eb790a0e7fa23",
@@ -1771,9 +1777,27 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/quantum/qaoa_optimizer_runtime_study_2026-12-14.json",
+      "size_bytes": 9313,
+      "sha256": "ee98eeaf84b2f39e5c4b412f62bfe37e36257dc93bb4828a7e3c3cd881c96227",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/quantum/qaoa_quality_followup_2026-12-14.json",
+      "size_bytes": 15773,
+      "sha256": "89690a44743595aa44767fbb38820b334e0bf1f8c1993b9bed5d87070aac05ae",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/quantum/qaoa_robustness_sweep_2026-12-07.json",
       "size_bytes": 7566,
       "sha256": "1c36e5a2760d10750b8884bb90ccb0fd5a1e69f960d06e3c3c586a5a73379e02",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/quantum/qaoa_runtime_profile_2026-12-14.json",
+      "size_bytes": 4932,
+      "sha256": "f35e0f89aac38291218f71d8ec6d54a618fcbfe9747428e1ff27c4962c9a6ae5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2054,8 +2078,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 76029,
-      "sha256": "4dd982401f4da9862e00c4bc332785764b8b66d314a6251ea546404c36fafd5d",
+      "size_bytes": 80160,
+      "sha256": "683cfbc7695200e206b74f580ca01ff963801c69f41d32580f14e046f69fd160",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2163,7 +2187,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "cbb0cf439ad9a9657baa42e1d9f46e2732c21d94e8ee9bbd66a7c0d6bdaccb32",
+      "sha256": "5e682606d8d60c7502eb6cadd37251f01c899d948d6c8eb0be0b7b9d2ed52387",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3260,8 +3284,8 @@
     },
     {
       "path": "docs/QUANTUM_RESEARCH_RESULTS_2026-12-12.md",
-      "size_bytes": 11679,
-      "sha256": "d7dba417861ed163b06dbe8671cb47abfb783e864f17a7ab3e1c8a3617a84ce4",
+      "size_bytes": 21569,
+      "sha256": "ea253b7dbbfd3a2532445ba4381c2c0461ffe2ac30f604ed295151c0cf8537c4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3302,8 +3326,8 @@
     },
     {
       "path": "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
-      "size_bytes": 11942,
-      "sha256": "66376e7b40b8553bc9b51f33ae46dcfce7c2167d02b536a32bcc44722cc84767",
+      "size_bytes": 12456,
+      "sha256": "7093fecf4d24a769d9190c2792fd6ddbdc9955842fa4e40a8c54ab9421d99c38",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3625,21 +3649,45 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/qaoa-optimizer-runtime.yml",
+      "size_bytes": 4866,
+      "sha256": "820c612e3e18aa7f0d2ec082e8593b74b9bd85350ec6f0f8da977f37f9e4215a",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/qaoa-quality-followup.yml",
+      "size_bytes": 13801,
+      "sha256": "aa48cb4e5994167fe4f1167303a090dd2ad44948fcda1b672f0731c69b7b3fb7",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/qaoa-runtime-profile.yml",
+      "size_bytes": 3834,
+      "sha256": "ad1d657418d9750adb6e329b338cfac408f2cfc9b87d7563816ded7de3a36b97",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/qaoa-scaling-study.yml",
-      "size_bytes": 14012,
-      "sha256": "307f07bac02bcba5e26321378104f617fd047ffc0d8d41d195bec9e753ba4332",
+      "size_bytes": 14415,
+      "sha256": "99e358266f44667f64fbacd9c9d686f6999e7602e9baf645aeaec4d43f81b31f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": ".github/workflows/qiskit-runtime-smoke.yml",
-      "size_bytes": 26266,
-      "sha256": "e56fe929329e896a90d81f04b5d9437cf8b9e1222a27ef0923302da7233f656b",
+      "size_bytes": 26310,
+      "sha256": "c85c7053597ae0dfa1e18b3c5523bee0f58824985ccedd740f8afe921c8aeace",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": ".github/workflows/rebuild-shackleton-lola-5m.yml",
       "size_bytes": 2027,
       "sha256": "106fad46280d9d23ad274fd58e0c2fd2ea210cc6babe43985d1e8c10c4f40cc1",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/science-library-content-audit.yml",
+      "size_bytes": 3954,
+      "sha256": "7762c448ab74bfce0395ea74266895f3f063e33909cb521cca461f0cbc146dab",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3925,6 +3973,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_qaoa_optimizer_runtime_study.py",
+      "size_bytes": 3953,
+      "sha256": "16108c2f53c4a64e3563951d0f84f73ebc84aef7c1002516a772e1065e48073f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_qaoa_runtime_profile.py",
       "size_bytes": 1613,
       "sha256": "036eb11e2810f955648c880c84fdcc2ea4f872f952e7debc7449b29397fb8d03",
@@ -3999,7 +4053,7 @@
     {
       "path": "tests/test_science_library_retrieval.py",
       "size_bytes": 6670,
-      "sha256": "a45f323a8307362ca27316ed82493725998d5a90f12770161a10e939adaa51f5",
+      "sha256": "4d2a99598cd49e5e7581e1001657ec621d9de53178aa6c62ce02e1b280e13cc1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
