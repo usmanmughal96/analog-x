@@ -49,8 +49,8 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
     def test_full_corpus_retrieval_baseline_and_source_presence(self) -> None:
         report = build_report()
         self.assertEqual(report["corpus"]["combined_documents"], 19)
-        self.assertEqual(report["corpus"]["supplemental_passages"], 189)
-        self.assertEqual(report["corpus"]["combined_passages"], 356)
+        self.assertEqual(report["corpus"]["supplemental_passages"], 192)
+        self.assertEqual(report["corpus"]["combined_passages"], 359)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
@@ -72,7 +72,7 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         cases = {row["case_id"]: row for row in report["per_case"]}
         diviner_path = "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
         self.assertEqual(cases["MOON-DIVINER-001"]["expected_source_ranks_in_top10"][diviner_path], 6)
-        self.assertEqual(cases["GLOBAL-001"]["expected_source_ranks_in_top10"]["README.md"], 7)
+        self.assertEqual(cases["GLOBAL-001"]["expected_source_ranks_in_top10"]["README.md"], 6)
         review_ranks = cases["REVIEW-001"]["expected_source_ranks_in_top10"]
         self.assertEqual(review_ranks["docs/INDEPENDENT_REVIEWER_GUIDE.md"], 1)
         self.assertEqual(review_ranks["docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md"], 2)

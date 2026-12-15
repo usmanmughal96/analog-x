@@ -1,0 +1,1856 @@
+{
+  "schema_version": "4.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "title": "14 December 2026 12-seed QAOA initialization comparison with cross-host sensitivity",
+  "status": "completed_two_single_runner_host_replicates",
+  "generated_date": "2026-12-14",
+  "experiment_design": {
+    "candidate_counts": [
+      4,
+      6,
+      8
+    ],
+    "problem_seed": 20261210,
+    "selected_site_count": 2,
+    "qaoa_repetitions": 1,
+    "seeds": [
+      7,
+      13,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      42,
+      47,
+      53,
+      59
+    ],
+    "initializations": [
+      "fixed",
+      "seeded_random"
+    ],
+    "cobyla_maxiter": 20,
+    "shots_per_seed": 512,
+    "each_host_run_sequentially_executed_all_72_primary_runs_on_one_runner": true,
+    "replay_design": "For each candidate-size/initialization cell, seed 42 was repeated in two fresh Python processes on the same runner.",
+    "fully_pinned_dependencies": "quantum/requirements-lock-ubuntu-26.04-py312.txt",
+    "numeric_thread_limits": {
+      "OPENBLAS_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "BLIS_NUM_THREADS": 1,
+      "VECLIB_MAXIMUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1,
+      "PYTHONHASHSEED": 0
+    },
+    "hardware": {
+      "qiskit_hardware_used": false,
+      "hardware_job_submitted": false,
+      "device_noise_modelled": false,
+      "quantum_advantage_claimed": false
+    }
+  },
+  "primary_host_run": {
+    "workflow_run_id": 49368260789,
+    "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49368260789",
+    "artifact_id": 16798347227,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "runner_image": "ubuntu-26.04",
+    "runner_image_version": "20261129.15.1",
+    "python_version": "3.12.16",
+    "dependency_versions": {
+      "qiskit": "2.6.2",
+      "qiskit-ibm-runtime": "0.52.1",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "rustworkx": "0.18.1",
+      "dill": "0.4.1",
+      "stevedore": "5.10.0"
+    },
+    "cases": [
+      {
+        "candidate_count": 4,
+        "exact_combinations_checked": 6,
+        "exact_objective": -11.315999999991618,
+        "milp_proved_optimal": true,
+        "milp_matches_exact": true,
+        "fixed": [
+          {
+            "seed": 7,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 16,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 13,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 13,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 19,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 15,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 23,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 29,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 19,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 31,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 11,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 37,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 21,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 41,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 19,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 42,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 12,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 47,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 20,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 53,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 8,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 59,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 15,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          }
+        ],
+        "seeded_random": [
+          {
+            "seed": 7,
+            "objective_evaluations": 18,
+            "optimizer_success": true,
+            "feasible_shots": 6,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 13,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 10,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 19,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 11,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 23,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 14,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 29,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 10,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 31,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 17,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 37,
+            "objective_evaluations": 18,
+            "optimizer_success": true,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 41,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 19,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 42,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 14,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 47,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 6,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 53,
+            "objective_evaluations": 18,
+            "optimizer_success": true,
+            "feasible_shots": 8,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 59,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 10,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          }
+        ]
+      },
+      {
+        "candidate_count": 6,
+        "exact_combinations_checked": 15,
+        "exact_objective": -9.506499999988591,
+        "milp_proved_optimal": true,
+        "milp_matches_exact": true,
+        "fixed": [
+          {
+            "seed": 7,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 8,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 13,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 7,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 19,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 15,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 23,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 8,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 29,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 31,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 8,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 37,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 7,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 41,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 11,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 42,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 11,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 47,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 14,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 53,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 15,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 59,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          }
+        ],
+        "seeded_random": [
+          {
+            "seed": 7,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 13,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 13,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 10,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 19,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 6,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 23,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 7,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 29,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 31,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 12,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 37,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 13,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 41,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 7,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 42,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 47,
+            "objective_evaluations": 18,
+            "optimizer_success": true,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 53,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 15,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 59,
+            "objective_evaluations": 19,
+            "optimizer_success": true,
+            "feasible_shots": 5,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+            "exact_optimum_sampled": false
+          }
+        ]
+      },
+      {
+        "candidate_count": 8,
+        "exact_combinations_checked": 28,
+        "exact_feasible_combinations": 27,
+        "exact_objective": -12.882999999987078,
+        "milp_proved_optimal": true,
+        "milp_matches_exact": true,
+        "fixed": [
+          {
+            "seed": 7,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 13,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 3,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.507499999992433,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 19,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.4614999999903375,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 23,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.638999999995576,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 29,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 1,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 6.028999999980442,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 31,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 5,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.4614999999903375,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 37,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 3,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 1.2704999999987194,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 41,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 42,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 0,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": null,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 47,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 1.963499999998021,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 53,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 6,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 59,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 5.384999999994761,
+            "exact_optimum_sampled": false
+          }
+        ],
+        "seeded_random": [
+          {
+            "seed": 7,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 4,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 13,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.489499999996042,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 19,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 5,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 23,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 9,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.4614999999903375,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 29,
+            "objective_evaluations": 18,
+            "optimizer_success": true,
+            "feasible_shots": 2,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.6344999999855645,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 31,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 7,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 1.2704999999987194,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 37,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 1,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 4.5424999999813735,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 41,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 1,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 5.887499999982538,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 42,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 4,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 2.8664999999818974,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 47,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 5,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 1.331499999985681,
+            "exact_optimum_sampled": false
+          },
+          {
+            "seed": 53,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 6,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 0,
+            "exact_optimum_sampled": true
+          },
+          {
+            "seed": 59,
+            "objective_evaluations": 20,
+            "optimizer_success": false,
+            "feasible_shots": 4,
+            "shots": 512,
+            "best_feasible_energy_gap_from_exact": 3.489499999996042,
+            "exact_optimum_sampled": false
+          }
+        ]
+      }
+    ],
+    "aggregate": {
+      "fixed": {
+        "exact_optimum_recoveries": 16,
+        "runs": 36,
+        "exact_recovery_fraction": 0.4444444444444444,
+        "feasible_shots": 330,
+        "total_shots": 18432,
+        "feasible_shot_fraction": 0.017903645833333332
+      },
+      "seeded_random": {
+        "exact_optimum_recoveries": 16,
+        "runs": 36,
+        "exact_recovery_fraction": 0.4444444444444444,
+        "feasible_shots": 299,
+        "total_shots": 18432,
+        "feasible_shot_fraction": 0.016221788194444444
+      },
+      "by_candidate_count": {
+        "4": {
+          "fixed": {
+            "exact_optimum_recoveries": 11,
+            "runs": 12,
+            "feasible_shots": 178,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_optimum_recoveries": 9,
+            "runs": 12,
+            "feasible_shots": 134,
+            "total_shots": 6144
+          }
+        },
+        "6": {
+          "fixed": {
+            "exact_optimum_recoveries": 2,
+            "runs": 12,
+            "feasible_shots": 122,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_optimum_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 115,
+            "total_shots": 6144
+          }
+        },
+        "8": {
+          "fixed": {
+            "exact_optimum_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 30,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_optimum_recoveries": 4,
+            "runs": 12,
+            "feasible_shots": 50,
+            "total_shots": 6144
+          }
+        }
+      },
+      "combined_exact_optimum_recoveries": 32,
+      "combined_primary_runs": 72,
+      "combined_feasible_shots": 629,
+      "combined_total_shots": 36864
+    },
+    "reproducibility": {
+      "same_runner_replay_pairs": 6,
+      "all_identical": true,
+      "max_objective_trace_delta": 0,
+      "full_sample_distributions_identical": true,
+      "within_runner_statevector_preflight_delta": 0
+    }
+  },
+  "cross_host_sensitivity": {
+    "amd_epyc_7763_vs_intel_xeon_8573c": {
+      "paired_cells": 72,
+      "initial_parameter_vectors_identical": 72,
+      "initial_statevector_expectation_identical": 52,
+      "initial_statevector_expectation_different": 20,
+      "max_initial_expectation_absolute_difference": 5.820766091346741e-11,
+      "first_optimizer_objective_identical": 52,
+      "complete_optimizer_traces_identical": 18,
+      "complete_optimizer_traces_different": 54,
+      "objective_trace_length_different": 11,
+      "interpretation": "The two CPU hosts used the same package lock and thread controls, but small first-expectation differences and later COBYLA trajectory divergence were observed. A single causal mechanism is not established."
+    },
+    "intel_xeon_8573c_vs_intel_xeon_8370c": {
+      "paired_cells": 72,
+      "initial_parameter_vectors_identical": 72,
+      "initial_statevector_expectations_identical": 72,
+      "complete_optimizer_traces_identical": 72,
+      "full_sample_distributions_identical": 72,
+      "objective_trace_length_different": 0,
+      "max_objective_trace_absolute_difference": 0,
+      "interpretation": "The two Intel Xeon runs reproduced all primary objective traces and measured sample distributions exactly across different Intel Xeon CPU models."
+    },
+    "within_host_reproducibility": {
+      "replay_pairs_per_run": 6,
+      "amd_run_replays_identical": true,
+      "intel_8573c_run_replays_identical": true,
+      "intel_8370c_run_replays_identical": true,
+      "repeated_statevector_expectation_delta_within_each_run": 0
+    },
+    "conclusion": "Three Intel Xeon runner models reproduced the same 16/36 fixed and 16/36 seeded-random recoveries, with identical complete objective traces and sample distributions across paired 72-case runs. The AMD EPYC 7763 host produced 14/36 fixed and 15/36 random, and differed in later optimizer traces from Intel. This host association is observed, but does not by itself isolate the causal hardware or math-library factor.",
+    "intel_xeon_8370c_vs_intel_xeon_6975p": {
+      "paired_cells": 72,
+      "initial_parameter_vectors_identical": 72,
+      "initial_statevector_expectations_identical": 72,
+      "complete_optimizer_traces_identical": 72,
+      "full_sample_distributions_identical": 72,
+      "objective_trace_length_different": 0,
+      "max_objective_trace_absolute_difference": 0,
+      "interpretation": "The Intel Xeon 8370C and 6975P-C runs reproduced all 72 primary objective traces and full sample distributions exactly."
+    },
+    "intel_host_triplicate": {
+      "runner_models": [
+        "INTEL(R) XEON(R) PLATINUM 8573C",
+        "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+        "Intel(R) Xeon(R) 6975P-C"
+      ],
+      "all_three_runs_reproduced_identical_72_case_outcomes": true,
+      "per_strategy_outcomes": {
+        "fixed": "16/36 on each Intel runner",
+        "seeded_random": "16/36 on each Intel runner"
+      },
+      "full_trace_reproducibility": "The 8573C and 8370C runs matched exactly across 72 objective traces and distributions; the 8370C and 6975P-C runs also matched exactly across all 72."
+    }
+  },
+  "superseded_comparisons": {
+    "earlier_two_seed_single_runner": {
+      "workflow_run_id": 49364512513,
+      "status": "preliminary_superseded_by_12_seed_study",
+      "result": "3/6 fixed; 4/6 seeded_random"
+    },
+    "split_job_matrix": {
+      "workflow_run_ids": [
+        49308460333,
+        49309112313,
+        49363672287
+      ],
+      "status": "invalid_for_method_selection_due_to_cpu_confounding",
+      "reason": "Fixed and seeded-random cases were assigned across different CPU models."
+    }
+  },
+  "interpretation": {
+    "latest_host_conclusion": "On the Intel Xeon 8573C host, fixed and seeded-random each recovered exact in 16/36 runs. On the AMD EPYC 7763 host, fixed recovered 14/36 and seeded-random 15/36.",
+    "method_conclusion": "Neither strategy is a robust winner across the two hosts. On both hosts fixed led at four candidates; seeded-random tended to lead at six and eight, but the size of the difference varied between hosts.",
+    "feasibility": "Feasible-shot fraction was 1.79% fixed and 1.62% seeded-random on the Intel host; 1.60% and 1.56% on the AMD host. Feasible sampling remained sparse.",
+    "reproducibility": "Within-host replay checks were exact, but cross-host objective traces and some best-feasible outcomes differed. CPU model must be recorded as a benchmark factor; do not pool host-level exact recovery counts.",
+    "sample_scope": "Twelve starts per method/candidate size are repeated optimizer starts on one synthetic problem per size, not independent problem instances.",
+    "conclusion": "Across three single-runner 12-seed replications, the observed exact-recovery rates were AMD EPYC 7763: 14/36 fixed and 15/36 seeded-random; Intel Xeon 8573C: 16/36 for both; Intel Xeon 8370C: 16/36 for both. The two Intel hosts reproduced identical traces and sample distributions; the AMD host differed. No CPU-independent initialization winner is established.",
+    "cross_host_reproducibility": "Six same-host replay pairs per run matched exactly. Across two Intel Xeon runner models, all 72 objective traces and full sample distributions were identical. The AMD EPYC run differed in 54/72 full objective traces versus the Intel 8573C run; 20/72 initial expectation values differed by at most 5.82e-11. This host association is observed, but the precise cause is not isolated."
+  },
+  "interpretation_limits": [
+    "All candidate pools, site records, objective tags, priorities and costs are synthetic.",
+    "Exact enumeration and MILP prove only the supplied finite candidate pools and declared objective coefficients.",
+    "The statevector preflight and replay checks establish same-host repeatability for the tested unitary QAOA objective, not cross-host floating-point identity.",
+    "The cross-host comparison shows platform sensitivity; a CPU-independent initialization recommendation is not established.",
+    "Feasible-shot rates are low, particularly for eight candidates.",
+    "No IBM QPU, device noise, calibration, quantum speedup, quantum advantage, field-campaign recommendation or planetary analog validity is demonstrated."
+  ],
+  "host_replicates": {
+    "amd_epyc_7763": {
+      "workflow_run_id": 49365439130,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49365439130",
+      "artifact_id": 16796561702,
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "summary": {
+        "fixed": {
+          "exact_optimum_recoveries": 14,
+          "runs": 36,
+          "exact_recovery_fraction": 0.3888888888888889,
+          "feasible_shots": 295,
+          "total_shots": 18432,
+          "feasible_shot_fraction": 0.016004991319444443
+        },
+        "seeded_random": {
+          "exact_optimum_recoveries": 15,
+          "runs": 36,
+          "exact_recovery_fraction": 0.4166666666666667,
+          "feasible_shots": 287,
+          "total_shots": 18432,
+          "feasible_shot_fraction": 0.015570746527777778
+        },
+        "by_candidate_count": {
+          "4": {
+            "fixed": {
+              "exact_optimum_recoveries": 11,
+              "runs": 12,
+              "feasible_shots": 178,
+              "total_shots": 6144
+            },
+            "seeded_random": {
+              "exact_optimum_recoveries": 8,
+              "runs": 12,
+              "feasible_shots": 144,
+              "total_shots": 6144
+            }
+          },
+          "6": {
+            "fixed": {
+              "exact_optimum_recoveries": 2,
+              "runs": 12,
+              "feasible_shots": 95,
+              "total_shots": 6144
+            },
+            "seeded_random": {
+              "exact_optimum_recoveries": 5,
+              "runs": 12,
+              "feasible_shots": 102,
+              "total_shots": 6144
+            }
+          },
+          "8": {
+            "fixed": {
+              "exact_optimum_recoveries": 1,
+              "runs": 12,
+              "feasible_shots": 22,
+              "total_shots": 6144
+            },
+            "seeded_random": {
+              "exact_optimum_recoveries": 2,
+              "runs": 12,
+              "feasible_shots": 41,
+              "total_shots": 6144
+            }
+          }
+        },
+        "combined_exact_optimum_recoveries": 29,
+        "combined_primary_runs": 72,
+        "combined_feasible_shots": 582,
+        "combined_total_shots": 36864
+      },
+      "cases": [
+        {
+          "candidate_count": 4,
+          "exact_combinations_checked": 6,
+          "exact_objective": -11.315999999991618,
+          "milp_proved_optimal": true,
+          "milp_matches_exact": true,
+          "fixed": [
+            {
+              "seed": 7,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 16,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 13,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 13,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 19,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 15,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 23,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 29,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 19,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 31,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 11,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 37,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 21,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 41,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 19,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 42,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 12,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 47,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 20,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 53,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 8,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 59,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 15,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            }
+          ],
+          "seeded_random": [
+            {
+              "seed": 7,
+              "objective_evaluations": 18,
+              "optimizer_success": true,
+              "feasible_shots": 6,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 13,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 10,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 19,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 10,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 23,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 14,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 29,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 4,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 4.792500000010477,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 31,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 17,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 37,
+              "objective_evaluations": 18,
+              "optimizer_success": true,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 41,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 19,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 42,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 14,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.24549999998998828,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 47,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 6,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 53,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 20,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 59,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 15,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.683999999979278,
+              "exact_optimum_sampled": false
+            }
+          ]
+        },
+        {
+          "candidate_count": 6,
+          "exact_combinations_checked": 15,
+          "exact_objective": -9.506499999988591,
+          "milp_proved_optimal": true,
+          "milp_matches_exact": true,
+          "fixed": [
+            {
+              "seed": 7,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 6,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 13,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 5,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 19,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 23,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 10,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 29,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 10,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 31,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 7,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 37,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 41,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 10,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 42,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 7,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 47,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 8,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 53,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 12,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 59,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+              "exact_optimum_sampled": false
+            }
+          ],
+          "seeded_random": [
+            {
+              "seed": 7,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 13,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 13,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 10,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 19,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 7,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 23,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 14,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.2044999999779975,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 29,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 31,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 37,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 16,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 41,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.4340000000083819,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 42,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 47,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.5829999999841675,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 53,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 8,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 59,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 9,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            }
+          ]
+        },
+        {
+          "candidate_count": 8,
+          "exact_combinations_checked": 28,
+          "exact_feasible_combinations": 27,
+          "exact_objective": -12.882999999987078,
+          "milp_proved_optimal": true,
+          "milp_matches_exact": true,
+          "fixed": [
+            {
+              "seed": 7,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 0,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": null,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 13,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.2704999999987194,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 19,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 0,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": null,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 23,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 29,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 4.507499999992433,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 31,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.963499999998021,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 37,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 4.852499999993597,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 41,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 0,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": null,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 42,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.963499999998021,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 47,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 3.638999999995576,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 53,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.963499999998021,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 59,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 3.638999999995576,
+              "exact_optimum_sampled": false
+            }
+          ],
+          "seeded_random": [
+            {
+              "seed": 7,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 6,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.01799999998183921,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 13,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 5,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.2704999999987194,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 19,
+              "objective_evaluations": 18,
+              "optimizer_success": true,
+              "feasible_shots": 4,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.01799999998183921,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 23,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 5,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0.01799999998183921,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 29,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            },
+            {
+              "seed": 31,
+              "objective_evaluations": 18,
+              "optimizer_success": true,
+              "feasible_shots": 1,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 2.8664999999818974,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 37,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 3.4614999999903375,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 41,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 1,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 5.887499999982538,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 42,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 4,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 2.8664999999818974,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 47,
+              "objective_evaluations": 19,
+              "optimizer_success": true,
+              "feasible_shots": 3,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 2.8664999999818974,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 53,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 5,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 1.5044999999954598,
+              "exact_optimum_sampled": false
+            },
+            {
+              "seed": 59,
+              "objective_evaluations": 20,
+              "optimizer_success": false,
+              "feasible_shots": 2,
+              "shots": 512,
+              "best_feasible_energy_gap_from_exact": 0,
+              "exact_optimum_sampled": true
+            }
+          ]
+        }
+      ],
+      "reproducibility": {
+        "same_runner_replay_checks": 6,
+        "all_replays_identical": true,
+        "max_objective_trace_delta": 0,
+        "statevector_preflight_max_delta": 0
+      }
+    },
+    "intel_xeon_8573c": {
+      "workflow_run_id": 49366304633,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49366304633",
+      "artifact_id": 16796742164,
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "results": {
+        "4": {
+          "fixed": {
+            "exact_recoveries": 11,
+            "runs": 12,
+            "feasible_shots": 178,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 9,
+            "runs": 12,
+            "feasible_shots": 134,
+            "total_shots": 6144
+          }
+        },
+        "6": {
+          "fixed": {
+            "exact_recoveries": 2,
+            "runs": 12,
+            "feasible_shots": 122,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 115,
+            "total_shots": 6144
+          }
+        },
+        "8": {
+          "fixed": {
+            "exact_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 30,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 4,
+            "runs": 12,
+            "feasible_shots": 50,
+            "total_shots": 6144
+          }
+        }
+      },
+      "aggregate": {
+        "fixed_exact_recoveries": 16,
+        "fixed_runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "within_host_replay_pairs": 6,
+      "replays_identical": true
+    },
+    "intel_xeon_8370c": {
+      "workflow_run_id": 49367296394,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49367296394",
+      "artifact_id": 16798592841,
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "results": {
+        "4": {
+          "fixed": {
+            "exact_recoveries": 11,
+            "runs": 12,
+            "feasible_shots": 178,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 9,
+            "runs": 12,
+            "feasible_shots": 134,
+            "total_shots": 6144
+          }
+        },
+        "6": {
+          "fixed": {
+            "exact_recoveries": 2,
+            "runs": 12,
+            "feasible_shots": 122,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 115,
+            "total_shots": 6144
+          }
+        },
+        "8": {
+          "fixed": {
+            "exact_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 30,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 4,
+            "runs": 12,
+            "feasible_shots": 50,
+            "total_shots": 6144
+          }
+        }
+      },
+      "aggregate": {
+        "fixed_exact_recoveries": 16,
+        "fixed_runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "within_host_replay_pairs": 6,
+      "replays_identical": true
+    },
+    "intel_xeon_6975p": {
+      "workflow_run_id": 49368260789,
+      "workflow_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49368260789",
+      "artifact_id": 16798347227,
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "results": {
+        "4": {
+          "fixed": {
+            "exact_recoveries": 11,
+            "runs": 12,
+            "feasible_shots": 178,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 9,
+            "runs": 12,
+            "feasible_shots": 134,
+            "total_shots": 6144
+          }
+        },
+        "6": {
+          "fixed": {
+            "exact_recoveries": 2,
+            "runs": 12,
+            "feasible_shots": 122,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 115,
+            "total_shots": 6144
+          }
+        },
+        "8": {
+          "fixed": {
+            "exact_recoveries": 3,
+            "runs": 12,
+            "feasible_shots": 30,
+            "total_shots": 6144
+          },
+          "seeded_random": {
+            "exact_recoveries": 4,
+            "runs": 12,
+            "feasible_shots": 50,
+            "total_shots": 6144
+          }
+        }
+      },
+      "aggregate": {
+        "fixed_exact_recoveries": 16,
+        "fixed_runs": 36,
+        "seeded_random_exact_recoveries": 16,
+        "seeded_random_runs": 36
+      },
+      "within_host_replay_pairs": 6,
+      "replays_identical": true
+    }
+  }
+}

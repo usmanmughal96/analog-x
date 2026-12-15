@@ -1,0 +1,271 @@
+name: Single-runner QAOA initialization and reproducibility comparison
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "quantum/local_qaoa_runner.py"
+      - "quantum/qaoa_optimizer_runtime_study.py"
+      - "quantum/classical_milp_baseline.py"
+      - "quantum/field_campaign_qubo.py"
+      - "quantum/qaoa_runner.py"
+      - "quantum/requirements.txt"
+      - "quantum/requirements-lock-ubuntu-26.04-py312.txt"
+      - "tests/test_qaoa_optimizer_runtime_study.py"
+      - ".github/workflows/qaoa-quality-followup.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  quality-followup:
+    name: Single-runner 4/6/8 fixed-vs-random QAOA experiment
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      BLIS_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Install fully pinned Qiskit and numerical dependencies
+        run: |
+          python -m pip install pip==26.3.1
+          python -m pip install -r quantum/requirements-lock-ubuntu-26.04-py312.txt
+      - name: Capture runner, CPU, BLAS and dependency fingerprint
+        run: |
+          python - <<'PY'
+          import contextlib
+          import io
+          import json
+          import os
+          import platform
+          import sys
+          from importlib.metadata import version
+          import numpy as np
+
+          names = ("qiskit", "qiskit-ibm-runtime", "numpy", "scipy", "rustworkx", "dill", "stevedore")
+          blas = io.StringIO()
+          with contextlib.redirect_stdout(blas):
+              np.show_config()
+          report = {
+              "python": sys.version,
+              "platform": platform.platform(),
+              "machine": platform.machine(),
+              "processor": platform.processor(),
+              "cpu_count": os.cpu_count(),
+              "cpu_model": next(
+                  (line.split(":", 1)[1].strip()
+                   for line in open("/proc/cpuinfo", encoding="utf-8")
+                   if line.lower().startswith("model name")),
+                  None
+              ),
+              "dependencies": {name: version(name) for name in names},
+              "blas_configuration": blas.getvalue(),
+              "thread_environment": {key: os.environ.get(key) for key in (
+                  "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+                  "BLIS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+                  "NUMEXPR_NUM_THREADS", "PYTHONHASHSEED"
+              )},
+              "runner": {key: os.environ.get(key) for key in (
+                  "ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH", "RUNNER_NAME"
+              )}
+          }
+          print(json.dumps(report, indent=2))
+          PY
+          python -m pip freeze > /tmp/analogx_qaoa_environment.txt
+          lscpu > /tmp/analogx_qaoa_lscpu.txt
+      - name: Run deterministic-statevector instrumentation tests
+        run: python -m unittest tests.test_qaoa_optimizer_runtime_study -v
+      - name: Run all candidate sizes and both initializations on this runner
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          for count in 4 6 8; do
+            for initialization in fixed seeded_random; do
+              echo "=== primary paired seeds: candidates=$count initialization=$initialization ==="
+              python quantum/qaoa_optimizer_runtime_study.py --candidate-count "$count" --problem-seed 20261210 --seeds 7 13 19 23 29 31 37 41 42 47 53 59 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --initialization "$initialization" --output "/tmp/analogx_qaoa_quality_${count}_${initialization}.json"
+
+              echo "=== replay A: candidates=$count initialization=$initialization seed=42 ==="
+              python quantum/qaoa_optimizer_runtime_study.py --candidate-count "$count" --problem-seed 20261210 --seed 42 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --initialization "$initialization" --output "/tmp/analogx_qaoa_quality_${count}_${initialization}_replay_a.json"
+
+              echo "=== replay B: candidates=$count initialization=$initialization seed=42 ==="
+              python quantum/qaoa_optimizer_runtime_study.py --candidate-count "$count" --problem-seed 20261210 --seed 42 --reps 1 --shots 512 --maxiter 20 --milp-time-limit-seconds 10 --initialization "$initialization" --output "/tmp/analogx_qaoa_quality_${count}_${initialization}_replay_b.json"
+            done
+          done
+      - name: Validate same-runner reproducibility and compare initialization strategies
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          counts = (4, 6, 8)
+          strategies = ("fixed", "seeded_random")
+          seed_summaries = []
+          environment_fingerprints = []
+
+          def read(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          def events_for(report, event_name):
+              return [event for event in report["events"] if event["event"] == event_name]
+
+          for count in counts:
+              for strategy in strategies:
+                  primary = {}
+                  for seed in (7, 13, 19, 23, 29, 31, 37, 41, 42, 47, 53, 59):
+                      report = read(f"/tmp/analogx_qaoa_quality_{count}_{strategy}_{seed}.json")
+                      assert report["status"] == "completed"
+                      design = report["experiment_design"]
+                      assert design["candidate_count"] == count
+                      assert design["qaoa_seed"] == seed
+                      assert design["initialization"] == strategy
+                      assert design["shots"] == 512
+                      assert design["cobyla_maxiter"] == 20
+                      assert report["classical_reference"]["milp_proved_optimal"] is True
+                      assert report["classical_reference"]["milp_matches_exact"] is True
+                      assert report["hardware"]["qiskit_hardware_used"] is False
+                      assert report["hardware"]["hardware_job_submitted"] is False
+                      assert report["hardware"]["quantum_advantage_claimed"] is False
+
+                      preflight = events_for(report, "statevector_determinism_preflight")[0]
+                      assert preflight["non_unitary_operations"] == []
+                      assert preflight["expected_to_be_exact"] is True
+                      assert preflight["max_absolute_delta"] <= 1e-10
+                      assert report["runtime_environment"]["dependency_versions"]["qiskit"] == "2.6.2"
+                      assert report["runtime_environment"]["dependency_versions"]["numpy"] == "2.5.5"
+                      assert report["runtime_environment"]["dependency_versions"]["scipy"] == "1.18.1"
+
+                      environment_fingerprints.append({
+                          "cpu_model": report["runtime_environment"]["cpu_model"],
+                          "dependencies": report["runtime_environment"]["dependency_versions"],
+                          "platform": report["runtime_environment"]["platform"],
+                          "runner": report["runtime_environment"]["runner"],
+                      })
+                      primary[seed] = report
+
+                      qaoa = report["qaoa"]
+                      gap = qaoa["best_feasible_energy_gap_from_exact"]
+                      seed_summaries.append({
+                          "candidate_count": count,
+                          "initialization": strategy,
+                          "seed": seed,
+                          "objective_evaluations": qaoa["objective_evaluations"],
+                          "optimizer_success": qaoa["optimizer_success"],
+                          "feasible_shots": qaoa["feasible_shots"],
+                          "shots": qaoa["total_shots"],
+                          "feasible_shot_fraction": qaoa["feasible_shot_fraction"],
+                          "best_feasible_energy_gap_from_exact": gap,
+                          "exact_optimum_sampled": gap is not None and abs(gap) <= 1e-7,
+                      })
+
+                  # Fresh processes, same runner, same seed and settings must
+                  # reproduce both optimizer trace and all measured bitstrings.
+                  replay_a = read(f"/tmp/analogx_qaoa_quality_{count}_{strategy}_replay_a_42.json")
+                  replay_b = read(f"/tmp/analogx_qaoa_quality_{count}_{strategy}_replay_b_42.json")
+                  traces = [
+                      [event["expected_energy"] for event in events_for(report, "objective_completed")]
+                      for report in (replay_a, replay_b)
+                  ]
+                  assert len(traces[0]) == len(traces[1])
+                  max_delta = max((abs(a - b) for a, b in zip(*traces)), default=0.0)
+                  assert max_delta <= 1e-8, (
+                      f"Same-runner objective traces diverged: {count}/{strategy}, delta={max_delta}"
+                  )
+                  assert replay_a["qaoa"]["initial_parameters"] == replay_b["qaoa"]["initial_parameters"]
+                  assert replay_a["qaoa"]["sample_distribution"] == replay_b["qaoa"]["sample_distribution"]
+                  assert replay_a["experiment_design"]["initialization"] == strategy
+                  assert replay_b["experiment_design"]["initialization"] == strategy
+                  seed_summaries.append({
+                      "candidate_count": count,
+                      "initialization": strategy,
+                      "seed": 42,
+                      "replay": "A/B identical",
+                      "max_objective_trace_delta": max_delta,
+                      "sample_distributions_identical": True,
+                  })
+
+          cpu_models = {item["cpu_model"] for item in environment_fingerprints}
+          dependency_fingerprints = {
+              json.dumps(item["dependencies"], sort_keys=True)
+              for item in environment_fingerprints
+          }
+          platforms = {item["platform"] for item in environment_fingerprints}
+          assert len(cpu_models) == 1 and None not in cpu_models
+          assert len(dependency_fingerprints) == 1
+          assert len(platforms) == 1
+
+          comparison = {}
+          for count in counts:
+              comparison[str(count)] = {}
+              for strategy in strategies:
+                  rows = [
+                      row for row in seed_summaries
+                      if row.get("candidate_count") == count
+                      and row.get("initialization") == strategy
+                      and "exact_optimum_sampled" in row
+                  ]
+                  comparison[str(count)][strategy] = {
+                      "exact_recoveries": sum(row["exact_optimum_sampled"] for row in rows),
+                      "runs": len(rows),
+                      "feasible_shots": sum(row["feasible_shots"] for row in rows),
+                      "total_shots": sum(row["shots"] for row in rows),
+                  }
+
+          summary = {
+              "schema_version": "1.0.0",
+              "status": "completed_single_runner_initialization_comparison",
+              "candidate_counts": list(counts),
+              "initialization_strategies": list(strategies),
+              "seeds": [7, 13, 19, 23, 29, 31, 37, 41, 42, 47, 53, 59],
+              "shots_per_seed": 512,
+              "cobyla_maxiter": 20,
+              "all_cases_same_cpu_model": next(iter(cpu_models)),
+              "all_cases_same_dependency_fingerprint": True,
+              "same_runner_replay_checks": 6,
+              "same_runner_replays_all_identical": True,
+              "results": comparison,
+              "seed_results": seed_summaries,
+              "hardware": {
+                  "qiskit_hardware_used": False,
+                  "hardware_job_submitted": False,
+                  "quantum_advantage_claimed": False
+              },
+              "interpretation_limits": [
+                  "All candidate pools and coefficients are synthetic.",
+                  "Twelve optimizer seeds were tested on one fixed synthetic candidate pool per candidate size; the cases are not independent environmental/mission scenarios.",
+                  "Exact enumeration and MILP prove only the supplied finite synthetic models.",
+                  "Feasible-shot rates may remain low; exact recovery means at least one sampled feasible bitstring matched the finite-input optimum.",
+                  "No QPU, device noise, speedup, quantum advantage or field-campaign validity is established."
+              ]
+          }
+          Path("/tmp/analogx_qaoa_single_runner_comparison.json").write_text(
+              json.dumps(summary, sort_keys=True, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(json.dumps(summary, indent=2))
+          PY
+      - name: Preserve single-runner comparison, replays and environment
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-single-runner-comparison-${{ github.run_id }}
+          path: |
+            /tmp/analogx_qaoa_quality_*.json
+            /tmp/analogx_qaoa_environment.txt
+            /tmp/analogx_qaoa_lscpu.txt
+            /tmp/analogx_qaoa_single_runner_comparison.json
+          if-no-files-found: warn
+          retention-days: 30

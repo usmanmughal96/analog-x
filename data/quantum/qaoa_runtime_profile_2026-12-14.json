@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X Quantum Mission Design Lab",
+  "title": "14 December 2026 bounded QAOA runtime-only profile",
+  "status": "completed_runtime_profiles_no_optimizer",
+  "generated_date": "2026-12-14",
+  "generated_from": {
+    "repository": "usmanmughal96/analog-x",
+    "branch": "work/2026-12-14-evidence-sync",
+    "source_commit": "a334577bc4044188c437ef5eb119d0416b17277a",
+    "github_actions_run_id": 49300558638,
+    "github_actions_run_url": "https://github.com/usmanmughal96/analog-x/actions/runs/49300558638",
+    "workflow": ".github/workflows/qaoa-scaling-study.yml",
+    "job_ids": {
+      "candidate_4": 151691432866,
+      "candidate_6": 151691432418,
+      "candidate_8": 151691432659,
+      "pr_contract_and_smoke": 151691432964
+    },
+    "artifacts": {
+      "candidate_4": {
+        "artifact_id": 16759016330,
+        "name": "analogx-qaoa-runtime-profile-4-49300558638"
+      },
+      "candidate_6": {
+        "artifact_id": 16759151439,
+        "name": "analogx-qaoa-runtime-profile-6-49300558638"
+      },
+      "candidate_8": {
+        "artifact_id": 16758896452,
+        "name": "analogx-qaoa-runtime-profile-8-49300558638"
+      },
+      "pr_smoke": {
+        "artifact_id": 16759516495,
+        "name": "analogx-qaoa-pr-smoke-49300558638"
+      }
+    }
+  },
+  "environment": {
+    "runner": "GitHub-hosted ubuntu-latest",
+    "qiskit_version": "2.6.2",
+    "scipy_version": "1.18.1",
+    "numpy_version": "2.5.5"
+  },
+  "experiment_design": {
+    "synthetic_problem_seed": 20261210,
+    "candidate_counts": [
+      4,
+      6,
+      8
+    ],
+    "selected_site_count": 2,
+    "qaoa_reps": 1,
+    "statevector_sampling_shots": 16,
+    "seed": 7,
+    "optimizer_run": false,
+    "optimizer_iterations": 0,
+    "qaoa_solution_quality_reported": false,
+    "qiskit_hardware_used": false,
+    "hardware_job_submitted": false,
+    "device_noise_modelled": false,
+    "quantum_advantage_claimed": false
+  },
+  "cases": [
+    {
+      "candidate_count": 4,
+      "qubit_count": 8,
+      "qubo_term_count": 36,
+      "pauli_term_count": 37,
+      "circuit_depth": 16,
+      "circuit_instruction_count": 52,
+      "timings_ms": {
+        "synthetic_problem_generation": 0.131,
+        "qubo_model_build": 0.232,
+        "sparse_pauli_operator_build": 1.087,
+        "flattened_qaoa_ansatz_build": 0.195,
+        "parameter_binding": 0.122,
+        "single_statevector_expectation": 5.685,
+        "measurement_circuit_build": 0.044,
+        "statevector_sampling": 6.913
+      }
+    },
+    {
+      "candidate_count": 6,
+      "qubit_count": 10,
+      "qubo_term_count": 55,
+      "pauli_term_count": 56,
+      "circuit_depth": 20,
+      "circuit_instruction_count": 75,
+      "timings_ms": {
+        "synthetic_problem_generation": 0.171,
+        "qubo_model_build": 0.343,
+        "sparse_pauli_operator_build": 1.406,
+        "flattened_qaoa_ansatz_build": 0.209,
+        "parameter_binding": 0.121,
+        "single_statevector_expectation": 6.456,
+        "measurement_circuit_build": 0.042,
+        "statevector_sampling": 11.259
+      }
+    },
+    {
+      "candidate_count": 8,
+      "qubit_count": 12,
+      "qubo_term_count": 78,
+      "pauli_term_count": 79,
+      "circuit_depth": 24,
+      "circuit_instruction_count": 102,
+      "timings_ms": {
+        "synthetic_problem_generation": 0.144,
+        "qubo_model_build": 0.346,
+        "sparse_pauli_operator_build": 1.408,
+        "flattened_qaoa_ansatz_build": 0.154,
+        "parameter_binding": 0.14,
+        "single_statevector_expectation": 9.511,
+        "measurement_circuit_build": 0.057,
+        "statevector_sampling": 30.747
+      }
+    }
+  ],
+  "interpretation": {
+    "observed": "All three circuit profiles completed. Model/operator construction and ansatz construction were small in these measurements; the one 16-shot statevector sampling phase increased from 6.913 ms at four candidates to 30.747 ms at eight candidates.",
+    "caution": "Each timing is a single measurement on a GitHub-hosted runner. This is not a repeated benchmark, confidence interval or scaling law.",
+    "unresolved": "The profile performs no optimizer evaluations. It does not explain the previous eight-candidate optimizer job cancellation and does not identify the runtime of exact/MILP preparation or repeated COBYLA objective calls."
+  },
+  "interpretation_limits": [
+    "Every candidate and objective assumption is synthetic; no physical site, measured travel time, cost, permit, sample capacity or crew logistics is represented.",
+    "The report profiles one construction/evaluation/sampling pass only and reports no optimizer solution quality.",
+    "Local ideal statevector simulation is not IBM QPU execution; there is no device noise, calibration, hardware queue or hardware job.",
+    "No speedup, quantum advantage, field-campaign recommendation, planetary analogue validity or mission approval follows."
+  ]
+}

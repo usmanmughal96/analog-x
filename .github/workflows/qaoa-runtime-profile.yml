@@ -1,0 +1,95 @@
+name: Bounded QAOA runtime profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/qaoa-runtime-profile.yml"
+      - "quantum/qaoa_runtime_profile.py"
+      - "quantum/qaoa_runner.py"
+      - "quantum/field_campaign_qubo.py"
+      - "quantum/classical_milp_baseline.py"
+      - "quantum/requirements.txt"
+      - "quantum/requirements-lock-ubuntu-26.04-py312.txt"
+      - "tests/test_qaoa_runtime_profile.py"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  BLIS_NUM_THREADS: "1"
+  VECLIB_MAXIMUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+
+jobs:
+  profile:
+    name: Profile ${{ matrix.candidate_count }}-candidate circuit
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate_count: [4, 6, 8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - name: Install pinned local Qiskit dependencies
+        run: |
+          python -m pip install pip==26.3.1
+          python -m pip install -r quantum/requirements-lock-ubuntu-26.04-py312.txt
+      - name: Verify runtime-profile contract
+        run: python -m unittest tests.test_qaoa_runtime_profile -v
+      - name: Profile circuit construction and one local statevector evaluation
+        timeout-minutes: 12
+        run: |
+          python quantum/qaoa_runtime_profile.py --candidate-count ${{ matrix.candidate_count }} --problem-seed 20261210 --selected-site-count 2 --reps 1 --shots 16 --seed 7 --output /tmp/analogx_qaoa_runtime_profile_${{ matrix.candidate_count }}.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          candidate_count = int(os.environ["CANDIDATE_COUNT"])
+          path = Path(f"/tmp/analogx_qaoa_runtime_profile_{candidate_count}.json")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          assert report["status"] == "runtime_profile_completed_no_optimizer"
+          assert report["experiment_design"]["candidate_count"] == candidate_count
+          assert report["experiment_design"]["optimizer_run"] is False
+          assert report["experiment_design"]["optimizer_iterations"] == 0
+          assert report["experiment_design"]["qaoa_solution_quality_reported"] is False
+          assert report["profile"]["circuit_flattened"] is True
+          assert report["profile"]["qubit_count"] > 0
+          assert report["profile"]["pauli_term_count"] > 0
+          assert report["hardware"]["qiskit_hardware_used"] is False
+          assert report["hardware"]["hardware_job_submitted"] is False
+          assert report["hardware"]["quantum_advantage_claimed"] is False
+          print(json.dumps({
+              "candidate_count": candidate_count,
+              "qubits": report["profile"]["qubit_count"],
+              "qubo_terms": report["profile"]["qubo_term_count"],
+              "pauli_terms": report["profile"]["pauli_term_count"],
+              "timings_ms": report["profile"]["timings_ms"],
+              "optimizer_run": False,
+              "hardware_job_submitted": False,
+              "quantum_advantage_claimed": False
+          }, indent=2))
+          PY
+        env:
+          CANDIDATE_COUNT: ${{ matrix.candidate_count }}
+      - name: Preserve candidate-count-specific runtime profile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-qaoa-runtime-profile-${{ matrix.candidate_count }}-${{ github.run_id }}
+          path: /tmp/analogx_qaoa_runtime_profile_${{ matrix.candidate_count }}.json
+          if-no-files-found: warn
+          retention-days: 30

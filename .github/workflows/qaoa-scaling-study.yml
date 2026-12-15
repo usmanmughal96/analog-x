@@ -12,18 +12,20 @@ on:
       - "quantum/local_qaoa_runner.py"
       - "quantum/qaoa_runtime_profile.py"
       - "quantum/qaoa_runner.py"
+      - "quantum/requirements-lock-ubuntu-26.04-py312.txt"
       - "tests/test_qaoa_scaling_study.py"
       - "tests/test_qaoa_runtime_profile.py"
+      - "tests/test_qaoa_optimizer_runtime_study.py"
+      - "quantum/qaoa_optimizer_runtime_study.py"
+      - ".github/workflows/qaoa-optimizer-runtime.yml"
       - "tests/test_qaoa_classical_baseline.py"
       - ".github/workflows/qaoa-scaling-study.yml"
+      - ".github/workflows/qaoa-runtime-profile.yml"
   push:
     branches: [main]
     paths:
       - "quantum/qaoa_scaling_study.py"
-      - "quantum/local_qaoa_runner.py"
-      - "quantum/qaoa_runtime_profile.py"
       - "quantum/qaoa_runner.py"
-      - ".github/workflows/qaoa-scaling-study.yml"
   workflow_dispatch:
 
 concurrency:
@@ -33,6 +35,14 @@ concurrency:
 
 permissions:
   contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  BLIS_NUM_THREADS: "1"
+  VECLIB_MAXIMUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
 
 jobs:
   pr-contract-and-smoke:
@@ -46,10 +56,10 @@ jobs:
           python-version: "3.12.16"
       - name: Install pinned local quantum dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r quantum/requirements.txt
+          python -m pip install pip==26.3.1
+          python -m pip install -r quantum/requirements-lock-ubuntu-26.04-py312.txt
       - name: Run classical baseline and QAOA scaling contract tests
-        run: python -m unittest tests.test_qaoa_classical_baseline tests.test_qaoa_scaling_study tests.test_qaoa_runtime_profile -v
+        run: python -m unittest tests.test_qaoa_classical_baseline tests.test_qaoa_scaling_study tests.test_qaoa_runtime_profile tests.test_qaoa_optimizer_runtime_study -v
       - name: Run bounded four-candidate exact/MILP/QAOA smoke twice
         run: |
           PYTHONHASHSEED=17 python quantum/qaoa_scaling_study.py --candidate-counts 4 --problem-seed 20261210 --qaoa-seeds 7 42 --reps 1 --shots 64 --maxiter 3 --milp-time-limit-seconds 10 --output /tmp/analogx_qaoa_pr_smoke_a.json
@@ -113,7 +123,7 @@ jobs:
           python-version: "3.12.16"
       - name: Install pinned classical numeric dependencies
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install pip==26.3.1
           python -m pip install numpy==2.5.5 scipy==1.18.1
       - name: Run independent ${{ matrix.candidate_count }}-candidate exact/MILP baseline
         run: |
@@ -168,8 +178,8 @@ jobs:
           python-version: "3.12.16"
       - name: Install pinned local quantum dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r quantum/requirements.txt
+          python -m pip install pip==26.3.1
+          python -m pip install -r quantum/requirements-lock-ubuntu-26.04-py312.txt
       - name: Profile candidate-${{ matrix.candidate_count }} circuit and one statevector evaluation
         timeout-minutes: 10
         run: |
@@ -226,8 +236,8 @@ jobs:
           python-version: "3.12.16"
       - name: Install pinned local quantum dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r quantum/requirements.txt
+          python -m pip install pip==26.3.1
+          python -m pip install -r quantum/requirements-lock-ubuntu-26.04-py312.txt
       - name: Run QAOA scaling contract tests
         run: python -m unittest tests.test_qaoa_scaling_study -v
       - name: Run matched ${{ matrix.candidate_count }}-candidate exact/MILP/QAOA study
