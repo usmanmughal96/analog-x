@@ -11,7 +11,7 @@ import json
 import math
 import statistics
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -63,7 +63,7 @@ def profile_rows(headers: list[str], rows: list[list[Any]]) -> dict[str, Any]:
         "column_count": len(normalized),
         "columns": columns,
         "preview_rows": [
-            {normalized[i]: row[i] if i < len(row) else None for i in range(len(normalized))}
+            {normalized[i]: _json_safe(row[i] if i < len(row) else None) for i in range(len(normalized))}
             for row in rows[:5]
         ],
     }
