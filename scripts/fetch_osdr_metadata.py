@@ -187,13 +187,18 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
     }
     output_path = OUTPUT_DIR / f"{accession}.json"
     _write_json(output_path, snapshot)
+    try:
+        snapshot_path = output_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        # Unit tests may redirect output to an isolated temporary directory.
+        snapshot_path = output_path.as_posix()
     return {
         "accession": accession,
         "status": "metadata_and_file_inventory_captured",
         "metadata_response_sha256": snapshot["metadata"]["response_sha256"],
         "file_pages": len(pages),
         "file_records": total_records,
-        "snapshot_path": output_path.relative_to(ROOT).as_posix(),
+        "snapshot_path": snapshot_path,
     }
 
 
