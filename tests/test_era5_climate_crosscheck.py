@@ -1,4 +1,5 @@
 import gzip
+import hashlib
 import json
 import tempfile
 import unittest
@@ -173,7 +174,7 @@ class Era5ClimateCrosscheckTests(unittest.TestCase):
             self.assertEqual(len(raw["responses"]), 13)
             self.assertEqual(raw["responses"][0]["reason"], "synthetic provider diagnostic")
             self.assertIn("synthetic provider diagnostic", report["scope"]["request_error"])
-            self.assertEqual(report["request"]["raw_response_sha256"], report["request"]["raw_response_sha256"])
+            self.assertEqual(report["request"]["raw_response_sha256"], hashlib.sha256(raw_path.read_bytes()).hexdigest())
             self.assertEqual(report["status"], "unavailable")
 
     def test_cross_source_comparison_counts_disagreements_not_accuracy(self):
