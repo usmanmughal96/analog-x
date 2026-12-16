@@ -48,13 +48,14 @@ The four Pakistan sites give the platform a tangible research pathway. They are 
 - NASA POWER's 0.5° × 0.625° meteorological grid is coarser than the 5.55 km candidate windows; several windows can share one climate cell.
 - The land-cover screen is applied to the retained 1,200 candidates per target, not all 5.85 million windows.
 - The 45 PAAD entries are representative centres, not field polygons or universal positive labels. Nearest-centre proximity is not spatial intersection or process equivalence.
+- A 13-centre ERA5 sensitivity cross-check is implemented for the five NASA POWER proxy exclusions and four systematically spaced pass controls per target. The first multi-location provider request was rejected; corrected single-location requests retain exact response/error payloads and stop after the first systemic error. No ERA5 data result is counted until all 13 rows pass the 99.5% daily coverage gate.
 - No independent planetary analogue labels, spatial holdout results, AUC, precision, recall or validated classification accuracy are claimed.
 
 ## Best Use of Data — evidence ledger
 
 ### Source integration and traceability
 
-The current source registry contains **53 source records** and the Science Library publishes **20 documents / 386 passages** (17/17 expected Markdown source references are present; retrieval recall diagnostics are not answer-accuracy metrics):
+The current source registry contains **53 source records** and the Science Library publishes **20 documents / 387 passages** (17/17 expected Markdown source references are present; retrieval recall diagnostics are not answer-accuracy metrics):
 - 14 processed
 - 4 partially processed
 - 22 reference-only
