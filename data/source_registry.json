@@ -1160,6 +1160,33 @@
         "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
         "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
       ]
+    },
+    {
+      "id": "jepa_remote_sensing_quantum_literature_2026",
+      "name": "JEPA research for cross-modal Earth observation and quantum world models",
+      "provider": "Peer-reviewed proceedings / journal and arXiv authors; Awesome JEPA discovery bibliography",
+      "state": "reference_only",
+      "data_type": "Research literature, architecture notes and ANALOG-X readiness/implementation code",
+      "resolution": "Eight selected papers: WACV 2026 X-JEPA; BMVC 2026 CR-JEPA; 2026 Pattern Recognition Letters UA-JEPA; RS-JEPA, HQ-JEPA, Quantum-JEPA, astronomical light-curve JEPA and SkyJEPA preprints",
+      "coverage": "Cross-modal SAR/optical retrieval, uncertainty-aware latent prediction, quantum fidelity regularization, quantum Born priors, astronomical time series and aerial-robot world models",
+      "artifacts": [
+        "docs/JEPA_SPACE_OBSERVATION_LAB.md",
+        "data/ai/jepa_research_registry.json",
+        "data/ai/jepa_readiness.json",
+        "scripts/build_jepa_readiness.py",
+        "quantum/jepa_observation_bridge.py",
+        "quantum/field_campaign_qubo.py",
+        "jepa-lab.html"
+      ],
+      "url": "https://github.com/AI-in-Transportation-Lab/awesome-jepa",
+      "doi_or_identifier": "Selected primary references include 10.1109/WACV61042.2026.00424; 10.5244/C.40.6; 10.1016/j.patrec.2026.08.007; arXiv:2605.31068; arXiv:2610.27921",
+      "limitations": [
+        "The Awesome JEPA repository is a discovery bibliography, not a peer-review venue; verify each primary paper and its publication status.",
+        "Literature results and benchmark metrics are not ANALOG-X results or independent validation.",
+        "The current project has four single-scene Sentinel-2 feature summaries, no paired Sentinel-1/Sentinel-2 raster chips, no temporal HLS stack and no JEPA checkpoint or predictions.",
+        "HQ-JEPA and Quantum-JEPA are preprint research directions; no quantum JEPA training or QPU experiment has been conducted by ANALOG-X.",
+        "The JEPA-to-QUBO bridge accepts only complete, provenance-hashed, calibrated, spatially/temporally evaluated, in-domain predictions with independent and data-rights approval."
+      ]
     }
   ]
 }

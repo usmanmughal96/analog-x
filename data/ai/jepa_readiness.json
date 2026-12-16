@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X JEPA Space-Observation Readiness",
+  "generated_by": "scripts/build_jepa_readiness.py",
+  "status": "research_design_ready_data_model_and_prediction_gates_block_inference",
+  "recommended_use_case": {
+    "name": "Uncertainty-aware cross-modal / temporal Earth-observation retrieval and next-observation planning",
+    "primary_modalities": [
+      "Sentinel-1 SAR",
+      "Sentinel-2 optical multispectral"
+    ],
+    "optional_context": [
+      "Copernicus DEM terrain descriptors",
+      "acquisition geometry and QA metadata"
+    ],
+    "target_scope": "Earth-observation and Earth-side experiment planning only; no Moon/Mars classifier.",
+    "downstream_planner": "Use calibrated expected information gain as an optional QUBO reward; exact enumeration and hard-constrained MILP remain mandatory matched baselines before QAOA."
+  },
+  "current_inventory": {
+    "sentinel2_registry_records": 2,
+    "sentinel1_or_sar_registry_records": 0,
+    "dem_registry_records": 2,
+    "existing_single_scene_sentinel2_profiles": 4,
+    "existing_site_profiles": [
+      {
+        "site_id": "chagai_small_playas",
+        "scene_id": "S2C_MSIL2A_20251102T063041_R077_T41RMM_20251102T092816",
+        "acquired_at_utc": "2025-11-02T06:30:41.025000Z",
+        "representation": "Single-scene Sentinel-2 L2A percentile features only",
+        "label_status": "no_independent_expert_labels"
+      },
+      {
+        "site_id": "hamun_i_mashkel",
+        "scene_id": "S2C_MSIL2A_20260809T062631_R077_T41RNM_20260809T110108",
+        "acquired_at_utc": "2026-08-09T06:26:31.025000Z",
+        "representation": "Single-scene Sentinel-2 L2A percentile features only",
+        "label_status": "no_independent_expert_labels"
+      },
+      {
+        "site_id": "koh_i_sultan",
+        "scene_id": "S2C_MSIL2A_20260908T062631_R077_T41RMN_20260908T105514",
+        "acquired_at_utc": "2026-09-08T06:26:31.025000Z",
+        "representation": "Single-scene Sentinel-2 L2A percentile features only",
+        "label_status": "no_independent_expert_labels"
+      },
+      {
+        "site_id": "hispar_glacier",
+        "scene_id": "S2A_MSIL2A_20220927T054651_R048_T43SEA_20240730T100302",
+        "acquired_at_utc": "2022-09-27T05:46:51.024000Z",
+        "representation": "Single-scene Sentinel-2 L2A percentile features only",
+        "label_status": "no_independent_expert_labels"
+      }
+    ],
+    "sentinel1_repository_files": [],
+    "hls_related_repository_files": [],
+    "paired_observation_manifest": {
+      "path": "data/jepa/paired_observation_manifest.json",
+      "present": false
+    },
+    "temporal_observation_manifest": {
+      "path": "data/jepa/temporal_observation_manifest.json",
+      "present": false
+    },
+    "model_checkpoint_paths": [],
+    "independent_analog_label_count": 0,
+    "imagery_index_site_count": 4,
+    "research_paper_count": 8
+  },
+  "readiness_gates": {
+    "paired_sar_optical_raw_chips_present": false,
+    "four_date_temporal_stack_manifest_present": false,
+    "common_crs_grid_and_coregistration_qa_passed": false,
+    "per_modality_mask_and_radiometric_contract_passed": false,
+    "rights_review_for_training_manifest_passed": false,
+    "pinned_jepa_model_revision_and_weights_sha256_present": false,
+    "jepa_training_completed": false,
+    "jepa_inference_completed": false,
+    "geographic_holdout_report_passed": false,
+    "temporal_holdout_report_passed": false,
+    "predictive_uncertainty_calibration_passed": false,
+    "out_of_distribution_review_passed": false,
+    "independent_model_review_approved": false,
+    "task_specific_expert_labels_for_downstream_tasks_present": false,
+    "ready_to_publish_jepa_predictions": false
+  },
+  "quantum_integration": {
+    "jepa_to_qubo_bridge_implemented": true,
+    "qaoa_observation_selection_enabled": false,
+    "validated_prediction_bundle_present": false,
+    "required_prediction_fields": [
+      "candidate_id",
+      "expected_information_gain_nats",
+      "predictive_uncertainty_nats",
+      "uncertainty_interval_nats",
+      "ood_status",
+      "source_observation_ids"
+    ],
+    "required_approval_gates": [
+      "model and input manifest SHA-256 provenance",
+      "passed spatial and temporal holdouts",
+      "passed uncertainty calibration and OOD review",
+      "independent model review approved",
+      "every QUBO candidate has exactly one in-domain prediction"
+    ],
+    "current_state": "Bridge accepts only independently reviewed, calibrated, in-domain model predictions. No such bundle currently exists; therefore no JEPA-derived coefficient is active in the Pakistan QUBO example."
+  },
+  "research_registry": [
+    {
+      "id": "x-jepa-wacv-2026",
+      "title": "X-JEPA: A Novel Joint Learning Cross-Modal Predictive Alignment Framework for Remote Sensing Image Retrieval",
+      "authors": [
+        "Shabnam Choudhury",
+        "Yash Salunkhe",
+        "Vaibhav Rajan",
+        "Subhasis Chaudhuri",
+        "Biplab Banerjee"
+      ],
+      "date": "2026-03",
+      "maturity": "peer_reviewed_wacv_2026",
+      "doi": "10.1109/WACV61042.2026.00424",
+      "url": "https://doi.org/10.1109/WACV61042.2026.00424",
+      "benchmark": "BEN-14K Sentinel-1/Sentinel-2 and fMoW RGB/Sentinel",
+      "reported_result": "Paper abstract reports up to 11.0% F1 improvement in cross-modal retrieval and up to 9.8% in unimodal retrieval over compared baselines.",
+      "analogx_role": "Primary cross-modal SAR↔optical retrieval design reference.",
+      "limitations": [
+        "Published benchmark results are not ANALOG-X results.",
+        "A cross-modal retrieval score is not land-cover, mineralogy, resource or analogue-validity accuracy."
+      ]
+    },
+    {
+      "id": "cr-jepa-bmvc-2026",
+      "title": "CR-JEPA: Cross-Modal Joint-Embedding Predictive Learning for Remote Sensing Image Retrieval",
+      "authors": [
+        "Md Aminur Hossain",
+        "Ayush V. Patel",
+        "Nitant Dube",
+        "Biplab Banerjee"
+      ],
+      "date": "2026",
+      "maturity": "peer_reviewed_bmvc_2026",
+      "doi": "10.5244/C.40.6",
+      "url": "https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00040.html",
+      "benchmark": "BEN-14K, CBRSIR-VS and DSRSID",
+      "reported_result": "BMVC abstract reports BEN-14K S1→S2 F1@K increase 61.23→75.82 and S2→S1 63.73→75.40 over X-JEPA.",
+      "analogx_role": "Compare separate same-modal and cross-modal retrieval heads.",
+      "limitations": [
+        "Benchmark metrics are dataset- and protocol-specific.",
+        "Does not prove transfer to the Pakistan study windows."
+      ]
+    },
+    {
+      "id": "ua-jepa-prl-2026",
+      "title": "UA-JEPA: Uncertainty-aware joint-embedding predictive learning for remote sensing image retrieval",
+      "authors": [
+        "Aniket Junghare",
+        "Biplab Banerjee"
+      ],
+      "date": "2026-10",
+      "maturity": "peer_reviewed_journal_pattern_recognition_letters",
+      "doi": "10.1016/j.patrec.2026.08.007",
+      "url": "https://doi.org/10.1016/j.patrec.2026.08.007",
+      "benchmark": "Three remote-sensing content-based retrieval benchmarks",
+      "reported_result": "Publisher highlights report probabilistic conditional Gaussian latent prediction, adversarial SIGReg, attention-guided masking and 5–8% F1@20 improvements over compared baselines.",
+      "analogx_role": "Primary uncertainty-aware prediction design reference.",
+      "limitations": [
+        "A probabilistic latent head still requires calibration and out-of-distribution testing on the project domain.",
+        "Retrieval uncertainty is not automatically expected information gain."
+      ]
+    },
+    {
+      "id": "rs-jepa-arxiv-2026",
+      "title": "RS-JEPA: Remote Sensing Joint-Embedding Predictive Architecture with Scan-Path Views for Cross-Sensor Image Retrieval",
+      "authors": [
+        "Tanishq Rachamalla",
+        "Srishti Kaushik",
+        "Muhammad Attique Khan",
+        "Gustau Camps-Valls",
+        "Swalpa Kumar Roy"
+      ],
+      "date": "2026-11-10",
+      "maturity": "arxiv_preprint",
+      "url": "https://arxiv.org/abs/2611.14496",
+      "code": "https://github.com/Tanishq251/RSJEPA",
+      "benchmark": "BEN-14K, CBRSIR-VS and DSRSID",
+      "reported_result": "Preprint reports F1@5 of 72.92, 80.35 and 94.43 on its three retrieval benchmarks and a 3.88M-parameter retrieval network.",
+      "analogx_role": "Candidate compact baseline and scan-path augmentation reference.",
+      "limitations": [
+        "It uses co-registered pairs.",
+        "The paper itself notes limits across only three benchmarks, no unseen regions or new sensors, and ablation choices scored on test splits.",
+        "Treat as preprint until peer-reviewed version is confirmed."
+      ]
+    },
+    {
+      "id": "hq-jepa-arxiv-2026",
+      "title": "HQ-JEPA: Hybrid Quantum Joint-Embedding Predictive Architecture for Cross-Modal Remote Sensing Representation Learning",
+      "authors": [
+        "Md Aminur Hossain",
+        "Ayush V. Patel",
+        "Sanjay K. Singh",
+        "Biplab Banerjee"
+      ],
+      "date": "2026-05-29",
+      "maturity": "arxiv_preprint",
+      "url": "https://arxiv.org/abs/2605.31068",
+      "benchmark": "GeoBench classification and segmentation; paired Sentinel-1 SAR / Sentinel-2 optical pretraining described",
+      "analogx_role": "Future ablation for cross-modal JEPA with a SWAP-test / Fidelity Quantum Similarity loss.",
+      "limitations": [
+        "Preprint, not an ANALOG-X implementation.",
+        "Do not claim the quantum loss improves project accuracy without a matched classical ablation and reproducible data.",
+        "Requires paired S1/S2 data absent from the current project inventory."
+      ]
+    },
+    {
+      "id": "quantum-jepa-arxiv-2026",
+      "title": "Quantum-JEPA: Quantum Born Priors for Latent-Action JEPA World Models",
+      "authors": [
+        "Zhiyuan Liu",
+        "Sicheng Liu",
+        "Haiyu Wu"
+      ],
+      "date": "2026-10-20",
+      "maturity": "arxiv_preprint",
+      "url": "https://arxiv.org/abs/2610.27921",
+      "benchmark": "MovingMNIST, HEP18 and D3IL experiments, including real-QPU inference reported in the preprint",
+      "analogx_role": "Long-term investigation of quantum circuit Born priors for sampling multiple plausible latent futures.",
+      "limitations": [
+        "Not a remote-sensing or planetary-surface experiment.",
+        "Its QPU results are the authors' results, not ANALOG-X hardware results.",
+        "Separate research line from this project's QAOA observation-selection bridge."
+      ]
+    },
+    {
+      "id": "astronomical-lightcurve-jepa-arxiv-2026",
+      "title": "Domain-Informed Multi-View Self-Distillation for Astronomical Light-Curve Representation Learning with JEPA",
+      "authors": [
+        "Yicheng Rui"
+      ],
+      "date": "2026-06-26",
+      "maturity": "arxiv_preprint",
+      "url": "https://arxiv.org/abs/2606.28446",
+      "code": "https://github.com/ruiyicheng/domain-informed-lightcurve-jepa",
+      "benchmark": "LEAVES, StarEmbed and PYRREGULAR",
+      "analogx_role": "Related space-science application for irregularly sampled astronomical time series and measurement uncertainty.",
+      "limitations": [
+        "Astronomical light-curve representations are not surface-image representations.",
+        "Not direct Moon/Mars analog evidence or an Earth-site selection model."
+      ]
+    },
+    {
+      "id": "skyjepa-arxiv-2026",
+      "title": "SkyJEPA: Learning Long-Horizon World Models for Zero-Shot Sim-to-Real Control of Quadrotors",
+      "authors": [
+        "Pratyaksh Rao",
+        "Wancong Zhang",
+        "Randall Balestriero",
+        "Yann LeCun",
+        "Giuseppe Loianno"
+      ],
+      "date": "2026-06-22",
+      "maturity": "arxiv_preprint",
+      "url": "https://arxiv.org/abs/2606.23444",
+      "benchmark": "Quadrotor simulation and outdoor flight experiments described by the authors",
+      "analogx_role": "Adjacent future idea for aerial-science / robotic dynamics rehearsal.",
+      "limitations": [
+        "Quadrotor control is not planetary rover dynamics or image retrieval.",
+        "No ANALOG-X control or sim-to-real capability is implied."
+      ]
+    }
+  ],
+  "hard_boundaries": [
+    "The current four Pakistan Sentinel-2 profiles are single-scene percentile summaries, not raw raster chips or temporal sequences.",
+    "Four different site scenes do not constitute a four-frame time series for one location.",
+    "No Sentinel-1/Sentinel-2 paired chip inventory is registered or present in the repository.",
+    "No JEPA checkpoint, inference runner, embeddings, predictive uncertainty or expected-information-gain outputs exist.",
+    "A retrieval embedding is not an analog score, mineral map, brine/ice detection, or planetary truth label.",
+    "The QUBO bridge does not train JEPA. QAOA optimizes only the finite, externally validated objective supplied to it.",
+    "HQ-JEPA and Quantum-JEPA remain separate research hypotheses and must be compared to matched classical baselines."
+  ],
+  "recommended_sequence": [
+    "Create co-registered Sentinel-1 / Sentinel-2 pairs over the four AOIs with source, radiometry, QA, CRS, overlap, timing, license and SHA-256 provenance.",
+    "Add four-or-more chronological observations per AOI; retain real time gaps and do not duplicate or synthesize missing scenes.",
+    "Benchmark X-JEPA / CR-JEPA / RS-JEPA retrieval against matched non-JEPA remote-sensing baselines.",
+    "Add a probabilistic uncertainty head and calibrate it on held-out regions and dates; report OOD slices.",
+    "Estimate target-specific expected information gain for proposed next acquisitions and evaluate realised uncertainty reduction.",
+    "Only then create an independently reviewed prediction bundle and pass it to the fail-closed QUBO bridge.",
+    "Compare exact enumeration and hard-constrained MILP before local QAOA; consider HQ-JEPA / Quantum-JEPA QPU experiments as separate later ablations."
+  ],
+  "interpretation": "This report is a readiness inventory. It does not claim training, inference, retrieval performance, calibrated uncertainty, independent validation, quantum advantage or planetary transfer."
+}
