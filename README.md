@@ -28,6 +28,8 @@ Built for the **NASA Space Apps Challenge 2026** · **Global Nominee** · partic
 
 ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
 
+**Judge quick start:** [Reviewer guide](docs/JUDGE_QUICK_START_2026-12-16.md) · [seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [live platform](https://usmanmughal96.github.io/analog-x/).  
+
 **Review resources:** [AI-assisted public-evidence desk review](docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md) · [independent expert invitation draft (owner completion required)](docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md).
 
 
