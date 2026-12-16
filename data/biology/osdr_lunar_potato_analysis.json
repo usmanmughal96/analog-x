@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-16T19:14:17+00:00",
+  "status": "descriptive_osdr_analyses_complete",
+  "source_download_manifest": "data/biology/osdr_processed_download_manifest.json",
+  "source_manifest_file_count": 20,
+  "source_manifest_total_bytes": 11888783,
+  "source_file_verification": [
+    {
+      "accession": "OSD-750",
+      "file_name": "LSDS-165_PlantGrowth_Goyer2026_Data2_TRANSFORMED.csv",
+      "sha256_verified": true,
+      "file_sha256": "4ffe5033ba5c086c2edc1ba0e6f4717598a6bc10d9de6932999bd36e4a4479e1"
+    },
+    {
+      "accession": "OSD-767",
+      "file_name": "GLDS-709_rna_seq_bulkRNASeq_v2_runsheet.csv",
+      "sha256_verified": true,
+      "file_sha256": "8de089e74c5a968eb7f42670704f58379ea6e4bef20a5d124acc54e929e97bd8"
+    },
+    {
+      "accession": "OSD-1018",
+      "file_name": "LSDS-185_Balance_Beam_Adkins2023_TRANSFORMED.csv",
+      "sha256_verified": true,
+      "file_sha256": "c3f6b999b70c37651cde4ddaf006fb80d101783f7dba744350b2be2fceba3ea9"
+    }
+  ],
+  "lunar_potato_experiment_1": {
+    "source_file": "data/biology/osdr_downloads/OSD-750/LSDS-165_PlantGrowth_Goyer2026_Data2_TRANSFORMED.csv",
+    "source_study": "OSD-750",
+    "source_doi": "10.26030/w56j-2d69",
+    "paper_url": "https://doi.org/10.1038/s41526-026-00668-z",
+    "paper_title": "Growth and molecular responses of potato to lunar regolith simulants",
+    "experiment": "Experiment 1: LMS-1E / Adkins-series soil with 0%, 15% or 30% (v/v) vermicompost; harvest at 74 days after planting.",
+    "treatment_map_source": "Published methods in Handy et al. (2026), sections 'Experiment 1: Determination of optimal LRS/compost ratio' and 'Growth conditions'.",
+    "row_count": 27,
+    "groups": [
+      {
+        "group_id": "ADK_00",
+        "medium_code": "ADK",
+        "medium": "Adkins-series sandy soil (Earth control)",
+        "analogue_class": "terrestrial_control",
+        "vermicompost_volume_percent": 0,
+        "replicate_count": 6,
+        "outcomes": {
+          "total_wet_biomass": {
+            "unit": "g",
+            "n": 6,
+            "mean": 26.6667,
+            "median": 25.8,
+            "sample_sd": 5.9976,
+            "minimum": 20.6,
+            "maximum": 36.3
+          },
+          "total_tuber_wet_biomass": {
+            "unit": "g",
+            "n": 6,
+            "mean": 6.8333,
+            "median": 6.8,
+            "sample_sd": 2.599,
+            "minimum": 3.1,
+            "maximum": 10.6
+          },
+          "harvest_index": {
+            "unit": "%",
+            "n": 6,
+            "mean": 31.6735,
+            "median": 30.776,
+            "sample_sd": 9.0333,
+            "minimum": 21.4008,
+            "maximum": 46.5909
+          },
+          "number_of_tubers": {
+            "unit": "count",
+            "n": 6,
+            "mean": 5.0,
+            "median": 5.0,
+            "sample_sd": 1.4142,
+            "minimum": 3.0,
+            "maximum": 7.0
+          }
+        }
+      },
+      {
+        "group_id": "ADK_15",
+        "medium_code": "ADK",
+        "medium": "Adkins-series sandy soil (Earth control)",
+        "analogue_class": "terrestrial_control",
+        "vermicompost_volume_percent": 15,
+        "replicate_count": 5,
+        "outcomes": {
+          "total_wet_biomass": {
+            "unit": "g",
+            "n": 5,
+            "mean": 26.24,
+            "median": 25.3,
+            "sample_sd": 3.6087,
+            "minimum": 21.7,
+            "maximum": 31.4
+          },
+          "total_tuber_wet_biomass": {
+            "unit": "g",
+            "n": 5,
+            "mean": 8.48,
+            "median": 7.8,
+            "sample_sd": 1.6407,
+            "minimum": 6.7,
+            "maximum": 10.9
+          },
+          "harvest_index": {
+            "unit": "%",
+            "n": 5,
+            "mean": 37.4825,
+            "median": 38.4298,
+            "sample_sd": 6.4554,
+            "minimum": 28.2609,
+            "maximum": 45.2282
+          },
+          "number_of_tubers": {
+            "unit": "count",
+            "n": 5,
+            "mean": 5.2,
+            "median": 6.0,
+            "sample_sd": 2.7749,
+            "minimum": 2.0,
+            "maximum": 9.0
+          }
+        }
+      },
+      {
+        "group_id": "ADK_30",
+        "medium_code": "ADK",
+        "medium": "Adkins-series sandy soil (Earth control)",
+        "analogue_class": "terrestrial_control",
+        "vermicompost_volume_percent": 30,
+        "replicate_count": 4,
+        "outcomes": {
+          "total_wet_biomass": {
+            "unit": "g",
+            "n": 4,
+            "mean": 24.925,
+            "median": 25.05,
+            "sample_sd": 5.2182,
+            "minimum": 18.9,
+            "maximum": 30.7
+          },
+          "total_tuber_wet_biomass": {
+            "unit": "g",
+            "n": 4,
+            "mean": 9.0,
+            "median": 9.05,
+            "sample_sd": 2.1432,
+            "minimum": 6.7,
+            "maximum": 11.2
+          },
+          "harvest_index": {
+            "unit": "%",
+            "n": 4,
+            "mean": 40.3236,
+            "median": 40.076,
+            "sample_sd": 1.6839,
+            "minimum": 38.6935,
+            "maximum": 42.449
+          },
+          "number_of_tubers": {
+            "unit": "count",
+            "n": 4,
+            "mean": 6.0,
+            "median": 6.0,
+            "sample_sd": 1.1547,
+            "minimum": 5.0,
+            "maximum": 7.0
+          }
+        }
+      },
+      {
+        "group_id": "LMS_00",
+        "medium_code": "LMS",
+        "medium": "LMS-1E lunar mare regolith simulant",
+        "analogue_class": "lunar_regolith_simulant",
+        "vermicompost_volume_percent": 0,
+        "replicate_count": 4,
+        "outcomes": {
+          "total_wet_biomass": {
+            "unit": "g",
+            "n": 4,
+            "mean": 9.325,
+            "median": 9.55,
+            "sample_sd": 4.7105,
+            "minimum": 3.5,
+            "maximum": 14.7
+          },
+          "total_tuber_wet_biomass": {
+            "unit": "g",
+            "n": 4,
+            "mean": 1.975,
+            "median": 2.15,
+            "sample_sd": 1.5086,
+            "minimum": 0.3,
+            "maximum": 3.3
+          },
+          "harvest_index": {
+            "unit": "%",
+            "n": 4,
+            "mean": 22.369,
+            "median": 20.042,
+            "sample_sd": 9.7264,
+            "minimum": 14.2857,
+            "maximum": 35.1064
+          },
+          "number_of_tubers": {
+            "unit": "count",
+            "n": 4,
+            "mean": 3.75,
+            "median": 3.5,
+            "sample_sd": 1.7078,
+            "minimum": 2.0,
+            "maximum": 6.0
+          }
+        }
+      },
+      {
+        "group_id": "LMS_15",
+        "medium_code": "LMS",
+        "medium": "LMS-1E lunar mare regolith simulant",
+        "analogue_class": "lunar_regolith_simulant",
+        "vermicompost_volume_percent": 15,
+        "replicate_count": 3,
+        "outcomes": {
+          "total_wet_biomass": {
+            "unit": "g",
+            "n": 3,
+            "mean": 17.4667,
+            "median": 15.6,
+            "sample_sd": 4.9702,
+            "minimum": 13.7,
+            "maximum": 23.1
+          },
+          "total_tuber_wet_biomass": {
+            "unit": "g",
+            "n": 3,
+            "mean": 6.1,
+            "median": 4.5,
+            "sample_sd": 3.6715,
+            "minimum": 3.5,
+            "maximum": 10.3
+          },
+          "harvest_index": {
+            "unit": "%",
+            "n": 3,
+            "mean": 37.297,
+            "median": 32.3741,
+            "sample_sd": 10.01,
+            "minimum": 30.7018,
+            "maximum": 48.8152
+          },
+          "number_of_tubers": {
+            "unit": "count",
+            "n": 3,
+            "mean": 3.0,
+            "median": 3.0,
+            "sample_sd": 0.0,
+            "minimum": 3.0,
+            "maximum": 3.0
+          }
+        }
+      },
+      {
+        "group_id": "LMS_30",
+        "medium_code": "LMS",
+        "medium": "LMS-1E lunar mare regolith simulant",
+        "analogue_class": "lunar_regolith_simulant",
+        "vermicompost_volume_percent": 30,
+        "replicate_count": 5,
+        "outcomes": {
+          "total_wet_biomass": {
+            "unit": "g",
+            "n": 5,
+            "mean": 26.56,
+            "median": 26.5,
+            "sample_sd": 2.109,
+            "minimum": 24.1,
+            "maximum": 29.3
+          },
+          "total_tuber_wet_biomass": {
+            "unit": "g",
+            "n": 5,
+            "mean": 11.56,
+            "median": 12.3,
+            "sample_sd": 1.8119,
+            "minimum": 8.8,
+            "maximum": 13.2
+          },
+          "harvest_index": {
+            "unit": "%",
+            "n": 5,
+            "mean": 47.3033,
+            "median": 47.7679,
+            "sample_sd": 5.6685,
+            "minimum": 39.1111,
+            "maximum": 53.7815
+          },
+          "number_of_tubers": {
+            "unit": "count",
+            "n": 5,
+            "mean": 2.2,
+            "median": 2.0,
+            "sample_sd": 1.3038,
+            "minimum": 1.0,
+            "maximum": 4.0
+          }
+        }
+      }
+    ],
+    "tuber_biomass_comparisons": [
+      {
+        "vermicompost_volume_percent": 0,
+        "metric": "total_tuber_wet_biomass",
+        "unit": "g",
+        "adkins_earth_control_mean": 6.8333,
+        "lms_1e_simulant_mean": 1.975,
+        "absolute_difference_lms_minus_adkins": -4.8583,
+        "lms_as_percent_of_adkins_mean": 28.9,
+        "interpretation": "Descriptive group-mean contrast only; no inferential test is calculated by ANALOG-X."
+      },
+      {
+        "vermicompost_volume_percent": 15,
+        "metric": "total_tuber_wet_biomass",
+        "unit": "g",
+        "adkins_earth_control_mean": 8.48,
+        "lms_1e_simulant_mean": 6.1,
+        "absolute_difference_lms_minus_adkins": -2.38,
+        "lms_as_percent_of_adkins_mean": 71.93,
+        "interpretation": "Descriptive group-mean contrast only; no inferential test is calculated by ANALOG-X."
+      },
+      {
+        "vermicompost_volume_percent": 30,
+        "metric": "total_tuber_wet_biomass",
+        "unit": "g",
+        "adkins_earth_control_mean": 9.0,
+        "lms_1e_simulant_mean": 11.56,
+        "absolute_difference_lms_minus_adkins": 2.56,
+        "lms_as_percent_of_adkins_mean": 128.44,
+        "interpretation": "Descriptive group-mean contrast only; no inferential test is calculated by ANALOG-X."
+      }
+    ],
+    "limits": [
+      "This script reproduces group-wise descriptive statistics from the 27 records in one submitted harvest table; it does not reproduce the article's ANOVA/Tukey inferential analysis.",
+      "Replicate counts are unequal (3–6 per group) because not all plants emerged; report n separately for every treatment.",
+      "The table is Experiment 1 (LMS-1E and Adkins soil with 0%, 15% or 30% vermicompost) and must not be confused with Experiment 2's five distinct simulants amended with 5% vermicompost.",
+      "LMS-1E is a lunar mare simulant, not actual returned lunar regolith; greenhouse conditions do not reproduce lunar gravity, radiation, vacuum, dust charging or thermal cycling.",
+      "Results are not evidence that unamended lunar soil can support crops; the study found strong biomass restriction in unamended LMS-1E.",
+      "The output is descriptive and study-specific; no cross-study pooling, causal re-estimation or planetary crop-viability score is calculated."
+    ]
+  },
+  "iss_tomato_experiment_design": {
+    "source_file": "data/biology/osdr_downloads/OSD-767/GLDS-709_rna_seq_bulkRNASeq_v2_runsheet.csv",
+    "source_study": "OSD-767",
+    "organism": "Solanum lycopersicum",
+    "sample_record_count": 36,
+    "unique_sample_names": 36,
+    "factor_counts": {
+      "spaceflight_status": {
+        "Space Flight": 18,
+        "Ground Control": 18
+      },
+      "light_regimen": {
+        "red-rich": 19,
+        "blue-rich": 17
+      },
+      "organism_part": {
+        "Plant Leaves": 21,
+        "Plant Roots": 15
+      }
+    },
+    "spaceflight_light_tissue_crosswalk": [
+      {
+        "spaceflight_status": "Ground Control",
+        "light_regimen": "blue-rich",
+        "organism_part": "Plant Leaves",
+        "sample_records": 6
+      },
+      {
+        "spaceflight_status": "Ground Control",
+        "light_regimen": "blue-rich",
+        "organism_part": "Plant Roots",
+        "sample_records": 3
+      },
+      {
+        "spaceflight_status": "Ground Control",
+        "light_regimen": "red-rich",
+        "organism_part": "Plant Leaves",
+        "sample_records": 6
+      },
+      {
+        "spaceflight_status": "Ground Control",
+        "light_regimen": "red-rich",
+        "organism_part": "Plant Roots",
+        "sample_records": 3
+      },
+      {
+        "spaceflight_status": "Space Flight",
+        "light_regimen": "blue-rich",
+        "organism_part": "Plant Leaves",
+        "sample_records": 4
+      },
+      {
+        "spaceflight_status": "Space Flight",
+        "light_regimen": "blue-rich",
+        "organism_part": "Plant Roots",
+        "sample_records": 4
+      },
+      {
+        "spaceflight_status": "Space Flight",
+        "light_regimen": "red-rich",
+        "organism_part": "Plant Leaves",
+        "sample_records": 5
+      },
+      {
+        "spaceflight_status": "Space Flight",
+        "light_regimen": "red-rich",
+        "organism_part": "Plant Roots",
+        "sample_records": 5
+      }
+    ],
+    "limits": [
+      "This is a sample-design crosswalk, not a gene-expression result.",
+      "The two downloaded count matrices are explicitly unnormalized; no normalization, differential-expression testing, or gene ranking is performed.",
+      "Spaceflight and ground-control observations are distinct sample groups; sample records are not to be treated as independent organisms without the study's experimental-unit mapping."
+    ]
+  },
+  "precision_health_behavioural_data": {
+    "source_file": "data/biology/osdr_downloads/OSD-1018/LSDS-185_Balance_Beam_Adkins2023_TRANSFORMED.csv",
+    "source_study": "OSD-1018",
+    "record_count": 80,
+    "column_count": 78,
+    "limits": [
+      "The selected file is a descriptive balance-beam table from a rat model.",
+      "Rat motor-behaviour measures are not astronaut clinical, crew-performance or human precision-health outcomes.",
+      "This step does not estimate a treatment effect."
+    ]
+  },
+  "interpretation": [
+    "ANALOG-X has reproduced descriptive group summaries from one NASA OSDR lunar-regolith-simulant potato harvest table and two study-design / behavioural data subsets.",
+    "Only the published paper's own analyses can support its reported statistical significance; this script does not recalculate ANOVA, Tukey, differential expression or causal effects.",
+    "The OSDR evidence layer is a mission-sustainability extension and is kept out of Earth-Moon-Mars terrain rankings and ATFA scores."
+  ]
+}
