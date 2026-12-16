@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "bd5f61369c506cee9899803da6d336c167cd9573",
+  "source_registry_git_blob_sha1": "9cf7012971887cd233666054eb7baf51ebebc32b",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -17,10 +17,10 @@
   },
   "summary": {
     "source_count": 52,
-    "artifact_count": 89,
-    "edge_count": 125,
+    "artifact_count": 87,
+    "edge_count": 123,
     "present_artifact_count": 87,
-    "missing_artifact_count": 2,
+    "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
   },
@@ -1678,26 +1678,6 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
-      "id": "artifact:data/validation/era5_climate_crosscheck.json",
-      "type": "artifact",
-      "path": "data/validation/era5_climate_crosscheck.json",
-      "availability": "missing_from_checkout",
-      "git_object_type": null,
-      "git_object_sha1": null,
-      "descendant_file_count": 0,
-      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
-    },
-    {
-      "id": "artifact:data/validation/era5_climate_crosscheck_raw.json.gz",
-      "type": "artifact",
-      "path": "data/validation/era5_climate_crosscheck_raw.json.gz",
-      "availability": "missing_from_checkout",
-      "git_object_type": null,
-      "git_object_sha1": null,
-      "descendant_file_count": 0,
-      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
-    },
-    {
       "id": "artifact:data/validation/known_analog_reference_cases.json",
       "type": "artifact",
       "path": "data/validation/known_analog_reference_cases.json",
@@ -2897,20 +2877,6 @@
       "id": "declares:era5_independent_climate_crosscheck:.github/workflows/era5-climate-crosscheck.yml",
       "from": "source:era5_independent_climate_crosscheck",
       "to": "artifact:.github/workflows/era5-climate-crosscheck.yml",
-      "relationship": "declares_artifact",
-      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
-    },
-    {
-      "id": "declares:era5_independent_climate_crosscheck:data/validation/era5_climate_crosscheck.json",
-      "from": "source:era5_independent_climate_crosscheck",
-      "to": "artifact:data/validation/era5_climate_crosscheck.json",
-      "relationship": "declares_artifact",
-      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
-    },
-    {
-      "id": "declares:era5_independent_climate_crosscheck:data/validation/era5_climate_crosscheck_raw.json.gz",
-      "from": "source:era5_independent_climate_crosscheck",
-      "to": "artifact:data/validation/era5_climate_crosscheck_raw.json.gz",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }
