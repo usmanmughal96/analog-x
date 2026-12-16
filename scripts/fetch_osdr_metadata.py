@@ -18,7 +18,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data/biology/osdr_study_registry.json"
@@ -217,6 +216,7 @@ def build_report() -> int:
     retrieved_at = utc_now()
     results: list[dict[str, Any]] = []
     errors: list[dict[str, str]] = []
+    import requests  # Keep requests optional for the mocked/offline unit tests.
     session = requests.Session()
     for study in studies:
         try:
