@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T18:44:33+00:00",
-  "repository_commit_before_manifest_commit": "e679b189e0518d916f67ebb2ec49344dafaa6c1e",
+  "generated_at_utc": "2026-12-16T18:45:22+00:00",
+  "repository_commit_before_manifest_commit": "25a3c293ebb4f5373beae707617aa1d02a617920",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -1180,97 +1180,97 @@
     {
       "path": "data/biology/osdr_acquisition_report.json",
       "size_bytes": 7889,
-      "sha256": "fd2cbb4d7f44144a25a25aa864a499d562c232a43491bce128e6ca7713cf9274",
+      "sha256": "7d80ad7a1bf9b9acddff31e12b18debb201cc2e902f1fd17cd483621eb380f9c",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-1003.json",
       "size_bytes": 573976,
-      "sha256": "e1394b00c389a4578c8862c4b7fa8fb09d4d17a9ad59378f35804ecb31e7cf6e",
+      "sha256": "d27e1a96e1e1cf5e350ba707042c26739c602d4af11c85db31f7bc39490670f9",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-1010.json",
       "size_bytes": 510187,
-      "sha256": "ca5dec373647e5ec290475cb328548c450a03b6c1f3ea02027a7866b19703199",
+      "sha256": "633e7a9f41ad0de62712004cca3f1a4ecc0f87890e97bda66535a98545c31f4b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-1018.json",
       "size_bytes": 883735,
-      "sha256": "dc82ada343a89c9600cefcbf887ec7c0f908a337ce17314eabbe2905cc02afc8",
+      "sha256": "bd511af153c18c969a1eb1de93b78f8a8e5b846522d1bd5d6326c7802ca76ad7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-750.json",
       "size_bytes": 2309976,
-      "sha256": "449399d32aa20ab97b4e39600c9f23764c5a663726fdf56ea5509a6b82a80429",
+      "sha256": "0612e36c21aa5f06e0d9c070c5c8b8036830b088a0bdf66fd53b054e430a16df",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-766.json",
       "size_bytes": 3583922,
-      "sha256": "f102bdf6a9bd6eb6815f20ef2e8c40b9cf07bcc288745f889ebf733c90b04bb2",
+      "sha256": "3a57d74ecfc12629c46bf3149877d7f50fdae5412b8b98d18f8cb452055cd81d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-767.json",
       "size_bytes": 1192613,
-      "sha256": "768d438023a1365713505215c33f0e0fb42e619556824ec05e2aa9b62d4b60cf",
+      "sha256": "465b69f2261ed8f6b0f8d2918cd53f7434f1a75f8ce857c5cfa78117596c8e38",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-772.json",
       "size_bytes": 1666983,
-      "sha256": "10fd3004a7eecf9f2fe330e255b33f3f4e5432877430a5197e9b9a6dd804eb8a",
+      "sha256": "2f6eef6ad8fee8f0f36408dbe957c87311ac368835c1f89fccac7cffa82df8e3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-773.json",
       "size_bytes": 2107467,
-      "sha256": "fd52c73bd7de83c9d0b7b45c6a28679c72bd638922e1995f9f878b0b144547fe",
+      "sha256": "d6158d73bbc61d4f2ce2c344c4b8e1a4030a2564e365954c17a413bbfbeb3297",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-855.json",
       "size_bytes": 260204,
-      "sha256": "51e7aaab36e3292819bf1931b69448804bc70410eb66979d1ecb51c815239b63",
+      "sha256": "8c34076c5dc6a1da61127fecd4ce367f30344a85f99fe821ed7b8f6a18d37567",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-856.json",
       "size_bytes": 151846,
-      "sha256": "2fd1868c1587d36e87b995b0a4f443478bf55229479a92bfce617ecf827cfed4",
+      "sha256": "c540b7e8e35b761686e2fc3ab17955e812817b8d0eff025d178a9f84e1df7dd3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-883.json",
       "size_bytes": 636215,
-      "sha256": "463dc60c8b968ba9028abd1039513ef4d9f119f95cf075d3efacf54b50e92911",
+      "sha256": "17b6bdd22b3528598c6289bc81bef50d61400f9e4c94ab08d4b6ec15dd44d854",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-895.json",
       "size_bytes": 257809,
-      "sha256": "a7373d9dd866e9a885d36e188d3866559e3778083e237e34c9367619972d6672",
+      "sha256": "3e95845e022ade849850a482523770ca77c4e9e29450349c012f322e23243b25",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-948.json",
       "size_bytes": 1411150,
-      "sha256": "7981a6edf79d093cd4ae3c5f952ff98aadd62dd4c04216bfd823f9fe54b6298e",
+      "sha256": "e1fce6f68a804b28369a3332f8cdb4699288e604737686fe84ff685dfcf64190",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-971.json",
       "size_bytes": 930484,
-      "sha256": "bdbad72739e14c9d34360402915ca71a523d208bdeeeb94bc5c1fc8a5e4dfc8e",
+      "sha256": "b9e3919dfc761aa0c483a87b87e8cc3c786c2f015d281aba694051c328eb004e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_api_snapshots/OSD-984.json",
       "size_bytes": 505747,
-      "sha256": "16e485df0c467bd30699fd5f4ca11fd2ad64b93934a164634acb955523f6c7b6",
+      "sha256": "a985a13f4754c0363ed9050482cea27100f9966867671db3f134f656bc0e2728",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1918,7 +1918,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 206170,
-      "sha256": "4dc5c677300522b53a09ee984c30aee964280aebab24cd0f47a385bacd6360ea",
+      "sha256": "dfcd69d714e7c5af37e1a677eefd47a2e5f699cfb7db0fe16a3e74f9ee6278a0",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2458,7 +2458,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "4511ea9326aee52a904fcdd94d2ebfca0947400fff6aaab76dab35d7bfa77585",
+      "sha256": "bda86ef05c5aa5924191e244d29c2d7a89976dd010900433c43ddaeb8b8697c8",
       "evidence_class_hint": "processed_or_derived"
     },
     {
