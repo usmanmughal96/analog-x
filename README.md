@@ -22,66 +22,64 @@ Built for the **NASA Space Apps Challenge 2026** · **Global Nominee** · partic
 
 ---
 
-> **The question is not “does this place look like Mars?”**
+> **The question is not whether a place looks like Mars.**
 >
-> It is: **which mission experiment can we rehearse here, what evidence supports that choice, where does the analogy fail, and what should we measure next?**
+> **Which mission task can we rehearse there, what evidence supports it, where does transfer fail, and what should we measure next?**
 
-ANALOG-X is a Pakistan-first research platform connecting candidate Earth environments to specific lunar and Martian field tasks. It brings source records, satellite context, regional terrain, transferability rules, field protocols and validation gaps into one inspectable workflow—without hiding uncertainty behind a universal similarity score.
+ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning platform. It combines a reproducible global terrain search, environmental screening, selected planetary product QA, public Earth-process datasets, and task-specific experiment planning. The result is not a single “similarity score”: it is an inspectable chain from source data to a candidate research task, its failure boundary, and the next observation needed.
 
-**Judge quick start:** [Reviewer guide](docs/JUDGE_QUICK_START_2026-12-16.md) · [seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [live platform](https://usmanmughal96.github.io/analog-x/).  
-
-**Review resources:** [AI-assisted public-evidence desk review](docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md) · [independent expert invitation draft (owner completion required)](docs/EXTERNAL_REVIEWER_INVITATION_DRAFT.md).
-
-
+**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Read the judge quick start](docs/JUDGE_QUICK_START_2026-12-16.md).
 
 ## Executive readout
 
-**ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehearsals.** It searches broadly, filters terrain-only lookalikes with environmental context, connects candidate environments to named experiment pathways, and records where the analogy fails and what should be measured next.
+### What ANALOG-X delivers
 
-### What the platform has delivered
-
-| Discovery / evidence stage | Completed result |
+| Research stage | Current evidence |
 |---|---:|
-| Global Earth terrain inventory | **26,475 / 26,475** land tiles across 24 shards |
-| Terrain search space | **5,852,396** regional windows evaluated |
-| Planetary shortlists | **1,200 Moon + 1,200 Mars** candidates |
-| Environmental shortlist enrichment | **2,391 / 2,400** land-cover records |
-| Staged environmental screen | **62** exposed-surface leads → **57** coarse climate-proxy passes |
-| Earth-process reference package | **18 USGS source CSVs** across five CC0 releases; **45 PAAD centres** across 12 countries |
-| Data traceability | **53 source records → 109 / 109 present artifact paths → 145 declared provenance links** |
-| Mission-rehearsal planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
+| Global Earth terrain search | **26,475 / 26,475** Copernicus GLO-90 land tiles processed across 24 shards |
+| Search scale | **5,852,396** terrain windows evaluated |
+| Target-specific comparison | **1,200 Moon + 1,200 Mars** shortlist candidates |
+| Environmental context | **2,391 / 2,400** retained-candidate land-cover records enriched |
+| Staged screen | **62** exposed-surface leads; **57** pass a coarse NASA POWER climate proxy |
+| Earth-process evidence | **18 USGS CSVs** across five CC0 releases; **45 PAAD centres** across 12 countries |
+| Source traceability | **53 sources → 109 / 109 present artifact paths → 145 declared provenance links** |
+| Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
+| Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
 
-The 57 climate-proxy passes are research leads for further inspection, not 57 independently validated analogues. The screen is designed to reduce terrain-only false confidence; it does not replace field geology, measurements or expert adjudication.
+The screen narrows a research set; it does not certify planetary analogues. The 57 climate-proxy survivors are candidate leads, not validated analogues. Land-cover exclusions are heuristic triage outcomes, not false labels or model error. The data limitations, unresolved rows, uncertainty and scale boundaries are preserved in the detailed audit below.
 
-### Four Pakistan research leads — what a team can rehearse
+### Four Pakistan field-rehearsal leads
 
-| Site lead | Rehearsal task | Next evidence that would strengthen it |
+| Research environment | Rehearsal task | Evidence that would strengthen the case |
 |---|---|---|
 | **Chagai small salt playas** | Evaporite / playa facies mapping and satellite-to-ground spectral sampling | GNSS-linked facies, VNIR/SWIR spectra, grain size, XRD/XRF mineralogy and wet/dry repeat observations |
-| **Hamun-i-Mashkel** | Closed-basin, ephemeral-water and wet/dry sediment process mapping | GNSS elevation transects, shoreline / sediment facies, field moisture and repeat hydrological observations |
-| **Koh-i-Sultan** | Volcanic landform and alteration-mapping methods | Authorised outcrop observations, rock spectra, petrography and laboratory chemistry tied to sample IDs |
-| **Hispar Glacier** | Cryosphere and ice/debris remote-sensing methods | GNSS-controlled terminus / debris observations, debris-thickness transects, surface temperature and calibrated field imagery |
+| **Hamun-i-Mashkel** | Closed-basin, ephemeral-water and wet/dry sediment process mapping | GNSS elevation transects, mapped shoreline / sediment facies, field moisture and repeat hydrological observations |
+| **Koh-i-Sultan** | Volcanic landform / alteration mapping and sample-provenance workflow | Authorised outcrop observations, GNSS-linked rock spectra, petrography and laboratory chemistry |
+| **Hispar Glacier** | Cryosphere and ice/debris remote-sensing methods | Repeat GNSS-controlled terminus / debris observations, debris-thickness transects, surface temperature and calibrated imagery |
 
-These are **candidate research environments**, not completed site campaigns or confirmed planetary analogues. The value is that each one has a specific method to rehearse and a clear next measurement, rather than a generic “Mars-like” label.
+These make the platform operationally legible: a reviewer can see what a team would do at each environment, what it would measure and which claims remain out of scope. They are desk-evidence candidate areas—not completed field campaigns, surveyed boundaries or confirmed planetary analogues.
 
-### Why this is relevant to the primary award categories
+### Why the primary award categories fit
 
-**Best Use of Science:** a multi-stage, target-specific discovery and screening method; transparent treatment of unresolved data; selected Moon/Mars product QA; reproducible public Earth-process comparisons; and experiment-level transferability with explicit failure boundaries.
+**Best Use of Science** is supported by a staged, target-specific discovery and environmental screen; explicit treatment of unresolved evidence; Moon/Mars product QA; reproducible Earth-process comparisons; and 41 experiment pathways with task-specific transfer limits and next measurements.
 
-**Best Use of Data:** Earth, lunar and Martian evidence linked to a versioned source registry, reproducibility manifest and provenance graph; source-specific units, resolution and coverage limits; and a separate NASA OSDR mission-sustainability layer.
+**Best Use of Data** is supported by multi-source Earth, lunar and Martian integration; versioned source metadata; checksums and reproducibility reports; 109 present artifact paths; and clear source, unit, resolution, coverage and QA boundaries. The evidence graph deliberately has no inferred claim-support relationships.
 
-**Validation status:** repository-level data and software checks are substantially built, and public USGS process analyses have been reproduced within their source-study scope. The independent field/reviewer loop remains open: the project field ledger has **0 project observations**, the 96 blind terrain cases and 41 ATFA cases have **0 returned expert decisions**, and external invitations remain blocked until the owner data-handling notice is completed. No AUC, independent analogue-accuracy or field-validation claim is made. See the [Primary Awards Closeout Audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) for the full closed / partial / open ledger.
+**What is internally closed:** committed input inventory, candidate-list integrity, current source-to-artifact accounting, the selected environmental-screen bookkeeping, reproducible within-study USGS analyses, selected OSDR inventories and processed-table summaries, and automated app/data contracts.
 
-**Reviewer route:** [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Live platform](https://usmanmughal96.github.io/analog-x/) · [Judge quick start](docs/JUDGE_QUICK_START_2026-12-16.md) · [Primary award closeout audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) · [NASA OSDR Biological Analogs](https://usmanmughal96.github.io/analog-x/biological-analogs.html).
+**What is not closed by software:** independent external reviewer decisions, project-collected field measurements, qualified biological review, and an independent spatial holdout for analogue accuracy. The field ledger contains **0 project-specific observations**; **96** blind terrain cases and **41** ATFA cases have **0 returned expert decisions**. Reviewer invitations remain blocked until the project owner completes the real data-handling notice. No AUC, field-validation or independent analogue-accuracy claim is made. See the [Primary Awards Closeout Audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) for the closed / partial / open ledger.
 
 ### NASA OSDR — mission sustainability and space biology
 
-The [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates **15 selected NASA OSDR studies; 2,394/2,394 API file references verified; 1,012 study-sample records and 23 assay records** across returned Apollo lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant spaceflight stress, and precision-health research including a human-derived gut-on-chip radiation model.
+The [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) maps **15 selected NASA OSDR studies** spanning returned Apollo lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant stress and precision-health models. The selected inventories contain **2,394 / 2,394 verified file references**. A bounded subset of **20 openly accessible processed files (11,888,783 bytes)** from OSD-750, OSD-767 and OSD-1018 is SHA-256 verified and descriptively profiled.
 
-This is a separate mission-sustainability stream, **not** a geomorphic analogue dataset. OSDR outcomes are not included in terrain rankings, candidate labels or ATFA scores. NASA's metadata and paginated file inventories are now verified for **15/15 selected studies and 2,394/2,394 file references**, with **1,012 study-sample records and 23 assay records**. The [normalized evidence summary](data/biology/osdr_study_metadata_summary.json) and per-study raw API snapshots retain retrieval times and response SHA-256 values. ANALOG-X has downloaded **20 openly accessible processed tables (11,888,783 bytes)** from OSD-750, OSD-767 and OSD-1018; each file has a byte-count check and file-level SHA-256. A reproducible descriptive analysis reaggregates **27 OSD-750 potato harvest rows** across six Adkins/LMS-1E × 0/15/30% vermicompost groups; OSD-767 contributes a 36-record flight/ground × light × tissue sample-design crosswalk, and OSD-1018 contributes an 80-row rat balance-beam table. The OSD-750 paper's inferential findings remain attributed to its authors; ANALOG-X reports descriptive means only, not new significance tests, differential expression or a biological meta-analysis. See the [analysis JSON](data/biology/osdr_lunar_potato_analysis.json) and the [2026 open-access study](https://doi.org/10.1038/s41526-026-00668-z). See the [methods and gap register](docs/OSDR_BIOLOGICAL_ANALOGS.md) and [versioned registry](data/biology/osdr_study_registry.json).
+ANALOG-X reaggregates **27 OSD-750 potato harvest rows** across six Adkins/LMS-1E × 0/15/30% vermicompost groups, publishes a 36-record OSD-767 flight/ground × light × tissue design crosswalk, and profiles an 80-row OSD-1018 rat balance-beam table. These are descriptive, study-specific outputs—not new significance tests, differential-expression results or cross-study meta-analysis.
 
-NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists Space Crops and Precision Health tracks with a proposal deadline of **23 February 2027**. This is a future research pathway, not a claim of application or selection; check the current rules, especially prize eligibility, before participation.
+**New ISS crop evidence — OSD-772 / PH-04:** the peer-reviewed paper reports **26 edible chile peppers after a 137-day ISS grow-out**. It reports fruit microbial counts from below detection to **111 CFU/g** on one pepper, no detections in the foodborne-pathogen panel screened, and **13 identified genera plus one unidentified group** as possible core-microbiome members (4.5% of the community). ANALOG-X summarizes the paper; it does **not** reprocess the study's **218 raw FASTQ files**. The experiment had no simultaneous ground control and used sterilized arcillite—not lunar or Martian regolith—so this informs habitat microbial-monitoring and food-safety design, not lunar/Mars crop viability or a causal microgravity effect. Sources: [NASA OSDR OSD-772](https://osdr.nasa.gov/bio/repo/data/studies/OSD-772) · [Khodadad et al. (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13096386/).
 
+OSDR is a separate mission-sustainability evidence layer. It does **not** enter terrain rankings, candidate labels or ATFA scores. The [machine-readable analysis](data/biology/osdr_lunar_potato_analysis.json), [methods and gap register](docs/OSDR_BIOLOGICAL_ANALOGS.md) and [study registry](data/biology/osdr_study_registry.json) preserve provenance and limitations. NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists a **23 February 2027** proposal deadline and a **$380,000 prize pool**; this is a future research pathway, not a claim of application, selection or eligibility.
+
+**Reviewer materials:** [seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [live platform](https://usmanmughal96.github.io/analog-x/) · [full primary-award audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) · [OSDR methods](docs/OSDR_BIOLOGICAL_ANALOGS.md) · [award alignment](award-readiness.html).
 
 ### Environmental screening: terrain leads become testable research candidates
 
