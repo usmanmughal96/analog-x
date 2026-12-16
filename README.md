@@ -74,6 +74,15 @@ These are **candidate research environments**, not completed site campaigns or c
 
 **Reviewer route:** [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Live platform](https://usmanmughal96.github.io/analog-x/) · [Judge quick start](docs/JUDGE_QUICK_START_2026-12-16.md) · [Primary award closeout audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) · [NASA OSDR Biological Analogs](https://usmanmughal96.github.io/analog-x/biological-analogs.html).
 
+### NASA OSDR — mission sustainability and space biology
+
+The [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates **15 selected NASA OSDR studies** across returned Apollo lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant spaceflight stress, and precision-health research including a human-derived gut-on-chip radiation model.
+
+This is a separate mission-sustainability stream, **not** a geomorphic analogue dataset. OSDR outcomes are not included in terrain rankings, candidate labels or ATFA scores. The legacy metadata/file-inventory acquisition workflow is implemented; the first complete API snapshot report is still pending, and science files have not been downloaded or reanalysed by ANALOG-X. See the [methods and gap register](docs/OSDR_BIOLOGICAL_ANALOGS.md) and [versioned registry](data/biology/osdr_study_registry.json).
+
+NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists Space Crops and Precision Health tracks with a proposal deadline of **23 February 2027**. This is a future research pathway, not a claim of application or selection; check the current rules, especially prize eligibility, before participation.
+
+
 ### Environmental screening: terrain leads become testable research candidates
 
 The completed Copernicus GLO-90 inventory processed **26,475 / 26,475 land tiles** and evaluated **5,852,396 terrain windows**, retaining 1,200 candidates per target. The latest committed environmental-screen build (generated 2 December 2026) processed **2,391 / 2,400 retained candidate windows (99.625%)** with the 2023 Impact Observatory / Esri land-cover layer. The remaining nine have no usable land-cover record; cloud-obscured and low-validity observations are tracked separately as unresolved, not treated as failures.
@@ -160,7 +169,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Analog Scouts protocol](docs/ANALOG_SCOUTS_PROTOCOL.md) | Image-rights, training, blinding, independent replication, adjudication and privacy requirements |
 | [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO campaign design, exact enumeration, hard-constrained SciPy/HiGHS MILP baseline, local Qiskit statevector QAOA, reproducibility/sensitivity experiments and a zero-default JEPA expected-information-gain bridge requiring independent review; no quantum advantage claimed |
 | [AI and Space Intelligence Roadmap](docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md) | Current deterministic AI status, inactive hosted-inference boundary, 15-case evaluation plan, and an evidence-gated research path toward stronger scientific intelligence; no AGI/superintelligence achievement claim |
-| [Space Intelligence Playbooks portal](https://usmanmughal96.github.io/analog-x/space-intelligence.html) / [Machine-readable playbooks](data/ai/nasa_space_intelligence_playbooks.json) | Nine NASA/ESA-informed workflows, six responsible-AI gates, 12 tool definitions in Worker source, 14 registered roles and 15 unscored evaluation cases; the Pages bundle contains 20 source documents / 380 BM25 passages, while production Worker rollout still awaits Cloudflare deployment secrets; hosted inference is inactive; no NASA endorsement or AGI claim |
+| [Space Intelligence Playbooks portal](https://usmanmughal96.github.io/analog-x/space-intelligence.html) / [Machine-readable playbooks](data/ai/nasa_space_intelligence_playbooks.json) | Nine NASA/ESA-informed workflows, six responsible-AI gates, 12 tool definitions in Worker source, 14 registered roles and 15 unscored evaluation cases; the Pages bundle contains 20 source documents / 385 BM25 passages, while production Worker rollout still awaits Cloudflare deployment secrets; hosted inference is inactive; no NASA endorsement or AGI claim |
 | [Project status and remaining gates — 11 Dec 2026](docs/PROJECT_STATUS_AND_REMAINING_GATES_2026-12-11.md) | Evidence-backed completion status, exact schema counts, fieldwork gates, planetary uncertainty, lunar mission window and review status |
 | [Space Intelligence research and implementation](docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md) | Agentic architecture, evaluation, Prithvi, Roman, SPICE, Qiskit and real-versus-simulated deployment boundaries |
 | [Space Intelligence evaluation specification](data/ai/space_intelligence_eval_spec.json) | 15 source-grounded benchmark cases; specification only, not scored model results |
@@ -358,6 +367,8 @@ The **14 December repository refresh** added the completed USGS ScienceBase/Terr
 | 2023 land-cover context | **2,391 / 2,400 windows (99.625%)** | 62 observed surface leads; all received NASA POWER context; 57 proxy passes, 5 exclusions; 65 surface unresolved; not geology or field truth |
 | NASA POWER global context | **256 / 256 candidate-point requests** | Top-100-per-target plus all observed surface survivors; native meteorological grid is coarse; not field measurements |
 | USGS terrestrial process references | **5 CC0 releases · 18 CSVs · 279,351 bytes** | 45 PAAD representative centres plus audited flux, threshold, moisture, wind, repeat-topography, particle-size, mineralogy and geochemistry tables; source references, not ANALOG-X field observations or benchmark labels |
+| Source registry and provenance graph | **53 sources · 88 / 88 present artifact paths · 124 declared links** | Repository source-to-artifact associations; no claim nodes or inferred scientific-support edges |
+| NASA OSDR mission-sustainability catalogue | **15 selected NASA studies** | Returned lunar material, simulant crops, ISS crop / root-zone systems, isolated-habitat greenhouse and precision-health models; API response snapshots pending, no science-file analysis |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 returned decisions / 0 labels** | 48 Moon and 48 Mars cases await external review; AUC is withheld until independent labels and the spatial-group gate exist |
 | ATFA domain review | **41 site-track cases · 0 reviews** | Blinded packet committed; project-assigned classes and scores withheld pending reviewers |
@@ -466,11 +477,3 @@ Independent participant-built research prototype for NASA Space Apps Challenge 2
 [Live platform](https://usmanmughal96.github.io/analog-x/) · [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Official Space Apps brand guidance](https://www.spaceappschallenge.org/brand/)
 
 </div>
-
-
-## NASA OSDR — mission sustainability and space biology
-
-ANALOG-X now includes a separate [NASA OSDR Biological Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html), a [15-study versioned registry](data/biology/osdr_study_registry.json), a public API acquisition script and a scheduled/manual GitHub Actions workflow. The selected studies span Apollo returned lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant spaceflight stress, and precision-health models for altered gravity, radiation, isolation and a human-derived gut-on-chip radiation-response model.
-
-**This is mission-sustainability evidence, not terrain-analogue evidence.** It is kept out of planetary rankings, candidate labels and ATFA scores. The legacy OSDR API acquisition workflow is implemented; metadata/file-inventory snapshots must first complete successfully. No OSDR science files have yet been downloaded or reanalysed by ANALOG-X, and no biological meta-analysis or NASA endorsement is claimed. See the [OSDR methods and gap register](docs/OSDR_BIOLOGICAL_ANALOGS.md).
-
