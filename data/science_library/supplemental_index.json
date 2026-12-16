@@ -180,7 +180,6 @@
       "chunk_count": 20
     }
   ],
-  "chunk_count": 216,
   "chunks": [
     {
       "chunk_id": "project_readme:overview:001",
@@ -3942,5 +3941,6 @@
       ],
       "text": "The branch adds a twelfth allow-listed Mission Director tool, `search_nasa_ntrs`, backed by NASA STI's public `/api/citations/search` endpoint. The implementation bounds queries to 240 characters and results to ten; normalizes record ID, title, abstract, report type, dates, center, subject categories, authors and report numbers; and emits canonical `https://ntrs.nasa.gov/citations/{id}` links. It deliberately omits download URLs and arbitrary response fields.\n\nThe official NTRS OpenAPI lists GET/POST citation search and record/download endpoints. ANALOG-X uses citation search only. No full-text download, bulk ingest, embedding index or scientific support judgement is implemented. The integration is in branch source with unit tests; it is not yet deployed or live-query verified. See [NTRS OpenAPI](https://ntrs.nasa.gov/api/openapi/) and [NASA STI API documentation](https://www.sti.nasa.gov/docs/20221122_OpenAPI_Documentation.pdf)."
     }
-  ]
+  ],
+  "chunk_count": 216
 }
