@@ -39,6 +39,21 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("11 field domains", demo)
         self.assertIn("NASA NTRS", (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    def test_demo_dedicates_space_to_atfa_osdr_and_ai_quantum_research(self):
+        demo = (ROOT / "demo.html").read_text(encoding="utf-8")
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
+        self.assertEqual(len(slides), 7)
+        self.assertIn("Analog Transferability", slides[3])
+        self.assertIn("41 experiment pathways", slides[3])
+        self.assertIn("Biosignature / contamination-control rehearsal", slides[3])
+        self.assertIn("NASA OSDR", slides[4])
+        self.assertIn("OSD-750", slides[4])
+        self.assertIn("OSD-772 / PH-04", slides[4])
+        self.assertIn("JEPA", slides[5])
+        self.assertIn("QAOA", slides[5])
+        self.assertIn("Local simulation needs no IBM account.", slides[5])
+        self.assertIn("mission-architecture.html", slides[5])
+
     def test_mission_architecture_crosswalk_and_archive_tools_are_explicit(self):
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
         crosswalk = (ROOT / "mission-architecture.html").read_text(encoding="utf-8")
@@ -126,7 +141,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v50"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v51"', service_worker)
         self.assertIn('"./data/biology/osdr_acquisition_report.json"', service_worker)
         self.assertIn('"./data/biology/osdr_study_metadata_summary.json"', service_worker)
         app_files = service_worker.split("const DATA_FILES", 1)[0]
