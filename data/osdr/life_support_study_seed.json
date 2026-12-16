@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X OSDR life-support and space-crops evidence catalogue",
+  "catalogue_state": "curated_seed_pending_live_osdr_api_refresh",
+  "generated_at_utc": null,
+  "provenance": {
+    "provider": "NASA Open Science Data Repository (OSDR)",
+    "metadata_api": "https://osdr.nasa.gov/osdr/data/osd/meta/{accession}",
+    "files_api": "https://osdr.nasa.gov/osdr/data/osd/files/{accession}/?page={page}&size=25&all_files=true",
+    "api_documentation": "https://api.nasa.gov/",
+    "study_page_pattern": "https://osdr.nasa.gov/bio/repo/data/studies/{accession}",
+    "note": "This seed is a curated, source-linked study shortlist. It is not yet a live API inventory. File counts, assay labels, sample counts, versions and access conditions must be refreshed from the NASA API before being used as measured catalogue values."
+  },
+  "interpretation_contract": {
+    "purpose": "Connect biological and crop-system evidence to Earth-based experiments relevant to long-duration lunar and Mars surface missions.",
+    "distinction": "Biological/habitat evidence complements the terrain and environmental analog workflow; it is not a planetary surface analogue score and does not change Earth-site rankings.",
+    "evidence_semantics": "A study can support a bounded measurement design or systems question. It does not validate crop growth on the Moon or Mars, prove life-support closure, or establish human safety.",
+    "file_policy": "Retrieve NASA metadata and file inventories only. Do not bulk-download raw sequencing or human/biomedical data in this integration. Follow each study/file's access, license and controlled-data requirements."
+  },
+  "studies": [
+    {
+      "accession": "OSD-750",
+      "numeric_id": 750,
+      "gene_lab_id": "GLDS-667",
+      "alsda_id": "LSDS-165",
+      "title": "Effects of Lunar Regolith Simulant on Potato Growth, Nutrition, and Gene Expression",
+      "doi": "10.26030/w56j-2d69",
+      "release_date": "2026-11-18",
+      "study_setting": "Ground study using lunar regolith simulant (not lunar flight regolith)",
+      "organism": "Solanum tuberosum",
+      "thematic_tags": [
+        "lunar-regolith-simulant",
+        "crop-growth",
+        "substrate",
+        "nutrition",
+        "gene-expression"
+      ],
+      "assay_topics": [
+        "Germination and growth assessment",
+        "Photosynthesis",
+        "Metabolite profiling",
+        "Image analysis",
+        "Transcription profiling"
+      ],
+      "mission_relevance": [
+        "Moon",
+        "Mars"
+      ],
+      "relation_type": "direct_lunar_regolith_simulant_experiment",
+      "relevance_summary": "The closest direct link between ANALOG-X's lunar surface-resource theme and crop-substrate research: compares potato response to lunar regolith simulant and amendment treatments.",
+      "proposed_analyses": [
+        "Extract treatment factors and compare germination, growth, biomass, photosynthetic and nutrient-response endpoints.",
+        "Identify which substrate and amendment variables should be measured in a controlled Earth bench experiment.",
+        "Create a treatment-to-measurement matrix that can be paired with future regolith simulant mineralogy and chemistry."
+      ],
+      "what_it_supports": "A literature/data-grounded design for controlled crop-substrate experiments using lunar regolith simulants and explicitly recorded amendments.",
+      "what_it_does_not_support": "Crop cultivation on the Moon, performance in genuine lunar regolith, radiation or reduced-gravity tolerance, food safety, or a complete lunar agriculture system.",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-750",
+      "metadata_api_url": "https://osdr.nasa.gov/osdr/data/osd/meta/750",
+      "files_api_url": "https://osdr.nasa.gov/osdr/data/osd/files/750/?page=0&size=25&all_files=true"
+    },
+    {
+      "accession": "OSD-772",
+      "numeric_id": 772,
+      "title": "PH-04 Chile Peppers in Space",
+      "doi": "10.26030/mjvk-v435",
+      "release_date": "2025-09-09",
+      "study_setting": "ISS spaceflight crop and habitat microbiome study",
+      "organism": "Microbiota associated with NuMex Española Improved chile peppers and habitat/sample locations",
+      "thematic_tags": [
+        "iss-spaceflight",
+        "edible-crop",
+        "microbiome",
+        "food-safety",
+        "habitat-monitoring"
+      ],
+      "assay_topics": [
+        "Amplicon sequencing (16S)"
+      ],
+      "mission_relevance": [
+        "Moon",
+        "Mars"
+      ],
+      "relation_type": "spaceflight_crop_microbiome_evidence",
+      "relevance_summary": "Connects long-duration crop production with plant-associated and habitat microbial monitoring. NASA's PH-04 payload grew 48 NuMex Española Improved pepper plants in the Advanced Plant Habitat and conducted two harvests.",
+      "proposed_analyses": [
+        "Map sample location and organism-part metadata to distinguish plant-associated from habitat/engineering-surface samples.",
+        "Build a microbial-monitoring and sample-provenance checklist for a crop chamber tabletop experiment.",
+        "Compare the scope of ISS crop microbiome evidence with the environmental and biological measurements planned for Earth habitat analogs."
+      ],
+      "what_it_supports": "A source-linked design for microbial sampling, habitat-reservoir awareness and crop-system data provenance.",
+      "what_it_does_not_support": "A general pepper-yield model, proof of long-term lunar/Mars crop productivity, pathogen-free food, or biological risk clearance for a crew.",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-772",
+      "payload_url": "https://osdr.nasa.gov/bio/repo/data/payloads/PH-04",
+      "metadata_api_url": "https://osdr.nasa.gov/osdr/data/osd/meta/772",
+      "files_api_url": "https://osdr.nasa.gov/osdr/data/osd/files/772/?page=0&size=25&all_files=true"
+    },
+    {
+      "accession": "OSD-773",
+      "numeric_id": 773,
+      "gene_lab_id": "GLDS-676",
+      "title": "Exposed Root On-Orbit Test System (XROOTS): Aeroponic and Hydroponic Plant Growth in Microgravity",
+      "doi": "10.26030/y0ng-8r17",
+      "release_date": "2026",
+      "study_setting": "ISS spaceflight technical demonstration of aeroponic and hydroponic crop systems",
+      "organism": "Plant-associated microbiota and system samples",
+      "thematic_tags": [
+        "hydroponics",
+        "aeroponics",
+        "nutrient-delivery",
+        "water-recovery",
+        "microgravity"
+      ],
+      "assay_topics": [
+        "Amplicon sequencing (16S)",
+        "Amplicon sequencing (ITS)"
+      ],
+      "mission_relevance": [
+        "Moon",
+        "Mars"
+      ],
+      "relation_type": "spaceflight_crop_systems_demonstration",
+      "relevance_summary": "A direct system-engineering reference for root-zone nutrient delivery, liquid recovery and plant-system monitoring in microgravity. It connects to closed-environment life-support experiment design rather than terrain similarity.",
+      "proposed_analyses": [
+        "Extract the nutrient-delivery and ebb/flow recovery design variables from the study protocols.",
+        "Map microbiome sample locations to root-zone, plant and system-interface monitoring needs.",
+        "Define a terrestrial test matrix for leakage, nutrient concentration, recirculation, root-zone oxygenation and microbial sampling."
+      ],
+      "what_it_supports": "A bounded experiment design for aeroponic/hydroponic nutrient delivery and recovery-system monitoring.",
+      "what_it_does_not_support": "Validated water-loop closure, full life-support mass balance, crop-yield guarantees, or performance under lunar/Mars gravity and radiation.",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-773",
+      "metadata_api_url": "https://osdr.nasa.gov/osdr/data/osd/meta/773",
+      "files_api_url": "https://osdr.nasa.gov/osdr/data/osd/files/773/?page=0&size=25&all_files=true"
+    },
+    {
+      "accession": "OSD-895",
+      "numeric_id": 895,
+      "alsda_id": "LSDS-160",
+      "title": "Biomass Production of the EDEN ISS Space Greenhouse in Antarctica During the 2018 Experiment Phase",
+      "doi": "10.26030/8556-mr78",
+      "release_date": "2026-09-28",
+      "study_setting": "Earth-based space-analogue greenhouse near Neumayer III station, Antarctica",
+      "organism": "26 crop species grown in the EDEN ISS Future Exploration Greenhouse",
+      "thematic_tags": [
+        "antarctic-earth-analogue",
+        "greenhouse",
+        "biomass",
+        "environmental-control",
+        "crop-production"
+      ],
+      "assay_topics": [
+        "Germination and growth assessment",
+        "Crop biomass / harvest records",
+        "Greenhouse environmental set-points"
+      ],
+      "mission_relevance": [
+        "Mars",
+        "Moon"
+      ],
+      "relation_type": "earth_habitat_analogue_facility",
+      "relevance_summary": "A strong Earth-side habitat analogue: the Antarctic EDEN ISS facility was designed for future human space exploration crop research. Its 2018 season reports over 268 kg edible biomass across 26 crops and records operating conditions.",
+      "known_environment_context": {
+        "nominal_air_temperature_c": 21,
+        "nominal_relative_humidity_percent": 65,
+        "nominal_co2_ppm": 1000,
+        "photoperiod_hours": 17,
+        "cultivation_area_m2": 12.5,
+        "season_days": 286
+      },
+      "proposed_analyses": [
+        "Reconstruct crop-wise biomass productivity and the temporal/seasonal context from the public data.",
+        "Compare environmental set-points and documented deviations with a controlled Earth crop-chamber experiment plan.",
+        "Use the site as an Earth habitat-operations reference, not as a Mars climate analogue or planetary surface match."
+      ],
+      "what_it_supports": "An Earth-based greenhouse operations and crop-biomass reference for planning habitat experiments and comparing environmental-control strategies.",
+      "what_it_does_not_support": "Mars surface atmosphere, radiation, gravity, dust, external temperature extremes, a complete closed-loop life-support system, or direct productivity transfer to another habitat.",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-895",
+      "metadata_api_url": "https://osdr.nasa.gov/osdr/data/osd/meta/895",
+      "files_api_url": "https://osdr.nasa.gov/osdr/data/osd/files/895/?page=0&size=25&all_files=true",
+      "dataset_license_note": "The study record identifies CC0-1.0 for its dataset; always preserve the current study-version licence and citation."
+    },
+    {
+      "accession": "OSD-948",
+      "numeric_id": 948,
+      "gene_lab_id": "GLDS-780",
+      "title": "Suborbital Spaceflight Reveals Rapid Changes in Gene Expression Accompanying the Transition to and from Space",
+      "doi": "10.26030/vcpv-4b30",
+      "release_date": "2026-11-25",
+      "study_setting": "Researcher-tended Arabidopsis experiment on New Shepard flight NS-26",
+      "organism": "Arabidopsis thaliana",
+      "thematic_tags": [
+        "suborbital-spaceflight",
+        "plant-stress-response",
+        "time-series",
+        "gene-expression",
+        "sampling-design"
+      ],
+      "assay_topics": [
+        "Transcription profiling (RNA sequencing)"
+      ],
+      "mission_relevance": [
+        "Moon",
+        "Mars"
+      ],
+      "relation_type": "suborbital_plant_response_time_series",
+      "relevance_summary": "A useful time-resolved plant-response dataset: samples were planned at four stages around launch, microgravity transition, re-entry and post-landing. It can inform sampling schedules and response-window hypotheses.",
+      "proposed_analyses": [
+        "Use the study's four sampling stages to design a timepoint and event-provenance schema for plant-stress experiments.",
+        "Check sample metadata, timepoint, plant tissue and sequencing-file relationships before any differential-expression analysis.",
+        "Separate rapid transition response from adaptation to long-duration habitat conditions."
+      ],
+      "what_it_supports": "A bounded time-series sampling and transcriptomic analysis design for short-duration transition responses.",
+      "what_it_does_not_support": "Long-duration plant adaptation, lunar/Mars crop productivity, chronic radiation tolerance, or a full life-support assessment.",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-948",
+      "metadata_api_url": "https://osdr.nasa.gov/osdr/data/osd/meta/948",
+      "files_api_url": "https://osdr.nasa.gov/osdr/data/osd/files/948/?page=0&size=25&all_files=true"
+    }
+  ]
+}
