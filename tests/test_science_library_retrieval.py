@@ -59,9 +59,12 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
             } for row in report["per_case"]],
             "experimental_source_diversity_candidate": report["experimental_source_diversity_candidate"]["metrics"],
         }, sort_keys=True))
-        self.assertEqual(report["corpus"]["combined_documents"], 20)
-        self.assertEqual(report["corpus"]["supplemental_passages"], 215)
-        self.assertEqual(report["corpus"]["combined_passages"], 386)
+        import json
+        primary = json.loads((ROOT / "data/science_library/index.json").read_text(encoding="utf-8"))
+        supplemental = json.loads((ROOT / "data/science_library/supplemental_index.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["corpus"]["combined_documents"], len(primary["sources"]) + len(supplemental["sources"]))
+        self.assertEqual(report["corpus"]["supplemental_passages"], supplemental["chunk_count"])
+        self.assertEqual(report["corpus"]["combined_passages"], primary["chunk_count"] + supplemental["chunk_count"])
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)

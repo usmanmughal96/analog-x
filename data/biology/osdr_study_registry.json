@@ -3,20 +3,24 @@
   "project": "ANALOG-X",
   "title": "NASA OSDR biological mission analogs: Space Crops + Precision Health",
   "generated_at": "2026-12-16",
-  "status": "official_nasa_catalogue_records_curated_api_acquisition_pending",
+  "status": "official_nasa_catalogue_and_file_inventories_verified_science_file_analysis_pending",
   "scope": "Mission-sustainability and space-biology experiment context; not part of the Earth-Moon-Mars terrain ranking.",
   "official_repository": "https://osdr.nasa.gov/bio/repo/",
   "api": {
     "documentation": "https://api.nasa.gov/index.html",
     "metadata_template": "https://osdr.nasa.gov/osdr/data/osd/meta/{accession_number}",
-    "files_template": "https://osdr.nasa.gov/osdr/data/osd/files/{accession_number}/?page=0&size=25",
+    "files_template": "https://osdr.nasa.gov/osdr/data/osd/files/{accession_number}/?page=1&size=25",
     "file_api_page_size_max": 25,
     "note": "Legacy OSDR REST metadata and file-list endpoints are used for reproducible discovery snapshots. NASA also documents the newer BIOdata-API for structured multi-study metadata/data queries. API response hashes are not source-file hashes; science-file download and reanalysis remain separate gates.",
     "biological_data_api_documentation": "https://www.nasa.gov/osdr-api/",
     "rest_dataset_list": "https://visualization.osdr.nasa.gov/biodata/api/v2/datasets/",
     "metadata_query": "https://visualization.osdr.nasa.gov/biodata/api/v2/query/metadata/",
     "data_query": "https://visualization.osdr.nasa.gov/biodata/api/v2/query/data/",
-    "bio_data_api_root": "https://visualization.osdr.nasa.gov/biodata/api/"
+    "bio_data_api_root": "https://visualization.osdr.nasa.gov/biodata/api/",
+    "file_inventory_verified_at_utc": "2026-12-16",
+    "file_inventory_study_count": 15,
+    "file_inventory_record_count": 2394,
+    "file_inventory_validation": "The complete legacy API file inventories were captured for all 15 selected studies and reconciled exactly against each study's API-declared file_count. The live endpoint returned empty results for page=0; page=1 returned the file records and subsequent pages are followed using page_total."
   },
   "interpretation_rules": [
     "A biological analogue is an experiment-design or mission-systems analogue, not a geomorphic Earth analogue.",
@@ -48,8 +52,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-750",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/750",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/750/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/750/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Simulants are not returned lunar regolith.",
         "Ground controlled experiment; no lunar gravity, radiation or vacuum.",
@@ -74,8 +78,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-766",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/766",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/766/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/766/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Water stress and limited fruit production are important study context, not a generic crop-performance result.",
         "ISS microgravity and Veggie hardware differ from lunar/Mars habitats."
@@ -98,8 +102,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-767",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/767",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/767/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/767/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "ISS conditions are not a lunar/Mars surface environment.",
         "Transcriptome signals require study-specific controls and analysis; not direct crop yield."
@@ -122,8 +126,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-772",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/772",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/772/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/772/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "ISS microgravity is not lunar or Martian partial gravity.",
         "Arcillite is not lunar or Martian regolith.",
@@ -147,8 +151,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-773",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/773",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/773/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/773/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "This is a technical demonstration in ISS microgravity, not a lunar/Mars partial-gravity trial.",
         "Amplicon sequencing is microbiome evidence, not a direct quantitative crop-yield endpoint.",
@@ -174,8 +178,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-855",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/855",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/855/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/855/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Study design and exposure conditions differ from OSD-883.",
         "Do not combine study-level outcomes without source-level protocol review."
@@ -198,8 +202,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-856",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/856",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/856/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/856/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Different crop, substrate batch and protocol from OSD-750.",
         "Study-specific results should not be pooled without harmonizing treatment and outcome definitions."
@@ -234,8 +238,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-883",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/883",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/883/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/883/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Returned Apollo material is a finite curated sample, not a global lunar soil proxy.",
         "Historical study protocols and sample provenance must be checked before quantitative comparison.",
@@ -270,8 +274,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-895",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/895",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/895/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/895/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Antarctica is an operational isolation analogue, not a lunar/Mars surface environmental analogue.",
         "Greenhouse configuration, power, crew, and crop protocols need to be checked before transfer."
@@ -294,8 +298,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-948",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/948",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/948/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/948/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Suborbital exposure is not lunar or Martian surface exposure.",
         "Metadata and assay tables require study-level inspection before any comparative analysis."
@@ -318,8 +322,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-971",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/971",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/971/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/971/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Arabidopsis is a model organism, not a direct food-crop yield trial.",
         "ISS spaceflight does not reproduce lunar or Martian gravity, radiation, dust or regolith.",
@@ -344,8 +348,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-984",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/984",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/984/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/984/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Rodent hindlimb unloading is a terrestrial model, not true microgravity or partial gravity.",
         "Simulated GCR is not a full deep-space radiation field or a radiation-shielding test.",
@@ -369,8 +373,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1003",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1003",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1003/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1003/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Mouse skeletal biology is not a human astronaut clinical result.",
         "Artificial-gravity and flight conditions must be inspected at the actual protocol level before any countermeasure inference.",
@@ -394,8 +398,8 @@
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1010",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1010/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1010/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "A gut-on-chip is an in-vitro human-derived model, not an astronaut clinical study or a whole-human risk estimate.",
         "Space-relevant heavy-ion exposure does not reproduce the complete deep-space radiation spectrum, dose history or shielding of a mission.",
@@ -419,8 +423,8 @@
       "priority": "supporting",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1018",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=1&size=25",
+      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
       "limits": [
         "Rat behavior is not a human astronaut behavioral outcome.",
         "Social isolation and radiation protocols require review before translating to crew risk or countermeasure claims.",

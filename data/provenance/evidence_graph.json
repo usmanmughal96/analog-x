@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "5771680254bc5b00b4d9026557593a1c0233f637",
+  "source_registry_git_blob_sha1": "22f3938f82109e22eb2b497e86c62b851004c61f",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -17,9 +17,9 @@
   },
   "summary": {
     "source_count": 53,
-    "artifact_count": 88,
-    "edge_count": 124,
-    "present_artifact_count": 88,
+    "artifact_count": 105,
+    "edge_count": 141,
+    "present_artifact_count": 105,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1153,21 +1153,23 @@
       "source_id": "nasa_osdr_biological",
       "name": "NASA Open Science Data Repository (OSDR) biological and environmental studies",
       "provider": "NASA Biological and Physical Sciences Division / OSDR",
-      "evidence_state": "metadata_only",
-      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
-      "data_type": "Study metadata, sample/assay metadata and biological experiment files",
+      "evidence_state": "partially_processed",
+      "evidence_state_definition": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record.",
+      "data_type": "Study metadata, assay/sample metadata, complete file inventories and a selected subset of open processed tabular files",
       "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
-      "coverage": "Curated catalogue records for 15 studies spanning returned lunar materials, lunar simulant crops, ISS crop systems, root-zone technology, Antarctic greenhouse operations, plant stress and precision-health models including a human-derived gut-on-chip.",
+      "coverage": "15 selected NASA OSDR studies across lunar material crops, ISS crop systems, plant stress, isolated-habitat greenhouse operations and precision-health models; 2,394 API file references across 15/15 verified inventories. Curated processed tables are scheduled for download from OSD-750, OSD-767 and OSD-1018.",
       "url": "https://osdr.nasa.gov/bio/repo/",
       "doi_or_identifier": null,
       "limitations": [
-        "Official study catalogue records and API endpoints are curated; the acquisition workflow captures metadata and paginated file-list responses but does not download study science files.",
-        "Study science files are not downloaded, checksummed or reanalysed by ANALOG-X yet; API response hashes are distinct from source-file checksums.",
+        "No OSDR science files have been downloaded or analyzed by ANALOG-X yet; the 20-file processed-table workflow is implemented but awaits its first successful run.",
+        "The API file inventories are verified against each study's declared file_count; the 2,394 records are file references, not 2,394 downloaded datasets.",
+        "A selected subset of visible, non-restricted processed tables is being acquired from OSD-750, OSD-767 and OSD-1018; no large raw FASTQ/BAM or restricted files are selected.",
+        "File-level SHA-256 values verify downloaded bytes; they do not establish scientific validity or a biological result.",
         "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
         "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
         "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
         "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
-        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance."
+        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance; current profiling is study-specific and descriptive."
       ],
       "source_registry_path": "data/source_registry.json"
     },
@@ -1232,12 +1234,182 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:data/biology/osdr_acquisition_report.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_acquisition_report.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "b44cf3513a2b5819d1fc60a68e21e3ddeff75225",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-1003.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-1003.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "985abec4ac1e9b06df732f085bf8575ba2a1a454",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-1010.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-1010.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "1ef898a9e851e03feda50267c997e797cb360ee7",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-1018.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-1018.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "53a94471132308cbf6d19944da9518ce8da22e7a",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-750.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-750.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "de5986e7fce2a4801bfddd818d18f849beff9ea9",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-766.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-766.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "615cf591426da9d4d8aa5bcaceade59bcff3d8b3",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-767.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-767.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "f0aa111f2cd64ccff721360b8592ac19663ebf4e",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-772.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-772.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "7a868d777933c8cde2db8af712cbb35af1bddc61",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-773.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-773.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "7e9ae7bf96761f5bbee70f51efbeb2418024ade4",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-855.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-855.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "769358a33f070d603e655a55baab9ea3ef317795",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-856.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-856.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "ee10e16290b1a3c3b2742b7ff2b39634a9ef46f9",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-883.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-883.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "ee80e95998443050b03a7688142f556e26d92bf9",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-895.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-895.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "07eee338f8470c487d427716b352330e0a8e9e43",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-948.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-948.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "13a44cc152b9a16c6e4d74c6a207c84dc445a485",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-971.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-971.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "384ea15c74737e6c85d815104c50d1783e67c77f",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_api_snapshots/OSD-984.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_api_snapshots/OSD-984.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "97b06143b06f8a7cd4e8fe8a50e5135a914946e2",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/biology/osdr_study_metadata_summary.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_study_metadata_summary.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "8df13db4768beb61887668af8fcef7ee87c3257b",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/biology/osdr_study_registry.json",
       "type": "artifact",
       "path": "data/biology/osdr_study_registry.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "bae616ed196ede098120f27a87277d602e3f2789",
+      "git_object_sha1": "03e6e6d5150a265526deeec876748fad8d00ef01",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2918,6 +3090,125 @@
       "id": "declares:nasa_osdr_biological:data/biology/osdr_study_registry.json",
       "from": "source:nasa_osdr_biological",
       "to": "artifact:data/biology/osdr_study_registry.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_study_metadata_summary.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_study_metadata_summary.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_acquisition_report.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_acquisition_report.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-750.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-750.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-766.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-766.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-767.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-767.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-772.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-772.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-773.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-773.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-855.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-855.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-856.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-856.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-883.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-883.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-895.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-895.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-948.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-948.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-971.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-971.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-984.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-984.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-1003.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-1003.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-1010.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-1010.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_api_snapshots/OSD-1018.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_api_snapshots/OSD-1018.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }

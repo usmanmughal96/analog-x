@@ -1219,22 +1219,41 @@
       "id": "nasa_osdr_biological",
       "name": "NASA Open Science Data Repository (OSDR) biological and environmental studies",
       "provider": "NASA Biological and Physical Sciences Division / OSDR",
-      "state": "metadata_only",
-      "data_type": "Study metadata, sample/assay metadata and biological experiment files",
+      "state": "partially_processed",
+      "data_type": "Study metadata, assay/sample metadata, complete file inventories and a selected subset of open processed tabular files",
       "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
-      "coverage": "Curated catalogue records for 15 studies spanning returned lunar materials, lunar simulant crops, ISS crop systems, root-zone technology, Antarctic greenhouse operations, plant stress and precision-health models including a human-derived gut-on-chip.",
+      "coverage": "15 selected NASA OSDR studies across lunar material crops, ISS crop systems, plant stress, isolated-habitat greenhouse operations and precision-health models; 2,394 API file references across 15/15 verified inventories. Curated processed tables are scheduled for download from OSD-750, OSD-767 and OSD-1018.",
       "artifacts": [
-        "data/biology/osdr_study_registry.json"
+        "data/biology/osdr_study_registry.json",
+        "data/biology/osdr_study_metadata_summary.json",
+        "data/biology/osdr_acquisition_report.json",
+        "data/biology/osdr_api_snapshots/OSD-750.json",
+        "data/biology/osdr_api_snapshots/OSD-766.json",
+        "data/biology/osdr_api_snapshots/OSD-767.json",
+        "data/biology/osdr_api_snapshots/OSD-772.json",
+        "data/biology/osdr_api_snapshots/OSD-773.json",
+        "data/biology/osdr_api_snapshots/OSD-855.json",
+        "data/biology/osdr_api_snapshots/OSD-856.json",
+        "data/biology/osdr_api_snapshots/OSD-883.json",
+        "data/biology/osdr_api_snapshots/OSD-895.json",
+        "data/biology/osdr_api_snapshots/OSD-948.json",
+        "data/biology/osdr_api_snapshots/OSD-971.json",
+        "data/biology/osdr_api_snapshots/OSD-984.json",
+        "data/biology/osdr_api_snapshots/OSD-1003.json",
+        "data/biology/osdr_api_snapshots/OSD-1010.json",
+        "data/biology/osdr_api_snapshots/OSD-1018.json"
       ],
       "url": "https://osdr.nasa.gov/bio/repo/",
       "limitations": [
-        "Official study catalogue records and API endpoints are curated; the acquisition workflow captures metadata and paginated file-list responses but does not download study science files.",
-        "Study science files are not downloaded, checksummed or reanalysed by ANALOG-X yet; API response hashes are distinct from source-file checksums.",
+        "No OSDR science files have been downloaded or analyzed by ANALOG-X yet; the 20-file processed-table workflow is implemented but awaits its first successful run.",
+        "The API file inventories are verified against each study's declared file_count; the 2,394 records are file references, not 2,394 downloaded datasets.",
+        "A selected subset of visible, non-restricted processed tables is being acquired from OSD-750, OSD-767 and OSD-1018; no large raw FASTQ/BAM or restricted files are selected.",
+        "File-level SHA-256 values verify downloaded bytes; they do not establish scientific validity or a biological result.",
         "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
         "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
         "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
         "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
-        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance."
+        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance; current profiling is study-specific and descriptive."
       ]
     }
   ]

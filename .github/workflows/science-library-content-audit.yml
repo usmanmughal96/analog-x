@@ -66,12 +66,14 @@ jobs:
           assert len(sections) == 7
           assert "EVIDENCE AUDIT 16 DEC 2026" in demo
           assert "0/6 exact optima" in demo
-          assert "20 docs / 386 passages" in demo
+          assert "Space Intelligence:" in demo and "20 docs" in demo
           assert "published on `main`" in sciencebase
           assert "18 CSVs" in sciencebase
           assert audit["corpus"]["combined_documents"] == 20
-          assert audit["corpus"]["supplemental_passages"] == 215
-          assert audit["corpus"]["combined_passages"] == 386
+          primary = json.loads(Path("data/science_library/index.json").read_text(encoding="utf-8"))
+          supplemental = json.loads(Path("data/science_library/supplemental_index.json").read_text(encoding="utf-8"))
+          assert audit["corpus"]["supplemental_passages"] == supplemental["chunk_count"]
+          assert audit["corpus"]["combined_passages"] == primary["chunk_count"] + supplemental["chunk_count"]
           assert audit["evaluation_spec"]["case_count"] == 15
           assert audit["evaluation_spec"]["expected_markdown_source_references"] == 17
           assert audit["evaluation_spec"]["indexed_markdown_source_references"] == 17

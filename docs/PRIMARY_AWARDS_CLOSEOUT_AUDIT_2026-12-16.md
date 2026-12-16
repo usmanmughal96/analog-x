@@ -14,7 +14,7 @@ The completed work is substantial:
 - **2,391 / 2,400** retained windows enriched with land-cover context; **62** exposed-surface screen passes; **57** of those pass the coarse NASA POWER precipitation/humidity proxy.
 - **53 source records → 88 declared artifact paths → 124 provenance links**; all 88 artifact paths resolve in the committed evidence graph. The graph explicitly contains zero inferred scientific-support edges and zero claim nodes.
 - An Earth-process reference package of **18 source CSVs from five CC0 USGS releases**, plus a **45-centre / 12-country USGS PAAD** reference.
-- A curated **15-study NASA OSDR biological mission-sustainability catalogue** covering lunar-material crop research, ISS/isolated-habitat crop systems and precision-health models, including the OSD-1010 human-derived gut-on-chip radiation-response model. OSDR API snapshot capture is implemented but still pending a successful acquisition run; biological science files have not been downloaded or reanalysed.
+- A curated **15-study NASA OSDR biological mission-sustainability catalogue** covering lunar-material crop research, ISS/isolated-habitat crop systems and precision-health models, including the OSD-1010 human-derived gut-on-chip radiation-response model. OSDR metadata and file inventories are complete for 15/15 studies and 2,394/2,394 file references; the selected 20-file processed-table download/profile is implemented but awaits its first successful run.
 
 The project is **not** field-validated, does not have independent returned expert decisions, and does not claim planetary analogue accuracy. These facts are visible in this audit and should be stated plainly rather than hidden.
 
@@ -62,7 +62,7 @@ The current source registry contains **53 source records** and the Science Libra
 - 3 planned
 - 2 browse-only
 
-The evidence graph resolves **88 / 88** declared artifact paths and contains **124** source-to-artifact declaration edges. It deliberately has **zero claim nodes** and **zero inferred supports/contradicts edges**. This is a source-to-repository provenance structure; it does not assert that every artifact independently validates a scientific claim.
+The evidence graph resolves **105 / 105** declared artifact paths and contains **141** source-to-artifact declaration edges. The current source-state counts are 14 processed, 5 partially processed, 22 reference-only, 7 metadata-only, 3 planned and 2 browse-only. It deliberately has **zero claim nodes** and **zero inferred supports/contradicts edges**. This is a source-to-repository provenance structure; it does not assert that every artifact independently validates a scientific claim.
 
 ### Earth and planetary evidence streams
 
@@ -82,14 +82,14 @@ The NASA OSDR module curates **15 selected studies**:
 
 OSDR is an additional biology and mission-systems evidence layer. It is not a geomorphic Earth analogue dataset and is not fed into the terrain ranking or ATFA scores.
 
-The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/manual workflow are implemented. The first complete API snapshot report is **not yet present** in this branch; it must not be described as a completed retrieval. Even after API snapshots succeed, response hashes will identify API response bytes, not source science files. The subsequent science-file download, file checksums, harmonisation, analysis and biological expert review remain separate steps.
+The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/manual workflow are implemented. The acquisition report and 15 per-study API snapshots are committed and the file counts reconcile exactly; API response hashes identify response bytes, not source science files. Even after API snapshots succeed, response hashes will identify API response bytes, not source science files. The subsequent science-file download, file checksums, harmonisation, analysis and biological expert review remain separate steps.
 
 ## Validation-loop status — what is closed and what is not
 
 | Loop | State | What the evidence supports |
 |---|---|---|
 | Global inventory and shortlist structure | **Closed internally** | Complete provider land-tile inventory; deterministic candidate counts / IDs / rank structure. |
-| Source-to-artifact provenance | **Closed internally** | 53 sources, 88 present artifact paths, 124 declared links; no missing artifacts in the committed graph. |
+| Source-to-artifact provenance | **Closed internally** | 53 sources, 105 present artifact paths, 141 declared links; no missing artifacts in the committed graph. |
 | Environmental enrichment accounting | **Closed for the committed shortlist build** | 2,391 / 2,400 land-cover rows and 62 / 62 surface survivors with POWER context; known unresolved rows are reported. |
 | Public Earth-process reproduction | **Completed within source-study scope** | Lees Ferry and Grand Canyon descriptive checks reproduced from public USGS releases. Not independent planetary labels. |
 | Automated application / data contracts | **CI-verified when required workflows pass** | Browser/data contracts, APIs, schema checks and repeatable report builders. A passing CI run verifies code/data contracts, not scientific field validity. |
@@ -97,7 +97,7 @@ The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/man
 | Independent ATFA domain review | **Open / release-gated** | 41 cases prepared across 10 sites and nine experiment tracks; **0 external decisions received**. |
 | Project physical field validation | **Open** | Structured project field ledger has **0 observations**, 0 registered field instruments and 0 raw field-file records. External literature and public datasets are not counted as ANALOG-X field observations. |
 | Human user / field-operator trial | **Not documented** | No completed usability or operator trial with outcome records is claimed. |
-| OSDR science-file analysis | **Open** | Catalogue curated; API metadata/file inventory capture pending; study science files not downloaded or reanalysed. |
+| OSDR science-file analysis | **Partially open** | 15/15 metadata/file inventories are verified; the curated file-level download/profile is pending and no biological meta-analysis is claimed. |
 
 ### Why the expert-review loop cannot be closed by software
 
@@ -123,7 +123,7 @@ Satellite imagery, published reports and other organisations' field records can 
 2. **External review:** submit the blind terrain and ATFA cases to qualified independent reviewers; retain reviewer identity/qualification under the approved governance procedure, decisions, rationales and disagreement.
 3. **Field evidence:** obtain site access and safety approval; register calibrated instruments; execute one paired process campaign (Chagai or Hamun is a practical starting candidate); upload GNSS-linked observations and original files with checksums.
 4. **Data fitness:** finish live PDS / USGS AOI footprint and product-label accuracy checks before promoting archive metadata to processed science evidence.
-5. **OSDR:** execute the API acquisition workflow; inspect study-level files / licences; download only openly available processed tables required by a preregistered crop / precision-health question; then publish an analysis and review it independently.
+5. **OSDR:** complete the 20-file allow-listed download with file-level SHA-256 and profile checks; then harmonize sample/assay metadata, define one preregistered crop or precision-health question, and submit study-specific results for independent biological review.
 
 ## What a judge can safely conclude
 

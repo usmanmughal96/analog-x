@@ -57,14 +57,14 @@
       "rationale": "The strongest evidence story is the integration of Earth, Moon and Mars products into traceable, scale-aware discovery and screening.",
       "current_evidence": [
         "Earth, Moon and Mars data products include Copernicus GLO-90/GLO-30, Sentinel-2, NASA POWER, LRO LOLA, Diviner historical thermal products, Mars MOLA and selected HiRISE/CTX archive context, with source-specific coverage and scale caveats.",
-        "Versioned registry and provenance graph: 53 source records, 88 / 88 present artifact paths and 124 declared source-to-artifact associations. The graph contains zero inferred scientific claim-support edges and zero claim nodes.",
+        "Versioned registry and provenance graph: 53 source records, 105 / 105 present artifact paths and 141 declared source-to-artifact associations. The graph contains zero inferred scientific claim-support edges and zero claim nodes.",
         "USGS reference data: five CC0 releases / 18 CSVs (279,351 bytes) plus 45 PAAD centres across 12 countries; source files, schema checks and process summaries are linked.",
         "Science Library: 20 documents / 386 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
-        "NASA OSDR: 15 selected study records across returned lunar material, simulant crops, ISS crop/root-zone systems, isolated-habitat greenhouse research and precision-health models. The module is separate from terrain rankings; API response snapshots and study science-file analysis remain pending.",
+        "NASA OSDR: 15 selected study records; 2,394/2,394 file references reconciled; 1,012 study-sample records and 23 assay records; 15 per-study snapshots and normalized metadata summary are linked into provenance. A 20-file allow-listed download/profile workflow is implemented; the first file-level run is pending.",
         "Read-only Worker discovery tools expose NASA PDS and USGS Astrogeology ARD collection/item metadata; metadata discovery does not equal asset download, calibration or AOI intersection."
       ],
       "highest_value_next_proof": [
-        "Run and retain a complete per-study OSDR API metadata/file-inventory snapshot for all 15 selected accessions; preserve API response hashes, version, pagination, access flags and file identifiers. This does not yet download or validate source science files.",
+        "Complete file-level SHA-256 downloads and data-quality profiles for the 20 allow-listed visible/non-restricted processed tables from OSD-750, OSD-767 and OSD-1018; then perform study-specific, unit-aware analysis and independent biological review.",
         "Select openly accessible processed OSDR tables for a preregistered crop or precision-health question; verify file-level checksums, licences, sample/assay mappings and units before analysis.",
         "Complete live NASA PDS / USGS STAC examples with exact product identifiers, AOI intersection, CRS/antimeridian handling and product-level geometry/calibration/license review before upgrading metadata-only assets.",
         "Keep source-to-artifact provenance distinct from claim-level evidence; add claim-support relationships only when a reproducible analysis and independent review can substantiate them."

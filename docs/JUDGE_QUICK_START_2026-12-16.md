@@ -24,9 +24,9 @@ ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehear
 | Land-cover context | **2,391 / 2,400** retained windows (99.625%) |
 | Staged environmental screen | **62** surface leads → **57** coarse NASA POWER proxy passes |
 | USGS Earth-process references | **18 CSVs** from five CC0 releases; **45 PAAD centres** across 12 countries |
-| Source provenance | **53 source records → 88 / 88 present artifact paths → 124 declared links** |
+| Source provenance | **53 source records → 105 / 105 present artifact paths → 141 declared links** |
 | Mission-planning pathways | **10 Earth environments · 41 experiments · 9 tracks** |
-| NASA OSDR mission sustainability | **15 selected study records** across lunar materials, space crops and precision health |
+| NASA OSDR mission sustainability | **15 studies / 2,394 verified file references** across lunar materials, space crops and precision health |
 
 The 57 climate-proxy passes are research leads for further study, not 57 independently validated analogues. The land-cover exclusions are heuristic screening outcomes, not false labels or model error. The 65 unresolved rows remain visible. The full environmental-screen artifact is dated 2 December 2026; the 16 December repository updates did not create a new land-cover rescreen.
 
@@ -55,15 +55,15 @@ The two terrain metric families disagree and top-25 membership is weight-sensiti
 
 ## Best Use of Data
 
-The evidence trail brings together Copernicus, Sentinel-2, NASA POWER, LOLA, MOLA, Diviner, NASA Earthdata CMR and USGS reference datasets. The repository evidence graph contains 53 source records, 88 present artifact paths and 124 declared source-to-artifact links. Those links express repository provenance, not inferred proof of scientific claims.
+The evidence trail brings together Copernicus, Sentinel-2, NASA POWER, LOLA, MOLA, Diviner, NASA Earthdata CMR and USGS reference datasets. The repository evidence graph contains 53 source records, 105 present artifact paths and 141 declared source-to-artifact links. Those links express repository provenance, not inferred proof of scientific claims.
 
-The current Science Library contains **20 documents / 385 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
+The current Science Library contains **20 documents / 386 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
 
 ### NASA OSDR extension
 
-The separate [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates 15 selected NASA OSDR studies: Apollo returned lunar fines, lunar-regolith simulants, ISS crop / microbiome / root-zone systems, the EDEN ISS Antarctic greenhouse, plant-stress experiments, and precision-health studies including a human-derived gut-on-chip radiation model.
+The separate [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates 15 selected NASA OSDR studies; 2,394/2,394 API file references verified; 1,012 study-sample records and 23 assay records: Apollo returned lunar fines, lunar-regolith simulants, ISS crop / microbiome / root-zone systems, the EDEN ISS Antarctic greenhouse, plant-stress experiments, and precision-health studies including a human-derived gut-on-chip radiation model.
 
-This is a mission-sustainability and biological experiment layer, not geomorphic analog evidence. It is excluded from terrain ranking, candidate labels and ATFA scores. The OSDR metadata/file-inventory acquisition workflow is implemented, but the first complete API snapshot report is not yet recorded; no study science files have been downloaded or reanalysed by ANALOG-X. See [OSDR methods and limitations](OSDR_BIOLOGICAL_ANALOGS.md) and the [machine-readable registry](../data/biology/osdr_study_registry.json).
+This is a mission-sustainability and biological experiment layer, not geomorphic analog evidence. It is excluded from terrain ranking, candidate labels and ATFA scores. The OSDR metadata/file-inventory acquisition workflow is implemented, but the complete acquisition report and per-study API snapshots are committed: 15/15 inventories and 2,394/2,394 file references verified. The 20-file processed-table subset is separately allow-listed for download; no study-level inference or meta-analysis is claimed. See [OSDR methods and limitations](OSDR_BIOLOGICAL_ANALOGS.md) and the [machine-readable registry](../data/biology/osdr_study_registry.json).
 
 NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists Space Crops and Precision Health tracks and a 23 February 2027 proposal deadline. This is a future research pathway, not a claim that ANALOG-X has applied or been selected; check current eligibility rules before participating.
 

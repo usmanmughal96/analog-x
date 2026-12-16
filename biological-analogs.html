@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANALOG-X | Biological Mission Analogs</title>
-<meta name="description" content="Fourteen NASA OSDR studies mapped to lunar materials, space crop systems and precision health for future Moon and Mars missions.">
+<meta name="description" content="Fifteen NASA OSDR studies and 2,394 file references mapped to lunar materials, space crop systems and precision health for future Moon and Mars missions.">
 <style>
 :root{color-scheme:dark;--bg:#06111d;--panel:#0a1b2a;--line:#1c3b50;--text:#e5f0f5;--muted:#91a9b8;--cyan:#67d7f3;--gold:#e9c27e;--green:#7de0bf}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,sans-serif}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1160px;margin:auto;padding:28px 22px 64px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.brand{font-size:12px;letter-spacing:.16em;font-weight:900;color:var(--cyan)}.back{font-size:12px}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:800;text-transform:uppercase;margin-top:38px}h1{font-size:clamp(30px,5vw,52px);line-height:1.06;letter-spacing:-.04em;margin:10px 0 12px;max-width:850px}h2{font-size:19px;margin:0 0 10px}p{color:var(--muted)}.lede{max-width:830px;font-size:16px}.notice{margin:22px 0;padding:14px 16px;border:1px solid #705d36;border-radius:10px;background:#211c12;color:#e8d7b2}.notice strong{color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:13px}.stat b{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.filter{border:1px solid var(--line);padding:7px 11px;border-radius:22px;background:#0a1b2a;color:var(--muted);font:inherit;font-size:11px;cursor:pointer}.filter[aria-pressed=true]{border-color:var(--cyan);color:var(--text);background:#102b3a}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.id{font-size:10px;color:var(--cyan);letter-spacing:.12em;font-weight:900}.tag{font-size:9px;color:var(--green);border:1px solid #285b51;border-radius:20px;padding:3px 8px;white-space:nowrap}.tag.alt{color:var(--gold);border-color:#705d36}.card h3{font-size:15px;line-height:1.35;margin:9px 0}.meta{font-size:11px;color:var(--muted)}.card p{font-size:12px}.links{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin-top:12px}.section{margin-top:36px}.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rule{border-top:2px solid var(--line);padding:12px 4px}.rule b{font-size:12px}.rule p{font-size:11px}.api{padding:14px;border:1px solid var(--line);background:#081725;border-radius:9px;overflow-wrap:anywhere;font:12px ui-monospace,monospace;color:#b6d8e7}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:11px;color:var(--muted)}@media(max-width:760px){.grid{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}}
@@ -10,9 +10,10 @@
 <div class="eyebrow">Mission sustainability / biological analogs</div>
 <h1>Food systems and crew health are mission systems.</h1>
 <p class="lede">A curated NASA OSDR evidence map linking lunar-material plant research, ISS crop systems, isolated-habitat food production and precision-health studies to future Moon and Mars research questions.</p>
-<div class="notice"><strong>Evidence boundary:</strong> biological and mission-systems analogues are not terrain analogues. The 14 records are catalogue-curated; API acquisition is tracked separately. No study result is included in terrain rankings, candidate labels or ATFA scores. Nothing here changes planetary candidate rankings.</div>
-<div class="stats"><div class="stat"><b>15 studies</b><span>Curated OSDR accessions</span></div><div class="stat"><b>3 evidence domains</b><span>Lunar materials · ISS/isolated habitat · precision health</span></div><div class="stat"><b>2 challenge tracks</b><span>Space Crops · Precision Health</span></div></div>
-<section class="section"><h2>Study catalogue</h2><p>Filter the selected records by mission-relevance class. Source metadata and file-inventory links are available per study.</p>
+<div class="notice"><strong>Evidence boundary:</strong> biological and mission-systems analogues are not terrain analogues. NASA study metadata and file inventories are now verified for all 15 selected accessions (2,394 file references reconciled against NASA file_count). A small open processed-table subset is being downloaded and profiled separately. No study result is included in terrain rankings, candidate labels or ATFA scores. Nothing here changes planetary candidate rankings.</div>
+<div class="stats"><div class="stat"><b>15 studies</b><span>Curated NASA OSDR accessions</span></div><div class="stat"><b>2,394 files</b><span>Verified file references · 15/15 inventories</span></div><div class="stat"><b>2 tracks</b><span>Space Crops · Precision Health</span></div></div>
+<div class="api" id="api-status" role="status">Loading the latest verified OSDR inventory and file-profile report…</div>
+<section class="section"><h2>Study catalogue</h2><p>Filter the selected records by mission-relevance class. Each card now reports NASA metadata counts and the verified file inventory for that accession.</p>
 <div class="filters" aria-label="Study filters">
 <button class="filter" type="button" data-track="all" aria-pressed="true">All 15</button>
 <button class="filter" type="button" data-track="lunar_material_crop_research" aria-pressed="false">Lunar material crops</button>
@@ -36,24 +37,48 @@
 <script>
 (async()=>{
  const root=document.getElementById("studies");
- let studies=[];
+ const status=document.getElementById("api-status");
+ let studies=[],apiById={},summaryById={};
  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const render=track=>{
   const selected=track==="all"?studies:studies.filter(s=>s.track===track);
   root.innerHTML=selected.map(s=>{
    const label=s.track==="precision_health"?"Precision health":s.track==="space_crops"?"Space crops": "Lunar material crops";
    const title=esc(s.title), id=esc(s.id), date=esc(s.release_date);
-   return '<article class="card"><div class="cardhead"><span class="id">'+id+'</span><span class="tag '+(s.priority==="primary"?"":"alt")+'">'+label+'</span></div><h3>'+title+'</h3><div class="meta">'+date+' · '+esc(s.analogue_class.replaceAll("_"," "))+'</div><p>'+esc(s.mission_relevance)+'</p><div class="meta">Organisms: '+esc(s.organisms.join(", "))+'</div><div class="meta">Assays: '+esc(s.assays.join(" · "))+'</div><p><b>Boundary:</b> '+esc(s.limits[0])+'</p><div class="links"><a href="'+esc(s.official_url)+'" target="_blank" rel="noopener">NASA study record ↗</a><a href="'+esc(s.api_metadata_url)+'" target="_blank" rel="noopener">Metadata API ↗</a><a href="'+esc(s.api_files_url)+'" target="_blank" rel="noopener">Files API ↗</a></div><div class="meta" style="margin-top:10px">State: catalogue curated; API response and source-file analysis are separate gates</div></article>';
+   const inventory=apiById[s.id]||{};
+   const summary=summaryById[s.id]||{};
+   const files=inventory.file_records??"not captured";
+   const declared=inventory.declared_file_count??"unknown";
+   const statusLabel=inventory.status==="metadata_and_file_inventory_captured"?"inventory verified":inventory.inventory_status||inventory.status||"inventory pending";
+   return '<article class="card"><div class="cardhead"><span class="id">'+id+'</span><span class="tag '+(s.priority==="primary"?"":"alt")+'">'+label+'</span></div><h3>'+title+'</h3><div class="meta">'+date+' · '+esc(s.analogue_class.replaceAll("_"," "))+'</div><p>'+esc(s.mission_relevance)+'</p><div class="meta">Organisms: '+esc(s.organisms.join(", "))+'</div><div class="meta">Assays: '+esc(summary.assay_count??s.assays.length)+' · Samples: '+esc(summary.sample_count??"not parsed")+' · Protocols: '+esc(summary.protocol_count??"not parsed")+'</div><div class="meta">NASA file references: <b>'+esc(files)+' / '+esc(declared)+'</b> · '+esc(statusLabel)+'</div><p><b>Boundary:</b> '+esc(s.limits[0])+'</p><div class="links"><a href="'+esc(s.official_url)+'" target="_blank" rel="noopener">NASA study record ↗</a><a href="'+esc(s.api_metadata_url)+'" target="_blank" rel="noopener">Metadata API ↗</a><a href="'+esc(s.api_files_url)+'" target="_blank" rel="noopener">Files API ↗</a></div></article>';
   }).join("")||'<div class="card">No studies match this filter.</div>';
  };
  try{
-  const r=await fetch("./data/biology/osdr_study_registry.json",{cache:"no-cache"});
-  if(!r.ok)throw new Error("Registry unavailable");
-  const d=await r.json();studies=d.studies;render("all");
+  const [registryResponse,reportResponse,summaryResponse]=await Promise.all([
+   fetch("./data/biology/osdr_study_registry.json",{cache:"no-cache"}),
+   fetch("./data/biology/osdr_acquisition_report.json",{cache:"no-cache"}),
+   fetch("./data/biology/osdr_study_metadata_summary.json",{cache:"no-cache"})
+  ]);
+  if(!registryResponse.ok)throw new Error("Registry unavailable");
+  const registry=await registryResponse.json();
+  studies=registry.studies;
+  if(reportResponse.ok){
+   const report=await reportResponse.json();
+   for(const row of report.studies||[])apiById[row.accession]=row;
+   status.textContent="NASA API inventory: "+report.study_count_captured+"/"+report.study_count_in_registry+" study records · "+Number(report.total_file_records_discovered||0).toLocaleString()+" file references · "+report.status+". Response hashes are stored; no file reference is counted as a downloaded science file.";
+  } else status.textContent="Study catalogue loaded; live API inventory report unavailable.";
+  if(summaryResponse.ok){
+   const summary=await summaryResponse.json();
+   for(const row of summary.studies||[])summaryById[row.accession]=row;
+  }
+  render("all");
   document.querySelectorAll("[data-track]").forEach(button=>button.addEventListener("click",()=>{
    document.querySelectorAll("[data-track]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
    render(button.dataset.track);
   }));
- }catch(e){root.innerHTML='<div class="card">The study cards could not be loaded. Open the <a href="./data/biology/osdr_study_registry.json">versioned registry</a> directly.</div>';}
+ }catch(e){
+  status.textContent="OSDR catalogue or inventory summary could not be loaded.";
+  root.innerHTML='<div class="card">Open the <a href="./data/biology/osdr_study_registry.json">study registry</a>, <a href="./data/biology/osdr_acquisition_report.json">acquisition report</a> or <a href="./data/biology/osdr_study_metadata_summary.json">metadata summary</a> directly.</div>';
+ }
 })();
 </script></body></html>
