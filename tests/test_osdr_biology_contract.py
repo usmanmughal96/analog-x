@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
     def test_registry_is_explicit_about_discovery_and_ingestion_state(self):
         data = json.loads((ROOT / "data/biology/osdr_study_registry.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["status"], "official_nasa_catalogue_and_file_inventories_verified_science_file_analysis_pending")
+        self.assertTrue(data["status"].startswith("official_nasa_inventory_verified_curated_processed_subset_downloaded_"))
         self.assertEqual(len(data["studies"]), 15)
         self.assertEqual(data["study_count"], 15)
         self.assertEqual(data["api"]["file_inventory_study_count"], 15)
@@ -21,7 +21,13 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
             self.assertTrue(study["official_url"].startswith("https://osdr.nasa.gov/"))
             self.assertTrue(study["api_metadata_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/meta/"))
             self.assertTrue(study["api_files_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/files/"))
-            self.assertEqual(study["data_state"], "metadata_and_file_inventory_captured_science_file_analysis_pending")
+            if study["id"] in {"OSD-750", "OSD-767", "OSD-1018"}:
+                self.assertIn(study["data_state"], {
+                    "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete",
+                    "selected_processed_tables_downloaded_sha256_verified_descriptive_analysis_complete",
+                })
+            else:
+                self.assertEqual(study["data_state"], "metadata_and_file_inventory_captured_science_file_analysis_pending")
             self.assertTrue(study["limits"])
 
     def test_biology_is_not_mixed_into_planetary_terrain_ranking(self):
@@ -58,4 +64,7 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
         sources = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))["sources"]
         record = next(item for item in sources if item["id"] == "nasa_osdr_biological")
         self.assertEqual(record["state"], "partially_processed")
-        self.assertIn("no osdr science files have been downloaded", " ".join(record["limitations"]).lower())
+        limitations = " ".join(record["limitations"]).lower()
+        self.assertIn("only 20 explicitly allow-listed", limitations)
+        self.assertIn("other study files remain inventory-only", limitations)
+        self.assertIn("no restricted/hidden records or large raw fastq/bam archives were downloaded", limitations)
