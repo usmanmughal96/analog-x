@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T10:36:07+00:00",
-  "repository_commit_before_manifest_commit": "8ef7778241237a2ebe945cab16c1739b119b03af",
+  "generated_at_utc": "2026-12-16T11:15:08+00:00",
+  "repository_commit_before_manifest_commit": "897380bdf30cb9ffb773d7d93f3174893c0e98e7",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 549,
-  "source_registry_sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
+  "file_count": 555,
+  "source_registry_sha256": "6a6fab4d9ba37c8008336539c52f94ef983fc749a03e7fefed0d4b1c3de0d323",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -969,25 +969,49 @@
         "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
         "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
       ]
+    },
+    {
+      "id": "jepa_remote_sensing_quantum_literature_2026",
+      "state": "reference_only",
+      "provider": "Peer-reviewed proceedings / journal and arXiv authors; Awesome JEPA discovery bibliography",
+      "name": "JEPA research for cross-modal Earth observation and quantum world models",
+      "url": "https://github.com/AI-in-Transportation-Lab/awesome-jepa",
+      "doi_or_identifier": "Selected primary references include 10.1109/WACV61042.2026.00424; 10.5244/C.40.6; 10.1016/j.patrec.2026.08.007; arXiv:2605.31068; arXiv:2610.27921",
+      "artifacts": [
+        "docs/JEPA_SPACE_OBSERVATION_LAB.md",
+        "data/ai/jepa_research_registry.json",
+        "data/ai/jepa_readiness.json",
+        "scripts/build_jepa_readiness.py",
+        "quantum/jepa_observation_bridge.py",
+        "quantum/field_campaign_qubo.py",
+        "jepa-lab.html"
+      ],
+      "limitations": [
+        "The Awesome JEPA repository is a discovery bibliography, not a peer-review venue; verify each primary paper and its publication status.",
+        "Literature results and benchmark metrics are not ANALOG-X results or independent validation.",
+        "The current project has four single-scene Sentinel-2 feature summaries, no paired Sentinel-1/Sentinel-2 raster chips, no temporal HLS stack and no JEPA checkpoint or predictions.",
+        "HQ-JEPA and Quantum-JEPA are preprint research directions; no quantum JEPA training or QPU experiment has been conducted by ANALOG-X.",
+        "The JEPA-to-QUBO bridge accepts only complete, provenance-hashed, calibrated, spatially/temporally evaluated, in-domain predictions with independent and data-rights approval."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 86853,
-      "sha256": "f5ac7c0343222def1e9e5140474187ec340c3215e5a4acc4ded7c21867ad78fb",
+      "size_bytes": 87443,
+      "sha256": "3da1fd1fc701377be39f115853be1148fcebd8c12ec161490a4c8a299a602566",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "index.html",
-      "size_bytes": 172400,
-      "sha256": "f8fe0138e837ac578ad62f8be9ba0b2f751bbd3ca812311aa54649217d90a5e7",
+      "size_bytes": 172733,
+      "sha256": "bbcbec2d3195df0e60b5bc7a9e3f1b18619f7298512724f21753354f775044b5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "demo.html",
-      "size_bytes": 58486,
-      "sha256": "f90fdea92d66edffab40dbff4428584d529943131392a5dbbc7b60c77c52f229",
+      "size_bytes": 59095,
+      "sha256": "c775bd8baf4662c06185a4f36b0d9dfa9660191b654738709db6c0b51f0eb734",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1016,8 +1040,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 7614,
-      "sha256": "f5f156f138e5b2fffa4fdc4fe63c74bc763c3185f72c84d42c5cd0d13ea4cf98",
+      "size_bytes": 7704,
+      "sha256": "e4f4cb761fd772463fdd19789ccdaa65796482a414680580d08f267af2d030e5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1041,7 +1065,7 @@
     {
       "path": "data/ai/foundation_model_readiness.json",
       "size_bytes": 11734,
-      "sha256": "6888a13963e596162f3261dc391fe7de23a0b5453aade4c2c4f61b2ba1c1f4bd",
+      "sha256": "16e2c7024820fb24bf0ed2387224d288024ad46f4a6fbff9b40363ba587b590d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1051,9 +1075,21 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/ai/jepa_readiness.json",
+      "size_bytes": 14237,
+      "sha256": "9b9e9b76fd3fde70a04646ffad14d7dd06d8002e7e445a8b743841a8204013aa",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/ai/jepa_research_registry.json",
+      "size_bytes": 8943,
+      "sha256": "11c29f6b31cdf6b985153341a6466a075de4b4bd87daae4d1be027e5a1e4925f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/ai/nasa_space_intelligence_playbooks.json",
-      "size_bytes": 29545,
-      "sha256": "57cc673341f50b60b50df63fac78d58c4f41cf9f6f9cfd6a87cddef7aac6634f",
+      "size_bytes": 29994,
+      "sha256": "1ee71a043d7083a16f89e7be299905c844f2da0cb9dbff2a3fc6528c8d29cc79",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1712,8 +1748,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 172624,
-      "sha256": "cf9dff6856b25be2c2ab632f9d8d101892c6f8a16628b6636870c89f05aafc4a",
+      "size_bytes": 181173,
+      "sha256": "79ad6d1c510313a9ea5a4b2cd174d830efea20cfeb1a87dc2a5623769197a6e8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1808,14 +1844,14 @@
     },
     {
       "path": "data/science_library/index.json",
-      "size_bytes": 274544,
-      "sha256": "5ea1c93d38e17131245282c0c17e55b8647cde0c0cc7f53c0ed07cea65ff6be3",
+      "size_bytes": 278447,
+      "sha256": "1d5a294b13a9a3069b20ad4c3653bc6aeaa6ebad6645c3ceeeb7d58038f99a32",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 78502,
-      "sha256": "81cc4c7e79588e6c4dfe59f6233da01cab329498301545abb818fb807416ef41",
+      "size_bytes": 80694,
+      "sha256": "6a6fab4d9ba37c8008336539c52f94ef983fc749a03e7fefed0d4b1c3de0d323",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2078,8 +2114,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 80160,
-      "sha256": "5226bfe89310e0b5b3210246b51ed84250272ecf8a2d45cd09e952b927185aca",
+      "size_bytes": 78055,
+      "sha256": "314cbc79b19e9ce1ff4ec98e4314bc8c36cde5ffda279e121f6d111df6a8ce5e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2187,7 +2223,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "426332d76a67895495c21e42396970971569fa42e6f34aeb34f7f76f2f9d4fee",
+      "sha256": "20c23c9231a51b02d958ca5a2eb25908d7c7322d4e28ad4cacac1708335c738a",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2247,7 +2283,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "54353e532577979c5427bcaff6275cdd69c36f28ab99e6fbb0ebd52bd3e68b55",
+      "sha256": "1d7da9fb2f69b475951c65a765fcdb2cdf7eaf7b3b4b12513bd348a364b4e281",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2569,6 +2605,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/build_jepa_readiness.py",
+      "size_bytes": 10698,
+      "sha256": "2c90b4a4fdf18ada118f002e48199f27db38d81fce495b9a45e0b26b5332d31b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/build_lunar_calendar_baseline.py",
       "size_bytes": 4989,
       "sha256": "4d9c618eaa2b3fc91f4b584196c925d1d3f75273f780860579ffcd9158c6a3e8",
@@ -2624,8 +2666,8 @@
     },
     {
       "path": "scripts/build_science_library_supplement.py",
-      "size_bytes": 7179,
-      "sha256": "5893f67ac4b36b64ead96d02654bc3e243cefbe723f351705ffce31b330a538e",
+      "size_bytes": 7318,
+      "sha256": "849a19cccf0624b29a93bf04cac60a3d15a4398cc5a51ec93120099b5cbfc02a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2913,7 +2955,7 @@
     {
       "path": "scripts/validate_project.mjs",
       "size_bytes": 62383,
-      "sha256": "b90224edc111002fc5bbdb49f83b3acb66bf3fd459021aa4c6ba32d08591c684",
+      "sha256": "cc0666ecdd48172a127d871bc6ec1057baeae3eb31362783885e706fa149dfaf",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3169,6 +3211,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/JEPA_SPACE_OBSERVATION_LAB.md",
+      "size_bytes": 15967,
+      "sha256": "d277a6acac010db3418b64fc0e3d04e24a2883982a3ad912971b2d181a763d41",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/LIMITATIONS.md",
       "size_bytes": 4668,
       "sha256": "8750cd8f609256e59513541aeb6bc0dae845fa7603ffaba3da3f39599df4c9f7",
@@ -3278,8 +3326,8 @@
     },
     {
       "path": "docs/QUANTUM_MISSION_DESIGN_LAB.md",
-      "size_bytes": 34079,
-      "sha256": "622d9ecb3726fb8b32408e054bd33d647d802e98412b5ab6625824a5de11302d",
+      "size_bytes": 36721,
+      "sha256": "61e3830dc13a52cc5a9d4f5ab21f2018ae18fc454544a7322f4d5c9055c0bb55",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3608,8 +3656,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 17482,
-      "sha256": "4d513f54cf1bcc1519e97e21fd29cc52495d292e2bab4b686a0b3c5bdb5dd12d",
+      "size_bytes": 17740,
+      "sha256": "f8d10eb9805cf39b1f15464c062b86a69314e112f25741fa019399e0d1cdec10",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3687,7 +3735,7 @@
     {
       "path": ".github/workflows/science-library-content-audit.yml",
       "size_bytes": 3954,
-      "sha256": "529087c77ad5ea419bae0386d94c9bf8711a83d1ee839205cd2fba7dbe17d656",
+      "sha256": "8cef7882804a2c786564ede3e119e64390684df431003c5e4c9d3f4951da360f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3838,6 +3886,18 @@
       "path": "tests/test_independent_review_multirater.py",
       "size_bytes": 21107,
       "sha256": "3d3a2d1318845876e21bbee5e4e700ee735cd0abee5fac321597a25ba927b3d8",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_jepa_observation_bridge.py",
+      "size_bytes": 9541,
+      "sha256": "965ed61c3fe179bb1e187a92a3b3d04214d37b2e70f8438f4da9e751a8b5381f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_jepa_readiness.py",
+      "size_bytes": 1307,
+      "sha256": "abb7494ab6ff01fe722ada11b36aad175fd1cfa25c0e7a7d9476d9ffd76f8b69",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4023,13 +4083,13 @@
     {
       "path": "tests/test_research_extensions_contract.py",
       "size_bytes": 10241,
-      "sha256": "9f68f9c693f65e050c23ff7721347849219f7ee96c81e887478dd8136b8855b7",
+      "sha256": "3db1167d4b5f2aa057d5707c83b20a51d34966265a78f228f2636cc12c37e103",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 42004,
-      "sha256": "b5a4d6cd7d58f28daa9bd356c3e891ac0ed5d9d05b82addaf33cfc22c19f7d52",
+      "size_bytes": 43693,
+      "sha256": "b5d487a210c24802f9f658c3bbc27c605e4ab12a5c6505af420ff81e3a7f65b5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4052,14 +4112,14 @@
     },
     {
       "path": "tests/test_science_library_retrieval.py",
-      "size_bytes": 6670,
-      "sha256": "b449d595b0ad21015d277c3ceb8908847a2e3206bcfdfc2333798ec43913b742",
+      "size_bytes": 7917,
+      "sha256": "98c40f085c63c100858de05ddfb23ed6d06ebdd51707af20344c4f67fd33b3dc",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_science_library_supplement.py",
-      "size_bytes": 2728,
-      "sha256": "8ccb4c3c3afc8f26635230b887f336ae14b367f8d58d5a67d3123bfd19e7337c",
+      "size_bytes": 2770,
+      "sha256": "1dfb1b1af21a86d8d00656d9050cac8af3c545743e3ad3502021bff5df27f1ce",
       "evidence_class_hint": "method_or_documentation"
     },
     {
