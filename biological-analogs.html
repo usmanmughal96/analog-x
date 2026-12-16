@@ -10,11 +10,11 @@
 <div class="eyebrow">Mission sustainability / biological analogs</div>
 <h1>Food systems and crew health are mission systems.</h1>
 <p class="lede">A curated NASA OSDR evidence map linking lunar-material plant research, ISS crop systems, isolated-habitat food production and precision-health studies to future Moon and Mars research questions.</p>
-<div class="notice"><strong>Evidence boundary:</strong> biological and mission-systems analogues are not terrain analogues. The 14 records are catalogue-curated; API acquisition is tracked separately. No study result is included in terrain rankings, candidate labels or ATFA scores.</div>
-<div class="stats"><div class="stat"><b>14 studies</b><span>Curated OSDR accessions</span></div><div class="stat"><b>3 evidence domains</b><span>Lunar materials · ISS/isolated habitat · precision health</span></div><div class="stat"><b>2 challenge tracks</b><span>Space Crops · Precision Health</span></div></div>
+<div class="notice"><strong>Evidence boundary:</strong> biological and mission-systems analogues are not terrain analogues. The 14 records are catalogue-curated; API acquisition is tracked separately. No study result is included in terrain rankings, candidate labels or ATFA scores. Nothing here changes planetary candidate rankings.</div>
+<div class="stats"><div class="stat"><b>15 studies</b><span>Curated OSDR accessions</span></div><div class="stat"><b>3 evidence domains</b><span>Lunar materials · ISS/isolated habitat · precision health</span></div><div class="stat"><b>2 challenge tracks</b><span>Space Crops · Precision Health</span></div></div>
 <section class="section"><h2>Study catalogue</h2><p>Filter the selected records by mission-relevance class. Source metadata and file-inventory links are available per study.</p>
 <div class="filters" aria-label="Study filters">
-<button class="filter" type="button" data-track="all" aria-pressed="true">All 14</button>
+<button class="filter" type="button" data-track="all" aria-pressed="true">All 15</button>
 <button class="filter" type="button" data-track="lunar_material_crop_research" aria-pressed="false">Lunar material crops</button>
 <button class="filter" type="button" data-track="space_crops" aria-pressed="false">Space crops</button>
 <button class="filter" type="button" data-track="precision_health" aria-pressed="false">Precision health</button>
@@ -30,7 +30,7 @@
 <div class="api">Metadata: https://osdr.nasa.gov/osdr/data/osd/meta/{accession}</div><br><div class="api">Files: https://osdr.nasa.gov/osdr/data/osd/files/{accession}/?page={page}&amp;size=25</div>
 <p><a href="https://www.nasa.gov/osdr-api/">NASA OSDR API overview</a> · <a href="https://visualization.osdr.nasa.gov/biodata/api/">BIOdata-API documentation</a> · <a href="https://science.nasa.gov/reference/osdr-faq/">NASA OSDR FAQ</a> · <a href="./docs/OSDR_BIOLOGICAL_ANALOGS.md">Full methods and gap register</a></p>
 </section>
-<section class="section"><h2>Data to Discovery roadmap</h2><p>NASA's Space Crops and Precision Health tracks align with this study map. Published proposal deadline: <b>23 February 2027</b>. This is a future research pathway, not a claim of application or selection.</p><a href="https://science.nasa.gov/biological-physical/data/osdr/">NASA challenge and OSDR overview ↗</a></section>
+<section class="section"><h2>Data to Discovery roadmap</h2><p>NASA's Space Crops and Precision Health tracks align with this study map. Published proposal deadline: <b>23 February 2027</b>. This is a future research pathway, not a claim of application or selection. Science files are not downloaded by the metadata-inventory job.</p><a href="https://science.nasa.gov/biological-physical/data/osdr/">NASA challenge and OSDR overview ↗</a></section>
 <footer class="footer">ANALOG-X · Open science evidence map · No NASA endorsement is implied. Study-level access, licensing and biological interpretation remain subject to NASA OSDR records.</footer>
 </main>
 <script>
@@ -43,7 +43,7 @@
   root.innerHTML=selected.map(s=>{
    const label=s.track==="precision_health"?"Precision health":s.track==="space_crops"?"Space crops": "Lunar material crops";
    const title=esc(s.title), id=esc(s.id), date=esc(s.release_date);
-   return '<article class="card"><div class="cardhead"><span class="id">'+id+'</span><span class="tag '+(s.priority==="primary"?"":"alt")+'">'+label+'</span></div><h3>'+title+'</h3><div class="meta">'+date+' · '+esc(s.analogue_class.replaceAll("_"," "))+'</div><p>'+esc(s.mission_relevance)+'</p><div class="meta">Organisms: '+esc(s.organisms.join(", "))+'</div><div class="meta">Assays: '+esc(s.assays.join(" · "))+'</div><p><b>Boundary:</b> '+esc(s.limits[0])+'</p><div class="links"><a href="'+esc(s.official_url)+'" target="_blank" rel="noopener">NASA study record ↗</a><a href="'+esc(s.api_metadata_url)+'" target="_blank" rel="noopener">Metadata API ↗</a><a href="'+esc(s.api_files_url)+'" target="_blank" rel="noopener">Files API ↗</a></div><div class="meta" style="margin-top:10px">State: catalogue curated; API acquisition and source-file analysis are separate gates</div></article>';
+   return '<article class="card"><div class="cardhead"><span class="id">'+id+'</span><span class="tag '+(s.priority==="primary"?"":"alt")+'">'+label+'</span></div><h3>'+title+'</h3><div class="meta">'+date+' · '+esc(s.analogue_class.replaceAll("_"," "))+'</div><p>'+esc(s.mission_relevance)+'</p><div class="meta">Organisms: '+esc(s.organisms.join(", "))+'</div><div class="meta">Assays: '+esc(s.assays.join(" · "))+'</div><p><b>Boundary:</b> '+esc(s.limits[0])+'</p><div class="links"><a href="'+esc(s.official_url)+'" target="_blank" rel="noopener">NASA study record ↗</a><a href="'+esc(s.api_metadata_url)+'" target="_blank" rel="noopener">Metadata API ↗</a><a href="'+esc(s.api_files_url)+'" target="_blank" rel="noopener">Files API ↗</a></div><div class="meta" style="margin-top:10px">State: catalogue curated; API response and source-file analysis are separate gates</div></article>';
   }).join("")||'<div class="card">No studies match this filter.</div>';
  };
  try{
