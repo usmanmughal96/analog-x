@@ -14,7 +14,7 @@ The completed work is substantial:
 - **2,391 / 2,400** retained windows enriched with land-cover context; **62** exposed-surface screen passes; **57** of those pass the coarse NASA POWER precipitation/humidity proxy.
 - **53 source records → 88 declared artifact paths → 124 provenance links**; all 88 artifact paths resolve in the committed evidence graph. The graph explicitly contains zero inferred scientific-support edges and zero claim nodes.
 - An Earth-process reference package of **18 source CSVs from five CC0 USGS releases**, plus a **45-centre / 12-country USGS PAAD** reference.
-- A curated **14-study NASA OSDR biological mission-sustainability catalogue** covering lunar-material crop research, ISS/isolated-habitat crop systems and precision-health models. OSDR API snapshot capture is implemented but still pending a successful acquisition run; biological science files have not been downloaded or reanalysed.
+- A curated **15-study NASA OSDR biological mission-sustainability catalogue** covering lunar-material crop research, ISS/isolated-habitat crop systems and precision-health models, including the OSD-1010 human-derived gut-on-chip radiation-response model. OSDR API snapshot capture is implemented but still pending a successful acquisition run; biological science files have not been downloaded or reanalysed.
 
 The project is **not** field-validated, does not have independent returned expert decisions, and does not claim planetary analogue accuracy. These facts are visible in this audit and should be stated plainly rather than hidden.
 
@@ -54,7 +54,7 @@ The four Pakistan sites give the platform a tangible research pathway. They are 
 
 ### Source integration and traceability
 
-The current source registry contains **53 source records**:
+The current source registry contains **53 source records** and the Science Library publishes **20 documents / 385 passages** (17/17 expected Markdown source references are present; retrieval recall diagnostics are not answer-accuracy metrics):
 - 14 processed
 - 4 partially processed
 - 22 reference-only
@@ -73,7 +73,7 @@ The evidence graph resolves **88 / 88** declared artifact paths and contains **1
 
 ### OSDR — supporting mission-sustainability extension
 
-The NASA OSDR module curates **14 selected studies**:
+The NASA OSDR module curates **15 selected studies**:
 - Apollo returned lunar fines and lunar-regolith-simulant crop studies;
 - ISS pepper / tomato crop, microbiome, lighting and XROOTS root-zone systems;
 - EDEN ISS Antarctic greenhouse operations;
