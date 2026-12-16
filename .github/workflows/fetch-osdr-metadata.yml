@@ -52,12 +52,14 @@ jobs:
               for page in snapshot["files"]["pages"]:
                   assert page["response_sha256"]
                   assert page["http_status"] == 200
-              if item["file_records"] == 0:
-                  assert snapshot["files"]["inventory_status"] == "file_api_json_captured_but_record_schema_unclassified"
+              if item["declared_file_count"] is not None:
+                  assert item["file_records"] == item["declared_file_count"]
+              if item["file_records"] == 0 and item["declared_file_count"] is None:
+                  assert snapshot["files"]["inventory_status"] == "file_api_json_captured_but_count_not_verified"
               captured += 1
           assert captured == report["study_count_captured"]
           if report["status"] != "complete":
-              print("::warning::OSDR raw API responses were captured, but one or more file inventories remain unclassified or unavailable. No inventory is promoted as complete.")
+              print("::warning::OSDR responses were captured, but one or more file inventories remain unverified or unavailable.")
           print(json.dumps({
               "status": report["status"],
               "study_count_in_registry": report["study_count_in_registry"],
