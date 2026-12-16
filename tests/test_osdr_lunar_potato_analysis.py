@@ -1,13 +1,17 @@
-import csv
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.analyze_osdr_lunar_potato import analyze_potato_harvest, describe, numeric, summarize_iss_tomato_design
+from scripts.analyze_osdr_lunar_potato import (
+    analyze_potato_harvest,
+    describe,
+    numeric,
+    summarize_iss_tomato_design,
+)
 
 
 class OSDRLunarPotatoAnalysisTests(unittest.TestCase):
-    def test_numeric_parser_does_not_convert_below_detection_tokens_to_zero(self):
+    def test_numeric_parser_keeps_below_detection_values_missing(self):
         self.assertEqual(numeric("2.5"), 2.5)
         self.assertIsNone(numeric(""))
         self.assertIsNone(numeric("<0.01"))
@@ -21,17 +25,17 @@ class OSDRLunarPotatoAnalysisTests(unittest.TestCase):
         self.assertEqual(result["maximum"], 3.0)
         self.assertIsNotNone(result["sample_sd"])
 
-    def test_potato_harvest_groups_keep_soil_type_and_compost_distinct(self):
+    def test_potato_harvest_groups_keep_medium_and_compost_distinct(self):
         content = (
             "Sample Name,total_wet_biomass,total_tuber_wet_biomass,harvest_index,number_of_tubers\n"
             "SAM_EXP1_HARVEST_74DAP_ADK_00_A,20,5,25,2\n"
             "SAM_EXP1_HARVEST_74DAP_ADK_00_B,22,6,27,3\n"
+            "SAM_EXP1_HARVEST_74DAP_ADK_15_A,21,7,33,3\n"
+            "SAM_EXP1_HARVEST_74DAP_ADK_30_A,23,8,35,3\n"
             "SAM_EXP1_HARVEST_74DAP_LMS_00_A,8,1,12,2\n"
             "SAM_EXP1_HARVEST_74DAP_LMS_00_B,10,2,20,3\n"
             "SAM_EXP1_HARVEST_74DAP_LMS_15_A,17,5,29,3\n"
             "SAM_EXP1_HARVEST_74DAP_LMS_30_A,25,10,40,4\n"
-            "SAM_EXP1_HARVEST_74DAP_ADK_15_A,21,7,33,3\n"
-            "SAM_EXP1_HARVEST_74DAP_ADK_30_A,23,8,35,3\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "harvest.csv"
@@ -43,7 +47,7 @@ class OSDRLunarPotatoAnalysisTests(unittest.TestCase):
         self.assertEqual(groups["LMS_30"]["outcomes"]["total_tuber_wet_biomass"]["mean"], 10.0)
         self.assertEqual(len(result["tuber_biomass_comparisons"]), 3)
 
-    def test_iss_tomato_crosswalk_preserves_factor_dimensions(self):
+    def test_iss_tomato_crosswalk_preserves_sample_design_factors(self):
         content = (
             "Sample Name,Factor Value[Spaceflight],Factor Value[light regimen],Factor Value[Organism Part]\n"
             "s1,Space Flight,red-rich,Plant Leaves\n"
