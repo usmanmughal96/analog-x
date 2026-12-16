@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "199882fc5a3db16ae699195a757d267bd9912dfe",
+  "source_registry_git_blob_sha1": "22f3938f82109e22eb2b497e86c62b851004c61f",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -1161,6 +1161,7 @@
       "url": "https://osdr.nasa.gov/bio/repo/",
       "doi_or_identifier": null,
       "limitations": [
+        "No OSDR science files have been downloaded or analyzed by ANALOG-X yet; the 20-file processed-table workflow is implemented but awaits its first successful run.",
         "The API file inventories are verified against each study's declared file_count; the 2,394 records are file references, not 2,394 downloaded datasets.",
         "A selected subset of visible, non-restricted processed tables is being acquired from OSD-750, OSD-767 and OSD-1018; no large raw FASTQ/BAM or restricted files are selected.",
         "File-level SHA-256 values verify downloaded bytes; they do not establish scientific validity or a biological result.",
