@@ -48,7 +48,7 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 | Environmental shortlist enrichment | **2,391 / 2,400** land-cover records |
 | Staged environmental screen | **62** exposed-surface leads → **57** coarse climate-proxy passes |
 | Earth-process reference package | **18 USGS source CSVs** across five CC0 releases; **45 PAAD centres** across 12 countries |
-| Data traceability | **53 source records → 88 / 88 present artifact paths → 124 declared provenance links** |
+| Data traceability | **53 source records → 105 / 105 present artifact paths → 141 declared provenance links** |
 | Mission-rehearsal planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
 
 The 57 climate-proxy passes are research leads for further inspection, not 57 independently validated analogues. The screen is designed to reduce terrain-only false confidence; it does not replace field geology, measurements or expert adjudication.
@@ -76,7 +76,7 @@ These are **candidate research environments**, not completed site campaigns or c
 
 ### NASA OSDR — mission sustainability and space biology
 
-The [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates **15 selected NASA OSDR studies** across returned Apollo lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant spaceflight stress, and precision-health research including a human-derived gut-on-chip radiation model.
+The [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates **15 selected NASA OSDR studies; 2,394/2,394 API file references verified; 1,012 study-sample records and 23 assay records** across returned Apollo lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant spaceflight stress, and precision-health research including a human-derived gut-on-chip radiation model.
 
 This is a separate mission-sustainability stream, **not** a geomorphic analogue dataset. OSDR outcomes are not included in terrain rankings, candidate labels or ATFA scores. NASA's metadata and paginated file inventories are now verified for **15/15 selected studies and 2,394/2,394 file references**, with **1,012 study-sample records and 23 assay records**. The [normalized evidence summary](data/biology/osdr_study_metadata_summary.json) and per-study raw API snapshots retain retrieval times and response SHA-256 values. A separate allow-listed download workflow is prepared for a small processed-table subset; no biological meta-analysis or planetary crop-viability claim is made. See the [methods and gap register](docs/OSDR_BIOLOGICAL_ANALOGS.md) and [versioned registry](data/biology/osdr_study_registry.json).
 
