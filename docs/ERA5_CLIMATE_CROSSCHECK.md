@@ -58,7 +58,7 @@ Outputs:
 - \`data/provenance/reproducibility_manifest.json\` — byte-level hashes for script, tests, documentation, source registry and generated data.
 - \`data/validation/quantitative_validation.json\` — concise independent-climate-cross-check state and summary.
 
-The GitHub Actions publication gate accepts a full result only when all 13 candidate records pass the 99.5% minimum daily coverage gate. If retrieval is incomplete, the workflow preserves the diagnostic artifact for inspection and does **not** publish a partial result as a completed comparison.
+The GitHub Actions publication gate accepts a full result only when all 13 candidate records pass the 99.5% minimum daily coverage gate. If retrieval is incomplete, the workflow preserves the summary and compressed raw request/error payloads as a CI artifact for inspection and does **not** publish a partial result as a completed comparison.
 
 ## Interpretation limits
 
