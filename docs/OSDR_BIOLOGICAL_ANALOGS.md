@@ -31,7 +31,6 @@ The 15 records are curated study-level leads, not 15 newly analysed datasets. AN
 | [OSD-984](https://osdr.nasa.gov/bio/repo/data/studies/OSD-984) | Simulated GCR after hindlimb unloading and muscle metabolic proteins | Precision health / radiation + unloading | Rodent ground model; not a full deep-space radiation environment |
 | [OSD-1018](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018) | Social isolation, space radiation, behaviour and motor learning in rats | Precision health / isolation + radiation | Rat behaviour is not an astronaut crew-performance result |
 | [OSD-1010](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010) | Human gut-on-chip epithelial / microbiome model under space-relevant heavy-ion exposure | Precision health / radiation response | In-vitro human-derived model; not an astronaut clinical outcome |
-
 **Registry scope:** 15 selected studies from a much larger OSDR repository. This is a relevance-filtered subset, not a census of NASA's space-biology holdings. NASA's live OSDR catalogue can change as new studies are released.
 
 ## Why this can strengthen ANALOG-X
