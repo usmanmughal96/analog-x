@@ -17,6 +17,10 @@ on:
       - "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md"
       - "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md"
       - "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
+      - "scripts/crosscheck_era5_climate.py"
+      - "tests/test_era5_climate_crosscheck.py"
+      - "docs/ERA5_CLIMATE_CROSSCHECK.md"
+      - ".github/workflows/era5-climate-crosscheck.yml"
       - "scripts/build_independent_review_pack.py"
       - "scripts/import_independent_review_labels.py"
       - "scripts/validate_analog_labels.py"
@@ -65,6 +69,10 @@ on:
       - "tests/test_ctx_dtm_dashboard_summary.py"
       - "scripts/audit_suparco_emis_quality.py"
       - "tests/test_suparco_emis_quality_audit.py"
+      - "scripts/crosscheck_era5_climate.py"
+      - "tests/test_era5_climate_crosscheck.py"
+      - "docs/ERA5_CLIMATE_CROSSCHECK.md"
+      - ".github/workflows/era5-climate-crosscheck.yml"
       - "scripts/audit_paad_candidate_proximity.py"
       - "tests/test_paad_candidate_proximity_audit.py"
       - "data/validation/paad_candidate_proximity_audit.json"
@@ -178,6 +186,8 @@ jobs:
           python -m unittest tests.test_suparco_emis_quality_audit
           python -m unittest discover -s tests -p 'test_field_campaign_qubo.py' -v
           python -m unittest discover -s tests -p 'test_scientific_validation_gate_snapshot.py' -v
+          python -m py_compile scripts/crosscheck_era5_climate.py
+          python -m unittest tests.test_era5_climate_crosscheck -v
 
       - name: Run bounded ScienceBase / TADP metadata discovery
         if: github.event_name != 'pull_request'
