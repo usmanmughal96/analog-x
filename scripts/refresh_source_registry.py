@@ -57,6 +57,13 @@ def main():
         lookup["era5_independent_climate_crosscheck"]["classification_agreements"] = summary.get("classification_agreements", 0)
         lookup["era5_independent_climate_crosscheck"]["classification_disagreements"] = summary.get("classification_disagreements", 0)
         lookup["era5_independent_climate_crosscheck"]["unique_era5_grid_cells"] = summary.get("unique_era5_grid_cells_in_sample", 0)
+        if status == "processed_diagnostic_only" and processed == sampled == 13:
+            for artifact in (
+                "data/validation/era5_climate_crosscheck.json",
+                "data/validation/era5_climate_crosscheck_raw.json.gz",
+            ):
+                if artifact not in lookup["era5_independent_climate_crosscheck"]["artifacts"]:
+                    lookup["era5_independent_climate_crosscheck"]["artifacts"].append(artifact)
     REG.write_text(json.dumps(registry,indent=2)+"\n",encoding="utf-8")
     print("Updated source register states from generated data.")
 if __name__=="__main__":main()
