@@ -10,7 +10,7 @@ The strongest connection to the permanent Moon-base / Mars theme is three-part:
 2. **Spaceflight food systems:** ISS crop studies examine plant growth environments, lighting, root-zone systems and plant-associated microbiomes. They inform controlled-environment design, but ISS microgravity is not lunar or Martian partial gravity.
 3. **Precision health:** rodent studies of altered gravity, radiation and isolation support mechanistic risk research. They are not human astronaut clinical outcomes or proof of a countermeasure.
 
-The 15 records are curated study-level leads, not 15 newly analysed datasets. ANALOG-X has created an evidence registry, browser module, source entry and API inventory workflow. Until the acquisition workflow records successful per-study responses, the status remains **catalogue curated / API snapshot pending**; until science files are retrieved and harmonized, no new biological finding or meta-analysis is claimed.
+The 15 records are curated study-level leads, not 15 newly analysed datasets. The live acquisition workflow has now captured metadata and file inventories for **15/15 studies and 2,394/2,394 file references**, reconciling every accession against NASA's declared file_count. The normalized summary records **1,012 study-sample records and 23 assay records** (study-level metadata counts, not unique organisms or directly comparable experimental units). API responses are stored with UTC timestamps and response SHA-256 values. No science-file analysis or cross-study meta-analysis is claimed.
 
 ## Priority evidence map
 
@@ -33,6 +33,31 @@ The 15 records are curated study-level leads, not 15 newly analysed datasets. AN
 | [OSD-1010](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010) | Human gut-on-chip epithelial / microbiome model under space-relevant heavy-ion exposure | Precision health / radiation response | In-vitro human-derived model; not an astronaut clinical outcome |
 **Registry scope:** 15 selected studies from a much larger OSDR repository. This is a relevance-filtered subset, not a census of NASA's space-biology holdings. NASA's live OSDR catalogue can change as new studies are released.
 
+### Verified OSDR inventory snapshot — 16 December 2026
+
+| Accession | Assays | Sample records | API file references |
+|---|---:|---:|---:|
+| OSD-750 | 5 | 173 | 63 |
+| OSD-766 | 2 | 142 | 571 |
+| OSD-767 | 1 | 36 | 638 |
+| OSD-772 | 1 | 109 | 221 |
+| OSD-773 | 2 | 156 | 315 |
+| OSD-855 | 1 | 16 | 4 |
+| OSD-856 | 1 | 12 | 2 |
+| OSD-883 | 3 | 24 | 2 |
+| OSD-895 | 1 | 19 | 2 |
+| OSD-948 | 1 | 95 | 192 |
+| OSD-971 | 1 | 72 | 147 |
+| OSD-984 | 1 | 28 | 57 |
+| OSD-1003 | 1 | 29 | 62 |
+| OSD-1010 | 1 | 21 | 114 |
+| OSD-1018 | 1 | 80 | 4 |
+| **Total** | **23** | **1,012** | **2,394** |
+
+All 15 inventories reconciled exactly to NASA's declared file_count. The captured API records flagged **zero restricted and zero hidden files** in this selected set. These are API file references, not 2,394 downloaded science files or 1,012 unique biological subjects. The normalized summary is stored at [osdr_study_metadata_summary.json](../data/biology/osdr_study_metadata_summary.json); raw study responses and per-page response hashes are preserved in [osdr_api_snapshots](../data/biology/osdr_api_snapshots/).
+
+The allow-listed download workflow selects a small set of visible, non-restricted tables from OSD-750 (lunar-regolith potato growth, photosynthesis, multispectral and metabolomics data), OSD-767 (ISS tomato RNA-seq run/QC/count tables) and OSD-1018 (published balance-beam behaviour data). It excludes restricted or hidden records and large raw FASTQ/BAM files. Downloaded files are checked against NASA's declared byte size and receive their own file-level SHA-256 hashes.
+
 ## Why this can strengthen ANALOG-X
 
 The original ANALOG-X science workflow asks which Earth environment can rehearse a named lunar or Martian task, what evidence supports transfer, and where the analogy fails. OSDR adds a complementary mission-sustainability workflow:
@@ -51,7 +76,8 @@ NASA documents two relevant API paths. The acquisition script currently uses the
 **Legacy OSDR REST API**
 - Study metadata: `https://osdr.nasa.gov/osdr/data/osd/meta/{OSD_STUDY_ID}`
 - Study file inventory: `https://osdr.nasa.gov/osdr/data/osd/files/{OSD_STUDY_ID}/?page={PAGE}&size=25`
-- Page numbering begins at zero; the documented maximum is 25 results per page.
+- The documented page size is capped at 25. The live API returned an empty inventory for page=0; successful responses reported page_number=1, so ANALOG-X uses observed 1-based page requests and follows page_total. The discrepancy with older zero-based wording is retained as an integration caveat.
+- Each study's studies[OSD-ID].study_files array is reconciled with its declared file_count. An inventory is verified only when the counts match exactly.
 
 **Newer OSDR BIOdata-API**
 - [NASA API overview](https://www.nasa.gov/osdr-api/)
@@ -66,7 +92,7 @@ ANALOG-X adds:
 
 Each saved API response receives a SHA-256. **That checksum identifies the response bytes, not the listed data files.** This workflow intentionally does not download raw sequencing data or assert that the study files have been analysed.
 
-NASA states that most OSDR data are publicly accessible, but astronaut-derived sequence data can be controlled access. Check access flags for every study and file. Study-specific access flags and file terms must be checked before download. See the [NASA OSDR FAQ](https://science.nasa.gov/reference/osdr-faq/) and [controlled-access guidance](https://www.nasa.gov/reference/osdr-tutorials-requesting-controlled-access-datasets/).
+NASA states that most OSDR data are publicly accessible, but some records—especially astronaut-derived sequence data—can be controlled access. Each selected file is checked for NASA API restricted and visible flags. NASA's public OSDR open-data listing states that there are no restrictions on use for the listed open dataset, while NASA general data guidance still advises checking per-file notices and attribution. See the [NASA OSDR FAQ](https://science.nasa.gov/reference/osdr-faq/), [OSDR Terms and Conditions](https://science.nasa.gov/reference/osdr-help-terms-and-conditions/), and [NASA Science Data Licenses](https://science.data.nasa.gov/about/license).
 
 ## Planned reproducible analysis sequence
 
@@ -99,9 +125,9 @@ NASA announced [Data to Discovery: Advancing Space Crops & Astronaut Health](htt
 | Study-specific biological classification | Returned lunar fines, simulant, ISS crops, root-zone technology, Antarctic greenhouse, plant stress, precision health |
 | Main portal integration | Biological Mission Analogs page linked from Mission Control |
 | README / source registry | OSDR registered as `metadata_only` |
-| API acquisition code and CI | Implemented; live snapshot completion must be confirmed by the acquisition workflow |
-| API response SHA-256 snapshots | Pending successful acquisition run |
-| Science files downloaded and file checksums verified | Not yet done |
+| API acquisition code and CI | **Complete**; 15/15 studies and 2,394 file references reconciled exactly |
+| API response SHA-256 snapshots | **Complete**; study metadata and paginated file-list response hashes stored per accession/page |
+| Curated processed tables downloaded and file checksums verified | Workflow implemented; first file-level download/profile run pending |
 | Processed data harmonized | Not yet done |
 | Reproducible biological analysis / new findings | Not yet done |
 | Independent biological expert review | Not yet done |
