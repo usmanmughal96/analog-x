@@ -9,9 +9,9 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
     def test_registry_is_explicit_about_discovery_and_ingestion_state(self):
         data = json.loads((ROOT / "data/biology/osdr_study_registry.json").read_text(encoding="utf-8"))
         self.assertEqual(data["status"], "official_catalogue_records_curated_api_file_ingestion_pending")
-        self.assertEqual(len(data["studies"]), 9)
+        self.assertEqual(len(data["studies"]), 10)
         ids = {study["id"] for study in data["studies"]}
-        self.assertTrue({"OSD-750", "OSD-883", "OSD-856", "OSD-855", "OSD-772", "OSD-767", "OSD-766", "OSD-948", "OSD-895"}.issubset(ids))
+        self.assertTrue({"OSD-750", "OSD-883", "OSD-856", "OSD-855", "OSD-772", "OSD-767", "OSD-766", "OSD-948", "OSD-971", "OSD-895"}.issubset(ids))
         for study in data["studies"]:
             self.assertTrue(study["official_url"].startswith("https://osdr.nasa.gov/"))
             self.assertTrue(study["api_metadata_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/meta/"))
