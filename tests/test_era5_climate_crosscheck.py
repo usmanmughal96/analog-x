@@ -93,8 +93,8 @@ class Era5ClimateCrosscheckTests(unittest.TestCase):
         }
         result = summarize_location(payload, candidate)
         self.assertEqual(result["state"], "insufficient_daily_coverage")
-        self.assertIsNone(result["era5_same_threshold_decision"])
-        self.assertIsNone(result["era5_2001_2025_daily_means"]["precipitation_mm_day"] if result["source_data_coverage"]["coverage_by_metric"]["precipitation_mm_day"]["coverage_percent"] < 0 else "sentinel")
+        self.assertEqual(result["era5_same_threshold_decision"], "unresolved")
+        self.assertAlmostEqual(result["era5_2001_2025_daily_means"]["precipitation_mm_day"], 0.5)
         self.assertEqual(result["source_data_coverage"]["coverage_by_metric"]["precipitation_mm_day"]["valid_days"], EXPECTED_DAYS - 100)
 
     def test_cross_source_comparison_counts_disagreements_not_accuracy(self):
