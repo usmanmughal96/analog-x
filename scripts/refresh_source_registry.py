@@ -41,6 +41,22 @@ def main():
         lookup["glim_global_candidate_context"]["candidate_points_attempted"]=scope.get("unique_candidate_points_attempted",0)
         lookup["glim_global_candidate_context"]["candidate_points_with_features"]=scope.get("candidate_points_with_lithology_features",0)
         lookup["glim_global_candidate_context"]["query_success_coverage_percent"]=scope.get("query_success_coverage_percent",0)
+    era5 = read("data/validation/era5_climate_crosscheck.json")
+    if era5 and "era5_independent_climate_crosscheck" in lookup:
+        scope = era5.get("scope", {})
+        summary = era5.get("summary", {})
+        processed = int(scope.get("processed_candidate_centres", summary.get("processed_count", 0)) or 0)
+        sampled = int(scope.get("sampled_candidate_centres", summary.get("sample_count", 0)) or 0)
+        status = era5.get("status", "unavailable")
+        lookup["era5_independent_climate_crosscheck"]["state"] = (
+            "processed" if status == "processed_diagnostic_only" and processed == sampled and sampled == 13
+            else ("partially_processed" if processed > 0 else "unavailable")
+        )
+        lookup["era5_independent_climate_crosscheck"]["sampled_candidate_centres"] = sampled
+        lookup["era5_independent_climate_crosscheck"]["processed_candidate_centres"] = processed
+        lookup["era5_independent_climate_crosscheck"]["classification_agreements"] = summary.get("classification_agreements", 0)
+        lookup["era5_independent_climate_crosscheck"]["classification_disagreements"] = summary.get("classification_disagreements", 0)
+        lookup["era5_independent_climate_crosscheck"]["unique_era5_grid_cells"] = summary.get("unique_era5_grid_cells_in_sample", 0)
     REG.write_text(json.dumps(registry,indent=2)+"\n",encoding="utf-8")
     print("Updated source register states from generated data.")
 if __name__=="__main__":main()
