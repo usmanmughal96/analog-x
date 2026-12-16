@@ -1,13 +1,43 @@
+import gzip
+import hashlib
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import date, timedelta
 
 from scripts.crosscheck_era5_climate import (
     EXPECTED_DATES,
     EXPECTED_DAYS,
     build_cross_source_summary,
+    fetch_era5,
+    run,
     select_sample,
     summarize_location,
 )
+
+
+class FakeResponse:
+    def __init__(self, payload, status_code=200, url="https://example.invalid/archive"):
+        self._payload = payload
+        self.status_code = status_code
+        self.url = url
+        self.text = json.dumps(payload)
+
+    def json(self):
+        return self._payload
+
+
+class FakeSession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def get(self, url, params, timeout):
+        self.calls.append({"url": url, "params": dict(params), "timeout": timeout})
+        if not self.responses:
+            raise AssertionError("Unexpected extra API request")
+        return self.responses.pop(0)
 
 
 def make_candidate(identifier, target, rank, decision):
@@ -96,6 +126,58 @@ class Era5ClimateCrosscheckTests(unittest.TestCase):
         self.assertEqual(result["era5_same_threshold_decision"], "unresolved")
         self.assertAlmostEqual(result["era5_2001_2025_daily_means"]["precipitation_mm_day"], 0.5)
         self.assertEqual(result["source_data_coverage"]["coverage_by_metric"]["precipitation_mm_day"]["valid_days"], EXPECTED_DAYS - 100)
+
+    def test_fetch_uses_single_location_requests_and_stops_after_provider_error(self):
+        screen = self.make_screen()
+        selected = select_sample(screen, samples_per_target=4)
+        good = {
+            "latitude": 30.01,
+            "longitude": 60.01,
+            "daily": {"time": ["2001-01-01"], "precipitation_sum": [0.0]},
+        }
+        failure = {"error": True, "reason": "synthetic invalid request for test", "http_status": 400}
+        session = FakeSession([
+            FakeResponse(good, 200, "https://example.invalid/first"),
+            FakeResponse(failure, 400, "https://example.invalid/second"),
+        ])
+
+        payloads, request_urls, metadata = fetch_era5(selected, session=session)
+
+        self.assertEqual(len(session.calls), 2)
+        self.assertEqual(len(payloads), 13)
+        self.assertEqual(len(request_urls), 2)
+        self.assertNotIn(",", session.calls[0]["params"]["latitude"])
+        self.assertNotIn(",", session.calls[0]["params"]["longitude"])
+        self.assertEqual(session.calls[0]["params"]["models"], "era5")
+        self.assertEqual(session.calls[0]["params"]["elevation"], "nan")
+        self.assertEqual(payloads[1]["reason"], "synthetic invalid request for test")
+        self.assertTrue(payloads[2]["not_attempted"])
+        self.assertEqual(metadata["attempted_location_count"], 2)
+        self.assertEqual(metadata["logged_sample_count"], 13)
+        self.assertEqual(metadata["not_attempted_location_count"], 11)
+        self.assertIn("synthetic invalid request for test", metadata["stop_reason"])
+
+    def test_run_preserves_provider_error_body_and_raw_artifact(self):
+        screen = self.make_screen()
+        failure = {"error": True, "reason": "synthetic provider diagnostic", "http_status": 400}
+        session = FakeSession([FakeResponse(failure, 400, "https://example.invalid/archive")])
+        with tempfile.TemporaryDirectory() as directory:
+            raw_path = Path(directory) / "era5.json.gz"
+            report = run(
+                screen,
+                samples_per_target=4,
+                session=session,
+                fetched_at_utc="2026-12-16T00:00:00+00:00",
+                raw_output=raw_path,
+            )
+            self.assertTrue(raw_path.is_file())
+            with gzip.open(raw_path, "rt", encoding="utf-8") as stream:
+                raw = json.load(stream)
+            self.assertEqual(len(raw["responses"]), 13)
+            self.assertEqual(raw["responses"][0]["reason"], "synthetic provider diagnostic")
+            self.assertIn("synthetic provider diagnostic", report["scope"]["request_error"])
+            self.assertEqual(report["request"]["raw_response_sha256"], hashlib.sha256(raw_path.read_bytes()).hexdigest())
+            self.assertEqual(report["status"], "unavailable")
 
     def test_cross_source_comparison_counts_disagreements_not_accuracy(self):
         rows = [
