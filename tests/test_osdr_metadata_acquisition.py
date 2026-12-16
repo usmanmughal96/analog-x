@@ -162,7 +162,7 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
                 snapshot = json.loads((Path(tmp) / "OSD-750.json").read_text(encoding="utf-8"))
         self.assertEqual(result["status"], "file_api_response_captured_inventory_unclassified")
         self.assertEqual(result["file_records"], 0)
-        self.assertEqual(snapshot["files"]["inventory_status"], "file_api_json_captured_but_record_schema_unclassified")
+        self.assertEqual(snapshot["files"]["inventory_status"], "file_api_json_captured_but_count_not_verified")
         self.assertEqual(snapshot["files"]["pages"][0]["payload"], payload)
         self.assertTrue(snapshot["files"]["pages"][0]["response_sha256"])
 
