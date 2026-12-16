@@ -39,7 +39,7 @@ jobs:
           report = json.loads(Path("data/biology/osdr_acquisition_report.json").read_text(encoding="utf-8"))
           assert report["status"] in {
               "complete",
-              "incomplete_file_inventory_unclassified",
+              "metadata_captured_file_endpoint_empty",
               "incomplete_fail_closed",
           }
           captured = 0
@@ -52,8 +52,10 @@ jobs:
               for page in snapshot["files"]["pages"]:
                   assert page["response_sha256"]
                   assert page["http_status"] == 200
-              if item["file_records"] == 0:
-                  assert snapshot["files"]["inventory_status"] == "file_api_json_captured_but_record_schema_unclassified"
+              if item["file_records"] == 0 and item.get("metadata_embedded_file_reference_records", 0) > 0:
+                  assert snapshot["files"]["inventory_status"] == "metadata_embedded_file_references_present_but_file_api_endpoint_empty"
+              if item["file_records"] == 0 and item.get("metadata_embedded_file_reference_records", 0) == 0:
+                  assert snapshot["files"]["inventory_status"] == "no_named_metadata_references_and_file_api_endpoint_empty"
               captured += 1
           assert captured == report["study_count_captured"]
           if report["status"] != "complete":
@@ -62,8 +64,12 @@ jobs:
               "status": report["status"],
               "study_count_in_registry": report["study_count_in_registry"],
               "study_count_captured": report["study_count_captured"],
-              "total_file_records_discovered": report["total_file_records_discovered"],
-              "unclassified_file_inventory_accessions": report["unclassified_file_inventory_accessions"],
+              "total_file_records_discovered_from_file_api": report["total_file_records_discovered_from_file_api"],
+              "metadata_embedded_file_reference_records": report["metadata_embedded_file_reference_records"],
+              "named_metadata_file_reference_records": report["named_metadata_file_reference_records"],
+              "unique_named_metadata_file_reference_labels_across_studies": report["unique_named_metadata_file_reference_labels_across_studies"],
+              "not_available_metadata_file_reference_placeholders": report["not_available_metadata_file_reference_placeholders"],
+              "file_api_empty_accessions": report["file_api_empty_accessions"],
               "errors": report["errors"],
           }, indent=2))
           PY
