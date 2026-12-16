@@ -124,7 +124,7 @@ NASA announced [Data to Discovery: Advancing Space Crops & Astronaut Health](htt
 | Curated study catalogue | 15 relevant NASA OSDR accessions |
 | Study-specific biological classification | Returned lunar fines, simulant, ISS crops, root-zone technology, Antarctic greenhouse, plant stress, precision health |
 | Main portal integration | Biological Mission Analogs page linked from Mission Control |
-| README / source registry | OSDR registered as `metadata_only` |
+| README / source registry | OSDR registered as `partially_processed` for metadata and file inventories; biological outcomes remain unanalysed |
 | API acquisition code and CI | **Complete**; 15/15 studies and 2,394 file references reconciled exactly |
 | API response SHA-256 snapshots | **Complete**; study metadata and paginated file-list response hashes stored per accession/page |
 | Curated processed tables downloaded and file checksums verified | Workflow implemented; first file-level download/profile run pending |
