@@ -34,7 +34,7 @@ The cross-check does not request ERA5 for all 2,400 retained terrain candidates.
 
 Passing controls are sorted by their published climate-screen rank and chosen at four midpoint-spaced indices. All current failures are included. The sample is deliberately stratified to examine source sensitivity around the existing decision boundary; it is not a random or representative sample of all 57 POWER-pass candidates.
 
-The single multi-location request uses:
+The workflow sends **one request per candidate centre**, rather than a single multi-location URL. It stops after the first provider or transport error to avoid spending the rest of the daily free-tier allowance on repeated failures. The exact provider response body, HTTP status, request URL and explicit not-attempted rows are retained in the compressed diagnostic artifact. Each request uses:
 
 - \`models=era5\` (not the changing \`best_match\` model selection);
 - \`daily=precipitation_sum,relative_humidity_2m_mean,temperature_2m_mean\`;
@@ -42,7 +42,7 @@ The single multi-location request uses:
 - \`cell_selection=nearest\` and \`elevation=nan\`, so the comparison uses the nearest native ERA5 grid cell without statistical downscaling to the 90-m DEM;
 - the same 2001–2025 period for every candidate.
 
-The 13-location request is estimated at approximately **8,500 metered API-call units** using the provider's 14-day-per-location guidance, below its published 10,000-call/day free-tier limit. The script enforces a local 9,000-unit ceiling before making the request. This estimate is an API-use safeguard, not a bill or a claim about returned data volume.
+The 13 one-location requests together are estimated at approximately **8,500 metered API-call units** using the provider's 14-day-per-location guidance, below its published 10,000-call/day free-tier limit. The script enforces a local 9,000-unit ceiling before making the request. This estimate is an API-use safeguard, not a bill or a claim about returned data volume.
 
 ## Analysis and output
 
