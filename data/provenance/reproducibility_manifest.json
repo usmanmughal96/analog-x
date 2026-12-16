@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T19:13:36+00:00",
-  "repository_commit_before_manifest_commit": "d5a07296cedca0b8e5e9ab94655d2f2e30654583",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-16T19:14:54+00:00",
+  "repository_commit_before_manifest_commit": "81c1fcfd9e2739c97bad4f0ec59a399eaea83995",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 618,
-  "source_registry_sha256": "bb389f3083e3d3d8bc48ca8381f19662304d0e6b00aa28a2d3d61eaf1880aec2",
+  "file_count": 619,
+  "source_registry_sha256": "ca3fe2325de4e94dd55bd51f57295621ab1e328a11ca5d4f3b6adc83dc82c277",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -1041,6 +1041,7 @@
         "data/biology/osdr_api_snapshots/OSD-971.json",
         "data/biology/osdr_api_snapshots/OSD-984.json",
         "data/biology/osdr_downloads/",
+        "data/biology/osdr_lunar_potato_analysis.json",
         "data/biology/osdr_processed_data_profile.json",
         "data/biology/osdr_processed_download_manifest.json",
         "data/biology/osdr_study_metadata_summary.json",
@@ -1127,7 +1128,7 @@
     {
       "path": "data/ai/foundation_model_readiness.json",
       "size_bytes": 11744,
-      "sha256": "213ce9496dd43ef91f6b328026d844d0c64ea1a5675d83aefa6956cbf74763f1",
+      "sha256": "2c20038c661dfc4eeabd01fa315dbbc860398e7600139776022dc687477f346a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1395,15 +1396,21 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/biology/osdr_lunar_potato_analysis.json",
+      "size_bytes": 14983,
+      "sha256": "35c7581cd5e1c53c553388709d54fc7fc0f725bea9d4fe2410d82df3c33aa11a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/biology/osdr_processed_data_profile.json",
       "size_bytes": 720709,
-      "sha256": "c34256cf8dcc450bf38037a6309285a791af6e9e569e17b4851fe04346337cc4",
+      "sha256": "c824ee4710e46e3e76273d913b212a17ba0bec47a8995c21e1179d4572480a77",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/biology/osdr_processed_download_manifest.json",
       "size_bytes": 18381,
-      "sha256": "309d59c447f9aec33af16ddf5cc4303cf157e248d9fae9adc23cc85bd901f78f",
+      "sha256": "ba0bb01ea4598715e32f8e1505d4e394801cc9940255a10d1c670f8d49b5a747",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1414,8 +1421,8 @@
     },
     {
       "path": "data/biology/osdr_study_registry.json",
-      "size_bytes": 25799,
-      "sha256": "e9df6b51be9ea60614e948420c58d257898c6328e6944bdbd306ed3ee19ffa29",
+      "size_bytes": 26135,
+      "sha256": "4354921b95249baebbf0654b1245070f20884081801b340009235af6b0d496e0",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2050,8 +2057,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 208510,
-      "sha256": "a08d6fc0ea7adda9f80a3dbe50c47838737404ecda9e1013d96e1ebf2b732b84",
+      "size_bytes": 209434,
+      "sha256": "bb7b5b43735c736afce03c2b5a10b1186c2d71493bdf74f499a8b0233e59d2ff",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2158,8 +2165,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 85987,
-      "sha256": "bb389f3083e3d3d8bc48ca8381f19662304d0e6b00aa28a2d3d61eaf1880aec2",
+      "size_bytes": 86043,
+      "sha256": "ca3fe2325de4e94dd55bd51f57295621ab1e328a11ca5d4f3b6adc83dc82c277",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2591,7 +2598,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "bda86ef05c5aa5924191e244d29c2d7a89976dd010900433c43ddaeb8b8697c8",
+      "sha256": "09df23585a47eb7c3bea41791feeaabaca5485e6a10b45e8e49dcaff74c50acb",
       "evidence_class_hint": "processed_or_derived"
     },
     {
