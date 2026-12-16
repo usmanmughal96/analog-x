@@ -189,6 +189,7 @@ class JEPAObservationBridgeTests(unittest.TestCase):
 
         bundle = approved_test_bundle(self.candidate_ids)
         bundle["predictions"][0]["expected_information_gain_nats"] = 10.0
+        bundle["predictions"][0]["uncertainty_interval_nats"] = [9.0, 11.0]
         with self.assertRaisesRegex(ValueError, "cannot exceed declared predictive uncertainty"):
             validate_prediction_bundle(bundle, set(self.candidate_ids))
 
