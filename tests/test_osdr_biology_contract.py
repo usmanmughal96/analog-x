@@ -58,4 +58,4 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
         sources = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))["sources"]
         record = next(item for item in sources if item["id"] == "nasa_osdr_biological")
         self.assertEqual(record["state"], "partially_processed")
-        self.assertIn("not downloaded", " ".join(record["limitations"]).lower())
+        self.assertIn("no osdr science files have been downloaded", " ".join(record["limitations"]).lower())
