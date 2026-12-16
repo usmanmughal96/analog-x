@@ -1,6 +1,6 @@
 # NASA OSDR biological evidence: lunar materials, space crops and precision health
 
-**Repository snapshot: 16 December 2026.** ANALOG-X curates **14 directly relevant NASA OSDR study records** across two complementary research tracks: space crops / habitat systems and precision health. This module broadens the mission-sustainability layer; it does not alter the project's Earth–Moon–Mars terrain ranking.
+**Repository snapshot: 16 December 2026.** ANALOG-X curates **15 selected NASA OSDR study records** across two complementary research tracks: space crops / habitat systems and precision health. This module broadens the mission-sustainability layer; it does not alter the project's Earth–Moon–Mars terrain ranking.
 
 ## Executive interpretation
 
@@ -10,7 +10,7 @@ The strongest connection to the permanent Moon-base / Mars theme is three-part:
 2. **Spaceflight food systems:** ISS crop studies examine plant growth environments, lighting, root-zone systems and plant-associated microbiomes. They inform controlled-environment design, but ISS microgravity is not lunar or Martian partial gravity.
 3. **Precision health:** rodent studies of altered gravity, radiation and isolation support mechanistic risk research. They are not human astronaut clinical outcomes or proof of a countermeasure.
 
-The 15 records are curated study-level leads, not 14 newly analysed datasets. ANALOG-X has created an evidence registry, browser module, source entry and API inventory workflow. Until the acquisition workflow records successful per-study responses, the status remains **catalogue curated / API snapshot pending**; until science files are retrieved and harmonized, no new biological finding or meta-analysis is claimed.
+The 15 records are curated study-level leads, not 15 newly analysed datasets. ANALOG-X has created an evidence registry, browser module, source entry and API inventory workflow. Until the acquisition workflow records successful per-study responses, the status remains **catalogue curated / API snapshot pending**; until science files are retrieved and harmonized, no new biological finding or meta-analysis is claimed.
 
 ## Priority evidence map
 
@@ -30,8 +30,9 @@ The 15 records are curated study-level leads, not 14 newly analysed datasets. AN
 | [OSD-1003](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1003) | Artificial gravity and spaceflight-induced skeletal deterioration in male mice | Precision health / altered gravity | Mouse transcriptomics are not human clinical outcomes |
 | [OSD-984](https://osdr.nasa.gov/bio/repo/data/studies/OSD-984) | Simulated GCR after hindlimb unloading and muscle metabolic proteins | Precision health / radiation + unloading | Rodent ground model; not a full deep-space radiation environment |
 | [OSD-1018](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018) | Social isolation, space radiation, behaviour and motor learning in rats | Precision health / isolation + radiation | Rat behaviour is not an astronaut crew-performance result |
+| [OSD-1010](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010) | Human gut-on-chip epithelial / microbiome model under space-relevant heavy-ion exposure | Precision health / radiation response | In-vitro human-derived model; not an astronaut clinical outcome |
 
-**Registry scope:** 14 selected studies from a much larger OSDR repository. This is a relevance-filtered subset, not a census of NASA's space-biology holdings. NASA's live OSDR catalogue can change as new studies are released.
+**Registry scope:** 15 selected studies from a much larger OSDR repository. This is a relevance-filtered subset, not a census of NASA's space-biology holdings. NASA's live OSDR catalogue can change as new studies are released.
 
 ## Why this can strengthen ANALOG-X
 
@@ -46,7 +47,7 @@ This is useful to the Moon Base crosswalk's sustained operations, resources, cre
 
 ## NASA APIs and reproducible acquisition
 
-NASA documents two relevant API paths:
+NASA documents two relevant API paths. The acquisition script currently uses the legacy study metadata and file-list endpoints; the BIOdata-API is documented as a future, separate adapter so that its dataset/assay/sample semantics can be handled explicitly:
 
 **Legacy OSDR REST API**
 - Study metadata: `https://osdr.nasa.gov/osdr/data/osd/meta/{OSD_STUDY_ID}`
@@ -77,8 +78,6 @@ NASA states that most OSDR data are publicly accessible, but astronaut-derived s
 5. Publish analysis code, exclusion ledger, per-study summaries and sensitivity checks.
 6. Display derived biology results under Mission Sustainability / Biological Analogs, never as terrain features or planetary analogue truth labels.
 
-| [OSD-1010](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010) | Human gut-on-chip epithelial / microbiome model under space-relevant heavy-ion exposure | Precision health / radiation response | In-vitro human-derived model; not an astronaut clinical outcome |
-
 ### Candidate analyses
 
 **A. Lunar material and crop response:** compare OSD-750, OSD-856, OSD-883 and OSD-855 on crop species, substrate identity/batch, treatment fraction, amendments, controls, growth duration, germination, biomass, photosynthesis and element/nutrient outcomes. A cross-study meta-analysis is conditional on protocol and endpoint harmonization.
@@ -91,7 +90,7 @@ NASA states that most OSDR data are publicly accessible, but astronaut-derived s
 
 ## NASA Data to Discovery connection
 
-NASA's [Data to Discovery: Advancing Space Crops & Astronaut Health](https://science.nasa.gov/biological-physical/data/osdr/) describes Space Crops and Precision Health tracks, with a proposal deadline of **23 February 2027** in the published challenge material. ANALOG-X's 14-study map spans both themes. This is a roadmap connection only: it does not assert that the project has applied, is selected, or meets every eligibility condition. Confirm the current rules with the organiser before planning an entry.
+NASA announced [Data to Discovery: Advancing Space Crops & Astronaut Health](https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/) on 14 December 2026. The official challenge lists Space Crops and Precision Health tracks, a **23 February 2027** Phase 1 proposal deadline, and a **$380,000** total prize pool. The competition states cash-prize eligibility restrictions for U.S. citizens/permanent residents or teams led by an eligible U.S. lead; participation and prize eligibility are separate questions. ANALOG-X's 15-study map is a research-roadmap connection only: it does not assert an application, selection or eligibility. Confirm the current rules with the organiser.
 
 ## Evidence state and gap register
 
@@ -121,10 +120,3 @@ NASA's [Data to Discovery: Advancing Space Crops & Astronaut Health](https://sci
 - [PH-04 / OSD-772 payload](https://osdr.nasa.gov/bio/repo/data/payloads/PH-04)
 - [VEG-05 / OSD-766 and OSD-767 studies](https://osdr.nasa.gov/bio/repo/data/payloads/VEG-05)
 - [NASA's OSDR Data to Discovery challenge](https://science.nasa.gov/biological-physical/data/osdr/)
-
-
-### Additional verified API and challenge references
-
-NASA documents the legacy OSDR study metadata and file APIs, including the file endpoint's zero-based pagination and maximum page size of 25. NASA also documents the newer BIOdata-API, which exposes dataset, assay, sample and file metadata plus query interfaces for tabular outputs. ANALOG-X records both paths; the current acquisition script captures the legacy metadata and file-inventory API only. It does not yet query the BIOdata-API or fetch science files.
-
-The NASA Data to Discovery opportunity was announced 14 December 2026. Phase 1 proposals are due 23 February 2027; the official challenge lists Space Crops and Precision Health tracks and a $380,000 total prize pool. Cash-prize eligibility is restricted to U.S. citizens / permanent residents or qualifying teams led by an eligible U.S. lead; participation and prize eligibility are separate questions and must be checked against the official rules. See [NASA's announcement](https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/), [challenge site](https://osdr.datatodiscoverychallenge.com/) and [competition page](https://www.drivendata.org/competitions/314/data-to-discovery-propose/).
