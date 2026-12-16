@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
     def test_registry_is_explicit_about_discovery_and_ingestion_state(self):
         data = json.loads((ROOT / "data/biology/osdr_study_registry.json").read_text(encoding="utf-8"))
-        self.assertEqual(data["status"], "official_nasa_catalogue_records_curated_api_acquisition_pending")
+        self.assertEqual(data["status"], "official_nasa_catalogue_and_file_inventories_verified_science_file_analysis_pending")
         self.assertEqual(len(data["studies"]), 15)
         self.assertEqual(data["study_count"], 15)
         self.assertEqual(data["open_science_challenge"]["tracks"], ["precision_health", "space_crops"])
@@ -19,7 +19,7 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
             self.assertTrue(study["official_url"].startswith("https://osdr.nasa.gov/"))
             self.assertTrue(study["api_metadata_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/meta/"))
             self.assertTrue(study["api_files_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/files/"))
-            self.assertEqual(study["data_state"], "catalogue_discovered_api_snapshot_pending")
+            self.assertEqual(study["data_state"], "metadata_and_file_inventory_captured_science_file_analysis_pending")
             self.assertTrue(study["limits"])
 
     def test_biology_is_not_mixed_into_planetary_terrain_ranking(self):
@@ -38,8 +38,8 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
         self.assertIn("OSDR_BIOLOGICAL_ANALOGS.md", page)
         self.assertIn("Nothing here changes planetary candidate rankings.", page)
 
-    def test_source_registry_has_osdr_as_metadata_only(self):
+    def test_source_registry_has_osdr_as_partially_processed(self):
         sources = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))["sources"]
         record = next(item for item in sources if item["id"] == "nasa_osdr_biological")
-        self.assertEqual(record["state"], "metadata_only")
+        self.assertEqual(record["state"], "partially_processed")
         self.assertIn("not downloaded", " ".join(record["limitations"]).lower())
