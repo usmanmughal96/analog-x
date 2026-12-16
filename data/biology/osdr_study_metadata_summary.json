@@ -1,0 +1,703 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X NASA OSDR evidence summary",
+  "retrieved_at_utc": "2026-12-16T18:12:18+00:00",
+  "status": "complete",
+  "study_count": 15,
+  "total_file_references": 2394,
+  "interpretation": "The catalogue and paginated file inventories are verified against NASA's declared file_count. File references are not downloaded science files. Response SHA-256 values identify API response bytes, not file bytes.",
+  "inventory_validation": {
+    "studies_with_complete_file_inventory": 15,
+    "studies_with_verified_empty_inventory": 0,
+    "studies_with_unverified_inventory": 0,
+    "api_errors": 0,
+    "unclassified_accessions": []
+  },
+  "studies": [
+    {
+      "accession": "OSD-750",
+      "title": "Effects of Lunar Regolith Simulant on Potato Growth, Nutrition, and Gene Expression",
+      "public_release_date": "18-Nov-2026",
+      "submission_date": "08-Jul-2024",
+      "assay_count": 5,
+      "assay_names": [
+        "a_OSD-750_transcription-profiling_rna-sequencing-(rna-seq)_Illumina.txt",
+        "a_OSD-750_germination-and-growth-assesment_plant-material-biomass_PlantEye600.txt",
+        "a_OSD-750_photosynthesis_chlorophyll-fluorescence_multispeq.txt",
+        "a_OSD-750_metabolite-profiling_mass-spectrometry_agilent 7890b-5977b.txt",
+        "a_OSD-750_image-analysis_3d-multispectral-imaging_phenospex planteye f600.txt"
+      ],
+      "sample_count": 173,
+      "protocol_count": 21,
+      "embedded_assay_data_file_reference_count": 20,
+      "publication_statuses": [],
+      "file_inventory": {
+        "declared_file_count": 63,
+        "captured_file_count": 63,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "GeneLab Processed RNA-Seq Files": 1,
+          "RNA-Seq": 41,
+          "photosynthesis": 3,
+          "plant growth": 4,
+          "Supplemental Materials": 6,
+          "Multispectral Image Analysis": 5,
+          "Metabolomics Data Files": 2
+        },
+        "extension_counts": {
+          "zip": 2,
+          "txt": 1,
+          "fastq": 40,
+          "csv": 10,
+          "xlsx": 7,
+          "pdf": 3
+        },
+        "total_reported_file_bytes": 60705110260
+      },
+      "api_response_sha256": {
+        "metadata": "e171c0ac73899c94fbde9458992278eed162e9703ca536b5717171e6b6bf4c1e",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "3e57ddc522de394fcce1d7356eb1202da55111e31e3e1fe6ca2d3d2e38acada4"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-750.json"
+    },
+    {
+      "accession": "OSD-766",
+      "title": "The microbial communities of a tomato crop grown in Veggie under different lighting regimes on the International Space Station",
+      "public_release_date": "21-May-2026",
+      "submission_date": "28-Aug-2024",
+      "assay_count": 2,
+      "assay_names": [
+        "a_OSD-766_amplicon-sequencing_16s_Illumina.txt",
+        "a_OSD-766_amplicon-sequencing_its_Illumina.txt"
+      ],
+      "sample_count": 142,
+      "protocol_count": 10,
+      "embedded_assay_data_file_reference_count": 283,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 571,
+        "captured_file_count": 571,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "GeneLab Processed Diversity Amplicon Files": 2,
+          "Amplicon Sequencing": 568
+        },
+        "extension_counts": {
+          "zip": 3,
+          "txt": 2,
+          "fastq": 566
+        },
+        "total_reported_file_bytes": 1351904013
+      },
+      "api_response_sha256": {
+        "metadata": "617be25e026362b755be8adb2cb33bdd4bf687c253807a929563c1946c859f0d",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "cda81ddb3985f28d4d3e91b32dcd1b5d7232ca6e98065c12493fa427ec204b10"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-766.json"
+    },
+    {
+      "accession": "OSD-767",
+      "title": "Stress and light spectral quality influence the transcriptome of a tomato crop on the International Space Station",
+      "public_release_date": "09-Jun-2026",
+      "submission_date": "28-Aug-2024",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-767_transcription-profiling_rna-sequencing-(rna-seq)_novaseq x plus.txt"
+      ],
+      "sample_count": 36,
+      "protocol_count": 8,
+      "embedded_assay_data_file_reference_count": 36,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 638,
+        "captured_file_count": 638,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "GeneLab Processed RNA-Seq Files": 563,
+          "RNA-Seq": 74
+        },
+        "extension_counts": {
+          "zip": 10,
+          "md": 1,
+          "csv": 4,
+          "fastq": 288,
+          "html": 8,
+          "txt": 73,
+          "tab": 36,
+          "bam": 72,
+          "bai": 36,
+          "out": 36,
+          "results": 72,
+          "tsv": 2
+        },
+        "total_reported_file_bytes": 599441494975
+      },
+      "api_response_sha256": {
+        "metadata": "8e5c0e642a64d6c561303b5bf0d79a2726820005938d2045a1c41fff749bc4d1",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "df9836b561508bd283a63137e6258fdedef515e3aedf60254ec3b32d30531661"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-767.json"
+    },
+    {
+      "accession": "OSD-772",
+      "title": "PH-04 Chile Peppers in Space",
+      "public_release_date": "09-Sep-2025",
+      "submission_date": "12-Sep-2024",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-772_amplicon-sequencing_16s_Illumina.txt"
+      ],
+      "sample_count": 109,
+      "protocol_count": 6,
+      "embedded_assay_data_file_reference_count": 109,
+      "publication_statuses": [],
+      "file_inventory": {
+        "declared_file_count": 221,
+        "captured_file_count": 221,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Amplicon Sequencing": 219,
+          "GeneLab Processed Diversity Amplicon Files": 1
+        },
+        "extension_counts": {
+          "zip": 2,
+          "fastq": 218,
+          "txt": 1
+        },
+        "total_reported_file_bytes": 8111891558
+      },
+      "api_response_sha256": {
+        "metadata": "12a311afddad236774addaabe92d334a599cee866da42ebc2e59f48dc819cce0",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "19576b5add221e07e58e635a239ccfc897850f0d4a7178c1256a284de5fb8fb0"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-772.json"
+    },
+    {
+      "accession": "OSD-773",
+      "title": "Exposed Root On Orbit Test System (XROOTS), an aeroponic and hydroponic plant growth system technical demonstration on the International Space Station (ISS)",
+      "public_release_date": "11-May-2026",
+      "submission_date": "13-Sep-2024",
+      "assay_count": 2,
+      "assay_names": [
+        "a_OSD-773_amplicon-sequencing_its_Illumina.txt",
+        "a_OSD-773_amplicon-sequencing_16s_Illumina.txt"
+      ],
+      "sample_count": 156,
+      "protocol_count": 9,
+      "embedded_assay_data_file_reference_count": 156,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 315,
+        "captured_file_count": 315,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Amplicon Sequencing": 313,
+          "GeneLab Processed Diversity Amplicon Files": 1
+        },
+        "extension_counts": {
+          "zip": 2,
+          "fastq": 312,
+          "txt": 1
+        },
+        "total_reported_file_bytes": 5036331899
+      },
+      "api_response_sha256": {
+        "metadata": "f12f39c3e246b9d265eb0d25c0876b68d7f362621b15ecd2024539e13a7a5308",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "df5baf9ea47aed41d42f4731fcc2974245c03f3d48bf1ec8bec727eb2124e06a"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-773.json"
+    },
+    {
+      "accession": "OSD-855",
+      "title": "Apollo 17 Challenge System - Seed Germination (Cabbage, Brussel Sprouts, Radish and Lettuce)",
+      "public_release_date": "18-Jun-2025",
+      "submission_date": "14-May-2025",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-855_germination-and-growth-assesment_plant-material-biomass_lunar receiving laboratory.txt"
+      ],
+      "sample_count": 16,
+      "protocol_count": 4,
+      "embedded_assay_data_file_reference_count": 0,
+      "publication_statuses": [],
+      "file_inventory": {
+        "declared_file_count": 4,
+        "captured_file_count": 4,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Supplemental Materials": 3
+        },
+        "extension_counts": {
+          "zip": 1,
+          "pdf": 3
+        },
+        "total_reported_file_bytes": 197942417
+      },
+      "api_response_sha256": {
+        "metadata": "a2664a49d9f5f088137cc68a645226503a27256c861f793307dda4fd7c54d5d7",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "bc2b33802cf6f26eecd7fdd5b4ff85958c85e37cc9169e4d0df9da5e1536a33a"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-855.json"
+    },
+    {
+      "accession": "OSD-856",
+      "title": "Effect of varying amounts of simulated lunar soil batch #005 upon growth of lettuce explants",
+      "public_release_date": "30-Jul-2025",
+      "submission_date": "15-May-2025",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-856_germination-and-growth-assesment_plant-material-biomass_lunar receiving laboratory.txt"
+      ],
+      "sample_count": 12,
+      "protocol_count": 6,
+      "embedded_assay_data_file_reference_count": 0,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 2,
+        "captured_file_count": 2,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Supplemental Materials": 1
+        },
+        "extension_counts": {
+          "zip": 1,
+          "pdf": 1
+        },
+        "total_reported_file_bytes": 149108113
+      },
+      "api_response_sha256": {
+        "metadata": "83f45948af72d8471880673e4d09f1e7a630acbe0fba5bf33b63ffb26b16f36f",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "b92e46e2bfeb710982080babacb79a0682db09f8ee7c1906203822c83982f2bd"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-856.json"
+    },
+    {
+      "accession": "OSD-883",
+      "title": "Analysis of Vegetable Seedlings Grown in Contact with Apollo 14 Lunar Surface Fines",
+      "public_release_date": "15-Aug-2025",
+      "submission_date": "13-Aug-2025",
+      "assay_count": 3,
+      "assay_names": [
+        "a_OSD-883_spectrochemical-analysis_optical-emission-spectroscopy_lunar receiving laboratory.txt",
+        "a_OSD-883_spectrochemical-analysis_atomic-absorption-spectroscopy_lunar receiving laboratory.txt",
+        "a_OSD-883_germination-and-growth-assesment_plant-material-biomass_lunar receiving laboratory.txt"
+      ],
+      "sample_count": 24,
+      "protocol_count": 12,
+      "embedded_assay_data_file_reference_count": 2,
+      "publication_statuses": [],
+      "file_inventory": {
+        "declared_file_count": 2,
+        "captured_file_count": 2,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Supplemental Materials": 1
+        },
+        "extension_counts": {
+          "zip": 1,
+          "pdf": 1
+        },
+        "total_reported_file_bytes": 9149203
+      },
+      "api_response_sha256": {
+        "metadata": "23f79be55ed17ad33c6aef33b5fd979cb853f0a962a4507bbcef1f460d8f978c",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "4fde8af1bd20eb7af6f6967d36ccc72dd2c083494d6908a14f5cd23a107b6979"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-883.json"
+    },
+    {
+      "accession": "OSD-895",
+      "title": "Biomass Production of the EDEN ISS Space Greenhouse in Antarctica During the 2018 Experiment Phase",
+      "public_release_date": "28-Sep-2026",
+      "submission_date": "22-Sep-2025",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-895_germination-and-growth-assesment_plant-material-biomass_ECSO.txt"
+      ],
+      "sample_count": 19,
+      "protocol_count": 5,
+      "embedded_assay_data_file_reference_count": 0,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 2,
+        "captured_file_count": 2,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Supplemental Materials": 1
+        },
+        "extension_counts": {
+          "zip": 1,
+          "pdf": 1
+        },
+        "total_reported_file_bytes": 4384612
+      },
+      "api_response_sha256": {
+        "metadata": "9c43aecb68111cf6ce5b296db8f0dd41fc5933e37ca6997a5d00c35c3cbe831a",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "12f8cd1b4fce129608e74f089bf8f85ccb99e364d4ed3d00ea8a10a16b6911ee"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-895.json"
+    },
+    {
+      "accession": "OSD-948",
+      "title": "Suborbital spaceflight reveals rapid changes in gene expression accompanying the transition to and from space",
+      "public_release_date": "25-Nov-2026",
+      "submission_date": "15-Dec-2025",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-948_transcription-profiling_rna-sequencing-(rna-seq)_illumina.txt"
+      ],
+      "sample_count": 95,
+      "protocol_count": 7,
+      "embedded_assay_data_file_reference_count": 95,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 192,
+        "captured_file_count": 192,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "RNA-Seq": 1,
+          "GeneLab Processed RNA-Seq Files": 190
+        },
+        "extension_counts": {
+          "zip": 2,
+          "txt": 1,
+          "fastq": 189
+        },
+        "total_reported_file_bytes": 811144533254
+      },
+      "api_response_sha256": {
+        "metadata": "0478b0dda9f7680c1d8e7f60a02978b03dcfdb570790c34fb431685b3ae62af4",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "9faefdfafeb2cdb253c841d552a875e0aa99446ccde70361983275bac533da8d"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-948.json"
+    },
+    {
+      "accession": "OSD-971",
+      "title": "Genetic alterations of the putrescine metabolic pathway attenuate plant responses to spaceflight",
+      "public_release_date": "28-Oct-2026",
+      "submission_date": "05-Mar-2026",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-971_transcription-profiling_rna-sequencing-(rna-seq)_illumina.txt"
+      ],
+      "sample_count": 72,
+      "protocol_count": 6,
+      "embedded_assay_data_file_reference_count": 72,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 147,
+        "captured_file_count": 147,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "RNA-Seq": 145,
+          "GeneLab Processed RNA-Seq Files": 1
+        },
+        "extension_counts": {
+          "zip": 2,
+          "fastq": 144,
+          "txt": 1
+        },
+        "total_reported_file_bytes": 178940567304
+      },
+      "api_response_sha256": {
+        "metadata": "9d92375aeff412498562e63806bdb6a0bf373db6a39d7ed3c2cacc03aeaf9ad9",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "01819312a0dc81db441b3cfade714981cfa3809abbd8f49d2398c51af27b4f24"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-971.json"
+    },
+    {
+      "accession": "OSD-984",
+      "title": "Low-dose Simulated Galactic Cosmic Radiation Exposure After Hindlimb Unloading Has Long-term Impact on Skeletal Muscle Metabolic Proteins",
+      "public_release_date": "21-Sep-2026",
+      "submission_date": "15-Apr-2026",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-984_protein-expression-profiling_mass-spectrometry_Orbitrap Exploris 480 (Thermo Fisher).txt"
+      ],
+      "sample_count": 28,
+      "protocol_count": 5,
+      "embedded_assay_data_file_reference_count": 28,
+      "publication_statuses": [
+        "published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 57,
+        "captured_file_count": 57,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Proteomics Data Files": 56
+        },
+        "extension_counts": {
+          "zip": 1,
+          "raw": 28,
+          "mzml": 28
+        },
+        "total_reported_file_bytes": 46963817284
+      },
+      "api_response_sha256": {
+        "metadata": "1196251dd513f2311a146de8f0598965bf8484b99a021c11823704ac32e15c0e",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "7820ca67f8ec6219526cdabd335223f8f570cb707a91f38c35063a88e2d40518"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-984.json"
+    },
+    {
+      "accession": "OSD-1003",
+      "title": "Impact of artificial gravity on spaceflight-induced skeletal deterioration in male mice",
+      "public_release_date": "18-Nov-2026",
+      "submission_date": "09-Jul-2026",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-1003_transcription-profiling_rna-sequencing-(rna-seq)_illumina.txt"
+      ],
+      "sample_count": 29,
+      "protocol_count": 7,
+      "embedded_assay_data_file_reference_count": 29,
+      "publication_statuses": [
+        "in preparation"
+      ],
+      "file_inventory": {
+        "declared_file_count": 62,
+        "captured_file_count": 62,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "RNA-Seq": 60,
+          "GeneLab Processed RNA-Seq Files": 1
+        },
+        "extension_counts": {
+          "zip": 2,
+          "txt": 1,
+          "fastq": 58,
+          "csv": 1
+        },
+        "total_reported_file_bytes": 423844211093
+      },
+      "api_response_sha256": {
+        "metadata": "ce215b940c239ca4a5137952551a8a80c204187193cf87336ac4e1caea050e67",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "fa39506374348090b9e33f6030e5a5361c2285ed623dd1ae616a013ffde648c3"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-1003.json"
+    },
+    {
+      "accession": "OSD-1010",
+      "title": "Lacticaseibacillus rhamnosus GG modulates epithelial responses to space-relevant heavy-ion irradiation in a human gut-on-chip",
+      "public_release_date": "04-Nov-2026",
+      "submission_date": "27-Jul-2026",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-1010_transcription-profiling_rna-sequencing-(rna-seq)_illumina.txt"
+      ],
+      "sample_count": 21,
+      "protocol_count": 9,
+      "embedded_assay_data_file_reference_count": 0,
+      "publication_statuses": [
+        "in preparation"
+      ],
+      "file_inventory": {
+        "declared_file_count": 114,
+        "captured_file_count": 114,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "RNA-Seq": 112,
+          "GeneLab Processed RNA-Seq Files": 1
+        },
+        "extension_counts": {
+          "zip": 2,
+          "bai": 21,
+          "bam": 21,
+          "txt": 22,
+          "fastq": 48
+        },
+        "total_reported_file_bytes": 131333479389
+      },
+      "api_response_sha256": {
+        "metadata": "90d70b7295941f793e012fc1b054e77e35b1149d7a3b4c839b73805854ef3d41",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "3ae185187de6d2c22cd95a771013bea77aa52a0f2fd4dcab0ac5dfb5cd651bce"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-1010.json"
+    },
+    {
+      "accession": "OSD-1018",
+      "title": "Differential Impact of Social Isolation and Space Radiation on Behavior and Motor Learning in Rats",
+      "public_release_date": "04-Nov-2026",
+      "submission_date": "31-Aug-2026",
+      "assay_count": 1,
+      "assay_names": [
+        "a_OSD-1018_behavior_balance-beam_custom.txt"
+      ],
+      "sample_count": 80,
+      "protocol_count": 8,
+      "embedded_assay_data_file_reference_count": 1,
+      "publication_statuses": [
+        "Published"
+      ],
+      "file_inventory": {
+        "declared_file_count": 4,
+        "captured_file_count": 4,
+        "inventory_status": "verified_file_inventory",
+        "pages_fetched": 1,
+        "restricted_file_count": 0,
+        "hidden_file_count": 0,
+        "category_counts": {
+          "Study Metadata Files": 1,
+          "Balance Beam": 3
+        },
+        "extension_counts": {
+          "zip": 1,
+          "csv": 2,
+          "xlsx": 1
+        },
+        "total_reported_file_bytes": 434185
+      },
+      "api_response_sha256": {
+        "metadata": "0a345bbf756aca2554f2a4a81fcf9f55a6b7a0f1416141392d62503458a7357d",
+        "file_pages": [
+          {
+            "page": 1,
+            "sha256": "95f4692990ea86a8398c24424440091209a1e823cf69a1d6f00c22915e2c1ae7"
+          }
+        ]
+      },
+      "metadata_snapshot_path": "data/biology/osdr_api_snapshots/OSD-1018.json"
+    }
+  ]
+}
