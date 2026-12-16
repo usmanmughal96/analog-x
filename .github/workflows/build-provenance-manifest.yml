@@ -70,6 +70,9 @@ jobs:
       - name: Validate source evidence states and product artifacts
         run: python scripts/validate_evidence_inventory.py
 
+      - name: Rebuild source-to-artifact evidence provenance graph
+        run: python scripts/build_evidence_provenance_graph.py
+
       - name: Generate SHA-256 source and code manifest
         run: python scripts/build_reproducibility_manifest.py
 
@@ -77,4 +80,4 @@ jobs:
         run: python scripts/build_quantitative_validation.py
 
       - name: Commit manifest and report
-        run: bash scripts/commit_generated_data.sh "Publish reproducibility manifest and validation readiness report" data/provenance/reproducibility_manifest.json data/validation/quantitative_validation.json
+        run: bash scripts/commit_generated_data.sh "Publish reproducibility manifest and validation readiness report" data/provenance/reproducibility_manifest.json data/validation/quantitative_validation.json data/provenance/evidence_graph.json
