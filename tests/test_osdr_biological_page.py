@@ -10,6 +10,8 @@ class OSDRBiologicalPageIntegrationTests(unittest.TestCase):
         page = (ROOT / "biological-analogs.html").read_text(encoding="utf-8")
         self.assertIn("osdr_processed_download_manifest.json", page)
         self.assertIn("osdr_lunar_potato_analysis.json", page)
+        self.assertIn("iss-crosswalk", page)
+        self.assertIn("spaceflight_light_tissue_crosswalk", page)
         self.assertIn("NASA API inventory:", page)
         self.assertIn("Every listed file has a computed SHA-256", page)
 
