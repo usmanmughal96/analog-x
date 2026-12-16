@@ -60,12 +60,24 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
             "experimental_source_diversity_candidate": report["experimental_source_diversity_candidate"]["metrics"],
         }, sort_keys=True))
         self.assertEqual(report["corpus"]["combined_documents"], 20)
-        self.assertEqual(report["corpus"]["supplemental_passages"], 193)
-        self.assertEqual(report["corpus"]["combined_passages"], 360)
+        self.assertEqual(report["corpus"]["supplemental_passages"], 208)
+        self.assertEqual(report["corpus"]["combined_passages"], 377)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["markdown_source_presence_coverage"], 1.0)
+
+        at1 = report["metrics_at_k"]["1"]
+        self.assertEqual(at1["retrieved_expected_source_references"], 7)
+        self.assertEqual(at1["micro_recall"], 0.411765)
+        self.assertEqual(at1["macro_case_recall"], 0.422222)
+        self.assertEqual(at1["cases_with_all_expected_sources_in_top_k"], 6)
+
+        at3 = report["metrics_at_k"]["3"]
+        self.assertEqual(at3["retrieved_expected_source_references"], 12)
+        self.assertEqual(at3["micro_recall"], 0.705882)
+        self.assertEqual(at3["macro_case_recall"], 0.711111)
+        self.assertEqual(at3["cases_with_all_expected_sources_in_top_k"], 10)
 
         at5 = report["metrics_at_k"]["5"]
         self.assertEqual(at5["retrieved_expected_source_references"], 16)
