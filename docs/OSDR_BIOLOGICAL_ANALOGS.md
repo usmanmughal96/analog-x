@@ -24,14 +24,14 @@ Supporting studies in the machine-readable registry include OSD-766/767 (ISS tom
 
 1. **Returned lunar material:** OSD-883 and OSD-855. These are rare, sample-specific returned-material experiments. Preserve sample provenance and historical protocol differences.
 2. **Lunar regolith simulants:** OSD-750 and OSD-856. Simulant composition, batch, amendment, pH, conductivity, nutrient content and control soil matter. Never collapse different simulants into one “lunar soil” treatment.
-3. **Spaceflight crop systems:** OSD-772, OSD-766 and OSD-767. These inform habitat hardware, lighting, plant stress and microbiome monitoring. ISS microgravity is not lunar or Martian partial gravity.
-4. **Environmental transition / isolated habitat:** OSD-948 and OSD-895. These are supporting context only; neither is a lunar/Mars surface analogue.
+3. **Spaceflight crop systems:** OSD-772, OSD-766, OSD-767 and OSD-971. These inform habitat hardware, lighting, plant stress and microbiome monitoring. ISS microgravity is not lunar or Martian partial gravity.
+4. **Environmental transition / isolated habitat:** OSD-948, OSD-971 and OSD-895. These are supporting context only; neither is a lunar/Mars surface analogue.
 
 ## Reproducible OSDR acquisition plan
 
 NASA documents a public REST API:
 - Study metadata: `https://osdr.nasa.gov/osdr/data/osd/meta/{accession}`
-- Study files: `https://osdr.nasa.gov/osdr/data/osd/files/{accession}?page=0&size=25`
+- Study files: `https://osdr.nasa.gov/osdr/data/osd/files/{accession}/?page=0&size=25`
 - File API pagination has a documented maximum page size of 25.
 - NASA FAQ states most OSDR data are publicly accessible; some astronaut-derived sequence data are controlled access.
 
