@@ -1,6 +1,6 @@
 # ANALOG-X — Judge Quick Start
 
-**Evidence snapshot:** 16 December 2026 · **NASA Space Apps status:** Global Nominee  
+**Evidence snapshot:** terrain/data release 16 December 2026; OSD-772 published-paper synthesis 17 December 2026 · **NASA Space Apps status:** Global Nominee  
 **Challenge:** [Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/)
 
 ## The project in one sentence
@@ -26,7 +26,7 @@ ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehear
 | USGS Earth-process references | **18 CSVs** from five CC0 releases; **45 PAAD centres** across 12 countries |
 | Source provenance | **53 source records → 109 / 109 present artifact paths → 145 declared links** |
 | Mission-planning pathways | **10 Earth environments · 41 experiments · 9 tracks** |
-| NASA OSDR mission sustainability | **15 studies / 2,394 verified file references** across lunar materials, space crops and precision health |
+| NASA OSDR mission sustainability | **15 studies / 2,394 verified file references**; 20 processed files plus OSD-772 published-paper synthesis |
 
 The 57 climate-proxy passes are research leads for further study, not 57 independently validated analogues. The land-cover exclusions are heuristic screening outcomes, not false labels or model error. The 65 unresolved rows remain visible. The full environmental-screen artifact is dated 2 December 2026; the 16 December repository updates did not create a new land-cover rescreen.
 
@@ -63,7 +63,7 @@ The current Science Library contains **20 documents / 388 passages**. Its 15-cas
 
 The separate [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates 15 selected NASA OSDR studies; 2,394/2,394 API file references verified; 1,012 study-sample records and 23 assay records: Apollo returned lunar fines, lunar-regolith simulants, ISS crop / microbiome / root-zone systems, the EDEN ISS Antarctic greenhouse, plant-stress experiments, and precision-health studies including a human-derived gut-on-chip radiation model.
 
-This is a mission-sustainability and biological experiment layer, not geomorphic analog evidence. It is excluded from terrain ranking, candidate labels and ATFA scores. The OSDR metadata/file-inventory acquisition workflow is implemented, but the complete acquisition report and per-study API snapshots are committed: 15/15 inventories and 2,394/2,394 file references verified. The selected 20-file subset (11,888,783 bytes) has been downloaded with file-level SHA-256 and descriptive profiles. ANALOG-X reaggregates 27 OSD-750 harvest rows across six Adkins/LMS-1E × 0/15/30% compost groups; it also publishes the OSD-767 36-record sample-design crosswalk and OSD-1018 80-row behaviour table profile. These are study-specific descriptive outputs, not new inferential tests or a cross-study meta-analysis. The published 2026 OSD-750 paper reports its own statistical results ([Handy et al.](https://doi.org/10.1038/s41526-026-00668-z)). See [OSDR methods and limitations](OSDR_BIOLOGICAL_ANALOGS.md), the [machine-readable registry](../data/biology/osdr_study_registry.json), and the [reproducible lunar-potato analysis](../data/biology/osdr_lunar_potato_analysis.json).
+This is a mission-sustainability and biological experiment layer, not geomorphic analogue evidence. It is excluded from terrain ranking, candidate labels and ATFA scores. The selected 20-file subset (11,888,783 bytes) is SHA-256 verified and descriptively profiled: OSD-750 has a 27-row potato harvest reaggregation; OSD-767 has a 36-record flight/ground × light × tissue design crosswalk; OSD-1018 has an 80-row rat behaviour-table profile. Separately, the OSD-772 PH-04 paper reports 26 edible ISS peppers after 137 days, fruit microbial counts below detection to 111 CFU/g on one pepper, and a 14-member possible core microbiome representing 4.5% of the community. ANALOG-X summarizes this article only; it does not process the 218 raw FASTQ files. No simultaneous ground control was run, and the substrate was arcillite rather than regolith. See [OSDR methods and limitations](OSDR_BIOLOGICAL_ANALOGS.md), the [machine-readable registry](../data/biology/osdr_study_registry.json), and the [reproducible analysis and published-paper summary](../data/biology/osdr_lunar_potato_analysis.json).
 
 NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists Space Crops and Precision Health tracks and a 23 February 2027 proposal deadline. This is a future research pathway, not a claim that ANALOG-X has applied or been selected; check current eligibility rules before participating.
 
