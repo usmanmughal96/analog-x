@@ -29,56 +29,6 @@
   ],
   "studies": [
     {
-      "id": "OSD-1003",
-      "title": "Impact of artificial gravity on spaceflight-induced skeletal deterioration in male mice",
-      "release_date": "2026-11-18",
-      "organisms": [
-        "Mus musculus"
-      ],
-      "environment": "Spaceflight study comparing altered-gravity/artificial-gravity conditions in a mouse model",
-      "assays": [
-        "Transcription profiling"
-      ],
-      "mission_relevance": "A precision-health study relevant to altered-gravity countermeasure hypotheses for long-duration exploration; connects strongly to reduced-gravity crew health questions for Moon/Mars.",
-      "analogue_class": "precision_health_altered_gravity",
-      "track": "precision_health",
-      "priority": "primary",
-      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1003",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1003",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1003/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
-      "limits": [
-        "Mouse skeletal biology is not a human astronaut clinical result.",
-        "Artificial-gravity and flight conditions must be inspected at the actual protocol level before any countermeasure inference.",
-        "Transcriptomic signals do not alone establish functional strength, fracture risk or intervention efficacy."
-      ]
-    },
-    {
-      "id": "OSD-1018",
-      "title": "Differential Impact of Social Isolation and Space Radiation on Behavior and Motor Learning in Rats",
-      "release_date": "2026-11-04",
-      "organisms": [
-        "Rattus norvegicus"
-      ],
-      "environment": "Ground animal model addressing social isolation and space-radiation stressors",
-      "assays": [
-        "Behavior"
-      ],
-      "mission_relevance": "Mars-forward precision-health and crew-behavior context where communication delay, isolation and radiation are mission-relevant stressors.",
-      "analogue_class": "precision_health_isolation_and_radiation",
-      "track": "precision_health",
-      "priority": "supporting",
-      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1018",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=0&size=25",
-      "data_state": "catalogue_discovered_api_snapshot_pending",
-      "limits": [
-        "Rat behavior is not a human astronaut behavioral outcome.",
-        "Social isolation and radiation protocols require review before translating to crew risk or countermeasure claims.",
-        "This study does not measure communication-delay performance or a Mars mission crew."
-      ]
-    },
-    {
       "id": "OSD-750",
       "title": "Effects of Lunar Regolith Simulant on Potato Growth, Nutrition, and Gene Expression",
       "release_date": "2026-11-18",
@@ -401,6 +351,81 @@
         "Simulated GCR is not a full deep-space radiation field or a radiation-shielding test.",
         "Protein expression requires study-specific controls, normalization and biological replication review."
       ]
+    },
+    {
+      "id": "OSD-1003",
+      "title": "Impact of artificial gravity on spaceflight-induced skeletal deterioration in male mice",
+      "release_date": "2026-11-18",
+      "organisms": [
+        "Mus musculus"
+      ],
+      "environment": "Spaceflight study comparing altered-gravity/artificial-gravity conditions in a mouse model",
+      "assays": [
+        "Transcription profiling"
+      ],
+      "mission_relevance": "A precision-health study relevant to altered-gravity countermeasure hypotheses for long-duration exploration; connects strongly to reduced-gravity crew health questions for Moon/Mars.",
+      "analogue_class": "precision_health_altered_gravity",
+      "track": "precision_health",
+      "priority": "primary",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1003",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1003",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1003/?page=0&size=25",
+      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "limits": [
+        "Mouse skeletal biology is not a human astronaut clinical result.",
+        "Artificial-gravity and flight conditions must be inspected at the actual protocol level before any countermeasure inference.",
+        "Transcriptomic signals do not alone establish functional strength, fracture risk or intervention efficacy."
+      ]
+    },
+    {
+      "id": "OSD-1010",
+      "title": "Lacticaseibacillus rhamnosus GG modulates epithelial responses to space-relevant heavy-ion irradiation in a human gut-on-chip",
+      "release_date": "2026-11-04",
+      "organisms": [
+        "Homo sapiens"
+      ],
+      "environment": "Human-derived gut-on-chip / epithelial co-culture model exposed to space-relevant heavy-ion irradiation, with microbiome-related intervention factors",
+      "assays": [
+        "Transcription profiling"
+      ],
+      "mission_relevance": "A human-cell-based mechanistic precision-health study for gastrointestinal radiation response and microbiome countermeasure hypotheses relevant to long-duration lunar/Mars missions.",
+      "analogue_class": "precision_health_human_derived_gut_on_chip",
+      "track": "precision_health",
+      "priority": "primary",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1010",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1010/?page=0&size=25",
+      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "limits": [
+        "A gut-on-chip is an in-vitro human-derived model, not an astronaut clinical study or a whole-human risk estimate.",
+        "Space-relevant heavy-ion exposure does not reproduce the complete deep-space radiation spectrum, dose history or shielding of a mission.",
+        "Microbiome co-culture results require assay, dose, control and replication review before any countermeasure inference."
+      ]
+    },
+    {
+      "id": "OSD-1018",
+      "title": "Differential Impact of Social Isolation and Space Radiation on Behavior and Motor Learning in Rats",
+      "release_date": "2026-11-04",
+      "organisms": [
+        "Rattus norvegicus"
+      ],
+      "environment": "Ground animal model addressing social isolation and space-radiation stressors",
+      "assays": [
+        "Behavior"
+      ],
+      "mission_relevance": "Mars-forward precision-health and crew-behavior context where communication delay, isolation and radiation are mission-relevant stressors.",
+      "analogue_class": "precision_health_isolation_and_radiation",
+      "track": "precision_health",
+      "priority": "supporting",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1018",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=0&size=25",
+      "data_state": "catalogue_discovered_api_snapshot_pending",
+      "limits": [
+        "Rat behavior is not a human astronaut behavioral outcome.",
+        "Social isolation and radiation protocols require review before translating to crew risk or countermeasure claims.",
+        "This study does not measure communication-delay performance or a Mars mission crew."
+      ]
     }
   ],
   "planned_analysis": {
@@ -421,5 +446,5 @@
     "official_url": "https://science.nasa.gov/biological-physical/data/osdr/",
     "note": "Verify current challenge participation and eligibility rules directly with the organiser. The OSDR study catalogue remains open to public research use subject to study-level data-access restrictions."
   },
-  "study_count": 14
+  "study_count": 15
 }
