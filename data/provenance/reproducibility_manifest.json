@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T17:35:50+00:00",
-  "repository_commit_before_manifest_commit": "f030338601a6c48ec645d4adc810998849a15f2c",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-16T17:37:23+00:00",
+  "repository_commit_before_manifest_commit": "d295c0b48dd6f395d09e4eb882642e4701f776e2",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -1797,7 +1797,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 189864,
-      "sha256": "5bf70cdbb5e9e74e22f3fc5e9ac4bd91342a4952ce3788e37df4ba1cfeb1a7cc",
+      "sha256": "0b9c744122e947c38d0a499cc5b7d9f039a0b42f318ef99d07c3a52db64a9c3a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2168,8 +2168,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 78055,
-      "sha256": "314cbc79b19e9ce1ff4ec98e4314bc8c36cde5ffda279e121f6d111df6a8ce5e",
+      "size_bytes": 80160,
+      "sha256": "15035f8d906289cbcf1554b29d52d47f8fb9c4533d9094010aa09948d157c333",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2337,7 +2337,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "f6bb776599c89f62f35fa6f7aae4074bd0b0da78044b1d72a386383289fe124a",
+      "sha256": "4511ea9326aee52a904fcdd94d2ebfca0947400fff6aaab76dab35d7bfa77585",
       "evidence_class_hint": "processed_or_derived"
     },
     {
