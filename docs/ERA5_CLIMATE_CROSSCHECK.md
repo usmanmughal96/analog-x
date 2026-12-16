@@ -4,6 +4,8 @@
 
 **Status before the first main-branch run:** implementation and offline tests are prepared; source retrieval and derived results remain pending until the guarded GitHub Actions workflow completes. No ERA5 measurements or agreement statistics are claimed by this design note.
 
+**Repository freshness:** the approved Science Library, supplemental index, Prithvi readiness report and source-to-artifact provenance graph were regenerated from the current PR sources during CI. Their stored outputs are versioned in this branch; this update does not change any scientific result or validation status.
+
 ## Why this comparison
 
 The current global environmental screen uses NASA POWER climatology for the original top-100 terrain candidates plus every candidate that passes the land-cover screen. NASA POWER's meteorological source grid is 0.5° latitude × 0.625° longitude, so several 5.55-km terrain windows can share the same cell. NASA POWER documents MERRA-2 / GEOS as the meteorological source family.
