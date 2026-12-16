@@ -11,6 +11,8 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
         self.assertEqual(data["status"], "official_nasa_catalogue_and_file_inventories_verified_science_file_analysis_pending")
         self.assertEqual(len(data["studies"]), 15)
         self.assertEqual(data["study_count"], 15)
+        self.assertEqual(data["api"]["file_inventory_study_count"], 15)
+        self.assertEqual(data["api"]["file_inventory_record_count"], 2394)
         self.assertEqual(data["open_science_challenge"]["tracks"], ["precision_health", "space_crops"])
         self.assertEqual(next(s for s in data["studies"] if s["id"] == "OSD-773")["track"], "space_crops")
         ids = {study["id"] for study in data["studies"]}
@@ -37,6 +39,20 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
         self.assertIn("osdr.nasa.gov/osdr/data/osd/files/{accession}", page)
         self.assertIn("OSDR_BIOLOGICAL_ANALOGS.md", page)
         self.assertIn("Nothing here changes planetary candidate rankings.", page)
+        self.assertIn("data/biology/osdr_acquisition_report.json", page)
+        self.assertIn("data/biology/osdr_study_metadata_summary.json", page)
+        report = json.loads((ROOT / "data/biology/osdr_acquisition_report.json").read_text(encoding="utf-8"))
+        summary = json.loads((ROOT / "data/biology/osdr_study_metadata_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["status"], "complete")
+        self.assertEqual(report["study_count_captured"], 15)
+        self.assertEqual(report["total_file_records_discovered"], 2394)
+        self.assertEqual(summary["study_count"], 15)
+        self.assertEqual(summary["total_file_references"], 2394)
+        self.assertEqual(summary["inventory_validation"]["studies_with_complete_file_inventory"], 15)
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('CACHE_VERSION="analogx-offline-v49"', service_worker)
+        self.assertIn('"./data/biology/osdr_acquisition_report.json"', service_worker)
+        self.assertIn('"./data/biology/osdr_study_metadata_summary.json"', service_worker)
 
     def test_source_registry_has_osdr_as_partially_processed(self):
         sources = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))["sources"]
