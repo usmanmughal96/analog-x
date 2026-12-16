@@ -20,6 +20,21 @@ MANIFEST = ROOT / "data/biology/osdr_processed_data_manifest.json"
 OUTPUT = ROOT / "data/biology/osdr_processed_data_profile.json"
 
 
+def _json_safe(value: Any) -> Any:
+    """Convert common workbook cell values to stable JSON-safe values."""
+    if isinstance(value, datetime):
+        return value.isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    return str(value)
+
+
 def _numeric(value: Any) -> float | None:
     if value is None or isinstance(value, bool):
         return None
