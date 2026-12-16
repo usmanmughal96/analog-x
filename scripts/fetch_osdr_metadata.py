@@ -100,14 +100,79 @@ def _file_list_candidates(node: Any, parent_key: str = "") -> list[tuple[int, in
     return found
 
 
-def count_file_records(payload: dict[str, Any] | list[Any]) -> int:
-    candidates = _file_list_candidates(payload)
+def count_file_records(payload: dict[str, Any] | list[Any], accession: str | None = None) -> int:
+    """Count official legacy API file records under studies[OSD-ID].study_files."""
+    if isinstance(payload, dict):
+        studies = payload.get("studies")
+        if isinstance(studies, dict):
+            keys = [accession] if accession else []
+            keys.extend(key for key in studies if key not in keys)
+            for key in keys:
+                study = studies.get(key) if key is not None else None
+                if isinstance(study, dict):
+                    files = study.get("study_files")
+                    if isinstance(files, list):
+                        return len(files)
+        candidates = _file_list_candidates(payload)
+    else:
+        candidates = _file_list_candidates(payload)
     if not candidates:
         return 0
-    # Prefer a file-like array, then the largest array. Ties are deterministic.
     candidates.sort(key=lambda item: (-item[0], -item[1]))
     return int(candidates[0][1])
 
+
+def extract_metadata_summary(payload: dict[str, Any] | list[Any], accession: str) -> dict[str, Any]:
+    """Create a small, inspectable summary from NASA's ISA-Tab metadata response."""
+    if not isinstance(payload, dict):
+        return {"status": "unexpected_metadata_root", "root_type": type(payload).__name__}
+    study_map = payload.get("study") or {}
+    study_root = study_map.get(accession) if isinstance(study_map, dict) else None
+    study_entries = study_root.get("studies", []) if isinstance(study_root, dict) else []
+    if not isinstance(study_entries, list):
+        study_entries = []
+    summaries = []
+    for entry in study_entries:
+        if not isinstance(entry, dict):
+            continue
+        assays = entry.get("assays", [])
+        assay_names = []
+        embedded_file_count = 0
+        for assay in assays if isinstance(assays, list) else []:
+            if not isinstance(assay, dict):
+                continue
+            assay_names.append(assay.get("filename") or assay.get("name") or "unnamed_assay")
+            data_files = assay.get("dataFiles", [])
+            if isinstance(data_files, list):
+                embedded_file_count += len(data_files)
+        materials = entry.get("materials") or {}
+        samples = materials.get("samples", []) if isinstance(materials, dict) else []
+        protocols = entry.get("protocols", [])
+        publications = entry.get("publications", [])
+        publication_statuses = []
+        for publication in publications if isinstance(publications, list) else []:
+            status = publication.get("status") if isinstance(publication, dict) else None
+            if isinstance(status, dict) and status.get("annotationValue"):
+                publication_statuses.append(status["annotationValue"])
+        summaries.append({
+            "title": entry.get("title"),
+            "identifier": entry.get("identifier"),
+            "public_release_date": entry.get("publicReleaseDate"),
+            "submission_date": entry.get("submissionDate"),
+            "assay_count": len(assays) if isinstance(assays, list) else 0,
+            "assay_names": assay_names,
+            "sample_count": len(samples) if isinstance(samples, list) else 0,
+            "protocol_count": len(protocols) if isinstance(protocols, list) else 0,
+            "embedded_assay_data_file_reference_count": embedded_file_count,
+            "publication_statuses": publication_statuses,
+        })
+    return {
+        "status": "study_metadata_parsed" if summaries else "study_metadata_record_missing_or_unparsed",
+        "api_hits": payload.get("hits"),
+        "api_version": study_root.get("version") if isinstance(study_root, dict) else None,
+        "study_entry_count": len(summaries),
+        "studies": summaries,
+    }
 
 def _write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -133,7 +198,13 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
 
     pages: list[dict[str, Any]] = []
     total_records = 0
-    for page in range(MAX_PAGES):
+    declared_file_count: int | None = None
+    # Live OSDR currently serves an empty page_number=0 response despite the
+    # older docs describing zero-based paging. The official example response
+    # reports page_number=1; request 1-based pages and persist the exact URLs.
+    first_page = 1
+    page_total: int | None = None
+    for page in range(first_page, first_page + MAX_PAGES):
         files_url = f"{BASE}/files/{numeric_id}/?page={page}&size={PAGE_SIZE}"
         response = session.get(
             files_url,
@@ -147,21 +218,45 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
             raise AcquisitionError(f"File endpoint did not return JSON for {accession} page {page}") from exc
         if not isinstance(payload, (dict, list)):
             raise AcquisitionError(f"Unexpected file-list root for {accession} page {page}")
-        record_count = count_file_records(payload)
+        record_count = count_file_records(payload, accession)
+        if isinstance(payload, dict):
+            studies_map = payload.get("studies") or {}
+            study_payload = studies_map.get(accession) if isinstance(studies_map, dict) else None
+            if isinstance(study_payload, dict):
+                raw_file_count = study_payload.get("file_count")
+                if raw_file_count is not None:
+                    try:
+                        declared_file_count = int(raw_file_count)
+                    except (TypeError, ValueError):
+                        declared_file_count = None
+            raw_page_total = payload.get("page_total")
+            if raw_page_total is not None:
+                try:
+                    page_total = int(raw_page_total)
+                except (TypeError, ValueError):
+                    page_total = None
         pages.append({
             "page": page,
             "url": files_url,
             "http_status": response.status_code,
             "response_sha256": sha256_bytes(response.content),
+            "api_page_number": payload.get("page_number") if isinstance(payload, dict) else None,
+            "api_page_total": page_total,
             "file_record_count": record_count,
             "payload": payload,
         })
         total_records += record_count
-        if record_count < PAGE_SIZE:
+        if page_total is not None and page >= first_page + page_total - 1:
+            break
+        if page_total is None and record_count < PAGE_SIZE:
             break
     else:
         raise AcquisitionError(
             f"{accession} file inventory reached MAX_PAGES={MAX_PAGES}; pagination was not safely exhausted"
+        )
+    if declared_file_count is not None and total_records != declared_file_count:
+        raise AcquisitionError(
+            f"{accession} file inventory count mismatch: captured {total_records}, API declares {declared_file_count}"
         )
 
     inventory_status = (
@@ -180,19 +275,24 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
             "http_status": metadata_response.status_code,
             "response_sha256": sha256_bytes(metadata_response.content),
             "payload_root_type": type(metadata_payload).__name__,
+            "summary": extract_metadata_summary(metadata_payload, accession),
             "payload": metadata_payload,
         },
         "files": {
             "page_size": PAGE_SIZE,
             "pages_fetched": len(pages),
             "file_record_count": total_records,
+            "declared_file_count": declared_file_count,
+            "page_numbering": "1-based (observed from live API response; page=0 returned hits=0)",
+            "page_total": page_total,
             "inventory_status": inventory_status,
             "pagination_exhausted_by_short_final_page": pages[-1]["file_record_count"] < PAGE_SIZE,
             "pages": pages,
         },
         "interpretation_limits": [
             "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
-            "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
+            "The file endpoint is requested with 1-based page numbering because the live API returns hits=0 at page=0 and reports page_number=1 in its official response example; the discrepancy with older parameter docs is explicitly retained for review.",
+            "A declared file_count must match the sum of study_files across all returned pages before the inventory is promoted as complete.",
             "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
             "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
             "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis.",
@@ -207,10 +307,12 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
         snapshot_path = output_path.as_posix()
     return {
         "accession": accession,
-        "status": "metadata_and_file_inventory_captured" if total_records else "file_api_response_captured_inventory_unclassified",
+        "status": "metadata_and_file_inventory_captured" if total_records > 0 or declared_file_count == 0 else "file_api_response_captured_inventory_unclassified",
         "metadata_response_sha256": snapshot["metadata"]["response_sha256"],
         "file_pages": len(pages),
         "file_records": total_records,
+        "declared_file_count": declared_file_count,
+        "page_total": page_total,
         "inventory_status": inventory_status,
         "file_response_roots": [type(page["payload"]).__name__ for page in pages],
         "snapshot_path": snapshot_path,
@@ -245,7 +347,7 @@ def build_report() -> int:
             errors.append({"accession": str(study.get("id", "unknown")), "error": f"{type(exc).__name__}: {exc}"})
         time.sleep(max(0.0, args.sleep_seconds))
 
-    unclassified = [item["accession"] for item in results if item.get("file_records", 0) == 0]
+    unclassified = [item["accession"] for item in results if item.get("declared_file_count") is None or item.get("file_records", 0) != item.get("declared_file_count")]
     report_status = (
         "complete"
         if not errors and not unclassified and len(results) == len(studies)
