@@ -1222,18 +1222,18 @@
       "state": "metadata_only",
       "data_type": "Study metadata, sample/assay metadata and biological experiment files",
       "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
-      "coverage": "Curated catalogue records for 14 studies spanning lunar-material crop research, ISS crop systems, plant stress, precision-health models and Antarctic greenhouse operations",
+      "coverage": "Curated catalogue records for 15 studies spanning returned lunar materials, lunar simulant crops, ISS crop systems, root-zone technology, Antarctic greenhouse operations, plant stress and precision-health models including a human-derived gut-on-chip.",
       "artifacts": [
         "data/biology/osdr_study_registry.json"
       ],
       "url": "https://osdr.nasa.gov/bio/repo/",
       "limitations": [
         "Official study catalogue records and API endpoints are curated; the acquisition workflow captures metadata and paginated file-list responses but does not download study science files.",
-        "Study files have not yet been downloaded, checksummed or reanalysed by ANALOG-X; API response hashes are distinct from source-file checksums.",
+        "Study science files are not downloaded, checksummed or reanalysed by ANALOG-X yet; API response hashes are distinct from source-file checksums.",
         "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
         "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
         "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
-        "Precision-health findings from animal models are mechanistic research evidence, not human astronaut clinical outcomes.",
+        "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
         "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance."
       ]
     }
