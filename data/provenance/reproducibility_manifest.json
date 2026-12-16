@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T19:55:30+00:00",
-  "repository_commit_before_manifest_commit": "401c97339d765094165187c1d999dea5a71eebe3",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-16T20:19:48+00:00",
+  "repository_commit_before_manifest_commit": "7448253eaeedcea4644e2f0952ab38591c0f762a",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 41752,
-      "sha256": "9fa2c01e854d2e87f055ced778a15e91ead5812b360bea62d8b905b3f1fb70fc",
+      "size_bytes": 46160,
+      "sha256": "e07fd2c8a6c4bf0b8f5581c33c3284a3e1d38f1a3f78cc86a43b7b9d46eb7317",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1104,7 +1104,7 @@
     {
       "path": "service-worker.js",
       "size_bytes": 8024,
-      "sha256": "b14202671d793cb6cf0e651daa1bf53f44e3b10c2b2f39d3fa31e015689a28dd",
+      "sha256": "e8785d865f958f2e7f2f31b619317a9cb92981bcfde340f66faa63ccb1739f68",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "data/awards/2026_global_award_alignment.json",
       "size_bytes": 19903,
-      "sha256": "39d522b6b6fe3cf7a0643282d6c0b544c6a422f222d56d5d66a5baf9821661bc",
+      "sha256": "c6db5cf5d0a22a6d4921e019b9f025d787ebb135a5ebffb51aa1fdd0cbe23833",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2598,7 +2598,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "09df23585a47eb7c3bea41791feeaabaca5485e6a10b45e8e49dcaff74c50acb",
+      "sha256": "fa6cac87d9bc8ac6ac3e9bf3cd6c032a8df0fc2657a5c607dcfcdceb2a7f70af",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3582,7 +3582,7 @@
     {
       "path": "docs/JUDGE_QUICK_START_2026-12-16.md",
       "size_bytes": 10216,
-      "sha256": "429d2a3ed1eca4077f0a0022a97152c47ba086050f94085365f354c73e211a99",
+      "sha256": "83d50886b4a2d995b898b887692a4844fc3b876b5a64019ddf008aa523de5438",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3672,7 +3672,7 @@
     {
       "path": "docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md",
       "size_bytes": 18608,
-      "sha256": "ccc1c94baa4c144c4c561b532d86c40eae5a72fc7daeb38ab4678feefc5f1485",
+      "sha256": "33cb44d754b72f869dbf1e58916ed6954c320654471f7b1c2e1d8a656348491e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4055,8 +4055,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 18150,
-      "sha256": "5fcc88311504867cbf2740a2d00a76e0d00e5df7597f1f929f40314c663f0378",
+      "size_bytes": 18416,
+      "sha256": "ef69bb4bf9a6e2ee440512acdbad9db47c1f773ef008959360fc71bae45673d8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4392,7 +4392,7 @@
     {
       "path": "tests/test_osdr_biology_contract.py",
       "size_bytes": 4984,
-      "sha256": "4d9a931ca1d000d75b5089d169a54a787516fdef0bad2441fd99cd3f87625489",
+      "sha256": "97f04e32185942d461b9796e397c7591d2517d0721fa9cf9e1507836c0096d84",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4523,14 +4523,14 @@
     },
     {
       "path": "tests/test_research_extensions_contract.py",
-      "size_bytes": 10419,
-      "sha256": "e5b2595247967e73eef242b11170c081090d217c7bcc6f470e590e7b0341cd74",
+      "size_bytes": 11267,
+      "sha256": "89b7e36dcc86b5cad6071fab2d40d65c201d6e1e11ac16857df627fb81e49c53",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_modules_contract.py",
       "size_bytes": 43693,
-      "sha256": "7f4c22eb9f098b293c6dc5c506b63691e3f8b2b42c3be9c5dc0b63d248f2eb05",
+      "sha256": "6b4bcf9afe175667346a66b29f9c3c8c42d7e455e93835f09841558ab5943c1d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
