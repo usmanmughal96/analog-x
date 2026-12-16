@@ -10,7 +10,7 @@ The strongest connection to the permanent Moon-base / Mars theme is three-part:
 2. **Spaceflight food systems:** ISS crop studies examine plant growth environments, lighting, root-zone systems and plant-associated microbiomes. They inform controlled-environment design, but ISS microgravity is not lunar or Martian partial gravity.
 3. **Precision health:** rodent studies of altered gravity, radiation and isolation support mechanistic risk research. They are not human astronaut clinical outcomes or proof of a countermeasure.
 
-The 14 records are curated study-level leads, not 14 newly analysed datasets. ANALOG-X has created an evidence registry, browser module, source entry and API inventory workflow. Until the acquisition workflow records successful per-study responses, the status remains **catalogue curated / API snapshot pending**; until science files are retrieved and harmonized, no new biological finding or meta-analysis is claimed.
+The 15 records are curated study-level leads, not 14 newly analysed datasets. ANALOG-X has created an evidence registry, browser module, source entry and API inventory workflow. Until the acquisition workflow records successful per-study responses, the status remains **catalogue curated / API snapshot pending**; until science files are retrieved and harmonized, no new biological finding or meta-analysis is claimed.
 
 ## Priority evidence map
 
@@ -66,7 +66,7 @@ ANALOG-X adds:
 
 Each saved API response receives a SHA-256. **That checksum identifies the response bytes, not the listed data files.** This workflow intentionally does not download raw sequencing data or assert that the study files have been analysed.
 
-NASA states that most OSDR data are publicly accessible, but astronaut-derived sequence data can be controlled access. Study-specific access flags and file terms must be checked before download. See the [NASA OSDR FAQ](https://science.nasa.gov/reference/osdr-faq/) and [controlled-access guidance](https://www.nasa.gov/reference/osdr-tutorials-requesting-controlled-access-datasets/).
+NASA states that most OSDR data are publicly accessible, but astronaut-derived sequence data can be controlled access. Check access flags for every study and file. Study-specific access flags and file terms must be checked before download. See the [NASA OSDR FAQ](https://science.nasa.gov/reference/osdr-faq/) and [controlled-access guidance](https://www.nasa.gov/reference/osdr-tutorials-requesting-controlled-access-datasets/).
 
 ## Planned reproducible analysis sequence
 
@@ -77,6 +77,8 @@ NASA states that most OSDR data are publicly accessible, but astronaut-derived s
 5. Publish analysis code, exclusion ledger, per-study summaries and sensitivity checks.
 6. Display derived biology results under Mission Sustainability / Biological Analogs, never as terrain features or planetary analogue truth labels.
 
+| [OSD-1010](https://osdr.nasa.gov/bio/repo/data/studies/OSD-1010) | Human gut-on-chip epithelial / microbiome model under space-relevant heavy-ion exposure | Precision health / radiation response | In-vitro human-derived model; not an astronaut clinical outcome |
+
 ### Candidate analyses
 
 **A. Lunar material and crop response:** compare OSD-750, OSD-856, OSD-883 and OSD-855 on crop species, substrate identity/batch, treatment fraction, amendments, controls, growth duration, germination, biomass, photosynthesis and element/nutrient outcomes. A cross-study meta-analysis is conditional on protocol and endpoint harmonization.
@@ -85,7 +87,7 @@ NASA states that most OSDR data are publicly accessible, but astronaut-derived s
 
 **C. Isolated habitat operations:** use OSD-895 to understand crop production and operational constraints in an Antarctic greenhouse; keep hardware, power, crew, nutrient and lighting conditions explicit.
 
-**D. Precision health:** treat OSD-1003, OSD-984 and OSD-1018 as separate mechanistic research studies addressing altered gravity, radiation, muscle/skeletal response and isolation-related behaviour. They can motivate future questions, not diagnose astronaut risk or validate countermeasures.
+**D. Precision health:** treat OSD-1003, OSD-984, OSD-1018 and OSD-1010 as separate mechanistic research studies addressing altered gravity, radiation, muscle/skeletal response and isolation-related behaviour. They can motivate future questions, not diagnose astronaut risk or validate countermeasures.
 
 ## NASA Data to Discovery connection
 
@@ -95,7 +97,7 @@ NASA's [Data to Discovery: Advancing Space Crops & Astronaut Health](https://sci
 
 | Item | Current state |
 |---|---|
-| Curated study catalogue | 14 relevant NASA OSDR accessions |
+| Curated study catalogue | 15 relevant NASA OSDR accessions |
 | Study-specific biological classification | Returned lunar fines, simulant, ISS crops, root-zone technology, Antarctic greenhouse, plant stress, precision health |
 | Main portal integration | Biological Mission Analogs page linked from Mission Control |
 | README / source registry | OSDR registered as `metadata_only` |
@@ -119,3 +121,10 @@ NASA's [Data to Discovery: Advancing Space Crops & Astronaut Health](https://sci
 - [PH-04 / OSD-772 payload](https://osdr.nasa.gov/bio/repo/data/payloads/PH-04)
 - [VEG-05 / OSD-766 and OSD-767 studies](https://osdr.nasa.gov/bio/repo/data/payloads/VEG-05)
 - [NASA's OSDR Data to Discovery challenge](https://science.nasa.gov/biological-physical/data/osdr/)
+
+
+### Additional verified API and challenge references
+
+NASA documents the legacy OSDR study metadata and file APIs, including the file endpoint's zero-based pagination and maximum page size of 25. NASA also documents the newer BIOdata-API, which exposes dataset, assay, sample and file metadata plus query interfaces for tabular outputs. ANALOG-X records both paths; the current acquisition script captures the legacy metadata and file-inventory API only. It does not yet query the BIOdata-API or fetch science files.
+
+The NASA Data to Discovery opportunity was announced 14 December 2026. Phase 1 proposals are due 23 February 2027; the official challenge lists Space Crops and Precision Health tracks and a $380,000 total prize pool. Cash-prize eligibility is restricted to U.S. citizens / permanent residents or qualifying teams led by an eligible U.S. lead; participation and prize eligibility are separate questions and must be checked against the official rules. See [NASA's announcement](https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/), [challenge site](https://osdr.datatodiscoverychallenge.com/) and [competition page](https://www.drivendata.org/competitions/314/data-to-discovery-propose/).
