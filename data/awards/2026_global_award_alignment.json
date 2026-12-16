@@ -41,9 +41,11 @@
         "USGS Earth-process reference package: 18 source CSVs from five CC0 releases; Lees Ferry paired-location and Grand Canyon T3 analyses reproduce within-study Earth-data patterns. These are not planetary validation labels.",
         "45 USGS PAAD dune-field reference centres across 12 countries provide an aeolian reference-proximity dataset; centres are not polygons or universal positive labels.",
         "10 curated Earth research environments and 41 experiment pathways across nine task tracks connect discovery to field/lab methods and next measurements.",
-        "Physical field ledger: 0 project-specific observations; 96 blind terrain cases and 41 ATFA cases prepared with 0 external decisions. Reviewer release remains blocked by incomplete owner data-handling notice."
+        "Physical field ledger: 0 project-specific observations; 96 blind terrain cases and 41 ATFA cases prepared with 0 external decisions. Reviewer release remains blocked by incomplete owner data-handling notice.",
+        "A 13-centre ERA5 source-sensitivity cross-check is implemented for all five NASA POWER proxy exclusions plus four systematic pass controls per target. Initial multi-location request failed; corrected guarded retrieval remains unprocessed until all 13 meet the coverage gate."
       ],
       "highest_value_next_proof": [
+        "Complete the 13-centre ERA5 single-location retrieval with at least 99.5% daily coverage at every location; publish only a processed diagnostic report, retaining the ~25-km native grid and no-ground-truth interpretation.",
         "Complete the owner-controlled reviewer data-handling notice with real custodian, private contact, retention, authorised-access and compensation terms; only then release blinded packets to qualified reviewers.",
         "Obtain returned independent terrain and ATFA decisions, preserve reviewer disagreement, and only then consider spatially held-out accuracy metrics; current AUC/accuracy claims remain withheld.",
         "Collect permitted, calibrated, GNSS-linked Earth measurements at one or more Pakistan sites under an approved protocol; retain original files, units, calibration and independent acceptance decisions.",
@@ -59,7 +61,7 @@
         "Earth, Moon and Mars data products include Copernicus GLO-90/GLO-30, Sentinel-2, NASA POWER, LRO LOLA, Diviner historical thermal products, Mars MOLA and selected HiRISE/CTX archive context, with source-specific coverage and scale caveats.",
         "Versioned registry and provenance graph: 53 source records, 88 / 88 present artifact paths and 124 declared source-to-artifact associations. The graph contains zero inferred scientific claim-support edges and zero claim nodes.",
         "USGS reference data: five CC0 releases / 18 CSVs (279,351 bytes) plus 45 PAAD centres across 12 countries; source files, schema checks and process summaries are linked.",
-        "Science Library: 20 documents / 386 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
+        "Science Library: 20 documents / 387 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
         "NASA OSDR: 15 selected study records across returned lunar material, simulant crops, ISS crop/root-zone systems, isolated-habitat greenhouse research and precision-health models. The module is separate from terrain rankings; API response snapshots and study science-file analysis remain pending.",
         "Read-only Worker discovery tools expose NASA PDS and USGS Astrogeology ARD collection/item metadata; metadata discovery does not equal asset download, calibration or AOI intersection."
       ],
@@ -77,7 +79,7 @@
       "rationale": "ANALOG-X combines deterministic geospatial services, bounded agent-tool orchestration, lexical RAG, reproducible data contracts, CrewOps, citizen-science workflows and local quantum/classical optimisation experiments.",
       "current_evidence": [
         "11 allow-listed Worker tool definitions with restricted read/research scope.",
-        "Science Library: 20 documents / 386 passages, with a 15-case retrieval diagnostic; BM25 source recall is 100% only at rank 10 on the current test set.",
+        "Science Library: 20 documents / 387 passages, with a 15-case retrieval diagnostic; BM25 source recall is 100% only at rank 10 on the current test set.",
         "Offline deterministic mode, CrewOps tabletop, Analog Scouts annotation pilot, and Qiskit statevector QAOA with exact/MILP baselines.",
         "CI validates app, scientific data contracts, backend APIs and Worker orchestration.",
         "12 tool definitions in Worker source; deterministic tests and CI cover app, agent, API and scientific-data contracts. Hosted LLM / GeoAI inference is not enabled."
