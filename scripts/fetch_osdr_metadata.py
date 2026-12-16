@@ -85,6 +85,16 @@ def _file_list_candidates(node: Any, parent_key: str = "") -> list[tuple[int, in
                 found.append((has_file_fields + key_score, len(value), value))
             found.extend(_file_list_candidates(value, key_l))
     elif isinstance(node, list):
+        # The legacy NASA OSDR file endpoint may return the file records as a
+        # top-level JSON array rather than wrapping them in a {"files": [...]} object.
+        if node and all(isinstance(item, dict) for item in node):
+            keys = " ".join(" ".join(map(str, item.keys())) for item in node).lower()
+            file_field_hits = sum(
+                token in keys for token in ("file", "download", "checksum", "md5", "size", "url")
+            )
+            parent_score = 4 if any(token in parent_key for token in ("file", "result", "record", "item", "data")) else 0
+            if file_field_hits or parent_score:
+                found.append((file_field_hits + parent_score, len(node), node))
         for value in node:
             found.extend(_file_list_candidates(value, parent_key))
     return found
