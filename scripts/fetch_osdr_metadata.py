@@ -260,9 +260,11 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
         )
 
     inventory_status = (
-        "file_records_recognized"
-        if total_records > 0
-        else "file_api_json_captured_but_record_schema_unclassified"
+        "verified_file_inventory"
+        if declared_file_count is not None and total_records == declared_file_count and total_records > 0
+        else "verified_empty_inventory"
+        if declared_file_count == 0 and total_records == 0
+        else "file_api_json_captured_but_count_not_verified"
     )
     snapshot = {
         "schema_version": "1.0.0",
@@ -307,7 +309,7 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
         snapshot_path = output_path.as_posix()
     return {
         "accession": accession,
-        "status": "metadata_and_file_inventory_captured" if total_records > 0 or declared_file_count == 0 else "file_api_response_captured_inventory_unclassified",
+        "status": "metadata_and_file_inventory_captured" if inventory_status in {"verified_file_inventory", "verified_empty_inventory"} else "file_api_response_captured_inventory_unclassified",
         "metadata_response_sha256": snapshot["metadata"]["response_sha256"],
         "file_pages": len(pages),
         "file_records": total_records,
