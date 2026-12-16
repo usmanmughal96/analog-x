@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "e732329ac7d9854476f7eebe15beabdcba89682a",
+  "source_registry_git_blob_sha1": "822b53f40c7c6900644cf2e47e6461d6fe0feb90",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -1157,15 +1157,17 @@
       "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
       "data_type": "Study metadata, sample/assay metadata and biological experiment files",
       "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
-      "coverage": "Curated catalogue records for lunar-material crop studies, ISS crop systems, plant stress and Antarctic greenhouse operations",
+      "coverage": "Curated catalogue records for 14 studies spanning lunar-material crop research, ISS crop systems, plant stress, precision-health models and Antarctic greenhouse operations",
       "url": "https://osdr.nasa.gov/bio/repo/",
       "doi_or_identifier": null,
       "limitations": [
-        "Current integration is a curated study catalogue and API discovery map; raw API responses and study files have not yet been retrieved and checksummed.",
+        "Official study catalogue records and API endpoints are curated; the acquisition workflow captures metadata and paginated file-list responses but does not download study science files.",
+        "Study files have not yet been downloaded, checksummed or reanalysed by ANALOG-X; API response hashes are distinct from source-file checksums.",
         "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
         "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
         "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
-        "Cross-study quantitative pooling requires harmonized crop, assay, treatment, control, units and provenance."
+        "Precision-health findings from animal models are mechanistic research evidence, not human astronaut clinical outcomes.",
+        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance."
       ],
       "source_registry_path": "data/source_registry.json"
     },
@@ -1235,7 +1237,7 @@
       "path": "data/biology/osdr_study_registry.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "1929679e810c86ce137e0645852108114b07fa01",
+      "git_object_sha1": "8799635b5965fa0d469fcc53b213ba308eae9be9",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
