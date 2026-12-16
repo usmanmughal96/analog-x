@@ -109,6 +109,47 @@ def count_file_records(payload: dict[str, Any] | list[Any]) -> int:
     return int(candidates[0][1])
 
 
+def extract_metadata_embedded_file_references(payload: dict[str, Any] | list[Any]) -> dict[str, Any]:
+    """Count file-reference records embedded in OSDR assay metadata.
+
+    OSDR metadata exposes assay.dataFiles[].name/type records. These are
+    catalogue references, not a verified listing from the separate /files API
+    and not downloaded science assets. 'Not Available' placeholders are kept
+    separate from named references.
+    """
+    references: list[dict[str, str]] = []
+
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if str(key).lower() == "datafiles" and isinstance(value, list):
+                    for item in value:
+                        if not isinstance(item, dict):
+                            continue
+                        name = str(item.get("name") or item.get("fileName") or "").strip()
+                        file_type = str(item.get("type") or item.get("fileType") or "").strip()
+                        references.append({"name": name, "type": file_type})
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(payload)
+    named = [item for item in references if item["name"] and item["name"].casefold() not in {"not available", "n/a", "na"}]
+    unique_labels = sorted({item["name"] for item in named}, key=str.casefold)
+    return {
+        "reference_record_count": len(references),
+        "named_reference_record_count": len(named),
+        "unique_named_reference_labels": len(unique_labels),
+        "not_available_placeholder_count": len(references) - len(named),
+        "references_by_type": {
+            file_type or "unspecified": sum(1 for item in named if item["type"] == file_type)
+            for file_type in sorted({item["type"] for item in named})
+        },
+    }
+
+
 def _write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -164,10 +205,13 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
             f"{accession} file inventory reached MAX_PAGES={MAX_PAGES}; pagination was not safely exhausted"
         )
 
+    embedded_refs = extract_metadata_embedded_file_references(metadata_payload)
     inventory_status = (
-        "file_records_recognized"
+        "file_api_records_captured"
         if total_records > 0
-        else "file_api_json_captured_but_record_schema_unclassified"
+        else "metadata_embedded_file_references_present_but_file_api_endpoint_empty"
+        if embedded_refs["named_reference_record_count"] > 0
+        else "no_named_metadata_references_and_file_api_endpoint_empty"
     )
     snapshot = {
         "schema_version": "1.0.0",
@@ -181,12 +225,14 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
             "response_sha256": sha256_bytes(metadata_response.content),
             "payload_root_type": type(metadata_payload).__name__,
             "payload": metadata_payload,
+            "embedded_file_references": embedded_refs,
         },
         "files": {
             "page_size": PAGE_SIZE,
             "pages_fetched": len(pages),
             "file_record_count": total_records,
             "inventory_status": inventory_status,
+            "metadata_embedded_file_references": embedded_refs,
             "pagination_exhausted_by_short_final_page": pages[-1]["file_record_count"] < PAGE_SIZE,
             "pages": pages,
         },
@@ -207,11 +253,15 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
         snapshot_path = output_path.as_posix()
     return {
         "accession": accession,
-        "status": "metadata_and_file_inventory_captured" if total_records else "file_api_response_captured_inventory_unclassified",
+        "status": "metadata_and_file_inventory_captured" if total_records else "metadata_captured_file_endpoint_empty",
         "metadata_response_sha256": snapshot["metadata"]["response_sha256"],
         "file_pages": len(pages),
         "file_records": total_records,
         "inventory_status": inventory_status,
+        "metadata_embedded_file_reference_records": embedded_refs["reference_record_count"],
+        "named_metadata_file_reference_records": embedded_refs["named_reference_record_count"],
+        "unique_named_metadata_file_reference_labels": embedded_refs["unique_named_reference_labels"],
+        "not_available_metadata_file_reference_placeholders": embedded_refs["not_available_placeholder_count"],
         "file_response_roots": [type(page["payload"]).__name__ for page in pages],
         "snapshot_path": snapshot_path,
     }
@@ -245,12 +295,12 @@ def build_report() -> int:
             errors.append({"accession": str(study.get("id", "unknown")), "error": f"{type(exc).__name__}: {exc}"})
         time.sleep(max(0.0, args.sleep_seconds))
 
-    unclassified = [item["accession"] for item in results if item.get("file_records", 0) == 0]
+    endpoint_empty = [item["accession"] for item in results if item.get("file_records", 0) == 0]
     report_status = (
-        "complete"
-        if not errors and not unclassified and len(results) == len(studies)
-        else "incomplete_file_inventory_unclassified"
-        if not errors and unclassified and len(results) == len(studies)
+        "metadata_captured_file_endpoint_empty"
+        if not errors and len(results) == len(studies) and len(endpoint_empty) == len(studies)
+        else "complete"
+        if not errors and not endpoint_empty and len(results) == len(studies)
         else "incomplete_fail_closed"
     )
     report = {
@@ -260,11 +310,18 @@ def build_report() -> int:
         "status": report_status,
         "study_count_in_registry": len(studies),
         "study_count_captured": len(results),
-        "total_file_records_discovered": sum(item["file_records"] for item in results),
-        "unclassified_file_inventory_accessions": unclassified,
+        "total_file_records_discovered_from_file_api": sum(item["file_records"] for item in results),
+        "metadata_embedded_file_reference_records": sum(item.get("metadata_embedded_file_reference_records", 0) for item in results),
+        "named_metadata_file_reference_records": sum(item.get("named_metadata_file_reference_records", 0) for item in results),
+        "unique_named_metadata_file_reference_labels_across_studies": sum(item.get("unique_named_metadata_file_reference_labels", 0) for item in results),
+        "not_available_metadata_file_reference_placeholders": sum(item.get("not_available_metadata_file_reference_placeholders", 0) for item in results),
+        "file_api_empty_accessions": endpoint_empty,
         "studies": results,
         "errors": errors,
         "not_done": [
+            "The separate legacy /files endpoint returned an empty studies object for the 15 selected accessions; embedded assay.dataFiles references were extracted from the metadata response instead.",
+            "Embedded assay file references are catalogue metadata, not a verified complete file listing and not a downloaded source asset.",
+
             "No OSDR science data files were downloaded.",
             "No biological outcomes were reanalysed or pooled.",
             "No biological result was used in planetary terrain ranking or ATFA labels.",
@@ -276,7 +333,12 @@ def build_report() -> int:
         "status": report["status"],
         "study_count_in_registry": len(studies),
         "study_count_captured": len(results),
-        "total_file_records_discovered": report["total_file_records_discovered"],
+        "total_file_records_discovered_from_file_api": report["total_file_records_discovered_from_file_api"],
+        "metadata_embedded_file_reference_records": report["metadata_embedded_file_reference_records"],
+        "named_metadata_file_reference_records": report["named_metadata_file_reference_records"],
+        "unique_named_metadata_file_reference_labels_across_studies": report["unique_named_metadata_file_reference_labels_across_studies"],
+        "not_available_metadata_file_reference_placeholders": report["not_available_metadata_file_reference_placeholders"],
+        "file_api_empty_accessions": report["file_api_empty_accessions"],
         "errors": errors,
         "report_path": REPORT.relative_to(ROOT).as_posix(),
     }, ensure_ascii=False, indent=2))
