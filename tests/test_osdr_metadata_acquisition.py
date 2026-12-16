@@ -174,9 +174,9 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
             with patch.object(module, "OUTPUT_DIR", Path(tmp)):
                 result = fetch_study({"id": "OSD-750"}, session, "2026-12-16T00:00:00+00:00")
                 snapshot = json.loads((Path(tmp) / "OSD-750.json").read_text(encoding="utf-8"))
-        self.assertEqual(result["status"], "file_api_response_captured_inventory_unclassified")
+        self.assertEqual(result["status"], "metadata_captured_file_endpoint_empty")
         self.assertEqual(result["file_records"], 0)
-        self.assertEqual(snapshot["files"]["inventory_status"], "file_api_json_captured_but_record_schema_unclassified")
+        self.assertEqual(snapshot["files"]["inventory_status"], "no_named_metadata_references_and_file_api_endpoint_empty")
         self.assertEqual(snapshot["files"]["pages"][0]["payload"], payload)
         self.assertTrue(snapshot["files"]["pages"][0]["response_sha256"])
 
