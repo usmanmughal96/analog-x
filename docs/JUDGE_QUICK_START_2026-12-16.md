@@ -28,7 +28,7 @@ ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehear
 | Mission-planning pathways | **10 Earth environments · 41 experiments · 9 tracks** |
 | NASA OSDR mission sustainability | **15 studies / 2,394 verified file references**; 20 processed files plus OSD-772 published-paper synthesis |
 
-The 57 climate-proxy passes are research leads for further study, not 57 independently validated analogues. The land-cover exclusions are heuristic screening outcomes, not false labels or model error. The 65 unresolved rows remain visible. The full environmental-screen artifact is dated 2 December 2026; the 16 December repository updates did not create a new land-cover rescreen.
+The 57 climate-proxy passes are research leads for further study, not 57 independently validated analogues. The land-cover exclusions are heuristic screening outcomes, not false labels or model error. The 65 unresolved rows remain visible. The full environmental-screen artifact is dated 2 December 2026; the 16 December repository updates did not create a new land-cover rescreen. A separate 13-centre ERA5 sensitivity workflow is implemented for all five POWER exclusions plus eight passing controls. Its output remains pending until 13/13 daily series pass 99.5% coverage; ERA5 is ~25 km reanalysis, not local ground truth or analogue validation. See [ERA5 cross-check method](ERA5_CLIMATE_CROSSCHECK.md).
 
 ## Four Pakistan research leads
 
