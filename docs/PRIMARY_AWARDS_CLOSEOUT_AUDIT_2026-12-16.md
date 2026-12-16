@@ -89,7 +89,7 @@ The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/man
 | Loop | State | What the evidence supports |
 |---|---|---|
 | Global inventory and shortlist structure | **Closed internally** | Complete provider land-tile inventory; deterministic candidate counts / IDs / rank structure. |
-| Source-to-artifact provenance | **Closed internally** | 53 sources, 88 present artifact paths, 124 declared links; no missing artifacts in the committed graph. |
+| Source-to-artifact provenance | **Closed internally** | 53 sources, 105 present artifact paths, 141 declared links; no missing artifacts in the committed graph. |
 | Environmental enrichment accounting | **Closed for the committed shortlist build** | 2,391 / 2,400 land-cover rows and 62 / 62 surface survivors with POWER context; known unresolved rows are reported. |
 | Public Earth-process reproduction | **Completed within source-study scope** | Lees Ferry and Grand Canyon descriptive checks reproduced from public USGS releases. Not independent planetary labels. |
 | Automated application / data contracts | **CI-verified when required workflows pass** | Browser/data contracts, APIs, schema checks and repeatable report builders. A passing CI run verifies code/data contracts, not scientific field validity. |
