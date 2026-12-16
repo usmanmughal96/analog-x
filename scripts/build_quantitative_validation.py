@@ -16,6 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 GLOBAL = ROOT / "data/global_discovery/global_discovery.json"
 NASADEM = ROOT / "data/validation/nasadem_crosscheck.json"
+ERA5_CLIMATE = ROOT / "data/validation/era5_climate_crosscheck.json"
 LANDCOVER = ROOT / "data/global_discovery/global_landcover_enrichment.json"
 POWER = ROOT / "data/global_discovery/global_power_enrichment.json"
 LITHOLOGY = ROOT / "data/global_discovery/global_lithology_enrichment.json"
@@ -979,6 +980,25 @@ def main() -> None:
         }
     else:
         payload["independent_dem_crosscheck"] = {"state": "awaiting_validation_run"}
+
+    era5_climate = read(ERA5_CLIMATE)
+    if era5_climate:
+        era5_scope = era5_climate.get("scope", {})
+        era5_summary = era5_climate.get("summary", {})
+        payload["independent_climate_crosscheck"] = {
+            "state": era5_climate.get("status"),
+            "sampled_candidate_centres": era5_scope.get("sampled_candidate_centres", era5_summary.get("sample_count", 0)),
+            "processed_candidate_centres": era5_scope.get("processed_candidate_centres", era5_summary.get("processed_count", 0)),
+            "unique_era5_grid_cells": era5_summary.get("unique_era5_grid_cells_in_sample", 0),
+            "classification_agreements": era5_summary.get("classification_agreements", 0),
+            "classification_disagreements": era5_summary.get("classification_disagreements", 0),
+            "cross_source_summary": era5_summary,
+            "source": era5_climate.get("source", {}),
+            "limitations": era5_climate.get("limitations", []),
+            "interpretation": "A stratified source-sensitivity diagnostic against Copernicus ERA5; model-based reanalysis comparison, not ground truth, analogue accuracy or candidate relabeling.",
+        }
+    else:
+        payload["independent_climate_crosscheck"] = {"state": "awaiting_validation_run"}
 
     field = read(FIELD) or {"status": "not_started", "observations": []}
     observations = field.get("observations", [])
