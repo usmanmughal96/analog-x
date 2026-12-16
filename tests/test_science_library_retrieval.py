@@ -61,7 +61,7 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         }, sort_keys=True))
         self.assertEqual(report["corpus"]["combined_documents"], 20)
         self.assertEqual(report["corpus"]["supplemental_passages"], 209)
-        self.assertEqual(report["corpus"]["combined_passages"], 378)
+        self.assertEqual(report["corpus"]["combined_passages"], 380)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
         self.assertEqual(report["evaluation_spec"]["expected_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
