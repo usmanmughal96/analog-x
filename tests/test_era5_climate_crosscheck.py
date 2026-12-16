@@ -153,6 +153,8 @@ class Era5ClimateCrosscheckTests(unittest.TestCase):
         self.assertEqual(payloads[1]["reason"], "synthetic invalid request for test")
         self.assertTrue(payloads[2]["not_attempted"])
         self.assertEqual(metadata["attempted_location_count"], 2)
+        self.assertEqual(metadata["logged_sample_count"], 13)
+        self.assertEqual(metadata["not_attempted_location_count"], 11)
         self.assertIn("synthetic invalid request for test", metadata["stop_reason"])
 
     def test_run_preserves_provider_error_body_and_raw_artifact(self):
