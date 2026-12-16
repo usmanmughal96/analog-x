@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T12:44:24+00:00",
-  "repository_commit_before_manifest_commit": "2145ed01be98a33e22587439535984f3ea13266e",
+  "generated_at_utc": "2026-12-16T13:25:43+00:00",
+  "repository_commit_before_manifest_commit": "52051f6e2b5be065ccfff2b74bd0683aaf3bbfc7",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 556,
-  "source_registry_sha256": "6a6fab4d9ba37c8008336539c52f94ef983fc749a03e7fefed0d4b1c3de0d323",
+  "file_count": 562,
+  "source_registry_sha256": "42689b9ad146e0a15177f560557166a81de9577fa941c6bb674a2d578d898edb",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -993,13 +993,35 @@
         "HQ-JEPA and Quantum-JEPA are preprint research directions; no quantum JEPA training or QPU experiment has been conducted by ANALOG-X.",
         "The JEPA-to-QUBO bridge accepts only complete, provenance-hashed, calibrated, spatially/temporally evaluated, in-domain predictions with independent and data-rights approval."
       ]
+    },
+    {
+      "id": "era5_independent_climate_crosscheck",
+      "state": "planned",
+      "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
+      "name": "Copernicus ERA5 independent climate-source cross-check",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "doi_or_identifier": "Copernicus ERA5 reanalysis; Open-Meteo Historical Weather API /v1/archive",
+      "artifacts": [
+        "scripts/crosscheck_era5_climate.py",
+        "tests/test_era5_climate_crosscheck.py",
+        "docs/ERA5_CLIMATE_CROSSCHECK.md",
+        ".github/workflows/era5-climate-crosscheck.yml"
+      ],
+      "limitations": [
+        "The source comparison is a stratified 13-point sensitivity diagnostic, not a random or representative sample of all environmental-screen candidates.",
+        "ERA5 is a gridded reanalysis, not local weather-station ground truth; NASA POWER and ERA5 are both model-based reanalyses.",
+        "ERA5 native grid cells are about 25 km, much wider than the 5.55-km candidate windows; multiple candidate centres can share a cell.",
+        "Precipitation and 2-m relative humidity thresholds remain heuristic and are not calibrated planetary-analogue criteria.",
+        "Agreement or disagreement does not establish screening accuracy, planetary analogy, surface moisture, brine, subsurface ice, dust flux, trafficability or mission suitability.",
+        "This source cannot create project-specific field observations, independent reviewer decisions or binary analogue labels."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 87661,
-      "sha256": "d8815b01041bf72031d71cd395a08bce4334a9d1a40e114d410b72ff59e4f01c",
+      "size_bytes": 88708,
+      "sha256": "84c2220eda7f6236e61ece546f1ad4e43033e2a6074b7eba1a8b48a37e196e99",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1011,7 +1033,7 @@
     {
       "path": "demo.html",
       "size_bytes": 57203,
-      "sha256": "8059a49efbcd6fa79ef160bdc079871637ae4cd21a8616d984c6ceafaf24f42e",
+      "sha256": "45bf076d1b7e1a6888b347954ab3b56cbf56d494bca2064b0402c936977f315b",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1064,8 +1086,8 @@
     },
     {
       "path": "data/ai/foundation_model_readiness.json",
-      "size_bytes": 11734,
-      "sha256": "16e2c7024820fb24bf0ed2387224d288024ad46f4a6fbff9b40363ba587b590d",
+      "size_bytes": 11744,
+      "sha256": "0ab7d0380d8f3890782be9d6c331481402cffabd2588375e5ce4f720265e52b7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1197,31 +1219,31 @@
     {
       "path": "data/global_discovery/environmental_screen.json",
       "size_bytes": 353808,
-      "sha256": "83213b62a147fb3cb3efb2ab0f50ab0a17d3d52f8e2b44a07ebe4927871718b7",
+      "sha256": "3789a612076bfe0cb4e160690791586b50ff1d7b03a26447a2976b03faff8297",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_discovery.json",
       "size_bytes": 11171720,
-      "sha256": "b1ae54a384201f04fec03b10dfa7c3d181d747637bc4cadc86b15167fa27b62e",
+      "sha256": "9879b602d4686be4522b90b55938ceec4e2d232f27c3ba8e317a557722b88638",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_landcover_enrichment.json",
       "size_bytes": 3627589,
-      "sha256": "f2bd7cec118ab405c70cb508bdbe416f75a818e6796e46ace59d9acf6436a4ff",
+      "sha256": "8c2307bedf66122ab555a1f1afa195ec3a31016f56ce810aba64d73ccaf1a932",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_lithology_enrichment.json",
       "size_bytes": 214215,
-      "sha256": "1f035af4d470dc19d48adce0d7e68dd1d790f616ab39320eab338af7522d91fb",
+      "sha256": "37d6ab3e9f198360c0a5722b7abf1c200772d32bf23579361dba239d93310aaf",
       "evidence_class_hint": "global_discovery_output"
     },
     {
       "path": "data/global_discovery/global_power_enrichment.json",
       "size_bytes": 1974817,
-      "sha256": "a928cff732e40bd02754699984c8edc6cc26f607d363237aaa0eb5b34a8511d2",
+      "sha256": "5b9ef41079652518413cc5b7569591d3ba2864fbd3c7bea1eef74714cc2eb34a",
       "evidence_class_hint": "global_discovery_output"
     },
     {
@@ -1748,8 +1770,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 181173,
-      "sha256": "79ad6d1c510313a9ea5a4b2cd174d830efea20cfeb1a87dc2a5623769197a6e8",
+      "size_bytes": 186858,
+      "sha256": "26243378d06ca38e6cc6b03362a7006c3f7e2487e770578e307c7c6273b716e3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1844,14 +1866,20 @@
     },
     {
       "path": "data/science_library/index.json",
-      "size_bytes": 278447,
-      "sha256": "1d5a294b13a9a3069b20ad4c3653bc6aeaa6ebad6645c3ceeeb7d58038f99a32",
+      "size_bytes": 281972,
+      "sha256": "a29227eb22628280233e1eb467e390b4f83066b40232038160acd0c0c10cd2d7",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/science_library/supplemental_index.json",
+      "size_bytes": 364270,
+      "sha256": "958aa6ead324a231d0a2a39f4de36a10be82d2ff8616784dbef8bc9144dd561c",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 80694,
-      "sha256": "6a6fab4d9ba37c8008336539c52f94ef983fc749a03e7fefed0d4b1c3de0d323",
+      "size_bytes": 83178,
+      "sha256": "42689b9ad146e0a15177f560557166a81de9577fa941c6bb674a2d578d898edb",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2283,7 +2311,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "603432ab4bec4254813550d5b2de49ed4e804c94f72de606e95478e849da49e5",
+      "sha256": "f6bb776599c89f62f35fa6f7aae4074bd0b0da78044b1d72a386383289fe124a",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2642,8 +2670,8 @@
     },
     {
       "path": "scripts/build_quantitative_validation.py",
-      "size_bytes": 51550,
-      "sha256": "45531996734447bbde9cdebefdf0fd8fb48560b6a6bf0a2774e00fc4cd42e135",
+      "size_bytes": 52898,
+      "sha256": "38c04888c5a36825fae14552d386a8d34166a9681e45eeb0344eb1cd7febf2ae",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2680,6 +2708,12 @@
       "path": "scripts/commit_generated_data.sh",
       "size_bytes": 2148,
       "sha256": "96d7511a6d68000e24cc9e22f1f12ac2e6399d58d19d42c7033e458782d78263",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/crosscheck_era5_climate.py",
+      "size_bytes": 30318,
+      "sha256": "7bfd2592ca8e9e8bb1d547779844ed5a8fe7bac3b5aee6ba4c1cd5135e05d6e9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2894,8 +2928,8 @@
     },
     {
       "path": "scripts/refresh_source_registry.py",
-      "size_bytes": 3249,
-      "sha256": "cfddd85037f65b2b739c7e0fe2898b7bf40eee42e51503bd7dd7f95fb46e92e4",
+      "size_bytes": 5015,
+      "sha256": "851e292659fb9602f1f5d0b43ae461f90836ec90587494a991d4634b7c86dc6f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3118,6 +3152,18 @@
       "path": "docs/DECISION_ENGINE.md",
       "size_bytes": 7625,
       "sha256": "76156af7a2a65d897c7e5a037ba628dc72b4f76f3af7a0f283f6c4eac840aacc",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/DERIVED_SNAPSHOT_REFRESH.md",
+      "size_bytes": 3678,
+      "sha256": "2c427343ca3dfc2703f74d8d922d1176b4eb414b1cbcdeb8a31ea1415870e222",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
+      "size_bytes": 7893,
+      "sha256": "188cea7c582101483e67e07871814fe310375184b302a6c2c6f9359360817991",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3398,8 +3444,8 @@
     },
     {
       "path": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
-      "size_bytes": 52634,
-      "sha256": "34bc4db85d37eae511858c27a1693d7e897d21590c600f8108833aa889296ee4",
+      "size_bytes": 54800,
+      "sha256": "121433860b55de57f8170717e1ad93dd28f27cbe5eb67db05e30c8c96841b8d2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3589,6 +3635,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/era5-climate-crosscheck.yml",
+      "size_bytes": 7508,
+      "sha256": "15cb801f081588a755a235dd178f2031339d4369eab299a2c6096193442d0dde",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/fetch-nasa-cmr.yml",
       "size_bytes": 986,
       "sha256": "6302b206c87d69f8febb86f26441d28ceaaa78a3da86ba8a920857d51230e0ea",
@@ -3620,8 +3672,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 42706,
-      "sha256": "9180d66adc3caf6538b372f42af1e3f8732f56060c5eeab8a0858f9099becb4b",
+      "size_bytes": 45070,
+      "sha256": "aeaa57102a3376d77b59c121e11ae09346ddc2c7bb7a1650ddf8a41857d99ef4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3662,8 +3714,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 17740,
-      "sha256": "f8d10eb9805cf39b1f15464c062b86a69314e112f25741fa019399e0d1cdec10",
+      "size_bytes": 17807,
+      "sha256": "444b937d82663bd45d3f95e2e6d9de438d33943ffa441666ae2dcc528c269f1e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3740,8 +3792,8 @@
     },
     {
       "path": ".github/workflows/science-library-content-audit.yml",
-      "size_bytes": 3954,
-      "sha256": "dc6a7d9e6f6ab689bc06718c699f7c1e7a03daaf26490ec9f961eed3ddfb6a18",
+      "size_bytes": 3996,
+      "sha256": "62944ab3f1ded4ca54e2cb3ae9595e17e03e672dcfdc4f84d38b3808722a3e61",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3826,6 +3878,12 @@
       "path": "tests/test_environmental_screen.py",
       "size_bytes": 15316,
       "sha256": "8cb2bc084ba9cfe19ccf54056eb0aee053e79415909d6baf7e9c9aa20b4f3963",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_era5_climate_crosscheck.py",
+      "size_bytes": 5823,
+      "sha256": "d739421d6500680db36b3197683aca03e058ca520e6444c00456f14af00708c8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4119,7 +4177,7 @@
     {
       "path": "tests/test_science_library_retrieval.py",
       "size_bytes": 7917,
-      "sha256": "270d5e2b6a0813bb40c772e2c5dfa6147e8cb44c07e8a199ffce47da294d0410",
+      "sha256": "fbe56cecfe8ae68fd2f4b676f2c21dedc2da58cfb3e1d66a9da594a613d5a2c5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
