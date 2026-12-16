@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T18:54:19+00:00",
-  "repository_commit_before_manifest_commit": "bd20494b61c21459b03dcc7de63d31558bc0675d",
+  "generated_at_utc": "2026-12-16T18:59:18+00:00",
+  "repository_commit_before_manifest_commit": "df03113e5e4e6e43c2568289046037ae294ae6a1",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 593,
-  "source_registry_sha256": "69ecd7619bc57285757e19b0f114a9bc3f363998207591e5440b4dcbf62031db",
+  "file_count": 616,
+  "source_registry_sha256": "bb389f3083e3d3d8bc48ca8381f19662304d0e6b00aa28a2d3d61eaf1880aec2",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -1024,9 +1024,10 @@
       "url": "https://osdr.nasa.gov/bio/repo/",
       "doi_or_identifier": null,
       "artifacts": [
-        "data/biology/osdr_study_registry.json",
-        "data/biology/osdr_study_metadata_summary.json",
         "data/biology/osdr_acquisition_report.json",
+        "data/biology/osdr_api_snapshots/OSD-1003.json",
+        "data/biology/osdr_api_snapshots/OSD-1010.json",
+        "data/biology/osdr_api_snapshots/OSD-1018.json",
         "data/biology/osdr_api_snapshots/OSD-750.json",
         "data/biology/osdr_api_snapshots/OSD-766.json",
         "data/biology/osdr_api_snapshots/OSD-767.json",
@@ -1039,20 +1040,20 @@
         "data/biology/osdr_api_snapshots/OSD-948.json",
         "data/biology/osdr_api_snapshots/OSD-971.json",
         "data/biology/osdr_api_snapshots/OSD-984.json",
-        "data/biology/osdr_api_snapshots/OSD-1003.json",
-        "data/biology/osdr_api_snapshots/OSD-1010.json",
-        "data/biology/osdr_api_snapshots/OSD-1018.json"
+        "data/biology/osdr_downloads/",
+        "data/biology/osdr_processed_data_profile.json",
+        "data/biology/osdr_processed_download_manifest.json",
+        "data/biology/osdr_study_metadata_summary.json",
+        "data/biology/osdr_study_registry.json"
       ],
       "limitations": [
-        "No OSDR science files have been downloaded or analyzed by ANALOG-X yet; the 20-file processed-table workflow is implemented but awaits its first successful run.",
-        "The API file inventories are verified against each study's declared file_count; the 2,394 records are file references, not 2,394 downloaded datasets.",
-        "A selected subset of visible, non-restricted processed tables is being acquired from OSD-750, OSD-767 and OSD-1018; no large raw FASTQ/BAM or restricted files are selected.",
-        "File-level SHA-256 values verify downloaded bytes; they do not establish scientific validity or a biological result.",
-        "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
-        "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
-        "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
-        "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
-        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance; current profiling is study-specific and descriptive."
+        "Only 20 explicitly allow-listed public, visible, non-restricted tabular files from three of the 15 studies were downloaded; other study files remain inventory-only.",
+        "No restricted/hidden records or large raw FASTQ/BAM archives were downloaded.",
+        "File SHA-256 verifies downloaded bytes, not biological validity.",
+        "Profiles are descriptive schema/missingness/marginal-distribution summaries; no treatment effect, causal or cross-study meta-analysis is claimed.",
+        "Unnormalized RNA-seq count tables are not normalized expression values or differential-expression results.",
+        "OSDR biology is kept out of planetary terrain rankings, candidate labels and ATFA scores.",
+        "Lunar simulants, ISS microgravity, animal models and human-derived in-vitro chips are distinct evidence classes and are not interchangeable with lunar/Martian surface conditions."
       ]
     }
   ],
@@ -1126,7 +1127,7 @@
     {
       "path": "data/ai/foundation_model_readiness.json",
       "size_bytes": 11744,
-      "sha256": "99f9d3425fecb41826650b947455f9c15557ba9b6614f4dccea2989909815af3",
+      "sha256": "213ce9496dd43ef91f6b328026d844d0c64ea1a5675d83aefa6956cbf74763f1",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1274,6 +1275,138 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/biology/osdr_downloads/OSD-1018/LSDS-185_Balance_Beam_Adkins2023_Submitted.xlsx",
+      "size_bytes": 37371,
+      "sha256": "3724ec33181b6c95da6228233ac969dbfd37cca2e010c7f750e43b1443096c39",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-1018/LSDS-185_Balance_Beam_Adkins2023_TRANSFORMED.csv",
+      "size_bytes": 39551,
+      "sha256": "c3f6b999b70c37651cde4ddaf006fb80d101783f7dba744350b2be2fceba3ea9",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/GLDS-667_metabolomics_Data_S7.xlsx",
+      "size_bytes": 28495,
+      "sha256": "f1a604b5d638bd94f7b5d90d6bbf89cb96c0a5b302e09fc4a6fd90c546c8850d",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/GLDS-667_metabolomics_Data_S8.xlsx",
+      "size_bytes": 27980,
+      "sha256": "b5bc9607b68f8007c99a578d50df3d42c1700403fa2ffba52557a0406f3f2ec6",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_Photosynthesis_Data_S3.xlsx",
+      "size_bytes": 17150,
+      "sha256": "4cecb8350ea3af01b620716804657a3895145106534138fb988192745aa8fcbb",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_Photosynthesis_Goyer2026_Data3_TRANSFORMED.csv",
+      "size_bytes": 8077,
+      "sha256": "db73fb983903a53518656e3e7e7a1df2779f424f0be9abf22673e419ac6e0e82",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_PlantGrowth_Data_S2.xlsx",
+      "size_bytes": 13543,
+      "sha256": "3e19f2fe743c4040ef8888d4e838a7805a5b55f18d3cb010d2f97efacab2abfd",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_PlantGrowth_Goyer2026_Data2_TRANSFORMED.csv",
+      "size_bytes": 4952,
+      "sha256": "4ffe5033ba5c086c2edc1ba0e6f4717598a6bc10d9de6932999bd36e4a4479e1",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_PlantGrowth_Goyer2026_TableS7_TRANSFORMED.csv",
+      "size_bytes": 1664,
+      "sha256": "3f6e6c3a25cda54e6b73753f98e6fd5e7010665f9cd752033761c6f711d43dc0",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_PlantGrowth_TableS7.csv",
+      "size_bytes": 436,
+      "sha256": "f6d1acca0537e28644eb5b31bdee4857ab043c34da8c19874dee6a07778ce915",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_multispectral-image-analysis_Data_S1.xlsx",
+      "size_bytes": 282439,
+      "sha256": "ebf98c95904262ed61a9fcd63902e8307bcbbbf1bab0ec4b231b69231a0f7ea7",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_multispectral-image-analysis_Data_S4.xlsx",
+      "size_bytes": 833686,
+      "sha256": "d5212fcc3caddd216ef09340d53715b2cca0e7d6e497b9d280be53e2a72cf057",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_multispectral-image-analysis_Goyer2026_Data1_TRANSFORMED.csv",
+      "size_bytes": 392820,
+      "sha256": "94ef09f7ff6824aa2a34841b78ef58c5f04b0d56006f0fcef227d3721dd3be5c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/LSDS-165_multispectral-image-analysis_Goyer2026_Data4_TRANSFORMED.csv",
+      "size_bytes": 1156165,
+      "sha256": "1075640c4c6cbb913e673835211438fe3e8f037ab7868af78f313b3231427ec3",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/OSD-750_sup_Data_S9.xlsx",
+      "size_bytes": 16006,
+      "sha256": "c5d43dde754206962e3c4954564bb51a9ae588ae567f72794857f1f0af0370ac",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-750/OSD-750_sup_Goyer2026_Data9_TRANSFORMED.csv",
+      "size_bytes": 13711,
+      "sha256": "6856e9e83bcb46658d9d6b16f9a075f5122577fb0772fbc82ac4c8c9ad6894c3",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-767/GLDS-709_rna_seq_RSEM_Unnormalized_Counts_GLbulkRNAseq.csv",
+      "size_bytes": 4474914,
+      "sha256": "1d302a1b47d0e355e2a30f57879d8219b67b3f8ba2823b572a119f001a86463b",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-767/GLDS-709_rna_seq_STAR_Unnormalized_Counts_GLbulkRNAseq.csv",
+      "size_bytes": 4478268,
+      "sha256": "87c18a8b104484310050393976a9df4325e42233ae06b4670f6269c819d61910",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-767/GLDS-709_rna_seq_bulkRNASeq_v2_runsheet.csv",
+      "size_bytes": 17015,
+      "sha256": "8de089e74c5a968eb7f42670704f58379ea6e4bef20a5d124acc54e929e97bd8",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_downloads/OSD-767/GLDS-709_rna_seq_qc_metrics_GLbulkRNAseq.csv",
+      "size_bytes": 44540,
+      "sha256": "d8fc5e043cf3afc2c9dce6404ecc2e3d33a4fe4837fe2873bce8ef57c6875a7d",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_processed_data_profile.json",
+      "size_bytes": 720709,
+      "sha256": "c34256cf8dcc450bf38037a6309285a791af6e9e569e17b4851fe04346337cc4",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_processed_download_manifest.json",
+      "size_bytes": 18381,
+      "sha256": "309d59c447f9aec33af16ddf5cc4303cf157e248d9fae9adc23cc85bd901f78f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/biology/osdr_study_metadata_summary.json",
       "size_bytes": 23867,
       "sha256": "154c90f8c0d33319e55df200077fad2c9b3b216692ba1a8f94cf88b598f08ef0",
@@ -1281,8 +1414,8 @@
     },
     {
       "path": "data/biology/osdr_study_registry.json",
-      "size_bytes": 25322,
-      "sha256": "88f4e841a179637d90339e7d2ea4e84f98df1f5b70608debcaf720bc8c73aa1b",
+      "size_bytes": 25799,
+      "sha256": "e9df6b51be9ea60614e948420c58d257898c6328e6944bdbd306ed3ee19ffa29",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1917,8 +2050,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 206170,
-      "sha256": "4b8e58baaf733113e716517238dac7f6c68c1d7170703596f3cd24f0ba741c10",
+      "size_bytes": 208510,
+      "sha256": "a08d6fc0ea7adda9f80a3dbe50c47838737404ecda9e1013d96e1ebf2b732b84",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2025,8 +2158,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 86225,
-      "sha256": "69ecd7619bc57285757e19b0f114a9bc3f363998207591e5440b4dcbf62031db",
+      "size_bytes": 85987,
+      "sha256": "bb389f3083e3d3d8bc48ca8381f19662304d0e6b00aa28a2d3d61eaf1880aec2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -3813,8 +3946,8 @@
     },
     {
       "path": ".github/workflows/download-osdr-curated-data.yml",
-      "size_bytes": 6963,
-      "sha256": "37f782000859a7ac7336557113b623e02203f44110a48ecfba5bf53579060620",
+      "size_bytes": 6979,
+      "sha256": "bbe588ce5bd2d031e54e6b2bfab5c567aef0f1f7b9b622fcce809b877598934f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4241,6 +4374,12 @@
       "path": "tests/test_osdr_biology_contract.py",
       "size_bytes": 4401,
       "sha256": "c7c102d59e665ab183395ae5454640e6c08da105b640b5ec0ebef0e2f7eb918f",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_osdr_lunar_potato_analysis.py",
+      "size_bytes": 2990,
+      "sha256": "db42297a87a89f51d80ebfce01ff1187157736db682fa22afac0e030470065ad",
       "evidence_class_hint": "method_or_documentation"
     },
     {
