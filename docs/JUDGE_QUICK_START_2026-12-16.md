@@ -1,55 +1,92 @@
 # ANALOG-X — Judge Quick Start
 
-**Snapshot:** 16 December 2026 · **Status:** NASA Space Apps 2026 Global Nominee  
+**Evidence snapshot:** 16 December 2026 · **NASA Space Apps status:** Global Nominee  
 **Challenge:** [Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/)
 
 ## The project in one sentence
 
-ANALOG-X is an evidence-first Earth–Moon–Mars research and mission-rehearsal platform: it discovers and screens candidate Earth environments, links them to specific planetary science experiments, and makes the evidence gaps and analogy failure conditions visible rather than hiding them in a single similarity score.
+ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehearsals: it searches and screens candidate Earth environments, links them to named experiments, and shows what can transfer, what cannot, and what must be measured next.
 
-## What to inspect first
+## The 90-second review route
 
-1. **[Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html)** — the fastest end-to-end overview. It is exactly seven slides.
-2. **[Live platform](https://usmanmughal96.github.io/analog-x/)** — interactive evidence, candidate discovery, mission rehearsal and field-planning workspaces.
-3. **[Challenge submission brief](CHALLENGE_SUBMISSION_BRIEF.md)** — concise statement of the research question, sites, datasets, methods, deliverables and limitations.
-4. **[Methodology](METHODOLOGY.md)** — how Earth and planetary terrain are compared, which data are measured or metadata-only, and why results are not universal analogue probabilities.
-5. **[Evidence snapshot in README](../README.md#evidence-snapshot--16-december-2026)** — machine-readable reports and current quantitative checks.
+1. **[Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html)** — one concise journey from global discovery to candidate sites, science method, data traceability and validation status.
+2. **[Live platform](https://usmanmughal96.github.io/analog-x/)** — inspect the discovery, field-planning, ATFA and review workspaces.
+3. **[Primary awards closeout audit](PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md)** — complete closed / partial / open evidence ledger for Best Use of Science and Best Use of Data.
+4. **[Methodology](METHODOLOGY.md)** and [source registry](../data/source_registry.json) — how Earth and planetary evidence is handled and where source data remain metadata-only or browse-only.
 
-## How it answers the challenge
+## What is delivered
 
-- **Planetary reference environments:** NASA Lunar Reconnaissance Orbiter LOLA and Diviner products support the Shackleton Rim terrain/thermal context; Mars MOLA and selected HiRISE/CTX products support Nili Patera and regional Mars reference work. Product coverage, QA and fitness-for-use are reported separately.
-- **Earth discovery:** the Copernicus GLO-90 pipeline processed **26,475 / 26,475 land tiles** and evaluated **5,852,396 terrain windows**. It produces separate 1,200-candidate Moon and Mars terrain shortlists. This is a global terrain-screening inventory, not proof that the highest-ranked windows are valid analogues.
-- **Environmental screening:** the committed land-cover enrichment processed **2,391 / 2,400** retained windows. Among the assessed windows, most fail the current exposed-surface screen. The exclusions are heuristic screening results, not false-analogue labels; climate proxies do not establish local field conditions.
-- **Experiment-level use:** ten curated Earth environments and 41 site-specific experiment pathways connect geological, aeolian, cryosphere, terrain, spectral and human/robotic research tasks to the measurements needed next.
-- **Pakistan field-rehearsal pathway:** Chagai, Hamun-i-Mashkel, Koh-i-Sultan and Hispar Glacier are candidate research environments with satellite and regional terrain context. They are not presented as physically validated planetary analogues.
-- **From map to test:** the platform links discovery to task-specific protocols, a field evidence kit, mission-rehearsal scenarios and reproducible outputs.
+| Evidence stage | Current result |
+|---|---:|
+| Copernicus GLO-90 land inventory | **26,475 / 26,475 tiles**, 24 / 24 shards |
+| Global terrain search | **5,852,396 windows** evaluated |
+| Target shortlists | **1,200 Moon + 1,200 Mars** |
+| Land-cover context | **2,391 / 2,400** retained windows (99.625%) |
+| Staged environmental screen | **62** surface leads → **57** coarse NASA POWER proxy passes |
+| USGS Earth-process references | **18 CSVs** from five CC0 releases; **45 PAAD centres** across 12 countries |
+| Source provenance | **53 source records → 88 / 88 present artifact paths → 124 declared links** |
+| Mission-planning pathways | **10 Earth environments · 41 experiments · 9 tracks** |
+| NASA OSDR mission sustainability | **15 selected study records** across lunar materials, space crops and precision health |
 
-## What makes the method different
+The 57 climate-proxy passes are research leads for further study, not 57 independently validated analogues. The land-cover exclusions are heuristic screening outcomes, not false labels or model error. The 65 unresolved rows remain visible. The full environmental-screen artifact is dated 2 December 2026; the 16 December repository updates did not create a new land-cover rescreen.
 
-The central question is not simply “which place looks most like Mars?” It is: **which experiment could be rehearsed at this Earth site, what evidence supports the comparison, where does the analogy break, and what should be measured next?**
+## Four Pakistan research leads
 
-ANALOG-X keeps terrain, climate, imagery, geology, thermal context and mission operations separate when their units, dates, resolutions or physical meanings are not comparable. It reports source provenance, observation support, data-quality caveats and unresolved evidence instead of presenting an unvalidated universal similarity percentage.
+| Site | What can be rehearsed | Next measurement |
+|---|---|---|
+| **Chagai small salt playas** | Evaporite / playa facies mapping and satellite-to-ground spectral sampling | GNSS-linked facies, VNIR/SWIR spectra, grain size, XRD/XRF and wet/dry repeat observations |
+| **Hamun-i-Mashkel** | Closed-basin, ephemeral-water and wet/dry sediment processes | GNSS elevation transects, sediment facies, field moisture and repeat observations |
+| **Koh-i-Sultan** | Volcanic landform and alteration mapping | Authorised outcrop records, rock spectra, petrography and lab chemistry |
+| **Hispar Glacier** | Cryosphere and ice/debris remote-sensing methods | GNSS-controlled terminus/debris observations, debris-thickness transects and repeat imagery |
 
-## Scientific boundaries — read these before interpreting rankings
+These are candidate research environments with desk-based satellite and terrain context. They are not physically validated planetary analogues, surveyed field boundaries or authorised field campaigns. No external organisation's field activity is counted as an ANALOG-X observation.
 
-- **No field validation is claimed.** The ANALOG-X physical field-observation ledger contains zero project-specific site measurements. The Pakistan candidates remain desk-evidence research leads.
-- **No independent expert labels have been received.** The 96-case blinded terrain review packet and 41 ATFA site-track cases are prepared review materials; they contain zero returned external decisions. No AUC or validated analogue-accuracy claim is published.
-- **Ranking integrity is not scientific accuracy.** Both 1,200-row target shortlists pass structural and ordering checks, but sensitivity analyses show that top-25 membership varies with feature weighting. The rankings are exploratory terrain screens.
-- **Scale matters.** The cross-body terrain comparison is approximately 925 m support and cannot resolve rover-scale hazards, trafficability or site safety.
-- **Metadata is not a measurement.** PDS/CMR catalogue records and MODIS browse images are distinguished from decoded science arrays. Diviner values are model-derived historical context, not in-situ temperatures or proof of accessible ice.
-- **AI and quantum claims are bounded.** JEPA research architecture and a fail-closed QUBO bridge exist, but no ANALOG-X JEPA model has been trained or inferred. QAOA studies use finite synthetic cases; no QPU execution, speedup or quantum advantage is claimed. Hosted LLM/GeoAI inference is not enabled.
-- **No NASA endorsement is implied.** ANALOG-X is an independent participant project, not NASA flight software, a landing-site certification or mission-safety system.
+## Best Use of Science
 
-## Reproducibility and transparency
+The project has a multi-stage method rather than one global similarity score:
 
-The repository publishes source registries, provenance manifests, processing scripts, validation reports, unit tests and workflow results. The [AI-use disclosure](AI_DISCLOSURE.md) explains the use of ChatGPT during ideation, code assistance, writing and presentation preparation, and distinguishes offline deterministic functions from optional hosted inference, which is not deployed.
+- global terrain discovery and separate Moon / Mars shortlists;
+- land-cover and coarse climate screening with unresolved data retained;
+- planetary terrain / thermal-product QA with coverage, resolution and observation/model distinctions;
+- reproducible USGS Lees Ferry and Grand Canyon process checks within their original Earth-study scope;
+- 41 experiment pathways with explicit transfer conditions, failure boundaries and next measurements.
 
-## Judging alignment
+The two terrain metric families disagree and top-25 membership is weight-sensitive. NASA POWER uses a 0.5° × 0.625° grid, much coarser than the 5.55 km candidate windows. The cross-body terrain comparison is approximately 925 m support and does not assess rover-scale hazards or safety.
 
-The official 2026 NASA Space Apps rubric evaluates **Impact, Creativity, Validity, Relevance and Presentation**. The challenge brief specifically asks teams to explain both the similarities and the limits of Earth analogies, combine relevant Earth/Moon/Mars data, and connect findings to exploration tasks. This project is designed around those requirements; the evidence boundaries above describe what is delivered versus what still needs field or independent review.
+## Best Use of Data
 
-Official references: [2026 challenge brief](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/) · [Project Submission Guide](https://www.spaceappschallenge.org/resources/project-submission-guide/) · [Judging & Awards Guide](https://www.spaceappschallenge.org/resources/judging-awards-guide/).
+The evidence trail brings together Copernicus, Sentinel-2, NASA POWER, LOLA, MOLA, Diviner, NASA Earthdata CMR and USGS reference datasets. The repository evidence graph contains 53 source records, 88 present artifact paths and 124 declared source-to-artifact links. Those links express repository provenance, not inferred proof of scientific claims.
+
+The current Science Library contains **20 documents / 385 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
+
+### NASA OSDR extension
+
+The separate [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates 15 selected NASA OSDR studies: Apollo returned lunar fines, lunar-regolith simulants, ISS crop / microbiome / root-zone systems, the EDEN ISS Antarctic greenhouse, plant-stress experiments, and precision-health studies including a human-derived gut-on-chip radiation model.
+
+This is a mission-sustainability and biological experiment layer, not geomorphic analog evidence. It is excluded from terrain ranking, candidate labels and ATFA scores. The OSDR metadata/file-inventory acquisition workflow is implemented, but the first complete API snapshot report is not yet recorded; no study science files have been downloaded or reanalysed by ANALOG-X. See [OSDR methods and limitations](OSDR_BIOLOGICAL_ANALOGS.md) and the [machine-readable registry](../data/biology/osdr_study_registry.json).
+
+NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists Space Crops and Precision Health tracks and a 23 February 2027 proposal deadline. This is a future research pathway, not a claim that ANALOG-X has applied or been selected; check current eligibility rules before participating.
+
+## Validation gaps — explicit, not hidden
+
+- **Independent terrain review:** 96 blind cases prepared (48 Moon, 48 Mars); **0 returned external decisions**.
+- **Independent ATFA review:** 41 site-track cases prepared; **0 returned reviews**.
+- **Physical field evidence:** **0 project-specific observations**, 0 registered field instruments and 0 raw field-file records in the ANALOG-X field ledger.
+- **Release gate:** reviewer invitations are blocked because the owner-controlled data-handling notice is incomplete. The notice requires actual values for custodian, private contact, retention, authorised access and compensation.
+- **Accuracy claims:** no AUC, precision/recall or independent analogue-accuracy claim is allowed without qualified returned labels and the spatial-holdout gate.
+
+A CI pass verifies software and data contracts, not field validity. External reviewer judgements, owner governance details, site permissions, calibrated instruments and measured observations cannot be fabricated or completed by repository code.
+
+## AI, quantum and mission boundaries
+
+JEPA is a research design only; no ANALOG-X JEPA model has been trained or inferred. QAOA uses local synthetic instances; no QPU execution, speedup or quantum advantage is claimed. Hosted LLM / GeoAI inference is not enabled. CrewOps is a tabletop rehearsal, not astronaut certification. Analog Scouts produces provisional annotations, not consensus labels. No NASA, ESA or SUPARCO endorsement is implied.
+
+## Official judging lens
+
+The 2026 NASA Space Apps rubric evaluates **Impact, Creativity, Validity, Relevance and Presentation**. The primary category case is the traceable global search and staged science method (Best Use of Science), plus multi-source integration and source-to-artifact traceability (Best Use of Data). The evidence boundaries above explain exactly what has and has not been validated.
+
+Official references: [Challenge brief](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/) · [Project Submission Guide](https://www.spaceappschallenge.org/resources/project-submission-guide/) · [Judging & Awards Guide](https://www.spaceappschallenge.org/resources/judging-awards-guide/).
 
 ---
 
-This is a repository navigation aid for reviewers. It does not alter the official NASA Space Apps submission or represent a post-deadline resubmission.
+This is a reviewer navigation aid. It does not alter the official NASA Space Apps submission or represent a post-deadline resubmission.
