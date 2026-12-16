@@ -39,6 +39,19 @@
  <div class="notice"><strong>Interpretation:</strong> these are descriptive group means reaggregated by ANALOG-X from the selected submitted harvest table. They are not new ANOVA/Tukey tests or a general lunar crop-viability estimate. The published paper reports severe biomass restriction in unamended LMS-1E and improvement with compost amendment; full inferential results and limitations are in the paper. <a href="https://doi.org/10.1038/s41526-026-00668-z" target="_blank" rel="noopener">Read the 2026 paper ↗</a></div>
  <p class="links"><a href="./data/biology/osdr_lunar_potato_analysis.json">Analysis JSON ↗</a> · <a href="./data/biology/osdr_downloads/OSD-750/LSDS-165_PlantGrowth_Goyer2026_Data2_TRANSFORMED.csv">Source harvest table ↗</a> · <a href="./data/biology/osdr_processed_download_manifest.json">SHA-256 download manifest ↗</a></p>
 </section>
+
+<section class="section" id="iss-chile-pepper">
+ <h2>ISS chile pepper microbiome · OSD-772 / PH-04</h2>
+ <p>The NASA PH-04 Advanced Plant Habitat demonstration grew <i>Capsicum annuum</i> cv. NuMex Española Improved aboard the ISS. The peer-reviewed paper reports 26 edible fruit after a 137-day grow-out, with harvests on days 109 and 137. These findings inform habitat crop monitoring and food-safety design; they are not a lunar-regolith crop trial.</p>
+ <div class="evidenceRow">
+  <div class="metricCard"><b id="chile-fruit-count">26 fruit</b><span>Edible peppers reported after the 137-day ISS grow-out.</span></div>
+  <div class="metricCard"><b id="chile-microbiome-core">13 + 1</b><span>13 identified genera plus one unidentified group in the possible core microbiome; 4.5% of the total community.</span></div>
+  <div class="metricCard"><b id="chile-food-safety">≤111 CFU/g</b><span>Counts ranged from below detection to 111 CFU/g on one pepper; the tested pathogen panel was not detected.</span></div>
+ </div>
+ <p>The paper also reports higher Shannon alpha diversity in below-surface root-associated/rhizosphere and substrate compartments than in above-surface leaf and fruit tissues (reported rhizosphere Shannon range 1.6–2.1). Bray–Curtis / PCoA showed that quadrant, tissue type or sample location explained less than half of the observed similarity; separate Adonis comparisons were statistically significant (p = 0.001). This supports separate sampling of crop tissues, roots, rhizosphere, substrate, water and habitat hardware—not a claim of a large effect or predictive accuracy.</p>
+ <div class="notice"><strong>Evidence boundary:</strong> This is a summary of published article results, not ANALOG-X reanalysis of the OSDR raw 16S reads. The OSDR inventory lists 221 files, including 218 raw FASTQ files; ANALOG-X has not processed those reads. The study had no simultaneous ground control and used sterilized arcillite rather than lunar/Mars regolith, so it does not isolate a causal microgravity effect.</div>
+ <p class="links"><a href="https://osdr.nasa.gov/bio/repo/data/studies/OSD-772" target="_blank" rel="noopener">NASA OSDR OSD-772 ↗</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13096386/" target="_blank" rel="noopener">Khodadad et al. (2026), peer-reviewed paper ↗</a> · <a href="./data/biology/osdr_lunar_potato_analysis.json">Machine-readable summary ↗</a></p>
+</section>
 <section class="section" id="cross-study-design">
  <h2>Companion study design records</h2>
  <div class="evidenceRow">
@@ -113,6 +126,13 @@
    document.getElementById("iss-sample-count").textContent=analysis.iss_tomato_experiment_design.sample_record_count+" records";
    document.getElementById("behaviour-record-count").textContent=analysis.precision_health_behavioural_data.record_count+" records";
    document.getElementById("iss-crosswalk").innerHTML=(analysis.iss_tomato_experiment_design.spaceflight_light_tissue_crosswalk||[]).map(row=>'<tr><td>'+esc(row.spaceflight_status)+'</td><td>'+esc(row.light_regimen)+'</td><td>'+esc(row.organism_part)+'</td><td>'+row.sample_records+'</td></tr>').join("");
+   const chile=analysis.iss_chile_pepper_published_findings;
+   if(chile){
+    document.getElementById("chile-fruit-count").textContent=chile.experiment.edible_fruit_count+" fruit";
+    document.getElementById("chile-microbiome-core").textContent=chile.published_results.potential_core_microbiome.identified_genera+" + "+chile.published_results.potential_core_microbiome.unidentified_microbe_groups;
+    document.getElementById("chile-food-safety").textContent="≤"+chile.published_results.fruit_microbiology.reported_cfu_per_g_fresh_weight_maximum+" CFU/g";
+   }
+
   } else document.getElementById("potato-results").innerHTML='<tr><td colspan="6">The analysis artifact has not been published yet. Review the <a href="./docs/OSDR_BIOLOGICAL_ANALOGS.md">methods and gap register</a>.</td></tr>';
   render("all");
   document.querySelectorAll("[data-track]").forEach(button=>button.addEventListener("click",()=>{

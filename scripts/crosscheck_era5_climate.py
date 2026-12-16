@@ -391,7 +391,14 @@ def create_session() -> requests.Session:
     return session
 
 
-def fetch_era5(sample: list[dict[str, Any]], session: requests.Session | None = None) -> tuple[list[dict[str, Any]], str, dict[str, Any]]:
+def fetch_era5(sample: list[dict[str, Any]], session: requests.Session | None = None) -> tuple[list[dict[str, Any]], list[str], dict[str, Any]]:
+    """Fetch one candidate at a time and preserve provider error bodies.
+
+    One-coordinate requests avoid ambiguity around multi-location query parsing
+    and allow a systemic API error to stop the sample before further quota is
+    consumed. The returned list always has one entry per sampled candidate so
+    the raw audit can retain attempted, failed and deliberately unattempted rows.
+    """
     if not sample:
         raise ValueError("Cannot query ERA5 with an empty candidate sample")
     estimated_calls = len(sample) * (EXPECTED_DAYS / 14.0)
@@ -401,9 +408,7 @@ def fetch_era5(sample: list[dict[str, Any]], session: requests.Session | None = 
             f"exceeds the local safety budget {MAX_ESTIMATED_FREE_CALLS}"
         )
     http = session or create_session()
-    params = {
-        "latitude": ",".join(f"{float(row['latitude']):.5f}" for row in sample),
-        "longitude": ",".join(f"{float(row['longitude']):.5f}" for row in sample),
+    common_params = {
         "start_date": START_DATE.isoformat(),
         "end_date": END_DATE.isoformat(),
         "daily": ",".join(DAILY_FIELDS.keys()),
@@ -414,26 +419,101 @@ def fetch_era5(sample: list[dict[str, Any]], session: requests.Session | None = 
         "cell_selection": "nearest",
         "elevation": "nan",
     }
-    response = http.get(API, params=params, timeout=(30, 600))
-    request_url = response.url
-    response.raise_for_status()
-    payload = response.json()
-    if isinstance(payload, dict) and payload.get("error"):
-        raise RuntimeError(str(payload.get("reason") or payload.get("error")))
-    # Open-Meteo returns a list of result objects when multiple locations are requested.
-    if not isinstance(payload, list):
-        raise ValueError("Expected multi-location JSON array from Open-Meteo")
-    if len(payload) != len(sample):
-        raise ValueError(f"Open-Meteo returned {len(payload)} location objects for {len(sample)} requested coordinates")
+    payloads: list[dict[str, Any]] = []
+    request_urls: list[str] = []
+    request_log: list[dict[str, Any]] = []
+    stop_reason: str | None = None
+
+    for index, candidate in enumerate(sample):
+        candidate_id = str(candidate.get("id", f"sample-{index + 1}"))
+        if stop_reason is not None:
+            payloads.append({
+                "error": True,
+                "reason": "Request not attempted because the previous ERA5 request failed; no duplicate retry was made.",
+                "not_attempted": True,
+                "previous_error": stop_reason[:800],
+            })
+            request_log.append({
+                "candidate_id": candidate_id,
+                "status": "not_attempted_after_previous_error",
+                "latitude": float(candidate["latitude"]),
+                "longitude": float(candidate["longitude"]),
+            })
+            continue
+
+        params = {
+            **common_params,
+            "latitude": f"{float(candidate['latitude']):.5f}",
+            "longitude": f"{float(candidate['longitude']):.5f}",
+        }
+        try:
+            response = http.get(API, params=params, timeout=(30, 600))
+            request_url = getattr(response, "url", None)
+            request_urls.append(request_url or "")
+            try:
+                payload = response.json()
+            except Exception:
+                payload = {
+                    "error": True,
+                    "reason": "Provider response was not valid JSON.",
+                    "response_preview": str(getattr(response, "text", ""))[:1800],
+                }
+
+            status_code = int(getattr(response, "status_code", 200))
+            if status_code < 200 or status_code >= 300:
+                if not isinstance(payload, dict):
+                    payload = {"provider_payload": payload}
+                payload["error"] = True
+                payload["http_status"] = status_code
+                payload.setdefault("reason", "Open-Meteo returned a non-success HTTP status.")
+                payload["response_preview"] = str(getattr(response, "text", ""))[:1800]
+                stop_reason = f"HTTP {status_code}: {payload.get('reason')}"
+
+            if isinstance(payload, dict) and payload.get("error"):
+                payload.setdefault("http_status", status_code)
+                stop_reason = stop_reason or str(payload.get("reason") or "Provider returned an error object.")
+
+            payloads.append(payload if isinstance(payload, dict) else {"error": True, "reason": "Expected a single-location JSON object.", "provider_payload": payload})
+            request_log.append({
+                "candidate_id": candidate_id,
+                "status": "provider_error" if stop_reason else "retrieved",
+                "http_status": status_code,
+                "request_url": request_url,
+                "latitude": float(candidate["latitude"]),
+                "longitude": float(candidate["longitude"]),
+                "provider_reason": payload.get("reason") if isinstance(payload, dict) else None,
+            })
+        except Exception as exc:
+            stop_reason = f"{type(exc).__name__}: {exc}"
+            payloads.append({
+                "error": True,
+                "reason": stop_reason[:1200],
+                "exception_type": type(exc).__name__,
+            })
+            request_log.append({
+                "candidate_id": candidate_id,
+                "status": "request_exception",
+                "latitude": float(candidate["latitude"]),
+                "longitude": float(candidate["longitude"]),
+                "error": stop_reason[:1200],
+            })
+
     metadata = {
-        "requested_parameters": params,
-        "request_url": request_url,
+        "requested_parameters": common_params,
+        "request_urls": request_urls,
+        "request_log": request_log,
         "estimated_free_tier_api_call_units": round(estimated_calls, 2),
         "free_tier_daily_limit_reference": "10,000 API calls/day; estimated use is calculated conservatively as locations × requested days / 14.",
-        "response_location_count": len(payload),
+        "attempted_location_count": len(request_urls),
+        "logged_sample_count": len(request_log),
+        "not_attempted_location_count": sum(
+            row.get("status") == "not_attempted_after_previous_error" for row in request_log
+        ),
+        "returned_payload_count": len(payloads),
+        "stop_reason": stop_reason,
+        "request_strategy": "One ERA5 request per candidate centre; stop after first provider or transport error and preserve explicit not-attempted records for the remaining sample.",
     }
-    return payload, request_url, metadata
-
+    return payloads, request_urls, metadata
 
 def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
         session: requests.Session | None = None, fetched_at_utc: str | None = None,
@@ -443,11 +523,12 @@ def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
     request_error: str | None = None
     request_meta: dict[str, Any] = {}
     try:
-        payloads, request_url, request_meta = fetch_era5(sample, session=session)
+        payloads, request_urls, request_meta = fetch_era5(sample, session=session)
+        request_error = request_meta.get("stop_reason")
         if raw_output is not None:
             raw_output.parent.mkdir(parents=True, exist_ok=True)
             raw_document = json.dumps(
-                {"request_url": request_url, "responses": payloads},
+                {"request_urls": request_urls, "request_log": request_meta.get("request_log", []), "responses": payloads},
                 sort_keys=True, separators=(",", ":"), allow_nan=False,
             ).encode("utf-8")
             with raw_output.open("wb") as compressed_file:
@@ -552,7 +633,7 @@ def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
             "ERA5 and NASA POWER are model-based reanalyses; neither is local station ground truth.",
             "ERA5 uses 0.25-degree (~25 km) grid cells; 5.55-km candidate windows are smaller than the climate support.",
             "Open-Meteo cell_selection=nearest and elevation=nan are used to select the nearest grid cell and disable DEM-based statistical downscaling.",
-            "The original multi-location daily API response is preserved as a compressed, SHA-256-checksummed source artifact; the summary JSON retains derived annual statistics and grid-cell coordinates.",
+            "Each single-location daily API response or provider error body is preserved in a compressed, SHA-256-checksummed source artifact; the summary JSON retains derived annual statistics and grid-cell coordinates.",
             "The sample includes every current POWER climate failure and four systematic passing controls per target; it is deliberately stratified and not representative.",
             "The heuristic thresholds were not calibrated against planetary environments, field observations or expert labels.",
             "This does not establish precipitation, brine, subsurface water/ice, surface moisture, dust flux or mission suitability.",
