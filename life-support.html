@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Source-linked NASA OSDR crop, regolith-simulant and space-habitat evidence integrated into the ANALOG-X Moon and Mars experiment planning workflow.">
+<meta name="theme-color" content="#061321">
+<title>ANALOG-X | Space Crops & Life-Support Evidence</title>
+<style>
+:root{color-scheme:dark;--bg:#061321;--panel:#0a1d2b;--panel2:#10293a;--line:#20465a;--text:#edf6f8;--muted:#a0b7c2;--cyan:#65d9e8;--mint:#75d6b9;--gold:#e3bd80;--red:#efa594}
+*{box-sizing:border-box}body{margin:0;background:#020912;color:var(--text);font:14px/1.58 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#85dff0;text-decoration:none}a:hover{text-decoration:underline;color:#d1f7fc}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.14em}.mark{height:35px;width:35px;border:1px solid #2c7283;border-radius:9px;display:grid;place-items:center;color:var(--cyan)}.nav{font-size:11px;color:var(--muted)}.nav a{margin-left:14px}.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:900;margin:32px 0 12px}h1{font-size:clamp(34px,5vw,58px);line-height:1.03;letter-spacing:-.055em;max-width:900px;margin:0}h2{font-size:24px;letter-spacing:-.04em;margin:0 0 9px}h3{font-size:16px;line-height:1.25;margin:0}h4{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#91c9d6;margin:17px 0 6px}.lede{max-width:880px;font-size:16px;color:#b6cbd3;margin:17px 0 20px}.scope{background:#211e16;border:1px solid #665332;border-left:3px solid var(--gold);border-radius:8px;padding:13px 15px;color:#ead9b7;font-size:12px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0 28px}.stat,.panel,.study{border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#0c2434,#081724)}.stat{padding:13px}.stat strong{display:block;font-size:23px}.stat span{font-size:10px;color:var(--muted)}.panel{padding:17px;margin:25px 0}.panelhead{display:flex;justify-content:space-between;gap:12px;align-items:start}.sub{font-size:12px;color:var(--muted);max-width:920px;margin:0 0 14px}.status{border:1px solid #496a76;border-radius:6px;padding:5px 8px;color:#cce3e8;font-size:9px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}.status.ready{border-color:#287565;color:#87e2c2}.status.partial{border-color:#795f36;color:#efd09c}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.filters input,.filters select{background:#061623;border:1px solid #2b4c5c;border-radius:6px;color:#eaf5f8;padding:9px 10px;font:inherit;font-size:11px;min-height:37px}.filters input{flex:1;min-width:200px}.filters select{min-width:130px}.studygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.study{padding:17px;min-width:0}.studyhead{display:flex;justify-content:space-between;align-items:start;gap:12px}.accession{font:10px ui-monospace,monospace;color:var(--cyan);letter-spacing:.08em}.study h3{margin:6px 0 8px}.tagrow{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.tag{font-size:9px;border:1px solid #3b5e6a;border-radius:5px;padding:3px 6px;color:#b9d9df}.tag.green{border-color:#2c705d;color:#92dfc6}.tag.gold{border-color:#78603a;color:#efd3a1}.study p{font-size:11px;color:#b4c8d1;margin:7px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail{border-top:1px solid #1c3d4e;padding-top:9px;margin-top:11px}.detail p{margin:5px 0}.detail b{color:#e0edf1}.links{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:12px;font-size:10px}.links a{border-bottom:1px solid #3d7181;padding-bottom:2px}.api{font-size:10px;color:#8faab6}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #355565;border-radius:9px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.step{border:1px solid #254b5c;border-radius:8px;padding:11px;background:#071c2a}.step strong{display:block;color:#d4eef1;font-size:11px}.step span{font-size:10px;color:var(--muted)}.foot{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:#7896a4;font-size:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{padding:17px 12px 50px}.top{align-items:flex-start;flex-direction:column}.nav a{margin:0 12px 0 0}.stats,.studygrid{grid-template-columns:1fr 1fr}.cols,.flow{grid-template-columns:1fr 1fr}}@media(max-width:520px){.stats,.studygrid,.cols,.flow{grid-template-columns:1fr}.studyhead{flex-direction:column}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="./index.html"><span class="mark">AX</span><span>ANALOG-X <small style="display:block;color:#7895a4;font-size:8px;letter-spacing:.12em;margin-top:3px">SPACE CROPS & LIFE-SUPPORT EVIDENCE</small></span></a><nav class="nav"><a href="./index.html">Mission Control</a><a href="./mission-architecture.html">Mission crosswalk</a><a href="./crewops.html">CrewOps</a><a href="./demo.html">Seven-slide demo</a></nav></header>
+<div class="kicker">NASA Open Science Data Repository · biological & habitat evidence</div>
+<h1>Connect planetary surface research to the systems that keep a crew alive.</h1>
+<p class="lede">ANALOG-X now connects lunar-regolith crop experiments, ISS plant systems, Antarctic greenhouse operations and plant-response studies to a source-linked research planning layer for Moon and Mars missions. This complements terrain analog work: it does not turn a landform ranking into an agricultural suitability score.</p>
+<div class="scope"><b>Scientific boundary:</b> OSDR studies are not evidence that crops can grow on the Moon or Mars. OSD-750 uses lunar regolith simulant in a ground study; OSD-772/773 are ISS spaceflight studies; OSD-895 is an Antarctic Earth analogue greenhouse; OSD-948 is a short-duration suborbital plant-response study. Their measurements support experiment design and systems questions only. No raw omics or human data files are downloaded by this catalogue.</div>
+<div class="stats">
+ <div class="stat"><strong id="studyCount">5</strong><span>curated OSDR studies</span></div>
+ <div class="stat"><strong id="metadataCount">Pending</strong><span>NASA metadata records retrieved</span></div>
+ <div class="stat"><strong id="fileCount">Pending</strong><span>file inventory records indexed</span></div>
+ <div class="stat"><strong>0</strong><span>raw biological files downloaded by this module</span></div>
+</div>
+<section class="panel">
+ <div class="panelhead"><div><p class="kicker" style="margin:0 0 7px">01 / Evidence inventory</p><h2>Five records, distinct scientific roles.</h2></div><span id="catalogueStatus" class="status partial">Curated seed · live API refresh pending</span></div>
+ <p class="sub">Study-level metadata and file-list inventories are retrieved from NASA's public API. File-level licence and access terms still apply. When a live API snapshot is not available offline, this page falls back to the curated source-linked seed.</p>
+ <div class="filters">
+  <input id="search" type="search" placeholder="Search accession, organism, assay, target or question" aria-label="Search OSDR studies">
+  <select id="target"><option value="all">All mission contexts</option><option value="Moon">Moon relevance</option><option value="Mars">Mars relevance</option></select>
+  <select id="kind"><option value="all">All evidence roles</option><option value="ground">Ground / Earth analogue</option><option value="spaceflight">Spaceflight</option><option value="suborbital">Suborbital</option></select>
+ </div>
+ <div id="studies" class="studygrid" aria-live="polite"><div class="empty">Loading the OSDR catalogue…</div></div>
+ <p class="api" id="inventoryNote">The catalogue links to NASA's official study, metadata and file endpoints. This module indexes records only; it does not claim a new omics result.</p>
+</section>
+<section class="panel">
+ <p class="kicker" style="margin:0 0 7px">02 / Mission experiment crosswalk</p><h2>From evidence to an Earth-testable question.</h2>
+ <p class="sub">Each link is a research pathway, not a claim of physical equivalence. The next step is to define an explicit experiment, collect paired measurements and preserve the failure boundary.</p>
+ <div class="flow">
+  <div class="step"><strong>Moon · regolith substrate</strong><span>OSD-750 → test simulant composition, amendment and plant-response endpoints on Earth.</span></div>
+  <div class="step"><strong>Habitat · water & nutrients</strong><span>OSD-773 → test recirculation, nutrient delivery, leakage, root-zone monitoring and microbial samples.</span></div>
+  <div class="step"><strong>Mars · habitat operations</strong><span>OSD-895 → use Antarctic greenhouse records to plan environmental-control and crop-biomass trials.</span></div>
+  <div class="step"><strong>Crew · bio-monitoring</strong><span>OSD-772/948 → design microbial and timepoint sampling with full provenance and QA.</span></div>
+ </div>
+</section>
+<section class="panel">
+ <p class="kicker" style="margin:0 0 7px">03 / What this changes inside ANALOG-X</p><h2>Terrain evidence remains separate from biological evidence.</h2>
+ <div class="cols">
+  <div class="detail"><h4>Best Use of Science</h4><p><b>Before:</b> terrain, climate and geomorphic process analogs identify where field studies might be useful.</p><p><b>Added:</b> a measurable crop/habitat research plan, with explicit distinctions among regolith simulant, ISS microgravity, Antarctic greenhouse operations and suborbital response windows.</p></div>
+  <div class="detail"><h4>Best Use of Data</h4><p><b>Added:</b> five NASA study accessions, linked metadata and file APIs, per-study assay/organism context, paginated file-inventory state and a checksummed raw API-response archive.</p><p><b>Not claimed:</b> integrated or harmonized biological measurements, gene-expression discoveries, crop-yield predictions or validated life-support closure.</p></div>
+ </div>
+</section>
+<section class="panel">
+ <p class="kicker" style="margin:0 0 7px">04 / Research workflow</p><h2>How an evidence-to-experiment loop works.</h2>
+ <div class="flow">
+  <div class="step"><strong>1 · Select a study question</strong><span>Choose substrate response, crop/habitat microbiome, nutrient recovery or time-resolved stress response.</span></div>
+  <div class="step"><strong>2 · Audit metadata</strong><span>Verify study version, sample identifiers, factor levels, assay, file format, license and missingness.</span></div>
+  <div class="step"><strong>3 · Define the Earth experiment</strong><span>Specify treatment controls, environmental sensors, sampling intervals, biological endpoints and QA.</span></div>
+  <div class="step"><strong>4 · Review transfer limits</strong><span>Separate Earth test results from lunar/Mars gravity, radiation, atmosphere, dust and regolith conditions.</span></div>
+ </div>
+ <p class="sub" style="margin-top:14px">Open the <a href="./crewops.html">CrewOps Life-support crop systems tabletop scenario</a> to plan tasks, tool/time budgets, source review and a local evidence handover. The scenario is a research rehearsal, not approved astronaut or life-support training.</p>
+</section>
+<footer class="foot"><span>ANALOG-X · OSDR metadata catalogue · Independent research prototype, not a NASA product</span><span><a href="https://science.nasa.gov/biological-physical/data/osdr/" target="_blank" rel="noopener">NASA OSDR</a> · <a href="./docs/OSDR_LIFE_SUPPORT_EVIDENCE.md">Method and limitations</a></span></footer>
+</div><script src="./assets/analogx-life-support.js" defer></script></body></html>
