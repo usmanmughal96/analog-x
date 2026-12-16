@@ -1,0 +1,3420 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X NASA OSDR API acquisition snapshot",
+  "accession": "OSD-856",
+  "retrieved_at_utc": "2026-12-16T17:56:29+00:00",
+  "source_study_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-856",
+  "metadata": {
+    "url": "https://osdr.nasa.gov/osdr/data/osd/meta/856",
+    "http_status": 200,
+    "response_sha256": "83f45948af72d8471880673e4d09f1e7a630acbe0fba5bf33b63ffb26b16f36f",
+    "payload_root_type": "dict",
+    "payload": {
+      "hits": 1,
+      "input": "856",
+      "study": {
+        "OSD-856": {
+          "comments": [],
+          "ontologySourceReferences": [
+            {
+              "comments": [],
+              "description": "Experimental Factor Ontology",
+              "file": "http://data.bioontology.org/ontologies/EFO",
+              "name": "EFO",
+              "version": "132"
+            },
+            {
+              "comments": [],
+              "description": "",
+              "file": "",
+              "name": "NCIT",
+              "version": ""
+            },
+            {
+              "comments": [],
+              "description": "",
+              "file": "",
+              "name": "CRO",
+              "version": ""
+            },
+            {
+              "comments": [],
+              "description": "Ontology for Biomedical Investigations",
+              "file": "http://data.bioontology.org/ontologies/OBI",
+              "name": "OBI",
+              "version": "29"
+            }
+          ],
+          "people": [],
+          "publications": [],
+          "studies": [
+            {
+              "assays": [
+                {
+                  "characteristicCategories": [],
+                  "comments": [],
+                  "dataFiles": [],
+                  "filename": "a_OSD-856_germination-and-growth-assesment_plant-material-biomass_lunar receiving laboratory.txt",
+                  "materials": {
+                    "otherMaterials": [],
+                    "samples": [
+                      {
+                        "@id": "#sample/140343144645488",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          }
+                        ],
+                        "name": "Variety11_OakLeaf_exposedLunarSoil_005_100mg"
+                      },
+                      {
+                        "@id": "#sample/140343144646544",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          }
+                        ],
+                        "name": "Variety11_OakLeaf_exposedLunarSoil_005_2000mg"
+                      },
+                      {
+                        "@id": "#sample/140343144648608",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          }
+                        ],
+                        "name": "Variety11_OakLeaf_exposedLunarSoil_005_500mg"
+                      },
+                      {
+                        "@id": "#sample/140343144645584",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          }
+                        ],
+                        "name": "Variety17_PrizeHead_exposedLunarSoil_005_100mg"
+                      },
+                      {
+                        "@id": "#sample/140343153007536",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          }
+                        ],
+                        "name": "Variety17_PrizeHead_exposedLunarSoil_005_2000mg"
+                      },
+                      {
+                        "@id": "#sample/140343153006240",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          }
+                        ],
+                        "name": "Variety17_PrizeHead_exposedLunarSoil_005_500mg"
+                      },
+                      {
+                        "@id": "#sample/140343144645776",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          }
+                        ],
+                        "name": "Variety8_GrandRapids_exposedLunarSoil_005_100mg"
+                      },
+                      {
+                        "@id": "#sample/140343144644768",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          }
+                        ],
+                        "name": "Variety8_GrandRapids_exposedLunarSoil_005_2000mg"
+                      },
+                      {
+                        "@id": "#sample/140343144647840",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          }
+                        ],
+                        "name": "Variety8_GrandRapids_exposedLunarSoil_005_500mg"
+                      },
+                      {
+                        "@id": "#sample/140343144645152",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          }
+                        ],
+                        "name": "Variety9_FordHook_exposedLunarSoil_005_100mg"
+                      },
+                      {
+                        "@id": "#sample/140343144646256",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          }
+                        ],
+                        "name": "Variety9_FordHook_exposedLunarSoil_005_2000mg"
+                      },
+                      {
+                        "@id": "#sample/140343144645056",
+                        "characteristics": [
+                          {
+                            "category": {
+                              "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                            },
+                            "value": {
+                              "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                              "annotationValue": "Lactuca sativa",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                            },
+                            "value": {
+                              "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                              "annotationValue": "Cells, Cultured",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                              "termSource": ""
+                            }
+                          },
+                          {
+                            "category": {
+                              "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                            },
+                            "value": "Burpees"
+                          },
+                          {
+                            "category": {
+                              "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                            },
+                            "value": "Simulated lunar soil lot #005"
+                          },
+                          {
+                            "category": {
+                              "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                            },
+                            "value": {
+                              "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                              "annotationValue": "Plant Leaves",
+                              "comments": [],
+                              "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                              "termSource": ""
+                            }
+                          }
+                        ],
+                        "derivesFrom": [],
+                        "factorValues": [
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                            }
+                          },
+                          {
+                            "@id": "",
+                            "category": {
+                              "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                            },
+                            "unit": {
+                              "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                            }
+                          }
+                        ],
+                        "name": "Variety9_FordHook_exposedLunarSoil_005_500mg"
+                      }
+                    ],
+                    "sources": []
+                  },
+                  "measurementType": {
+                    "@id": "bGTeolQxVZOAbV5mu45aUmbe7rv8CGnNUWWDJVtG",
+                    "annotationValue": "Germination and Growth Assesment",
+                    "comments": [],
+                    "termAccession": "http://purl.obolibrary.org/obo/GO_0009791",
+                    "termSource": ""
+                  },
+                  "processSequence": [
+                    {
+                      "@id": "#process/140342303697216",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068092400"
+                      },
+                      "inputs": [
+                        {
+                          "@id": "#sample/140343144645776"
+                        },
+                        {
+                          "@id": "#sample/140343144647840"
+                        },
+                        {
+                          "@id": "#sample/140343144644768"
+                        },
+                        {
+                          "@id": "#sample/140343144645152"
+                        },
+                        {
+                          "@id": "#sample/140343144645056"
+                        },
+                        {
+                          "@id": "#sample/140343144646256"
+                        },
+                        {
+                          "@id": "#sample/140343144645488"
+                        },
+                        {
+                          "@id": "#sample/140343144648608"
+                        },
+                        {
+                          "@id": "#sample/140343144646544"
+                        },
+                        {
+                          "@id": "#sample/140343144645584"
+                        },
+                        {
+                          "@id": "#sample/140343153006240"
+                        },
+                        {
+                          "@id": "#sample/140343153007536"
+                        }
+                      ],
+                      "nextProcess": {
+                        "@id": "#process/140343153703136"
+                      },
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343068093360"
+                          },
+                          "value": "buffered hypochlorite-Triton X-100"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343068092256"
+                          },
+                          "value": "agar media"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343068092304"
+                          },
+                          "unit": {
+                            "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju"
+                          },
+                          "value": "25"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343068091104"
+                          },
+                          "value": "50"
+                        }
+                      ],
+                      "performer": ""
+                    },
+                    {
+                      "@id": "#process/140342303695248",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": "0.267"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140342303698176",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".027"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140342303696640",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".016"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343149808944",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".206"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343161296784",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".07"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343161296928",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".053"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343161294912",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".406"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343161298128",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".097"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343161298560",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".041"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343161296880",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".162"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343153701120",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".105"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    },
+                    {
+                      "@id": "#process/140343153703136",
+                      "comments": [],
+                      "date": "",
+                      "executesProtocol": {
+                        "@id": "#140343068094272"
+                      },
+                      "inputs": [],
+                      "outputs": [],
+                      "parameterValues": [
+                        {
+                          "category": {
+                            "@id": "#140343141370752"
+                          },
+                          "unit": {
+                            "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                          },
+                          "value": "4"
+                        },
+                        {
+                          "category": {
+                            "@id": "#140343141370368"
+                          },
+                          "unit": {
+                            "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                          },
+                          "value": ".074"
+                        }
+                      ],
+                      "performer": "",
+                      "previousProcess": {
+                        "@id": "#process/140342303697216"
+                      }
+                    }
+                  ],
+                  "technologyPlatform": "Lunar Receiving Laboratory",
+                  "technologyType": {
+                    "@id": "GJWJm7NVBW15a12tGsATNCGzAVb11qGubyQ5Qvp8",
+                    "annotationValue": "Plant Material Biomass",
+                    "comments": [],
+                    "termAccession": "http://purl.dataone.org/odo/ECSO_00001148",
+                    "termSource": ""
+                  },
+                  "unitCategories": [
+                    {
+                      "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju",
+                      "annotationValue": "degree Celsius",
+                      "comments": [],
+                      "termAccession": "http://purl.obolibrary.org/obo/UO_0000027",
+                      "termSource": ""
+                    },
+                    {
+                      "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59",
+                      "annotationValue": "milligram",
+                      "comments": [],
+                      "termAccession": "http://purl.obolibrary.org/obo/UO_0000022",
+                      "termSource": ""
+                    },
+                    {
+                      "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4",
+                      "annotationValue": "week",
+                      "comments": [],
+                      "termAccession": "http://purl.obolibrary.org/obo/UO_0000034",
+                      "termSource": ""
+                    }
+                  ]
+                }
+              ],
+              "characteristicCategories": [
+                {
+                  "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30",
+                  "characteristicType": {
+                    "@id": "LHmZyms6bEdkUL5QaHV42kuzI1ImB8hJYAjcA0Wu",
+                    "annotationValue": "Material Type",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": ""
+                  }
+                },
+                {
+                  "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi",
+                  "characteristicType": {
+                    "@id": "mlZb2gHEWcShWNCdbe4vOMc8yyux2QmLr9Ip5N4s",
+                    "annotationValue": "Organism",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": ""
+                  }
+                },
+                {
+                  "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc",
+                  "characteristicType": {
+                    "@id": "CerfjmOihz7X33ban2DuK6bS1mhEnYrsPeY49f9u",
+                    "annotationValue": "Seed Source",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": ""
+                  }
+                },
+                {
+                  "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja",
+                  "characteristicType": {
+                    "@id": "QW4PljkDh9h2DrfBxJV86oS6YnyPEPLIhZD0iVdU",
+                    "annotationValue": "Soil Type",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": ""
+                  }
+                },
+                {
+                  "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA",
+                  "characteristicType": {
+                    "@id": "Cp0sFLsqfKUfk0YyXq7uhPWVxqTxjqKwNollzOnk",
+                    "annotationValue": "cell type",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": ""
+                  }
+                }
+              ],
+              "comments": [
+                {
+                  "name": "Acknowledgments",
+                  "value": "The authors are indebted to W. E. Bolton, E. P. Carranza, J. B. Dorsey, Nina Gehring, J. R. Martin, W. B. Nance, and H. C. Sweet, for technical assistance. NASA Life Science Data Archive Media Migration Project OSDR Deputy Project Manager OSDR Curation Lead Enterprise Multimedia and Integrated Technical Services (eMITS) Data and Document Conservation eMITS Photo Operations JSC Medical Library JSC Science and Technical Information Center NASA Archives"
+                },
+                {
+                  "name": "DOI",
+                  "value": "10.26030/mzxb-gk82"
+                },
+                {
+                  "name": "Data Source Accession",
+                  "value": ""
+                },
+                {
+                  "name": "Data Source Link",
+                  "value": ""
+                },
+                {
+                  "name": "Experiment Platform",
+                  "value": ""
+                },
+                {
+                  "name": "Flight Program",
+                  "value": "Apollo Program"
+                },
+                {
+                  "name": "Funding",
+                  "value": "Contract: NAS 9-10947, NSR 09-051-001, NAS 9-12050, Technical Proposal No. BB321-55-407P"
+                },
+                {
+                  "name": "Identifiers",
+                  "value": ""
+                },
+                {
+                  "name": "Managing NASA Center",
+                  "value": "Johnson Space Center (JSC)"
+                },
+                {
+                  "name": "Mission End",
+                  "value": ""
+                },
+                {
+                  "name": "Mission Link",
+                  "value": ""
+                },
+                {
+                  "name": "Mission Name",
+                  "value": ""
+                },
+                {
+                  "name": "Mission Start",
+                  "value": ""
+                },
+                {
+                  "name": "Project Identifier",
+                  "value": "Simulated_Environmental_Factors"
+                },
+                {
+                  "name": "Project Link",
+                  "value": "https://osdr.nasa.gov/bio/repo/data/experiments/OS-944"
+                },
+                {
+                  "name": "Project Title",
+                  "value": "OS-944"
+                },
+                {
+                  "name": "Project Type",
+                  "value": "Ground Study"
+                },
+                {
+                  "name": "Space Program",
+                  "value": "NASA"
+                },
+                {
+                  "name": "Study Grant Number",
+                  "value": ""
+                }
+              ],
+              "description": "The following general conclusions can be made concerning the use of tissue culture for assaying the effects of mineral elements from simulated lunar soil or other mineral samples: The method used here is a very sensitive one for showing that soluble materials are reaching the tissue explant. The effects found (inhibiting) are very probably caused by excess toxic materials or competition of non-essential elements with essential elements rather than pH changes because previously pH has been found- to have relatively little effect over a wide range. Any stimulatory effect of the simulated lunar soil will probably appear at concentrations below those used in these experiments. If this is the case, the method is much less wasteful of mineral materials than methods in which pre-grown callus is treated with mineral materials.  Measurements of uptake of minerals will be difficult in this system because of the relatively small growth obtainable from the tissue and also because of the apparently large background of minerals contributed by the purified agar.",
+              "factors": [
+                {
+                  "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv",
+                  "comments": [],
+                  "factorName": "Treatment",
+                  "factorType": {
+                    "@id": "2vaPiOMkPUnfN8Vkc95cEFHKvCF14z2Z1cZ35zA8",
+                    "annotationValue": "treatment",
+                    "comments": [],
+                    "termAccession": "http://www.ebi.ac.uk/efo/EFO_0000727",
+                    "termSource": "EFO"
+                  }
+                },
+                {
+                  "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV",
+                  "comments": [],
+                  "factorName": "Strain",
+                  "factorType": {
+                    "@id": "y3C7nDodAcd68gkukcKPgivJU5zvboqTSKOodqBv",
+                    "annotationValue": "strain",
+                    "comments": [],
+                    "termAccession": "http://www.ebi.ac.uk/efo/EFO_0005135",
+                    "termSource": "EFO"
+                  }
+                }
+              ],
+              "identifier": "OSD-856",
+              "materials": {
+                "otherMaterials": [],
+                "samples": [
+                  {
+                    "@id": "#sample/140343144645488",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      }
+                    ],
+                    "name": "Variety11_OakLeaf_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#sample/140343144646544",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      }
+                    ],
+                    "name": "Variety11_OakLeaf_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#sample/140343144648608",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      }
+                    ],
+                    "name": "Variety11_OakLeaf_exposedLunarSoil_005_500mg"
+                  },
+                  {
+                    "@id": "#sample/140343144645584",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      }
+                    ],
+                    "name": "Variety17_PrizeHead_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#sample/140343153007536",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      }
+                    ],
+                    "name": "Variety17_PrizeHead_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#sample/140343153006240",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      }
+                    ],
+                    "name": "Variety17_PrizeHead_exposedLunarSoil_005_500mg"
+                  },
+                  {
+                    "@id": "#sample/140343144645776",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      }
+                    ],
+                    "name": "Variety8_GrandRapids_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#sample/140343144644768",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      }
+                    ],
+                    "name": "Variety8_GrandRapids_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#sample/140343144647840",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      }
+                    ],
+                    "name": "Variety8_GrandRapids_exposedLunarSoil_005_500mg"
+                  },
+                  {
+                    "@id": "#sample/140343144645152",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      }
+                    ],
+                    "name": "Variety9_FordHook_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#sample/140343144646256",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      }
+                    ],
+                    "name": "Variety9_FordHook_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#sample/140343144645056",
+                    "characteristics": [
+                      {
+                        "category": {
+                          "@id": "399SzhBQzExSjIr4pjc31bssabQKEbyJxfwbrlYi"
+                        },
+                        "value": {
+                          "@id": "sLRdyLufjbn9lp6jwBju8hdp85URny9z3XUAKcft",
+                          "annotationValue": "Lactuca sativa",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/NCBITAXON/4236",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "49juZ4FGB57I9ooIymVnW2cIJgBOgOHjamafkg30"
+                        },
+                        "value": {
+                          "@id": "mQl7CYsOKuOv9Svio4asDJEfUmYCsM5yM3WB9JIV",
+                          "annotationValue": "Cells, Cultured",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D002478",
+                          "termSource": ""
+                        }
+                      },
+                      {
+                        "category": {
+                          "@id": "tGjaSnyIeXuIaMX6DhIW4g60YpbxMfTdxICNasbc"
+                        },
+                        "value": "Burpees"
+                      },
+                      {
+                        "category": {
+                          "@id": "MZGL9fq2TOA5EbL4zBrgud8wp1KhXuwDvDgIsAja"
+                        },
+                        "value": "Simulated lunar soil lot #005"
+                      },
+                      {
+                        "category": {
+                          "@id": "dFCQ68SfXpZ2u9e3OnamUgPmR3uxAK3EOPor5wKA"
+                        },
+                        "value": {
+                          "@id": "T012pu7yyYdmscfSxIZ19q92HLwyWBvuqH7MtzHi",
+                          "annotationValue": "Plant Leaves",
+                          "comments": [],
+                          "termAccession": "http://purl.bioontology.org/ontology/MESH/D018515",
+                          "termSource": ""
+                        }
+                      }
+                    ],
+                    "derivesFrom": [],
+                    "factorValues": [
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "PMLzDWQfRP9K224hp4bUjTWbKw1ffmvFwDPyruhV"
+                        }
+                      },
+                      {
+                        "@id": "",
+                        "category": {
+                          "@id": "HlUutG0SpD2sfyXCKeTlpPgnzuEO9NtiC1XEjxZv"
+                        },
+                        "unit": {
+                          "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59"
+                        }
+                      }
+                    ],
+                    "name": "Variety9_FordHook_exposedLunarSoil_005_500mg"
+                  }
+                ],
+                "sources": [
+                  {
+                    "@id": "#source/140343141371856",
+                    "characteristics": [],
+                    "name": "Variety11_OakLeaf_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#source/140343144647408",
+                    "characteristics": [],
+                    "name": "Variety11_OakLeaf_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#source/140343141369744",
+                    "characteristics": [],
+                    "name": "Variety11_OakLeaf_exposedLunarSoil_005_500mg"
+                  },
+                  {
+                    "@id": "#source/140343144645392",
+                    "characteristics": [],
+                    "name": "Variety17_PrizeHead_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#source/140343144648464",
+                    "characteristics": [],
+                    "name": "Variety17_PrizeHead_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#source/140343144647744",
+                    "characteristics": [],
+                    "name": "Variety17_PrizeHead_exposedLunarSoil_005_500mg"
+                  },
+                  {
+                    "@id": "#source/140343141369792",
+                    "characteristics": [],
+                    "name": "Variety8_GrandRapids_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#source/140343141369360",
+                    "characteristics": [],
+                    "name": "Variety8_GrandRapids_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#source/140343141369552",
+                    "characteristics": [],
+                    "name": "Variety8_GrandRapids_exposedLunarSoil_005_500mg"
+                  },
+                  {
+                    "@id": "#source/140343141371616",
+                    "characteristics": [],
+                    "name": "Variety9_FordHook_exposedLunarSoil_005_100mg"
+                  },
+                  {
+                    "@id": "#source/140343141369408",
+                    "characteristics": [],
+                    "name": "Variety9_FordHook_exposedLunarSoil_005_2000mg"
+                  },
+                  {
+                    "@id": "#source/140343141368256",
+                    "characteristics": [],
+                    "name": "Variety9_FordHook_exposedLunarSoil_005_500mg"
+                  }
+                ]
+              },
+              "people": [
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Principal Plant Pathologist, U. S. Department of Agriculture, Forest Service, and NASA, Manned Spacecraft Center",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "Charles",
+                  "lastName": "Walkinshaw",
+                  "midInitials": "H",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "baYrMW8vcHejQkHX86urUS5YXoYbjSvEnSyhsixm",
+                      "annotationValue": "pathologist",
+                      "comments": [],
+                      "termAccession": "http://www.ebi.ac.uk/efo/EFO_0009738",
+                      "termSource": "EFO"
+                    }
+                  ]
+                },
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Group Supervisor, Chemical Analysis Laboratory, Brown and Northrop",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "Pratt",
+                  "lastName": "Johnson",
+                  "midInitials": "H",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "3qGs4NlkiSj6AKmksz5XzY04I8jhySwfnuxixInP",
+                      "annotationValue": "supervision role",
+                      "comments": [],
+                      "termAccession": "http://purl.org/credit/ontology",
+                      "termSource": "CRO"
+                    }
+                  ]
+                },
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Senior Research Analyst, Northrop Services Inc.",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "Gene",
+                  "lastName": "Bozarth",
+                  "midInitials": "A",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "Cm12jNwzGbr1M451gFNmVlzQhe8dWLzDE6kXGXV8",
+                      "annotationValue": "formal analysis role",
+                      "comments": [],
+                      "termAccession": "http://purl.org/credit/ontology",
+                      "termSource": "CRO"
+                    }
+                  ]
+                },
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Lunar Receiving Laboratory, Lyndon B. Johnson Space Center",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "S.",
+                  "lastName": "Venketeswaran",
+                  "midInitials": "",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "3qGs4NlkiSj6AKmksz5XzY04I8jhySwfnuxixInP",
+                      "annotationValue": "supervision role",
+                      "comments": [],
+                      "termAccession": "http://purl.org/credit/ontology",
+                      "termSource": "CRO"
+                    }
+                  ]
+                },
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Lunar Receiving Laboratory, Lyndon B. Johnson Space Center",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "P.",
+                  "lastName": "Covington",
+                  "midInitials": "A.",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "Sh7WyjYDmb1HmqwoBuIW3rEUQi3UkEoDdYjXWnPl",
+                      "annotationValue": "investigation role",
+                      "comments": [],
+                      "termAccession": "http://purl.org/credit/ontology",
+                      "termSource": "CRO"
+                    }
+                  ]
+                },
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Texas A and M University",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "Robert",
+                  "lastName": "Halliwell",
+                  "midInitials": "S",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "Sh7WyjYDmb1HmqwoBuIW3rEUQi3UkEoDdYjXWnPl",
+                      "annotationValue": "investigation role",
+                      "comments": [],
+                      "termAccession": "http://purl.org/credit/ontology",
+                      "termSource": "CRO"
+                    }
+                  ]
+                },
+                {
+                  "@id": "",
+                  "address": "",
+                  "affiliation": "Texas A and M University",
+                  "comments": [],
+                  "email": "",
+                  "fax": "",
+                  "firstName": "William",
+                  "lastName": "Kuykendall",
+                  "midInitials": "",
+                  "phone": "",
+                  "roles": [
+                    {
+                      "@id": "Cm12jNwzGbr1M451gFNmVlzQhe8dWLzDE6kXGXV8",
+                      "annotationValue": "formal analysis role",
+                      "comments": [],
+                      "termAccession": "http://purl.org/credit/ontology",
+                      "termSource": "CRO"
+                    }
+                  ]
+                }
+              ],
+              "processSequence": [
+                {
+                  "@id": "#process/140343151511920",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343144648656"
+                  },
+                  "inputs": [
+                    {
+                      "@id": "#sample/140343144645776"
+                    },
+                    {
+                      "@id": "#sample/140343144647840"
+                    },
+                    {
+                      "@id": "#sample/140343144644768"
+                    },
+                    {
+                      "@id": "#sample/140343144645152"
+                    },
+                    {
+                      "@id": "#sample/140343144645056"
+                    },
+                    {
+                      "@id": "#sample/140343144646256"
+                    },
+                    {
+                      "@id": "#sample/140343144645488"
+                    },
+                    {
+                      "@id": "#sample/140343144648608"
+                    },
+                    {
+                      "@id": "#sample/140343144646544"
+                    },
+                    {
+                      "@id": "#sample/140343144645584"
+                    },
+                    {
+                      "@id": "#sample/140343153006240"
+                    },
+                    {
+                      "@id": "#sample/140343153007536"
+                    }
+                  ],
+                  "nextProcess": {
+                    "@id": "#process/140343150778256"
+                  },
+                  "outputs": [],
+                  "parameterValues": [],
+                  "performer": ""
+                },
+                {
+                  "@id": "#process/140343153007584",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343144646976"
+                  },
+                  "inputs": [],
+                  "nextProcess": {
+                    "@id": "#process/140343149806496"
+                  },
+                  "outputs": [],
+                  "parameterValues": [
+                    {
+                      "category": {
+                        "@id": "#140343141708080"
+                      },
+                      "unit": {
+                        "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                      },
+                      "value": "4"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091344"
+                      },
+                      "value": "SV Basal"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091008"
+                      },
+                      "unit": {
+                        "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju"
+                      },
+                      "value": "24"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093504"
+                      },
+                      "unit": {
+                        "@id": "BFtmHv7jE1g1SEfuffoEIGHvLtR5icFOjFbLPFs8"
+                      },
+                      "value": "1.240"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093648"
+                      },
+                      "value": {
+                        "@id": "rWF2kUxskyRJgtr880YLetptpiQfMZQYMcCfn0Dw",
+                        "annotationValue": "fluorescent light",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "performer": "",
+                  "previousProcess": {
+                    "@id": "#process/140343151511920"
+                  }
+                },
+                {
+                  "@id": "#process/140343153008064",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343144646976"
+                  },
+                  "inputs": [],
+                  "nextProcess": {
+                    "@id": "#process/140343149806496"
+                  },
+                  "outputs": [],
+                  "parameterValues": [
+                    {
+                      "category": {
+                        "@id": "#140343141708080"
+                      },
+                      "unit": {
+                        "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                      },
+                      "value": "4"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091344"
+                      },
+                      "value": "SV Basal"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091008"
+                      },
+                      "unit": {
+                        "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju"
+                      },
+                      "value": "24"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093504"
+                      },
+                      "unit": {
+                        "@id": "BFtmHv7jE1g1SEfuffoEIGHvLtR5icFOjFbLPFs8"
+                      },
+                      "value": "1.005"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093648"
+                      },
+                      "value": {
+                        "@id": "rWF2kUxskyRJgtr880YLetptpiQfMZQYMcCfn0Dw",
+                        "annotationValue": "fluorescent light",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "performer": "",
+                  "previousProcess": {
+                    "@id": "#process/140343151511920"
+                  }
+                },
+                {
+                  "@id": "#process/140343151511968",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343144646976"
+                  },
+                  "inputs": [],
+                  "nextProcess": {
+                    "@id": "#process/140343149806496"
+                  },
+                  "outputs": [],
+                  "parameterValues": [
+                    {
+                      "category": {
+                        "@id": "#140343141708080"
+                      },
+                      "unit": {
+                        "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                      },
+                      "value": "4"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091344"
+                      },
+                      "value": "SV Basal"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091008"
+                      },
+                      "unit": {
+                        "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju"
+                      },
+                      "value": "24"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093504"
+                      },
+                      "unit": {
+                        "@id": "BFtmHv7jE1g1SEfuffoEIGHvLtR5icFOjFbLPFs8"
+                      },
+                      "value": "1.115"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093648"
+                      },
+                      "value": {
+                        "@id": "rWF2kUxskyRJgtr880YLetptpiQfMZQYMcCfn0Dw",
+                        "annotationValue": "fluorescent light",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "performer": "",
+                  "previousProcess": {
+                    "@id": "#process/140343151511920"
+                  }
+                },
+                {
+                  "@id": "#process/140343150778256",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343144646976"
+                  },
+                  "inputs": [],
+                  "nextProcess": {
+                    "@id": "#process/140343149806496"
+                  },
+                  "outputs": [],
+                  "parameterValues": [
+                    {
+                      "category": {
+                        "@id": "#140343141708080"
+                      },
+                      "unit": {
+                        "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4"
+                      },
+                      "value": "4"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091344"
+                      },
+                      "value": "SV Basal"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068091008"
+                      },
+                      "unit": {
+                        "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju"
+                      },
+                      "value": "24"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093504"
+                      },
+                      "unit": {
+                        "@id": "BFtmHv7jE1g1SEfuffoEIGHvLtR5icFOjFbLPFs8"
+                      },
+                      "value": "0.945"
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068093648"
+                      },
+                      "value": {
+                        "@id": "rWF2kUxskyRJgtr880YLetptpiQfMZQYMcCfn0Dw",
+                        "annotationValue": "fluorescent light",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "performer": "",
+                  "previousProcess": {
+                    "@id": "#process/140343151511920"
+                  }
+                },
+                {
+                  "@id": "#process/140343149806496",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343068091632"
+                  },
+                  "inputs": [],
+                  "nextProcess": {
+                    "@id": "#process/140343149808128"
+                  },
+                  "outputs": [],
+                  "parameterValues": [],
+                  "performer": "",
+                  "previousProcess": {
+                    "@id": "#process/140343150778256"
+                  }
+                },
+                {
+                  "@id": "#process/140343149808128",
+                  "comments": [],
+                  "date": "",
+                  "executesProtocol": {
+                    "@id": "#140343141709520"
+                  },
+                  "inputs": [],
+                  "outputs": [],
+                  "parameterValues": [
+                    {
+                      "category": {
+                        "@id": "#140343068090864"
+                      },
+                      "value": {
+                        "@id": "4STgH897IaS3XKmORTlzPJXDYN0aFvBGddNvg2qL",
+                        "annotationValue": "Not Applicable",
+                        "comments": [],
+                        "termAccession": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C48660",
+                        "termSource": "NCIT"
+                      }
+                    },
+                    {
+                      "category": {
+                        "@id": "#140343068092592"
+                      },
+                      "value": ""
+                    }
+                  ],
+                  "performer": "",
+                  "previousProcess": {
+                    "@id": "#process/140343149806496"
+                  }
+                }
+              ],
+              "protocols": [
+                {
+                  "@id": "#140343144648656",
+                  "comments": [],
+                  "components": [],
+                  "description": "Materials required are 5 or 10ml disposable plastic syringes, a piece of fine mesh nylon netting, a length of 1/8' OD vinyl tubing, a 2 liter filter flask, a one hole rubber stopper to fit the flask and a 1 ml pipette. The inside of the syringe barrel, but not the plunger, is thoroughly cleaned with chloroform and then a circle of nylon netting is welded to the inside of the closed end using a small heated rod. A short piece of vinyl tubing is pushed over the fitting leaving approximately 3/16 inch projecting beyond the tip. The plunger is replaced in the barrel. The pipette is inserted in the rubber stopper and adjusted so that when the flask is tightly stoppered the mouthpiece end of the pipette is just above the bottom of the flask. The delivery tip should then project approximately 1 inch above the top of the stopper. The flask containing 1500 ml of distilled water is autoclaved for 1 hour. The stopper and\npipette tip are covered with aluminum foil and the side arm of the flask is plugged with cotton. The syringe is loaded with 250 mg of seeds (200-250 lettuce seeds). A solution of hypochlorite is prepared in a 250\nml beaker. Sterilization is initiated by drawing the solution into the syringe and shaking rapidly to wet the seeds. After 1/2 minute the solution is expelled and replaced with fresh solution. Within the following 2 minutes\nthis is repeated four times. Seeds treated longer than 2-5 minutes are given a final change of the solution and allowed to sit until the end of treatment. To rinse the hypochlorite is expelled and distilled water is drawn from the distilled water flask through the projecting pipette tip, the vinyl tubing serving as a sealing collar. Rinsing is repeated 6 times over a period of 10 minutes.",
+                  "name": "seed sterilization",
+                  "parameters": [
+                    {
+                      "@id": "#140343144645680",
+                      "parameterName": {
+                        "@id": "3Hq6ViAPdhnUQVpmPN4g5qe1Sc2CIbQALaTc3jdF",
+                        "annotationValue": "",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "protocolType": {
+                    "@id": "9Inrav7KiAcN1QNZcTSqbzTv4wTgsPCrYMWAs6Bw",
+                    "annotationValue": "seed sterilization protocol",
+                    "comments": [],
+                    "termAccession": "https://osdr.nasa.gov/",
+                    "termSource": "EFO"
+                  },
+                  "uri": "",
+                  "version": ""
+                },
+                {
+                  "@id": "#140343144646976",
+                  "comments": [],
+                  "components": [],
+                  "description": "The following lettuce varieties were used: 8 - Grand Rapids, 9 Ford-Hook,11-Oak Leaf, 17 -Prize Head. Explants were from seeds sterilized (described in seed sterilization protocol) and planted on agar prepared in Hoagland's  2 solution. Seedlings were allowed to grow 5-15 days before use. Whole leaves or parts of leaves were used. All plant parts were transferred to the surface of the tissue culture medium using aseptic technique but without further surface sterilization. Media used was Murashige and Skoogs medium as modified by S. Venketeswaran (SV medium). The basic SV and MS media are described in the NASA Protocol manual MSC 03267.  'SV basal medium' consisted of all salts hormones and vitamins of SV medium without the complex additives coconut milk and yeast extract and without ascorbic acid. Trace elements and vitamins were used in normal concentration. Solid medium was prepared with 1% purified Difco agar. Plastic 15 by 100 mm sterile disposable petri dishes were used for all experiments with growth on solid medium. Edges were sealed with scotch tape to retard desiccation. Formation of callus was allowed to progress for 4-6 weeks weeks at 24C under fluorescent light.' Growth was evaluated by fresh weight.",
+                  "name": "growth protocol",
+                  "parameters": [
+                    {
+                      "@id": "#140343141708080",
+                      "parameterName": {
+                        "@id": "Bzz7bu7517gUzkIRMUJTkNUM69gax5CL2S2nGCNa",
+                        "annotationValue": "Growth Time",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068091344",
+                      "parameterName": {
+                        "@id": "KYfj5W8EUWSlT51HcJp7uPOjZ1ZBFefKS1y2EkvO",
+                        "annotationValue": "Growth Medium",
+                        "comments": [],
+                        "termAccession": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                        "termSource": "NCIT"
+                      }
+                    },
+                    {
+                      "@id": "#140343068091008",
+                      "parameterName": {
+                        "@id": "a63OGcE6Sw5TMHUrfgVAO7JTv9cpAPPOCK9gyUcF",
+                        "annotationValue": "Growth Temperature",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068093504",
+                      "parameterName": {
+                        "@id": "TkAB7JZLCByiqr7JrK1oGIXJ6JkzZ0aJjaHyLT3S",
+                        "annotationValue": "Quantity of non-treatment medium",
+                        "comments": [],
+                        "termAccession": "https://osdr.nasa.gov/",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068093648",
+                      "parameterName": {
+                        "@id": "3eJ4QJs154TXdIdLiDlu5RGIZSFgVuhZDvPNF5eR",
+                        "annotationValue": "light source",
+                        "comments": [],
+                        "termAccession": "http://purl.obolibrary.org/obo/OBI_0400065",
+                        "termSource": "OBI"
+                      }
+                    }
+                  ],
+                  "protocolType": {
+                    "@id": "0gMEkcMNeDUnXJOXyMiO3HWs7cSThiG9RpoYliDD",
+                    "annotationValue": "growth protocol",
+                    "comments": [],
+                    "termAccession": "http://www.ebi.ac.uk/efo/EFO_0003789",
+                    "termSource": "EFO"
+                  },
+                  "uri": "",
+                  "version": ""
+                },
+                {
+                  "@id": "#140343068091632",
+                  "comments": [],
+                  "components": [],
+                  "description": "Simulated lunar soil lot  005 was weighed in varying amounts into capped polypropylene tubes and autoclaved at 1 psi.for twenty minutes. Prior to pouring of the medium (20 ml/ plate) the contents of individual tubes were emptied into the plates and mixed into the ungelled medium by gentle swirling. Leaf explants averaging 10 mg were planted on the solidified agar at the rate of 3 explants per plate.",
+                  "name": "treatment protocol",
+                  "parameters": [
+                    {
+                      "@id": "#140343068093936",
+                      "parameterName": {
+                        "@id": "3Hq6ViAPdhnUQVpmPN4g5qe1Sc2CIbQALaTc3jdF",
+                        "annotationValue": "",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "protocolType": {
+                    "@id": "PGCRAeZJDifKUY4b2TtcTGR2iEqwo3p6PKTVbSlo",
+                    "annotationValue": "sample treatment protocol",
+                    "comments": [],
+                    "termAccession": "http://www.ebi.ac.uk/efo/EFO_0003809",
+                    "termSource": "EFO"
+                  },
+                  "uri": "",
+                  "version": ""
+                },
+                {
+                  "@id": "#140343141709520",
+                  "comments": [],
+                  "components": [],
+                  "description": "Fresh total biomass was assessed for each sample. It is unclear if the tissue culture samples were preserved after being weighed. Due to the historic nature of these experiments some metadata is absent or unclear in the available documentation. At OSDR we welcome contributions from our community. If you review the material associated with this dataset and have a suggestion for an improvement, correction or addition please let us know at arc-dl-osdr-data@mail.nasa.gov.",
+                  "name": "sample collection",
+                  "parameters": [
+                    {
+                      "@id": "#140343068090864",
+                      "parameterName": {
+                        "@id": "eUm691aR7an5kII9bYi7JOSQEcghOzzbVfEjAtOG",
+                        "annotationValue": "Sample Preservation Method",
+                        "comments": [],
+                        "termAccession": "https://genelab-data.ndc.nasa.gov/",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068092592",
+                      "parameterName": {
+                        "@id": "vbrzINCaNhslTc1WulmcigpF6afqM7x3H1PCAdm0",
+                        "annotationValue": "Sample Storage Temperature",
+                        "comments": [],
+                        "termAccession": "https://genelab-data.ndc.nasa.gov/",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "protocolType": {
+                    "@id": "9AKy01Zo5kzawArYiQYhNN82sV5bfwRsBjaGG7pr",
+                    "annotationValue": "sample collection",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": "EFO"
+                  },
+                  "uri": "",
+                  "version": ""
+                },
+                {
+                  "@id": "#140343068092400",
+                  "comments": [],
+                  "components": [],
+                  "description": "Germination was considered to have occurred when the seed coat had ruptured and a visible root tip had emerged. Percentage is based on counts of 200 seeds. Simulated lunar soil treatment was applied to 4 week old leaf extant culture only. Seeds were not exposed to any lunar soil treatment.",
+                  "name": "Seed Germination",
+                  "parameters": [
+                    {
+                      "@id": "#140343068093360",
+                      "parameterName": {
+                        "@id": "BFcCfspV8lZYDPacHtHr2RZyP9df7VDQRWYCuHUt",
+                        "annotationValue": "Seed Sanitization",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068092256",
+                      "parameterName": {
+                        "@id": "z68t4bXjbEv2nMA8z0mw0xCm143r2xyCLPxJ4cMu",
+                        "annotationValue": "Substrate Type",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068092304",
+                      "parameterName": {
+                        "@id": "UBoPwxSU4mp052FCNIzhLhHBwD5XFEIU8zKgvfwY",
+                        "annotationValue": "Mean Germination Temperature",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343068091104",
+                      "parameterName": {
+                        "@id": "3onNxKppZOqHPizUeEvaOFmheTOSjsSv8AAmBjGt",
+                        "annotationValue": "Number Of Seeds Per Container",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "protocolType": {
+                    "@id": "RwONerHQMQFYBUjNjNrrVtOOL3RTrWO0ZSS5A16t",
+                    "annotationValue": "Seed Germination",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": "EFO"
+                  },
+                  "uri": "",
+                  "version": ""
+                },
+                {
+                  "@id": "#140343068094272",
+                  "comments": [],
+                  "components": [],
+                  "description": "Fresh (wet) total biomass was assessed for each sample. Due to the historic nature of these experiments some metadata is absent or unclear in the available documentation. At OSDR we welcome contributions from our community. If you review the material associated with this dataset and have a suggestion for an improvement, correction or addition please let us know at arc-dl-osdr-data@mail.nasa.gov.",
+                  "name": "Biomass Assesment",
+                  "parameters": [
+                    {
+                      "@id": "#140343141370752",
+                      "parameterName": {
+                        "@id": "Yt5Gasiym5U1nhKXVUPGPFIrQFIrR6eF9OA3YSsm",
+                        "annotationValue": "Age At Sample Harvest",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    },
+                    {
+                      "@id": "#140343141370368",
+                      "parameterName": {
+                        "@id": "zzec1Gm7DciSSXnChGrRR2SrO8qHbMhmbavCt1Xp",
+                        "annotationValue": "Total Wet Biomass",
+                        "comments": [],
+                        "termAccession": "",
+                        "termSource": ""
+                      }
+                    }
+                  ],
+                  "protocolType": {
+                    "@id": "ZabrrzbzmF0zqOJmibuoIA66ydu23qvQncpAvmXR",
+                    "annotationValue": "Biomass Assesment",
+                    "comments": [],
+                    "termAccession": "",
+                    "termSource": "EFO"
+                  },
+                  "uri": "",
+                  "version": ""
+                }
+              ],
+              "publicReleaseDate": "30-Jul-2025",
+              "publications": [
+                {
+                  "authorList": "R.S. Halliwell",
+                  "comments": [],
+                  "doi": "",
+                  "pubMedID": "",
+                  "status": {
+                    "@id": "LmdAvi3HYaAIgsfwpY1sWHGrDR5sHm3luQJDg1Ay",
+                    "annotationValue": "published",
+                    "comments": [],
+                    "termAccession": "http://www.ebi.ac.uk/efo/EFO_0001796",
+                    "termSource": "EFO"
+                  },
+                  "title": "Analytical and Radio-Histo-Chemical Experiments of Plants and Tissue Culture Cells Treated with Lunar and Terrestrial Materials"
+                }
+              ],
+              "studyDesignDescriptors": [
+                {
+                  "@id": "0eJ0zKNMVofUfGOeHImjRFNfS7FcqIdlXd9ikRfD",
+                  "annotationValue": "growth condition design",
+                  "comments": [],
+                  "termAccession": "http://www.ebi.ac.uk/efo/EFO_0001759",
+                  "termSource": "EFO"
+                }
+              ],
+              "submissionDate": "15-May-2025",
+              "title": "Effect of varying amounts of simulated lunar soil batch #005 upon growth of lettuce explants",
+              "unitCategories": [
+                {
+                  "@id": "ixhZXi79C7bGPbpBgn0nhYS3WcKUHFxvfrXat1ju",
+                  "annotationValue": "degree Celsius",
+                  "comments": [],
+                  "termAccession": "http://purl.obolibrary.org/obo/UO_0000027",
+                  "termSource": ""
+                },
+                {
+                  "@id": "BFtmHv7jE1g1SEfuffoEIGHvLtR5icFOjFbLPFs8",
+                  "annotationValue": "gram",
+                  "comments": [],
+                  "termAccession": "http://purl.obolibrary.org/obo/UO_0000021",
+                  "termSource": ""
+                },
+                {
+                  "@id": "QVnSZcTCgnIJQRN1Bqi2PurjoE5MeNn7lv4MLI59",
+                  "annotationValue": "milligram",
+                  "comments": [],
+                  "termAccession": "http://purl.obolibrary.org/obo/UO_0000022",
+                  "termSource": ""
+                },
+                {
+                  "@id": "1elCZM8nktXBnEgzvNbC6OfVMVRCjhLVI3KdVQv4",
+                  "annotationValue": "week",
+                  "comments": [],
+                  "termAccession": "http://purl.obolibrary.org/obo/UO_0000034",
+                  "termSource": ""
+                }
+              ]
+            }
+          ],
+          "version": 1
+        }
+      },
+      "success": true
+    }
+  },
+  "files": {
+    "page_size": 25,
+    "pages_fetched": 1,
+    "file_record_count": 0,
+    "inventory_status": "file_api_json_captured_but_record_schema_unclassified",
+    "pagination_exhausted_by_short_final_page": true,
+    "pages": [
+      {
+        "page": 0,
+        "url": "https://osdr.nasa.gov/osdr/data/osd/files/856/?page=0&size=25",
+        "http_status": 200,
+        "response_sha256": "f58419416ae01d76cdd65cb4b25024e175012fee30623c0c897d1014bb08fe05",
+        "file_record_count": 0,
+        "payload": {
+          "hits": 0,
+          "input": "856",
+          "page_number": 0,
+          "page_size": 25,
+          "page_total": 1,
+          "studies": {},
+          "success": true,
+          "total_hits": 1,
+          "valid_input": [
+            "856"
+          ]
+        }
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
+    "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
+    "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
+    "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
+    "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis."
+  ]
+}
