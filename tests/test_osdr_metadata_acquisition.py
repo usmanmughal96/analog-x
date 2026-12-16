@@ -8,6 +8,7 @@ from scripts.fetch_osdr_metadata import (
     AcquisitionError,
     accession_number,
     count_file_records,
+    extract_metadata_summary,
     fetch_study,
 )
 
@@ -64,6 +65,50 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
             {"fileName": "metadata.json", "fileSize": 512},
         ]
         self.assertEqual(count_file_records(payload), 3)
+
+    def test_file_record_count_parses_official_study_files_shape(self):
+        payload = {
+            "hits": 1,
+            "page_number": 1,
+            "page_total": 1,
+            "studies": {
+                "OSD-750": {
+                    "file_count": 2,
+                    "study_files": [
+                        {"file_name": "processed.csv", "file_size": 2048, "remote_url": "/download/processed.csv"},
+                        {"file_name": "sample_table.txt", "file_size": 512, "remote_url": "/download/sample_table.txt"},
+                    ],
+                }
+            },
+        }
+        self.assertEqual(count_file_records(payload, "OSD-750"), 2)
+
+    def test_metadata_summary_extracts_study_assay_sample_and_publication_state(self):
+        payload = {
+            "hits": 1,
+            "study": {
+                "OSD-750": {
+                    "version": 1,
+                    "studies": [{
+                        "title": "Potato lunar regolith study",
+                        "identifier": "OSD-750",
+                        "publicReleaseDate": "18-Nov-2026",
+                        "submissionDate": "01-Jan-2026",
+                        "assays": [{"filename": "rna_seq.txt", "dataFiles": [{"name": "raw.fastq"}, {"name": "counts.csv"}]}],
+                        "materials": {"samples": [{}, {}, {}]},
+                        "protocols": [{}, {}],
+                        "publications": [{"status": {"annotationValue": "in preparation"}}],
+                    }],
+                }
+            },
+        }
+        summary = extract_metadata_summary(payload, "OSD-750")
+        self.assertEqual(summary["status"], "study_metadata_parsed")
+        self.assertEqual(summary["study_entry_count"], 1)
+        self.assertEqual(summary["studies"][0]["assay_count"], 1)
+        self.assertEqual(summary["studies"][0]["sample_count"], 3)
+        self.assertEqual(summary["studies"][0]["embedded_assay_data_file_reference_count"], 2)
+        self.assertEqual(summary["studies"][0]["publication_statuses"], ["in preparation"])
 
     def test_fetches_metadata_and_follows_full_25_item_page(self):
         files_25 = {
