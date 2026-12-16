@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T18:26:14+00:00",
-  "repository_commit_before_manifest_commit": "4726d77941f5ba6aa85eed6d1a705c45caa1f941",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-16T18:44:33+00:00",
+  "repository_commit_before_manifest_commit": "e679b189e0518d916f67ebb2ec49344dafaa6c1e",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 588,
-  "source_registry_sha256": "e512b3a8503638344e787f03bb8732a6f4ccda1af3bd788674cc6aa0b93335cb",
+  "file_count": 593,
+  "source_registry_sha256": "69ecd7619bc57285757e19b0f114a9bc3f363998207591e5440b4dcbf62031db",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -1018,30 +1018,49 @@
     },
     {
       "id": "nasa_osdr_biological",
-      "state": "metadata_only",
+      "state": "partially_processed",
       "provider": "NASA Biological and Physical Sciences Division / OSDR",
       "name": "NASA Open Science Data Repository (OSDR) biological and environmental studies",
       "url": "https://osdr.nasa.gov/bio/repo/",
       "doi_or_identifier": null,
       "artifacts": [
-        "data/biology/osdr_study_registry.json"
+        "data/biology/osdr_study_registry.json",
+        "data/biology/osdr_study_metadata_summary.json",
+        "data/biology/osdr_acquisition_report.json",
+        "data/biology/osdr_api_snapshots/OSD-750.json",
+        "data/biology/osdr_api_snapshots/OSD-766.json",
+        "data/biology/osdr_api_snapshots/OSD-767.json",
+        "data/biology/osdr_api_snapshots/OSD-772.json",
+        "data/biology/osdr_api_snapshots/OSD-773.json",
+        "data/biology/osdr_api_snapshots/OSD-855.json",
+        "data/biology/osdr_api_snapshots/OSD-856.json",
+        "data/biology/osdr_api_snapshots/OSD-883.json",
+        "data/biology/osdr_api_snapshots/OSD-895.json",
+        "data/biology/osdr_api_snapshots/OSD-948.json",
+        "data/biology/osdr_api_snapshots/OSD-971.json",
+        "data/biology/osdr_api_snapshots/OSD-984.json",
+        "data/biology/osdr_api_snapshots/OSD-1003.json",
+        "data/biology/osdr_api_snapshots/OSD-1010.json",
+        "data/biology/osdr_api_snapshots/OSD-1018.json"
       ],
       "limitations": [
-        "Official study catalogue records and API endpoints are curated; the acquisition workflow captures metadata and paginated file-list responses but does not download study science files.",
-        "Study science files are not downloaded, checksummed or reanalysed by ANALOG-X yet; API response hashes are distinct from source-file checksums.",
+        "No OSDR science files have been downloaded or analyzed by ANALOG-X yet; the 20-file processed-table workflow is implemented but awaits its first successful run.",
+        "The API file inventories are verified against each study's declared file_count; the 2,394 records are file references, not 2,394 downloaded datasets.",
+        "A selected subset of visible, non-restricted processed tables is being acquired from OSD-750, OSD-767 and OSD-1018; no large raw FASTQ/BAM or restricted files are selected.",
+        "File-level SHA-256 values verify downloaded bytes; they do not establish scientific validity or a biological result.",
         "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
         "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
         "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
         "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
-        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance."
+        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance; current profiling is study-specific and descriptive."
       ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 94756,
-      "sha256": "302b02d81cb810c36dc22997fb5766e81365c4d678846e398b455a29527bd387",
+      "size_bytes": 94940,
+      "sha256": "ecfd68a4c25de98f9878ef015f8be30265b26b751c9008b16b4734ef9b67a991",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1052,8 +1071,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 46706,
-      "sha256": "48211977bd3fbbcedea4ed393e55fd4729d289c3cb6d69289feaf48c8a098774",
+      "size_bytes": 46878,
+      "sha256": "8c492ee1401417b18a8fc2f1c264c8aa4c0d273b2c2bca983f67b6c25a445fd2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1082,8 +1101,8 @@
     },
     {
       "path": "service-worker.js",
-      "size_bytes": 7774,
-      "sha256": "efcd5d7b76627f633e46f3cdb69e71da2da7b9f984b3e7b8d0c63b78ffa64180",
+      "size_bytes": 7870,
+      "sha256": "80ddc1122335eba75e6953d8f409567f1aab22c08f9d03ef44c698562a584206",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1107,7 +1126,7 @@
     {
       "path": "data/ai/foundation_model_readiness.json",
       "size_bytes": 11744,
-      "sha256": "c0ce7cc19178077334d682522ad39d35f161d560403f41753febbebbe59c5812",
+      "sha256": "99f9d3425fecb41826650b947455f9c15557ba9b6614f4dccea2989909815af3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1154,8 +1173,8 @@
     },
     {
       "path": "data/awards/2026_global_award_alignment.json",
-      "size_bytes": 17894,
-      "sha256": "e28fbd0e25f1ca837d37b051526194eefa5387f4ada3460802475f9c5c5b3a7b",
+      "size_bytes": 17903,
+      "sha256": "5173d5c5b75a5f4e17796cbc57eadd101120aae2b35110cdd460793045273453",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1255,9 +1274,15 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/biology/osdr_study_metadata_summary.json",
+      "size_bytes": 23867,
+      "sha256": "154c90f8c0d33319e55df200077fad2c9b3b216692ba1a8f94cf88b598f08ef0",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/biology/osdr_study_registry.json",
-      "size_bytes": 24470,
-      "sha256": "b853e7a1c9c7e2d825d9472df4b42359c478d2b98fb4ce2c9027cf5fed4bfe00",
+      "size_bytes": 25322,
+      "sha256": "88f4e841a179637d90339e7d2ea4e84f98df1f5b70608debcaf720bc8c73aa1b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1892,8 +1917,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 189864,
-      "sha256": "0b9c744122e947c38d0a499cc5b7d9f039a0b42f318ef99d07c3a52db64a9c3a",
+      "size_bytes": 206170,
+      "sha256": "4dc5c677300522b53a09ee984c30aee964280aebab24cd0f47a385bacd6360ea",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1994,14 +2019,14 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 373999,
-      "sha256": "55c5a620c289d6e9465ce7921e00b03be1a6d0e6c147d2f4c40c76685225d113",
+      "size_bytes": 374183,
+      "sha256": "e753f15bb054103f13107f04ded912081a6344c9b228295116a717847c79fde8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 84812,
-      "sha256": "e512b3a8503638344e787f03bb8732a6f4ccda1af3bd788674cc6aa0b93335cb",
+      "size_bytes": 86225,
+      "sha256": "69ecd7619bc57285757e19b0f114a9bc3f363998207591e5440b4dcbf62031db",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2373,7 +2398,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "0462a2dd74ddf740918b4fb50d91eaba64be08c34bca252f8754978a956e049b",
+      "sha256": "a83712bd14497a802d0d4995ab256f6b7668df96c1cd6ef22512b514e098d138",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2869,6 +2894,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/download_osdr_processed_data.py",
+      "size_bytes": 9599,
+      "sha256": "712edfe1a98fd77fc790b10140067ad5e5be60f18daa6bc87ad2333db1387e43",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/enrich_global_landcover.py",
       "size_bytes": 14725,
       "sha256": "72ed40c30097d32af187fa546fb69a61f86ef27b9fd1791105a669c942a8ffd0",
@@ -3046,6 +3077,12 @@
       "path": "scripts/process_sentinel_evidence.py",
       "size_bytes": 13655,
       "sha256": "7d5ccb03b81d928661120dde795c31ff6c608fabe2a56539ac755ca67955b001",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/profile_osdr_processed_data.py",
+      "size_bytes": 6801,
+      "sha256": "d355535d34e76899c6711b3927155abe1ad8c0eb78d1d8f8c7882745d35c2ce6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3398,8 +3435,8 @@
     },
     {
       "path": "docs/JUDGE_QUICK_START_2026-12-16.md",
-      "size_bytes": 8867,
-      "sha256": "2e84cd262bf5e3f62f91a134595838ec11619c3da768762d4a546890f31ce048",
+      "size_bytes": 9113,
+      "sha256": "2a5f008b5bfde3c6caab078acf51efdaf410ac9a2a50a99e1489ed3c75439f81",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3452,8 +3489,8 @@
     },
     {
       "path": "docs/OSDR_BIOLOGICAL_ANALOGS.md",
-      "size_bytes": 13147,
-      "sha256": "9c9ca394658661684ea8a6f6dd9162cd0520f92b5d9289fca6c9a38354706f76",
+      "size_bytes": 15717,
+      "sha256": "c4555934536b62869789bf8aeea2e4b399a664b89fbd7fb6d07b7e96847acd0e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3488,8 +3525,8 @@
     },
     {
       "path": "docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md",
-      "size_bytes": 16143,
-      "sha256": "13ca86cd127572be12756160f7e38397046e8a11609c05f65a87e52f55db41ef",
+      "size_bytes": 16435,
+      "sha256": "cf5473898f8a9cbb75321f848aa345bf51f1bc86a605a95aaae5dbff5b67ef69",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3728,8 +3765,8 @@
     },
     {
       "path": ".github/workflows/build-provenance-manifest.yml",
-      "size_bytes": 3017,
-      "sha256": "c97cc079998dd43b821e1eef1440c302f60fa5f9d4a89c5ed12b67504e202d75",
+      "size_bytes": 3184,
+      "sha256": "b82e6087d591c78b613d8c5900c92ea73c6a8e0223c8488bbda8c542e5f31c56",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3772,6 +3809,12 @@
       "path": ".github/workflows/discover-sciencebase-terrestrial-analogs.yml",
       "size_bytes": 9447,
       "sha256": "6df30f0a7001b980c792b65bdec51e5e72df8e4bd7c4524a785d0b6db5d3f603",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/download-osdr-curated-data.yml",
+      "size_bytes": 6963,
+      "sha256": "37f782000859a7ac7336557113b623e02203f44110a48ecfba5bf53579060620",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3866,8 +3909,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 17953,
-      "sha256": "0a1f010a3cdbdf2f55d9f729395a4ea241572c222e0a14013a38513678fefab2",
+      "size_bytes": 18016,
+      "sha256": "e7e603156db54647affd2b042ba42e2550f61847c92a55457c2c95bfaaec8ee0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3902,8 +3945,8 @@
     },
     {
       "path": ".github/workflows/publish-science-library-supplement.yml",
-      "size_bytes": 1753,
-      "sha256": "5751bb07ef59d88c5ba2136d3b6343b1e25a61fcca3360f6da04691f6d900be7",
+      "size_bytes": 2338,
+      "sha256": "3ad8a999aad3d27627c2c265dfdafec55f92b844fc2789a20a938fc5cb379f31",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3950,8 +3993,8 @@
     },
     {
       "path": ".github/workflows/science-library-content-audit.yml",
-      "size_bytes": 3996,
-      "sha256": "3d787c42ae2bb77163a9f1ec3d36cd2f368d3d443fafb18fcf6359c8bffb9a05",
+      "size_bytes": 4306,
+      "sha256": "2306351b1a59f688e03cf9e6177b7f2d9c90d8a468897f7ac647f93f4d43ae92",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4196,14 +4239,20 @@
     },
     {
       "path": "tests/test_osdr_biology_contract.py",
-      "size_bytes": 3049,
-      "sha256": "459cb6823cff06f43c4864f2ae8ab26f20d6d641aa59079f42a8bce73d48068a",
+      "size_bytes": 4401,
+      "sha256": "c7c102d59e665ab183395ae5454640e6c08da105b640b5ec0ebef0e2f7eb918f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_osdr_metadata_acquisition.py",
       "size_bytes": 7269,
       "sha256": "15137490ccbee131cda955d74be248c369c3a4ccf8130ca43782b4a536bc4d12",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_osdr_processed_data.py",
+      "size_bytes": 1675,
+      "sha256": "d814b185af9050522f248ed702a3c89c9df0561f96e7b154f55a89c71f3fbf23",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4316,14 +4365,14 @@
     },
     {
       "path": "tests/test_research_extensions_contract.py",
-      "size_bytes": 10241,
-      "sha256": "930d1d1dba6c04c4fcac984fdcf3b0feb38fd1ead5beaa3a765646a1fe36a5a4",
+      "size_bytes": 10419,
+      "sha256": "afd6b69b033417aade0513a8bd74f4aefb878fee308cdaf6c14079f8556989c0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_modules_contract.py",
       "size_bytes": 43693,
-      "sha256": "762ea4674030c272a6a1d51393be6e4a7ae30ec6ba5f39bd20cea492b59c0d43",
+      "sha256": "8faa03dd34cb5e7a2ac7a04e55a0a72b407e837d3ab5dcb1b472b1fc9a7611df",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4352,8 +4401,8 @@
     },
     {
       "path": "tests/test_science_library_retrieval.py",
-      "size_bytes": 7917,
-      "sha256": "607df09daed56c709dd45d367e35328cf715d1f8340c583784c9d51c5330c571",
+      "size_bytes": 8282,
+      "sha256": "dab564020605ee4dc3be7276f8141058b302d25b33687e4813a968537224d7a8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
