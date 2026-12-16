@@ -1,0 +1,150 @@
+name: Cross-check NASA POWER climate screening with Copernicus ERA5
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/crosscheck_era5_climate.py"
+      - "tests/test_era5_climate_crosscheck.py"
+      - "docs/ERA5_CLIMATE_CROSSCHECK.md"
+      - ".github/workflows/era5-climate-crosscheck.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analogx-repository-data-publish
+  cancel-in-progress: false
+
+jobs:
+  crosscheck:
+    name: Retrieve and compare independent ERA5 climate context
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install bounded analysis dependencies
+        run: python -m pip install --upgrade numpy requests
+
+      - name: Compile and test the offline analysis contract
+        run: |
+          python -m py_compile scripts/crosscheck_era5_climate.py
+          python -m unittest tests.test_era5_climate_crosscheck -v
+
+      - name: Retrieve ERA5 daily reanalysis and preserve raw response
+        run: python scripts/crosscheck_era5_climate.py
+
+      - name: Preserve ERA5 outputs for inspection even if a later gate fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-era5-climate-crosscheck-\${{ github.run_id }}
+          path: |
+            data/validation/era5_climate_crosscheck.json
+            data/validation/era5_climate_crosscheck_raw.json.gz
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Require complete sample, coverage and traceable output
+        run: |
+          python - <<'PY'
+          import gzip
+          import hashlib
+          import json
+          from pathlib import Path
+
+          report_path = Path("data/validation/era5_climate_crosscheck.json")
+          raw_path = Path("data/validation/era5_climate_crosscheck_raw.json.gz")
+          if not report_path.is_file() or not raw_path.is_file():
+              raise SystemExit("ERA5 report or compressed raw API response is missing")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          if report.get("status") != "processed_diagnostic_only":
+              raise SystemExit(f"ERA5 comparison is not fully processed: {report.get('status')}")
+          scope = report.get("scope", {})
+          summary = report.get("summary", {})
+          if scope.get("sampled_candidate_centres") != 13 or scope.get("processed_candidate_centres") != 13:
+              raise SystemExit("Expected all 13 predeclared candidate centres to process")
+          if summary.get("processed_count") != 13 or summary.get("unresolved_count") != 0:
+              raise SystemExit("The 13-row sample is incomplete or has unresolved records")
+          if summary.get("classification_comparison_count") != 13:
+              raise SystemExit("Every sampled ERA5 candidate must have a comparable pass/fail decision")
+          design = summary.get("sample_design", {})
+          if design.get("nasa_power_failures_included") != 5:
+              raise SystemExit("The sample must include all five original NASA POWER climate failures")
+          if design.get("target_sample_counts") != {"moon": 8, "mars": 5}:
+              raise SystemExit("Unexpected Moon/Mars sample composition")
+          for row in report.get("candidate_results", []):
+              if row.get("state") != "processed" or row.get("era5_same_threshold_decision") not in {"pass", "fail"}:
+                  raise SystemExit(f"Incomplete ERA5 result for {row.get('candidate_id')}")
+              for metric, coverage in row["source_data_coverage"]["coverage_by_metric"].items():
+                  if coverage.get("coverage_percent", 0) < 99.5:
+                      raise SystemExit(f"{row['candidate_id']}/{metric}: daily coverage below 99.5%")
+          raw_hash = hashlib.sha256(raw_path.read_bytes()).hexdigest()
+          if report.get("request", {}).get("raw_response_sha256") != raw_hash:
+              raise SystemExit("Compressed raw-response SHA-256 does not match the summary report")
+          with gzip.open(raw_path, "rt", encoding="utf-8") as stream:
+              original = json.load(stream)
+          if len(original.get("responses", [])) != 13:
+              raise SystemExit("The preserved raw response does not contain 13 locations")
+          if report.get("interpretation", "").lower().find("not ground truth") < 0:
+              raise SystemExit("The diagnostic must retain its no-ground-truth limitation")
+          if summary.get("classification_agreements", 0) + summary.get("classification_disagreements", 0) != 13:
+              raise SystemExit("The cross-source classification crosswalk does not reconcile")
+          print(json.dumps({
+              "status": report["status"],
+              "sampled": scope["sampled_candidate_centres"],
+              "processed": scope["processed_candidate_centres"],
+              "agreements": summary["classification_agreements"],
+              "disagreements": summary["classification_disagreements"],
+              "unique_era5_grid_cells": summary["unique_era5_grid_cells_in_sample"],
+              "raw_sha256": raw_hash,
+          }, indent=2))
+          PY
+
+      - name: Refresh source registry and run repository evidence checks
+        run: |
+          python scripts/refresh_source_registry.py
+          python scripts/validate_evidence_inventory.py
+          python scripts/validate_field_observations.py
+
+      - name: Build provenance manifest and quantitative validation projection
+        run: |
+          python scripts/build_reproducibility_manifest.py
+          python scripts/build_quantitative_validation.py --require-ranking-ready
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          quant = json.loads(Path("data/validation/quantitative_validation.json").read_text(encoding="utf-8"))
+          entry = quant.get("independent_climate_crosscheck", {})
+          if entry.get("state") != "processed_diagnostic_only":
+              raise SystemExit("Quantitative report did not consume the completed ERA5 diagnostic")
+          if entry.get("processed_candidate_centres") != 13:
+              raise SystemExit("Quantitative report candidate count does not match the ERA5 report")
+          registry = json.loads(Path("data/source_registry.json").read_text(encoding="utf-8"))
+          source = next((row for row in registry.get("sources", []) if row.get("id") == "era5_independent_climate_crosscheck"), None)
+          if not source or source.get("state") != "processed":
+              raise SystemExit("ERA5 source registry state was not promoted by the completed report")
+          print("ERA5 report, quantitative projection and source registry agree.")
+          PY
+
+      - name: Commit the verified diagnostic and provenance products
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Add independent ERA5 climate-source sensitivity diagnostic" \
+            data/validation/era5_climate_crosscheck.json \
+            data/validation/era5_climate_crosscheck_raw.json.gz \
+            data/source_registry.json \
+            data/provenance/reproducibility_manifest.json \
+            data/validation/quantitative_validation.json \
+            data/validation/ranking_robustness_report.json
