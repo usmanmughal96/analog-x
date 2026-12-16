@@ -127,7 +127,7 @@ NASA announced [Data to Discovery: Advancing Space Crops & Astronaut Health](htt
 | README / source registry | OSDR registered as `partially_processed` for metadata and file inventories; biological outcomes remain unanalysed |
 | API acquisition code and CI | **Complete**; 15/15 studies and 2,394 file references reconciled exactly |
 | API response SHA-256 snapshots | **Complete**; study metadata and paginated file-list response hashes stored per accession/page |
-| Curated processed tables downloaded and file checksums verified | Workflow implemented; first file-level download/profile run pending |
+| Curated processed tables downloaded and file checksums verified | 20-file allow-list and download/profile workflow implemented; first run pending |
 | Processed data harmonized | Not yet done |
 | Reproducible biological analysis / new findings | Not yet done |
 | Independent biological expert review | Not yet done |
