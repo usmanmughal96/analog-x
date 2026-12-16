@@ -300,6 +300,17 @@ def summarize_iss_chile_pepper_published_findings() -> dict[str, Any]:
                 "screened_foodborne_pathogens_detected": False,
                 "interpretation": "The paper reports no detected foodborne pathogens in the samples and panel it tested; this is not a universal sterility or safety guarantee.",
             },
+            "alpha_diversity": {
+                "reported_pattern": "Higher Shannon alpha diversity was observed in below-surface root-associated/rhizosphere and substrate compartments than in above-surface leaf and fruit tissues.",
+                "reported_rhizosphere_shannon_range": [1.6, 2.1],
+                "interpretation": "A compartment-specific sampling plan is warranted; this does not establish a universal crop-health benefit or causal microgravity effect.",
+            },
+            "beta_diversity": {
+                "method": "Bray-Curtis dissimilarity and principal-coordinate analysis (PCoA)",
+                "less_than_50_percent_similarity_explained_by_grouping": True,
+                "adonis_p_values": {"above_surface_tissue_types": 0.001, "below_surface_sample_location": 0.001, "science_carrier_component_sample_location": 0.001},
+                "interpretation": "Groupings were statistically significant in reported Adonis comparisons, but PCoA summary reports less than half of similarity explained by quadrant, tissue type or sample location; statistical significance is not a large-effect or predictive-accuracy claim.",
+            },
             "potential_core_microbiome": {
                 "identified_genera": 13,
                 "unidentified_microbe_groups": 1,
@@ -315,6 +326,7 @@ def summarize_iss_chile_pepper_published_findings() -> dict[str, Any]:
         "mission_use": [
             "Design compartment-aware microbial sampling across crop tissues, root zones, substrate, water and habitat hardware.",
             "Inform food-safety monitoring plans for long-duration closed-loop crop systems.",
+            "Keep above-surface tissue, root/rhizosphere, bulk substrate, water and habitat hardware as separate sampling compartments; root-associated compartments showed higher alpha diversity in this study.",
             "Identify future validation needs for ISS-to-lunar/Mars habitat translation.",
         ],
         "limitations": [

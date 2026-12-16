@@ -35,6 +35,9 @@ class OSDRBiologicalPageIntegrationTests(unittest.TestCase):
         self.assertEqual(chile["osdr_inventory"]["raw_fastq_files"], 218)
         self.assertEqual(chile["published_results"]["potential_core_microbiome"]["identified_genera"], 13)
         self.assertEqual(chile["published_results"]["potential_core_microbiome"]["share_of_total_community_percent"], 4.5)
+        self.assertTrue(chile["published_results"]["beta_diversity"]["less_than_50_percent_similarity_explained_by_grouping"])
+        self.assertEqual(chile["published_results"]["beta_diversity"]["adonis_p_values"]["above_surface_tissue_types"], 0.001)
+        self.assertEqual(chile["published_results"]["alpha_diversity"]["reported_rhizosphere_shannon_range"], [1.6, 2.1])
         self.assertIn("not a new ANALOG-X analysis of raw sequencing reads", " ".join(chile["limitations"]))
 
 

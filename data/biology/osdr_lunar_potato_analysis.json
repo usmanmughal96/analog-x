@@ -444,7 +444,8 @@
     "ANALOG-X has reproduced descriptive group summaries from one NASA OSDR lunar-regolith-simulant potato harvest table and two study-design / behavioural data subsets.",
     "Only the published paper's own analyses can support its reported statistical significance; this script does not recalculate ANOVA, Tukey, differential expression or causal effects.",
     "The OSDR evidence layer is a mission-sustainability extension and is kept out of Earth-Moon-Mars terrain rankings and ATFA scores.",
-    "OSD-772 findings are summarized from the peer-reviewed paper; raw 16S reads are not reprocessed and no simultaneous ground control supports a causal microgravity claim."
+    "OSD-772 findings are summarized from the peer-reviewed paper; raw 16S reads are not reprocessed and no simultaneous ground control supports a causal microgravity claim.",
+    "The OSD-772 paper reports higher alpha diversity in below-surface root-associated/rhizosphere and substrate compartments than above-surface leaf/fruit tissues; this supports compartment-aware sampling, not a crop-health or microgravity causal claim."
   ],
   "iss_chile_pepper_published_findings": {
     "accession": "OSD-772",
@@ -505,12 +506,31 @@
         "method": "Bray-Curtis dissimilarity, PCoA and Adonis/permutational multivariate analysis",
         "reported_tissue_or_sample_location_comparison_p_value": 0.001,
         "interpretation": "The authors report significant tissue/compartment or sample-location contributions in separate comparisons; this is not a treatment-effect or causal microgravity estimate."
+      },
+      "alpha_diversity": {
+        "reported_pattern": "Higher Shannon alpha diversity was observed in below-surface root-associated/rhizosphere and substrate compartments than in above-surface leaf and fruit tissues.",
+        "reported_rhizosphere_shannon_range": [
+          1.6,
+          2.1
+        ],
+        "interpretation": "A compartment-specific sampling plan is warranted; this does not establish a universal crop-health benefit or causal microgravity effect."
+      },
+      "beta_diversity": {
+        "method": "Bray-Curtis dissimilarity and principal-coordinate analysis (PCoA)",
+        "less_than_50_percent_similarity_explained_by_grouping": true,
+        "adonis_p_values": {
+          "above_surface_tissue_types": 0.001,
+          "below_surface_sample_location": 0.001,
+          "science_carrier_component_sample_location": 0.001
+        },
+        "interpretation": "Groupings were statistically significant in the reported Adonis comparisons, but the PCoA summary reports less than half of similarity explained by quadrant, tissue type or sample location; statistical significance is not a large-effect or predictive-accuracy claim."
       }
     },
     "mission_use": [
       "Design compartment-aware microbial sampling across crop tissues, root zones, substrate, water and habitat hardware.",
       "Inform food-safety monitoring plans for long-duration closed-loop crop systems.",
-      "Identify future validation needs for ISS-to-lunar/Mars habitat translation."
+      "Identify future validation needs for ISS-to-lunar/Mars habitat translation.",
+      "Keep above-surface tissue, root/rhizosphere, bulk substrate, water and habitat hardware as separate sampling compartments; root-associated compartments showed higher alpha diversity in this study."
     ],
     "limitations": [
       "No simultaneous ground control was performed; the experiment does not isolate a causal microgravity effect.",
