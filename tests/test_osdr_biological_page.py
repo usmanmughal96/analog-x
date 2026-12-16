@@ -17,7 +17,7 @@ class OSDRBiologicalPageIntegrationTests(unittest.TestCase):
         page = (ROOT / "biological-analogs.html").read_text(encoding="utf-8")
         self.assertIn("Nothing here changes planetary candidate rankings.", page)
         self.assertIn("not a lunar surface test", page)
-        self.assertIn("not a human astronaut outcome", page)
+        self.assertIn("they are not astronaut clinical outcomes", page)
 
 
 if __name__ == "__main__":
