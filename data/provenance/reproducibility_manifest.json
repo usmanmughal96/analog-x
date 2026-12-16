@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T18:59:18+00:00",
-  "repository_commit_before_manifest_commit": "df03113e5e4e6e43c2568289046037ae294ae6a1",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-16T19:13:36+00:00",
+  "repository_commit_before_manifest_commit": "d5a07296cedca0b8e5e9ab94655d2f2e30654583",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 616,
+  "file_count": 618,
   "source_registry_sha256": "bb389f3083e3d3d8bc48ca8381f19662304d0e6b00aa28a2d3d61eaf1880aec2",
   "source_registry_records": [
     {
@@ -1060,8 +1060,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 94940,
-      "sha256": "ecfd68a4c25de98f9878ef015f8be30265b26b751c9008b16b4734ef9b67a991",
+      "size_bytes": 95666,
+      "sha256": "fe609838b592d69b1b3f10b606f5e2a51aafb90029333524de596e40a7693ec7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1072,8 +1072,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 46864,
-      "sha256": "02f2819f4ae5302ae34d693272c5721242558bd81d791dd3bab880368c0faf85",
+      "size_bytes": 47107,
+      "sha256": "2b24ee0afdaad1d41a5ec3a495ef92191b7a1b586ba29420870c9342b67a1b41",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1174,8 +1174,8 @@
     },
     {
       "path": "data/awards/2026_global_award_alignment.json",
-      "size_bytes": 17903,
-      "sha256": "5173d5c5b75a5f4e17796cbc57eadd101120aae2b35110cdd460793045273453",
+      "size_bytes": 19304,
+      "sha256": "7c2113e01f854ae0ef6f9025abf900b831c02291946ab5cb694b843cc7fcdc99",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2152,8 +2152,8 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 374183,
-      "sha256": "e753f15bb054103f13107f04ded912081a6344c9b228295116a717847c79fde8",
+      "size_bytes": 376209,
+      "sha256": "f2e844268a2164bc84176b7f3abf5ae6acb6c8749e72811ff0867735d5793517",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2531,7 +2531,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "a83712bd14497a802d0d4995ab256f6b7668df96c1cd6ef22512b514e098d138",
+      "sha256": "c6b4303a6bd145109b105975561a3e33db25fc61d68e2c75549d255bcc3c2b40",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2790,6 +2790,12 @@
       "path": "scripts/analyze_lees_ferry_longitudinal_response.py",
       "size_bytes": 10949,
       "sha256": "9b3f577b1d0fccc6477702a546709d8da36bc32e3606aeaa341dcb062f7acedf",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/analyze_osdr_lunar_potato.py",
+      "size_bytes": 14757,
+      "sha256": "0d81e74e9a3656694e8fcd44b4a3d38e1b61bf1c00462373f89eab14a4e60337",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3568,8 +3574,8 @@
     },
     {
       "path": "docs/JUDGE_QUICK_START_2026-12-16.md",
-      "size_bytes": 9113,
-      "sha256": "2a5f008b5bfde3c6caab078acf51efdaf410ac9a2a50a99e1489ed3c75439f81",
+      "size_bytes": 9635,
+      "sha256": "e2a3231fb6aefc7007deefdbd8a54e63bc457583fb902734252e44ffd698f420",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3622,8 +3628,8 @@
     },
     {
       "path": "docs/OSDR_BIOLOGICAL_ANALOGS.md",
-      "size_bytes": 15717,
-      "sha256": "c4555934536b62869789bf8aeea2e4b399a664b89fbd7fb6d07b7e96847acd0e",
+      "size_bytes": 21457,
+      "sha256": "d6c6d6d5b52d7a1facb99f067f79354ccef9c29a1cb34c8dd2269030a89be692",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3658,8 +3664,8 @@
     },
     {
       "path": "docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md",
-      "size_bytes": 16435,
-      "sha256": "cf5473898f8a9cbb75321f848aa345bf51f1bc86a605a95aaae5dbff5b67ef69",
+      "size_bytes": 17098,
+      "sha256": "35739cc3a24aed849e5a35df1ccc9262054e394e66f1a3c0f2cf57dbfaddf445",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3946,8 +3952,8 @@
     },
     {
       "path": ".github/workflows/download-osdr-curated-data.yml",
-      "size_bytes": 6979,
-      "sha256": "bbe588ce5bd2d031e54e6b2bfab5c567aef0f1f7b9b622fcce809b877598934f",
+      "size_bytes": 7920,
+      "sha256": "ca7cdfddfa7a8357bc74d81c9622dbef530e3b150807f97cb027da9ac2d2c371",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4042,8 +4048,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 18016,
-      "sha256": "e7e603156db54647affd2b042ba42e2550f61847c92a55457c2c95bfaaec8ee0",
+      "size_bytes": 18150,
+      "sha256": "5fcc88311504867cbf2740a2d00a76e0d00e5df7597f1f929f40314c663f0378",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4371,15 +4377,21 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "tests/test_osdr_biological_page.py",
+      "size_bytes": 984,
+      "sha256": "f56a690de3f71e7e3a8a56f3f7a83bb708383c26ac59c8dc43c25235a2d6eaff",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "tests/test_osdr_biology_contract.py",
-      "size_bytes": 4401,
-      "sha256": "c7c102d59e665ab183395ae5454640e6c08da105b640b5ec0ebef0e2f7eb918f",
+      "size_bytes": 4984,
+      "sha256": "e8c56fb83c813ae2c892fdb1e4fda6fb7689daa2d056d51758675b90abaa0f9e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_osdr_lunar_potato_analysis.py",
-      "size_bytes": 2990,
-      "sha256": "db42297a87a89f51d80ebfce01ff1187157736db682fa22afac0e030470065ad",
+      "size_bytes": 3524,
+      "sha256": "64d7879b0131497d8864bc09b59191119a6326fbc2a8543d5cd204453f8a6bd7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
