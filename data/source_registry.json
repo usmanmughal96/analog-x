@@ -1222,11 +1222,12 @@
       "state": "partially_processed",
       "data_type": "Study metadata, assay/sample metadata, complete file inventories and a selected subset of open processed tabular files",
       "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
-      "coverage": "15 selected NASA OSDR studies across lunar material crops, ISS crop systems, plant stress, isolated-habitat greenhouse operations and precision-health models; 2,394 API file references across 15/15 verified inventories. Curated processed tables are scheduled for download from OSD-750, OSD-767 and OSD-1018.",
+      "coverage": "15 selected NASA OSDR studies; 2,394 file references across 15/15 verified inventories. A curated 20-file processed-table subset has been downloaded and SHA-256 verified from OSD-750 (lunar simulant potato crops), OSD-767 (ISS tomato transcriptomics), and OSD-1018 (rat balance-beam behaviour); metadata and descriptive table profiles are retained.",
       "artifacts": [
-        "data/biology/osdr_study_registry.json",
-        "data/biology/osdr_study_metadata_summary.json",
         "data/biology/osdr_acquisition_report.json",
+        "data/biology/osdr_api_snapshots/OSD-1003.json",
+        "data/biology/osdr_api_snapshots/OSD-1010.json",
+        "data/biology/osdr_api_snapshots/OSD-1018.json",
         "data/biology/osdr_api_snapshots/OSD-750.json",
         "data/biology/osdr_api_snapshots/OSD-766.json",
         "data/biology/osdr_api_snapshots/OSD-767.json",
@@ -1239,21 +1240,21 @@
         "data/biology/osdr_api_snapshots/OSD-948.json",
         "data/biology/osdr_api_snapshots/OSD-971.json",
         "data/biology/osdr_api_snapshots/OSD-984.json",
-        "data/biology/osdr_api_snapshots/OSD-1003.json",
-        "data/biology/osdr_api_snapshots/OSD-1010.json",
-        "data/biology/osdr_api_snapshots/OSD-1018.json"
+        "data/biology/osdr_downloads/",
+        "data/biology/osdr_processed_data_profile.json",
+        "data/biology/osdr_processed_download_manifest.json",
+        "data/biology/osdr_study_metadata_summary.json",
+        "data/biology/osdr_study_registry.json"
       ],
       "url": "https://osdr.nasa.gov/bio/repo/",
       "limitations": [
-        "No OSDR science files have been downloaded or analyzed by ANALOG-X yet; the 20-file processed-table workflow is implemented but awaits its first successful run.",
-        "The API file inventories are verified against each study's declared file_count; the 2,394 records are file references, not 2,394 downloaded datasets.",
-        "A selected subset of visible, non-restricted processed tables is being acquired from OSD-750, OSD-767 and OSD-1018; no large raw FASTQ/BAM or restricted files are selected.",
-        "File-level SHA-256 values verify downloaded bytes; they do not establish scientific validity or a biological result.",
-        "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
-        "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
-        "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
-        "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
-        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance; current profiling is study-specific and descriptive."
+        "Only 20 explicitly allow-listed public, visible, non-restricted tabular files from three of the 15 studies were downloaded; other study files remain inventory-only.",
+        "No restricted/hidden records or large raw FASTQ/BAM archives were downloaded.",
+        "File SHA-256 verifies downloaded bytes, not biological validity.",
+        "Profiles are descriptive schema/missingness/marginal-distribution summaries; no treatment effect, causal or cross-study meta-analysis is claimed.",
+        "Unnormalized RNA-seq count tables are not normalized expression values or differential-expression results.",
+        "OSDR biology is kept out of planetary terrain rankings, candidate labels and ATFA scores.",
+        "Lunar simulants, ISS microgravity, animal models and human-derived in-vitro chips are distinct evidence classes and are not interchangeable with lunar/Martian surface conditions."
       ]
     }
   ]

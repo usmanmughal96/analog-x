@@ -3,7 +3,7 @@
   "project": "ANALOG-X",
   "title": "NASA OSDR biological mission analogs: Space Crops + Precision Health",
   "generated_at": "2026-12-16",
-  "status": "official_nasa_catalogue_and_file_inventories_verified_science_file_analysis_pending",
+  "status": "official_nasa_inventory_verified_curated_processed_subset_downloaded_profiled_inference_pending",
   "scope": "Mission-sustainability and space-biology experiment context; not part of the Earth-Moon-Mars terrain ranking.",
   "official_repository": "https://osdr.nasa.gov/bio/repo/",
   "api": {
@@ -53,7 +53,7 @@
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-750",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/750",
       "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/750/?page=1&size=25",
-      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
+      "data_state": "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete",
       "limits": [
         "Simulants are not returned lunar regolith.",
         "Ground controlled experiment; no lunar gravity, radiation or vacuum.",
@@ -103,7 +103,7 @@
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-767",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/767",
       "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/767/?page=1&size=25",
-      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
+      "data_state": "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete",
       "limits": [
         "ISS conditions are not a lunar/Mars surface environment.",
         "Transcriptome signals require study-specific controls and analysis; not direct crop yield."
@@ -424,7 +424,7 @@
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018",
       "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/1018",
       "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=1&size=25",
-      "data_state": "metadata_and_file_inventory_captured_science_file_analysis_pending",
+      "data_state": "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete",
       "limits": [
         "Rat behavior is not a human astronaut behavioral outcome.",
         "Social isolation and radiation protocols require review before translating to crew risk or countermeasure claims.",
@@ -450,5 +450,16 @@
     "official_url": "https://science.nasa.gov/biological-physical/data/osdr/",
     "note": "Verify current challenge participation and eligibility rules directly with the organiser. The OSDR study catalogue remains open to public research use subject to study-level data-access restrictions."
   },
-  "study_count": 15
+  "study_count": 15,
+  "processed_subset": {
+    "manifest": "data/biology/osdr_processed_download_manifest.json",
+    "profile": "data/biology/osdr_processed_data_profile.json",
+    "accessions": [
+      "OSD-750",
+      "OSD-767",
+      "OSD-1018"
+    ],
+    "file_count": 20,
+    "interpretation": "File-level SHA-256 and descriptive structural profiles complete; no inferential biological result or cross-study pooling is claimed."
+  }
 }
