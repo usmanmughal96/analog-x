@@ -79,6 +79,7 @@ jobs:
         run: |
           python -m unittest tests.test_research_extensions_contract -v
           python -m unittest tests.test_osdr_biology_contract -v
+          python -m unittest tests.test_osdr_metadata_acquisition -v
 
       - name: Validate JEPA readiness and prediction bridge
         run: |
