@@ -89,16 +89,22 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
         self.assertTrue(snapshot["metadata"]["response_sha256"])
         self.assertTrue(all(page["response_sha256"] for page in snapshot["files"]["pages"]))
 
-    def test_empty_file_inventory_fails_closed(self):
+    def test_unclassified_file_api_response_is_saved_without_inventory_promotion(self):
+        payload = {"result": {"records": [], "total": 0}, "message": "no file rows"}
         session = FakeSession([
             FakeResponse({"hits": 1, "study": {"OSD-750": {"title": "potato"}}}),
-            FakeResponse({"files": []}),
+            FakeResponse(payload),
         ])
         with tempfile.TemporaryDirectory() as tmp:
             from scripts import fetch_osdr_metadata as module
             with patch.object(module, "OUTPUT_DIR", Path(tmp)):
-                with self.assertRaises(AcquisitionError):
-                    fetch_study({"id": "OSD-750"}, session, "2026-12-16T00:00:00+00:00")
+                result = fetch_study({"id": "OSD-750"}, session, "2026-12-16T00:00:00+00:00")
+                snapshot = json.loads((Path(tmp) / "OSD-750.json").read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "file_api_response_captured_inventory_unclassified")
+        self.assertEqual(result["file_records"], 0)
+        self.assertEqual(snapshot["files"]["inventory_status"], "file_api_json_captured_but_record_schema_unclassified")
+        self.assertEqual(snapshot["files"]["pages"][0]["payload"], payload)
+        self.assertTrue(snapshot["files"]["pages"][0]["response_sha256"])
 
 
 if __name__ == "__main__":
