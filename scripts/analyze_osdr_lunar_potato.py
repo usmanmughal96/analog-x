@@ -107,7 +107,7 @@ def verified_path(manifest: dict[str, Any], accession: str, filename: str) -> tu
     return path, record
 
 
-def analyze_potato_harvest(path: Path) -> dict[str, Any]:
+def analyze_potato_harvest(path: Path, expected_sample_count: int | None = None) -> dict[str, Any]:
     grouped: dict[str, list[dict[str, float]]] = {}
     seen_samples: set[str] = set()
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
@@ -136,8 +136,10 @@ def analyze_potato_harvest(path: Path) -> dict[str, Any]:
     required_groups = {f"{medium}_{compost}" for medium in ("ADK", "LMS") for compost in ("00", "15", "30")}
     if set(grouped) != required_groups:
         raise AnalysisError(f"OSD-750 harvest groups differ from the published six-treatment design: {sorted(grouped)}")
-    if len(seen_samples) != 27:
-        raise AnalysisError(f"Expected 27 sample rows in the selected OSD-750 harvest table; got {len(seen_samples)}")
+    if expected_sample_count is not None and len(seen_samples) != expected_sample_count:
+        raise AnalysisError(
+            f"Expected {expected_sample_count} sample rows in the selected OSD-750 harvest table; got {len(seen_samples)}"
+        )
 
     summaries: list[dict[str, Any]] = []
     for medium in ("ADK", "LMS"):
@@ -268,7 +270,7 @@ def main() -> dict[str, Any]:
                 ("OSD-1018", BEHAVIOUR_FILE, behaviour_record),
             ]
         ],
-        "lunar_potato_experiment_1": analyze_potato_harvest(potato_path),
+        "lunar_potato_experiment_1": analyze_potato_harvest(potato_path, expected_sample_count=27),
         "iss_tomato_experiment_design": summarize_iss_tomato_design(runsheet_path),
         "precision_health_behavioural_data": summarize_behavioural_file(behaviour_path),
         "interpretation": [
