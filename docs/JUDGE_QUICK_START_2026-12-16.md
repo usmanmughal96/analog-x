@@ -51,7 +51,7 @@ The project has a multi-stage method rather than one global similarity score:
 - reproducible USGS Lees Ferry and Grand Canyon process checks within their original Earth-study scope;
 - 41 experiment pathways with explicit transfer conditions, failure boundaries and next measurements.
 
-The two terrain metric families disagree and top-25 membership is weight-sensitive. NASA POWER uses a 0.5° × 0.625° grid, much coarser than the 5.55 km candidate windows. The cross-body terrain comparison is approximately 925 m support and does not assess rover-scale hazards or safety.
+The two terrain metric families disagree and top-25 membership is weight-sensitive. NASA POWER uses a 0.5° × 0.625° grid, much coarser than the 5.55 km candidate windows. The cross-body terrain comparison is approximately 925 m support and does not assess rover-scale hazards or safety. A 13-point ERA5 source-sensitivity cross-check is implemented but not yet a processed result: the initial multi-location request was rejected; the corrected one-location-per-centre path is guarded, records exact errors and requires 99.5% daily coverage at all 13 centres.
 
 ## Best Use of Data
 
