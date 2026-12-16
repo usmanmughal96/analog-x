@@ -520,6 +520,7 @@ def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
     request_meta: dict[str, Any] = {}
     try:
         payloads, request_urls, request_meta = fetch_era5(sample, session=session)
+        request_error = request_meta.get("stop_reason")
         if raw_output is not None:
             raw_output.parent.mkdir(parents=True, exist_ok=True)
             raw_document = json.dumps(
