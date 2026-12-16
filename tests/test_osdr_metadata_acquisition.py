@@ -66,8 +66,20 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
         self.assertEqual(count_file_records(payload), 3)
 
     def test_fetches_metadata_and_follows_full_25_item_page(self):
-        files_25 = [{"fileName": f"file-{i}.csv", "fileSize": i + 1} for i in range(25)]
-        files_3 = [{"fileName": f"file-{i}.csv", "fileSize": i + 1} for i in range(3)]
+        files_25 = {
+            "hits": 1, "page_number": 1, "page_total": 2,
+            "studies": {"OSD-750": {"file_count": 28, "study_files": [
+                {"file_name": f"file-{i}.csv", "file_size": i + 1, "remote_url": f"/download/{i}"}
+                for i in range(25)
+            ]}},
+        }
+        files_3 = {
+            "hits": 1, "page_number": 2, "page_total": 2,
+            "studies": {"OSD-750": {"file_count": 28, "study_files": [
+                {"file_name": f"file-{i}.csv", "file_size": i + 1, "remote_url": f"/download/{i}"}
+                for i in range(25, 28)
+            ]}},
+        }
         session = FakeSession([
             FakeResponse({"hits": 1, "study": {"OSD-750": {"title": "potato"}}}),
             FakeResponse(files_25),
@@ -85,7 +97,10 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
         self.assertEqual(result["file_pages"], 2)
         self.assertEqual(result["file_records"], 28)
         self.assertEqual(snapshot["files"]["pages_fetched"], 2)
-        self.assertIn("/files/750/?page=1&size=25", session.urls[-1])
+        self.assertIn("/files/750/?page=2&size=25", session.urls[-1])
+        self.assertEqual(result["declared_file_count"], 28)
+        self.assertEqual(snapshot["files"]["declared_file_count"], 28)
+        self.assertEqual(snapshot["files"]["page_numbering"], "1-based (observed from live API response; page=0 returned hits=0)")
         self.assertTrue(snapshot["metadata"]["response_sha256"])
         self.assertTrue(all(page["response_sha256"] for page in snapshot["files"]["pages"]))
 
