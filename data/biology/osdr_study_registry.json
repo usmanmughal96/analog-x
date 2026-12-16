@@ -11,11 +11,12 @@
     "metadata_template": "https://osdr.nasa.gov/osdr/data/osd/meta/{accession_number}",
     "files_template": "https://osdr.nasa.gov/osdr/data/osd/files/{accession_number}/?page=0&size=25",
     "file_api_page_size_max": 25,
-    "note": "NASA documents the legacy OSDR public API and the newer OSDR Biological Data API. This registry is based on official NASA study records/search listings. Individual API responses and files are not called downloaded or checksum-verified until the acquisition workflow produces the corresponding snapshot.",
-    "biological_data_api_documentation": "https://visualization.osdr.nasa.gov/biodata/api/",
+    "note": "Legacy OSDR REST metadata and file-list endpoints are used for reproducible discovery snapshots. NASA also documents the newer BIOdata-API for structured multi-study metadata/data queries. API response hashes are not source-file hashes; science-file download and reanalysis remain separate gates.",
+    "biological_data_api_documentation": "https://www.nasa.gov/osdr-api/",
     "rest_dataset_list": "https://visualization.osdr.nasa.gov/biodata/api/v2/datasets/",
     "metadata_query": "https://visualization.osdr.nasa.gov/biodata/api/v2/query/metadata/",
-    "data_query": "https://visualization.osdr.nasa.gov/biodata/api/v2/query/data/"
+    "data_query": "https://visualization.osdr.nasa.gov/biodata/api/v2/query/data/",
+    "bio_data_api_root": "https://visualization.osdr.nasa.gov/biodata/api/"
   },
   "interpretation_rules": [
     "A biological analogue is an experiment-design or mission-systems analogue, not a geomorphic Earth analogue.",
@@ -191,7 +192,7 @@
       "assays": [
         "Amplicon sequencing"
       ],
-      "mission_relevance": "Directly informs alternative nutrient-delivery and root-zone system architectures for controlled-environment crop production where conventional media may be limited.",
+      "mission_relevance": "ISS aeroponic/hydroponic root-zone systems demonstration relevant to controlled food-production architecture and fluid/root-zone management; this is a systems technology demonstration, not crop-yield proof.",
       "analogue_class": "iss_hydroponic_aeroponic_system",
       "priority": "primary",
       "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-773",
@@ -203,7 +204,7 @@
         "Amplicon sequencing is microbiome evidence, not a direct quantitative crop-yield endpoint.",
         "Aeroponic/hydroponic architecture still requires mission-specific water, nutrient, power, reliability and microbial-control assessment."
       ],
-      "track": "lunar_material_crop_research"
+      "track": "space_crops"
     },
     {
       "id": "OSD-855",
@@ -412,8 +413,13 @@
   "open_science_challenge": {
     "title": "NASA Data to Discovery: Advancing Space Crops & Astronaut Health",
     "proposal_due": "2027-02-23",
-    "relevance": "Space Crops track aligns with the future research roadmap, not a claim of challenge participation or eligibility.",
-    "note": "Check the official challenge rules for eligibility, submission requirements and data-use terms before applying.",
-    "url": "https://science.nasa.gov/biological-physical/data/osdr/"
-  }
+    "tracks": [
+      "precision_health",
+      "space_crops"
+    ],
+    "relevance": "The curated evidence map supports future proposal design across both published challenge tracks; it does not claim a submission, selection, eligibility, or NASA partnership.",
+    "official_url": "https://science.nasa.gov/biological-physical/data/osdr/",
+    "note": "Verify current challenge participation and eligibility rules directly with the organiser. The OSDR study catalogue remains open to public research use subject to study-level data-access restrictions."
+  },
+  "study_count": 14
 }
