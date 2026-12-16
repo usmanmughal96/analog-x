@@ -81,6 +81,8 @@ jobs:
           python -m unittest tests.test_osdr_biology_contract -v
           python -m unittest tests.test_osdr_metadata_acquisition -v
           python -m unittest tests.test_osdr_processed_data -v
+          python -m unittest tests.test_osdr_lunar_potato_analysis -v
+          python -m unittest tests.test_osdr_biological_page -v
 
       - name: Validate JEPA readiness and prediction bridge
         run: |
