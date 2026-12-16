@@ -504,7 +504,11 @@ def fetch_era5(sample: list[dict[str, Any]], session: requests.Session | None = 
         "request_log": request_log,
         "estimated_free_tier_api_call_units": round(estimated_calls, 2),
         "free_tier_daily_limit_reference": "10,000 API calls/day; estimated use is calculated conservatively as locations × requested days / 14.",
-        "attempted_location_count": len(request_log),
+        "attempted_location_count": len(request_urls),
+        "logged_sample_count": len(request_log),
+        "not_attempted_location_count": sum(
+            row.get("status") == "not_attempted_after_previous_error" for row in request_log
+        ),
         "returned_payload_count": len(payloads),
         "stop_reason": stop_reason,
         "request_strategy": "One ERA5 request per candidate centre; stop after first provider or transport error and preserve explicit not-attempted records for the remaining sample.",
