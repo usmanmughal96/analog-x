@@ -14,7 +14,7 @@ The completed work is substantial:
 - **2,391 / 2,400** retained windows enriched with land-cover context; **62** exposed-surface screen passes; **57** of those pass the coarse NASA POWER precipitation/humidity proxy.
 - **53 source records → 88 declared artifact paths → 124 provenance links**; all 88 artifact paths resolve in the committed evidence graph. The graph explicitly contains zero inferred scientific-support edges and zero claim nodes.
 - An Earth-process reference package of **18 source CSVs from five CC0 USGS releases**, plus a **45-centre / 12-country USGS PAAD** reference.
-- A curated **15-study NASA OSDR biological mission-sustainability catalogue** covering lunar-material crop research, ISS/isolated-habitat crop systems and precision-health models, including the OSD-1010 human-derived gut-on-chip radiation-response model. OSDR API snapshot capture is implemented but still pending a successful acquisition run; biological science files have not been downloaded or reanalysed.
+- A curated **15-study NASA OSDR biological mission-sustainability catalogue** covering lunar-material crop research, ISS/isolated-habitat crop systems and precision-health models, including the OSD-1010 human-derived gut-on-chip radiation-response model. OSDR metadata and file inventories are complete for 15/15 studies and 2,394/2,394 file references; the selected 20-file processed-table download/profile is implemented but awaits its first successful run.
 
 The project is **not** field-validated, does not have independent returned expert decisions, and does not claim planetary analogue accuracy. These facts are visible in this audit and should be stated plainly rather than hidden.
 
