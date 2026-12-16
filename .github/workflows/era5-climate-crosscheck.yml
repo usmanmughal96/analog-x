@@ -97,6 +97,13 @@ jobs:
               original = json.load(stream)
           if len(original.get("responses", [])) != 13:
               raise SystemExit("The preserved raw response does not contain 13 locations")
+          request = report.get("request", {})
+          if request.get("attempted_location_count") != 13:
+              raise SystemExit("Expected 13 completed single-location ERA5 API calls")
+          if request.get("logged_sample_count") != 13 or request.get("not_attempted_location_count") != 0:
+              raise SystemExit("Request log must account for all 13 attempted locations")
+          if len(request.get("request_log", [])) != 13:
+              raise SystemExit("Per-location ERA5 request log does not contain all 13 candidates")
           if report.get("interpretation", "").lower().find("not ground truth") < 0:
               raise SystemExit("The diagnostic must retain its no-ground-truth limitation")
           if summary.get("classification_agreements", 0) + summary.get("classification_disagreements", 0) != 13:
