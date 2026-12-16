@@ -24,7 +24,7 @@ The verified PR branch currently contains:
 - Primary Science Library: **8 approved documents / 171 passages**.
 - Supplemental Science Library: **12 approved documents / 209 passages**.
 - Combined document corpus: **20 documents / 380 passages**.
-- Provenance graph: **52 source records, 89 declared artifact nodes, 125 declared-artifact edges; 87 present and 2 missing artifact paths**.
+- Provenance graph: **52 source records, 87 declared artifact nodes, 123 declared-artifact edges; all 87 artifact paths present and zero missing**. Planned ERA5 output files are not declared as existing artifacts until the guarded retrieval workflow creates them.
 - Prithvi readiness remains catalogue/input readiness only; checkpoints are not downloaded, no inference has run, and independent task labels / geographic holdouts remain absent.
 
 These are integrity and retrieval inventory counts. They are not scientific quality scores or validation metrics.
