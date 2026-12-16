@@ -10,7 +10,7 @@
 <div class="eyebrow">Mission sustainability / biological analogs</div>
 <h1>Food systems and crew health are mission systems.</h1>
 <p class="lede">A curated NASA OSDR evidence map linking lunar-material plant research, ISS crop systems, isolated-habitat food production and precision-health studies to future Moon and Mars research questions.</p>
-<div class="notice"><strong>Evidence boundary:</strong> biological and mission-systems analogues are not terrain analogues. NASA study metadata and file inventories are now verified for all 15 selected accessions (2,394 file references reconciled against NASA file_count). A small open processed-table subset is being downloaded and profiled separately. No study result is included in terrain rankings, candidate labels or ATFA scores. Nothing here changes planetary candidate rankings.</div>
+<div class="notice"><strong>Evidence boundary:</strong> biological and mission-systems analogues are not terrain analogues. NASA study metadata and file inventories are now verified for all 15 selected accessions (2,394 file references reconciled against NASA file_count). 20 selected processed tables across OSD-750, OSD-767 and OSD-1018 are now downloaded, SHA-256 verified and descriptively profiled; a 27-row OSD-750 potato harvest reaggregation is included. No study result is included in terrain rankings, candidate labels or ATFA scores. Nothing here changes planetary candidate rankings.</div>
 <div class="stats"><div class="stat"><b id="study-count">15</b><span>Selected NASA OSDR studies</span></div><div class="stat"><b id="file-count">2,394</b><span>Verified file references · 15/15</span></div><div class="stat"><b id="sample-count">1,012</b><span>Study-sample records · not unique subjects</span></div><div class="stat"><b id="assay-count">23</b><span>Assay records across selected studies</span></div></div>
 <div class="api" id="api-status" role="status">Loading the latest verified OSDR inventory and file-profile report…</div>
 <section class="section"><h2>Study catalogue</h2><p>Filter the selected records by mission-relevance class. Each card now reports NASA metadata counts and the verified file inventory for that accession.</p>
@@ -90,8 +90,10 @@
   if(responses[2].ok){
    const meta=await responses[2].json();
    for(const row of meta.studies||[])summaryById[row.accession]=row;
-   document.getElementById("sample-count").textContent=Number(meta.total_sample_records||1012).toLocaleString();
-   document.getElementById("assay-count").textContent=Number(meta.total_assay_records||23).toLocaleString();
+   const sampleTotal=(meta.studies||[]).reduce((sum,row)=>sum+Number(row.sample_count||0),0);
+   const assayTotal=(meta.studies||[]).reduce((sum,row)=>sum+Number(row.assay_count||0),0);
+   document.getElementById("sample-count").textContent=sampleTotal.toLocaleString();
+   document.getElementById("assay-count").textContent=assayTotal.toLocaleString();
   }
   if(responses[3].ok){
    const manifest=await responses[3].json();
