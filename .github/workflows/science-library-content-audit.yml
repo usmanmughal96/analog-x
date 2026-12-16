@@ -59,18 +59,18 @@ jobs:
           demo = Path("demo.html").read_text(encoding="utf-8")
           sciencebase = Path("docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md").read_text(encoding="utf-8")
           audit = json.loads(Path("/tmp/analogx_science_library_retrieval.json").read_text(encoding="utf-8"))
-          assert "## Evidence snapshot — 15 December 2026" in readme
+          assert "## Evidence snapshot — 16 December 2026" in readme
           assert "5 CC0 releases · 18 CSVs · 279,351 bytes" in readme
           sections = re.findall(r"<section\b[^>]*>([\s\S]*?)</section>", demo, flags=re.I)
           assert len(sections) == 7
-          assert "EVIDENCE AUDIT 15 DEC 2026" in demo
+          assert "EVIDENCE AUDIT 16 DEC 2026" in demo
           assert "0/6 exact optima" in demo
-          assert "19 docs / 359 passages" in demo
+          assert "19 docs / 360 passages" in demo
           assert "published on `main`" in sciencebase
           assert "18 CSVs" in sciencebase
           assert audit["corpus"]["combined_documents"] == 19
-          assert audit["corpus"]["supplemental_passages"] == 192
-          assert audit["corpus"]["combined_passages"] == 359
+          assert audit["corpus"]["supplemental_passages"] == 193
+          assert audit["corpus"]["combined_passages"] == 360
           assert audit["evaluation_spec"]["case_count"] == 15
           assert audit["evaluation_spec"]["expected_markdown_source_references"] == 17
           assert audit["evaluation_spec"]["indexed_markdown_source_references"] == 17
@@ -78,7 +78,7 @@ jobs:
               "demo_slides": len(sections),
               "science_library": audit["corpus"],
               "retrieval_at_5": audit["metrics_at_k"]["5"],
-              "readme_snapshot": "2026-12-15",
+              "readme_snapshot": "2026-12-16",
               "sciencebase_csvs": 18
           }, indent=2))
           PY
