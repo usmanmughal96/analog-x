@@ -49,6 +49,9 @@ def portfolio_objective_coefficients(problem: dict[str, Any]) -> dict[str, Any]:
         for key, value in problem.get("mission_objectives", {}).items()
     }
     priority_weight = float(problem.get("priority_weight", 1.0))
+    information_gain_weight = float(problem.get("information_gain_weight", 0.0))
+    if not math.isfinite(information_gain_weight) or information_gain_weight < 0:
+        raise ValueError("information_gain_weight must be finite and non-negative")
     complementarity_weight = float(problem.get("complementarity_weight", 0.35))
     redundancy_weight = float(problem.get("redundancy_weight", 0.45))
     same_family_penalty = float(problem.get("same_family_penalty", 0.75))
@@ -58,7 +61,14 @@ def portfolio_objective_coefficients(problem: dict[str, Any]) -> dict[str, Any]:
         tags = sorted({str(tag) for tag in site.get("objective_tags", [])})
         coverage_reward = math.fsum(objective_weights.get(tag, 0.0) for tag in tags)
         priority = float(site.get("planning_priority", 1.0))
-        linear.append(-(priority_weight * priority + coverage_reward))
+        information_gain = float(site.get("expected_information_gain_nats", 0.0))
+        if not math.isfinite(information_gain) or information_gain < 0:
+            raise ValueError("expected_information_gain_nats must be finite and non-negative")
+        linear.append(-(
+            priority_weight * priority
+            + coverage_reward
+            + information_gain_weight * information_gain
+        ))
 
     pairwise = []
     for i, left in enumerate(sites):
@@ -182,6 +192,8 @@ def build_model(problem: dict[str, Any]) -> dict[str, Any]:
         ],
         "assumptions": {
             "priority_weight": priority_weight,
+            "information_gain_weight": float(problem.get("information_gain_weight", 0.0)),
+            "information_gain_semantics": "Optional reward for independently validated expected information gain in nats. Zero by default; the weight is a human-declared planning preference, not learned suitability.",
             "complementarity_weight": complementarity_weight,
             "redundancy_weight": redundancy_weight,
             "same_family_penalty": same_family_penalty,

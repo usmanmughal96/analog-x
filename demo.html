@@ -342,10 +342,10 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
    <div class="note">No blended similarity percentage is calculated. A nearest slope / relief value does not establish geological equivalence, mineral identity, rover trafficability or mission safety. Earth terrain support is regional (~925 m), not rover scale.</div>
   </div>
  </div>
- <div class="foot"><span>Task selection is evidence-led; field measurements, specialist review and higher-resolution operational data remain necessary.</span><span>05 / 07</span></div>
+ <div class="foot"><span>JEPA research design + fail-closed EIG→QUBO bridge: no paired SAR/optical chips, model weights, predictions or quantum JEPA experiment yet. <a href="./jepa-lab.html">Inspect the JEPA lab ↗</a></span><span>05 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>05 / HUMAN EXPLORATION · COMMUNITY SCIENCE · QUANTUM DESIGN</span></div><span>THREE PROTOTYPES + SPACE INTELLIGENCE LAYER</span></div>
+ <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>05 / HUMAN EXPLORATION · COMMUNITY SCIENCE · QUANTUM MISSION DESIGN + JEPA</span></div><span>RESEARCH PROTOTYPES + SPACE INTELLIGENCE LAYER</span></div>
  <div class="kicker">Extend the research workflow beyond maps and rankings</div>
  <h2>Prepare people, collect observations, <span class="accent">design better field campaigns.</span></h2>
  <div class="grid3 capabilityGrid">
@@ -374,9 +374,9 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
    <div class="note">Independent local pilot, not an official NASA project. No consensus labels are claimed. Uncoded points are excluded from overlap groups; labels remain provisional. Lunar Melt, MoonDiff and Cloudspotting on Mars: Shapes are separate companion activities, not data feeds.</div>
   </div>
   <div class="card capabilityCard">
-   <div class="eyebrow">03 · QUANTUM MISSION DESIGN</div>
-   <h3>Explore constrained campaign optimisation.</h3>
-   <p>Small QUBO portfolio design with classical and quantum comparisons.</p>
+   <div class="eyebrow">03 · JEPA → QUANTUM OBSERVATION PLANNING</div>
+   <h3>Predict what to observe next, then optimise the campaign.</h3>
+   <p>JEPA is designed to estimate uncertainty and expected information gain from paired space-observation data; a fail-closed bridge can pass only reviewed predictions into the existing QUBO.</p>
    <div class="list">
     <div class="listitem"><span class="num">→</span><span>Exact classical baseline and constraint checks.</span></div>
     <div class="listitem"><span class="num">→</span><span>Local Qiskit statevector QAOA, exact enumeration and hard-constrained MILP comparison.</span></div>
@@ -384,13 +384,15 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
     <div class="listitem"><span class="num">→</span><span>14 Dec 64-shot repeat: all six 4/6/8 QAOA runs completed; 0/6 sampled the exact optimum.</span></div>
     <div class="listitem"><span class="num">→</span><span>Four single-runner 12-seed replications (72 cases per host): AMD fixed/random 14/36 and 15/36; each of three Intel Xeon hosts 16/36 for both.</span></div>
     <div class="listitem"><span class="num">→</span><span>Same-host replay was exact; Intel hosts reproduced traces, while AMD/Intel paths diverged. No host-independent initialization winner.</span></div>
+    <div class="listitem"><span class="num">→</span><span>Optional JEPA information-gain reward, with exact and hard-constrained MILP comparison before local QAOA.</span></div>
+    <div class="listitem"><span class="num">→</span><span>Separate future research: HQ-JEPA quantum-fidelity loss and Quantum-JEPA Born priors; neither has been run by ANALOG-X.</span></div>
     <div class="listitem"><span class="num">→</span><span>Optional, explicitly gated IBM QPU runner.</span></div>
    </div>
    <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/QUANTUM_MISSION_DESIGN_LAB.md" target="_blank" rel="noopener">Read the quantum lab →</a>
    <div class="note">Local simulation needs no IBM account. All candidate pools and objective weights are synthetic. The earlier 9 Dec four-candidate 12-seed result (fixed 12/12 vs seeded-random 9/12) applies to one small problem and is not a general rule. In the later 4/6/8 study, each host ran 12 seeds × three sizes × two initialization modes (72 cases). AMD EPYC: 14/36 fixed, 15/36 random; each of three Intel Xeon hosts: 16/36 for both. The Intel hosts reproduced traces/distributions; AMD/Intel optimizer paths diverged after tiny floating-point differences. Host-specific results are not pooled. The separate 64-shot repeat completed all six runs but recovered 0/6 exact optima. No QPU, noise model, speedup or quantum advantage. <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/QUANTUM_RESEARCH_RESULTS_2026-12-12.md" target="_blank" rel="noreferrer">Read the full results and limits ↗</a></div>
   </div>
  </div>
- <div class="workflowRibbon"><b>SUPPORTING RESEARCH</b><span>CrewOps tabletop rehearsals</span><i>·</i><span>Analog Scouts provisional annotations</span><i>·</i><span>QUBO / local QAOA experiments</span><i>·</i><span>Space Intelligence: 9 playbooks · 14 roles · 19 docs / 360 passages</span><i>·</i><a href="./space-intelligence.html">Inspect the evidence workflow</a></div>
+ <div class="workflowRibbon"><b>SUPPORTING RESEARCH</b><span>CrewOps tabletop rehearsals</span><i>·</i><span>Analog Scouts provisional annotations</span><i>·</i><span>QUBO / local QAOA experiments</span><i>·</i><span>Space Intelligence: 9 playbooks · 14 roles · 20 docs / 377 passages</span><i>·</i><a href="./space-intelligence.html">Inspect the evidence workflow</a></div>
  <div class="workflowRibbon"><b>ENGINEERING NOTES</b><span>14 registered roles · 12 tool definitions in Worker source (NASA PDS, USGS Astrogeology ARD, NASA NTRS)</span><i>·</i><span>15 evaluation cases · 3 parser fixtures</span><i>·</i><span>118 schema property slots · 11 field domains</span><i>·</i><span>hosted LLM and GeoAI inference are not enabled</span><i>·</i><span>Superintelligence remains a research ambition, not a current capability</span></div>
  <div class="foot"><span>11 field domains · 118 schema slots / 111 distinct names · 0 project field observations. These modules are research prototypes: no certified astronaut training, citizen-science consensus, flight software, QPU validation or quantum advantage claim. Hosted LLM/GeoAI inference is not enabled.</span><span>06 / 07</span></div>
 </section>

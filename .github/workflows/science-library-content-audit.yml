@@ -65,12 +65,12 @@ jobs:
           assert len(sections) == 7
           assert "EVIDENCE AUDIT 16 DEC 2026" in demo
           assert "0/6 exact optima" in demo
-          assert "19 docs / 360 passages" in demo
+          assert "20 docs / 377 passages" in demo
           assert "published on `main`" in sciencebase
           assert "18 CSVs" in sciencebase
-          assert audit["corpus"]["combined_documents"] == 19
-          assert audit["corpus"]["supplemental_passages"] == 193
-          assert audit["corpus"]["combined_passages"] == 360
+          assert audit["corpus"]["combined_documents"] == 20
+          assert audit["corpus"]["supplemental_passages"] == 208
+          assert audit["corpus"]["combined_passages"] == 377
           assert audit["evaluation_spec"]["case_count"] == 15
           assert audit["evaluation_spec"]["expected_markdown_source_references"] == 17
           assert audit["evaluation_spec"]["indexed_markdown_source_references"] == 17

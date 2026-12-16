@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ANALOG-X JEPA research lab: uncertainty-aware cross-modal Earth observation, expected-information-gain planning, QUBO/MILP/QAOA integration, and evidence gates.">
+<title>ANALOG-X | JEPA Space-Observation Lab</title>
+<style>
+:root{color-scheme:dark;--line:#1d4358;--text:#edf6f8;--muted:#9ab2bf;--cyan:#5bd7eb;--mint:#75d8bd;--gold:#e4bd7d}
+*{box-sizing:border-box}body{margin:0;background:#020811;color:var(--text);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#8bdef0;text-decoration:none}a:hover{color:#d2f7ff;text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:900;letter-spacing:.13em}.mark{height:35px;width:35px;border:1px solid #31758a;border-radius:9px;display:grid;place-items:center;color:var(--cyan)}
+.nav{font-size:11px;color:var(--muted)}.nav a{margin-left:14px}
+.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:900;margin:32px 0 12px}
+h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.055em;line-height:1.02;margin:0;max-width:950px}
+h2{font-size:25px;letter-spacing:-.035em;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px;color:#e9f5f7}
+.lede{max-width:900px;color:#b5cbd3;font-size:17px;margin:18px 0}
+.notice{border:1px solid #66522f;border-left:3px solid var(--gold);background:#221d15;padding:14px 16px;border-radius:8px;color:#ead9b6;font-size:12px;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 40px}
+.stat,.card,.principle,.ref{background:linear-gradient(145deg,#0b2232,#071725);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.stat strong{font-size:28px;display:block;letter-spacing:-.04em}.stat span{font-size:10px;color:var(--muted)}
+.section{margin:42px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+.sub{color:var(--muted);font-size:12px;max-width:820px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{padding:19px}.eyebrow{font-size:9px;letter-spacing:.14em;color:var(--cyan);font-weight:900;margin-bottom:8px;text-transform:uppercase}
+.card p,.principle p{color:var(--muted);font-size:12px;margin:8px 0}
+.meta{font-size:10px;color:#a5c6d0;margin:12px 0 8px}
+.tag{display:inline-block;border:1px solid #315a6c;border-radius:99px;padding:4px 8px;color:#a7dce7;font-size:9px;margin:3px 4px 0 0}
+.callout{background:#0c2632;border:1px solid #265d62;border-radius:9px;padding:13px 15px;color:#c6e9e1;font-size:12px;margin-top:12px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.flow div{background:#081b2b;border:1px solid var(--line);border-radius:10px;padding:14px;min-height:118px}
+.flow b{display:block;font-size:12px;color:#e7f7f8}.flow span{display:block;margin-top:7px;color:var(--muted);font-size:10px}
+.status{font-size:9px;color:var(--gold);letter-spacing:.08em;font-weight:900;text-transform:uppercase}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:11px;min-width:720px;background:#081b2a}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #1b3b4e}
+th{color:#9cc4d0;background:#0d2637;font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+td{color:#d4e3e8}td small{color:var(--muted)}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ref{padding:12px}.ref a{font-weight:750;font-size:11px}.ref p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.principle{padding:15px}.principle h3{font-size:13px}
+.foot{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:#7794a3;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:850px){.stats,.flow{grid-template-columns:repeat(2,1fr)}.principles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{padding:18px 14px 55px}.top{align-items:flex-start;flex-direction:column}.nav a{margin:0 12px 0 0}.grid,.refs{grid-template-columns:1fr}.stats,.flow,.principles{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark">AX</div><div>ANALOG-X <span style="display:block;color:#789aaa;font-size:8px;font-weight:650;margin-top:3px">JEPA SPACE-OBSERVATION LAB</span></div></div>
+ <nav class="nav"><a href="./index.html">Mission Control</a><a href="./space-intelligence.html">Space Intelligence</a><a href="./crewops.html">CrewOps</a><a href="./demo.html">Demo</a></nav>
+</header>
+<div class="kicker">Predictive representations · uncertainty · mission observation planning</div>
+<h1>Predict what the next observation could teach us.</h1>
+<p class="lede">A JEPA research path for cross-modal Earth observation, temporal change and uncertainty-aware acquisition planning—connected to ANALOG-X's existing QUBO / MILP / QAOA campaign optimiser.</p>
+<div class="notice"><b>Current state.</b> The research design, readiness audit and fail-closed JEPA→QUBO bridge are implemented. The project does not yet have paired Sentinel-1/Sentinel-2 training chips, JEPA weights, trained embeddings, calibrated uncertainty, EIG predictions or independent model review. This page separates the proposed research from completed project results.</div>
+<div class="stats">
+ <div class="stat"><strong>4</strong><span>Existing Pakistan single-scene Sentinel-2 feature profiles</span></div>
+ <div class="stat"><strong>0</strong><span>Registered paired Sentinel-1 / Sentinel-2 raw chip sets</span></div>
+ <div class="stat"><strong>0</strong><span>JEPA model weights or inference outputs</span></div>
+ <div class="stat"><strong>1</strong><span>Implemented fail-closed EIG→QUBO bridge</span></div>
+</div>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">01 / Best ANALOG-X use case</div><h2>Cross-modal and temporal Earth-observation intelligence.</h2><p class="sub">Start with same-AOI Sentinel-1 SAR and Sentinel-2 optical. Predict masked or future latent observations; estimate uncertainty and the value of a follow-up acquisition. Use the result to decide what data should be collected next, not to declare which site is most Mars-like.</p></div></div>
+ <div class="flow">
+  <div><b>01 · Space data</b><span>Paired SAR / optical scenes, timestamps, terrain, masks and source lineage.</span></div>
+  <div><b>02 · JEPA encoder</b><span>Context encoder and target encoder learn latent representations without pixel reconstruction as the primary objective.</span></div>
+  <div><b>03 · Predict / quantify</b><span>Predict masked or future latents; calibrate uncertainty and detect OOD conditions.</span></div>
+  <div><b>04 · Expected information gain</b><span>Estimate which candidate observation is expected to reduce uncertainty about a declared research target.</span></div>
+  <div><b>05 · Campaign optimiser</b><span>Exact / MILP baseline, then optional QAOA on the same cost- and coverage-constrained objective.</span></div>
+ </div>
+ <div class="callout">The decision output is “which observation is worth collecting next, given these declared costs and constraints?” It is not “which site is scientifically validated as a planetary analogue?”</div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">02 / Existing data reality</div><h2>Why we are not training from the current four profiles.</h2><p class="sub">The GeoAI feature pack stores 30 scene-level spectral-index distribution summaries per site. It does not store raw multispectral image chips. The four rows are different places and different dates—not a four-frame time series of one AOI.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">Present</div><h3>Useful starting inventory</h3><p>Four Pakistan Sentinel-2 L2A site profiles, acquisition IDs and timestamps, QA summaries, Copernicus terrain context, and source provenance.</p><span class="tag">Earth-only context</span><span class="tag">Single-scene summaries</span></article>
+  <article class="card"><div class="eyebrow">Missing</div><h3>Model-ready paired observations</h3><p>No paired SAR / optical raster chips, four-date per-site stack, common-grid registration QA, JEPA checkpoint, prediction run or calibrated uncertainty bundle is present.</p><span class="tag">Training blocked</span><span class="tag">Inference not run</span></article>
+ </div>
+ <div class="tablewrap" style="margin-top:12px">
+ <table><thead><tr><th>Input family</th><th>Needed for the first experiment</th><th>Current ANALOG-X status</th></tr></thead><tbody>
+ <tr><td>Sentinel-1 SAR</td><td>VV/VH or available polarization, orbit/incidence, calibration and terrain-correction metadata.</td><td>Not registered as a paired project input.</td></tr>
+ <tr><td>Sentinel-2 optical</td><td>Reflectance bands, scale, cloud/shadow/snow mask, product IDs and timestamps.</td><td>Four summary profiles; raw JEPA chip manifest absent.</td></tr>
+ <tr><td>Spatial pairing</td><td>Same AOI, CRS/grid, overlap fraction, valid-pixel mask and co-registration error.</td><td>Not evaluated for S1↔S2 pairs.</td></tr>
+ <tr><td>Temporal sequence</td><td>Four or more real, chronologically ordered acquisitions per AOI; preserve real time gaps.</td><td>No per-site temporal stack manifest.</td></tr>
+ <tr><td>Model/evaluation</td><td>Pinned weights, spatial/temporal holdouts, calibration, OOD review and independent approval.</td><td>No weights, model, embeddings or approved predictions.</td></tr>
+ </tbody></table>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">03 / Research evidence</div><h2>Which JEPA papers actually map to this project?</h2><p class="sub">Peer-reviewed remote-sensing papers are the primary design sources. Quantum and space-science preprints are tracked separately and are not treated as demonstrated ANALOG-X capability.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="eyebrow">PRIMARY · CROSS-MODAL REMOTE SENSING</div><h3>X-JEPA · WACV 2026</h3><p>Predictive alignment across SAR / optical and RGB / Sentinel scenes. The most direct design reference for retrieval between heterogeneous Earth-observation sensors.</p><p><a href="https://doi.org/10.1109/WACV61042.2026.00424">Paper / DOI ↗</a></p><span class="tag">Peer-reviewed conference</span></article>
+  <article class="card"><div class="eyebrow">PRIMARY · CROSS-MODAL RETRIEVAL</div><h3>CR-JEPA · BMVC 2026</h3><p>Separate same-modal and cross-modal retrieval heads. A useful architecture ablation so cross-sensor matching does not hide same-sensor retrieval failure.</p><p><a href="https://www.bmva.org/bmvc/2026/proceedings/papers/paper_00040.html">Proceedings ↗</a></p><span class="tag">Peer-reviewed conference</span></article>
+  <article class="card"><div class="eyebrow">PRIMARY · UNCERTAINTY</div><h3>UA-JEPA · Pattern Recognition Letters</h3><p>Probabilistic latent prediction and attention-guided masking for remote-sensing retrieval where clouds, shadows and mixed pixels change predictability.</p><p><a href="https://doi.org/10.1016/j.patrec.2026.08.007">Journal paper / DOI ↗</a></p><span class="tag">Peer-reviewed journal</span></article>
+  <article class="card"><div class="eyebrow">COMPACT BASELINE · PREPRINT</div><h3>RS-JEPA · November 2026</h3><p>Scan-path views and a compact Vision Mamba encoder for cross-sensor retrieval. Promising comparison, but its preprint notes co-registered-pair and evaluation-scope limits.</p><p><a href="https://arxiv.org/abs/2611.14496">arXiv ↗</a> · <a href="https://github.com/Tanishq251/RSJEPA">Code ↗</a></p><span class="tag">Preprint</span></article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">04 / Quantum and space-science connections</div><h2>Three related research threads; three different jobs.</h2><p class="sub">Keep the proposed training-time quantum loss, sampled latent futures and campaign QAOA optimiser as separate components until a controlled experiment proves they belong together.</p></div></div>
+ <div class="principles">
+  <article class="principle"><div class="eyebrow">HQ-JEPA</div><h3>Quantum fidelity in representation learning</h3><p>Proposes a SWAP-test / Fidelity Quantum Similarity loss for paired Sentinel-1 / Sentinel-2 latent representations.</p><p><a href="https://arxiv.org/abs/2605.31068">Read preprint ↗</a></p><div class="status">Preprint · future ablation</div></article>
+  <article class="principle"><div class="eyebrow">Quantum-JEPA</div><h3>Quantum Born prior for latent futures</h3><p>Uses a conditional quantum circuit to sample alternative latent actions. Its reported QPU experiments are on non-geospatial benchmarks, not ANALOG-X data.</p><p><a href="https://arxiv.org/abs/2610.27921">Read preprint ↗</a></p><div class="status">Preprint · separate research line</div></article>
+  <article class="principle"><div class="eyebrow">ANALOG-X QAOA</div><h3>Optimise the observation portfolio</h3><p>Consumes validated per-candidate EIG values as an optional QUBO reward while preserving site-count and budget constraints.</p><p><a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/QUANTUM_MISSION_DESIGN_LAB.md">Read quantum lab ↗</a></p><div class="status">Bridge implemented · no JEPA input yet</div></article>
+ </div>
+ <div class="callout">QAOA does not train JEPA. HQ-JEPA's fidelity term is not this project's QAOA. Quantum-JEPA's Born prior is not a field-site optimiser. Each quantum component needs a matched classical baseline and a separate result record.</div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">05 / Fail-closed integration</div><h2>JEPA outputs only influence QUBO after approval.</h2><p class="sub">The new bridge rejects draft, synthetic, uncalibrated, out-of-domain or independently unreviewed predictions. It requires a complete exact candidate set and source-linked uncertainty intervals.</p></div></div>
+ <div class="card">
+  <div class="eyebrow">DATA CONTRACT</div>
+  <div class="grid">
+   <div><h3>Required per-candidate record</h3><p>Candidate ID, expected information gain in nats, predictive uncertainty in nats, uncertainty interval, OOD status and source observation IDs.</p></div>
+   <div><h3>Required run-level evidence</h3><p>Model revision and weights SHA-256, input-manifest SHA-256, prediction run ID, calibration report hash, holdout manifest hash, completed training, spatial/temporal holdouts, calibration, OOD and rights/reviewer approvals.</p></div>
+  </div>
+  <div class="meta">The EIG coefficient has a zero default. A human must explicitly choose its weight. Existing Pakistan QUBO output is unchanged until a valid bundle is supplied.</div>
+  <p><a href="https://github.com/usmanmughal96/analog-x/blob/main/quantum/jepa_observation_bridge.py">Bridge source ↗</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/ai/jepa_readiness.json">Machine-readable readiness ↗</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/JEPA_SPACE_OBSERVATION_LAB.md">Full research and implementation note ↗</a></p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">06 / Readiness and next steps</div><h2>Research design is ready; model execution is not.</h2><p class="sub">This audit intentionally prevents a model catalogue or attractive architecture diagram from being mistaken for trained inference.</p></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Gate</th><th>Current state</th></tr></thead><tbody>
+ <tr><td>Four existing Sentinel-2 site profiles</td><td>Present · single-scene feature summaries</td></tr>
+ <tr><td>Paired Sentinel-1 / Sentinel-2 raw chips</td><td>Missing</td></tr>
+ <tr><td>Four-date per-site sequence manifest</td><td>Missing</td></tr>
+ <tr><td>JEPA weights / training / inference</td><td>Not run</td></tr>
+ <tr><td>Calibrated uncertainty / EIG prediction bundle</td><td>Missing</td></tr>
+ <tr><td>Spatial and temporal holdout / independent model approval</td><td>Not passed / not received</td></tr>
+ <tr><td>JEPA→QUBO bridge</td><td>Implemented · no eligible prediction input</td></tr>
+ <tr><td>HQ-JEPA / Quantum-JEPA QPU experiment</td><td>Not run in ANALOG-X</td></tr>
+ </tbody></table></div>
+ <div class="callout">Next practical step: acquire and register paired Sentinel-1 / Sentinel-2 scenes over the same four AOIs, verify their alignment and rights, then build a small geographic/temporal holdout before selecting a model checkpoint. Do not fine-tune or publish accuracy from the existing percentile JSON.</div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><div class="eyebrow">07 / Additional space-science reading</div><h2>Related, but not the primary surface-observation model.</h2></div></div>
+ <div class="refs">
+  <div class="ref"><a href="https://arxiv.org/abs/2606.28446">Astronomical Light-Curve JEPA ↗</a><p>Irregularly sampled time series with measurement uncertainty; relevant to astronomical observation cadence, not land-surface images.</p></div>
+  <div class="ref"><a href="https://arxiv.org/abs/2606.23444">SkyJEPA ↗</a><p>Latent world model for quadrotor dynamics; possible future inspiration for aerial-science rehearsal, not rover control.</p></div>
+  <div class="ref"><a href="https://github.com/AI-in-Transportation-Lab/awesome-jepa">Awesome JEPA ↗</a><p>Living discovery bibliography; 446 listed papers in its 15 Dec 2026 snapshot. Use it to discover papers, then verify each primary publication.</p></div>
+  <div class="ref"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/ai/jepa_research_registry.json">Machine-readable paper registry ↗</a><p>ANALOG-X's selected papers, publication maturity, benchmarks, use and transfer limitations.</p></div>
+ </div>
+</section>
+<footer class="foot"><span>ANALOG-X · Independent research prototype · no NASA endorsement · no JEPA inference or quantum advantage claimed.</span><span><a href="./index.html">Mission Control</a> · <a href="./demo.html">7-slide demo</a> · <a href="./space-intelligence.html">Space Intelligence</a></span></footer>
+</div>
+</body>
+</html>

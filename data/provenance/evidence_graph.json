@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "25c644991801c9fcf8c51fc5cfeb6709ee7779bf",
+  "source_registry_git_blob_sha1": "b243158474a45b52d9f89e048b209b2af8be24c8",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -16,10 +16,10 @@
     "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
   },
   "summary": {
-    "source_count": 50,
-    "artifact_count": 76,
-    "edge_count": 112,
-    "present_artifact_count": 76,
+    "source_count": 51,
+    "artifact_count": 83,
+    "edge_count": 119,
+    "present_artifact_count": 83,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1103,6 +1103,28 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:jepa_remote_sensing_quantum_literature_2026",
+      "type": "source",
+      "source_id": "jepa_remote_sensing_quantum_literature_2026",
+      "name": "JEPA research for cross-modal Earth observation and quantum world models",
+      "provider": "Peer-reviewed proceedings / journal and arXiv authors; Awesome JEPA discovery bibliography",
+      "evidence_state": "reference_only",
+      "evidence_state_definition": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
+      "data_type": "Research literature, architecture notes and ANALOG-X readiness/implementation code",
+      "resolution": "Eight selected papers: WACV 2026 X-JEPA; BMVC 2026 CR-JEPA; 2026 Pattern Recognition Letters UA-JEPA; RS-JEPA, HQ-JEPA, Quantum-JEPA, astronomical light-curve JEPA and SkyJEPA preprints",
+      "coverage": "Cross-modal SAR/optical retrieval, uncertainty-aware latent prediction, quantum fidelity regularization, quantum Born priors, astronomical time series and aerial-robot world models",
+      "url": "https://github.com/AI-in-Transportation-Lab/awesome-jepa",
+      "doi_or_identifier": "Selected primary references include 10.1109/WACV61042.2026.00424; 10.5244/C.40.6; 10.1016/j.patrec.2026.08.007; arXiv:2605.31068; arXiv:2610.27921",
+      "limitations": [
+        "The Awesome JEPA repository is a discovery bibliography, not a peer-review venue; verify each primary paper and its publication status.",
+        "Literature results and benchmark metrics are not ANALOG-X results or independent validation.",
+        "The current project has four single-scene Sentinel-2 feature summaries, no paired Sentinel-1/Sentinel-2 raster chips, no temporal HLS stack and no JEPA checkpoint or predictions.",
+        "HQ-JEPA and Quantum-JEPA are preprint research directions; no quantum JEPA training or QPU experiment has been conducted by ANALOG-X.",
+        "The JEPA-to-QUBO bridge accepts only complete, provenance-hashed, calibrated, spatially/temporally evaluated, in-domain predictions with independent and data-rights approval."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:agent-worker/index.js",
       "type": "artifact",
       "path": "agent-worker/index.js",
@@ -1129,6 +1151,26 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "4e0298f414ccc898d39fdae338b35e6a4b286c86",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/ai/jepa_readiness.json",
+      "type": "artifact",
+      "path": "data/ai/jepa_readiness.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "44b58e7638073786002a673a38081523d277d439",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/ai/jepa_research_registry.json",
+      "type": "artifact",
+      "path": "data/ai/jepa_research_registry.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "530b614455a18e0abc67112f84cc1e290456fe6d",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1723,6 +1765,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:docs/JEPA_SPACE_OBSERVATION_LAB.md",
+      "type": "artifact",
+      "path": "docs/JEPA_SPACE_OBSERVATION_LAB.md",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "8e1e2a54fb08fafebbccefb28d5d685de2d852f4",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
       "type": "artifact",
       "path": "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md",
@@ -1799,6 +1851,46 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "acc3d7a1ff11f934a40b3e7225233f2d3e469e6c",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:jepa-lab.html",
+      "type": "artifact",
+      "path": "jepa-lab.html",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "b1580c5cba2f8593e98656fc2f717c7a6f9a86c5",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:quantum/field_campaign_qubo.py",
+      "type": "artifact",
+      "path": "quantum/field_campaign_qubo.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "fbcc745c5446618fe10a75cb1f1dbee71d5ce9a8",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:quantum/jepa_observation_bridge.py",
+      "type": "artifact",
+      "path": "quantum/jepa_observation_bridge.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "41258fd04da142136966af067ac7c6a56e526ded",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:scripts/build_jepa_readiness.py",
+      "type": "artifact",
+      "path": "scripts/build_jepa_readiness.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "cbe722cba382fc88d5584133dbf6fca952db4bb6",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2645,6 +2737,55 @@
       "id": "declares:nasa_ntrs:agent-worker/tests/orchestration.test.mjs",
       "from": "source:nasa_ntrs",
       "to": "artifact:agent-worker/tests/orchestration.test.mjs",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:docs/JEPA_SPACE_OBSERVATION_LAB.md",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:docs/JEPA_SPACE_OBSERVATION_LAB.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:data/ai/jepa_research_registry.json",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:data/ai/jepa_research_registry.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:data/ai/jepa_readiness.json",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:data/ai/jepa_readiness.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:scripts/build_jepa_readiness.py",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:scripts/build_jepa_readiness.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:quantum/jepa_observation_bridge.py",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:quantum/jepa_observation_bridge.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:quantum/field_campaign_qubo.py",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:quantum/field_campaign_qubo.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:jepa_remote_sensing_quantum_literature_2026:jepa-lab.html",
+      "from": "source:jepa_remote_sensing_quantum_literature_2026",
+      "to": "artifact:jepa-lab.html",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }

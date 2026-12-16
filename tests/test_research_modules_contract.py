@@ -82,7 +82,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v46"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v47"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
@@ -94,7 +94,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v46"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v47"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
@@ -128,6 +128,33 @@ class ResearchModuleContractTests(unittest.TestCase):
         self.assertIn("stashStaleDraft(saved)", html)
         self.assertIn('id="staleDraftPanel"', html)
         self.assertIn("Older packet drafts were kept separate", html)
+
+
+
+class JEPAResearchContractTests(unittest.TestCase):
+    def test_jepa_research_registry_and_lab_disclose_project_readiness(self):
+        registry = json.loads((ROOT / "data/ai/jepa_research_registry.json").read_text(encoding="utf-8"))
+        readiness = json.loads((ROOT / "data/ai/jepa_readiness.json").read_text(encoding="utf-8"))
+        lab = (ROOT / "jepa-lab.html").read_text(encoding="utf-8")
+        self.assertGreaterEqual(len(registry["papers"]), 8)
+        self.assertEqual(readiness["current_inventory"]["existing_single_scene_sentinel2_profiles"], 4)
+        self.assertEqual(readiness["current_inventory"]["sentinel1_or_sar_registry_records"], 0)
+        self.assertEqual(readiness["current_inventory"]["independent_analog_label_count"], 0)
+        self.assertFalse(readiness["readiness_gates"]["ready_to_publish_jepa_predictions"])
+        self.assertTrue(readiness["quantum_integration"]["jepa_to_qubo_bridge_implemented"])
+        self.assertIn("No paired SAR", lab)
+        self.assertIn("Expected information gain", lab)
+        self.assertIn("HQ-JEPA", lab)
+        self.assertIn("Quantum-JEPA", lab)
+
+    def test_jepa_lab_and_readiness_are_precached_for_offline_access(self):
+        service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('CACHE_VERSION="analogx-offline-v47"', service_worker)
+        self.assertIn('"./jepa-lab.html"', service_worker)
+        self.assertIn('"./data/ai/jepa_readiness.json"', service_worker)
+        self.assertIn('"./data/ai/jepa_research_registry.json"', service_worker)
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("./jepa-lab.html", index)
 
 
 class PlanetaryComputerSasRetryTests(unittest.TestCase):
