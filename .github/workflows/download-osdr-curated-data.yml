@@ -76,8 +76,38 @@ jobs:
               "Lunar simulants, ISS microgravity, animal models and human-derived in-vitro chips are distinct evidence classes and are not interchangeable with lunar/Martian surface conditions."
           ]
           path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+
+          # Mark only the three studies whose selected tabular files are in the
+          # completed, checksummed subset. Other 12 studies remain inventory-only.
+          registry_path = Path("data/biology/osdr_study_registry.json")
+          registry = json.loads(registry_path.read_text(encoding="utf-8"))
+          registry["status"] = "official_nasa_inventory_verified_curated_processed_subset_downloaded_profiled_inference_pending"
+          registry["processed_subset"] = {
+              "manifest": "data/biology/osdr_processed_data_manifest.json",
+              "profile": "data/biology/osdr_processed_data_profile.json",
+              "accessions": ["OSD-750", "OSD-767", "OSD-1018"],
+              "file_count": 20,
+              "interpretation": "File-level SHA-256 and descriptive structural profiles complete; no inferential biological result or cross-study pooling is claimed."
+          }
+          for study in registry["studies"]:
+              if study["id"] in {"OSD-750", "OSD-767", "OSD-1018"}:
+                  study["data_state"] = "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete"
+              else:
+                  study["data_state"] = "metadata_and_file_inventory_captured_science_file_analysis_pending"
+          registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+
+          # Refresh the source-registry fingerprint stored by the foundation-model
+          # readiness report. Use git's blob hash so it matches GitHub's contents SHA.
+          import subprocess
+          registry_blob_sha = subprocess.check_output(
+              ["git", "hash-object", "data/source_registry.json"], text=True
+          ).strip()
+          readiness_path = Path("data/ai/foundation_model_readiness.json")
+          readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
+          readiness["source_fingerprints"]["source_registry_git_blob_sha1"] = registry_blob_sha
+          readiness_path.write_text(json.dumps(readiness, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           PY
-          git add data/biology/osdr_downloads/ data/biology/osdr_processed_data_manifest.json data/biology/osdr_processed_data_profile.json data/source_registry.json
+          git add data/biology/osdr_downloads/ data/biology/osdr_processed_data_manifest.json data/biology/osdr_processed_data_profile.json data/biology/osdr_study_registry.json data/source_registry.json data/ai/foundation_model_readiness.json
           python scripts/build_evidence_provenance_graph.py
       - name: Commit downloaded data, checksum manifest, profile and provenance
         run: |
@@ -86,5 +116,7 @@ jobs:
             data/biology/osdr_downloads/ \
             data/biology/osdr_processed_data_manifest.json \
             data/biology/osdr_processed_data_profile.json \
+            data/biology/osdr_study_registry.json \
             data/source_registry.json \
+            data/ai/foundation_model_readiness.json \
             data/provenance/evidence_graph.json
