@@ -284,12 +284,13 @@ def summarize_iss_chile_pepper_published_findings() -> dict[str, Any]:
             "sample_records": 109,
             "file_records": 221,
             "raw_fastq_files": 218,
-            "raw_fastq_and_support_file_bytes": 8111891558,
+            "raw_fastq_bytes": 8109574514,
+            "total_file_inventory_bytes": 8111891558,
             "raw_checksum_text_files": 1,
             "multiqc_quality_control_archives": 1,
             "study_metadata_archives": 1,
             "downloaded_or_reprocessed_by_analog_x": False,
-            "note": "Inventory counts are NASA OSDR file references. Most bytes are raw sequencing reads; the MultiQC ZIP is a quality-control report, not a processed taxonomic-abundance table.",
+            "note": "Inventory counts are NASA OSDR file references. The 218 raw FASTQ files total 8,109,574,514 bytes; the checksum, MultiQC QC and metadata files bring the inventory total to 8,111,891,558 bytes.",
         },
         "published_results": {
             "fruit_microbiology": {
