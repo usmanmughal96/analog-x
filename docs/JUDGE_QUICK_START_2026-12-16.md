@@ -26,7 +26,7 @@ ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehear
 | USGS Earth-process references | **18 CSVs** from five CC0 releases; **45 PAAD centres** across 12 countries |
 | Source provenance | **53 source records → 105 / 105 present artifact paths → 141 declared links** |
 | Mission-planning pathways | **10 Earth environments · 41 experiments · 9 tracks** |
-| NASA OSDR mission sustainability | **15 selected study records** across lunar materials, space crops and precision health |
+| NASA OSDR mission sustainability | **15 studies / 2,394 verified file references** across lunar materials, space crops and precision health |
 
 The 57 climate-proxy passes are research leads for further study, not 57 independently validated analogues. The land-cover exclusions are heuristic screening outcomes, not false labels or model error. The 65 unresolved rows remain visible. The full environmental-screen artifact is dated 2 December 2026; the 16 December repository updates did not create a new land-cover rescreen.
 
@@ -57,7 +57,7 @@ The two terrain metric families disagree and top-25 membership is weight-sensiti
 
 The evidence trail brings together Copernicus, Sentinel-2, NASA POWER, LOLA, MOLA, Diviner, NASA Earthdata CMR and USGS reference datasets. The repository evidence graph contains 53 source records, 105 present artifact paths and 141 declared source-to-artifact links. Those links express repository provenance, not inferred proof of scientific claims.
 
-The current Science Library contains **20 documents / 385 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
+The current Science Library contains **20 documents / 386 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
 
 ### NASA OSDR extension
 
