@@ -52,7 +52,7 @@ jobs:
           data = json.loads(path.read_text(encoding="utf-8"))
           source = next(row for row in data["sources"] if row["id"] == "nasa_osdr_biological")
           for artifact in [
-              "data/biology/osdr_processed_data_manifest.json",
+              "data/biology/osdr_processed_download_manifest.json",
               "data/biology/osdr_processed_data_profile.json",
               "data/biology/osdr_downloads/",
           ]:
@@ -83,7 +83,7 @@ jobs:
           registry = json.loads(registry_path.read_text(encoding="utf-8"))
           registry["status"] = "official_nasa_inventory_verified_curated_processed_subset_downloaded_profiled_inference_pending"
           registry["processed_subset"] = {
-              "manifest": "data/biology/osdr_processed_data_manifest.json",
+              "manifest": "data/biology/osdr_processed_download_manifest.json",
               "profile": "data/biology/osdr_processed_data_profile.json",
               "accessions": ["OSD-750", "OSD-767", "OSD-1018"],
               "file_count": 20,
@@ -107,14 +107,14 @@ jobs:
           readiness["source_fingerprints"]["source_registry_git_blob_sha1"] = registry_blob_sha
           readiness_path.write_text(json.dumps(readiness, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
-          git add data/biology/osdr_downloads/ data/biology/osdr_processed_data_manifest.json data/biology/osdr_processed_data_profile.json data/biology/osdr_study_registry.json data/source_registry.json data/ai/foundation_model_readiness.json
+          git add data/biology/osdr_downloads/ data/biology/osdr_processed_download_manifest.json data/biology/osdr_processed_data_profile.json data/biology/osdr_study_registry.json data/source_registry.json data/ai/foundation_model_readiness.json
           python scripts/build_evidence_provenance_graph.py
       - name: Commit downloaded data, checksum manifest, profile and provenance
         run: |
           bash scripts/commit_generated_data.sh \
             "Add curated NASA OSDR tables with SHA-256 and data profiles" \
             data/biology/osdr_downloads/ \
-            data/biology/osdr_processed_data_manifest.json \
+            data/biology/osdr_processed_download_manifest.json \
             data/biology/osdr_processed_data_profile.json \
             data/biology/osdr_study_registry.json \
             data/source_registry.json \
