@@ -41,8 +41,12 @@ jobs:
         run: python scripts/download_osdr_processed_data.py
       - name: Profile every downloaded table without pooling studies
         run: python scripts/profile_osdr_processed_data.py
-      - name: Run curated-download policy tests
-        run: python -m unittest tests.test_osdr_processed_data -v
+      - name: Reproduce the OSD-750 lunar potato harvest summary and crosswalk companion study designs
+        run: python scripts/analyze_osdr_lunar_potato.py
+      - name: Run curated-download and descriptive-analysis tests
+        run: |
+          python -m unittest tests.test_osdr_processed_data -v
+          python -m unittest tests.test_osdr_lunar_potato_analysis -v
       - name: Register downloaded tables and refresh provenance
         run: |
           python - <<'PY'
@@ -54,6 +58,7 @@ jobs:
           for artifact in [
               "data/biology/osdr_processed_download_manifest.json",
               "data/biology/osdr_processed_data_profile.json",
+              "data/biology/osdr_lunar_potato_analysis.json",
               "data/biology/osdr_downloads/",
           ]:
               if artifact not in source["artifacts"]:
@@ -81,17 +86,21 @@ jobs:
           # completed, checksummed subset. Other 12 studies remain inventory-only.
           registry_path = Path("data/biology/osdr_study_registry.json")
           registry = json.loads(registry_path.read_text(encoding="utf-8"))
-          registry["status"] = "official_nasa_inventory_verified_curated_processed_subset_downloaded_profiled_inference_pending"
+          registry["status"] = "official_nasa_inventory_verified_curated_processed_subset_downloaded_descriptively_analyzed_inference_pending"
           registry["processed_subset"] = {
               "manifest": "data/biology/osdr_processed_download_manifest.json",
               "profile": "data/biology/osdr_processed_data_profile.json",
+              "analysis": "data/biology/osdr_lunar_potato_analysis.json",
               "accessions": ["OSD-750", "OSD-767", "OSD-1018"],
               "file_count": 20,
-              "interpretation": "File-level SHA-256 and descriptive structural profiles complete; no inferential biological result or cross-study pooling is claimed."
+              "analysis_scope": "27 OSD-750 potato harvest rows grouped across six Adkins/LMS-1E x 0/15/30% compost treatments; OSD-767 sample-design crosswalk; OSD-1018 behavioural table profile.",
+              "interpretation": "File-level SHA-256, descriptive table profiles and one study-specific descriptive reaggregation are complete; no inferential p-values, differential-expression result or cross-study pooling is claimed."
           }
           for study in registry["studies"]:
               if study["id"] in {"OSD-750", "OSD-767", "OSD-1018"}:
-                  study["data_state"] = "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete"
+                  study["data_state"] = ("selected_processed_tables_downloaded_sha256_verified_descriptive_analysis_complete"
+                    if study["id"] == "OSD-750"
+                    else "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete")
               else:
                   study["data_state"] = "metadata_and_file_inventory_captured_science_file_analysis_pending"
           registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -116,6 +125,7 @@ jobs:
             data/biology/osdr_downloads/ \
             data/biology/osdr_processed_download_manifest.json \
             data/biology/osdr_processed_data_profile.json \
+            data/biology/osdr_lunar_potato_analysis.json \
             data/biology/osdr_study_registry.json \
             data/source_registry.json \
             data/ai/foundation_model_readiness.json \
