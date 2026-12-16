@@ -199,6 +199,7 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
 
 
 def build_report() -> int:
+    global OUTPUT_DIR, REPORT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, default=REGISTRY)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
@@ -211,7 +212,6 @@ def build_report() -> int:
     if not isinstance(studies, list) or not studies:
         raise SystemExit("OSDR registry contains no studies")
 
-    global OUTPUT_DIR, REPORT
     OUTPUT_DIR = args.output_dir
     REPORT = args.report
     retrieved_at = utc_now()
