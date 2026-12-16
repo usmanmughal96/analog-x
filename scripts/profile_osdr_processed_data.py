@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "data/biology/osdr_processed_data_manifest.json"
+MANIFEST = ROOT / "data/biology/osdr_processed_download_manifest.json"
 OUTPUT = ROOT / "data/biology/osdr_processed_data_profile.json"
 
 
@@ -137,7 +137,7 @@ def main() -> dict[str, Any]:
     report = {
         "schema_version": "1.0.0",
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-        "source_manifest": "data/biology/osdr_processed_data_manifest.json",
+        "source_manifest": "data/biology/osdr_processed_download_manifest.json",
         "status": "descriptive_table_profiles_complete",
         "file_count": len(profiles),
         "study_count": len({row["accession"] for row in profiles}),
