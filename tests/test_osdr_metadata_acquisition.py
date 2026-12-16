@@ -57,9 +57,17 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
         }
         self.assertEqual(count_file_records(payload), 2)
 
+    def test_file_record_count_finds_top_level_api_array(self):
+        payload = [
+            {"fileName": "sample_table.csv", "fileSize": 1024},
+            {"fileName": "assay_table.csv", "fileSize": 2048},
+            {"fileName": "metadata.json", "fileSize": 512},
+        ]
+        self.assertEqual(count_file_records(payload), 3)
+
     def test_fetches_metadata_and_follows_full_25_item_page(self):
-        files_25 = {"files": [{"fileName": f"file-{i}.csv"} for i in range(25)]}
-        files_3 = {"files": [{"fileName": f"file-{i}.csv"} for i in range(3)]}
+        files_25 = [{"fileName": f"file-{i}.csv", "fileSize": i + 1} for i in range(25)]
+        files_3 = [{"fileName": f"file-{i}.csv", "fileSize": i + 1} for i in range(3)]
         session = FakeSession([
             FakeResponse({"hits": 1, "study": {"OSD-750": {"title": "potato"}}}),
             FakeResponse(files_25),
