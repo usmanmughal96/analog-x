@@ -94,7 +94,7 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v49"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v50"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
@@ -149,7 +149,7 @@ class JEPAResearchContractTests(unittest.TestCase):
 
     def test_jepa_lab_and_readiness_are_precached_for_offline_access(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v49"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v50"', service_worker)
         self.assertIn('"./jepa-lab.html"', service_worker)
         self.assertIn('"./data/ai/jepa_readiness.json"', service_worker)
         self.assertIn('"./data/ai/jepa_research_registry.json"', service_worker)
