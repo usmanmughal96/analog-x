@@ -41,7 +41,7 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 | Target-specific comparison | **1,200 Moon + 1,200 Mars** shortlist candidates |
 | Environmental context | **2,391 / 2,400** retained-candidate land-cover records enriched |
 | Staged screen | **62** exposed-surface leads; **57** pass a coarse NASA POWER climate proxy |
-| Earth-process evidence | **18 USGS CSVs** across five CC0 releases; **45 PAAD centres** across 12 countries |
+| Earth-process evidence | **5 CC0 releases · 18 CSVs · 279,351 bytes**; **45 PAAD centres** across 12 countries |
 | Source traceability | **53 sources → 109 / 109 present artifact paths → 145 declared provenance links** |
 | Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
 | Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
