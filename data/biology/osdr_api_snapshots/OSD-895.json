@@ -2,13 +2,37 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X NASA OSDR API acquisition snapshot",
   "accession": "OSD-895",
-  "retrieved_at_utc": "2026-12-16T17:56:29+00:00",
+  "retrieved_at_utc": "2026-12-16T18:12:18+00:00",
   "source_study_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-895",
   "metadata": {
     "url": "https://osdr.nasa.gov/osdr/data/osd/meta/895",
     "http_status": 200,
     "response_sha256": "9c43aecb68111cf6ce5b296db8f0dd41fc5933e37ca6997a5d00c35c3cbe831a",
     "payload_root_type": "dict",
+    "summary": {
+      "status": "study_metadata_parsed",
+      "api_hits": 1,
+      "api_version": 1,
+      "study_entry_count": 1,
+      "studies": [
+        {
+          "title": "Biomass Production of the EDEN ISS Space Greenhouse in Antarctica During the 2018 Experiment Phase",
+          "identifier": "OSD-895",
+          "public_release_date": "28-Sep-2026",
+          "submission_date": "22-Sep-2025",
+          "assay_count": 1,
+          "assay_names": [
+            "a_OSD-895_germination-and-growth-assesment_plant-material-biomass_ECSO.txt"
+          ],
+          "sample_count": 19,
+          "protocol_count": 5,
+          "embedded_assay_data_file_reference_count": 0,
+          "publication_statuses": [
+            "published"
+          ]
+        }
+      ]
+    },
     "payload": {
       "hits": 1,
       "input": "895",
@@ -6087,23 +6111,60 @@
   "files": {
     "page_size": 25,
     "pages_fetched": 1,
-    "file_record_count": 0,
-    "inventory_status": "file_api_json_captured_but_record_schema_unclassified",
+    "file_record_count": 2,
+    "declared_file_count": 2,
+    "page_numbering": "1-based (observed from live API response; page=0 returned hits=0)",
+    "page_total": 1,
+    "inventory_status": "verified_file_inventory",
     "pagination_exhausted_by_short_final_page": true,
     "pages": [
       {
-        "page": 0,
-        "url": "https://osdr.nasa.gov/osdr/data/osd/files/895/?page=0&size=25",
+        "page": 1,
+        "url": "https://osdr.nasa.gov/osdr/data/osd/files/895/?page=1&size=25",
         "http_status": 200,
-        "response_sha256": "ab897831dd15b09e74248d913cad47a51952cda497c7468c2954d83fd78ac9a2",
-        "file_record_count": 0,
+        "response_sha256": "12f8cd1b4fce129608e74f089bf8f85ccb99e364d4ed3d00ea8a10a16b6911ee",
+        "api_page_number": 1,
+        "api_page_total": 1,
+        "file_record_count": 2,
         "payload": {
-          "hits": 0,
+          "hits": 1,
           "input": "895",
-          "page_number": 0,
+          "page_number": 1,
           "page_size": 25,
           "page_total": 1,
-          "studies": {},
+          "studies": {
+            "OSD-895": {
+              "file_count": 2,
+              "study_files": [
+                {
+                  "category": "Study Metadata Files",
+                  "date_created": 1790664448.126,
+                  "date_updated": 1790664448.126,
+                  "file_name": "OSD-895_metadata_OSD-895-ISA.zip",
+                  "file_size": 72795,
+                  "organization": "OSD",
+                  "remote_url": "/geode-py/ws/studies/OSD-895/download?source=datamanager&file=OSD-895_metadata_OSD-895-ISA.zip",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                },
+                {
+                  "category": "Supplemental Materials",
+                  "date_created": 1790664448.128,
+                  "date_updated": 1790664448.128,
+                  "file_name": "OSD-895_sup_fpls-11-00656.pdf",
+                  "file_size": 4311817,
+                  "organization": "shared",
+                  "remote_url": "/geode-py/ws/studies/OSD-895/download?source=datamanager&file=OSD-895_sup_fpls-11-00656.pdf",
+                  "restricted": 0,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                }
+              ]
+            }
+          },
           "success": true,
           "total_hits": 1,
           "valid_input": [
@@ -6115,7 +6176,8 @@
   },
   "interpretation_limits": [
     "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
-    "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
+    "The file endpoint is requested with 1-based page numbering because the live API returns hits=0 at page=0 and reports page_number=1 in its official response example; the discrepancy with older parameter docs is explicitly retained for review.",
+    "A declared file_count must match the sum of study_files across all returned pages before the inventory is promoted as complete.",
     "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
     "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
     "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis."

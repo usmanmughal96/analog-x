@@ -2,13 +2,37 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X NASA OSDR API acquisition snapshot",
   "accession": "OSD-1018",
-  "retrieved_at_utc": "2026-12-16T17:56:29+00:00",
+  "retrieved_at_utc": "2026-12-16T18:12:18+00:00",
   "source_study_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-1018",
   "metadata": {
     "url": "https://osdr.nasa.gov/osdr/data/osd/meta/1018",
     "http_status": 200,
     "response_sha256": "0a345bbf756aca2554f2a4a81fcf9f55a6b7a0f1416141392d62503458a7357d",
     "payload_root_type": "dict",
+    "summary": {
+      "status": "study_metadata_parsed",
+      "api_hits": 1,
+      "api_version": 1,
+      "study_entry_count": 1,
+      "studies": [
+        {
+          "title": "Differential Impact of Social Isolation and Space Radiation on Behavior and Motor Learning in Rats",
+          "identifier": "OSD-1018",
+          "public_release_date": "04-Nov-2026",
+          "submission_date": "31-Aug-2026",
+          "assay_count": 1,
+          "assay_names": [
+            "a_OSD-1018_behavior_balance-beam_custom.txt"
+          ],
+          "sample_count": 80,
+          "protocol_count": 8,
+          "embedded_assay_data_file_reference_count": 1,
+          "publication_statuses": [
+            "Published"
+          ]
+        }
+      ]
+    },
     "payload": {
       "hits": 1,
       "input": "1018",
@@ -19004,23 +19028,86 @@
   "files": {
     "page_size": 25,
     "pages_fetched": 1,
-    "file_record_count": 0,
-    "inventory_status": "file_api_json_captured_but_record_schema_unclassified",
+    "file_record_count": 4,
+    "declared_file_count": 4,
+    "page_numbering": "1-based (observed from live API response; page=0 returned hits=0)",
+    "page_total": 1,
+    "inventory_status": "verified_file_inventory",
     "pagination_exhausted_by_short_final_page": true,
     "pages": [
       {
-        "page": 0,
-        "url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=0&size=25",
+        "page": 1,
+        "url": "https://osdr.nasa.gov/osdr/data/osd/files/1018/?page=1&size=25",
         "http_status": 200,
-        "response_sha256": "45644cac4ea5e9148c233edc27411e44711ba29987c5107d0506bbed42a60321",
-        "file_record_count": 0,
+        "response_sha256": "95f4692990ea86a8398c24424440091209a1e823cf69a1d6f00c22915e2c1ae7",
+        "api_page_number": 1,
+        "api_page_total": 1,
+        "file_record_count": 4,
         "payload": {
-          "hits": 0,
+          "hits": 1,
           "input": "1018",
-          "page_number": 0,
+          "page_number": 1,
           "page_size": 25,
           "page_total": 1,
-          "studies": {},
+          "studies": {
+            "OSD-1018": {
+              "file_count": 4,
+              "study_files": [
+                {
+                  "category": "Study Metadata Files",
+                  "date_created": 1793861357.743,
+                  "date_updated": 1793861357.743,
+                  "file_name": "OSD-1018_metadata_OSD-1018-ISA.zip",
+                  "file_size": 350376,
+                  "organization": "OSD",
+                  "remote_url": "/geode-py/ws/studies/OSD-1018/download?source=datamanager&file=OSD-1018_metadata_OSD-1018-ISA.zip",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                },
+                {
+                  "category": "Balance Beam ",
+                  "date_created": 1793861357.745,
+                  "date_updated": 1793861357.745,
+                  "file_name": "LSDS-185_Balance_Beam_Adkins2023_TRANSFORMED.csv",
+                  "file_size": 39551,
+                  "organization": "alsda",
+                  "remote_url": "/geode-py/ws/studies/OSD-1018/download?source=datamanager&file=LSDS-185_Balance_Beam_Adkins2023_TRANSFORMED.csv",
+                  "restricted": 0,
+                  "subcategory": "Tabular Result Files",
+                  "subdirectory": "ALSDA Transformed Files",
+                  "visible": true
+                },
+                {
+                  "category": "Balance Beam ",
+                  "date_created": 1793861357.746,
+                  "date_updated": 1793861357.746,
+                  "file_name": "LSDS-185_Balance_Beam_Adkins2023_Submitted.xlsx",
+                  "file_size": 37371,
+                  "organization": "alsda",
+                  "remote_url": "/geode-py/ws/studies/OSD-1018/download?source=datamanager&file=LSDS-185_Balance_Beam_Adkins2023_Submitted.xlsx",
+                  "restricted": 0,
+                  "subcategory": "Tabular Result Files",
+                  "subdirectory": "Original",
+                  "visible": true
+                },
+                {
+                  "category": "Balance Beam ",
+                  "date_created": 1793861357.749,
+                  "date_updated": 1793861357.749,
+                  "file_name": "LSDS-185_Balance_Beam_Adkins2023_DataDictionary.csv",
+                  "file_size": 6887,
+                  "organization": "alsda",
+                  "remote_url": "/geode-py/ws/studies/OSD-1018/download?source=datamanager&file=LSDS-185_Balance_Beam_Adkins2023_DataDictionary.csv",
+                  "restricted": 0,
+                  "subcategory": "Data Dictionary File",
+                  "subdirectory": "",
+                  "visible": true
+                }
+              ]
+            }
+          },
           "success": true,
           "total_hits": 1,
           "valid_input": [
@@ -19032,7 +19119,8 @@
   },
   "interpretation_limits": [
     "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
-    "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
+    "The file endpoint is requested with 1-based page numbering because the live API returns hits=0 at page=0 and reports page_number=1 in its official response example; the discrepancy with older parameter docs is explicitly retained for review.",
+    "A declared file_count must match the sum of study_files across all returned pages before the inventory is promoted as complete.",
     "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
     "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
     "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis."

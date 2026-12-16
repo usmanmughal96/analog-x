@@ -2,13 +2,37 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X NASA OSDR API acquisition snapshot",
   "accession": "OSD-883",
-  "retrieved_at_utc": "2026-12-16T17:56:29+00:00",
+  "retrieved_at_utc": "2026-12-16T18:12:18+00:00",
   "source_study_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-883",
   "metadata": {
     "url": "https://osdr.nasa.gov/osdr/data/osd/meta/883",
     "http_status": 200,
     "response_sha256": "23f79be55ed17ad33c6aef33b5fd979cb853f0a962a4507bbcef1f460d8f978c",
     "payload_root_type": "dict",
+    "summary": {
+      "status": "study_metadata_parsed",
+      "api_hits": 1,
+      "api_version": 1,
+      "study_entry_count": 1,
+      "studies": [
+        {
+          "title": "Analysis of Vegetable Seedlings Grown in Contact with Apollo 14 Lunar Surface Fines",
+          "identifier": "OSD-883",
+          "public_release_date": "15-Aug-2025",
+          "submission_date": "13-Aug-2025",
+          "assay_count": 3,
+          "assay_names": [
+            "a_OSD-883_spectrochemical-analysis_optical-emission-spectroscopy_lunar receiving laboratory.txt",
+            "a_OSD-883_spectrochemical-analysis_atomic-absorption-spectroscopy_lunar receiving laboratory.txt",
+            "a_OSD-883_germination-and-growth-assesment_plant-material-biomass_lunar receiving laboratory.txt"
+          ],
+          "sample_count": 24,
+          "protocol_count": 12,
+          "embedded_assay_data_file_reference_count": 2,
+          "publication_statuses": []
+        }
+      ]
+    },
     "payload": {
       "hits": 1,
       "input": "883",
@@ -14429,23 +14453,60 @@
   "files": {
     "page_size": 25,
     "pages_fetched": 1,
-    "file_record_count": 0,
-    "inventory_status": "file_api_json_captured_but_record_schema_unclassified",
+    "file_record_count": 2,
+    "declared_file_count": 2,
+    "page_numbering": "1-based (observed from live API response; page=0 returned hits=0)",
+    "page_total": 1,
+    "inventory_status": "verified_file_inventory",
     "pagination_exhausted_by_short_final_page": true,
     "pages": [
       {
-        "page": 0,
-        "url": "https://osdr.nasa.gov/osdr/data/osd/files/883/?page=0&size=25",
+        "page": 1,
+        "url": "https://osdr.nasa.gov/osdr/data/osd/files/883/?page=1&size=25",
         "http_status": 200,
-        "response_sha256": "430032b7452a6a479325973b497ad5aff3ada2a80b7e626884138e13bd276f72",
-        "file_record_count": 0,
+        "response_sha256": "4fde8af1bd20eb7af6f6967d36ccc72dd2c083494d6908a14f5cd23a107b6979",
+        "api_page_number": 1,
+        "api_page_total": 1,
+        "file_record_count": 2,
         "payload": {
-          "hits": 0,
+          "hits": 1,
           "input": "883",
-          "page_number": 0,
+          "page_number": 1,
           "page_size": 25,
           "page_total": 1,
-          "studies": {},
+          "studies": {
+            "OSD-883": {
+              "file_count": 2,
+              "study_files": [
+                {
+                  "category": "Study Metadata Files",
+                  "date_created": 1755327630.233,
+                  "date_updated": 1755327630.233,
+                  "file_name": "OSD-883_metadata_OSD-883-ISA.zip",
+                  "file_size": 117012,
+                  "organization": "OSD",
+                  "remote_url": "/geode-py/ws/studies/OSD-883/download?source=datamanager&file=OSD-883_metadata_OSD-883-ISA.zip",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                },
+                {
+                  "category": "Supplemental Materials",
+                  "date_created": 1755327630.235,
+                  "date_updated": 1755327630.235,
+                  "file_name": "OSD-883_sup_MMP 21221 - ANALYSIS OF VEGETABLE SEEDLINGS GROWN IN CONTACT WITH APOLLO 14 LUNAR SURFACE FINES.pdf",
+                  "file_size": 9032191,
+                  "organization": "shared",
+                  "remote_url": "/geode-py/ws/studies/OSD-883/download?source=datamanager&file=OSD-883_sup_MMP+21221+-+ANALYSIS+OF+VEGETABLE+SEEDLINGS+GROWN+IN+CONTACT+WITH+APOLLO+14+LUNAR+SURFACE+FINES.pdf",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                }
+              ]
+            }
+          },
           "success": true,
           "total_hits": 1,
           "valid_input": [
@@ -14457,7 +14518,8 @@
   },
   "interpretation_limits": [
     "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
-    "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
+    "The file endpoint is requested with 1-based page numbering because the live API returns hits=0 at page=0 and reports page_number=1 in its official response example; the discrepancy with older parameter docs is explicitly retained for review.",
+    "A declared file_count must match the sum of study_files across all returned pages before the inventory is promoted as complete.",
     "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
     "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
     "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis."

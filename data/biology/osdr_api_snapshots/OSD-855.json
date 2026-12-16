@@ -2,13 +2,35 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X NASA OSDR API acquisition snapshot",
   "accession": "OSD-855",
-  "retrieved_at_utc": "2026-12-16T17:56:29+00:00",
+  "retrieved_at_utc": "2026-12-16T18:12:18+00:00",
   "source_study_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-855",
   "metadata": {
     "url": "https://osdr.nasa.gov/osdr/data/osd/meta/855",
     "http_status": 200,
     "response_sha256": "a2664a49d9f5f088137cc68a645226503a27256c861f793307dda4fd7c54d5d7",
     "payload_root_type": "dict",
+    "summary": {
+      "status": "study_metadata_parsed",
+      "api_hits": 1,
+      "api_version": 2,
+      "study_entry_count": 1,
+      "studies": [
+        {
+          "title": "Apollo 17 Challenge System - Seed Germination (Cabbage, Brussel Sprouts, Radish and Lettuce)",
+          "identifier": "OSD-855",
+          "public_release_date": "18-Jun-2025",
+          "submission_date": "14-May-2025",
+          "assay_count": 1,
+          "assay_names": [
+            "a_OSD-855_germination-and-growth-assesment_plant-material-biomass_lunar receiving laboratory.txt"
+          ],
+          "sample_count": 16,
+          "protocol_count": 4,
+          "embedded_assay_data_file_reference_count": 0,
+          "publication_statuses": []
+        }
+      ]
+    },
     "payload": {
       "hits": 1,
       "input": "855",
@@ -5861,23 +5883,86 @@
   "files": {
     "page_size": 25,
     "pages_fetched": 1,
-    "file_record_count": 0,
-    "inventory_status": "file_api_json_captured_but_record_schema_unclassified",
+    "file_record_count": 4,
+    "declared_file_count": 4,
+    "page_numbering": "1-based (observed from live API response; page=0 returned hits=0)",
+    "page_total": 1,
+    "inventory_status": "verified_file_inventory",
     "pagination_exhausted_by_short_final_page": true,
     "pages": [
       {
-        "page": 0,
-        "url": "https://osdr.nasa.gov/osdr/data/osd/files/855/?page=0&size=25",
+        "page": 1,
+        "url": "https://osdr.nasa.gov/osdr/data/osd/files/855/?page=1&size=25",
         "http_status": 200,
-        "response_sha256": "248865024abed4d8a8f001b46cdeca32e9bbdf37b7519d8e9c7494efedabf3d8",
-        "file_record_count": 0,
+        "response_sha256": "bc2b33802cf6f26eecd7fdd5b4ff85958c85e37cc9169e4d0df9da5e1536a33a",
+        "api_page_number": 1,
+        "api_page_total": 1,
+        "file_record_count": 4,
         "payload": {
-          "hits": 0,
+          "hits": 1,
           "input": "855",
-          "page_number": 0,
+          "page_number": 1,
           "page_size": 25,
           "page_total": 1,
-          "studies": {},
+          "studies": {
+            "OSD-855": {
+              "file_count": 4,
+              "study_files": [
+                {
+                  "category": "Study Metadata Files",
+                  "date_created": 1751602589.665,
+                  "date_updated": 1751602589.665,
+                  "file_name": "OSD-855_metadata_OSD-855-ISA.zip",
+                  "file_size": 41620,
+                  "organization": "OSD",
+                  "remote_url": "/geode-py/ws/studies/OSD-855/download?source=datamanager&file=OSD-855_metadata_OSD-855-ISA.zip",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                },
+                {
+                  "category": "Supplemental Materials",
+                  "date_created": 1750302894.226,
+                  "date_updated": 1750302894.226,
+                  "file_name": "OSD-855_sup_MMP 22050 - LRL LUNAR SAMPLE BIOMED EVAL BOTANICAL PROTOCOL.pdf",
+                  "file_size": 149080033,
+                  "organization": "shared",
+                  "remote_url": "/geode-py/ws/studies/OSD-855/download?source=datamanager&file=OSD-855_sup_MMP+22050+-+LRL+LUNAR+SAMPLE+BIOMED+EVAL+BOTANICAL+PROTOCOL.pdf",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                },
+                {
+                  "category": "Supplemental Materials",
+                  "date_created": 1750302894.228,
+                  "date_updated": 1750302894.228,
+                  "file_name": "OSD-855_sup_MMP 21241 - APOLLO 17 BOTANICAL STUDIES DATA.pdf",
+                  "file_size": 14975399,
+                  "organization": "shared",
+                  "remote_url": "/geode-py/ws/studies/OSD-855/download?source=datamanager&file=OSD-855_sup_MMP+21241+-+APOLLO+17+BOTANICAL+STUDIES+DATA.pdf",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                },
+                {
+                  "category": "Supplemental Materials",
+                  "date_created": 1750302894.23,
+                  "date_updated": 1750302894.23,
+                  "file_name": "OSD-855_sup_MMP 21239 - LABORATORY RESEARCH NOTEBOOK BOTANY - APOLLO 17 LOG.pdf",
+                  "file_size": 33845365,
+                  "organization": "shared",
+                  "remote_url": "/geode-py/ws/studies/OSD-855/download?source=datamanager&file=OSD-855_sup_MMP+21239+-+LABORATORY+RESEARCH+NOTEBOOK+BOTANY+-+APOLLO+17+LOG.pdf",
+                  "restricted": false,
+                  "subcategory": "",
+                  "subdirectory": "",
+                  "visible": true
+                }
+              ]
+            }
+          },
           "success": true,
           "total_hits": 1,
           "valid_input": [
@@ -5889,7 +5974,8 @@
   },
   "interpretation_limits": [
     "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
-    "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
+    "The file endpoint is requested with 1-based page numbering because the live API returns hits=0 at page=0 and reports page_number=1 in its official response example; the discrepancy with older parameter docs is explicitly retained for review.",
+    "A declared file_count must match the sum of study_files across all returned pages before the inventory is promoted as complete.",
     "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
     "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
     "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis."
