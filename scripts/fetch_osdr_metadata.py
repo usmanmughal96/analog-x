@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Acquire NASA OSDR study metadata and paginated file inventories.
+
+This intentionally does not download study data files. It captures the official
+metadata/file API responses with timestamps and SHA-256 response hashes so the
+next scientific-analysis step can be planned from verified file inventories.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "data/biology/osdr_study_registry.json"
+OUTPUT_DIR = ROOT / "data/biology/osdr_api_snapshots"
+REPORT = ROOT / "data/biology/osdr_acquisition_report.json"
+BASE = "https://osdr.nasa.gov/osdr/data/osd"
+PAGE_SIZE = 25
+MAX_PAGES = 200
+TIMEOUT = (10, 60)
+USER_AGENT = "ANALOG-X-OSDR-OpenScience-Client/1.0 (+https://github.com/usmanmughal96/analog-x)"
+
+
+class AcquisitionError(RuntimeError):
+    pass
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def sha256_bytes(value: bytes) -> str:
+    return hashlib.sha256(value).hexdigest()
+
+
+def accession_number(value: str) -> str:
+    match = re.fullmatch(r"OSD-(\d{1,5})", str(value).strip().upper())
+    if not match:
+        raise ValueError(f"Unsupported OSDR accession: {value!r}")
+    return match.group(1)
+
+
+def request_json(session: requests.Session, url: str) -> dict[str, Any] | list[Any]:
+    response = session.get(
+        url,
+        headers={"Accept": "application/json", "User-Agent": USER_AGENT},
+        timeout=TIMEOUT,
+    )
+    response.raise_for_status()
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise AcquisitionError(f"OSDR endpoint did not return JSON: {url}") from exc
+    if not isinstance(payload, (dict, list)):
+        raise AcquisitionError(f"Unexpected OSDR JSON root type: {url}")
+    response._analogx_raw_sha256 = sha256_bytes(response.content)
+    response._analogx_status_code = response.status_code
+    return payload
+
+
+def _file_list_candidates(node: Any, parent_key: str = "") -> list[tuple[int, int, list[Any]]]:
+    """Find plausible file-record arrays without assuming one API JSON schema."""
+    found: list[tuple[int, int, list[Any]]] = []
+    if isinstance(node, dict):
+        for key, value in node.items():
+            key_l = str(key).lower()
+            if isinstance(value, list) and value and all(isinstance(item, dict) for item in value):
+                has_file_fields = sum(
+                    1 for item in value
+                    if any(
+                        token in " ".join(map(str, item.keys())).lower()
+                        for token in ("file", "download", "checksum", "md5", "size", "url")
+                    )
+                )
+                key_score = 4 if any(token in key_l for token in ("file", "result", "record", "item", "data")) else 0
+                found.append((has_file_fields + key_score, len(value), value))
+            found.extend(_file_list_candidates(value, key_l))
+    elif isinstance(node, list):
+        for value in node:
+            found.extend(_file_list_candidates(value, parent_key))
+    return found
+
+
+def count_file_records(payload: dict[str, Any] | list[Any]) -> int:
+    candidates = _file_list_candidates(payload)
+    if not candidates:
+        return 0
+    # Prefer a file-like array, then the largest array. Ties are deterministic.
+    candidates.sort(key=lambda item: (-item[0], -item[1]))
+    return int(candidates[0][1])
+
+
+def _write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: str) -> dict[str, Any]:
+    accession = str(study["id"])
+    numeric_id = accession_number(accession)
+    metadata_url = f"{BASE}/meta/{numeric_id}"
+    metadata_response = session.get(
+        metadata_url,
+        headers={"Accept": "application/json", "User-Agent": USER_AGENT},
+        timeout=TIMEOUT,
+    )
+    metadata_response.raise_for_status()
+    try:
+        metadata_payload = metadata_response.json()
+    except ValueError as exc:
+        raise AcquisitionError(f"Metadata endpoint did not return JSON for {accession}") from exc
+    if not isinstance(metadata_payload, (dict, list)):
+        raise AcquisitionError(f"Unexpected metadata root type for {accession}")
+
+    pages: list[dict[str, Any]] = []
+    total_records = 0
+    for page in range(MAX_PAGES):
+        files_url = f"{BASE}/files/{numeric_id}/?page={page}&size={PAGE_SIZE}"
+        response = session.get(
+            files_url,
+            headers={"Accept": "application/json", "User-Agent": USER_AGENT},
+            timeout=TIMEOUT,
+        )
+        response.raise_for_status()
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise AcquisitionError(f"File endpoint did not return JSON for {accession} page {page}") from exc
+        if not isinstance(payload, (dict, list)):
+            raise AcquisitionError(f"Unexpected file-list root for {accession} page {page}")
+        record_count = count_file_records(payload)
+        pages.append({
+            "page": page,
+            "url": files_url,
+            "http_status": response.status_code,
+            "response_sha256": sha256_bytes(response.content),
+            "file_record_count": record_count,
+            "payload": payload,
+        })
+        total_records += record_count
+        if record_count < PAGE_SIZE:
+            break
+    else:
+        raise AcquisitionError(
+            f"{accession} file inventory reached MAX_PAGES={MAX_PAGES}; pagination was not safely exhausted"
+        )
+
+    if total_records == 0:
+        raise AcquisitionError(
+            f"{accession} file API returned no recognizable file records; raw response was not promoted as a complete inventory"
+        )
+
+    snapshot = {
+        "schema_version": "1.0.0",
+        "project": "ANALOG-X NASA OSDR API acquisition snapshot",
+        "accession": accession,
+        "retrieved_at_utc": retrieved_at,
+        "source_study_url": study.get("official_url"),
+        "metadata": {
+            "url": metadata_url,
+            "http_status": metadata_response.status_code,
+            "response_sha256": sha256_bytes(metadata_response.content),
+            "payload": metadata_payload,
+        },
+        "files": {
+            "page_size": PAGE_SIZE,
+            "pages_fetched": len(pages),
+            "file_record_count": total_records,
+            "pagination_exhausted_by_short_final_page": pages[-1]["file_record_count"] < PAGE_SIZE,
+            "pages": pages,
+        },
+        "interpretation_limits": [
+            "The response SHA-256 hashes identify the exact API response bytes captured by this workflow, not the underlying science-file bytes.",
+            "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
+            "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
+            "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis.",
+        ],
+    }
+    output_path = OUTPUT_DIR / f"{accession}.json"
+    _write_json(output_path, snapshot)
+    return {
+        "accession": accession,
+        "status": "metadata_and_file_inventory_captured",
+        "metadata_response_sha256": snapshot["metadata"]["response_sha256"],
+        "file_pages": len(pages),
+        "file_records": total_records,
+        "snapshot_path": output_path.relative_to(ROOT).as_posix(),
+    }
+
+
+def build_report() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--registry", type=Path, default=REGISTRY)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--report", type=Path, default=REPORT)
+    parser.add_argument("--sleep-seconds", type=float, default=0.15)
+    args = parser.parse_args()
+
+    registry = json.loads(args.registry.read_text(encoding="utf-8"))
+    studies = registry.get("studies")
+    if not isinstance(studies, list) or not studies:
+        raise SystemExit("OSDR registry contains no studies")
+
+    global OUTPUT_DIR, REPORT
+    OUTPUT_DIR = args.output_dir
+    REPORT = args.report
+    retrieved_at = utc_now()
+    results: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+    session = requests.Session()
+    for study in studies:
+        try:
+            results.append(fetch_study(study, session, retrieved_at))
+        except Exception as exc:  # preserve every failure in the report before failing closed
+            errors.append({"accession": str(study.get("id", "unknown")), "error": f"{type(exc).__name__}: {exc}"})
+        time.sleep(max(0.0, args.sleep_seconds))
+
+    report = {
+        "schema_version": "1.0.0",
+        "project": "ANALOG-X OSDR acquisition report",
+        "retrieved_at_utc": retrieved_at,
+        "status": "complete" if not errors and len(results) == len(studies) else "incomplete_fail_closed",
+        "study_count_in_registry": len(studies),
+        "study_count_captured": len(results),
+        "total_file_records_discovered": sum(item["file_records"] for item in results),
+        "studies": results,
+        "errors": errors,
+        "not_done": [
+            "No OSDR science data files were downloaded.",
+            "No biological outcomes were reanalysed or pooled.",
+            "No biological result was used in planetary terrain ranking or ATFA labels.",
+            "No scientific claim is promoted by API availability alone.",
+        ],
+    }
+    _write_json(REPORT, report)
+    print(json.dumps({
+        "status": report["status"],
+        "study_count_in_registry": len(studies),
+        "study_count_captured": len(results),
+        "total_file_records_discovered": report["total_file_records_discovered"],
+        "errors": errors,
+        "report_path": REPORT.relative_to(ROOT).as_posix(),
+    }, ensure_ascii=False, indent=2))
+    return 0 if report["status"] == "complete" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(build_report())
