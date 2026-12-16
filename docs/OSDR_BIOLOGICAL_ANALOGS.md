@@ -25,7 +25,7 @@ Supporting studies in the machine-readable registry include OSD-766/767 (ISS tom
 1. **Returned lunar material:** OSD-883 and OSD-855. These are rare, sample-specific returned-material experiments. Preserve sample provenance and historical protocol differences.
 2. **Lunar regolith simulants:** OSD-750 and OSD-856. Simulant composition, batch, amendment, pH, conductivity, nutrient content and control soil matter. Never collapse different simulants into one “lunar soil” treatment.
 3. **Spaceflight crop systems:** OSD-772, OSD-766, OSD-767 and OSD-971. These inform habitat hardware, lighting, plant stress and microbiome monitoring. ISS microgravity is not lunar or Martian partial gravity.
-4. **Environmental transition / isolated habitat:** OSD-948, OSD-971 and OSD-895. These are supporting context only; neither is a lunar/Mars surface analogue.
+4. **Environmental transition / isolated habitat:** OSD-948 (suborbital plant transition), OSD-971 (spaceflight plant stress), and OSD-895 (Antarctic greenhouse). These are supporting context only; none is a lunar/Mars surface analogue.
 
 ## Reproducible OSDR acquisition plan
 
@@ -53,7 +53,7 @@ Do not download large raw FASTQ files by default. Begin with metadata, sample/as
 Compare OSD-750, OSD-856, OSD-883 and OSD-855 side by side. Extract crop species, material provenance, simulant batch, treatment fractions, amendment, control, growth duration, germination, biomass/yield, photosynthetic measures, nutrient/element outcomes and assay metadata. Do not pool across studies until outcome definitions and controls are harmonized.
 
 ### B. Spaceflight crop-system evidence
-Use OSD-772, OSD-766 and OSD-767 to map crop/hardware, lighting, environmental telemetry, plant-associated microbiome and transcriptomic evidence. Treat each study as a distinct experiment. Avoid claims that microbiome sequencing alone measures crop yield, food safety or nutritional value.
+Use OSD-772, OSD-766, OSD-767 and OSD-971 to map crop/hardware, lighting, environmental telemetry, plant-associated microbiome and transcriptomic evidence. Treat each study as a distinct experiment. Avoid claims that microbiome sequencing alone measures crop yield, food safety or nutritional value.
 
 ### C. Terrestrial isolated-habitat transfer
 Use OSD-895 as a controlled-environment operations reference for greenhouse crop production in Antarctica. It can inform logistics and habitat design, not planetary surface geology.
@@ -70,7 +70,7 @@ Use OSD-895 as a controlled-environment operations reference for greenhouse crop
 
 | Gap | State |
 |---|---|
-| Official OSDR studies identified | Catalogue-level discovery completed for 9 studies |
+| Official OSDR studies identified | Catalogue-level discovery completed for 10 studies |
 | Raw API metadata captured in repository | Pending |
 | Paginated file inventories captured | Pending |
 | Files downloaded and SHA-256 verified | Pending |
