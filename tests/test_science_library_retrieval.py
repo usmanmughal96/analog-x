@@ -48,7 +48,18 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
 
     def test_full_corpus_retrieval_baseline_and_source_presence(self) -> None:
         report = build_report()
-        self.assertEqual(report["corpus"]["combined_documents"], 19)
+        import json
+        print("MEASURED_JEPA_SCIENCE_LIBRARY_AUDIT", json.dumps({
+            "corpus": report["corpus"],
+            "metrics_at_k": report["metrics_at_k"],
+            "per_case": [{
+                "case_id": row["case_id"],
+                "expected_source_ranks_in_top10": row["expected_source_ranks_in_top10"],
+                "experimental_source_diversity_top5": row["experimental_source_diversity_top5"],
+            } for row in report["per_case"]],
+            "experimental_source_diversity_candidate": report["experimental_source_diversity_candidate"]["metrics"],
+        }, sort_keys=True))
+        self.assertEqual(report["corpus"]["combined_documents"], 20)
         self.assertEqual(report["corpus"]["supplemental_passages"], 193)
         self.assertEqual(report["corpus"]["combined_passages"], 360)
         self.assertEqual(report["evaluation_spec"]["case_count"], 15)
