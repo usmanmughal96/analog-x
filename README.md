@@ -34,7 +34,56 @@ ANALOG-X is a Pakistan-first research platform connecting candidate Earth enviro
 
 
 
-### Headline finding: the environmental screen rejects most assessed terrain-only leads
+## Executive readout
+
+**ANALOG-X turns open Earth, Moon and Mars data into task-specific research rehearsals.** It searches broadly, filters terrain-only lookalikes with environmental context, connects candidate environments to named experiment pathways, and records where the analogy fails and what should be measured next.
+
+### What the platform has delivered
+
+| Discovery / evidence stage | Completed result |
+|---|---:|
+| Global Earth terrain inventory | **26,475 / 26,475** land tiles across 24 shards |
+| Terrain search space | **5,852,396** regional windows evaluated |
+| Planetary shortlists | **1,200 Moon + 1,200 Mars** candidates |
+| Environmental shortlist enrichment | **2,391 / 2,400** land-cover records |
+| Staged environmental screen | **62** exposed-surface leads → **57** coarse climate-proxy passes |
+| Earth-process reference package | **18 USGS source CSVs** across five CC0 releases; **45 PAAD centres** across 12 countries |
+| Data traceability | **53 source records → 88 / 88 present artifact paths → 124 declared provenance links** |
+| Mission-rehearsal planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
+
+The 57 climate-proxy passes are research leads for further inspection, not 57 independently validated analogues. The screen is designed to reduce terrain-only false confidence; it does not replace field geology, measurements or expert adjudication.
+
+### Four Pakistan research leads — what a team can rehearse
+
+| Site lead | Rehearsal task | Next evidence that would strengthen it |
+|---|---|---|
+| **Chagai small salt playas** | Evaporite / playa facies mapping and satellite-to-ground spectral sampling | GNSS-linked facies, VNIR/SWIR spectra, grain size, XRD/XRF mineralogy and wet/dry repeat observations |
+| **Hamun-i-Mashkel** | Closed-basin, ephemeral-water and wet/dry sediment process mapping | GNSS elevation transects, shoreline / sediment facies, field moisture and repeat hydrological observations |
+| **Koh-i-Sultan** | Volcanic landform and alteration-mapping methods | Authorised outcrop observations, rock spectra, petrography and laboratory chemistry tied to sample IDs |
+| **Hispar Glacier** | Cryosphere and ice/debris remote-sensing methods | GNSS-controlled terminus / debris observations, debris-thickness transects, surface temperature and calibrated field imagery |
+
+These are **candidate research environments**, not completed site campaigns or confirmed planetary analogues. The value is that each one has a specific method to rehearse and a clear next measurement, rather than a generic “Mars-like” label.
+
+### Why this is relevant to the primary award categories
+
+**Best Use of Science:** a multi-stage, target-specific discovery and screening method; transparent treatment of unresolved data; selected Moon/Mars product QA; reproducible public Earth-process comparisons; and experiment-level transferability with explicit failure boundaries.
+
+**Best Use of Data:** Earth, lunar and Martian evidence linked to a versioned source registry, reproducibility manifest and provenance graph; source-specific units, resolution and coverage limits; and a separate NASA OSDR mission-sustainability layer.
+
+**Validation status:** repository-level data and software checks are substantially built, and public USGS process analyses have been reproduced within their source-study scope. The independent field/reviewer loop remains open: the project field ledger has **0 project observations**, the 96 blind terrain cases and 41 ATFA cases have **0 returned expert decisions**, and external invitations remain blocked until the owner data-handling notice is completed. No AUC, independent analogue-accuracy or field-validation claim is made. See the [Primary Awards Closeout Audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) for the full closed / partial / open ledger.
+
+**Reviewer route:** [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Live platform](https://usmanmughal96.github.io/analog-x/) · [Judge quick start](docs/JUDGE_QUICK_START_2026-12-16.md) · [Primary award closeout audit](docs/PRIMARY_AWARDS_CLOSEOUT_AUDIT_2026-12-16.md) · [NASA OSDR Biological Analogs](https://usmanmughal96.github.io/analog-x/biological-analogs.html).
+
+### NASA OSDR — mission sustainability and space biology
+
+The [Biological Mission Analogs module](https://usmanmughal96.github.io/analog-x/biological-analogs.html) curates **15 selected NASA OSDR studies** across returned Apollo lunar fines, lunar-regolith simulants, ISS crop / microbiome / XROOTS systems, the EDEN ISS Antarctic greenhouse, plant spaceflight stress, and precision-health research including a human-derived gut-on-chip radiation model.
+
+This is a separate mission-sustainability stream, **not** a geomorphic analogue dataset. OSDR outcomes are not included in terrain rankings, candidate labels or ATFA scores. The legacy metadata/file-inventory acquisition workflow is implemented; the first complete API snapshot report is still pending, and science files have not been downloaded or reanalysed by ANALOG-X. See the [methods and gap register](docs/OSDR_BIOLOGICAL_ANALOGS.md) and [versioned registry](data/biology/osdr_study_registry.json).
+
+NASA's separate [Data to Discovery challenge](https://osdr.datatodiscoverychallenge.com/) lists Space Crops and Precision Health tracks with a proposal deadline of **23 February 2027**. This is a future research pathway, not a claim of application or selection; check the current rules, especially prize eligibility, before participation.
+
+
+### Environmental screening: terrain leads become testable research candidates
 
 The completed Copernicus GLO-90 inventory processed **26,475 / 26,475 land tiles** and evaluated **5,852,396 terrain windows**, retaining 1,200 candidates per target. The latest committed environmental-screen build (generated 2 December 2026) processed **2,391 / 2,400 retained candidate windows (99.625%)** with the 2023 Impact Observatory / Esri land-cover layer. The remaining nine have no usable land-cover record; cloud-obscured and low-validity observations are tracked separately as unresolved, not treated as failures.
 
@@ -120,7 +169,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [Analog Scouts protocol](docs/ANALOG_SCOUTS_PROTOCOL.md) | Image-rights, training, blinding, independent replication, adjudication and privacy requirements |
 | [Quantum Mission Design Lab](docs/QUANTUM_MISSION_DESIGN_LAB.md) | QUBO campaign design, exact enumeration, hard-constrained SciPy/HiGHS MILP baseline, local Qiskit statevector QAOA, reproducibility/sensitivity experiments and a zero-default JEPA expected-information-gain bridge requiring independent review; no quantum advantage claimed |
 | [AI and Space Intelligence Roadmap](docs/AI_AND_SPACE_INTELLIGENCE_ROADMAP.md) | Current deterministic AI status, inactive hosted-inference boundary, 15-case evaluation plan, and an evidence-gated research path toward stronger scientific intelligence; no AGI/superintelligence achievement claim |
-| [Space Intelligence Playbooks portal](https://usmanmughal96.github.io/analog-x/space-intelligence.html) / [Machine-readable playbooks](data/ai/nasa_space_intelligence_playbooks.json) | Nine NASA/ESA-informed workflows, six responsible-AI gates, 12 tool definitions in Worker source, 14 registered roles and 15 unscored evaluation cases; the Pages bundle contains 20 source documents / 380 BM25 passages, while production Worker rollout still awaits Cloudflare deployment secrets; hosted inference is inactive; no NASA endorsement or AGI claim |
+| [Space Intelligence Playbooks portal](https://usmanmughal96.github.io/analog-x/space-intelligence.html) / [Machine-readable playbooks](data/ai/nasa_space_intelligence_playbooks.json) | Nine NASA/ESA-informed workflows, six responsible-AI gates, 12 tool definitions in Worker source, 14 registered roles and 15 unscored evaluation cases; the Pages bundle contains 20 source documents / 386 BM25 passages, while production Worker rollout still awaits Cloudflare deployment secrets; hosted inference is inactive; no NASA endorsement or AGI claim |
 | [Project status and remaining gates — 11 Dec 2026](docs/PROJECT_STATUS_AND_REMAINING_GATES_2026-12-11.md) | Evidence-backed completion status, exact schema counts, fieldwork gates, planetary uncertainty, lunar mission window and review status |
 | [Space Intelligence research and implementation](docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md) | Agentic architecture, evaluation, Prithvi, Roman, SPICE, Qiskit and real-versus-simulated deployment boundaries |
 | [Space Intelligence evaluation specification](data/ai/space_intelligence_eval_spec.json) | 15 source-grounded benchmark cases; specification only, not scored model results |
@@ -128,7 +177,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | [NASA Moon Base crosswalk](mission-architecture.html) / [Machine-readable gap map](data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json) | Nine 2026 Moon Base capability themes mapped to Earth-analogue experiments, NASA functional/data-gap identifiers, current evidence, non-transferable conditions and verification gates |
 | [2026 Global Award alignment](award-readiness.html) / [Machine-readable category matrix](data/awards/2026_global_award_alignment.json) | Evidence and proof-gaps mapped to all ten official 2026 Global Awards and five judging criteria; independent self-assessment, not a predicted score or award claim |
 | [NASA/ESA/USGS/CCSDS software and data asset audit](data/ai/space_research_software_catalog.json) | Twenty audited research/data/software resources; distinguishes implemented read-only PDS/USGS discovery from catalogue-only, access-limited and future-adoption candidates |
-| [Science Library coverage and retrieval audit](docs/SCIENCE_LIBRARY_COVERAGE_EXPANSION_2026-12-12.md) / [BM25 retrieval report](docs/SCIENCE_LIBRARY_RETRIEVAL_AUDIT_2026-12-12.md) / [Supplemental builder](scripts/build_science_library_supplement.py) | Pages publishes 20 documents / 380 passages; 17/17 expected Markdown sources present. Raw BM25 source recall is 7/17 (41.2%) @1, 12/17 (70.6%) @3, 16/17 (94.1%) @5 and 17/17 (100%) @10. `REVIEW-001` retrieves all three reviewer documents at ranks 1, 2 and 5. The remaining raw top-five miss is the Diviner evidence plan (rank 6); the expanded README ranks 4th for `GLOBAL-001`. The experimental one-passage-per-source selector reaches 17/17 (100%) on the same cases, but is **not deployed or held-out validated**. These are retrieval diagnostics, not answer accuracy. |
+| [Science Library coverage and retrieval audit](docs/SCIENCE_LIBRARY_COVERAGE_EXPANSION_2026-12-12.md) / [BM25 retrieval report](docs/SCIENCE_LIBRARY_RETRIEVAL_AUDIT_2026-12-12.md) / [Supplemental builder](scripts/build_science_library_supplement.py) | Pages publishes 20 documents / 386 passages; 17/17 expected Markdown sources present. Raw BM25 source recall is 7/17 (41.2%) @1, 12/17 (70.6%) @3, 16/17 (94.1%) @5 and 17/17 (100%) @10. `REVIEW-001` retrieves all three reviewer documents at ranks 1, 2 and 5. The remaining raw top-five miss is the Diviner evidence plan (rank 6); the expanded README ranks 4th for `GLOBAL-001`. The experimental one-passage-per-source selector reaches 17/17 (100%) on the same cases, but is **not deployed or held-out validated**. These are retrieval diagnostics, not answer accuracy. |
 | [Science Library retrieval pilot](data/science_library/index.json) / [Generated 12 Dec retrieval JSON](https://usmanmughal96.github.io/analog-x/data/ai/science_library_retrieval_baseline_2026-12-12.json) / [Audit code](scripts/evaluate_science_library_retrieval.py) | 20 documents / 378 passages; 17/17 expected Markdown refs present. Raw BM25 source micro-recall: 41.2% @1, 70.6% @3, 94.1% @5 and 100% @10. Experimental source-diversity selector: 100% @5 (17/17) on the same set; not deployed/held-out. Worker API remains capped at five results. 15 answer cases unscored. |
 | [Roman Mission Knowledge Library](data/mission_knowledge/roman_technical_reference.json) / [Parser compatibility report](data/mission_knowledge/roman_parser_compatibility.json) / [Integration boundaries](docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md) | 22 commit-pinned engineering references; 3 representative OEM/ECSV parser fixtures pass; Roman numbers remain reference-only |
 | [Foundation model registry](data/ai/foundation_model_registry.json) / [Agent registry](data/ai/agent_registry.json) | IBM/NASA Prithvi capability/input catalogue and bounded software/human roles; no Prithvi inference or AGI claim |
@@ -318,6 +367,8 @@ The **14 December repository refresh** added the completed USGS ScienceBase/Terr
 | 2023 land-cover context | **2,391 / 2,400 windows (99.625%)** | 62 observed surface leads; all received NASA POWER context; 57 proxy passes, 5 exclusions; 65 surface unresolved; not geology or field truth |
 | NASA POWER global context | **256 / 256 candidate-point requests** | Top-100-per-target plus all observed surface survivors; native meteorological grid is coarse; not field measurements |
 | USGS terrestrial process references | **5 CC0 releases · 18 CSVs · 279,351 bytes** | 45 PAAD representative centres plus audited flux, threshold, moisture, wind, repeat-topography, particle-size, mineralogy and geochemistry tables; source references, not ANALOG-X field observations or benchmark labels |
+| Source registry and provenance graph | **53 sources · 88 / 88 present artifact paths · 124 declared links** | Repository source-to-artifact associations; no claim nodes or inferred scientific-support edges |
+| NASA OSDR mission-sustainability catalogue | **15 selected NASA studies** | Returned lunar material, simulant crops, ISS crop / root-zone systems, isolated-habitat greenhouse and precision-health models; API response snapshots pending, no science-file analysis |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 returned decisions / 0 labels** | 48 Moon and 48 Mars cases await external review; AUC is withheld until independent labels and the spatial-group gate exist |
 | ATFA domain review | **41 site-track cases · 0 reviews** | Blinded packet committed; project-assigned classes and scores withheld pending reviewers |
@@ -426,4 +477,3 @@ Independent participant-built research prototype for NASA Space Apps Challenge 2
 [Live platform](https://usmanmughal96.github.io/analog-x/) · [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Official Space Apps brand guidance](https://www.spaceappschallenge.org/brand/)
 
 </div>
-

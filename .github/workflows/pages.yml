@@ -76,7 +76,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_research_modules_contract.py' -v
 
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
-        run: python -m unittest tests.test_research_extensions_contract -v
+        run: |
+          python -m unittest tests.test_research_extensions_contract -v
+          python -m unittest tests.test_osdr_biology_contract -v
+          python -m unittest tests.test_osdr_metadata_acquisition -v
 
       - name: Validate JEPA readiness and prediction bridge
         run: |

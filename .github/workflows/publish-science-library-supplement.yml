@@ -1,0 +1,45 @@
+name: Publish supplemental Science Library index
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "docs/FIELD_MEASUREMENT_RECORD_CONTRACT.md"
+      - "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
+      - "docs/PRITHVI_FOUNDATION_MODELS.md"
+      - "docs/JEPA_SPACE_OBSERVATION_LAB.md"
+      - "docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md"
+      - "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md"
+      - "docs/SPACE_INTELLIGENCE_ORCHESTRATION_ARCHITECTURE.md"
+      - "docs/INDEPENDENT_REVIEWER_GUIDE.md"
+      - "docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md"
+      - "docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md"
+      - "docs/SPACE_INTELLIGENCE_RESEARCH_AND_IMPLEMENTATION_2026-12-11.md"
+      - "scripts/build_science_library_supplement.py"
+      - ".github/workflows/publish-science-library-supplement.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build versioned supplemental Science Library
+        run: python scripts/build_science_library_supplement.py
+      - name: Verify retrieval and source inventory contracts
+        run: python -m unittest tests.test_science_library_supplement tests.test_science_library_retrieval -v
+      - name: Publish generated index
+        run: bash scripts/commit_generated_data.sh "Refresh supplemental Science Library index" data/science_library/supplemental_index.json

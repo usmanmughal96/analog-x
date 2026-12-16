@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "9cf7012971887cd233666054eb7baf51ebebc32b",
+  "source_registry_git_blob_sha1": "5771680254bc5b00b4d9026557593a1c0233f637",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -16,10 +16,10 @@
     "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
   },
   "summary": {
-    "source_count": 52,
-    "artifact_count": 87,
-    "edge_count": 123,
-    "present_artifact_count": 87,
+    "source_count": 53,
+    "artifact_count": 88,
+    "edge_count": 124,
+    "present_artifact_count": 88,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1148,6 +1148,30 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:nasa_osdr_biological",
+      "type": "source",
+      "source_id": "nasa_osdr_biological",
+      "name": "NASA Open Science Data Repository (OSDR) biological and environmental studies",
+      "provider": "NASA Biological and Physical Sciences Division / OSDR",
+      "evidence_state": "metadata_only",
+      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+      "data_type": "Study metadata, sample/assay metadata and biological experiment files",
+      "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
+      "coverage": "Curated catalogue records for 15 studies spanning returned lunar materials, lunar simulant crops, ISS crop systems, root-zone technology, Antarctic greenhouse operations, plant stress and precision-health models including a human-derived gut-on-chip.",
+      "url": "https://osdr.nasa.gov/bio/repo/",
+      "doi_or_identifier": null,
+      "limitations": [
+        "Official study catalogue records and API endpoints are curated; the acquisition workflow captures metadata and paginated file-list responses but does not download study science files.",
+        "Study science files are not downloaded, checksummed or reanalysed by ANALOG-X yet; API response hashes are distinct from source-file checksums.",
+        "OSDR biological evidence is not part of the Earth-Moon-Mars terrain ranking and is not a geomorphic analogue label.",
+        "Lunar regolith simulants and returned Apollo samples are study-specific; do not generalize to all lunar soil.",
+        "ISS microgravity and controlled habitats do not reproduce lunar or Martian gravity, radiation, dust, pressure or regolith.",
+        "Precision-health findings from animal and in-vitro models are mechanistic evidence, not human astronaut clinical outcomes.",
+        "Cross-study quantitative pooling requires harmonized organism, assay, treatment, control, units, sample and provenance."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:.github/workflows/era5-climate-crosscheck.yml",
       "type": "artifact",
       "path": ".github/workflows/era5-climate-crosscheck.yml",
@@ -1208,12 +1232,22 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:data/biology/osdr_study_registry.json",
+      "type": "artifact",
+      "path": "data/biology/osdr_study_registry.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "bae616ed196ede098120f27a87277d602e3f2789",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/global_discovery/global_discovery.json",
       "type": "artifact",
       "path": "data/global_discovery/global_discovery.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "32ba7857c23d192cbab1adfe39c5799bc63b4953",
+      "git_object_sha1": "b385e334fe2a11cd9629ded45bcc0c25bbc07075",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1223,7 +1257,7 @@
       "path": "data/global_discovery/global_landcover_enrichment.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "b1816aa3372db1a34759b245943cf81725f44c8e",
+      "git_object_sha1": "fd8b793fd1d19ade75309d04c9cd199847f8382d",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1233,7 +1267,7 @@
       "path": "data/global_discovery/global_lithology_enrichment.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "0c3e2dfe4b811aaab392cc711bee69a7ef9716d2",
+      "git_object_sha1": "a8cc115b4d057b29e1fc8155f436772a7e07a83d",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1243,7 +1277,7 @@
       "path": "data/global_discovery/global_power_enrichment.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "2f2e51de358a7adf21b238c4ae20d9b0d1f4b03d",
+      "git_object_sha1": "fb1e9346ecd2a7d1c36b32fc44aa58002916890a",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2877,6 +2911,13 @@
       "id": "declares:era5_independent_climate_crosscheck:.github/workflows/era5-climate-crosscheck.yml",
       "from": "source:era5_independent_climate_crosscheck",
       "to": "artifact:.github/workflows/era5-climate-crosscheck.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_osdr_biological:data/biology/osdr_study_registry.json",
+      "from": "source:nasa_osdr_biological",
+      "to": "artifact:data/biology/osdr_study_registry.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }

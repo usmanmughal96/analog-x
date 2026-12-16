@@ -1,0 +1,97 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts.fetch_osdr_metadata import (
+    AcquisitionError,
+    accession_number,
+    count_file_records,
+    fetch_study,
+)
+
+
+class FakeResponse:
+    def __init__(self, payload, status=200):
+        self.payload = payload
+        self.status_code = status
+        self.content = json.dumps(payload, sort_keys=True).encode()
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+    def json(self):
+        return self.payload
+
+
+class FakeSession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.urls = []
+
+    def get(self, url, **kwargs):
+        self.urls.append(url)
+        if not self.responses:
+            raise AssertionError("Unexpected extra HTTP request")
+        return self.responses.pop(0)
+
+
+class OSDRMetadataAcquisitionTests(unittest.TestCase):
+    def test_accession_parser_is_strict(self):
+        self.assertEqual(accession_number("OSD-750"), "750")
+        self.assertEqual(accession_number("osd-1003"), "1003")
+        with self.assertRaises(ValueError):
+            accession_number("OSD-750/../other")
+
+    def test_file_record_count_finds_file_arrays_in_nested_api_response(self):
+        payload = {
+            "hits": 30,
+            "study": {
+                "files": [
+                    {"fileName": "sample_table.csv"},
+                    {"fileName": "assay_table.csv"},
+                ]
+            },
+        }
+        self.assertEqual(count_file_records(payload), 2)
+
+    def test_fetches_metadata_and_follows_full_25_item_page(self):
+        files_25 = {"files": [{"fileName": f"file-{i}.csv"} for i in range(25)]}
+        files_3 = {"files": [{"fileName": f"file-{i}.csv"} for i in range(3)]}
+        session = FakeSession([
+            FakeResponse({"hits": 1, "study": {"OSD-750": {"title": "potato"}}}),
+            FakeResponse(files_25),
+            FakeResponse(files_3),
+        ])
+        with tempfile.TemporaryDirectory() as tmp:
+            from scripts import fetch_osdr_metadata as module
+            with patch.object(module, "OUTPUT_DIR", Path(tmp)):
+                result = fetch_study(
+                    {"id": "OSD-750", "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-750"},
+                    session,
+                    "2026-12-16T00:00:00+00:00",
+                )
+                snapshot = json.loads((Path(tmp) / "OSD-750.json").read_text())
+        self.assertEqual(result["file_pages"], 2)
+        self.assertEqual(result["file_records"], 28)
+        self.assertEqual(snapshot["files"]["pages_fetched"], 2)
+        self.assertIn("/files/750/?page=1&size=25", session.urls[-1])
+        self.assertTrue(snapshot["metadata"]["response_sha256"])
+        self.assertTrue(all(page["response_sha256"] for page in snapshot["files"]["pages"]))
+
+    def test_empty_file_inventory_fails_closed(self):
+        session = FakeSession([
+            FakeResponse({"hits": 1, "study": {"OSD-750": {"title": "potato"}}}),
+            FakeResponse({"files": []}),
+        ])
+        with tempfile.TemporaryDirectory() as tmp:
+            from scripts import fetch_osdr_metadata as module
+            with patch.object(module, "OUTPUT_DIR", Path(tmp)):
+                with self.assertRaises(AcquisitionError):
+                    fetch_study({"id": "OSD-750"}, session, "2026-12-16T00:00:00+00:00")
+
+
+if __name__ == "__main__":
+    unittest.main()

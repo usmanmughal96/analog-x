@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "ANALOG-X 2026 NASA Space Apps Global Award alignment",
-  "updated_at_utc": "2026-12-11",
+  "updated_at_utc": "2026-12-16",
   "status": "independent_self_assessment_not_nasa_judging_score_or_award_prediction",
   "official_judging_criteria": [
     {
@@ -36,34 +36,40 @@
       "fit": "primary_alignment",
       "rationale": "The project treats analog selection as a testable scientific question rather than a one-score ranking. It combines target-specific terrain/environment screening, planetary data-quality checks, process-level Earth benchmarks, experiment-level transferability and explicit uncertainty/failure boundaries.",
       "current_evidence": [
-        "26,475 Copernicus GLO-90 tiles and 5,852,396 regional terrain windows assessed; 1,200 shortlisted candidates per target.",
-        "Land-cover shortlist enrichment 2,391/2,400; 62 exposed-surface leads; 57 climate-proxy passes.",
-        "USGS Grand Canyon and Lees Ferry Earth-process reproductions are descriptive benchmarks, not planetary validation.",
-        "11 planned field-measurement domains, including new geotechnical mobility methods; zero physical field records and zero external review decisions."
+        "26,475 / 26,475 Copernicus GLO-90 provider land tiles processed across 24 shards; 5,852,396 terrain windows evaluated; separate 1,200-candidate Moon and Mars shortlists.",
+        "Land-cover enrichment covers 2,391 / 2,400 retained shortlist windows. The staged screen records 62 exposed-surface leads, all with NASA POWER context, of which 57 pass the coarse precipitation/humidity proxy. Exclusions are heuristic screens, not false-analogue labels.",
+        "USGS Earth-process reference package: 18 source CSVs from five CC0 releases; Lees Ferry paired-location and Grand Canyon T3 analyses reproduce within-study Earth-data patterns. These are not planetary validation labels.",
+        "45 USGS PAAD dune-field reference centres across 12 countries provide an aeolian reference-proximity dataset; centres are not polygons or universal positive labels.",
+        "10 curated Earth research environments and 41 experiment pathways across nine task tracks connect discovery to field/lab methods and next measurements.",
+        "Physical field ledger: 0 project-specific observations; 96 blind terrain cases and 41 ATFA cases prepared with 0 external decisions. Reviewer release remains blocked by incomplete owner data-handling notice."
       ],
       "highest_value_next_proof": [
-        "Run blinded qualified review of representative candidate/experiment pairs after the owner-controlled data-handling notice is complete.",
-        "Add product-specific planetary accuracy/registration uncertainty and independent spatial/temporal holdouts.",
-        "Collect permitted calibrated Earth measurements before upgrading any analog claim."
+        "Complete the owner-controlled reviewer data-handling notice with real custodian, private contact, retention, authorised-access and compensation terms; only then release blinded packets to qualified reviewers.",
+        "Obtain returned independent terrain and ATFA decisions, preserve reviewer disagreement, and only then consider spatially held-out accuracy metrics; current AUC/accuracy claims remain withheld.",
+        "Collect permitted, calibrated, GNSS-linked Earth measurements at one or more Pakistan sites under an approved protocol; retain original files, units, calibration and independent acceptance decisions.",
+        "Extend product-specific uncertainty and independent spatial/temporal holdout evidence; regional ~925 m terrain cannot establish rover-scale hazards or mission safety."
       ],
-      "boundary": "A research method and desk evidence are not independent validation or lunar/Martian equivalence."
+      "boundary": "The repository has reproducible discovery, screening, source QA and within-study Earth-process checks; it does not yet have independent planetary-analogue labels or project field observations."
     },
     {
       "category": "Best Use of Data",
       "fit": "primary_alignment",
       "rationale": "The strongest evidence story is the integration of Earth, Moon and Mars products into traceable, scale-aware discovery and screening.",
       "current_evidence": [
-        "GLO-90 global inventory, NASA POWER climate context and Sentinel-2 surface screening.",
-        "LOLA/MOLA terrain references, Diviner product/QA accounting, lunar illumination context and Mars CTX DTM comparisons.",
-        "49 evidence sources, 73 declared artifacts and 109 source-to-artifact provenance edges.",
-        "Two new read-only archive discovery tools in Worker source: NASA PDS context/collection discovery and USGS Astrogeology ARD STAC collection/item metadata."
+        "Earth, Moon and Mars data products include Copernicus GLO-90/GLO-30, Sentinel-2, NASA POWER, LRO LOLA, Diviner historical thermal products, Mars MOLA and selected HiRISE/CTX archive context, with source-specific coverage and scale caveats.",
+        "Versioned registry and provenance graph: 53 source records, 88 / 88 present artifact paths and 124 declared source-to-artifact associations. The graph contains zero inferred scientific claim-support edges and zero claim nodes.",
+        "USGS reference data: five CC0 releases / 18 CSVs (279,351 bytes) plus 45 PAAD centres across 12 countries; source files, schema checks and process summaries are linked.",
+        "Science Library: 20 documents / 386 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
+        "NASA OSDR: 15 selected study records across returned lunar material, simulant crops, ISS crop/root-zone systems, isolated-habitat greenhouse research and precision-health models. The module is separate from terrain rankings; API response snapshots and study science-file analysis remain pending.",
+        "Read-only Worker discovery tools expose NASA PDS and USGS Astrogeology ARD collection/item metadata; metadata discovery does not equal asset download, calibration or AOI intersection."
       ],
       "highest_value_next_proof": [
-        "Test known PDS and USGS STAC queries against stable live examples and retain exact LIDs/collection/item identifiers.",
-        "Calculate AOI-to-product footprint intersection with explicit CRS and antimeridian handling.",
-        "Inspect product labels, calibration, geometric accuracy, processing history, licence and fitness-for-use before ingesting assets."
+        "Run and retain a complete per-study OSDR API metadata/file-inventory snapshot for all 15 selected accessions; preserve API response hashes, version, pagination, access flags and file identifiers. This does not yet download or validate source science files.",
+        "Select openly accessible processed OSDR tables for a preregistered crop or precision-health question; verify file-level checksums, licences, sample/assay mappings and units before analysis.",
+        "Complete live NASA PDS / USGS STAC examples with exact product identifiers, AOI intersection, CRS/antimeridian handling and product-level geometry/calibration/license review before upgrading metadata-only assets.",
+        "Keep source-to-artifact provenance distinct from claim-level evidence; add claim-support relationships only when a reproducible analysis and independent review can substantiate them."
       ],
-      "boundary": "Archive metadata discovery is not imagery download, calibration or AOI overlap. GSD is not positional accuracy."
+      "boundary": "Data discovery and repository provenance are not the same as calibrated science assets or independent validation. OSDR is biological mission-sustainability evidence, not a terrain analogue input."
     },
     {
       "category": "Best Use of Technology",
@@ -71,9 +77,10 @@
       "rationale": "ANALOG-X combines deterministic geospatial services, bounded agent-tool orchestration, lexical RAG, reproducible data contracts, CrewOps, citizen-science workflows and local quantum/classical optimisation experiments.",
       "current_evidence": [
         "11 allow-listed Worker tool definitions with restricted read/research scope.",
-        "161 BM25 retrieval passages from eight approved documents; no vector search claimed.",
+        "Science Library: 20 documents / 386 passages, with a 15-case retrieval diagnostic; BM25 source recall is 100% only at rank 10 on the current test set.",
         "Offline deterministic mode, CrewOps tabletop, Analog Scouts annotation pilot, and Qiskit statevector QAOA with exact/MILP baselines.",
-        "CI validates app, scientific data contracts, backend APIs and Worker orchestration."
+        "CI validates app, scientific data contracts, backend APIs and Worker orchestration.",
+        "12 tool definitions in Worker source; deterministic tests and CI cover app, agent, API and scientific-data contracts. Hosted LLM / GeoAI inference is not enabled."
       ],
       "highest_value_next_proof": [
         "Deploy and health-check the Cloudflare Worker; owner-managed credentials remain absent and actual hosted LLM is not live.",
@@ -220,5 +227,9 @@
     "global_finalists_and_honorable_mentions_announced": "2026-12-17",
     "global_winners_announced": "2027-01-26",
     "note": "Check the official Space Apps pages for the current published schedule and each team's actual status. This local matrix does not certify the user's nominee/finalist status."
+  },
+  "primary_category_summary": {
+    "best_use_of_science": "Primary alignment: global discovery, staged screening, product QA, process-level public Earth-data reproductions and experiment-level transferability. Independent reviewer and physical field gates remain open.",
+    "best_use_of_data": "Primary alignment: multi-source Earth–Moon–Mars integration, source registry, 88/88 artifact presence, provenance graph and a separately scoped NASA OSDR biology catalogue. API/file acquisition and independent science validation remain open."
   }
 }
