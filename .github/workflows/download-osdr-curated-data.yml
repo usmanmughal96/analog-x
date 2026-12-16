@@ -1,0 +1,52 @@
+name: Download curated public OSDR tables and profile them
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/download_osdr_processed_data.py"
+      - "scripts/profile_osdr_processed_data.py"
+      - "tests/test_osdr_processed_data.py"
+      - ".github/workflows/download-osdr-curated-data.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+jobs:
+  download-and-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install bounded file and workbook support
+        run: python -m pip install --upgrade requests openpyxl
+      - name: Verify the complete NASA inventory is published
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/biology/osdr_acquisition_report.json").read_text())
+          assert report["status"] == "complete"
+          assert report["study_count_captured"] == 15
+          assert report["total_file_records_discovered"] == 2394
+          PY
+      - name: Download only allow-listed visible, non-restricted processed tables
+        run: python scripts/download_osdr_processed_data.py
+      - name: Profile every downloaded table without pooling studies
+        run: python scripts/profile_osdr_processed_data.py
+      - name: Run curated-download policy tests
+        run: python -m unittest tests.test_osdr_processed_data -v
+      - name: Commit downloaded data, checksum manifest and descriptive profiles
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Add curated NASA OSDR tables with SHA-256 and data profiles" \
+            data/biology/osdr_downloads/ \
+            data/biology/osdr_processed_data_manifest.json \
+            data/biology/osdr_processed_data_profile.json
