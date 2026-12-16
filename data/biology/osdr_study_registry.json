@@ -9,7 +9,7 @@
   "api": {
     "documentation": "https://api.nasa.gov/index.html",
     "metadata_template": "https://osdr.nasa.gov/osdr/data/osd/meta/{accession_number}",
-    "files_template": "https://osdr.nasa.gov/osdr/data/osd/files/{accession_number}?page=0&size=25",
+    "files_template": "https://osdr.nasa.gov/osdr/data/osd/files/{accession_number}/?page=0&size=25",
     "file_api_page_size_max": 25,
     "note": "The API endpoints are documented by NASA. This registry records catalogue-level study discovery; individual files are not represented as downloaded, checksum-verified, or reanalysed until an acquisition record is added."
   },
@@ -50,54 +50,98 @@
       ]
     },
     {
-      "id": "OSD-883",
-      "title": "Analysis of Vegetable Seedlings Grown in Contact with Apollo 14 Lunar Surface Fines",
-      "release_date": "2025-08-15",
+      "id": "OSD-766",
+      "title": "The Microbial Communities of a Tomato Crop Grown in Veggie under Different Lighting Regimes on the International Space Station",
+      "release_date": "2026-05-21",
       "organisms": [
-        "Brassica oleracea",
-        "Lactuca sativa",
-        "Raphanus sativus",
-        "Daucus carota"
+        "Microbiota"
       ],
-      "environment": "Ground study involving Apollo 14 lunar surface fines",
+      "environment": "ISS Veggie system; red-rich and blue-rich lighting treatments with ground control",
       "assays": [
-        "Spectrochemical analysis",
-        "Germination and growth assessment"
+        "16S amplicon sequencing",
+        "ITS amplicon sequencing"
       ],
-      "mission_relevance": "Highest-value historical bridge between actual returned lunar material and plant response; supports a careful regolith-contact evidence pathway.",
-      "analogue_class": "returned_lunar_material_biology",
-      "priority": "primary",
-      "official_url": "https://osdr.nasa.gov/bio/repo/search?data_source=alsda&data_type=study&q=",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/883",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/883/?page=0&size=25",
+      "mission_relevance": "Pairs with OSD-767 as a crop-plus-microbiome evidence stream; includes environmental telemetry context and plant-associated samples.",
+      "analogue_class": "iss_spaceflight_crop_system",
+      "priority": "supporting",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-766",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/766",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/766/?page=0&size=25",
       "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
       "limits": [
-        "Returned Apollo material is a finite curated sample, not a global lunar soil proxy.",
-        "Historical study protocols and sample provenance must be checked before quantitative comparison.",
-        "Not evidence of food production at a lunar base."
+        "Water stress and limited fruit production are important study context, not a generic crop-performance result.",
+        "ISS microgravity and Veggie hardware differ from lunar/Mars habitats."
       ]
     },
     {
-      "id": "OSD-856",
-      "title": "Effect of Varying Amounts of Simulated Lunar Soil Batch #005 upon Growth of Lettuce Explants",
-      "release_date": "2025-07-30",
+      "id": "OSD-767",
+      "title": "Stress and Light Spectral Quality Influence the Transcriptome of a Tomato Crop on the International Space Station",
+      "release_date": "2026-06-09",
       "organisms": [
-        "Lactuca sativa"
+        "Solanum lycopersicum"
       ],
-      "environment": "Ground study; simulated lunar soil treatment",
+      "environment": "ISS spaceflight crop experiment with light-regimen factors",
       "assays": [
-        "Germination and growth assessment"
+        "Transcription profiling"
       ],
-      "mission_relevance": "A focused earlier lunar-soil crop-response study for comparison with OSD-750 and Apollo-material studies.",
-      "analogue_class": "lunar_regolith_simulant_biology",
+      "mission_relevance": "Supports plant stress and light-environment questions for long-duration controlled crop systems.",
+      "analogue_class": "iss_spaceflight_crop_system",
       "priority": "supporting",
-      "official_url": "https://osdr.nasa.gov/bio/repo/data/experiments/OS-944",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/856",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/856/?page=0&size=25",
+      "official_url": "https://osdr.nasa.gov/bio/repo/search?data_source=cgene&data_type=study&q=",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/767",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/767/?page=0&size=25",
       "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
       "limits": [
-        "Different crop, substrate batch and protocol from OSD-750.",
-        "Study-specific results should not be pooled without harmonizing treatment and outcome definitions."
+        "ISS conditions are not a lunar/Mars surface environment.",
+        "Transcriptome signals require study-specific controls and analysis; not direct crop yield."
+      ]
+    },
+    {
+      "id": "OSD-772",
+      "title": "PH-04 Chile Peppers in Space",
+      "release_date": "2025-09-09",
+      "organisms": [
+        "Microbiota"
+      ],
+      "environment": "ISS Advanced Plant Habitat; 48 NuMex Española Improved pepper plants in arcillite with controlled-release fertilizer; two harvests",
+      "assays": [
+        "Amplicon sequencing"
+      ],
+      "mission_relevance": "Spaceflight crop and plant-associated microbiome evidence; informs controlled habitat monitoring and crop-system design.",
+      "analogue_class": "iss_spaceflight_crop_system",
+      "priority": "primary",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-772",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/772",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/772/?page=0&size=25",
+      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
+      "limits": [
+        "ISS microgravity is not lunar or Martian partial gravity.",
+        "Arcillite is not lunar or Martian regolith.",
+        "Microbiome evidence is not a direct yield or nutrition measurement."
+      ]
+    },
+    {
+      "id": "OSD-773",
+      "title": "Exposed Root On Orbit Test System (XROOTS), an aeroponic and hydroponic plant growth system technical demonstration on the International Space Station",
+      "release_date": "2026-05-11",
+      "organisms": [
+        "Microbiota"
+      ],
+      "environment": "ISS technical demonstration of aeroponic and hydroponic plant growth in microgravity, integrated with Veggie hardware",
+      "assays": [
+        "Amplicon sequencing"
+      ],
+      "mission_relevance": "Directly informs alternative nutrient-delivery and root-zone system architectures for controlled-environment crop production where conventional media may be limited.",
+      "analogue_class": "iss_hydroponic_aeroponic_system",
+      "priority": "primary",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-773",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/773",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/773/?page=0&size=25",
+      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
+      "limits": [
+        "This is a technical demonstration in ISS microgravity, not a lunar/Mars partial-gravity trial.",
+        "Amplicon sequencing is microbiome evidence, not a direct quantitative crop-yield endpoint.",
+        "Aeroponic/hydroponic architecture still requires mission-specific water, nutrient, power, reliability and microbial-control assessment."
       ]
     },
     {
@@ -126,97 +170,54 @@
       ]
     },
     {
-      "id": "OSD-772",
-      "title": "PH-04 Chile Peppers in Space",
-      "release_date": "2025-09-09",
+      "id": "OSD-856",
+      "title": "Effect of Varying Amounts of Simulated Lunar Soil Batch #005 upon Growth of Lettuce Explants",
+      "release_date": "2025-07-30",
       "organisms": [
-        "Microbiota"
+        "Lactuca sativa"
       ],
-      "environment": "ISS Advanced Plant Habitat; 48 NuMex Española Improved pepper plants in arcillite with controlled-release fertilizer; two harvests",
+      "environment": "Ground study; simulated lunar soil treatment",
       "assays": [
-        "Amplicon sequencing"
+        "Germination and growth assessment"
       ],
-      "mission_relevance": "Spaceflight crop and plant-associated microbiome evidence; informs controlled habitat monitoring and crop-system design.",
-      "analogue_class": "iss_spaceflight_crop_system",
+      "mission_relevance": "A focused earlier lunar-soil crop-response study for comparison with OSD-750 and Apollo-material studies.",
+      "analogue_class": "lunar_regolith_simulant_biology",
+      "priority": "supporting",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/experiments/OS-944",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/856",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/856/?page=0&size=25",
+      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
+      "limits": [
+        "Different crop, substrate batch and protocol from OSD-750.",
+        "Study-specific results should not be pooled without harmonizing treatment and outcome definitions."
+      ]
+    },
+    {
+      "id": "OSD-883",
+      "title": "Analysis of Vegetable Seedlings Grown in Contact with Apollo 14 Lunar Surface Fines",
+      "release_date": "2025-08-15",
+      "organisms": [
+        "Brassica oleracea",
+        "Lactuca sativa",
+        "Raphanus sativus",
+        "Daucus carota"
+      ],
+      "environment": "Ground study involving Apollo 14 lunar surface fines",
+      "assays": [
+        "Spectrochemical analysis",
+        "Germination and growth assessment"
+      ],
+      "mission_relevance": "Highest-value historical bridge between actual returned lunar material and plant response; supports a careful regolith-contact evidence pathway.",
+      "analogue_class": "returned_lunar_material_biology",
       "priority": "primary",
-      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-772",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/772",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/772/?page=0&size=25",
+      "official_url": "https://osdr.nasa.gov/bio/repo/search?data_source=alsda&data_type=study&q=",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/883",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/883/?page=0&size=25",
       "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
       "limits": [
-        "ISS microgravity is not lunar or Martian partial gravity.",
-        "Arcillite is not lunar or Martian regolith.",
-        "Microbiome evidence is not a direct yield or nutrition measurement."
-      ]
-    },
-    {
-      "id": "OSD-767",
-      "title": "Stress and Light Spectral Quality Influence the Transcriptome of a Tomato Crop on the International Space Station",
-      "release_date": "2026-06-09",
-      "organisms": [
-        "Solanum lycopersicum"
-      ],
-      "environment": "ISS spaceflight crop experiment with light-regimen factors",
-      "assays": [
-        "Transcription profiling"
-      ],
-      "mission_relevance": "Supports plant stress and light-environment questions for long-duration controlled crop systems.",
-      "analogue_class": "iss_spaceflight_crop_system",
-      "priority": "supporting",
-      "official_url": "https://osdr.nasa.gov/bio/repo/search?data_source=cgene&data_type=study&q=",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/767",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/767/?page=0&size=25",
-      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
-      "limits": [
-        "ISS conditions are not a lunar/Mars surface environment.",
-        "Transcriptome signals require study-specific controls and analysis; not direct crop yield."
-      ]
-    },
-    {
-      "id": "OSD-766",
-      "title": "The Microbial Communities of a Tomato Crop Grown in Veggie under Different Lighting Regimes on the International Space Station",
-      "release_date": "2026-05-21",
-      "organisms": [
-        "Microbiota"
-      ],
-      "environment": "ISS Veggie system; red-rich and blue-rich lighting treatments with ground control",
-      "assays": [
-        "16S amplicon sequencing",
-        "ITS amplicon sequencing"
-      ],
-      "mission_relevance": "Pairs with OSD-767 as a crop-plus-microbiome evidence stream; includes environmental telemetry context and plant-associated samples.",
-      "analogue_class": "iss_spaceflight_crop_system",
-      "priority": "supporting",
-      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-766",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/766",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/766/?page=0&size=25",
-      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
-      "limits": [
-        "Water stress and limited fruit production are important study context, not a generic crop-performance result.",
-        "ISS microgravity and Veggie hardware differ from lunar/Mars habitats."
-      ]
-    },
-    {
-      "id": "OSD-948",
-      "title": "Suborbital Spaceflight Reveals Rapid Changes in Gene Expression Accompanying the Transition to and from Space",
-      "release_date": "2026-11-25",
-      "organisms": [
-        "Arabidopsis thaliana"
-      ],
-      "environment": "Suborbital spaceflight transition experiment",
-      "assays": [
-        "Transcription profiling"
-      ],
-      "mission_relevance": "Potential plant-response context for rapid environmental transitions; secondary to lunar substrate and ISS crop datasets.",
-      "analogue_class": "spaceflight_plant_stress",
-      "priority": "supporting",
-      "official_url": "https://osdr.nasa.gov/bio/repo/",
-      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/948",
-      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/948/?page=0&size=25",
-      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
-      "limits": [
-        "Suborbital exposure is not lunar or Martian surface exposure.",
-        "Metadata and assay tables require study-level inspection before any comparative analysis."
+        "Returned Apollo material is a finite curated sample, not a global lunar soil proxy.",
+        "Historical study protocols and sample provenance must be checked before quantitative comparison.",
+        "Not evidence of food production at a lunar base."
       ]
     },
     {
@@ -251,6 +252,29 @@
       "limits": [
         "Antarctica is an operational isolation analogue, not a lunar/Mars surface environmental analogue.",
         "Greenhouse configuration, power, crew, and crop protocols need to be checked before transfer."
+      ]
+    },
+    {
+      "id": "OSD-948",
+      "title": "Suborbital Spaceflight Reveals Rapid Changes in Gene Expression Accompanying the Transition to and from Space",
+      "release_date": "2026-11-25",
+      "organisms": [
+        "Arabidopsis thaliana"
+      ],
+      "environment": "Suborbital spaceflight transition experiment",
+      "assays": [
+        "Transcription profiling"
+      ],
+      "mission_relevance": "Potential plant-response context for rapid environmental transitions; secondary to lunar substrate and ISS crop datasets.",
+      "analogue_class": "spaceflight_plant_stress",
+      "priority": "supporting",
+      "official_url": "https://osdr.nasa.gov/bio/repo/",
+      "api_metadata_url": "https://osdr.nasa.gov/osdr/data/osd/meta/948",
+      "api_files_url": "https://osdr.nasa.gov/osdr/data/osd/files/948/?page=0&size=25",
+      "data_state": "catalogue_discovered_not_downloaded_or_reanalysed",
+      "limits": [
+        "Suborbital exposure is not lunar or Martian surface exposure.",
+        "Metadata and assay tables require study-level inspection before any comparative analysis."
       ]
     },
     {
