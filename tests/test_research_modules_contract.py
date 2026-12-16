@@ -82,19 +82,60 @@ class ResearchModuleContractTests(unittest.TestCase):
 
     def test_new_module_assets_are_precached_using_the_html_request_urls(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v47"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v48"', service_worker)
         for path in (
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-crewops.css"',
             '"./assets/analogx-scouts.js"',
             '"./assets/analogx-scouts.css"',
+            '"./assets/analogx-life-support.js"',
+            '"./life-support.html"',
         ):
             self.assertIn(path, service_worker)
         self.assertNotIn('"./assets/analogx-scouts.js?v=20261207"', service_worker)
 
+    def test_osdr_life_support_layer_is_source_linked_and_research_only(self):
+        import json
+
+        seed = json.loads((ROOT / "data/osdr/life_support_study_seed.json").read_text(encoding="utf-8"))
+        self.assertEqual(seed["catalogue_state"], "curated_seed_pending_live_osdr_api_refresh")
+        self.assertEqual({item["accession"] for item in seed["studies"]}, {"OSD-750", "OSD-772", "OSD-773", "OSD-895", "OSD-948"})
+        for study in seed["studies"]:
+            self.assertTrue(study["official_url"].startswith("https://osdr.nasa.gov/"))
+            self.assertTrue(study["metadata_api_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/meta/"))
+            self.assertTrue(study["files_api_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/files/"))
+            self.assertTrue(study["what_it_supports"])
+            self.assertTrue(study["what_it_does_not_support"])
+
+        manifest = json.loads((ROOT / "data/crewops/scenario_manifest.json").read_text(encoding="utf-8"))
+        scenario = next(item for item in manifest["scenarios"] if item["id"] == "life_support_crop_systems")
+        self.assertEqual(scenario["target_body"], "Moon")
+        self.assertEqual(set(scenario["mission_scope"]), {"Moon", "Mars"})
+        self.assertGreaterEqual(len(scenario["tasks"]), 7)
+        self.assertEqual(len(scenario["evidence_sources"]), 5)
+        self.assertTrue(all(source["source_url"].startswith("https://osdr.nasa.gov/") for source in scenario["evidence_sources"]))
+        self.assertTrue(all(source["what_it_does_not_support"] for source in scenario["evidence_sources"]))
+        self.assertIn("not flight software", (ROOT / "crewops.html").read_text(encoding="utf-8").lower())
+
+        life_page = (ROOT / "life-support.html").read_text(encoding="utf-8")
+        life_script = (ROOT / "assets/analogx-life-support.js").read_text(encoding="utf-8")
+        self.assertIn("OSD-750", seed["studies"][0]["accession"])
+        self.assertIn("data/osdr/life_support_study_seed.json", life_script)
+        self.assertIn("life_support_studies.json", life_script)
+        self.assertIn("does not change terrain rankings", life_page)
+        self.assertIn("life-support.html", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("life-support.html", (ROOT / "mission-architecture.html").read_text(encoding="utf-8"))
+
+    def test_osdr_source_registry_stays_planned_until_live_api_inventory_runs(self):
+        registry = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))
+        source = next(item for item in registry["sources"] if item["id"] == "nasa_osdr_life_support_studies")
+        self.assertEqual(source["state"], "planned")
+        self.assertIn("data/osdr/life_support_study_seed.json", source["artifacts"])
+        self.assertNotIn("data/osdr/life_support_studies.json", source["artifacts"])
+
     def test_new_modules_are_in_the_offline_app_and_data_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text()
-        self.assertIn('CACHE_VERSION="analogx-offline-v47"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v48"', service_worker)
         for path in (
             '"./crewops.html"',
             '"./analog-scouts.html"',
@@ -104,6 +145,9 @@ class ResearchModuleContractTests(unittest.TestCase):
             '"./assets/analogx-crewops.js"',
             '"./assets/analogx-scouts.js"',
             '"./data/crewops/scenario_manifest.json"',
+            '"./data/osdr/life_support_study_seed.json"',
+            '"./data/osdr/life_support_studies.json"',
+            '"./data/osdr/life_support_api_raw.json.gz"',
             '"./data/citizen_science/task_manifest.json"',
             '"./data/citizen_science/nasa_companion_projects.json"',
             '"./data/mission_architecture/nasa_moon_base_analog_crosswalk_2026.json"',
@@ -149,7 +193,7 @@ class JEPAResearchContractTests(unittest.TestCase):
 
     def test_jepa_lab_and_readiness_are_precached_for_offline_access(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v47"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v48"', service_worker)
         self.assertIn('"./jepa-lab.html"', service_worker)
         self.assertIn('"./data/ai/jepa_readiness.json"', service_worker)
         self.assertIn('"./data/ai/jepa_research_registry.json"', service_worker)
