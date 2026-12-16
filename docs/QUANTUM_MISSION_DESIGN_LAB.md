@@ -276,6 +276,23 @@ Run tests:
 
 The 12-seed expansion remains a single synthetic input and ideal local-statevector exercise; no IBM QPU, device noise, physical field logistics, speedup or quantum-advantage claim is made.
 
+## JEPA expected-information-gain bridge
+
+ANALOG-X now has a separate research path for uncertainty-aware cross-modal / temporal Earth-observation JEPA. The recommended first use case is to learn representations from paired Sentinel-1 SAR and Sentinel-2 optical observations, estimate calibrated predictive uncertainty, and propose which follow-up observation is expected to reduce uncertainty about a declared Earth-side research target.
+
+The bridge is implemented in [quantum/jepa_observation_bridge.py](../quantum/jepa_observation_bridge.py). It accepts only an approved prediction bundle with a completed pinned model run, SHA-256 weight and input-manifest provenance, exact coverage of every QUBO candidate, per-candidate EIG/uncertainty intervals and source IDs, passed spatial and temporal holdouts, passed calibration and OOD evaluation, independent review approval and data-rights approval.
+
+The field-campaign QUBO accepts an optional expected-information-gain reward. Its weight defaults to zero, so the existing Pakistan example and benchmark outputs are unchanged. A valid prediction bundle produces a new enriched input with per-site EIG values and provenance. Exact enumeration and the hard-constrained MILP must be run on that identical enriched input before local QAOA is compared.
+
+Example (only after the prediction bundle genuinely passes the contract):
+
+    python quantum/jepa_observation_bridge.py --input quantum/examples/pakistan_field_campaign.json --predictions /path/to/validated_jepa_prediction_bundle.json --information-gain-weight 1.0 --output /tmp/pakistan_campaign_with_jepa_voi.json
+    python quantum/field_campaign_qubo.py --input /tmp/pakistan_campaign_with_jepa_voi.json --output /tmp/pakistan_campaign_with_jepa_voi_qubo.json
+
+**Current project status:** the existing four Sentinel-2 profiles are single-scene percentile summaries; there is no paired Sentinel-1/Sentinel-2 chip set, four-date per-site stack, JEPA checkpoint, trained model, calibrated EIG prediction or independent model approval. Therefore no JEPA values are currently supplied to QUBO and no quantum-JEPA / HQ-JEPA experiment has been run by ANALOG-X. The bridge is an executable gate, not evidence of model performance.
+
+Do not conflate three separate ideas: the existing QAOA planner optimizes a discrete portfolio; HQ-JEPA proposes a quantum-fidelity regularizer during representation learning; Quantum-JEPA proposes a circuit Born prior for sampling latent futures. Each requires its own matched classical baseline. See the [JEPA Space-Observation Lab](../jepa-lab.html) and [full research audit](JEPA_SPACE_OBSERVATION_LAB.md).
+
 ## Limits and next work
 
 - Replace illustrative site-planning weights with reviewed campaign requirements and defensible logistics inputs.

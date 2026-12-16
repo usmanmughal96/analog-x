@@ -16,6 +16,7 @@ SOURCES = (
     ("docs/FIELD_MEASUREMENT_RECORD_CONTRACT.md", "field_measurement_contract", "Field Measurement Record Contract and Readiness", "field_protocol", ["Earth"]),
     ("docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md", "lunar_south_pole_operations", "Lunar South-Pole Operations Evidence Plan", "instrument_product_review", ["Moon"]),
     ("docs/PRITHVI_FOUNDATION_MODELS.md", "prithvi_foundation_models", "IBM/NASA Prithvi Foundation Models", "model_readiness", ["Earth"]),
+    ("docs/JEPA_SPACE_OBSERVATION_LAB.md", "jepa_space_observation", "ANALOG-X JEPA Space-Observation Lab", "model_readiness", ["Earth"]),
     ("docs/ROMAN_MISSION_KNOWLEDGE_INTEGRATION.md", "roman_mission_knowledge", "Roman Mission Knowledge Integration", "engineering_reference", ["Earth","Moon","Mars"]),
     ("docs/GLOBAL_DISCOVERY_AND_VALIDATION.md", "global_discovery_validation", "Global Discovery, Quantitative Validation & Field Evidence", "validation_status", ["Earth","Moon","Mars"]),
     ("docs/SPACE_INTELLIGENCE_ORCHESTRATION_ARCHITECTURE.md", "space_intelligence_architecture", "Space Intelligence Orchestration Architecture", "system_architecture", ["Earth","Moon","Mars"]),
