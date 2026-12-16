@@ -13,6 +13,7 @@ the climatology period reported by the committed NASA POWER snapshot.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -435,13 +436,25 @@ def fetch_era5(sample: list[dict[str, Any]], session: requests.Session | None = 
 
 
 def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
-        session: requests.Session | None = None, fetched_at_utc: str | None = None) -> dict[str, Any]:
+        session: requests.Session | None = None, fetched_at_utc: str | None = None,
+        raw_output: Path | None = None) -> dict[str, Any]:
     sample = select_sample(screen, samples_per_target)
     results: list[dict[str, Any]] = []
     request_error: str | None = None
     request_meta: dict[str, Any] = {}
     try:
-        payloads, _, request_meta = fetch_era5(sample, session=session)
+        payloads, request_url, request_meta = fetch_era5(sample, session=session)
+        if raw_output is not None:
+            raw_output.parent.mkdir(parents=True, exist_ok=True)
+            raw_document = json.dumps(
+                {"request_url": request_url, "responses": payloads},
+                sort_keys=True, separators=(",", ":"), allow_nan=False,
+            ).encode("utf-8")
+            with raw_output.open("wb") as compressed_file:
+                with gzip.GzipFile(fileobj=compressed_file, mode="wb", filename="", mtime=0) as gzip_stream:
+                    gzip_stream.write(raw_document)
+            request_meta["raw_response_artifact"] = raw_output.relative_to(ROOT).as_posix() if raw_output.is_relative_to(ROOT) else str(raw_output)
+            request_meta["raw_response_sha256"] = sha256(raw_output)
         for candidate, payload in zip(sample, payloads):
             try:
                 results.append(summarize_location(payload, candidate))
@@ -460,6 +473,8 @@ def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
                 })
     except Exception as exc:
         request_error = str(exc)[:1000]
+        if raw_output is not None and raw_output.exists():
+            raw_output.unlink()
         for candidate in sample:
             results.append({
                 "state": "unavailable",
@@ -537,6 +552,7 @@ def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
             "ERA5 and NASA POWER are model-based reanalyses; neither is local station ground truth.",
             "ERA5 uses 0.25-degree (~25 km) grid cells; 5.55-km candidate windows are smaller than the climate support.",
             "Open-Meteo cell_selection=nearest and elevation=nan are used to select the nearest grid cell and disable DEM-based statistical downscaling.",
+            "The original multi-location daily API response is preserved as a compressed, SHA-256-checksummed source artifact; the summary JSON retains derived annual statistics and grid-cell coordinates.",
             "The sample includes every current POWER climate failure and four systematic passing controls per target; it is deliberately stratified and not representative.",
             "The heuristic thresholds were not calibrated against planetary environments, field observations or expert labels.",
             "This does not establish precipitation, brine, subsurface water/ice, surface moisture, dust flux or mission suitability.",
@@ -549,6 +565,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--screen", type=Path, default=SCREEN)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--raw-output", type=Path, default=ROOT / "data/validation/era5_climate_crosscheck_raw.json.gz")
     parser.add_argument("--samples-per-target", type=int, default=SAMPLES_PER_TARGET)
     args = parser.parse_args()
 
@@ -556,7 +573,7 @@ def main() -> int:
         raise SystemExit(f"Environmental screen not found: {args.screen}")
     screen = json.loads(args.screen.read_text(encoding="utf-8"))
     sample = select_sample(screen, args.samples_per_target)
-    payload = run(screen, samples_per_target=args.samples_per_target)
+    payload = run(screen, samples_per_target=args.samples_per_target, raw_output=args.raw_output)
     payload["scope"]["screen_input_sha256"] = sha256(args.screen)
     payload["scope"]["sampled_candidate_centres"] = len(sample)
     args.output.parent.mkdir(parents=True, exist_ok=True)
