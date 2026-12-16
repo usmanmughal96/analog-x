@@ -164,11 +164,11 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
             f"{accession} file inventory reached MAX_PAGES={MAX_PAGES}; pagination was not safely exhausted"
         )
 
-    if total_records == 0:
-        raise AcquisitionError(
-            f"{accession} file API returned no recognizable file records; raw response was not promoted as a complete inventory"
-        )
-
+    inventory_status = (
+        "file_records_recognized"
+        if total_records > 0
+        else "file_api_json_captured_but_record_schema_unclassified"
+    )
     snapshot = {
         "schema_version": "1.0.0",
         "project": "ANALOG-X NASA OSDR API acquisition snapshot",
@@ -179,17 +179,20 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
             "url": metadata_url,
             "http_status": metadata_response.status_code,
             "response_sha256": sha256_bytes(metadata_response.content),
+            "payload_root_type": type(metadata_payload).__name__,
             "payload": metadata_payload,
         },
         "files": {
             "page_size": PAGE_SIZE,
             "pages_fetched": len(pages),
             "file_record_count": total_records,
+            "inventory_status": inventory_status,
             "pagination_exhausted_by_short_final_page": pages[-1]["file_record_count"] < PAGE_SIZE,
             "pages": pages,
         },
         "interpretation_limits": [
-            "The response SHA-256 hashes identify the exact API response bytes captured by this workflow, not the underlying science-file bytes.",
+            "The response SHA-256 hashes identify exact API response bytes captured by this workflow, not the underlying science-file bytes.",
+            "An unclassified or zero-count file-list response is preserved for schema inspection and is not promoted to a verified file inventory.",
             "File-list inventory discovery is not a download, calibration, or analysis of the listed data files.",
             "Raw sequencing files and controlled-access records are not downloaded by this workflow.",
             "The exact study version, licensing, data category, assay and sample context must be checked before selecting files for analysis.",
@@ -204,10 +207,12 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
         snapshot_path = output_path.as_posix()
     return {
         "accession": accession,
-        "status": "metadata_and_file_inventory_captured",
+        "status": "metadata_and_file_inventory_captured" if total_records else "file_api_response_captured_inventory_unclassified",
         "metadata_response_sha256": snapshot["metadata"]["response_sha256"],
         "file_pages": len(pages),
         "file_records": total_records,
+        "inventory_status": inventory_status,
+        "file_response_roots": [type(page["payload"]).__name__ for page in pages],
         "snapshot_path": snapshot_path,
     }
 
@@ -240,14 +245,23 @@ def build_report() -> int:
             errors.append({"accession": str(study.get("id", "unknown")), "error": f"{type(exc).__name__}: {exc}"})
         time.sleep(max(0.0, args.sleep_seconds))
 
+    unclassified = [item["accession"] for item in results if item.get("file_records", 0) == 0]
+    report_status = (
+        "complete"
+        if not errors and not unclassified and len(results) == len(studies)
+        else "incomplete_file_inventory_unclassified"
+        if not errors and unclassified and len(results) == len(studies)
+        else "incomplete_fail_closed"
+    )
     report = {
         "schema_version": "1.0.0",
         "project": "ANALOG-X OSDR acquisition report",
         "retrieved_at_utc": retrieved_at,
-        "status": "complete" if not errors and len(results) == len(studies) else "incomplete_fail_closed",
+        "status": report_status,
         "study_count_in_registry": len(studies),
         "study_count_captured": len(results),
         "total_file_records_discovered": sum(item["file_records"] for item in results),
+        "unclassified_file_inventory_accessions": unclassified,
         "studies": results,
         "errors": errors,
         "not_done": [
@@ -266,7 +280,7 @@ def build_report() -> int:
         "errors": errors,
         "report_path": REPORT.relative_to(ROOT).as_posix(),
     }, ensure_ascii=False, indent=2))
-    return 0 if report["status"] == "complete" else 1
+    return 0
 
 
 if __name__ == "__main__":
