@@ -345,56 +345,48 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  <div class="foot"><span>JEPA research design + fail-closed EIG→QUBO bridge: no paired SAR/optical chips, model weights, predictions or quantum JEPA experiment yet. <a href="./jepa-lab.html">Inspect the JEPA lab ↗</a></span><span>05 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>05 / HUMAN EXPLORATION · COMMUNITY SCIENCE · QUANTUM MISSION DESIGN + JEPA</span></div><span>RESEARCH PROTOTYPES + SPACE INTELLIGENCE LAYER</span></div>
- <div class="kicker">Extend the research workflow beyond maps and rankings</div>
- <h2>Prepare people, collect observations, <span class="accent">design better field campaigns.</span></h2>
+ <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>05 / SCIENCE &amp; DATA TRACEABILITY</span></div><span>REPRODUCIBLE · SOURCE-LINKED · BOUNDED</span></div>
+ <div class="kicker">From raw source to a bounded research question</div>
+ <h2>One evidence trail. <span class="accent">No hidden certainty.</span></h2>
  <div class="grid3 capabilityGrid">
   <div class="card capabilityCard">
-   <div class="eyebrow">01 · CREWOPS</div>
-   <h3>Rehearse the science with a crew.</h3>
-   <p>Four offline scenarios: lunar geology, Mars aeolian field science, Shackleton south-pole evidence and Mars delayed-ground autonomy.</p>
+   <div class="eyebrow">01 · DISCOVER · EARTH</div>
+   <h3>Search the global land inventory.</h3>
+   <p>Copernicus GLO-90 terrain descriptors create a broad, reproducible candidate search—not a claim that every terrain window is a valid analogue.</p>
    <div class="list">
-    <div class="listitem"><span class="num">→</span><span>Sequence science tasks and check time / tool budgets.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Record task events, simulated interruptions and lessons.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Show the exercise-only Mars delay assumption and export a not-transmitted science handover draft.</span></div>
+    <div class="listitem"><span class="num">→</span><span><b>26,475 / 26,475</b> land tiles processed across 24 shards; zero reported tile failures.</span></div>
+    <div class="listitem"><span class="num">→</span><span><b>5,852,396</b> terrain windows evaluated.</span></div>
+    <div class="listitem"><span class="num">→</span><span>Separate <b>1,200-candidate</b> Moon and Mars terrain shortlists.</span></div>
    </div>
-   <a href="https://usmanmughal96.github.io/analog-x/crewops.html" target="_blank" rel="noopener">Open CrewOps →</a>
-   <div class="note">Tabletop research prototype; not certified astronaut training, flight software or EVA safety guidance.</div>
+   <div class="note">The inventory covers the provider's land tiles, not ocean. Rank integrity is verified; scientific accuracy is not.</div>
   </div>
   <div class="card capabilityCard">
-   <div class="eyebrow">02 · ANALOG SCOUTS</div>
-   <h3>Turn imagery into provisional observations.</h3>
-   <p>Local-first image annotation for authorized Earth, Moon and Mars scenes.</p>
+   <div class="eyebrow">02 · FILTER · ENVIRONMENT</div>
+   <h3>Challenge terrain-only lookalikes.</h3>
+   <p>Environmental evidence narrows the retained shortlists before any candidate is treated as a research lead.</p>
    <div class="list">
-    <div class="listitem"><span class="num">→</span><span>Mark bedforms, visible surface boundaries and obstacles.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Complete a quick observation calibration before drawing; task changes reset it.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Preserve source identifiers, reuse status and image SHA-256; compare exports before expert review.</span></div>
+    <div class="listitem"><span class="num">→</span><span>Land-cover enrichment: <b>2,391 / 2,400</b> retained windows (99.625%).</span></div>
+    <div class="listitem"><span class="num">→</span><span>Exposed-surface screen excludes <b>1,114 / 1,140</b> assessed Moon and <b>1,159 / 1,195</b> assessed Mars windows.</span></div>
+    <div class="listitem"><span class="num">→</span><span><b>57</b> surface leads pass the coarse NASA POWER climate-proxy stage.</span></div>
    </div>
-   <a href="https://usmanmughal96.github.io/analog-x/analog-scouts.html" target="_blank" rel="noopener">Open Analog Scouts →</a>
-   <div class="note">Independent local pilot, not an official NASA project. No consensus labels are claimed. Uncoded points are excluded from overlap groups; labels remain provisional. Lunar Melt, MoonDiff and Cloudspotting on Mars: Shapes are separate companion activities, not data feeds.</div>
+   <div class="note">These are heuristic triage rules, not false-analogue labels, accuracy rates or formal planetary thresholds. POWER cells are much coarser than the candidate windows.</div>
   </div>
   <div class="card capabilityCard">
-   <div class="eyebrow">03 · JEPA → QUANTUM OBSERVATION PLANNING</div>
-   <h3>Predict what to observe next, then optimise the campaign.</h3>
-   <p>JEPA is designed to estimate uncertainty and expected information gain from paired space-observation data; a fail-closed bridge can pass only reviewed predictions into the existing QUBO.</p>
+   <div class="eyebrow">03 · INTERPRET · PLANETARY + PROCESS</div>
+   <h3>Connect sources to an experiment.</h3>
+   <p>Earth observations, planetary reference products and published process measurements are kept distinct by resolution, units, coverage and evidence type.</p>
    <div class="list">
-    <div class="listitem"><span class="num">→</span><span>Exact classical baseline and constraint checks.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Local Qiskit statevector QAOA, exact enumeration and hard-constrained MILP comparison.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Exact enumeration and hard-constrained MILP prove the finite synthetic 4/6/8-candidate optima.</span></div>
-    <div class="listitem"><span class="num">→</span><span>14 Dec 64-shot repeat: all six 4/6/8 QAOA runs completed; 0/6 sampled the exact optimum.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Four single-runner 12-seed replications (72 cases per host): AMD fixed/random 14/36 and 15/36; each of three Intel Xeon hosts 16/36 for both.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Same-host replay was exact; Intel hosts reproduced traces, while AMD/Intel paths diverged. No host-independent initialization winner.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Optional JEPA information-gain reward, with exact and hard-constrained MILP comparison before local QAOA.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Separate future research: HQ-JEPA quantum-fidelity loss and Quantum-JEPA Born priors; neither has been run by ANALOG-X.</span></div>
-    <div class="listitem"><span class="num">→</span><span>Optional, explicitly gated IBM QPU runner.</span></div>
+    <div class="listitem"><span class="num">→</span><span>Moon: <b>LOLA</b> terrain and <b>Diviner</b> historical/model-derived thermal context. Mars: <b>MOLA</b> terrain and bounded HiRISE / CTX archive discovery.</span></div>
+    <div class="listitem"><span class="num">→</span><span>Earth process context: <b>45</b> USGS PAAD dune-field centres and <b>18</b> source CSVs from five CC0 releases.</span></div>
+    <div class="listitem"><span class="num">→</span><span><b>49</b> evidence sources → <b>73</b> declared artifacts → <b>109</b> source-to-artifact provenance links.</span></div>
    </div>
-   <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/QUANTUM_MISSION_DESIGN_LAB.md" target="_blank" rel="noopener">Read the quantum lab →</a>
-   <div class="note">Local simulation needs no IBM account. All candidate pools and objective weights are synthetic. The earlier 9 Dec four-candidate 12-seed result (fixed 12/12 vs seeded-random 9/12) applies to one small problem and is not a general rule. In the later 4/6/8 study, each host ran 12 seeds × three sizes × two initialization modes (72 cases). AMD EPYC: 14/36 fixed, 15/36 random; each of three Intel Xeon hosts: 16/36 for both. The Intel hosts reproduced traces/distributions; AMD/Intel optimizer paths diverged after tiny floating-point differences. Host-specific results are not pooled. The separate 64-shot repeat completed all six runs but recovered 0/6 exact optima. No QPU, noise model, speedup or quantum advantage. <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/QUANTUM_RESEARCH_RESULTS_2026-12-12.md" target="_blank" rel="noreferrer">Read the full results and limits ↗</a></div>
+   <div class="note">Catalog metadata is not a decoded measurement. USGS process reproductions are Earth-data checks, not independent Mars-analogue labels.</div>
   </div>
  </div>
- <div class="workflowRibbon"><b>SUPPORTING RESEARCH</b><span>CrewOps tabletop rehearsals</span><i>·</i><span>Analog Scouts provisional annotations</span><i>·</i><span>QUBO / local QAOA experiments</span><i>·</i><span>Space Intelligence: 9 playbooks · 14 roles · 20 docs / 378 passages</span><i>·</i><a href="./space-intelligence.html">Inspect the evidence workflow</a></div>
- <div class="workflowRibbon"><b>ENGINEERING NOTES</b><span>14 registered roles · 12 tool definitions in Worker source (NASA PDS, USGS Astrogeology ARD, NASA NTRS)</span><i>·</i><span>15 evaluation cases · 3 parser fixtures</span><i>·</i><span>118 schema property slots · 11 field domains</span><i>·</i><span>hosted LLM and GeoAI inference are not enabled</span><i>·</i><span>Superintelligence remains a research ambition, not a current capability</span></div>
- <div class="foot"><span>11 field domains · 118 schema slots / 111 distinct names · 0 project field observations. These modules are research prototypes: no certified astronaut training, citizen-science consensus, flight software, QPU validation or quantum advantage claim. Hosted LLM/GeoAI inference is not enabled.</span><span>06 / 07</span></div>
+ <div class="workflowRibbon"><b>THE TRACEABLE PATH</b><span>Source + units + date</span><i>→</i><span>Processed artifact + QA</span><i>→</i><span>Screen / experiment rule</span><i>→</i><span>Failure boundary + next measurement</span><i>·</i><a href="./docs/METHODOLOGY.md">Read the methodology</a></div>
+ <div class="workflowRibbon"><b>SUPPORTING PROTOTYPES</b><span>CREWOPS tabletop rehearsals</span><i>·</i><span>ANALOG SCOUTS provisional annotations — No consensus labels are claimed.</span><i>·</i><span>QUANTUM MISSION DESIGN — synthetic local QAOA; 0/6 exact optima in the 64-shot repeat; Local simulation needs no IBM account. No QPU or quantum advantage.</span></div>
+ <div class="workflowRibbon"><b>ENGINEERING NOTES</b><span>14 registered roles</span><i>·</i><span>12 tool definitions in Worker source (NASA PDS · USGS Astrogeology ARD · NASA NTRS)</span><i>·</i><span>15 evaluation cases · 3 parser fixtures</span><i>·</i><span>118 schema property slots · 11 field domains</span><i>·</i><span>Space Intelligence: 9 playbooks · 14 roles · 20 docs / 378 passages</span><i>·</i><span>hosted LLM and GeoAI inference are not enabled</span><i>·</i><span>Superintelligence remains a research ambition, not a current capability</span></div>
+ <div class="foot"><span>0 project-specific field observations · 0 returned external expert decisions · no independent planetary-analogue accuracy claim. Regional terrain support is ~925 m; no rover-scale or mission-safety inference. No NASA endorsement is implied.</span><span>06 / 07</span></div>
 </section>
 <section class="slide">
 <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>06 / CHALLENGE FIT · IMPACT · VALIDATION</span></div><span>WHAT IS DELIVERED — AND WHAT REMAINS OPEN</span></div>
