@@ -47,6 +47,18 @@ class OSDRLunarPotatoAnalysisTests(unittest.TestCase):
         self.assertEqual(groups["LMS_30"]["outcomes"]["total_tuber_wet_biomass"]["mean"], 10.0)
         self.assertEqual(len(result["tuber_biomass_comparisons"]), 3)
 
+
+    def test_potato_harvest_can_enforce_the_production_row_count(self):
+        content = (
+            "Sample Name,total_wet_biomass,total_tuber_wet_biomass,harvest_index,number_of_tubers\\n"
+            "SAM_EXP1_HARVEST_74DAP_ADK_00_A,20,5,25,2\\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "harvest.csv"
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaises(Exception):
+                analyze_potato_harvest(path, expected_sample_count=27)
+
     def test_iss_tomato_crosswalk_preserves_sample_design_factors(self):
         content = (
             "Sample Name,Factor Value[Spaceflight],Factor Value[light regimen],Factor Value[Organism Part]\n"
