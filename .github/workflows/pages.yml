@@ -41,6 +41,7 @@ jobs:
           node --check assets/analogx-analytics.js
           node --check assets/analogx-crewops.js
           node --check assets/analogx-scouts.js
+          node --check assets/analogx-life-support.js
           python - <<'PY'
           from pathlib import Path
           import re
@@ -74,6 +75,10 @@ jobs:
 
       - name: Test CrewOps and Analog Scouts contracts
         run: python -m unittest discover -s tests -p 'test_research_modules_contract.py' -v
+      - name: Test NASA OSDR metadata catalogue retrieval contract
+        run: |
+          python -m py_compile scripts/build_osdr_life_support_catalog.py
+          python -m unittest tests.test_osdr_life_support_catalog -v
 
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
         run: python -m unittest tests.test_research_extensions_contract -v
