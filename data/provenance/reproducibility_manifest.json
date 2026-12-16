@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-15T18:33:46+00:00",
-  "repository_commit_before_manifest_commit": "41bc4eccd4b607bd8846eb837848ec33835c46f9",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-16T09:12:16+00:00",
+  "repository_commit_before_manifest_commit": "82212ef457c859f44770157cd56fa446e7645968",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -2247,7 +2247,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "8359aa25f114e814694f30f10463d04e985c3ad65cfec8592c737d88ccb6f2be",
+      "sha256": "54353e532577979c5427bcaff6275cdd69c36f28ab99e6fbb0ebd52bd3e68b55",
       "evidence_class_hint": "processed_or_derived"
     },
     {
