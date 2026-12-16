@@ -59,7 +59,7 @@ jobs:
               captured += 1
           assert captured == report["study_count_captured"]
           if report["status"] != "complete":
-              print("::warning::OSDR raw API responses were captured, but one or more file inventories remain unclassified or unavailable. No inventory is promoted as complete.")
+              print("::warning::OSDR metadata and embedded assay file references were captured, but the separate legacy file endpoint returned no rows. No complete file inventory is claimed.")
           print(json.dumps({
               "status": report["status"],
               "study_count_in_registry": report["study_count_in_registry"],
@@ -67,7 +67,7 @@ jobs:
               "total_file_records_discovered_from_file_api": report["total_file_records_discovered_from_file_api"],
               "metadata_embedded_file_reference_records": report["metadata_embedded_file_reference_records"],
               "named_metadata_file_reference_records": report["named_metadata_file_reference_records"],
-              "unique_named_metadata_file_reference_labels_across_studies": report["unique_named_metadata_file_reference_labels_across_studies"],
+              "per_study_unique_named_metadata_file_reference_labels_summed": report["per_study_unique_named_metadata_file_reference_labels_summed"],
               "not_available_metadata_file_reference_placeholders": report["not_available_metadata_file_reference_placeholders"],
               "file_api_empty_accessions": report["file_api_empty_accessions"],
               "errors": report["errors"],
