@@ -53,6 +53,8 @@ def validate_prediction_bundle(
             "Prediction bundle is not approved_for_observation_planning; "
             "draft, research, synthetic and unreviewed outputs are rejected"
         )
+    if bundle.get("synthetic_test_fixture") is True or bundle.get("is_synthetic") is True:
+        raise ValueError("Synthetic or test-fixture predictions cannot enter the QUBO planner")
 
     model = bundle.get("model")
     if not isinstance(model, dict):
