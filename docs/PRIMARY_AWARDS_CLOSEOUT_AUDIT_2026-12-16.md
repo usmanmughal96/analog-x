@@ -62,7 +62,7 @@ The current source registry contains **53 source records** and the Science Libra
 - 3 planned
 - 2 browse-only
 
-The evidence graph resolves **88 / 88** declared artifact paths and contains **124** source-to-artifact declaration edges. It deliberately has **zero claim nodes** and **zero inferred supports/contradicts edges**. This is a source-to-repository provenance structure; it does not assert that every artifact independently validates a scientific claim.
+The evidence graph resolves **105 / 105** declared artifact paths and contains **141** source-to-artifact declaration edges. The current source-state counts are 14 processed, 5 partially processed, 22 reference-only, 7 metadata-only, 3 planned and 2 browse-only. It deliberately has **zero claim nodes** and **zero inferred supports/contradicts edges**. This is a source-to-repository provenance structure; it does not assert that every artifact independently validates a scientific claim.
 
 ### Earth and planetary evidence streams
 
@@ -82,7 +82,7 @@ The NASA OSDR module curates **15 selected studies**:
 
 OSDR is an additional biology and mission-systems evidence layer. It is not a geomorphic Earth analogue dataset and is not fed into the terrain ranking or ATFA scores.
 
-The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/manual workflow are implemented. The first complete API snapshot report is **not yet present** in this branch; it must not be described as a completed retrieval. Even after API snapshots succeed, response hashes will identify API response bytes, not source science files. The subsequent science-file download, file checksums, harmonisation, analysis and biological expert review remain separate steps.
+The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/manual workflow are implemented. The acquisition report and 15 per-study API snapshots are committed and the file counts reconcile exactly; API response hashes identify response bytes, not source science files. Even after API snapshots succeed, response hashes will identify API response bytes, not source science files. The subsequent science-file download, file checksums, harmonisation, analysis and biological expert review remain separate steps.
 
 ## Validation-loop status — what is closed and what is not
 
@@ -123,7 +123,7 @@ Satellite imagery, published reports and other organisations' field records can 
 2. **External review:** submit the blind terrain and ATFA cases to qualified independent reviewers; retain reviewer identity/qualification under the approved governance procedure, decisions, rationales and disagreement.
 3. **Field evidence:** obtain site access and safety approval; register calibrated instruments; execute one paired process campaign (Chagai or Hamun is a practical starting candidate); upload GNSS-linked observations and original files with checksums.
 4. **Data fitness:** finish live PDS / USGS AOI footprint and product-label accuracy checks before promoting archive metadata to processed science evidence.
-5. **OSDR:** execute the API acquisition workflow; inspect study-level files / licences; download only openly available processed tables required by a preregistered crop / precision-health question; then publish an analysis and review it independently.
+5. **OSDR:** complete the 20-file allow-listed download with file-level SHA-256 and profile checks; then harmonize sample/assay metadata, define one preregistered crop or precision-health question, and submit study-specific results for independent biological review.
 
 ## What a judge can safely conclude
 
