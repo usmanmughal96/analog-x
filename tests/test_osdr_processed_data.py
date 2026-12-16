@@ -3,10 +3,13 @@ import unittest
 from datetime import datetime
 
 from scripts.download_osdr_processed_data import ALLOWLIST, MAX_FILE_SIZE
-from scripts.profile_osdr_processed_data import profile_rows
+from scripts.profile_osdr_processed_data import MANIFEST, profile_rows
 
 
 class OSDRDownloadPolicyTests(unittest.TestCase):
+    def test_profile_uses_downloader_manifest_filename(self):
+        self.assertEqual(MANIFEST.name, "osdr_processed_download_manifest.json")
+
     def test_allowlist_is_narrow_and_has_three_study_domains(self):
         self.assertEqual(set(ALLOWLIST), {"OSD-750", "OSD-767", "OSD-1018"})
         names = {name for rows in ALLOWLIST.values() for name in rows}
