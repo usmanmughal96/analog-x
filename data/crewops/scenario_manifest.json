@@ -776,6 +776,271 @@
           ]
         }
       ]
+    },
+    {
+      "id": "life_support_crop_systems",
+      "title": "Life-support crop systems and biological evidence rehearsal",
+      "target_body": "Moon",
+      "mission_scope": [
+        "Moon",
+        "Mars"
+      ],
+      "default_objective": "Use source-linked OSDR studies to plan a bounded Earth-based experiment for crop substrate, nutrient delivery, environmental control, microbial monitoring and time-resolved plant observations.",
+      "default_training_context": "Example controlled Earth crop chamber or approved habitat-analogue facility — no facility selected or approved",
+      "scope_note": "This tabletop scenario connects NASA OSDR plant and habitat datasets to Moon/Mars life-support experiment design. It is not astronaut training, crop production advice, a biological safety protocol, or evidence that crops can grow on the Moon or Mars. It does not authorise handling of biological materials. Study conditions differ across ground, ISS, Antarctic greenhouse and suborbital settings.",
+      "evidence_sources": [
+        {
+          "id": "osdr_750_lunar_regolith_potato",
+          "title": "OSD-750 · Potato growth in lunar regolith simulant",
+          "evidence_class": "NASA OSDR ground-study metadata",
+          "source_product": "OSD-750 / GLDS-667 / LSDS-165",
+          "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-750",
+          "local_artifacts": [
+            "./data/osdr/life_support_study_seed.json"
+          ],
+          "spatial_support": "Controlled ground-study treatments; no lunar surface footprint.",
+          "what_it_supports": "Crop-substrate experiment design, treatment-factor review and traceable growth/photosynthesis/metabolite/transcriptomic endpoint planning using lunar regolith simulant.",
+          "what_it_does_not_support": "Real lunar regolith crop growth, lunar gravity or radiation response, food safety, yield on the Moon, or a validated lunar agriculture system."
+        },
+        {
+          "id": "osdr_772_ph04_pepper_microbiome",
+          "title": "OSD-772 · PH-04 chile pepper crop and habitat microbiome",
+          "evidence_class": "NASA OSDR ISS spaceflight study",
+          "source_product": "OSD-772 · Plant Habitat 04",
+          "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-772",
+          "local_artifacts": [
+            "./data/osdr/life_support_study_seed.json"
+          ],
+          "spatial_support": "ISS Advanced Plant Habitat and associated plant/hardware sample locations.",
+          "what_it_supports": "Microbial sampling design, plant/habitat sample-location provenance and crop-system bio-monitoring questions.",
+          "what_it_does_not_support": "A general crop-yield model, crew medical clearance, pathogen-free food, or validated lunar/Mars crop productivity."
+        },
+        {
+          "id": "osdr_773_xroots_hydro_aeroponics",
+          "title": "OSD-773 · XROOTS aeroponic and hydroponic nutrient delivery",
+          "evidence_class": "NASA OSDR ISS spaceflight systems study",
+          "source_product": "OSD-773 / GLDS-676 / XROOTS",
+          "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-773",
+          "local_artifacts": [
+            "./data/osdr/life_support_study_seed.json"
+          ],
+          "spatial_support": "ISS plant-growth hardware and study-specific microbiome samples.",
+          "what_it_supports": "Nutrient-delivery and ebb/flow recovery-system experiment planning, root-zone monitoring and system-sample provenance.",
+          "what_it_does_not_support": "Proven loop closure, full life-support mass balance, guaranteed crop yield or performance under lunar/Mars gravity."
+        },
+        {
+          "id": "osdr_895_eden_iss_antarctica",
+          "title": "OSD-895 · EDEN ISS Antarctic space-analogue greenhouse",
+          "evidence_class": "NASA OSDR Earth-analogue greenhouse study",
+          "source_product": "OSD-895 / LSDS-160 / EDEN ISS 2018 experiment phase",
+          "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-895",
+          "local_artifacts": [
+            "./data/osdr/life_support_study_seed.json"
+          ],
+          "spatial_support": "Antarctic Earth-based greenhouse facility near Neumayer III station; 2018 crop season.",
+          "what_it_supports": "Habitat operations, crop biomass accounting and environmental-control experiment design in an Earth-based space-analogue facility.",
+          "what_it_does_not_support": "Mars atmosphere, lunar/Mars surface agriculture, reduced gravity, radiation shielding or a complete closed-loop life-support system."
+        },
+        {
+          "id": "osdr_948_suborbital_arabidopsis",
+          "title": "OSD-948 · Suborbital Arabidopsis time-resolved response",
+          "evidence_class": "NASA OSDR suborbital plant-response study",
+          "source_product": "OSD-948 / GLDS-780 / New Shepard NS-26",
+          "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-948",
+          "local_artifacts": [
+            "./data/osdr/life_support_study_seed.json"
+          ],
+          "spatial_support": "Four study-defined sampling stages around a short-duration suborbital flight.",
+          "what_it_supports": "Timepoint metadata, plant-response sampling schedules and event-linked transcriptomic QA planning.",
+          "what_it_does_not_support": "Long-duration plant adaptation, chronic radiation tolerance, lunar/Mars crop productivity or mission suitability."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "mission_objective",
+          "title": "Define the crop-support mission question and claim boundary",
+          "purpose": "Choose a bounded question such as substrate response, water/nutrient delivery, crop/habitat microbiome or time-resolved plant response; write what the study cannot establish.",
+          "minutes": 15,
+          "priority": 10,
+          "primary_role": "Science lead",
+          "tools": [
+            "Mission objective card",
+            "OSDR study catalogue",
+            "Claim-boundary checklist"
+          ]
+        },
+        {
+          "id": "study_audit",
+          "title": "Audit study accession, version, samples and assays",
+          "purpose": "Check the NASA study version, accession, organism, sample metadata, assay type, factor levels, missingness, file inventory and reuse terms before proposing an analysis.",
+          "minutes": 20,
+          "priority": 10,
+          "primary_role": "Data steward",
+          "tools": [
+            "OSDR metadata API",
+            "Sample manifest",
+            "File inventory",
+            "Licence checklist"
+          ]
+        },
+        {
+          "id": "substrate_system",
+          "title": "Plan substrate, water and nutrient-system variables",
+          "purpose": "Translate OSD-750 and OSD-773 into an Earth test matrix for substrate composition, amendments, water delivery, recirculation, nutrient measurements and root-zone observations.",
+          "minutes": 25,
+          "priority": 9,
+          "primary_role": "Plant systems researcher",
+          "tools": [
+            "Treatment matrix",
+            "Water/nutrient balance worksheet",
+            "Sensor register"
+          ]
+        },
+        {
+          "id": "environment_crop",
+          "title": "Define controlled-environment and crop observations",
+          "purpose": "Specify environmental set-points, sensor IDs, light schedule, temperature, humidity, CO2, crop identity, growth-stage and biomass observations; use EDEN ISS as a documented Earth facility reference.",
+          "minutes": 20,
+          "priority": 9,
+          "primary_role": "Habitat systems researcher",
+          "tools": [
+            "Environmental log",
+            "Crop growth sheet",
+            "Calibration record"
+          ]
+        },
+        {
+          "id": "microbial_sampling",
+          "title": "Plan plant and habitat microbial sample provenance",
+          "purpose": "Map sample location and organism-part metadata; define non-operational sample identifiers, controls, chain-of-custody fields and expert review requirements without handling materials in this tabletop.",
+          "minutes": 20,
+          "priority": 8,
+          "primary_role": "Bio-data steward",
+          "tools": [
+            "Sample manifest",
+            "Location labels",
+            "QA checklist"
+          ]
+        },
+        {
+          "id": "timepoint_plan",
+          "title": "Sequence biological timepoints and metadata",
+          "purpose": "Use OSD-948's study-defined time stages to structure event-linked sampling timestamps; separate acute transition responses from long-duration adaptation questions.",
+          "minutes": 15,
+          "priority": 8,
+          "primary_role": "Experiment planner",
+          "tools": [
+            "UTC timeline",
+            "Timepoint map",
+            "Event metadata sheet"
+          ]
+        },
+        {
+          "id": "data_quality",
+          "title": "Review missingness, controls and cross-study comparability",
+          "purpose": "Identify non-comparable hardware, growth media, species, gravity conditions, sampling windows and assay platforms; do not pool results simply because the studies share a plant or theme.",
+          "minutes": 20,
+          "priority": 10,
+          "primary_role": "Data quality lead",
+          "tools": [
+            "Comparability matrix",
+            "Missingness log",
+            "Source provenance graph"
+          ]
+        },
+        {
+          "id": "debrief",
+          "title": "Write the next Earth experiment and planetary transfer limits",
+          "purpose": "State the exact Earth test, treatment controls, measurements, uncertainty, study versions and expert/field gates; identify which lunar/Mars factors remain untested.",
+          "minutes": 15,
+          "priority": 10,
+          "primary_role": "Whole team",
+          "tools": [
+            "Experiment brief",
+            "Evidence handover",
+            "Transferability checklist"
+          ]
+        }
+      ],
+      "interruptions": [
+        {
+          "id": "substrate_mismatch",
+          "title": "Simulated substrate identity mismatch",
+          "description": "The treatment label in the exercise does not match the recorded substrate and amendment metadata.",
+          "choices": [
+            {
+              "label": "Hold the treatment row for source reconciliation",
+              "reflection": "The uncertain treatment is excluded from any interpretation until the source record is checked."
+            },
+            {
+              "label": "Retain the observation with an explicit unknown",
+              "reflection": "The mismatch remains visible and no substrate composition is inferred."
+            },
+            {
+              "label": "Request a corrected sample manifest",
+              "reflection": "The exercise records the dependency on a versioned metadata correction."
+            }
+          ]
+        },
+        {
+          "id": "nutrient_sensor_drift",
+          "title": "Simulated nutrient-sensor drift",
+          "description": "A nutrient or environmental sensor reading falls outside its calibration envelope in the tabletop data.",
+          "choices": [
+            {
+              "label": "Preserve raw value and flag calibration status",
+              "reflection": "The raw value is retained with its sensor ID and QA flag."
+            },
+            {
+              "label": "Mark the measurement unresolved",
+              "reflection": "No corrected value is invented and the affected experiment question is narrowed."
+            },
+            {
+              "label": "Schedule a documented repeat measurement",
+              "reflection": "The repeat receives a new timestamp and is not substituted for the original."
+            }
+          ]
+        },
+        {
+          "id": "microbial_signal",
+          "title": "Unverified microbial signal",
+          "description": "A sample-location record suggests a microbial difference but the controls, source files or independent review are incomplete.",
+          "choices": [
+            {
+              "label": "Keep the result as a hypothesis only",
+              "reflection": "The record is not promoted to a contamination or safety finding."
+            },
+            {
+              "label": "Request independent microbiology review",
+              "reflection": "The missing controls and review questions remain explicit."
+            },
+            {
+              "label": "Quarantine the comparison pending metadata QA",
+              "reflection": "No cross-study pooling is performed until sample provenance is resolved."
+            }
+          ]
+        },
+        {
+          "id": "ground_reply_delay",
+          "title": "Simulated delayed ground response",
+          "description": "A question about interpretation, sample handling or mission relevance does not receive an immediate reply. This is a tabletop learning exercise only.",
+          "choices": [
+            {
+              "label": "Continue only with already-defined non-critical data review",
+              "reflection": "No unreviewed biological handling or operational action is introduced."
+            },
+            {
+              "label": "Defer the science decision and record the dependency",
+              "reflection": "The unresolved decision, missing evidence and required reviewer remain visible."
+            },
+            {
+              "label": "Prepare a source-linked handover for later review",
+              "reflection": "The crew records accession, study version, sample context, uncertainty and the exact question."
+            }
+          ]
+        }
+      ],
+      "evidence_note": "The scenario uses NASA OSDR metadata references to plan an Earth-based experiment. It does not download, handle or analyse biological material and does not certify crop production, crew health, life support or lunar/Mars mission readiness."
     }
   ]
 }
