@@ -119,7 +119,7 @@ class Era5ClimateCrosscheckTests(unittest.TestCase):
         self.assertEqual(report["classification_disagreements"], 1)
         self.assertEqual(report["classification_crosswalk"]["fail"]["era5_pass_count"], 1)
         self.assertEqual(report["sample_count"], 2)
-        self.assertIn("not representative", report["interpretation"])
+        self.assertIn("not a representative", report["interpretation"])
 
 
 if __name__ == "__main__":
