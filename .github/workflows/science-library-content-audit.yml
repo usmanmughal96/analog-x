@@ -8,6 +8,7 @@ on:
       - "demo.html"
       - "docs/**"
       - "data/ai/space_intelligence_eval_spec.json"
+      - "data/science_library/index.json"
       - "scripts/build_science_library.py"
       - "scripts/build_science_library_supplement.py"
       - "scripts/evaluate_science_library_retrieval.py"
@@ -65,12 +66,12 @@ jobs:
           assert len(sections) == 7
           assert "EVIDENCE AUDIT 16 DEC 2026" in demo
           assert "0/6 exact optima" in demo
-          assert "20 docs / 378 passages" in demo
+          assert "20 docs / 380 passages" in demo
           assert "published on `main`" in sciencebase
           assert "18 CSVs" in sciencebase
           assert audit["corpus"]["combined_documents"] == 20
           assert audit["corpus"]["supplemental_passages"] == 209
-          assert audit["corpus"]["combined_passages"] == 378
+          assert audit["corpus"]["combined_passages"] == 380
           assert audit["evaluation_spec"]["case_count"] == 15
           assert audit["evaluation_spec"]["expected_markdown_source_references"] == 17
           assert audit["evaluation_spec"]["indexed_markdown_source_references"] == 17

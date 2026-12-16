@@ -1187,6 +1187,33 @@
         "HQ-JEPA and Quantum-JEPA are preprint research directions; no quantum JEPA training or QPU experiment has been conducted by ANALOG-X.",
         "The JEPA-to-QUBO bridge accepts only complete, provenance-hashed, calibrated, spatially/temporally evaluated, in-domain predictions with independent and data-rights approval."
       ]
+    },
+    {
+      "id": "era5_independent_climate_crosscheck",
+      "name": "Copernicus ERA5 independent climate-source cross-check",
+      "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
+      "state": "planned",
+      "data_type": "Daily gridded atmospheric reanalysis source-sensitivity diagnostic",
+      "resolution": "ERA5 native 0.25-degree grid (~25 km); daily aggregation; no DEM elevation downscaling",
+      "coverage": "A bounded sample of all current NASA POWER climate-proxy failures plus four systematically spaced pass controls for each target (13 candidate-window centres total)",
+      "temporal_coverage": "2001-01-01 through 2025-12-31; selected to match the current NASA POWER 25-year climatology period",
+      "artifacts": [
+        "scripts/crosscheck_era5_climate.py",
+        "tests/test_era5_climate_crosscheck.py",
+        "docs/ERA5_CLIMATE_CROSSCHECK.md",
+        ".github/workflows/era5-climate-crosscheck.yml"
+      ],
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "doi_or_identifier": "Copernicus ERA5 reanalysis; Open-Meteo Historical Weather API /v1/archive",
+      "license": "Open-Meteo API data are CC BY 4.0 and require attribution; ERA5 is Copernicus/ECMWF reanalysis data. Preserve the source-specific terms and attribution.",
+      "limitations": [
+        "The source comparison is a stratified 13-point sensitivity diagnostic, not a random or representative sample of all environmental-screen candidates.",
+        "ERA5 is a gridded reanalysis, not local weather-station ground truth; NASA POWER and ERA5 are both model-based reanalyses.",
+        "ERA5 native grid cells are about 25 km, much wider than the 5.55-km candidate windows; multiple candidate centres can share a cell.",
+        "Precipitation and 2-m relative humidity thresholds remain heuristic and are not calibrated planetary-analogue criteria.",
+        "Agreement or disagreement does not establish screening accuracy, planetary analogy, surface moisture, brine, subsurface ice, dust flux, trafficability or mission suitability.",
+        "This source cannot create project-specific field observations, independent reviewer decisions or binary analogue labels."
+      ]
     }
   ]
 }
