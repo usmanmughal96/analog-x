@@ -97,7 +97,7 @@ The selected download set contains **20 visible, non-restricted processed files 
 | Independent ATFA domain review | **Open / release-gated** | 41 cases prepared across 10 sites and nine experiment tracks; **0 external decisions received**. |
 | Project physical field validation | **Open** | Structured project field ledger has **0 observations**, 0 registered field instruments and 0 raw field-file records. External literature and public datasets are not counted as ANALOG-X field observations. |
 | Human user / field-operator trial | **Not documented** | No completed usability or operator trial with outcome records is claimed. |
-| OSDR science-file analysis | **Partially open** | 15/15 metadata/file inventories are verified; the curated file-level download/profile is pending and no biological meta-analysis is claimed. |
+| OSDR science-file analysis | **Partially closed** | 15/15 inventories and 2,394/2,394 file references verified; 20 processed files / 11.89 MB downloaded with SHA-256; all 20 descriptively profiled; 27-row OSD-750 harvest reaggregation plus OSD-767 / OSD-1018 study-specific summaries. Remaining 12 studies are inventory-only; no cross-study inferential synthesis or independent biological review. |
 
 ### Why the expert-review loop cannot be closed by software
 
