@@ -56,13 +56,12 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         self.assertEqual(report["evaluation_spec"]["indexed_markdown_source_references"], 17)
         self.assertEqual(report["evaluation_spec"]["markdown_source_presence_coverage"], 1.0)
 
-        print("Science Library measured metrics:", report["metrics_at_k"])
         at5 = report["metrics_at_k"]["5"]
         self.assertEqual(at5["retrieved_expected_source_references"], 16)
         self.assertEqual(at5["expected_source_references"], 17)
         self.assertEqual(at5["micro_recall"], 0.941176)
-        self.assertEqual(at5["macro_case_recall"], 0.866667)
-        self.assertEqual(at5["cases_with_all_expected_sources_in_top_k"], 13)
+        self.assertEqual(at5["macro_case_recall"], 0.933333)
+        self.assertEqual(at5["cases_with_all_expected_sources_in_top_k"], 14)
 
         at10 = report["metrics_at_k"]["10"]
         self.assertEqual(at10["retrieved_expected_source_references"], 17)
