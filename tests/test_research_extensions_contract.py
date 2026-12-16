@@ -141,7 +141,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v50"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v51"', service_worker)
         self.assertIn('"./data/biology/osdr_acquisition_report.json"', service_worker)
         self.assertIn('"./data/biology/osdr_study_metadata_summary.json"', service_worker)
         app_files = service_worker.split("const DATA_FILES", 1)[0]
