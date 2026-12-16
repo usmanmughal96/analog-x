@@ -9,12 +9,12 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
     def test_registry_is_explicit_about_discovery_and_ingestion_state(self):
         data = json.loads((ROOT / "data/biology/osdr_study_registry.json").read_text(encoding="utf-8"))
         self.assertEqual(data["status"], "official_nasa_catalogue_records_curated_api_acquisition_pending")
-        self.assertEqual(len(data["studies"]), 14)
-        self.assertEqual(data["study_count"], 14)
+        self.assertEqual(len(data["studies"]), 15)
+        self.assertEqual(data["study_count"], 15)
         self.assertEqual(data["open_science_challenge"]["tracks"], ["precision_health", "space_crops"])
         self.assertEqual(next(s for s in data["studies"] if s["id"] == "OSD-773")["track"], "space_crops")
         ids = {study["id"] for study in data["studies"]}
-        self.assertTrue({"OSD-750", "OSD-883", "OSD-856", "OSD-855", "OSD-772", "OSD-767", "OSD-766", "OSD-948", "OSD-971", "OSD-773", "OSD-895", "OSD-1003", "OSD-984", "OSD-1018"}.issubset(ids))
+        self.assertTrue({"OSD-750", "OSD-883", "OSD-856", "OSD-855", "OSD-772", "OSD-767", "OSD-766", "OSD-948", "OSD-971", "OSD-773", "OSD-895", "OSD-1003", "OSD-984", "OSD-1018", "OSD-1010"}.issubset(ids))
         for study in data["studies"]:
             self.assertTrue(study["official_url"].startswith("https://osdr.nasa.gov/"))
             self.assertTrue(study["api_metadata_url"].startswith("https://osdr.nasa.gov/osdr/data/osd/meta/"))
