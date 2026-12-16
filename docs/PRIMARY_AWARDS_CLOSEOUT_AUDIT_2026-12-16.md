@@ -97,7 +97,7 @@ The legacy NASA OSDR metadata/file-list API acquisition script and scheduled/man
 | Independent ATFA domain review | **Open / release-gated** | 41 cases prepared across 10 sites and nine experiment tracks; **0 external decisions received**. |
 | Project physical field validation | **Open** | Structured project field ledger has **0 observations**, 0 registered field instruments and 0 raw field-file records. External literature and public datasets are not counted as ANALOG-X field observations. |
 | Human user / field-operator trial | **Not documented** | No completed usability or operator trial with outcome records is claimed. |
-| OSDR science-file analysis | **Open** | Catalogue curated; API metadata/file inventory capture pending; study science files not downloaded or reanalysed. |
+| OSDR science-file analysis | **Partially open** | 15/15 metadata/file inventories are verified; the curated file-level download/profile is pending and no biological meta-analysis is claimed. |
 
 ### Why the expert-review loop cannot be closed by software
 
