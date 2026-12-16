@@ -77,6 +77,7 @@ jobs:
 
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
         run: python -m unittest tests.test_research_extensions_contract -v
+          python -m unittest tests.test_osdr_biology_contract -v
 
       - name: Validate JEPA readiness and prediction bridge
         run: |
