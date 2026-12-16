@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-16T12:33:13+00:00",
-  "repository_commit_before_manifest_commit": "a3e98063c3e41b58adbd38e58b754e8cb9e4af12",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-16T12:44:24+00:00",
+  "repository_commit_before_manifest_commit": "2145ed01be98a33e22587439535984f3ea13266e",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1010,8 +1010,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 59095,
-      "sha256": "58c7a29c5a7b71cbd26c686c5def04334ac39bf676a6897ce15b76ac46dc09f5",
+      "size_bytes": 57203,
+      "sha256": "8059a49efbcd6fa79ef160bdc079871637ae4cd21a8616d984c6ceafaf24f42e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2223,7 +2223,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "0cebeb545243a54456dca190124beee0b2f174d1e91b27999c2b2bc9bbbc7df9",
+      "sha256": "dab3f2a7d712197398e46399b1d471361054f352a942efb0f83ade27da6039a4",
       "evidence_class_hint": "processed_or_derived"
     },
     {
