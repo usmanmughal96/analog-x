@@ -72,6 +72,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Rebuild evidence provenance graph for this exact checkout
+        run: python scripts/build_evidence_provenance_graph.py
+
       - name: Test CrewOps and Analog Scouts contracts
         run: python -m unittest discover -s tests -p 'test_research_modules_contract.py' -v
 
@@ -116,7 +119,8 @@ jobs:
           python backend/smoke_test.py
 
       - name: Build the production backend container (non-blocking for static Pages release)
-        # Keep the backend image check visible, but do not let an external registry-auth failure block the independent static Pages artifact. API smoke and live API/CORS checks remain blocking.
+        # This image check is not needed to validate a static Pages preview. Run it on main pushes only; API smoke and live API/CORS checks remain blocking on PRs.
+        if: github.event_name != 'pull_request'
         continue-on-error: true
         run: docker build --file backend/Dockerfile --tag analog-x-api:ci .
 
@@ -342,10 +346,12 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Generate the supplemental Science Library
+      - name: Generate the supplemental Science Library and current provenance graph
         run: |
           python scripts/build_science_library_supplement.py
+          python scripts/build_evidence_provenance_graph.py
           test -s data/science_library/supplemental_index.json
+          test -s data/provenance/evidence_graph.json
           python scripts/evaluate_science_library_retrieval.py --output data/ai/science_library_retrieval_baseline_2026-12-12.json
           test -s data/ai/science_library_retrieval_baseline_2026-12-12.json
       - name: Upload site

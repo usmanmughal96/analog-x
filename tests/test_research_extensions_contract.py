@@ -54,6 +54,34 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("Local simulation needs no IBM account.", slides[5])
         self.assertIn("mission-architecture.html", slides[5])
 
+    def test_demo_is_a_visual_story_with_project_imagery_and_latest_evidence(self):
+        demo = (ROOT / "demo.html").read_text(encoding="utf-8")
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
+        self.assertEqual(len(slides), 7)
+        for asset in (
+            "./data/nasa/epic_latest.png",
+            "./data/moon/shackleton_rim_lola_5m_hillshade.png",
+            "./data/terrain/nili_patera_mola_hillshade.png",
+            "./data/pakistan/quicklooks/chagai_small_playas.png",
+            "./data/pakistan/quicklooks/hamun_i_mashkel.png",
+            "./data/pakistan/quicklooks/koh_i_sultan.png",
+            "./data/pakistan/quicklooks/hispar_glacier.png",
+        ):
+            self.assertIn(asset, demo)
+        self.assertIn("5,852,396", slides[2])
+        self.assertIn("1,114 / 1,140", slides[2])
+        self.assertIn("567 / 1,122 (50.53%)", slides[2])
+        self.assertIn("103.786 K", slides[2])
+        self.assertIn("2,394 / 2,394", slides[4])
+        self.assertIn("26 edible chile peppers", slides[4])
+        self.assertIn("AMD EPYC 14/36 fixed", slides[5])
+        self.assertIn("Intel runs 16/36 for both", slides[5])
+        self.assertIn("FastAPI + Neon", slides[5])
+        self.assertIn("109 / 109", slides[6])
+        self.assertIn("at least five groups", slides[6])
+        self.assertIn("Best Use of Science", demo)
+        self.assertIn("Best Use of Data", demo)
+
     def test_mission_architecture_crosswalk_and_archive_tools_are_explicit(self):
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
         crosswalk = (ROOT / "mission-architecture.html").read_text(encoding="utf-8")
@@ -141,7 +169,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v51"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v52"', service_worker)
         self.assertIn('"./data/biology/osdr_acquisition_report.json"', service_worker)
         self.assertIn('"./data/biology/osdr_study_metadata_summary.json"', service_worker)
         app_files = service_worker.split("const DATA_FILES", 1)[0]

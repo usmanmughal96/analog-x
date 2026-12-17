@@ -181,212 +181,384 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 .workflowRibbon b{color:var(--gold);letter-spacing:.1em}
 .workflowRibbon i{font-style:normal;color:var(--cyan)}
 @media(max-width:760px){.capabilityGrid{grid-template-columns:1fr}.capabilityCard{padding:12px}.workflowRibbon{justify-content:flex-start}}
+
+/* ANALOG-X story deck */
+.axWrap{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;width:100%;height:100%;min-height:100%;color:#edf7fb}
+.axMast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.axBrand{display:flex;align-items:center;gap:9px}.axBrandMark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #54899a;border-radius:9px;background:#102c3d;color:#d6f6f3;font-size:13px;font-weight:950}
+.axBrandText{color:#f0f7f9;font-size:11px;font-weight:950;letter-spacing:.18em}
+.axMastMeta{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;color:#9bb8c6;font-size:8px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.axPill{display:inline-flex;padding:5px 9px;border:1px solid #365b6d;border-radius:99px;background:#0b2231;color:#b9d6df;font-size:7px;font-weight:950;letter-spacing:.09em}
+.axPill.gold{border-color:#82663d;background:#302719;color:#f0d5a3}.axPill.mint{border-color:#39786c;background:#0d2a2a;color:#a8e9d6}
+.axKicker{margin:5px 0 2px;color:#7de1c6;font-size:8px;font-weight:950;letter-spacing:.19em;text-transform:uppercase}
+.axTitleHero{font-size:clamp(38px,5.3vw,69px);line-height:.97;letter-spacing:-.065em;color:#f4f8fb;margin:0;max-width:710px}
+.axTitleHero em{font-style:normal;color:#80e2c4}
+.axH2{font-size:clamp(25px,3.1vw,41px);line-height:1.04;letter-spacing:-.05em;color:#f2f7fa;margin:0;max-width:1000px}
+.axH2 strong{color:#e7c68d;font-weight:900}
+.axLead{font-size:clamp(11px,1.1vw,14px);line-height:1.45;color:#a9bfcc;max-width:940px;margin:3px 0 0}
+.axHeroGrid{display:grid;grid-template-columns:1.06fr .94fr;gap:20px;align-items:center;flex:1;min-height:0}
+.axHeroCopy{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0}
+.axQuestion{border-left:2px solid #8ae0c5;padding:9px 12px;background:linear-gradient(90deg,#123236,#0a1d2a00);color:#d5e8ec;font-size:11px;line-height:1.42}
+.axQuestion b{color:#9be5cf}
+.axHeroStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:625px}
+.axHeroStat{border-top:1px solid #31586a;padding:8px 5px 0 0}
+.axHeroStat b{display:block;color:#f3f8fa;font-size:clamp(22px,2.9vw,36px);line-height:1;letter-spacing:-.05em}
+.axHeroStat span{display:block;color:#9fb7c2;font-size:8px;line-height:1.3;margin-top:5px}
+.axHeroVisual{position:relative;display:grid;place-items:center;min-height:300px;height:100%;isolation:isolate}
+.axHeroVisual:before{content:"";position:absolute;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2c9eae35 0,#102d3c1e 52%,transparent 72%);filter:blur(8px);z-index:-2}
+.axEarthImage{width:min(76%,338px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid #71cad188;box-shadow:0 0 0 10px #64c6d010,0 0 0 30px #64c6d009,0 24px 75px #000a;z-index:1}
+.axOrbit{position:absolute;width:96%;height:68%;border:1px solid #76d5db30;border-radius:50%;transform:rotate(-28deg)}
+.axOrbit.two{width:107%;height:84%;transform:rotate(28deg);border-color:#e4c38b3b}
+.axOrbit.three{width:80%;height:105%;transform:rotate(64deg);border-style:dashed;border-color:#7bdac52e}
+.axOrbitDot{position:absolute;top:12%;right:16%;width:8px;height:8px;background:#e9c98f;border-radius:50%;box-shadow:0 0 18px #e9c98f}
+.axSatellite{position:absolute;z-index:2;width:100px;padding:5px;border:1px solid #477b8d;border-radius:11px;background:#071a28;box-shadow:0 16px 40px #0009}
+.axSatellite img{display:block;width:100%;height:60px;object-fit:cover;border-radius:7px}
+.axSatellite small{display:block;padding:5px 3px 1px;color:#c4dbe3;font-size:7px;font-weight:950;letter-spacing:.11em}
+.axSatellite.moon{left:1%;top:18%}.axSatellite.mars{right:0;bottom:14%}
+.axHeroCaption{position:absolute;right:3%;top:7%;color:#a0beca;font-size:7px;font-weight:950;letter-spacing:.15em}
+.axTechRibbon{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px}
+.axTechLabel{margin-right:3px;color:#81a9b7;font-size:7px;font-weight:950;letter-spacing:.13em}
+.axTechChip{padding:4px 7px;border:1px solid #2b4f62;border-radius:6px;background:#0a2030;color:#b3cbd5;font-size:7px;font-weight:850}
+.axBottomRail{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:7px;border-top:1px solid #29495b;color:#7899a8;font-size:7px;letter-spacing:.1em;text-transform:uppercase}
+.axBottomRail b{color:#c0d6dd}
+.axSites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;flex:1;min-height:0;margin-top:6px}
+.axSiteCard{display:flex;flex-direction:column;overflow:hidden;min-width:0;border:1px solid #2b5367;border-radius:12px;background:linear-gradient(155deg,#102b3b,#081a29)}
+.axSiteImage{height:clamp(105px,15vh,138px);position:relative;overflow:hidden;background:#061623}
+.axSiteImage img{width:100%;height:100%;object-fit:cover;display:block}
+.axSiteImage:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,#071a28)}
+.axSiteNumber{position:absolute;top:8px;left:9px;z-index:1;padding:4px 6px;border:1px solid #91c5d45c;border-radius:6px;background:#061623cc;color:#fff;font-size:7px;font-weight:950;letter-spacing:.1em}
+.axSiteBody{display:flex;flex:1;flex-direction:column;gap:4px;padding:9px 10px 10px}
+.axSiteTask{color:#8de1c8;font-size:7px;font-weight:950;letter-spacing:.11em}
+.axSiteBody h3{margin:0;color:#f0f7f9;font-size:12px;line-height:1.12}
+.axSiteBody p{color:#a9bdc9;font-size:8px;line-height:1.35}
+.axSiteNext{margin-top:auto;padding-top:6px;border-top:1px solid #25465a;color:#c6d8df;font-size:7px;line-height:1.3}
+.axGlobalStrip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border:1px solid #284b5e;border-radius:8px;background:#091d2b}
+.axGlobalStrip b{color:#82cbd0;font-size:7px;letter-spacing:.12em}.axGlobalStrip span{color:#b2c8d2;font-size:8px}
+.axStatRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:7px}
+.axStatCard{padding:9px 10px;min-width:0;border:1px solid #2b5367;border-radius:10px;background:linear-gradient(145deg,#102c3d,#091c2b)}
+.axStatCard b{display:block;color:#eff7f9;font-size:clamp(18px,2.2vw,28px);line-height:1;letter-spacing:-.05em}
+.axStatCard span{display:block;margin-top:5px;color:#a6bdc8;font-size:7px;line-height:1.32}
+.axStatCard small{display:block;margin-top:5px;color:#74d8c2;font-size:6px;font-weight:950;letter-spacing:.1em}
+.axFunnel{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+.axFunnelStep{position:relative;padding:7px 9px;border:1px solid #31586a;border-radius:8px;background:#091d2b}
+.axFunnelStep:not(:last-child):after{content:"›";position:absolute;right:-7px;top:28%;z-index:2;color:#8bd9c7;font-size:17px;font-weight:900}
+.axFunnelStep small{display:block;color:#d9bd8a;font-size:6px;font-weight:950;letter-spacing:.13em}
+.axFunnelStep b{display:block;margin:3px 0 2px;color:#ecf5f7;font-size:10px}
+.axFunnelStep span{display:block;color:#9db5c1;font-size:7px;line-height:1.3}
+.axPlanetGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.axPlanetCard{display:grid;grid-template-columns:95px minmax(0,1fr);min-height:102px;overflow:hidden;border:1px solid #294e60;border-radius:10px;background:#081c2b}
+.axPlanetImage{width:95px;height:100%;min-height:102px;object-fit:cover;display:block}
+.axPlanetText{padding:7px 8px;min-width:0}
+.axPlanetText small{color:#86cbd1;font-size:6px;font-weight:950;letter-spacing:.14em}
+.axPlanetText b{display:block;margin:3px 0;color:#edf5f8;font-size:10px}
+.axPlanetText p{color:#9fb7c3;font-size:7px;line-height:1.3}
+.axPlanetText strong{color:#e5c88d}
+.axCaveat{margin-top:7px;padding:7px 9px;border-left:2px solid #d2ac6e;border-radius:0 7px 7px 0;background:#2b241a;color:#e3cfaa;font-size:7px;line-height:1.35}
+.axAtfaMast{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:15px;margin-top:5px}
+.axBigNumber{color:#f3f8fa;font-size:clamp(48px,6vw,75px);font-weight:950;line-height:.8;letter-spacing:-.07em}
+.axBigNumber small{display:block;margin-top:8px;color:#83ddc4;font-size:7px;letter-spacing:.15em}
+.axFourSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}
+.axFourStep{padding:8px 9px;border:1px solid #28586a;border-radius:8px;background:linear-gradient(145deg,#0e2a3a,#091b29)}
+.axFourStep small{color:#84d9c5;font-size:6px;font-weight:950;letter-spacing:.13em}
+.axFourStep b{display:block;margin:3px 0;color:#edf6f8;font-size:9px}
+.axFourStep span{display:block;color:#9db6c2;font-size:7px;line-height:1.3}
+.axTrackGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.axTrack{display:flex;align-items:flex-start;gap:6px;min-height:32px;padding:6px 7px;border:1px solid #2b5063;border-radius:7px;background:#0a2030}
+.axTrack i{color:#e5c58f;font-size:7px;font-style:normal;font-weight:950}
+.axTrack span{color:#c6d8e0;font-size:7px;line-height:1.28}
+.axChagaiCase{display:grid;grid-template-columns:135px minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:8px;padding:7px;border:1px solid #4b5c51;border-radius:10px;background:linear-gradient(105deg,#142c2d,#0a1d2a)}
+.axChagaiCase img{width:135px;height:80px;object-fit:cover;border-radius:6px}
+.axChagaiCopy b{display:block;color:#f1f4ed;font-size:10px}
+.axChagaiCopy p{margin-top:3px;color:#afc3c7;font-size:7px;line-height:1.35}
+.axChagaiEvidence{display:grid;gap:4px;min-width:91px}.axChagaiEvidence strong{display:block;color:#a9e2ce;font-size:13px;line-height:1}.axChagaiEvidence span{display:block;color:#9eb5c0;font-size:6px;line-height:1.25}
+.axOsdrStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:7px}
+.axOsdrStat{padding:7px 9px;border:1px solid #2d5366;border-radius:8px;background:#091e2d}
+.axOsdrStat b{display:block;color:#f0f6f8;font-size:19px;line-height:1;letter-spacing:-.05em}
+.axOsdrStat span{display:block;margin-top:4px;color:#9db6c2;font-size:7px}
+.axOsdrGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;margin-top:8px;min-height:0;flex:1}
+.axOsdrPanel{min-width:0;padding:9px;border:1px solid #2e5769;border-radius:10px;background:linear-gradient(145deg,#0d2636,#081b29)}
+.axPanelEyebrow{color:#81d9c7;font-size:6px;font-weight:950;letter-spacing:.14em}
+.axOsdrPanel h3{margin:4px 0;color:#f1f7f8;font-size:11px}
+.axOsdrPanel p{color:#a9bdc8;font-size:7px;line-height:1.34}
+.axBarChart{display:grid;gap:5px;margin-top:7px}
+.axBarGroup{padding-top:5px;border-top:1px solid #25485a}
+.axBarTitle{margin-bottom:4px;color:#d5e3e8;font-size:7px;font-weight:900}
+.axBarRow{display:grid;grid-template-columns:42px 1fr 37px;align-items:center;gap:5px;margin:2px 0}
+.axBarRow label{color:#9db8c3;font-size:6px}
+.axBarTrack{height:7px;overflow:hidden;border-radius:99px;background:#183447}
+.axBarFill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4eabb8,#84e0c3)}
+.axBarFill.earth{background:linear-gradient(90deg,#ba9860,#eed49f)}
+.axBarRow b{color:#f1f6f7;font-size:7px;text-align:right}
+.axOsdrPaper{margin-top:7px;padding:7px 8px;border-left:2px solid #d4b47c;border-radius:0 7px 7px 0;background:#2a241b}
+.axOsdrPaper b{display:block;margin-bottom:3px;color:#f0d5a5;font-size:8px}
+.axOsdrPaper p{color:#d4c6a8;font-size:7px;line-height:1.32}
+.axAiGrid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:8px;flex:1;min-height:0;margin-top:8px}
+.axAiCard{position:relative;overflow:hidden;min-width:0;padding:9px;border:1px solid #31576a;border-radius:11px;background:linear-gradient(155deg,#102b3b,#081a28)}
+.axAiCard:before{content:"";position:absolute;right:-36px;top:-43px;width:112px;height:112px;border:1px solid #7adbc51e;border-radius:50%;box-shadow:0 0 0 14px #7adbc508,0 0 0 28px #7adbc506}
+.axAiCard>*{position:relative}
+.axAiIcon{display:flex;align-items:center;gap:6px;color:#8ed9d9;font-size:6px;font-weight:950;letter-spacing:.14em}
+.axAiIcon b{display:grid;place-items:center;width:22px;height:22px;border:1px solid #3f7180;border-radius:6px;color:#d8f0ee;font-size:9px}
+.axAiCard h3{margin:6px 0 4px;color:#f1f7f8;font-size:10px}
+.axAiCard p{color:#aabfc9;font-size:7px;line-height:1.34}
+.axAiCard .axMetricInline{display:block;margin:6px 0 2px;color:#f3f7f8;font-size:16px;font-weight:950;letter-spacing:-.04em}
+.axAiMiniList{display:grid;gap:4px;margin-top:6px}
+.axAiMiniList div{display:flex;gap:5px;color:#c0d2d9;font-size:6.7px;line-height:1.27}
+.axAiMiniList div:before{content:"";flex:0 0 5px;width:5px;height:5px;margin-top:3px;border-radius:50%;background:#83ddc5}
+.axAiCard .axWarning{margin-top:6px;padding:6px 7px;border-left:2px solid #caa86c;background:#2b241a;color:#e2cfaa;font-size:6.5px;line-height:1.3}
+.axOpsRail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+.axOps{padding:6px 7px;border:1px solid #294c5f;border-radius:7px;background:#091e2c}
+.axOps b{display:block;color:#dcebf0;font-size:7px;letter-spacing:.07em}
+.axOps span{display:block;margin-top:3px;color:#9eb6c1;font-size:6.5px;line-height:1.25}
+.axTechStack{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;padding-top:6px;border-top:1px solid #2a4a5a}
+.axTechStack b{margin-right:2px;color:#79c5ca;font-size:6px;letter-spacing:.13em}
+.axTechStack span{padding:3px 5px;border:1px solid #2a4c5f;border-radius:4px;background:#091d2c;color:#b4c9d3;font-size:6px}
+.axCloseGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.axClosePanel{padding:9px;border:1px solid #31576a;border-radius:10px;background:linear-gradient(145deg,#0d2737,#081b29)}
+.axClosePanel.open{border-color:#77613f;background:linear-gradient(145deg,#2a241b,#111e29)}
+.axClosePanel h3{margin:4px 0 5px;color:#f0f6f8;font-size:10px}
+.axClosePanel p{color:#aabec9;font-size:7px;line-height:1.34}
+.axCloseStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.axCloseStat{padding:7px;border:1px solid #29495a;border-radius:7px;background:#091d2b}
+.axCloseStat b{display:block;color:#f0f6f8;font-size:18px;line-height:1;letter-spacing:-.04em}
+.axCloseStat span{display:block;margin-top:4px;color:#9fb6c0;font-size:6.5px;line-height:1.25}
+.axAwardRow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.axAward{padding:8px 9px;border:1px solid #59735f;border-radius:8px;background:linear-gradient(110deg,#102b31,#0a1d29)}
+.axAward b{display:block;margin-bottom:3px;color:#9de4ce;font-size:9px}
+.axAward span{display:block;color:#b1c7d0;font-size:7px;line-height:1.3}
+.axFinalLine{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:7px;border-top:1px solid #29495b}
+.axFinalLine strong{color:#edf5f8;font-size:9px;letter-spacing:.05em}
+.axFinalLinks{display:flex;flex-wrap:wrap;gap:5px}
+.axFinalLinks a{padding:4px 6px;border:1px solid #315b6c;border-radius:5px;background:#0a2030;color:#a9e1e7;font-size:6.5px}
+.axMicro{color:#8ea9b7;font-size:6.5px;line-height:1.3}
+.axLinkText{color:#91dbe2;font-size:7px;font-weight:950}
+.axWrap .foot{font-size:7px;padding-top:7px;margin-top:auto}
+@media(max-width:900px){
+ .axHeroGrid{grid-template-columns:1fr .8fr;gap:8px}.axSatellite{width:83px}.axSatellite img{height:48px}
+ .axPlanetCard{grid-template-columns:78px minmax(0,1fr)}.axPlanetImage{width:78px}
+ .axAiGrid{grid-template-columns:1fr 1fr}.axAiCard:last-child{grid-column:span 2}
+}
+@media(max-width:700px){
+ .axWrap{height:auto;min-height:100%;gap:9px}.axHeroGrid{grid-template-columns:1fr}.axHeroVisual{min-height:240px;max-height:270px}
+ .axSites{grid-template-columns:1fr 1fr}.axSiteImage{height:125px}.axPlanetGrid{grid-template-columns:1fr}.axPlanetCard{grid-template-columns:105px 1fr}.axPlanetImage{width:105px}
+ .axStatRow,.axOsdrStats{grid-template-columns:1fr 1fr}.axFunnel,.axFourSteps{grid-template-columns:1fr 1fr}
+ .axAiGrid{grid-template-columns:1fr}.axAiCard:last-child{grid-column:auto}.axOpsRail{grid-template-columns:1fr 1fr}
+ .axCloseGrid,.axAwardRow{grid-template-columns:1fr}.axCloseStats{grid-template-columns:1fr 1fr}
+ .axGlobalStrip{align-items:flex-start;flex-direction:column}.axChagaiCase{grid-template-columns:105px 1fr}.axChagaiEvidence{grid-column:1/-1;display:flex;justify-content:space-between}
+ .axMastMeta{font-size:6px}.axTitleHero{font-size:40px}
+}
+@media(max-width:520px){
+ .axSites{grid-template-columns:1fr}.axSiteImage{height:155px}.axAtfaMast{grid-template-columns:1fr}.axBigNumber{font-size:48px}
+ .axTrackGrid{grid-template-columns:1fr 1fr}.axPlanetCard{grid-template-columns:92px 1fr}.axPlanetImage{width:92px}
+ .axChagaiCase{grid-template-columns:1fr}.axChagaiCase img{width:100%;height:125px}.axOpsRail{grid-template-columns:1fr}
+ .axHeroStats{grid-template-columns:repeat(3,1fr)}
+}
+@media print{
+ .axWrap{gap:4px!important;height:100%!important;min-height:0!important}
+ .axMastMeta,.axPill{font-size:5.5pt!important}.axBrandMark{width:23px!important;height:23px!important}
+ .axKicker{font-size:5.5pt!important;margin:2px 0 1px!important}.axTitleHero{font-size:31pt!important}.axH2{font-size:21pt!important}
+ .axLead{font-size:6.8pt!important;line-height:1.17!important}
+ .axHeroGrid{gap:8px!important}.axHeroVisual{min-height:0!important}.axEarthImage{width:66%!important}.axSatellite{width:75px!important}.axSatellite img{height:38px!important}
+ .axHeroStats{gap:3px!important}.axHeroStat b{font-size:17pt!important}.axHeroStat span{font-size:5pt!important}
+ .axSites{gap:4px!important}.axSiteImage{height:63px!important}.axSiteBody{padding:4px!important;gap:2px!important}.axSiteBody h3{font-size:7.5pt!important}.axSiteBody p,.axSiteNext{font-size:5.2pt!important;line-height:1.1!important}
+ .axStatRow{gap:3px!important}.axStatCard{padding:5px!important}.axStatCard b{font-size:15pt!important}.axStatCard span{font-size:5pt!important}
+ .axFunnel{gap:3px!important;margin-top:4px!important}.axFunnelStep{padding:4px!important}.axFunnelStep b{font-size:6.5pt!important}.axFunnelStep span{font-size:5pt!important}
+ .axPlanetGrid{gap:3px!important;margin-top:4px!important}.axPlanetCard{grid-template-columns:62px minmax(0,1fr)!important;min-height:66px!important}.axPlanetImage{width:62px!important;min-height:66px!important}.axPlanetText{padding:4px!important}.axPlanetText b{font-size:7pt!important}.axPlanetText p{font-size:5pt!important;line-height:1.1!important}
+ .axTrackGrid{gap:2px!important}.axTrack{padding:3px!important;min-height:0!important}.axTrack span{font-size:5pt!important}
+ .axFourSteps{gap:3px!important;margin-top:4px!important}.axFourStep{padding:4px!important}.axFourStep b{font-size:6.5pt!important}.axFourStep span{font-size:5pt!important}
+ .axChagaiCase{grid-template-columns:80px minmax(0,1fr) 65px!important;gap:4px!important;padding:4px!important}.axChagaiCase img{width:80px!important;height:50px!important}.axChagaiCopy p{font-size:5pt!important}
+ .axOsdrStats{gap:3px!important}.axOsdrStat{padding:4px!important}.axOsdrStat b{font-size:13pt!important}.axOsdrStat span{font-size:5pt!important}
+ .axOsdrGrid{gap:4px!important;margin-top:4px!important}.axOsdrPanel{padding:5px!important}.axOsdrPanel h3{font-size:7.5pt!important}.axOsdrPanel p,.axOsdrPaper p{font-size:5pt!important;line-height:1.1!important}
+ .axBarChart{gap:2px!important;margin-top:3px!important}.axBarGroup{padding-top:3px!important}.axBarRow{margin:1px 0!important}.axBarRow label,.axBarRow b{font-size:5pt!important}.axOsdrPaper{padding:4px!important;margin-top:4px!important}
+ .axAiGrid{gap:4px!important;margin-top:4px!important}.axAiCard{padding:5px!important}.axAiCard h3{font-size:7.5pt!important;margin:3px 0!important}.axAiCard p,.axAiMiniList div{font-size:5pt!important;line-height:1.1!important}.axAiCard .axMetricInline{font-size:11pt!important}
+ .axOpsRail{gap:3px!important;margin-top:4px!important}.axOps{padding:4px!important}.axOps span{font-size:4.8pt!important}
+ .axTechStack{gap:2px!important;padding-top:3px!important;margin-top:3px!important}.axTechStack span{font-size:4.6pt!important;padding:2px 3px!important}
+ .axCloseGrid,.axAwardRow{gap:4px!important;margin-top:4px!important}.axClosePanel{padding:5px!important}.axClosePanel h3{font-size:7.5pt!important}.axClosePanel p{font-size:5pt!important;line-height:1.1!important}
+ .axCloseStats{gap:3px!important;margin-top:4px!important}.axCloseStat{padding:4px!important}.axCloseStat b{font-size:12pt!important}.axCloseStat span{font-size:4.8pt!important}
+ .axAward{padding:5px!important}.axAward b{font-size:6.5pt!important}.axAward span{font-size:5pt!important}
+ .axBottomRail,.axFinalLine{padding-top:3px!important}.axFinalLine strong{font-size:6.5pt!important}.axFinalLinks a{font-size:5pt!important;padding:2px 3px!important}.axMicro{font-size:4.5pt!important}
+}
+
 </style>
 <script defer src="./assets/analogx-analytics.js?v=20261128"></script>
 </head>
 <body>
 <div class="deck">
 <section class="slide active">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>ANALOG-X · NASA SPACE APPS 2026</span></div><span>GLOBAL NOMINEE · PARTICIPANT PROJECT</span></div>
- <div class="kicker">EVIDENCE AUDIT 16 DEC 2026 · Best Use of Science · Best Use of Data</div>
- <h1>From <span class="accent">global search</span> to a testable mission rehearsal.</h1>
- <p class="lede">Which Earth environment can help rehearse a named Moon or Mars field task? What evidence supports the choice, where does transfer fail, and what should a team measure next?</p>
- <div class="statstrip">
-  <div class="statbox"><b>5.85M</b><span>Earth terrain windows evaluated</span></div>
-  <div class="statbox"><b>1,200 + 1,200</b><span>separate Moon and Mars shortlists</span></div>
-  <div class="statbox"><b>57</b><span>coarse climate-proxy leads</span></div>
-  <div class="statbox"><b>41</b><span>experiment pathways · 9 tracks</span></div>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">AX</div><div class="axBrandText">ANALOG-X</div></div><div class="axMastMeta"><span class="axPill gold">NASA SPACE APPS 2026 · GLOBAL NOMINEE</span><span>EVIDENCE AUDIT 16 DEC 2026</span></div></div>
+  <div class="axHeroGrid">
+   <div class="axHeroCopy">
+    <div class="axKicker">EARTH → MOON → MARS · MISSION-TO-FIELD PLANNER</div>
+    <h1 class="axTitleHero">Earth is where we <em>rehearse.</em><br>Space is where it matters.</h1>
+    <p class="axLead">ANALOG-X turns Earth-observation, planetary surface data and mission research into specific experiments a team can plan, test and challenge before committing to a future Moon or Mars operation.</p>
+    <div class="axQuestion"><b>The mission question:</b> Which Earth environment can help rehearse a named task, what evidence supports that choice, where does the comparison break—and what should we measure next?</div>
+    <div class="axHeroStats"><div class="axHeroStat"><b>5.85M</b><span>Earth terrain windows evaluated</span></div><div class="axHeroStat"><b>41</b><span>experiment pathways · 9 task tracks</span></div><div class="axHeroStat"><b>15</b><span>NASA OSDR study inventories</span></div></div>
+    <div class="axTechRibbon"><span class="axTechLabel">FROM DATA TO DECISION</span><span class="axTechChip">OBSERVE</span><span class="axTechChip">SCREEN</span><span class="axTechChip">TRANSFER</span><span class="axTechChip">REHEARSE</span></div>
+   </div>
+   <div class="axHeroVisual" aria-label="Earth, Moon and Mars evidence visual"><div class="axOrbit"></div><div class="axOrbit two"></div><div class="axOrbit three"></div><div class="axOrbitDot"></div><div class="axHeroCaption">ONE EVIDENCE CHAIN · THREE WORLDS</div><img class="axEarthImage" src="./data/nasa/epic_latest.png" alt="Earth view from NASA EPIC browse imagery"><div class="axSatellite moon"><img src="./data/moon/shackleton_rim_lola_5m_hillshade.png" alt="Shackleton Rim lunar terrain hillshade"><small>MOON · LOLA</small></div><div class="axSatellite mars"><img src="./data/terrain/nili_patera_mola_hillshade.png" alt="Nili Patera Mars terrain hillshade"><small>MARS · MOLA</small></div></div>
+  </div>
+  <div class="axBottomRail"><span><b>TEAM X Æ A-Xii</b> · Pakistan-led research platform · participant project</span><span>NOT NASA ENDORSED · EVIDENCE-FIRST BY DESIGN</span></div>
+  <div class="foot"><span>01 / 07 · From global search to a testable mission rehearsal</span><span><a href="./index.html">Open the live mission console ↗</a></span></div>
  </div>
- <div class="storySplit">
-  <div class="storyPanel problem"><div class="storyLabel">THE PROBLEM</div><h3>A terrain resemblance is not a mission analogue.</h3><p>Appearance alone misses material, atmosphere, climate, scale, operations and the exact experiment being rehearsed.</p></div>
-  <div class="storyPanel breakthrough"><div class="storyLabel">THE ANSWER</div><h3>Make every transfer claim inspectable.</h3><p>ANALOG-X links evidence to a named task, a failure boundary and the next measurement needed to strengthen or reject the comparison.</p></div>
- </div>
- <div class="foot"><span>Pakistan-first research and field-planning platform · Team X Æ A-Xii · No NASA endorsement implied</span><span>01 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>01 / PAKISTAN RESEARCH LEADS</span></div><span>FOUR PLACES · FOUR MEASURABLE METHODS</span></div>
- <div class="kicker">A local path from map to field protocol</div>
- <h2>Four Pakistan environments. Four specific rehearsals.</h2>
- <p class="lede" style="font-size:13px;margin-top:4px">These are desk-evidence research leads—not confirmed planetary analogues or completed field campaigns. Each has a named task and the measurements needed next.</p>
- <div class="siteColumns">
-  <div class="card"><div class="eyebrow">01 · Chagai small salt playas</div><h3>Evaporite and playa facies mapping</h3><p>Next: GNSS-linked facies, VNIR/SWIR spectra, grain size, XRD/XRF mineralogy and wet/dry repeat observations.</p></div>
-  <div class="card"><div class="eyebrow">02 · Hamun-i-Mashkel</div><h3>Closed-basin and wet/dry process mapping</h3><p>Next: elevation transects, shoreline/sediment facies, field moisture and repeated hydrological observations.</p></div>
-  <div class="card"><div class="eyebrow">03 · Koh-i-Sultan</div><h3>Volcanic landform and alteration methods</h3><p>Next: authorised outcrop records, GNSS-linked rock spectra, petrography and laboratory chemistry.</p></div>
-  <div class="card"><div class="eyebrow">04 · Hispar Glacier</div><h3>Cryosphere and ice/debris sensing</h3><p>Next: repeat GNSS, debris-thickness transects, surface temperature and calibrated field imagery.</p></div>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">01</div><div class="axBrandText">THE EARTH CAMPAIGN</div></div><div class="axMastMeta"><span class="axPill mint">4 PAKISTAN RESEARCH LEADS</span><span>10 CURATED ENVIRONMENTS</span></div></div>
+  <div class="axKicker">START WITH PLACES WE CAN REACH</div>
+  <h2 class="axH2">Not “this is Mars on Earth.”<br><strong>“Here is the task we can rehearse.”</strong></h2>
+  <p class="axLead">Four Pakistan environments turn a global search into concrete field methods. Each is a desk-evidence research lead with a named task and a measurement plan—not a confirmed analogue or completed field campaign.</p>
+  <div class="axSites">
+   <article class="axSiteCard"><div class="axSiteImage"><img src="./data/pakistan/quicklooks/chagai_small_playas.png" alt="Chagai salt playa Sentinel-2 browse preview"><span class="axSiteNumber">01 / BALOCHISTAN</span></div><div class="axSiteBody"><span class="axSiteTask">EVAPORITE · PLAYA</span><h3>Chagai small salt playas</h3><p>Rehearse satellite-to-ground facies mapping and sampling design for dry-basin processes.</p><div class="axSiteNext"><b>NEXT:</b> GNSS-linked facies · VNIR/SWIR spectra · grain size · XRD/XRF · wet/dry repeats</div></div></article>
+   <article class="axSiteCard"><div class="axSiteImage"><img src="./data/pakistan/quicklooks/hamun_i_mashkel.png" alt="Hamun-i-Mashkel Sentinel-2 browse preview"><span class="axSiteNumber">02 / WASHUK</span></div><div class="axSiteBody"><span class="axSiteTask">CLOSED BASIN · WET/DRY</span><h3>Hamun-i-Mashkel</h3><p>Rehearse ephemeral-water, shoreline and sediment-process mapping across changing basin conditions.</p><div class="axSiteNext"><b>NEXT:</b> elevation transects · sediment facies · field moisture · repeat hydrology</div></div></article>
+   <article class="axSiteCard"><div class="axSiteImage"><img src="./data/pakistan/quicklooks/koh_i_sultan.png" alt="Koh-i-Sultan Sentinel-2 browse preview"><span class="axSiteNumber">03 / CHAGAI</span></div><div class="axSiteBody"><span class="axSiteTask">VOLCANIC · ALTERATION</span><h3>Koh-i-Sultan</h3><p>Rehearse volcanic landform interpretation, alteration mapping and sample-provenance workflows.</p><div class="axSiteNext"><b>NEXT:</b> authorised outcrops · rock spectra · petrography · laboratory chemistry</div></div></article>
+   <article class="axSiteCard"><div class="axSiteImage"><img src="./data/pakistan/quicklooks/hispar_glacier.png" alt="Hispar Glacier Sentinel-2 browse preview"><span class="axSiteNumber">04 / GILGIT-BALTISTAN</span></div><div class="axSiteBody"><span class="axSiteTask">CRYOSPHERE · ICE/DEBRIS</span><h3>Hispar Glacier</h3><p>Rehearse ice/debris remote sensing and repeatable cryosphere observation methods.</p><div class="axSiteNext"><b>NEXT:</b> repeat GNSS · debris-thickness transects · surface temperature · calibrated imagery</div></div></article>
+  </div>
+  <div class="axGlobalStrip"><b>GLOBAL COMPARISON SETTINGS</b><span>Dallol · Atacama · McMurdo Dry Valleys · Haughton · Iceland · Death Valley</span></div>
+  <div class="axTechRibbon"><span class="axTechLabel">EARTH OBSERVATION STACK</span><span class="axTechChip">COPERNICUS GLO-90</span><span class="axTechChip">SENTINEL-2 L2A</span><span class="axTechChip">NASA POWER</span><span class="axTechChip">NASA CMR</span><span class="axTechChip">MODIS</span><span class="axTechChip">PLANETARY COMPUTER STAC</span></div>
+  <div class="foot"><span>Satellite previews and regional proximity are context—not field observations, mineralogical proof or site authorisation.</span><span>02 / 07</span></div>
  </div>
- <div class="siteThumbs">
-  <div class="siteThumb"><img src="./data/pakistan/quicklooks/chagai_small_playas.png" alt="Chagai salt playa satellite preview"><b>Chagai playas</b><small>Sentinel-2 browse preview</small></div>
-  <div class="siteThumb"><img src="./data/pakistan/quicklooks/hamun_i_mashkel.png" alt="Hamun-i-Mashkel"><b>Hamun-i-Mashkel</b><small>Sentinel-2 browse preview</small></div>
-  <div class="siteThumb"><img src="./data/pakistan/quicklooks/koh_i_sultan.png" alt="Koh-i-Sultan"><b>Koh-i-Sultan</b><small>Sentinel-2 browse preview</small></div>
-  <div class="siteThumb"><img src="./data/pakistan/quicklooks/hispar_glacier.png" alt="Hispar Glacier"><b>Hispar Glacier</b><small>Sentinel-2 browse preview</small></div>
- </div>
- <div class="note"><b>Evidence rule:</b> satellite previews and regional proximity do not equal field observations, surveyed boundaries or confirmed site matches.</div>
- <div class="foot"><span>Global context: Dallol · Atacama · McMurdo Dry Valleys · Haughton · Iceland · Death Valley</span><span>02 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>02 / GLOBAL DISCOVERY ENGINE</span></div><span>EARTH · MOON · MARS</span></div>
- <div class="kicker">A staged, reproducible search</div>
- <h2>Millions of terrain windows become a smaller review set.</h2>
- <div class="dataGrid">
-  <div class="dataCard"><div class="dataTitle">01 · Discover</div><div class="dataMetric">26,475 / 26,475</div><p>Copernicus GLO-90 provider land tiles processed across 24 shards; zero reported failures; 5,852,396 terrain windows evaluated.</p></div>
-  <div class="dataCard"><div class="dataTitle">02 · Shortlist</div><div class="dataMetric">1,200 + 1,200</div><p>Separate Moon and Mars candidates. Rank structure is reproducible; rank integrity is not independent analogue accuracy.</p></div>
-  <div class="dataCard"><div class="dataTitle">03 · Screen</div><div class="dataMetric">62 leads</div><p>26 Moon and 36 Mars windows pass the exposed-surface heuristic among the assessed shortlist subset.</p></div>
-  <div class="dataCard"><div class="dataTitle">04 · Add climate context</div><div class="dataMetric">57 / 62</div><p>All 62 surface leads received NASA POWER context; 57 pass the coarse precipitation/humidity proxy and five do not.</p></div>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">02</div><div class="axBrandText">THE DATA ENGINE</div></div><div class="axMastMeta"><span class="axPill">EARTH · MOON · MARS</span><span>DISCOVER → SCREEN → QA</span></div></div>
+  <div class="axKicker">SEARCH AT PLANETARY SCALE · KEEP THE LIMITS VISIBLE</div>
+  <h2 class="axH2">Millions of windows enter.<br><strong>Only evidence-qualified leads leave.</strong></h2>
+  <div class="axStatRow">
+   <div class="axStatCard"><b>26,475 / 26,475</b><span>Copernicus GLO-90 provider land tiles processed across 24 shards</span><small>ZERO REPORTED TILE FAILURES</small></div>
+   <div class="axStatCard"><b>5,852,396</b><span>terrain windows evaluated in the global Earth search</span><small>GLOBAL DISCOVERY</small></div>
+   <div class="axStatCard"><b>1,200 + 1,200</b><span>separate Moon and Mars target shortlists</span><small>TARGET-SPECIFIC RANKS</small></div>
+   <div class="axStatCard"><b>57 / 62</b><span>exposed-surface leads pass the available NASA POWER climate proxy</span><small>RESEARCH LEADS · NOT CERTIFICATION</small></div>
+  </div>
+  <div class="axFunnel">
+   <div class="axFunnelStep"><small>01 · DISCOVER</small><b>Global terrain</b><span>Copernicus GLO-90 · slope · relief · roughness</span></div>
+   <div class="axFunnelStep"><small>02 · SHORTLIST</small><b>Moon + Mars</b><span>1,200 candidates per target; separate ranks</span></div>
+   <div class="axFunnelStep"><small>03 · ENRICH</small><b>2,391 / 2,400</b><span>land-cover records added to retained candidates</span></div>
+   <div class="axFunnelStep"><small>04 · SCREEN</small><b>62 → 57</b><span>surface leads → coarse NASA POWER proxy passes</span></div>
+  </div>
+  <div class="axPlanetGrid">
+   <div class="axPlanetCard"><img class="axPlanetImage" src="./data/nasa/epic_latest.png" alt="Earth view from NASA EPIC"><div class="axPlanetText"><small>EARTH · OBSERVATION</small><b>Copernicus + NASA + Sentinel</b><p>GLO-90 terrain; Sentinel-2 L2A surface context; NASA POWER climate; CMR/MODIS discovery and browse products.</p></div></div>
+   <div class="axPlanetCard"><img class="axPlanetImage" src="./data/moon/shackleton_rim_lola_5m_hillshade.png" alt="Shackleton Rim LOLA terrain hillshade"><div class="axPlanetText"><small>MOON · SHACKLETON RIM</small><b>Lunar terrain + environment</b><p>LOLA 80 m native grid at about 925 m common comparison support; 100 m WAC historical illumination; Diviner PRP median <strong>103.786 K</strong> at 2 cm (model-derived annual mean).</p></div></div>
+   <div class="axPlanetCard"><img class="axPlanetImage" src="./data/terrain/nili_patera_mola_hillshade.png" alt="Nili Patera MOLA terrain hillshade"><div class="axPlanetText"><small>MARS · NILI PATERA</small><b>MOLA + USGS CTX / HiRISE</b><p>MOLA observed-cell coverage: <strong>567 / 1,122 (50.53%)</strong>. Two selected controlled CTX products carry provider QA mean offsets near 121–123 m and remain flagged for review.</p></div></div>
+  </div>
+  <div class="axCaveat"><b>Scientific reading:</b> the 1,114 / 1,140 Moon and 1,159 / 1,195 Mars surface-screen exclusions are heuristic triage, not false labels or model-error rates. NASA POWER is much coarser than the 5.55 km candidate windows. Common cross-body terrain support is about 925 m—not rover scale. Diviner and WAC are historical/model-derived context, not live forecasts or in-situ readings.</div>
+  <div class="axTechRibbon"><span class="axTechLabel">PLANETARY INSTRUMENTS</span><span class="axTechChip">LOLA</span><span class="axTechChip">DIVINER PRP</span><span class="axTechChip">LROC WAC</span><span class="axTechChip">MOLA</span><span class="axTechChip">HiRISE</span><span class="axTechChip">CTX STEREO DTM</span><span class="axTechChip">NASA PDS</span></div>
+  <div class="foot"><span>Coverage, native resolution, support, QA and unresolved records remain explicit.</span><span>03 / 07</span></div>
  </div>
- <div class="flowSteps">
-  <div class="flowStep"><div class="stepNo">EARTH</div><b>5.85M windows</b><span>90 m nominal DEM inventory; land only.</span></div>
-  <div class="flowStep"><div class="stepNo">MOON</div><b>Lunar terrain + environment</b><span>LOLA, 100 m WAC historical illumination, and 103.786 K Diviner median annual-average temperature at 2 cm (model-derived historical context, not an in-situ reading or forecast).</span></div>
-  <div class="flowStep"><div class="stepNo">MARS</div><b>MOLA / HiRISE / CTX</b><span>Terrain and bounded stereo-product QA.</span></div>
-  <div class="flowStep"><div class="stepNo">DECISION</div><b>Task-specific lead</b><span>Evidence, limits and next field measurement.</span></div>
- </div>
- <div class="note"><b>Read 57 correctly:</b> these are research leads, not validated analogues. The 1,114 / 1,140 Moon and 1,159 / 1,195 Mars surface-screen exclusions are heuristic outcomes, not false labels or model-error rates. NASA POWER uses a coarse 0.5° × 0.625° grid; 65 rows remain unresolved. Common terrain support is about 925 m, not rover scale.</div>
- <div class="foot"><span>The environmental screen applies to retained 1,200-candidate lists, not all 5.85 million windows.</span><span>03 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>03 / CORE SCIENCE METHOD · ATFA</span></div><span>41 PATHWAYS · 9 TASK TRACKS</span></div>
- <div class="kicker">Analog Transferability &amp; Failure Analysis</div>
- <h2>41 experiment pathways. Nine task tracks. <span class="gold">One explicit transfer test.</span></h2>
- <p class="lede" style="font-size:13px;margin-top:4px">ATFA compares a named rehearsal task—not an entire planet or a visual resemblance. It asks what method can transfer, which planetary conditions break the comparison, and what measurement could change the decision.</p>
- <div class="flowSteps">
-  <div class="flowStep"><div class="stepNo">01 · DEFINE</div><b>Name the task</b><span>Which instrument, field method or process is rehearsed?</span></div>
-  <div class="flowStep"><div class="stepNo">02 · COMPARE</div><b>Inspect evidence</b><span>Which Earth and planetary products support it?</span></div>
-  <div class="flowStep"><div class="stepNo">03 · BOUND</div><b>Expose mismatch</b><span>Where do material, gravity, atmosphere, process or scale differ?</span></div>
-  <div class="flowStep"><div class="stepNo">04 · MEASURE</div><b>Plan the next test</b><span>Which observation could confirm or reject transfer?</span></div>
- </div>
- <div class="grid2">
-  <div class="card">
-   <div class="eyebrow">41 site-specific experiment pathways · 10 curated Earth environments</div>
-   <div class="metric">41 <small>pathways</small> <span class="gold" style="font-size:13px">/ 9 tracks</span></div>
-   <div class="trackGrid">
-    <div class="trackPill">Terrain &amp; mobility</div><div class="trackPill">Orbital-to-ground spectral validation</div><div class="trackPill">Evaporite / playa process science</div>
-    <div class="trackPill">Ice / cold-region remote sensing</div><div class="trackPill">Volcanic / lava morphology</div><div class="trackPill">Dust / aeolian instrument testing</div>
-    <div class="trackPill">Impact-structure field geology</div><div class="trackPill">Biosignature / contamination-control rehearsal</div><div class="trackPill">Human / robotic field operations</div>
-   </div>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">03</div><div class="axBrandText">THE CORE SCIENCE METHOD</div></div><div class="axMastMeta"><span class="axPill mint">ANALOG TRANSFERABILITY</span><span>ATFA</span></div></div>
+  <div class="axKicker">SIMILARITY IS NOT THE FINISH LINE</div>
+  <h2 class="axH2">A candidate becomes useful when the <strong>experiment is explicit.</strong></h2>
+  <div class="axAtfaMast">
+   <div class="axBigNumber">41<small>EXPERIMENT PATHWAYS</small></div>
+   <div><div class="axPill gold">9 TASK TRACKS · 10 CURATED EARTH ENVIRONMENTS</div><p class="axLead">Analog Transferability &amp; Failure Analysis (ATFA) organises 41 experiment pathways into nine tracks. It asks what method can transfer, which planetary conditions break the comparison, and what observation could strengthen—or reject—the proposed rehearsal.</p></div>
   </div>
-  <div class="card">
-   <div class="eyebrow">Worked example · Chagai salt playas</div>
-   <h3>Rehearse evaporite and playa-facies mapping—not Martian resource claims.</h3>
-   <p>A 1975 USGS report documents historic Kuchakki Hamun spot-test sampling. It is not a modern georeferenced assay table.</p>
-   <div class="cleanList">
-    <div class="cleanItem"><i class="dot"></i><span><strong>Can rehearse:</strong> satellite-to-ground mapping, sampling design and evidence logging.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>Cannot infer:</strong> Martian mineralogy, accessible brines, subsurface chemistry or resource abundance.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>Next measurements:</strong> GNSS-linked facies, VNIR/SWIR spectra, grain size, XRD/XRF and repeated wet/dry observations.</span></div>
-   </div>
+  <div class="axFourSteps">
+   <div class="axFourStep"><small>01 · DEFINE</small><b>Name the task</b><span>Instrument, process, human/robotic operation or field method.</span></div>
+   <div class="axFourStep"><small>02 · COMPARE</small><b>Trace the evidence</b><span>Earth and planetary source products, scale and data support.</span></div>
+   <div class="axFourStep"><small>03 · BOUND</small><b>Expose failure</b><span>Material, gravity, atmosphere, radiation, process and scale mismatch.</span></div>
+   <div class="axFourStep"><small>04 · MEASURE</small><b>Plan the next test</b><span>What field observation could change the transfer decision?</span></div>
   </div>
+  <div class="axTrackGrid">
+   <div class="axTrack"><i>01</i><span>Terrain &amp; mobility</span></div><div class="axTrack"><i>02</i><span>Orbital-to-ground spectral validation</span></div><div class="axTrack"><i>03</i><span>Evaporite / playa process science</span></div>
+   <div class="axTrack"><i>04</i><span>Ice / cold-region remote sensing</span></div><div class="axTrack"><i>05</i><span>Volcanic / lava morphology</span></div><div class="axTrack"><i>06</i><span>Dust / aeolian instrument testing</span></div>
+   <div class="axTrack"><i>07</i><span>Impact-structure field geology</span></div><div class="axTrack"><i>08</i><span>Biosignature / contamination-control rehearsal</span></div><div class="axTrack"><i>09</i><span>Human / robotic field operations</span></div>
+  </div>
+  <div class="axChagaiCase">
+   <img src="./data/pakistan/quicklooks/chagai_small_playas.png" alt="Chagai small playa Sentinel-2 preview">
+   <div class="axChagaiCopy"><b>Worked example · Chagai salt playas</b><p><strong>Can rehearse:</strong> satellite-to-ground evaporite mapping, sampling design and evidence logging. <strong>Cannot infer:</strong> Martian mineralogy, accessible brines or resource abundance. <strong>Next:</strong> GNSS facies, VNIR/SWIR, grain size, XRD/XRF and wet/dry repeats.</p></div>
+   <div class="axChagaiEvidence"><div><strong>18 CSVs</strong><span>5 CC0 USGS releases</span></div><div><strong>45 PAAD</strong><span>reference centres · 12 countries</span></div></div>
+  </div>
+  <div class="axBottomRail"><span>High transfer is not assigned automatically; ATFA remains qualitative research triage.</span><a class="axLinkText" href="./transferability.html">OPEN THE FULL INTERACTIVE ATFA MODULE ↗</a></div>
+  <div class="foot"><span>Not probabilities · not a universal similarity score · not NASA certification or a safety rating</span><span>04 / 07</span></div>
  </div>
- <div class="sources"><span class="source">18 CSVs from 5 CC0 USGS releases · within-study checks only</span><span class="source">45 PAAD centres across 12 countries · not positive analogue labels</span><a class="source" href="./transferability.html">Open the full interactive ATFA module ↗</a></div>
- <div class="foot"><span>ATFA is qualitative research triage—not probabilities, a universal similarity score, a safety rating or NASA certification.</span><span>04 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>04 / NASA OSDR · SPACE BIOLOGY &amp; MISSION SUSTAINABILITY</span></div><span>SEPARATE FROM TERRAIN RANKING</span></div>
- <div class="kicker">NASA Open Science Data Repository · curated evidence, not a crop-viability claim</div>
- <h2>From lunar-material experiments to long-duration crop habitats.</h2>
- <div class="statstrip">
-  <div class="statbox"><b>15</b><span>selected NASA OSDR studies</span></div>
-  <div class="statbox"><b>2,394 / 2,394</b><span>API file references verified</span></div>
-  <div class="statbox"><b>20</b><span>selected processed files SHA-256 checked</span></div>
-  <div class="statbox"><b>11.89 MB</b><span>curated processed subset profiled</span></div>
- </div>
- <div class="grid2">
-  <div class="card">
-   <div class="eyebrow">OSD-750 · potato growth in lunar regolith simulant</div>
-   <h3>Reproducible descriptive reaggregation of 27 harvest records.</h3>
-   <p>Experiment 1 compares LMS-1E lunar mare simulant with Adkins-series Earth-control soil at 0%, 15% and 30% vermicompost (v/v), harvested at 74 days.</p>
-   <div class="compareTargets">
-    <div class="targetBox"><small>0% VERMICOMPOST · MEAN TUBER WET BIOMASS</small><b>1.98 g vs 6.83 g</b><span>LMS-1E simulant vs Earth-control soil.</span></div>
-    <div class="targetBox"><small>30% VERMICOMPOST · MEAN TUBER WET BIOMASS</small><b>11.56 g vs 9.00 g</b><span>LMS-1E simulant vs Earth-control soil.</span></div>
-   </div>
-   <p>Descriptive group means only; unequal group sizes (n=3–6); no inferential tests reproduced. LMS-1E is a simulant, not returned lunar soil; greenhouse growth is not lunar farming.</p>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">04</div><div class="axBrandText">NASA SPACE BIOLOGY</div></div><div class="axMastMeta"><span class="axPill gold">MISSION SUSTAINABILITY</span><span>OSDR · SEPARATE EVIDENCE LAYER</span></div></div>
+  <div class="axKicker">A PERMANENT BASE NEEDS MORE THAN A LANDING SITE</div>
+  <h2 class="axH2">From lunar-material experiments to <strong>living systems in space.</strong></h2>
+  <div class="axOsdrStats">
+   <div class="axOsdrStat"><b>15</b><span>selected NASA OSDR study inventories captured</span></div><div class="axOsdrStat"><b>2,394 / 2,394</b><span>official API file references verified</span></div><div class="axOsdrStat"><b>20</b><span>processed files SHA-256 checked and profiled</span></div><div class="axOsdrStat"><b>11.89 MB</b><span>curated processed-data subset</span></div>
   </div>
-  <div class="card">
-   <div class="eyebrow">OSD-767 + OSD-1018 · companion datasets</div>
-   <h3>Space-crop study design and a bounded precision-health example.</h3>
-   <div class="cleanList">
-    <div class="cleanItem"><i class="dot"></i><span><strong>OSD-767:</strong> 36 tomato sample records cross-walked by spaceflight / ground control, light regimen and plant tissue. Study-design accounting—not a gene-expression result.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>OSD-1018:</strong> 80-row rat balance-beam behaviour table profiled. Animal-model results are not astronaut clinical or crew-performance outcomes.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>Scope:</strong> selected processed files are checksummed; the other inventoried study records are not all downloaded or reanalysed.</span></div>
+  <div class="axOsdrGrid">
+   <div class="axOsdrPanel">
+    <div class="axPanelEyebrow">OSD-750 · LUNAR REGOLITH SIMULANT POTATO STUDY</div>
+    <h3>27 harvest records. Six treatment groups. A measurable crop-growth contrast.</h3>
+    <p>Experiment 1: LMS-1E lunar mare simulant vs Adkins-series Earth-control soil, amended with 0%, 15% or 30% vermicompost (v/v), harvested at day 74. These are ANALOG-X descriptive group means—not new inferential tests.</p>
+    <div class="axBarChart">
+     <div class="axBarGroup"><div class="axBarTitle">0% VERMICOMPOST · TUBER WET BIOMASS (MEAN)</div><div class="axBarRow"><label>LMS-1E</label><div class="axBarTrack"><div class="axBarFill" style="width:16.5%"></div></div><b>1.98 g</b></div><div class="axBarRow"><label>ADK SOIL</label><div class="axBarTrack"><div class="axBarFill earth" style="width:56.9%"></div></div><b>6.83 g</b></div></div>
+     <div class="axBarGroup"><div class="axBarTitle">30% VERMICOMPOST · TUBER WET BIOMASS (MEAN)</div><div class="axBarRow"><label>LMS-1E</label><div class="axBarTrack"><div class="axBarFill" style="width:96.3%"></div></div><b>11.56 g</b></div><div class="axBarRow"><label>ADK SOIL</label><div class="axBarTrack"><div class="axBarFill earth" style="width:75%"></div></div><b>9.00 g</b></div></div>
+    </div>
+    <div class="axMicro">Unequal replicates (n=3–6); ANALOG-X does not reproduce ANOVA/Tukey. LMS-1E is a simulant—not returned lunar soil. This is not proof of lunar crop viability under gravity, radiation, vacuum or thermal cycling.</div>
+   </div>
+   <div class="axOsdrPanel">
+    <div class="axPanelEyebrow">ISS CROP HABITATS · OSD-772 / PH-04</div>
+    <h3>26 edible chile peppers after a 137-day ISS grow-out.</h3>
+    <p>The peer-reviewed study reports 13 identified genera plus one unidentified possible core-microbiome group, compartment-specific microbial patterns and no detections in the tested foodborne-pathogen panel.</p>
+    <div class="axOsdrPaper"><b>What the evidence supports</b><p>Monitor root/rhizosphere, substrate, leaf and fruit compartments separately when designing crop-habitat sampling.</p></div>
+    <div class="axOsdrPaper"><b>What it does not support</b><p>ANALOG-X did not reprocess the 218 raw FASTQ files. There was no simultaneous ground control; sterilized arcillite is not lunar/Martian regolith. No causal microgravity or off-world crop-viability claim.</p></div>
+    <div class="axTechRibbon"><span class="axTechChip">OSD-767 · 36 TOMATO SAMPLE RECORDS</span><span class="axTechChip">OSD-1018 · 80 BEHAVIOUR ROWS</span></div>
    </div>
   </div>
+  <div class="axBottomRail"><span>15 selected inventories span lunar materials, ISS crops/microbiomes, plant systems and precision-health models.</span><a class="axLinkText" href="./biological-analogs.html">OPEN THE NASA OSDR BIOLOGICAL MISSION ANALOGS MODULE ↗</a></div>
+  <div class="foot"><span>OSDR is kept out of terrain rankings, planetary candidate labels and ATFA scores.</span><span>05 / 07</span></div>
  </div>
- <div class="exampleBox"><b>OSD-772 / PH-04 · ISS chile peppers</b><p>The peer-reviewed paper reports <strong>26 edible peppers after a 137-day ISS grow-out</strong>, 13 identified genera plus one unidentified possible core-microbiome group, and compartment-specific microbial patterns. ANALOG-X summarizes the paper; it does not reprocess the 218 raw FASTQ files. There was no simultaneous ground control, and the sterilized arcillite substrate is not lunar or Martian regolith. This informs crop-habitat monitoring—not causal microgravity claims or lunar/Mars crop viability.</p></div>
- <div class="sources"><a class="source" href="./biological-analogs.html">Open the NASA OSDR Biological Mission Analogs module ↗</a><span class="source">OSDR evidence is excluded from terrain rankings, candidate labels and ATFA scores.</span></div>
- <div class="foot"><span>NASA OSDR adds a mission-sustainability evidence layer alongside geomorphology and field-science planning.</span><span>05 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>05 / AI · SPACE INTELLIGENCE · QUANTUM MISSION DESIGN</span></div><span>RESEARCH PROTOTYPES · EXPLICIT EVIDENCE GATES</span></div>
- <div class="kicker">Tools that extend the science workflow—not claims of AGI or autonomous discovery</div>
- <h2>Knowledge systems, JEPA research and constrained mission planning.</h2>
- <div class="grid2">
-  <div class="card">
-   <div class="eyebrow">Space Intelligence · Agent Bay</div>
-   <h3>A deterministic, source-grounded research assistant foundation.</h3>
-   <p>Space Intelligence: 20 docs / 387 BM25 passages in the Pages library. Offline evidence specialists separate terrain, climate / campaign context, surface-process evidence and source integrity.</p>
-   <div class="cleanList">
-    <div class="cleanItem"><i class="dot"></i><span>Nine NASA / ESA-informed workflows and six responsible-AI review gates.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>14 registered roles · 12 tool definitions in Worker source · 15 evaluation cases (specification, not scored model results).</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>118 schema property slots · 11 field domains · read-only NASA PDS, NASA NTRS and USGS Astrogeology ARD archive discovery.</span></div>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">05</div><div class="axBrandText">INTELLIGENCE · AI · QUANTUM</div></div><div class="axMastMeta"><span class="axPill mint">RESEARCH PROTOTYPES</span><span>HUMAN-REVIEWED MISSION PLANNING</span></div></div>
+  <div class="axKicker">FROM OBSERVATION TO THE NEXT USEFUL DECISION</div>
+  <h2 class="axH2">A technology stack that connects <strong>evidence, prediction and planning.</strong></h2>
+  <div class="axAiGrid">
+   <div class="axAiCard">
+    <div class="axAiIcon"><b>SI</b> SPACE INTELLIGENCE</div><h3>Source-grounded agentic research foundation</h3><span class="axMetricInline">20 docs · 387 BM25 passages</span>
+    <p><strong>Space Intelligence:</strong> deterministic specialists, evidence retrieval and source-aware mission tools—not a black-box truth engine.</p>
+    <div class="axAiMiniList"><div>Nine NASA/ESA-informed workflows · six responsible-AI gates.</div><div>14 registered roles · 12 tool definitions in Worker source.</div><div>15 evaluation cases (specification only; not scored model results).</div><div>118 schema property slots · 11 field domains.</div><div>Read-only NASA PDS, NASA NTRS and USGS Astrogeology ARD metadata discovery.</div></div>
+    <div class="axWarning">hosted LLM and GeoAI inference are not enabled in this release. BM25 relevance is not scientific validation.</div>
    </div>
-   <p><strong>hosted LLM and GeoAI inference are not enabled</strong> in this release; production Worker rollout still requires owner-controlled deployment configuration.</p>
-  </div>
-  <div class="card">
-   <div class="eyebrow">JEPA · cross-modal Earth-observation research</div>
-   <h3>Connect predictive uncertainty to the next useful observation.</h3>
-   <p>The research design proposes paired Sentinel-1 SAR and Sentinel-2 optical temporal representations, calibrated uncertainty and expected information gain (EIG) for Earth-side field-campaign planning.</p>
-   <div class="note"><b>Executable bridge, not a trained model:</b> a JEPA-to-QUBO validation adapter is implemented. It rejects predictions without pinned model / weight provenance, full candidate coverage, uncertainty intervals, spatial and temporal holdouts, calibration, OOD checks, independent review and data-rights approval. No JEPA checkpoint has been trained or inferred; no EIG predictions currently enter QUBO.</div>
-  </div>
-  <div class="card">
-   <div class="eyebrow">Quantum Mission Design Lab · QUBO / QAOA</div>
-   <h3>Test whether constrained site portfolios can be optimised reproducibly.</h3>
-   <p>Implemented QUBO formulation, exact feasible-subset enumeration, hard-constrained SciPy / HiGHS MILP baseline and local Qiskit statevector QAOA.</p>
-   <div class="cleanList">
-    <div class="cleanItem"><i class="dot"></i><span>Separate diagnostics remain distinct: the earlier six-run synthetic QAOA diagnostic recovered 0/6 exact optima; a later 12-seed initialization study on one four-candidate synthetic problem recovered the exact finite-input optimum in 12/12 fixed-angle runs and 9/12 seeded-random runs.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>Penalty and initialization sensitivity reports are reproducible; exact enumeration and MILP remain the trusted finite-input references.</span></div>
+   <div class="axAiCard">
+    <div class="axAiIcon"><b>J</b> JEPA · SPACE OBSERVATION</div><h3>Predict the next observation—not a planetary “similarity score.”</h3>
+    <p>Research design: pair Sentinel-1 SAR with Sentinel-2 optical time series; learn latent cross-modal/future representations; calibrate uncertainty; estimate expected information gain (EIG) for Earth-side campaigns.</p>
+    <div class="axAiMiniList"><div>Fail-closed JEPA → QUBO evidence bridge is implemented.</div><div>Requires pinned weights/data, every-candidate coverage, spatial/temporal holdouts, uncertainty calibration, OOD review, independent approval and data rights.</div></div>
+    <div class="axWarning">No paired SAR/optical chips, trained checkpoint, embeddings, predictions or calibrated EIG exist yet. No JEPA values are active in QUBO. Superintelligence remains a research ambition.</div>
+    <a class="axLinkText" href="./jepa-lab.html">EXPLORE THE JEPA SPACE-OBSERVATION LAB ↗</a>
    </div>
-   <p><strong>Local simulation needs no IBM account.</strong> No IBM QPU, device-noise experiment, quantum speedup or quantum advantage is claimed. Synthetic candidates are not field sites or measured logistics.</p>
-  </div>
-  <div class="card">
-   <div class="eyebrow">Human and citizen-science operations</div>
-   <h3>Prepare people and capture observations without overstating validation.</h3>
-   <div class="cleanList">
-    <div class="cleanItem"><i class="dot"></i><span><strong>CREWOPS:</strong> four offline tabletop science rehearsals—lunar geology, Mars aeolian field science, Shackleton south-pole evidence and delayed-ground autonomy. Not certified astronaut training.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>ANALOG SCOUTS:</strong> local-first Earth / Moon / Mars image annotation with calibration, rights, provenance and independent-review protocol. No consensus labels are claimed. It is not an official NASA citizen-science project.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span><strong>Mission architecture:</strong> nine NASA Moon Base capability themes cross-walked to Earth rehearsal tasks and evidence gaps. Roman engineering reference: 22 selected records; 3 parser fixtures pass.</span></div>
+   <div class="axAiCard">
+    <div class="axAiIcon"><b>Q</b> QUANTUM MISSION DESIGN</div><h3>QUBO portfolio planning · exact baselines · Qiskit experiments.</h3>
+    <p>The discrete site-selection problem is built as QUBO, checked by exact feasible-subset enumeration and hard-constrained SciPy/HiGHS MILP, then explored with local Qiskit statevector QAOA.</p>
+    <span class="axMetricInline">4 · 6 · 8 candidates</span>
+    <div class="axAiMiniList"><div>12-seed, two-initialisation tests across runner hosts: AMD EPYC 14/36 fixed vs 15/36 random; Intel runs 16/36 for both.</div><div>Feasible samples remained sparse (~1.6–1.8%); neither initialisation is a robust winner.</div><div>Early 64-shot / 2-iteration pilot: 0/6 exact optima; later 20-evaluation tests improved sampled recovery.</div></div>
+    <div class="axWarning">Local simulation needs no IBM account. No IBM QPU, device-noise run, speedup or quantum advantage is claimed. Candidates and costs are synthetic.</div>
+    <a class="axLinkText" href="./quantum-mission-design.html">OPEN THE QUANTUM MISSION DESIGN LAB ↗</a>
    </div>
-   <div class="sources"><a class="source" href="./crewops.html">CrewOps ↗</a><a class="source" href="./analog-scouts.html">Analog Scouts ↗</a><a class="source" href="./space-intelligence.html">Space Intelligence ↗</a><a class="source" href="./mission-architecture.html">Mission Architecture ↗</a><a class="source" href="./quantum-mission-design.html">Quantum Mission Design ↗</a></div>
   </div>
+  <div class="axOpsRail">
+   <div class="axOps"><b>CREWOPS</b><span>Four offline tabletop science rehearsals for Moon/Mars field operations; not certified astronaut training.</span></div>
+   <div class="axOps"><b>ANALOG SCOUTS</b><span>Local-first image annotation with calibration, rights and provenance gates. No consensus labels are claimed. It is not an official NASA citizen-science project.</span></div>
+   <div class="axOps"><b>MISSION ARCHITECTURE</b><span>Nine NASA Moon Base capability themes cross-walked to Earth rehearsal tasks; 22 Roman engineering reference files and 3 parser fixtures.</span></div>
+   <div class="axOps"><b>PLATFORM ENGINEERING</b><span>FastAPI + Neon API, authenticated field-record CRUD, GitHub Pages, offline service worker and Vercel API integration.</span></div>
+  </div>
+  <div class="axTechStack"><b>TECHNOLOGY CHAIN</b><span>Python / geospatial data</span><span>STAC + NASA CMR / PDS</span><span>BM25 retrieval</span><span>FastAPI / Neon</span><span>QUBO / SciPy-HiGHS</span><span>Qiskit / QAOA</span><span>Sentinel-1 / Sentinel-2</span></div>
+  <div class="foot"><span><a href="./space-intelligence.html">Space Intelligence ↗</a> · <a href="./crewops.html">CrewOps ↗</a> · <a href="./analog-scouts.html">Analog Scouts ↗</a> · <a href="./mission-architecture.html">Mission Architecture ↗</a></span><span>06 / 07</span></div>
  </div>
- <div class="foot"><span>Foundation-model readiness and JEPA remain research-stage. Superintelligence remains a research ambition.</span><span>06 / 07</span></div>
 </section>
 <section class="slide">
- <div class="topline"><div class="brand"><div class="brandmark">AX</div><span>06 / VALIDATION & JUDGING CLOSEOUT</span></div><span>WHAT IS CLOSED · WHAT NEEDS PEOPLE OR FIELDWORK</span></div>
- <div class="kicker">A strong audit is not a substitute for independent evidence</div>
- <h2>Repository evidence is substantially closed. External validation remains open.</h2>
- <div class="grid2">
-  <div class="storyPanel breakthrough">
-   <div class="storyLabel">CLOSED INTERNALLY</div><h3>Reproducible and inspectable</h3>
-   <div class="cleanList">
-    <div class="cleanItem"><i class="dot"></i><span>Global land-tile inventory and candidate-rank structure verified.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>53 source records, 109 present artifact paths and 145 declaration links reconciled.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>USGS Earth-process checks reproduced within source-study scope.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>OSDR inventories verified; 20 selected files checksummed; OSD-772 published-paper synthesis bounded.</span></div>
-    <div class="cleanItem"><i class="dot"></i><span>App, API, schema, ranking-integrity and content contracts have automated checks.</span></div>
-   </div>
+ <div class="axWrap">
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">06</div><div class="axBrandText">THE JUDGING CASE</div></div><div class="axMastMeta"><span class="axPill gold">GLOBAL NOMINEE · 2026</span><span>HONEST CLOSEOUT · EVIDENCE AUDIT 16 DEC 2026</span></div></div>
+  <div class="axKicker">THE DELIVERABLE IS NOT A RANKING</div>
+  <h2 class="axH2">It is a traceable path to the <strong>next defensible experiment.</strong></h2>
+  <div class="axCloseStats"><div class="axCloseStat"><b>53</b><span>registered source records</span></div><div class="axCloseStat"><b>109 / 109</b><span>present artifact paths</span></div><div class="axCloseStat"><b>145</b><span>declared provenance links</span></div><div class="axCloseStat"><b>5 / 18</b><span>CC0 USGS releases / CSVs</span></div></div>
+  <div class="axCloseGrid">
+   <div class="axClosePanel"><div class="axPanelEyebrow">CLOSED OR REPRODUCIBLE INTERNALLY</div><h3>Evidence code can verify its own chain.</h3><p>Global GLO-90 land-tile inventory; candidate-list integrity; retained-candidate environmental bookkeeping; selected Moon/Mars product QA; reproducible within-study USGS comparisons; NASA OSDR inventory and processed-file checksum profiles; app/API/science/data contracts.</p></div>
+   <div class="axClosePanel open"><div class="axPanelEyebrow">EXTERNAL GATES STILL OPEN</div><h3>Software cannot manufacture field truth.</h3><p>The ANALOG-X project ledger contains 0 project-specific site observations. Separately, SUPARCO/APSCO documents 5 field-activity types; these institutional records are not ANALOG-X observations. Independent scientist decisions, site access, calibrated instruments, GNSS-linked physical samples and operator trials remain future work. The reviewer design requires at least five groups and at least two groups supporting each class.</p></div>
   </div>
-  <div class="storyPanel problem">
-   <div class="storyLabel">EXTERNAL GATES STILL OPEN</div><h3>Evidence code cannot manufacture</h3>
-   <div class="statstrip" style="grid-template-columns:1fr 1fr">
-    <div class="statbox"><b>0 / 96</b><span>returned blind terrain decisions</span></div>
-    <div class="statbox"><b>0 / 41</b><span>returned ATFA expert reviews</span></div>
-    <div class="statbox"><b>0</b><span>ANALOG-X field observations</span></div>
-    <div class="statbox"><b>0</b><span>documented field-operator trials</span></div>
-   </div>
-   <p style="margin-top:12px">Project field ledger: <strong>0 project-specific site observations</strong>. Separately, SUPARCO/APSCO documents <strong>5 field-activity types</strong>; those institutional activities are not ANALOG-X observations. Reviewer invitations remain gated until the owner completes the real data-handling notice. Fieldwork needs permissions, calibrated instruments, GNSS-linked records and raw-file provenance.</p>
-  </div>
+  <div class="axCloseStats"><div class="axCloseStat"><b>0 / 96</b><span>returned blind terrain decisions</span></div><div class="axCloseStat"><b>0 / 41</b><span>returned ATFA expert reviews</span></div><div class="axCloseStat"><b>0</b><span>0 project-specific site observations</span></div><div class="axCloseStat"><b>0</b><span>documented operator trials</span></div></div>
+  <div class="axAwardRow"><div class="axAward"><b>Best Use of Science</b><span>Target-specific discovery, staged environmental screening, planetary product QA, reproducible Earth-process studies and ATFA transfer/failure boundaries.</span></div><div class="axAward"><b>Best Use of Data</b><span>Earth, Moon, Mars and NASA OSDR source integration with coverage, checksums, scale, provenance and uncertainty kept visible.</span></div></div>
+  <div class="axFinalLine"><div><strong>ANALOG-X · FROM SEARCH TO SCIENCE REHEARSAL</strong><div class="axMicro">PROTOTYPES · CREWOPS · ANALOG SCOUTS · QUANTUM MISSION DESIGN · JEPA · SPACE INTELLIGENCE. No independent analogue accuracy, AUC, rover safety or quantum advantage claimed.</div></div><div class="axFinalLinks"><a href="./index.html">LIVE PLATFORM ↗</a><a href="./transferability.html">ATFA ↗</a><a href="./biological-analogs.html">OSDR ↗</a><a href="./award-readiness.html">AWARD AUDIT ↗</a></div></div>
+  <div class="foot"><span>NASA Space Apps judges determine finalist selection and award outcomes. Global Nominee status is not finalist selection.</span><span>07 / 07</span></div>
  </div>
- <div class="card" style="margin-top:14px"><div class="eyebrow">PRIMARY AWARD CASE</div><h3>Best Use of Science</h3><p>Target-specific discovery, staged environmental screening, planetary product QA, public Earth-process reproduction and task-level transferability with failure boundaries.</p><h3>Best Use of Data</h3><p>Multi-source Earth/Moon/Mars integration, verified source inventories, checksums, reproducibility metadata and a 53-source / 109-artifact / 145-link evidence graph.</p></div>
- <div class="card" style="margin-top:10px"><div class="eyebrow">SUPPORTING PROTOTYPES</div><p>CREWOPS · ANALOG SCOUTS · QUANTUM MISSION DESIGN · <a href="./mission-architecture.html">Mission Architecture</a>. Local simulation needs no IBM account. No consensus labels are claimed. QAOA synthetic-run diagnostic: 0/6 exact optima; no QPU or quantum advantage. Superintelligence remains a research ambition.</p></div>
- <div class="note"><b>Honest closeout:</b> ANALOG-X has built an evidence-first research and planning workflow. It has not established independent analogue accuracy, rover safety, site authorisation or physical field validation. No NASA endorsement is implied.</div>
- <div class="foot"><span>Independent spatial holdout gate: at least five groups and at least two groups supporting each class; this is a release requirement, not a result claimed. Official criteria: Impact · Creativity · Validity · Relevance · Presentation. Global Nominee; finalist status is not assumed.</span><span>07 / 07</span></div>
 </section>
 </div>
 <div class="controls"><button id="prev" disabled>← PREVIOUS</button><span class="count" id="count">1 / 7</span><button id="next">NEXT →</button><button onclick="window.print()">PRINT / PDF</button></div>
