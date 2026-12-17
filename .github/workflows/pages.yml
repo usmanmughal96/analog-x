@@ -119,7 +119,8 @@ jobs:
           python backend/smoke_test.py
 
       - name: Build the production backend container (non-blocking for static Pages release)
-        # Keep the backend image check visible, but do not let an external registry-auth failure block the independent static Pages artifact. API smoke and live API/CORS checks remain blocking.
+        # This image check is not needed to validate a static Pages preview. Run it on main pushes only; API smoke and live API/CORS checks remain blocking on PRs.
+        if: github.event_name != 'pull_request'
         continue-on-error: true
         run: docker build --file backend/Dockerfile --tag analog-x-api:ci .
 
