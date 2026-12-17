@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-17T01:25:38+00:00",
-  "repository_commit_before_manifest_commit": "5c64ac6d9b172376f1bd65c9300b03e67d39c213",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-17T11:14:40+00:00",
+  "repository_commit_before_manifest_commit": "dab0460545599b056b93ca94d20ce38d20c9e904",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 46160,
-      "sha256": "e07fd2c8a6c4bf0b8f5581c33c3284a3e1d38f1a3f78cc86a43b7b9d46eb7317",
+      "size_bytes": 69880,
+      "sha256": "1134b4fb694f0d34de5bae15ed0fe0ae6bbd430bae95858b6d63e71bf9131d21",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1104,7 +1104,7 @@
     {
       "path": "service-worker.js",
       "size_bytes": 8024,
-      "sha256": "e8785d865f958f2e7f2f31b619317a9cb92981bcfde340f66faa63ccb1739f68",
+      "sha256": "a854c999668906fb9f5568976e71d7986612ff8f89c4935bfa7c69cdc51977bb",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1703,14 +1703,14 @@
     },
     {
       "path": "data/nasa/epic_latest.json",
-      "size_bytes": 1003,
-      "sha256": "3d1451a5a86f9ada9ab82ee1fefd1ee8a70f6dc2c09f2a7444b38510cb7f8c63",
+      "size_bytes": 1004,
+      "sha256": "24586f6d14602b74b7c036f64055b6047384366bd81e0359c3acdabc6d0813fe",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3437769,
-      "sha256": "491ea1d5714dd791dd28a92b0ca25915dc806c4ed544dc903b08839f68239f71",
+      "size_bytes": 3479864,
+      "sha256": "40782c9e3e9b0a1f6c4dbd95f9cd812dbfd286acb1d868f1ae8b5b02663da14d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1932,7 +1932,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 883260,
-      "sha256": "7410e2af625c281bfed2fa2f1c0dca3c00f96e9bef95d2d688ef8aec978ca470",
+      "sha256": "67d7fb7765907513123fdb14dce975d0fb274d79f5971dc73d658170e7893db1",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1956,7 +1956,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "499a2d559c8e2599fc9f2fabf3ffb85be7f13c9057706e09a3f3021967ed1df8",
+      "sha256": "87d7ea032ab210fe665334cbe14b3fffdce5e7af046acde7be88118a3c184d12",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -2058,7 +2058,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 209434,
-      "sha256": "04cdf2a3ba1dfe23320e98a464f5e7fa9f82c8790582165a1f7de1b78bdde0b9",
+      "sha256": "86fa89e088e27b6e91ed0b9063df193c24758760c3cde9392cdeb4daad859ce2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2430,7 +2430,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 74644,
-      "sha256": "9ee5d833050e2516ea8c676f83a92d598b1f5a47e452fcf61857ade71c21abe8",
+      "sha256": "1bab72d62cf727229ec69962a877f4df035208cb0130d7bedb2d7def306d9405",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2538,7 +2538,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "b9424ef83edc5ea0cdaa4f826796a941057fe22c7dee89a333df382c782e6682",
+      "sha256": "7627d367381cf8db685bcfcde56608149494725cf70a67578ba88a94bede30e0",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -4055,8 +4055,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 18416,
-      "sha256": "ef69bb4bf9a6e2ee440512acdbad9db47c1f773ef008959360fc71bae45673d8",
+      "size_bytes": 18713,
+      "sha256": "0737e7f03a84cb67dfbcb5050394c555d682c792602f6f33a452fa05b442b759",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4392,7 +4392,7 @@
     {
       "path": "tests/test_osdr_biology_contract.py",
       "size_bytes": 4984,
-      "sha256": "97f04e32185942d461b9796e397c7591d2517d0721fa9cf9e1507836c0096d84",
+      "sha256": "ae2f09996b41aae92819507d6be960cbe135b7aae8199efb25c454b690f731b6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4523,14 +4523,14 @@
     },
     {
       "path": "tests/test_research_extensions_contract.py",
-      "size_bytes": 11267,
-      "sha256": "89b7e36dcc86b5cad6071fab2d40d65c201d6e1e11ac16857df627fb81e49c53",
+      "size_bytes": 12729,
+      "sha256": "b304a87e5fe2c4112f9e649a9091b09c6dbfaea56e96a88f263d190c64b54754",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_modules_contract.py",
       "size_bytes": 43693,
-      "sha256": "6b4bcf9afe175667346a66b29f9c3c8c42d7e455e93835f09841558ab5943c1d",
+      "sha256": "79c09fedafa89a11ede966286294e1b878f0aed0ae2b3ef847aafbdc2b0a25be",
       "evidence_class_hint": "method_or_documentation"
     },
     {
