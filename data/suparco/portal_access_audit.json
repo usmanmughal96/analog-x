@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-22T02:23:39Z",
+  "generated_at_utc": "2026-12-23T00:44:44Z",
   "purpose": "Discover public portal endpoints only; this workflow does not download bulk data or bypass authentication.",
   "pages": [
     {
@@ -183,19 +183,14 @@
     {
       "id": "legacy_glacier",
       "requested_url": "https://saccs.sgs-suparco.gov.pk/glacier/",
-      "status": "accessible",
-      "http_status": 200,
-      "final_url": "https://saccs.sgs-suparco.gov.pk/glacier/",
-      "content_type": "text/html",
-      "title": "GGP — Interactive Maps - Glacier Geospatial Portal",
-      "error": null,
+      "status": "unavailable",
+      "http_status": null,
+      "final_url": null,
+      "content_type": null,
+      "title": null,
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
       "same_host_script_count": 0,
-      "candidate_count": 0,
-      "frame_urls": [],
-      "form_actions": [],
-      "same_host_script_urls": [],
-      "client_route_contexts": [],
-      "outbound_link_count": 1
+      "candidate_count": 0
     },
     {
       "id": "legacy_geo_waterways",
@@ -543,20 +538,6 @@
       "kind": "same_host_script"
     },
     {
-      "url": "https://saccs.sgs-suparco.gov.pk/api/glaciers/basins",
-      "found_on": [
-        "legacy_glacier"
-      ],
-      "kind": "inline_script"
-    },
-    {
-      "url": "https://saccs.sgs-suparco.gov.pk/api/lakes/basins",
-      "found_on": [
-        "legacy_glacier"
-      ],
-      "kind": "inline_script"
-    },
-    {
       "url": "https://saccs.sgs-suparco.gov.pk/api/raster/",
       "found_on": [
         "legacy_geoforestry",
@@ -647,7 +628,7 @@
       "kind": "inline_script"
     }
   ],
-  "candidate_count": 16,
+  "candidate_count": 14,
   "reuse_license_verified": false,
   "bulk_data_downloaded": false,
   "ingestion_policy": "Do not ingest candidates until endpoint ownership, public access, schema, coordinate reference system, timestamps, QA, licensing and data-volume constraints are reviewed."
