@@ -36,23 +36,44 @@
     ],
     "additional_2026_usgs_aeolian_references": 2,
     "meda_catalogue_pipeline": {
-      "status": "metadata_only",
+      "status": "metadata_only_inventory_audited",
       "pds_collection_version": "17.0",
       "catalogue_snapshot_date": "2026-12-25",
       "versioned_collection_window_utc": {
         "start": "2021-02-19T09:28:53.967Z",
         "stop": "2026-09-14T02:47:18.129Z"
       },
-      "inventory_downloaded": false,
-      "product_lids_recorded": 0,
+      "inventory_downloaded": true,
+      "product_lids_recorded": 11429,
       "sols_recorded": 0,
       "sensor_measurement_rows_decoded": 0,
       "mandatory_quality_rules": {
         "humidity_products_excluded_before_sol": 63,
         "wind_products_excluded_before_sol": 36,
-        "preserve_empty_fields_and_9999999999_sentinel": true
+        "preserve_empty_fields_and_9999999999_sentinel": true,
+        "prefer_derived_products_where_available_and_valid": true,
+        "preserve_detector_flags_and_latest_product_versions": true
       },
-      "interpretation": "The PDS catalogue version and quality rules are recorded, but the collection inventory and calibrated per-SOL measurement rows have not yet been retrieved by ANALOG-X."
+      "interpretation": "The PDS collection inventory was successfully retrieved and parsed. Product identifiers and SOL coverage are metadata only; no calibrated sensor CSV measurements have been downloaded or decoded, and no Mars climate summary or Earth-Mars transfer result is claimed.",
+      "collection_version": "17.0",
+      "inventory_bytes": 1142900,
+      "inventory_sha256": "8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f",
+      "distinct_sols_recorded": 1862,
+      "sol_range": {
+        "minimum": 1,
+        "maximum": 1979
+      },
+      "product_lids_by_family": {
+        "air_temperature": 1861,
+        "pressure": 1861,
+        "relative_humidity": 1861,
+        "wind": 265,
+        "engineering": 1862,
+        "thermal_infrared": 1859,
+        "radiation_and_dust": 1860
+      },
+      "ancillary_geometry_joined": false,
+      "snapshot_file": "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json"
     },
     "antarctic_usap_dataset_references": 6,
     "provenance_graph": {
