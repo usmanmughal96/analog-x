@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "3f91fe4c52f0aa4988931a4a21813e75283e9e5e",
+  "source_registry_git_blob_sha1": "20514670b4f1028ff1b53b9d4e083ea976742635",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -17,9 +17,9 @@
   },
   "summary": {
     "source_count": 63,
-    "artifact_count": 116,
-    "edge_count": 168,
-    "present_artifact_count": 116,
+    "artifact_count": 120,
+    "edge_count": 172,
+    "present_artifact_count": 120,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -439,7 +439,7 @@
       "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
       "doi_or_identifier": "10.17189/1522849",
       "limitations": [
-        "Current repository artifact is an initial metadata-only placeholder until the PDS collection inventory workflow runs successfully.",
+        "A read-only PDS collection inventory has been retrieved and summarized in data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json; the full per-SOL science payload remains un-ingested. The main-branch workflow publishes the full generated inventory report.",
         "No calibrated MEDA sensor data files have yet been downloaded or decoded by this pipeline.",
         "MEDA is a single rover-site environmental record, not global Mars meteorology.",
         "Do not discard detector flags or aggregate sensor products without documented product semantics.",
@@ -1702,6 +1702,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:data/impact/research_impact_evidence.json",
+      "type": "artifact",
+      "path": "data/impact/research_impact_evidence.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "aeb514ae494cb406a88144331956e4bb86ef1772",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
       "type": "artifact",
       "path": "data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
@@ -1888,6 +1898,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "4e73256c28c8137fb619514241985d162d9a606f",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
+      "type": "artifact",
+      "path": "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "3be465eb5dcd75d506093d9300043c92f86a1df0",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2277,7 +2297,7 @@
       "path": "docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "4c276b67cd33c43434bbecf932d2c1cee8e2ff05",
+      "git_object_sha1": "38ec0e58c3b4d2892da171f133b3bc69dff81742",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2327,7 +2347,7 @@
       "path": "docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "9f9414da40b926903212abc663d1f91051d9a631",
+      "git_object_sha1": "9bbdf59575efb9da4e2bc7021cf4711d6c6af8a5",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2348,6 +2368,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "f57fa27c1cf0ac526f1fdfbd7d534b260d2ce528",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:docs/RESEARCH_MATURITY_AND_IMPACT.md",
+      "type": "artifact",
+      "path": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "9ec8b238dfd5a32c49b47eca90db808e15ddc715",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2418,6 +2448,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "41258fd04da142136966af067ac7c6a56e526ded",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:research-impact.html",
+      "type": "artifact",
+      "path": "research-impact.html",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "613f79c7fb4c0be9efb51aeece2641b5cebdafb3",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2831,6 +2871,34 @@
       "id": "declares:nasa_meda_calibrated_environment_inventory:docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
       "from": "source:nasa_meda_calibrated_environment_inventory",
       "to": "artifact:docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:data/impact/research_impact_evidence.json",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:data/impact/research_impact_evidence.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:docs/RESEARCH_MATURITY_AND_IMPACT.md",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:docs/RESEARCH_MATURITY_AND_IMPACT.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:research-impact.html",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:research-impact.html",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
