@@ -72,7 +72,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 | Workstream | Priority | Current state | Next evidence gate |
 |---|---:|---|---|
-| NASA Perseverance MEDA | P0 | PDS4 calibrated collection inventory audit and scheduled workflow implemented; source remains metadata-only until the first inventory retrieval succeeds | Download and analyse a bounded, predeclared set of calibrated per-SOL measurement products |
+| NASA Perseverance MEDA | P0 | PDS4 calibrated collection inventory audit and scheduled workflow implemented; PDS version 17.0 snapshot (19 Feb 2021–14 Sep 2026) catalogued; current inventory payload not yet retrieved, source remains metadata-only | Retrieve the inventory, then analyse bounded per-SOL products while enforcing humidity pre-Sol 63 and wind pre-Sol 36 exclusions, product labels, flags and checksums |
 | Antarctic process measurements | P0 | Six USAP records metadata-verified; all six raw payloads remain un-ingested | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
 | USGS aeolian reference expansion | P1 | Existing five-release bundle and bounded Grand Canyon datasets reproduced | Process additional 2026 lidar/drift and sediment-flux releases only after file schema, units and spatial scope audits |
 | ERA5 climate cross-check | P1 | A decision-focused 13-centre cross-check workflow exists | Complete the 13/13 source-coverage gate; keep it diagnostic and do not rerank from an unrepresentative sample |
@@ -85,7 +85,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 ### Implementation order
 
-1. Complete the MEDA inventory audit, then run a size-bounded calibrated-data pilot with sensor flags, unit checks and time/geometry provenance.
+1. Complete the MEDA inventory audit, then run a size-bounded calibrated-data pilot with sensor flags, unit checks and time/geometry provenance. Enforce the PDS README exclusions (humidity before Sol 63; wind before Sol 36), preserve missing-value sentinels, and do not mix raw/calibrated/derived levels.
 2. Complete the already-designed ERA5 comparison; report all 13 sampled centres and any unresolved source coverage without changing the original rankings.
 3. Retrieve USAP data only through the provider's authorised download mechanism. Do not bypass CAPTCHA or access controls. Start with the small field-capacity and water-chemistry tables, then the larger drone-spectra archive.
 4. Add multi-date HLS evidence for the four Pakistan research windows and freeze a geographic-temporal holdout before any JEPA/Prithvi model run.
@@ -94,7 +94,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 ## Worldwide impact measurement
 
-Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger.
+Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger.
 
 | Impact indicator | What counts | Evidence required |
 |---|---|---|
