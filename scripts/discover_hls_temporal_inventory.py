@@ -4,7 +4,7 @@
 Metadata discovery only: no reflectance/QA rasters, indices, labels or JEPA.
 """
 from __future__ import annotations
-import argparse, json, math, time, urllib.error, urllib.request
+import argparse, json, math, re, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "data/pakistan/hls_temporal_inventory.json"
 DEFAULT_REGISTRY = ROOT / "data/source_registry.json"
 API = "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/search"
+CMR_GRANULES_API = "https://cmr.earthdata.nasa.gov/search/granules.json"
 COLLECTIONS = ("HLSL30.v2.0", "HLSS30.v2.0")
+CMR_COLLECTION_IDS = ("C2021957657-LPCLOUD", "C2021957295-LPCLOUD")
+CMR_PAGE_SIZE = 2000
 START_DATETIME = "2018-01-01T00:00:00Z"
 END_DATETIME = "2026-12-24T23:59:59Z"
 BBOX_PADDING_DEGREES = 0.05
@@ -139,6 +142,107 @@ def summarize_item(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def summarize_cmr_granule(item: dict[str, Any]) -> dict[str, Any]:
+    """Normalize a classic CMR granule record to the same inventory schema as STAC."""
+    granule_id = item.get("producer_granule_id") or item.get("title")
+    if not isinstance(granule_id, str) or not granule_id:
+        raise ValueError("CMR granule has no producer_granule_id/title")
+    acquired = item.get("time_start")
+    if not isinstance(acquired, str) or not acquired:
+        raise ValueError(f"CMR granule {granule_id} has no time_start")
+    collection_id = item.get("collection_concept_id")
+    collection = {
+        "C2021957657-LPCLOUD": "HLSL30.v2.0",
+        "C2021957295-LPCLOUD": "HLSS30.v2.0",
+    }.get(collection_id, str(collection_id or "unknown"))
+    cloud = _number(item.get("cloud_cover"))
+    match = re.search(r"\\.T([A-Z0-9]+)\\.", granule_id)
+    related = item.get("links") or item.get("related_urls") or []
+    asset_keys = []
+    if isinstance(related, list):
+        for link in related:
+            if isinstance(link, dict):
+                kind = str(link.get("type") or link.get("rel") or "related").lower()
+                asset_keys.append("data" if "get data" in kind or "data#" in kind else kind.replace(" ", "_"))
+    return {
+        "id": granule_id,
+        "collection": collection,
+        "datetime": acquired,
+        "date": acquired[:10],
+        "year": acquired[:4],
+        "month": acquired[:7],
+        "cloud_cover_percent_scene_level": cloud,
+        "platform": item.get("platform") or None,
+        "tile_id": match.group(1) if match else None,
+        "processing_version": item.get("version_id") or "2.0",
+        "asset_keys_only": sorted(set(asset_keys)),
+        "item_url": f"https://cmr.earthdata.nasa.gov/search/concepts/{item.get('id')}.json" if item.get("id") else None,
+        "low_scene_cloud_flag_lt_20_percent": cloud is not None and cloud < 20,
+    }
+
+
+def search_site_cmr_rest(site_id: str, site: dict[str, Any], client: Any,
+                          start: str = START_DATETIME, end: str = END_DATETIME,
+                          max_pages: int = MAX_PAGES_PER_SITE) -> dict[str, Any]:
+    """Fallback to NASA's documented CMR granule-search REST API if CMR-STAC is unavailable."""
+    bbox = site_bbox(site)
+    temporal = f"{start},{end}"
+    entries: list[dict[str, Any]] = []
+    page_count = 0
+    expected_hits: int | None = None
+    for page_num in range(1, max_pages + 1):
+        params = [
+            ("collection_concept_id", CMR_COLLECTION_IDS[0]),
+            ("collection_concept_id", CMR_COLLECTION_IDS[1]),
+            ("temporal", temporal),
+            ("bounding_box", ",".join(str(value) for value in bbox)),
+            ("page_size", str(CMR_PAGE_SIZE)),
+            ("page_num", str(page_num)),
+        ]
+        url = CMR_GRANULES_API + "?" + urllib.parse.urlencode(params)
+        response = client.get_json(url)
+        feed = response.get("feed") if isinstance(response, dict) else None
+        if not isinstance(feed, dict) or not isinstance(feed.get("entry"), list):
+            raise ValueError("Classic CMR granule response has no feed.entry array")
+        page_entries = feed["entry"]
+        if not all(isinstance(row, dict) for row in page_entries):
+            raise ValueError("Classic CMR response contains a non-object granule")
+        entries.extend(page_entries)
+        page_count += 1
+        try:
+            expected_hits = int(feed.get("hits")) if feed.get("hits") is not None else expected_hits
+        except (TypeError, ValueError):
+            pass
+        if len(page_entries) < CMR_PAGE_SIZE or (expected_hits is not None and len(entries) >= expected_hits):
+            break
+
+    truncated = expected_hits is not None and len(entries) < expected_hits
+    if page_count >= max_pages and expected_hits is None and len(entries) >= page_count * CMR_PAGE_SIZE:
+        truncated = True
+    by_id = {row["id"]: row for row in (summarize_cmr_granule(x) for x in entries)}
+    scenes = sorted(by_id.values(), key=lambda x: (x["datetime"], x["collection"], x["id"]))
+    years = Counter(x["year"] for x in scenes)
+    collections = Counter(x["collection"] for x in scenes)
+    months = Counter(x["month"] for x in scenes)
+    dates = sorted({x["date"] for x in scenes})
+    return {
+        "site_id": site_id, "site_name": site.get("name"), "country": site.get("country"),
+        "reference_coordinate": {"latitude": site["latitude"], "longitude": site["longitude"]},
+        "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
+        "search_bbox_wgs84": bbox, "bbox_padding_degrees": BBOX_PADDING_DEGREES,
+        "datetime_range": f"{start}/{end}", "collections": list(COLLECTIONS),
+        "catalogue_api": "NASA CMR granule-search REST fallback",
+        "page_count": page_count, "pagination_truncated": truncated,
+        "scene_count": len(scenes), "unique_acquisition_dates": len(dates),
+        "date_range_returned": [dates[0], dates[-1]] if dates else None,
+        "low_scene_cloud_count_lt_20_percent": sum(x["low_scene_cloud_flag_lt_20_percent"] for x in scenes),
+        "scenes_by_year": dict(sorted(years.items())),
+        "scenes_by_collection": dict(sorted(collections.items())),
+        "scenes_by_month": dict(sorted(months.items())),
+        "scenes": scenes,
+    }
+
+
 def _request_page(client: Any, url: str, method: str, body: dict[str, Any] | None) -> dict[str, Any]:
     if method.upper() == "POST":
         if body is None:
@@ -158,25 +262,32 @@ def search_site(site_id: str, site: dict[str, Any], client: Any,
     url, method, current_body = API, "POST", body
     raw_items: list[dict[str, Any]] = []
     page_count, truncated = 0, False
-    while url and page_count < max_pages:
-        page = _request_page(client, url, method, current_body)
-        if not isinstance(page, dict):
-            raise ValueError("CMR-STAC returned a non-object page")
-        raw_items.extend(page_items(page))
-        page_count += 1
-        link = next_page_link(page)
-        if not link:
-            url = ""
-            break
-        href = link.get("href")
-        if not isinstance(href, str) or not href:
-            raise ValueError("CMR-STAC next link has no href")
-        url = href
-        method = str(link.get("method", "GET")).upper()
-        next_body = link.get("body")
-        current_body = next_body if isinstance(next_body, dict) else (body if method == "POST" else None)
-    if url:
-        truncated = True
+    try:
+        while url and page_count < max_pages:
+            page = _request_page(client, url, method, current_body)
+            if not isinstance(page, dict):
+                raise ValueError("CMR-STAC returned a non-object page")
+            raw_items.extend(page_items(page))
+            page_count += 1
+            link = next_page_link(page)
+            if not link:
+                url = ""
+                break
+            href = link.get("href")
+            if not isinstance(href, str) or not href:
+                raise ValueError("CMR-STAC next link has no href")
+            url = href
+            method = str(link.get("method", "GET")).upper()
+            next_body = link.get("body")
+            current_body = next_body if isinstance(next_body, dict) else (body if method == "POST" else None)
+        if url:
+            truncated = True
+    except (RuntimeError, urllib.error.URLError) as exc:
+        # The STAC provider has experienced intermittent gateway failures.
+        # Fall back to the official CMR granule-search REST API, not an alternate data source.
+        fallback_result = search_site_cmr_rest(site_id, site, client, start, end, max_pages)
+        fallback_result["stac_fallback_reason"] = str(exc)[:500]
+        return fallback_result
 
     by_id = {row["id"]: row for row in (summarize_item(x) for x in raw_items)}
     scenes = sorted(by_id.values(), key=lambda x: (x["datetime"], x["collection"], x["id"]))
@@ -190,6 +301,7 @@ def search_site(site_id: str, site: dict[str, Any], client: Any,
         "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
         "search_bbox_wgs84": bbox, "bbox_padding_degrees": BBOX_PADDING_DEGREES,
         "datetime_range": f"{start}/{end}", "collections": list(COLLECTIONS),
+        "catalogue_api": "NASA CMR-STAC search",
         "page_count": page_count, "pagination_truncated": truncated,
         "scene_count": len(scenes), "unique_acquisition_dates": len(dates),
         "date_range_returned": [dates[0], dates[-1]] if dates else None,
