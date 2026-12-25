@@ -77,6 +77,8 @@ jobs:
               "status": manifest["status"],
               "chip_count": manifest["processing"]["chip_count"],
               "unique_scene_ids": manifest["processing"]["unique_scene_ids"],
+              "mirror_fallback_count": manifest["sampling_design"]["mirror_fallback_count"],
+              "actual_season_years": manifest["sampling_design"]["actual_season_years"],
               "processed_reflectance_pixels": manifest["processing"]["processed_reflectance_pixels"],
               "processed_fmask_pixels": manifest["processing"]["processed_fmask_pixels"],
               "npz": manifest["output"]
