@@ -66,7 +66,7 @@ These make the platform operationally legible: a reviewer can see what a team wo
 
 **Best Use of Science** is supported by a staged, target-specific discovery and environmental screen; explicit treatment of unresolved evidence; Moon/Mars product QA; reproducible Earth-process comparisons; and 41 experiment pathways with task-specific transfer limits and next measurements.
 
-**Best Use of Data** is supported by multi-source Earth, lunar and Martian integration; versioned source metadata; checksums and reproducibility reports; 130 present artifact paths; the external USGS/USAP ground-reference inventory; and clear source, unit, resolution, coverage and QA boundaries. The evidence graph deliberately has no inferred claim-support relationships.
+**Best Use of Data** is supported by multi-source Earth, lunar and Martian integration; versioned source metadata; checksums and reproducibility reports; 132 present artifact paths; the external USGS/USAP ground-reference inventory; and clear source, unit, resolution, coverage and QA boundaries. The evidence graph deliberately has no inferred claim-support relationships.
 
 **What is internally closed:** committed input inventory, candidate-list integrity, current source-to-artifact accounting, the selected environmental-screen bookkeeping, reproducible within-study USGS analyses, selected OSDR inventories and processed-table summaries, and automated app/data contracts.
 
@@ -362,7 +362,7 @@ The **~925 m** value is the matched Earth–planetary comparison support, not th
 
 See the [Scientific Validation Gap Register](docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md), [Operational Readiness & Validation Gates](docs/OPERATIONAL_READINESS_AND_VALIDATION.md) and [Independent Reviewer Guide](docs/INDEPENDENT_REVIEWER_GUIDE.md) for protocols, evidence requirements and next actions. The [feature-weight robustness and analog benchmark note](docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md) explains the new shortlist-level perturbation audit and the external reference registry; its literature cases are not independent model labels.
 
-## Evidence snapshot — 16 December 2026
+## Evidence snapshot — 25 December 2026
 
 <sub>Counts describe the committed research release. They are processing and evidence counts—not competition placements or independent scientific accuracy.</sub>
 
@@ -487,7 +487,7 @@ Open [http://localhost:8000](http://localhost:8000). Live basemaps, imagery over
 | docs/ | Methods, source audits, deployment and research plans |
 | .github/workflows/ | Data pipelines and GitHub Pages deployment |
 
-Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHODOLOGY.md) · [Global validation](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md) · [Independent-label protocol](docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [NASA submission brief](docs/CHALLENGE_SUBMISSION_BRIEF.md).
+Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHODOLOGY.md) · [Global validation](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md) · [Independent-label protocol](docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md) · [Validation-first research plan](docs/VALIDATION_FIRST_RESEARCH_PLAN.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [NASA submission brief](docs/CHALLENGE_SUBMISSION_BRIEF.md).
 
 ## Server-side continuity
 
