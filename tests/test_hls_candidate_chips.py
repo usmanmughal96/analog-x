@@ -183,6 +183,7 @@ class HlsCandidateChipTests(unittest.TestCase):
                 "REQ-A": {"id": "REQ-A"},
                 "ALT-B": {"id": "ALT-B"},
             },
+            expected_count=2,
         )
         self.assertEqual([row[0]["scene_id"] for row in resolved], ["REQ-A", "ALT-B"])
         self.assertFalse(resolved[0][0]["mirror_fallback_applied"])
