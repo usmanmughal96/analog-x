@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:18:39+00:00",
-  "repository_commit_before_manifest_commit": "16d5d26469cb58545784c73443a42604b2bdfc66",
+  "generated_at_utc": "2026-12-25T17:19:58+00:00",
+  "repository_commit_before_manifest_commit": "e6562a74b3e651aa770973df8a2582a92e7db7dc",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 637,
-  "source_registry_sha256": "89fc7ed7340bbb7c34d68ad0c37ae84fac626de16b1cf56d16f3ace46711b332",
+  "file_count": 638,
+  "source_registry_sha256": "fd910d6f8f665826b02686f9d57a1dd5e192f6eb490428ac9e0f215ea762545f",
   "source_registry_records": [
     {
       "id": "apsco_2017_forest_carbon_project_scope_presentation",
@@ -391,14 +391,20 @@
         "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
         "data/impact/research_impact_evidence.json",
         "docs/RESEARCH_MATURITY_AND_IMPACT.md",
-        "research-impact.html"
+        "research-impact.html",
+        "scripts/ingest_meda_pressure_pilot.py",
+        "tests/test_meda_pressure_pilot.py",
+        ".github/workflows/meda-pressure-pilot.yml",
+        "data/planetary/meda_pressure_pilot.json",
+        "docs/MEDA_PRESSURE_PILOT.md"
       ],
       "limitations": [
         "A read-only PDS collection inventory has been retrieved and summarized in data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json; the full per-SOL science payload remains un-ingested. The main-branch workflow publishes the full generated inventory report.",
         "No calibrated MEDA sensor data files have yet been downloaded or decoded by this pipeline.",
         "MEDA is a single rover-site environmental record, not global Mars meteorology.",
         "Do not discard detector flags or aggregate sensor products without documented product semantics.",
-        "This catalogue integration does not validate Earth\u2013Mars process transfer or rover safety."
+        "This catalogue integration does not validate Earth\u2013Mars process transfer or rover safety.",
+        "A separate bounded derived-pressure pilot now decodes three preselected SOL products; this does not promote the calibrated-environment catalogue inventory from metadata_only."
       ]
     },
     {
@@ -1233,6 +1239,28 @@
         "Nearest-centre diagnostics to the retained 1,200-window shortlists are context only; they do not create positive/negative labels, AUC-eligible observations or validation claims.",
         "No ANALOG-X physical field observations or independent reviewer decisions are supplied by this source."
       ]
+    },
+    {
+      "id": "nasa_meda_derived_pressure_pilot",
+      "state": "partially_processed",
+      "provider": "NASA Planetary Data System / Atmospheres Node",
+      "name": "NASA Perseverance MEDA derived pressure products \u2014 bounded three-SOL pilot",
+      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
+      "doi_or_identifier": "10.17189/1522849",
+      "artifacts": [
+        "scripts/ingest_meda_pressure_pilot.py",
+        "tests/test_meda_pressure_pilot.py",
+        ".github/workflows/meda-pressure-pilot.yml",
+        "data/planetary/meda_pressure_pilot.json",
+        "docs/MEDA_PRESSURE_PILOT.md"
+      ],
+      "limitations": [
+        "One derived sensor family and three preselected sols are a processing pilot, not a representative Mars climate sample.",
+        "PRESSURE_UNCERTAINTY is empty in all three products; no calibrated fallback is used.",
+        "SOL 1322 has two 999999999 Pa readings, not equal to the PDS-documented 9999999999 missing sentinel; they are flagged, retained and unresolved.",
+        "The PDS label declares PRESSURE_UNCERTAINTY in kelvin; this source declaration is preserved without reinterpretation pending expert review.",
+        "No quality flag columns, ancillary SPICE geometry join, cross-body transfer test or Earth candidate validation is produced."
+      ]
     }
   ],
   "records": [
@@ -1724,8 +1752,8 @@
     },
     {
       "path": "data/impact/research_impact_evidence.json",
-      "size_bytes": 6318,
-      "sha256": "e60f7d0b3f19a109785bd3c16d0a06d61fe6483b391c73f50e9b28691e5f510a",
+      "size_bytes": 9248,
+      "sha256": "bfdf84b3e15a43659bcba32db527bb8c763d5e7d80ac3b096eb73d8b51915a26",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2173,6 +2201,12 @@
       "evidence_class_hint": "metadata_only"
     },
     {
+      "path": "data/planetary/meda_pressure_pilot.json",
+      "size_bytes": 49371426,
+      "sha256": "3a706837be361809d3759a54820d706d03512be237a3abe072373c6e903409b2",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/planetary/pds_search.json",
       "size_bytes": 184352,
       "sha256": "4535e03fd9a54a3c85c758b0e1246ee759e3b7e4b3de5d147ad0969ee9288c98",
@@ -2258,8 +2292,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 241574,
-      "sha256": "e2d35ea3c3e73d64a62ee2083ee9826c579f4060b22f17012751f7cc341dccbd",
+      "size_bytes": 250616,
+      "sha256": "e8497c7ed7897c5101918c4b7a1172c55cae74f9216dd6c0f04b79724ee94606",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2366,8 +2400,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 99774,
-      "sha256": "89fc7ed7340bbb7c34d68ad0c37ae84fac626de16b1cf56d16f3ace46711b332",
+      "size_bytes": 102395,
+      "sha256": "fd910d6f8f665826b02686f9d57a1dd5e192f6eb490428ac9e0f215ea762545f",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -3980,8 +4014,8 @@
     },
     {
       "path": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
-      "size_bytes": 14760,
-      "sha256": "bb55aa86028716f70996b0a514baea2bf21ead8a74a9063185761f7cdfd9e0d2",
+      "size_bytes": 16493,
+      "sha256": "5e437003f1405058d32537ea83324867b0352e2f77c2b4a4619bb1dfb3d31fe2",
       "evidence_class_hint": "method_or_documentation"
     },
     {

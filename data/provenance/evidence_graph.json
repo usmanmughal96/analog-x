@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "20514670b4f1028ff1b53b9d4e083ea976742635",
+  "source_registry_git_blob_sha1": "6c5a8967288373e4067d3602a429608a8559e88c",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -16,10 +16,10 @@
     "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
   },
   "summary": {
-    "source_count": 63,
-    "artifact_count": 120,
-    "edge_count": 172,
-    "present_artifact_count": 120,
+    "source_count": 64,
+    "artifact_count": 125,
+    "edge_count": 182,
+    "present_artifact_count": 125,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -443,7 +443,8 @@
         "No calibrated MEDA sensor data files have yet been downloaded or decoded by this pipeline.",
         "MEDA is a single rover-site environmental record, not global Mars meteorology.",
         "Do not discard detector flags or aggregate sensor products without documented product semantics.",
-        "This catalogue integration does not validate Earth–Mars process transfer or rover safety."
+        "This catalogue integration does not validate Earth–Mars process transfer or rover safety.",
+        "A separate bounded derived-pressure pilot now decodes three preselected SOL products; this does not promote the calibrated-environment catalogue inventory from metadata_only."
       ],
       "source_registry_path": "data/source_registry.json"
     },
@@ -1372,6 +1373,28 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:nasa_meda_derived_pressure_pilot",
+      "type": "source",
+      "source_id": "nasa_meda_derived_pressure_pilot",
+      "name": "NASA Perseverance MEDA derived pressure products — bounded three-SOL pilot",
+      "provider": "NASA Planetary Data System / Atmospheres Node",
+      "evidence_state": "partially_processed",
+      "evidence_state_definition": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record.",
+      "data_type": "Derived time-series atmospheric pressure records from the Mars Environmental Dynamics Analyzer",
+      "resolution": "Per-record SCLK/LMST/LTST time series at the rover; CSV and XML PDS4 label preserved per SOL",
+      "coverage": "SOL 661 (2022-12-29 to 2022-12-30), SOL 1322 (2024-11-07 to 2024-11-08), SOL 1979 (2026-09-13 to 2026-09-14); pressure sensor only",
+      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
+      "doi_or_identifier": "10.17189/1522849",
+      "limitations": [
+        "One derived sensor family and three preselected sols are a processing pilot, not a representative Mars climate sample.",
+        "PRESSURE_UNCERTAINTY is empty in all three products; no calibrated fallback is used.",
+        "SOL 1322 has two 999999999 Pa readings, not equal to the PDS-documented 9999999999 missing sentinel; they are flagged, retained and unresolved.",
+        "The PDS label declares PRESSURE_UNCERTAINTY in kelvin; this source declaration is preserved without reinterpretation pending expert review.",
+        "No quality flag columns, ancillary SPICE geometry join, cross-body transfer test or Earth candidate validation is produced."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:.github/workflows/era5-climate-crosscheck.yml",
       "type": "artifact",
       "path": ".github/workflows/era5-climate-crosscheck.yml",
@@ -1388,6 +1411,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "5d1787f7830e2e2b08fea873ba4f669c55023264",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:.github/workflows/meda-pressure-pilot.yml",
+      "type": "artifact",
+      "path": ".github/workflows/meda-pressure-pilot.yml",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "ba5cd2a21d77f7e0aec3ad167c92d1ae05108959",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1707,7 +1740,7 @@
       "path": "data/impact/research_impact_evidence.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "a91a8e8c9bcac8099f66ab8543c6f4411a5bca79",
+      "git_object_sha1": "311fda49d7eaa0fd862c59224981eafc0abc4a6a",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1908,6 +1941,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "3be465eb5dcd75d506093d9300043c92f86a1df0",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/planetary/meda_pressure_pilot.json",
+      "type": "artifact",
+      "path": "data/planetary/meda_pressure_pilot.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "da4c93e64db030dbb56d2603b4a9646c26236bb2",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2352,6 +2395,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:docs/MEDA_PRESSURE_PILOT.md",
+      "type": "artifact",
+      "path": "docs/MEDA_PRESSURE_PILOT.md",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "5c7ad89ec85126a7720d81070a55032d9a918004",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md",
       "type": "artifact",
       "path": "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md",
@@ -2377,7 +2430,7 @@
       "path": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "58d865b6fa7fc0d072fa1960b30e80b4d8d733c6",
+      "git_object_sha1": "3026956dca5708d0a25706e2adb5273b09973ec8",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2492,6 +2545,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:scripts/ingest_meda_pressure_pilot.py",
+      "type": "artifact",
+      "path": "scripts/ingest_meda_pressure_pilot.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "505480af27605a227a81d0bc7524dc036793d19f",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:scripts/validate_roman_reference_fixtures.py",
       "type": "artifact",
       "path": "scripts/validate_roman_reference_fixtures.py",
@@ -2558,6 +2621,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "0183331903ff212ac5a7a7911bc349b95dbcf4d1",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/test_meda_pressure_pilot.py",
+      "type": "artifact",
+      "path": "tests/test_meda_pressure_pilot.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "21406e9e9d99dc31634cbcf9545fb83a71448e6d",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2899,6 +2972,41 @@
       "id": "declares:nasa_meda_calibrated_environment_inventory:research-impact.html",
       "from": "source:nasa_meda_calibrated_environment_inventory",
       "to": "artifact:research-impact.html",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:scripts/ingest_meda_pressure_pilot.py",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:scripts/ingest_meda_pressure_pilot.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:tests/test_meda_pressure_pilot.py",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:tests/test_meda_pressure_pilot.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:.github/workflows/meda-pressure-pilot.yml",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:.github/workflows/meda-pressure-pilot.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:data/planetary/meda_pressure_pilot.json",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:data/planetary/meda_pressure_pilot.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_calibrated_environment_inventory:docs/MEDA_PRESSURE_PILOT.md",
+      "from": "source:nasa_meda_calibrated_environment_inventory",
+      "to": "artifact:docs/MEDA_PRESSURE_PILOT.md",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
@@ -3774,6 +3882,41 @@
       "id": "declares:usgs_terrestrial_analog_sites_reference:data/validation/known_analog_reference_cases.json",
       "from": "source:usgs_terrestrial_analog_sites_reference",
       "to": "artifact:data/validation/known_analog_reference_cases.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_derived_pressure_pilot:scripts/ingest_meda_pressure_pilot.py",
+      "from": "source:nasa_meda_derived_pressure_pilot",
+      "to": "artifact:scripts/ingest_meda_pressure_pilot.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_derived_pressure_pilot:tests/test_meda_pressure_pilot.py",
+      "from": "source:nasa_meda_derived_pressure_pilot",
+      "to": "artifact:tests/test_meda_pressure_pilot.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_derived_pressure_pilot:.github/workflows/meda-pressure-pilot.yml",
+      "from": "source:nasa_meda_derived_pressure_pilot",
+      "to": "artifact:.github/workflows/meda-pressure-pilot.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_derived_pressure_pilot:data/planetary/meda_pressure_pilot.json",
+      "from": "source:nasa_meda_derived_pressure_pilot",
+      "to": "artifact:data/planetary/meda_pressure_pilot.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_meda_derived_pressure_pilot:docs/MEDA_PRESSURE_PILOT.md",
+      "from": "source:nasa_meda_derived_pressure_pilot",
+      "to": "artifact:docs/MEDA_PRESSURE_PILOT.md",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }
