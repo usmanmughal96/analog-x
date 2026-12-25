@@ -5,10 +5,10 @@ ANALOG-X is a public research prototype for task-specific Earth–Moon–Mars an
 ## A sensible first contribution
 
 1. Start with the [seven-slide project demo](https://usmanmughal96.github.io/analog-x/demo.html) and [research maturity / impact audit](RESEARCH_MATURITY_AND_IMPACT.md).
-2. Choose one bounded workstream: USGS aeolian process reproduction, a selected lunar product QA check, the Mars MEDA catalogue audit, ERA5 climate sensitivity or one Pakistan field-rehearsal protocol.
-3. Pin the repository commit and source version. Preserve DOI, licence, retrieval date, byte count and source checksum where the data are downloadable.
-4. Run the relevant test or script from the repository. Record environment, commands, warnings, exclusions and failed cases.
-5. Submit a reproducible correction or comparison as a GitHub issue or pull request. Include the evidence and method; do not submit unsupported analogue labels.
+2. Choose one bounded workstream: USGS aeolian process reproduction, a selected lunar product QA check, the MEDA three-SOL derived-pressure pilot, ERA5 climate sensitivity or one Pakistan field-rehearsal protocol.
+3. For the MEDA pilot, reproduce SOL 661, 1322 and 1979, preserve the PDS label units and time bounds, and inspect the two unexplained SOL 1322 pressure extremes plus the empty uncertainty column. Do not silently recode either issue.\n4. Pin the repository commit and source version. Preserve DOI, licence, retrieval date, byte count and source checksum where the data are downloadable.
+5. Run the relevant test or script from the repository. Record environment, commands, warnings, exclusions and failed cases.
+6. Submit a reproducible correction or comparison as a GitHub issue or pull request. Include the evidence and method; do not submit unsupported analogue labels.
 
 ## Data and contribution rules
 
