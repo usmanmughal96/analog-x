@@ -184,8 +184,12 @@ def sign_asset_href(href: str, timeout: int = 60) -> str:
     return signed
 
 
-def fetch_pc_items(candidates: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Fetch selected items from the Planetary Computer mirror by exact granule ID."""
+def fetch_pc_items(
+    candidates: list[dict[str, Any]],
+    *,
+    allow_missing: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Fetch candidate items by exact granule ID; optionally return partial mirror coverage."""
     grouped: dict[str, list[str]] = {}
     for candidate in candidates:
         collection = planet_computer_collection(candidate["collection"])
@@ -209,7 +213,7 @@ def fetch_pc_items(candidates: list[dict[str, Any]]) -> dict[str, dict[str, Any]
         row["scene_id"] for row in candidates
         if row["scene_id"] not in found and row["scene_id"].casefold() not in found
     ]
-    if missing:
+    if missing and not allow_missing:
         raise HLSChipError("Planetary Computer mirror omitted selected granules: " + ", ".join(missing[:8]))
     return found
 
@@ -321,6 +325,131 @@ def load_candidate_rows(inventory: dict[str, Any], sites: dict[str, Any]) -> lis
     return rows
 
 
+def season_year_from_date(date_value: str) -> tuple[str, int]:
+    date = datetime.strptime(date_value, "%Y-%m-%d").date()
+    month = date.month
+    if month in (12, 1, 2):
+        return "DJF", date.year + (1 if month == 12 else 0)
+    if month in (3, 4, 5):
+        return "MAM", date.year
+    if month in (6, 7, 8):
+        return "JJA", date.year
+    return "SON", date.year
+
+
+def load_mirror_fallback_candidates(
+    inventory: dict[str, Any],
+    sites: dict[str, Any],
+    selected: dict[str, Any],
+    *,
+    excluded_scene_ids: set[str] | None = None,
+    limit: int = 12,
+) -> list[dict[str, Any]]:
+    """Find same-site/tile/collection/season alternatives for a missing mirror item."""
+    site_id = selected["site_id"]
+    site = sites.get(site_id)
+    site_inventory = inventory.get("sites", {}).get(site_id)
+    if not isinstance(site, dict) or not isinstance(site_inventory, dict):
+        raise HLSChipError(f"Missing site metadata for HLS fallback: {site_id}")
+    tile_id = selected.get("tile_id")
+    if not tile_id:
+        parts = selected["scene_id"].split(".")
+        tile_id = parts[2] if len(parts) > 2 else None
+    if not tile_id:
+        raise HLSChipError(f"Cannot determine MGRS tile for {selected['scene_id']}")
+
+    excluded = excluded_scene_ids or set()
+    selected_date = datetime.strptime(selected["date"], "%Y-%m-%d").date()
+    alternatives: list[dict[str, Any]] = []
+    for scene in site_inventory.get("scenes", []):
+        scene_id = scene.get("id")
+        date_value = scene.get("date")
+        if not isinstance(scene_id, str) or not isinstance(date_value, str):
+            continue
+        parts = scene_id.split(".")
+        if len(parts) < 4 or parts[2] != tile_id:
+            continue
+        if scene.get("collection") != selected["collection"]:
+            continue
+        if scene_id in excluded or scene_id == selected["scene_id"]:
+            continue
+        season, season_year = season_year_from_date(date_value)
+        if season != selected["season"]:
+            continue
+        alternatives.append({
+            "site_id": site_id,
+            "site_name": selected.get("site_name", site.get("name", site_id)),
+            "longitude": float(site["longitude"]),
+            "latitude": float(site["latitude"]),
+            "season": season,
+            "season_year": season_year,
+            "scene_id": scene_id,
+            "date": date_value,
+            "collection": scene["collection"],
+            "tile_id": tile_id,
+            "scene_level_cloud_cover_percent": float(scene.get("cloud_cover_percent_scene_level", 100.0)),
+        })
+
+    alternatives.sort(key=lambda row: (
+        row["season_year"] != selected["season_year"],
+        row["scene_level_cloud_cover_percent"] >= 20.0,
+        abs((datetime.strptime(row["date"], "%Y-%m-%d").date() - selected_date).days),
+        row["scene_level_cloud_cover_percent"],
+        -datetime.strptime(row["date"], "%Y-%m-%d").date().toordinal(),
+    ))
+    return alternatives[:max(0, limit)]
+
+
+def resolve_mirror_candidates(
+    candidates: list[dict[str, Any]],
+    fallback_candidates: dict[str, list[dict[str, Any]]],
+    pc_items: dict[str, dict[str, Any]],
+) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """Resolve each requested scene to an exact mirror item or a logged same-season fallback."""
+    requested_ids = {row["scene_id"] for row in candidates}
+    used_ids: set[str] = set()
+    resolved: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for candidate in candidates:
+        requested_id = candidate["scene_id"]
+        item = pc_items.get(requested_id) or pc_items.get(requested_id.casefold())
+        if isinstance(item, dict) and requested_id not in used_ids:
+            chosen = dict(candidate)
+            chosen["requested_scene_id"] = requested_id
+            chosen["mirror_fallback_applied"] = False
+            chosen["mirror_fallback_reason"] = None
+            chosen["mirror_fallback_options_checked"] = 0
+            selected_item = item
+        else:
+            options = fallback_candidates.get(requested_id, [])
+            chosen = None
+            selected_item = None
+            for option in options:
+                alternative_id = option["scene_id"]
+                if alternative_id in requested_ids or alternative_id in used_ids:
+                    continue
+                alternative_item = pc_items.get(alternative_id) or pc_items.get(alternative_id.casefold())
+                if isinstance(alternative_item, dict):
+                    chosen = dict(option)
+                    selected_item = alternative_item
+                    chosen["requested_scene_id"] = requested_id
+                    chosen["mirror_fallback_applied"] = True
+                    chosen["mirror_fallback_reason"] = "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected"
+                    chosen["mirror_fallback_options_checked"] = len(options)
+                    break
+            if chosen is None or selected_item is None:
+                raise HLSChipError(f"No mirror-available same-season fallback for requested HLS granule {requested_id}")
+
+        selected_id = chosen["scene_id"]
+        if selected_id in used_ids:
+            raise HLSChipError(f"Planetary Computer fallback reused a scene ID: {selected_id}")
+        used_ids.add(selected_id)
+        resolved.append((chosen, selected_item))
+
+    if len(resolved) != 16 or len(used_ids) != 16:
+        raise HLSChipError("Mirror resolution must produce exactly 16 unique seasonal scene IDs")
+    return resolved
+
+
 def load_reusable_pilot(
     inventory_path: Path,
     sites_path: Path,
@@ -342,6 +471,8 @@ def load_reusable_pilot(
     if sampling.get("inventory_sha256") != sha256_file(inventory_path):
         return None
     if sampling.get("sites_sha256") != sha256_file(sites_path):
+        return None
+    if sampling.get("processor_sha256") != sha256_file(Path(__file__)):
         return None
     if processing.get("chip_count") != 16 or processing.get("unique_scene_ids") != 16:
         return None
@@ -417,15 +548,29 @@ def run(
         update_registry(registry_path, reusable["generated_at_utc"], reusable)
         return reusable
     candidates = load_candidate_rows(inventory, sites)
-    pc_items = fetch_pc_items(candidates)
+    requested_ids = {row["scene_id"] for row in candidates}
+    pc_items = fetch_pc_items(candidates, allow_missing=True)
+    missing_candidates = [
+        row for row in candidates
+        if row["scene_id"] not in pc_items and row["scene_id"].casefold() not in pc_items
+    ]
+    fallback_candidates = {
+        row["scene_id"]: load_mirror_fallback_candidates(
+            inventory, sites, row, excluded_scene_ids=requested_ids, limit=12,
+        )
+        for row in missing_candidates
+    }
+    fallback_pool = [
+        option for options in fallback_candidates.values() for option in options
+    ]
+    if fallback_pool:
+        pc_items.update(fetch_pc_items(fallback_pool, allow_missing=True))
+    resolved_candidates = resolve_mirror_candidates(candidates, fallback_candidates, pc_items)
 
     arrays: dict[str, np.ndarray] = {}
     chip_rows: list[dict[str, Any]] = []
-    for candidate in candidates:
+    for candidate, item in resolved_candidates:
         scene_id = candidate["scene_id"]
-        item = pc_items.get(scene_id) or pc_items.get(scene_id.casefold())
-        if not isinstance(item, dict):
-            raise HLSChipError(f"Missing Planetary Computer item for {scene_id}")
         expected_collection = planet_computer_collection(candidate["collection"])
         if item.get("collection") != expected_collection:
             raise HLSChipError(f"Planetary Computer collection mismatch for {scene_id}")
@@ -569,8 +714,23 @@ def run(
             "inventory_source": "data/pakistan/hls_temporal_inventory.json",
             "inventory_sha256": sha256_file(inventory_path),
             "sites_sha256": sha256_file(sites_path),
-            "season_year": 2026,
+            "processor_sha256": sha256_file(Path(__file__)),
+            "requested_season_year": 2026,
+            "actual_season_years": sorted({row["season_year"] for row in chip_rows}),
             "site_count": 4,
+            "mirror_fallback_count": sum(bool(row["mirror_fallback_applied"]) for row in chip_rows),
+            "mirror_fallback_policy": "If a preferred CMR granule is absent from the Planetary Computer mirror, use the lowest-cloud same-site/tile/collection/season candidate closest in date, preferring the requested season-year; log both requested and selected IDs.",
+            "mirror_fallbacks": [
+                {
+                    "site_id": row["site_id"],
+                    "season": row["season"],
+                    "requested_scene_id": row["requested_scene_id"],
+                    "selected_scene_id": row["scene_id"],
+                    "selected_date": row["date"],
+                    "reason": row["mirror_fallback_reason"],
+                }
+                for row in chip_rows if row["mirror_fallback_applied"]
+            ],
             "chip_count": len(chip_rows),
             "unique_scene_ids": len({row["scene_id"] for row in chip_rows}),
             "candidate_frame_slots": len(chip_rows),
@@ -610,8 +770,9 @@ def run(
         },
         "interpretation": (
             "Bounded pixel-processing pilot: 16 128x128 chips, six common surface-reflectance bands "
-            "and Fmask-derived masks. This is not a representative time series, ground-truth validation, "
-            "material classification, analogue verdict, or a Prithvi/JEPA model run."
+            "and Fmask-derived masks. Any mirror-availability substitution is logged at scene level and "
+            "preserves the same site, tile, collection and season. This is not a representative time series, "
+            "ground-truth validation, material classification, analogue verdict, or a Prithvi/JEPA model run."
         ),
         "chips": chip_rows,
         "output": {
