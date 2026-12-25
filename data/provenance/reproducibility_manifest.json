@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T11:35:06+00:00",
-  "repository_commit_before_manifest_commit": "168c4ae13f60f4164f6b6fa6531df342bcff301a",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-25T11:35:29+00:00",
+  "repository_commit_before_manifest_commit": "9795215a39bbd48056e57f83b6bf8f7158e2cf6d",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -2227,8 +2227,8 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 378703,
-      "sha256": "54d1bb2ff6cf56aedfac8262fa1448d485275784160878f7b40c2f053fd22fbf",
+      "size_bytes": 376928,
+      "sha256": "3e4b80b404ff256c91130a24f179721ccde7005e09da3e07571d8658f6c802d7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2612,7 +2612,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "503620310170f15d5f95601be2b2e199f400a5a11ec80db0f695e011a291e5ed",
+      "sha256": "f64e5ceb5a275535beec4126297c801146c14bface70225ec4322c5e036a8968",
       "evidence_class_hint": "processed_or_derived"
     },
     {
