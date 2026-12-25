@@ -424,7 +424,11 @@
         "tests/test_meda_catalog.py",
         ".github/workflows/ingest-meda-catalog.yml",
         "data/planetary/meda_catalog_inventory.json",
-        "docs/MARS_MEDA_EVIDENCE_PIPELINE.md"
+        "docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
+        "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
+        "data/impact/research_impact_evidence.json",
+        "docs/RESEARCH_MATURITY_AND_IMPACT.md",
+        "research-impact.html"
       ],
       "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
       "doi_or_identifier": "10.17189/1522849",
@@ -434,7 +438,8 @@
         "MEDA is a single rover-site environmental record, not global Mars meteorology.",
         "Do not discard detector flags or aggregate sensor products without documented product semantics.",
         "This catalogue integration does not validate Earth–Mars process transfer or rover safety."
-      ]
+      ],
+      "description": "NASA PDS v17.0 calibrated-environment collection inventory audited 25 Dec 2026: 11,429 unique product LIDs across 1,862 sols; no sensor measurement rows downloaded or decoded."
     },
     {
       "id": "nasa_mola",
