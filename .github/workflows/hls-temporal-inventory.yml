@@ -1,0 +1,88 @@
+name: Discover NASA HLS v2 temporal metadata for Pakistan candidate windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hls-temporal-inventory.yml"
+      - "scripts/discover_hls_temporal_inventory.py"
+      - "tests/test_hls_temporal_inventory.py"
+      - "scripts/sites.json"
+      - "docs/HLS_TEMPORAL_INVENTORY.md"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/hls-temporal-inventory.yml"
+      - "scripts/discover_hls_temporal_inventory.py"
+      - "tests/test_hls_temporal_inventory.py"
+      - "scripts/sites.json"
+      - "docs/HLS_TEMPORAL_INVENTORY.md"
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  offline-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and test HLS inventory contracts
+        run: |
+          python -m py_compile scripts/discover_hls_temporal_inventory.py
+          python -m unittest tests.test_hls_temporal_inventory -v
+
+  discover:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and test HLS inventory contracts
+        run: |
+          python -m py_compile scripts/discover_hls_temporal_inventory.py
+          python -m unittest tests.test_hls_temporal_inventory -v
+      - name: Query NASA CMR-STAC HLS v2.0 metadata
+        run: python scripts/discover_hls_temporal_inventory.py
+      - name: Enforce metadata-only claim boundaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/pakistan/hls_temporal_inventory.json").read_text(encoding="utf-8"))
+          assert report["evidence_state"] == "metadata_only"
+          assert report["scope"]["site_count"] == 4
+          assert report["scope"]["total_scene_records_across_site_searches"] >= 1
+          assert report["scope"]["reflectance_pixels_downloaded"] == 0
+          assert report["scope"]["qa_pixels_decoded"] == 0
+          assert report["scope"]["jepa_or_prithvi_inference_runs"] == 0
+          assert all(not row["pagination_truncated"] for row in report["sites"].values())
+          registry = json.loads(Path("data/source_registry.json").read_text(encoding="utf-8"))
+          source = next(x for x in registry["sources"] if x["id"] == "nasa_hls_v2_temporal_inventory")
+          assert source["state"] == "metadata_only"
+          print(json.dumps(report["scope"], indent=2))
+          PY
+      - name: Commit HLS metadata inventory and provenance source record
+        run: |
+          bash scripts/commit_generated_data.sh             "Add NASA HLS v2 temporal metadata inventory"             data/pakistan/hls_temporal_inventory.json             data/source_registry.json
