@@ -25,6 +25,15 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertEqual(payload["demonstrated_global_research_footprint"]["antarctic_usap_dataset_references"], 6)
         self.assertEqual(payload["demonstrated_global_research_footprint"]["additional_2026_usgs_aeolian_references"], 2)
         self.assertEqual(payload["downstream_worldwide_impact"]["verified_impact_records"], [])
+        provenance = footprint["provenance_graph"]
+        self.assertEqual(provenance["registered_sources"], 63)
+        self.assertEqual(provenance["unique_artifact_paths"], 116)
+        self.assertEqual(provenance["present_artifact_paths"], 116)
+        self.assertEqual(provenance["missing_artifact_paths"], 0)
+        meda = footprint["meda_catalogue_pipeline"]
+        self.assertEqual(meda["pds_collection_version"], "17.0")
+        self.assertFalse(meda["inventory_downloaded"])
+        self.assertEqual(meda["sensor_measurement_rows_decoded"], 0)
         schema = json.loads((ROOT / "data/impact/impact_event_schema.json").read_text(encoding="utf-8"))
         self.assertIn("third_party_reproduction", schema["properties"]["event_type"]["enum"])
         self.assertIn("independently_confirmed", schema["properties"]["verification_state"]["enum"])
@@ -36,6 +45,9 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn("worldwide impact is not yet verified", html)
         self.assertIn("no auditable record", html)
         self.assertIn("researcher onboarding", html)
+        self.assertIn("116 / 116", html)
+        self.assertIn("63", html)
+        self.assertIn("not yet been retrieved", html)
         self.assertNotIn("impact proven worldwide", html)
         self.assertNotIn("nasa endorsed", html)
 
