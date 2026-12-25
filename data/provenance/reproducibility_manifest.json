@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T18:31:32+00:00",
-  "repository_commit_before_manifest_commit": "29ac0ca2e91e2d5601bbf347940bf270980d1bc5",
+  "generated_at_utc": "2026-12-25T18:32:00+00:00",
+  "repository_commit_before_manifest_commit": "49247f2e52ffeeb5d32741d8f3748196476c9cf2",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -2324,7 +2324,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 258891,
-      "sha256": "5f00848ed6c3c049a1ef122c7c306008aafa82013249b26c8e8ea6be18589bc2",
+      "sha256": "624372296bbbd18329bcbcd15a9cc4d546d0340d74d0512163316e09e0f5a5cd",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2882,7 +2882,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "0353bcf1262357da68f3c8d9d6a45d48478688344562c9c8489658f4103aae2f",
+      "sha256": "499c78f57d248f332becdfdf52219e350aa05f7b94b06bc6ffd5ebefda007bcf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
