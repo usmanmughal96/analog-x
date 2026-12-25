@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T18:58:39+00:00",
-  "repository_commit_before_manifest_commit": "9b91a51cd926e9db138f682158731d10afb5dc09",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-25T19:40:33+00:00",
+  "repository_commit_before_manifest_commit": "a802053ec2895e93f92f85eef9ddaf06dc166756",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 649,
+  "file_count": 650,
   "source_registry_sha256": "92c4ea14978177e43fd9db0b3e8b08199a80a9858bcaaa54734f8270c4c84948",
   "source_registry_records": [
     {
@@ -1291,8 +1291,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 104743,
-      "sha256": "d0c3459f8ca769419c39b53cb2d572a0128b2b6d2f5433e5243ad6db7fb0e05a",
+      "size_bytes": 104819,
+      "sha256": "1b2e0d7d011289f04f87c0268a65bceabfc13eedc8b5182a826c9e01a8397157",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1303,8 +1303,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 77648,
-      "sha256": "6139862deef535a90c3086c0e62edd40697536e40d24be5ca4bb1897d45495d7",
+      "size_bytes": 77081,
+      "sha256": "686ec1cc19d0a6e6e688a25fa081e63bc09b39b2956a0164cf02694923d8a7ec",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1405,8 +1405,8 @@
     },
     {
       "path": "data/awards/2026_global_award_alignment.json",
-      "size_bytes": 19903,
-      "sha256": "068548f789b146145078bbbca5adbc756419ef8fe960d223c064adeadeb6f987",
+      "size_bytes": 21911,
+      "sha256": "272384337731fc2d2b3b4f5e914fcf6d6e5ce8b46c66151f0369dd36b94ab459",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2425,8 +2425,8 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 387870,
-      "sha256": "72d4979026a7873b041ab32d12692f0cb8b7c32617c0caf91a35a117bcebbccb",
+      "size_bytes": 388427,
+      "sha256": "d2c96a3d8a91dd0c0f99c62cdeb32400aaa64c8a3720ddeb36800d1fe0a19358",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2822,7 +2822,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "085a32b32c369c3aa24c975edfb1cd6375a2c081aff8bbefbffa0438da28dcd2",
+      "sha256": "56aa8a226cb4beaf0d3ca0115a140e363256cf39329ae8bb1cd4cc0f09db6722",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -4182,6 +4182,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/VALIDATION_FIRST_RESEARCH_PLAN.md",
+      "size_bytes": 13758,
+      "sha256": "ecfc7af394f677d1ba309322a51c8caaa48adcd158a130c942104769714d00cf",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/agents/analogx-overnight.md",
       "size_bytes": 5158,
       "sha256": "5c377dcedf9dcdadcc67c9583f65e065d7f42120a11c353d8eb0f735f7e33811",
@@ -4369,8 +4375,8 @@
     },
     {
       "path": ".github/workflows/global-ranking-release.yml",
-      "size_bytes": 45070,
-      "sha256": "aeaa57102a3376d77b59c121e11ae09346ddc2c7bb7a1650ddf8a41857d99ef4",
+      "size_bytes": 45638,
+      "sha256": "0d164bb01e1d3505788f3c57434dde3a257cc4098a17fa52cb503b36aea1e5d1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4519,8 +4525,8 @@
     },
     {
       "path": ".github/workflows/science-library-content-audit.yml",
-      "size_bytes": 4306,
-      "sha256": "2306351b1a59f688e03cf9e6177b7f2d9c90d8a468897f7ac647f93f4d43ae92",
+      "size_bytes": 4307,
+      "sha256": "631a932c6c713110dc03757384622e80dcd0c07485463e36d2e34c588286021a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
