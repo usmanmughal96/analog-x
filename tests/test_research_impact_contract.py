@@ -57,11 +57,11 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn('"./research-impact.html"', service_worker)
         index_page = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="./research-impact.html"', index_page)
-        self.assertIn("116 / 116", html)
+        self.assertIn("116/116", html)
         self.assertIn("63", html)
         self.assertIn("11,429 · 1,862", html)
         self.assertIn("63 · 116/116", html)
-        self.assertIn("no calibrated sensor rows decoded", html)
+        self.assertIn("no calibrated sensor rows have been downloaded or decoded", html)
         self.assertNotIn("impact proven worldwide", html)
         self.assertNotIn("nasa endorsed", html)
 
@@ -75,7 +75,7 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         self.assertIn("RESEARCH IMPACT", slides[6])
         self.assertIn("Worldwide downstream adoption is not yet verified", slides[6])
-        self.assertIn("11,429 catalogue product IDs across 1,862 sols", slides[6])
+        self.assertIn("catalogue audit now records 11,429 product IDs across 1,862 sols", slides[6])
 
 
 if __name__ == "__main__":
