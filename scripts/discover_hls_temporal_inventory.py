@@ -156,7 +156,7 @@ def summarize_cmr_granule(item: dict[str, Any]) -> dict[str, Any]:
         "C2021957295-LPCLOUD": "HLSS30.v2.0",
     }.get(collection_id, str(collection_id or "unknown"))
     cloud = _number(item.get("cloud_cover"))
-    match = re.search(r"\\.T([A-Z0-9]+)\\.", granule_id)
+    match = re.search(r"\.T([A-Z0-9]+)\.", granule_id)
     related = item.get("links") or item.get("related_urls") or []
     asset_keys = []
     if isinstance(related, list):
