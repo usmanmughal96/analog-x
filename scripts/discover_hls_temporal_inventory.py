@@ -162,7 +162,7 @@ def summarize_cmr_granule(item: dict[str, Any]) -> dict[str, Any]:
             cloud = _number(float(cloud_raw.strip()))
         except ValueError:
             cloud = None
-    match = re.search(r"\.T([A-Z0-9]+)\.", granule_id)
+    match = re.search(r"\.(T[A-Z0-9]+)\.", granule_id)
     related = item.get("links") or item.get("related_urls") or []
     asset_keys = []
     if isinstance(related, list):
@@ -292,7 +292,7 @@ def build_seasonal_candidate_set(scenes: list[dict[str, Any]],
             continue
         tile = scene.get("tile_id")
         if not tile:
-            match = re.search(r"\.T([A-Z0-9]+)\.", item_id)
+            match = re.search(r"\.(T[A-Z0-9]+)\.", item_id)
             tile = match.group(1) if match else None
         collection = scene.get("collection")
         if not tile or not isinstance(collection, str):
