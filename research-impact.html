@@ -71,6 +71,34 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
  </div>
 
  <section>
+  <h2>Reproducibility and source traceability</h2>
+  <p class="sub">The provenance graph is rebuilt from the same registered source snapshot. Its links say which artefact a source record names; they do not assert that an artefact proves a scientific claim.</p>
+  <div class="grid">
+   <div class="card"><div class="num">63</div><div class="label">Registered research-source records</div></div>
+   <div class="card"><div class="num">116 / 116</div><div class="label">Declared artifact paths present in the repository</div></div>
+   <div class="card"><div class="num">168</div><div class="label">Explicit source-to-artifact links</div></div>
+  </div>
+  <div class="softbox">
+   <strong>Interpretation boundary:</strong> 0 missing artifact paths; 0 scientific claim nodes; 0 inferred supports/contradicts edges. This is repository traceability, not proof of scientific accuracy or independence.
+  </div>
+ </section>
+
+ <section>
+  <h2>New planetary and Antarctic source references</h2>
+  <div class="two">
+   <div class="softbox">
+    <h3>NASA Perseverance MEDA</h3>
+    <p>PDS calibrated-environment collection version <strong>17.0</strong> is documented as a 25 December 2026 catalogue snapshot, spanning 19 February 2021 to 14 September 2026 in that version. The inventory has not yet been retrieved by ANALOG-X; no product LIDs, per-SOL measurements or science summaries are claimed.</p>
+    <p class="small">Future ingestion must exclude relative-humidity products before Sol 63 and wind products before Sol 36 from science analysis, and preserve missing values and product flags.</p>
+   </div>
+   <div class="softbox">
+    <h3>Six Antarctic USAP-DC references</h3>
+    <p>Catalogued topics include soil temperature/moisture/conductivity, surface-water chemistry, perchlorate/water activity, soil aluminium, drone reflectance and laboratory field capacity. All six are metadata-verified; all six raw payloads remain un-ingested in ANALOG-X.</p>
+   </div>
+  </div>
+ </section>
+
+ <section>
   <h2>Research maturity</h2>
   <p class="sub">A project-defined R0–R5 scale is used for planning. It is not a NASA Technology Readiness Level, institutional certification, or external scientific assessment.</p>
   <table>
