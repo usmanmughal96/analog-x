@@ -142,20 +142,20 @@
     "antarctic_usap_dataset_references": 6,
     "provenance_graph": {
       "registered_sources": 65,
-      "unique_artifact_paths": 130,
-      "declared_artifact_links": 187,
-      "present_artifact_paths": 130,
+      "unique_artifact_paths": 132,
+      "declared_artifact_links": 189,
+      "present_artifact_paths": 132,
       "missing_artifact_paths": 0,
       "claim_nodes": 0,
       "inferred_scientific_support_or_contradiction_edges": 0,
-      "interpretation": "Latest generated repository graph: 65 registered sources, 130 present artefact paths, 187 declared source-to-artifact links and zero missing paths. These links establish traceability only, not scientific claim validation or independence."
+      "interpretation": "Latest generated repository graph: 65 registered sources, 132 present artifact paths, 189 declared source-to-artifact links and zero missing paths. These links establish traceability only, not scientific claim validation or independence."
     },
     "hls_temporal_inventory": {
       "status": "metadata_only",
       "provider": "NASA LP DAAC / Earthdata Common Metadata Repository",
       "collections": [
-        "HLSL30.v2.0",
-        "HLSS30.v2.0"
+        "HLSL30_2.0",
+        "HLSS30_2.0"
       ],
       "resolution_m": 30,
       "temporal_range": [
@@ -239,14 +239,159 @@
       "qa_pixels_decoded": 0,
       "spectral_indices_computed": 0,
       "jepa_or_prithvi_inference_runs": 0,
-      "interpretation": "Multi-date acquisition metadata around four representative Pakistan coordinates. Per-site scene hits overlap across buffers; 5,691 is the unique scene-ID count across the four searches. Scene-level cloud metadata is not a pixel-level QA mask. No reflectance pixels, field boundaries, indices, or model inference are claimed.",
+      "interpretation": "Multi-date acquisition metadata around four representative Pakistan coordinates. Per-site scene hits overlap across buffers; 5,691 is the unique scene-ID count across the four searches. Four metadata-only DJF/MAM/JJA/SON candidate slots are listed per site for season-year 2026; three sites have all four scene-level cloud values below 20%, while Hispar's DJF candidate is 47%. The 16 selected granule IDs are distinct across sites. Scene-level cloud metadata is not a pixel-level QA mask. No reflectance pixels, field boundaries, indices, or model inference are claimed.",
       "artifacts": [
         "data/pakistan/hls_temporal_inventory.json",
         "scripts/discover_hls_temporal_inventory.py",
         "tests/test_hls_temporal_inventory.py",
         ".github/workflows/hls-temporal-inventory.yml",
         "docs/HLS_TEMPORAL_INVENTORY.md"
-      ]
+      ],
+      "seasonal_candidate_frame_slots": 16,
+      "seasonal_candidate_unique_scene_ids": 16,
+      "seasonal_candidate_duplicate_site_slots": 0,
+      "site_pairs_with_shared_candidate_scenes": 0,
+      "candidate_season_year": 2026,
+      "sites_with_four_season_metadata_candidates": 4,
+      "sites_with_four_low_scene_cloud_candidates": 3,
+      "seasonal_candidates_by_site": {
+        "koh": {
+          "tile_id": "T41RMN",
+          "collection": "HLSL30_2.0",
+          "season_year": 2026,
+          "low_scene_cloud_frames": 4,
+          "scenes": [
+            {
+              "season": "DJF",
+              "date": "2025-12-22",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMN.2025356T062040.v2.0"
+            },
+            {
+              "season": "MAM",
+              "date": "2026-03-04",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMN.2026063T062011.v2.0"
+            },
+            {
+              "season": "JJA",
+              "date": "2026-06-08",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMN.2026159T061920.v2.0"
+            },
+            {
+              "season": "SON",
+              "date": "2026-09-04",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMN.2026247T062011.v2.0"
+            }
+          ]
+        },
+        "chagai_small_playas": {
+          "tile_id": "T41RMM",
+          "collection": "HLSS30_2.0",
+          "season_year": 2026,
+          "low_scene_cloud_frames": 4,
+          "scenes": [
+            {
+              "season": "DJF",
+              "date": "2025-12-02",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.S30.T41RMM.2025336T063241.v2.0"
+            },
+            {
+              "season": "MAM",
+              "date": "2026-05-21",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.S30.T41RMM.2026141T062631.v2.0"
+            },
+            {
+              "season": "JJA",
+              "date": "2026-06-02",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.S30.T41RMM.2026153T063321.v2.0"
+            },
+            {
+              "season": "SON",
+              "date": "2026-09-03",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.S30.T41RMM.2026246T062629.v2.0"
+            }
+          ]
+        },
+        "hamun_i_mashkel": {
+          "tile_id": "T41RMM",
+          "collection": "HLSL30_2.0",
+          "season_year": 2026,
+          "low_scene_cloud_frames": 4,
+          "scenes": [
+            {
+              "season": "DJF",
+              "date": "2025-12-07",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMM.2025341T061444.v2.0"
+            },
+            {
+              "season": "MAM",
+              "date": "2026-03-28",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMM.2026087T062034.v2.0"
+            },
+            {
+              "season": "JJA",
+              "date": "2026-06-01",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMM.2026152T061333.v2.0"
+            },
+            {
+              "season": "SON",
+              "date": "2026-09-04",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.L30.T41RMM.2026247T062035.v2.0"
+            }
+          ]
+        },
+        "hispar_glacier": {
+          "tile_id": "T43SEV",
+          "collection": "HLSS30_2.0",
+          "season_year": 2026,
+          "low_scene_cloud_frames": 3,
+          "scenes": [
+            {
+              "season": "DJF",
+              "date": "2025-12-12",
+              "scene_level_cloud_cover_percent": 47,
+              "scene_id": "HLS.S30.T43SEV.2025346T055251.v2.0"
+            },
+            {
+              "season": "MAM",
+              "date": "2026-05-29",
+              "scene_level_cloud_cover_percent": 19,
+              "scene_id": "HLS.S30.T43SEV.2026149T054631.v2.0"
+            },
+            {
+              "season": "JJA",
+              "date": "2026-06-25",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.S30.T43SEV.2026176T053641.v2.0"
+            },
+            {
+              "season": "SON",
+              "date": "2026-11-17",
+              "scene_level_cloud_cover_percent": 0,
+              "scene_id": "HLS.S30.T43SEV.2026321T055241.v2.0"
+            }
+          ]
+        }
+      },
+      "inter_site_candidate_overlap": {
+        "candidate_frame_slots": 16,
+        "unique_scene_ids": 16,
+        "duplicate_site_slots": 0,
+        "site_pairs_with_shared_scenes": 0,
+        "shared_scene_ids_by_site_pair": {},
+        "interpretation": "All 16 selected site-season granule IDs are distinct. Chagai small playas and Hamun-i-Mashkel share MGRS tile T41RMM but use different HLS collections (S30 and L30) and do not reuse the same granules."
+      }
     },
     "era5_climate_crosscheck": {
       "status": "processed_diagnostic_only",
