@@ -63,20 +63,21 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="card"><div class="num">10</div><div class="label">Curated Earth research environments in the transferability pack</div></div>
   <div class="card"><div class="num">41 · 9</div><div class="label">Experiment pathways across nine task tracks</div></div>
   <div class="card"><div class="num">6</div><div class="label">Antarctic USAP references metadata-verified; all six raw payloads not ingested</div></div>
-  <div class="card"><div class="num">11,429 · 1,862</div><div class="label">NASA PDS MEDA product LIDs · distinct SOLs; inventory metadata only</div></div>
-  <div class="card"><div class="num">63 · 120/120</div><div class="label">Registered source records · provenance artifact paths present (172 declared links)</div></div>
+  <div class="card"><div class="num">11,429 · 1,862</div><div class="label">NASA PDS calibrated MEDA product LIDs · distinct SOLs; catalogue metadata only</div></div>
+  <div class="card"><div class="num">166,248 · 3</div><div class="label">Decoded derived-pressure MEDA rows · preselected SOLs; partially processed</div></div>
+  <div class="card"><div class="num">64 · 120/120</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
  </div>
 
  <div class="goodbox">
   <h3>What is demonstrated today</h3>
-  A public, reproducible research footprint: global terrain discovery, selected lunar/Martian product analysis, a NASA PDS MEDA v17.0 inventory audit (11,429 product LIDs across 1,862 sols, no sensor rows decoded), real external USGS process-data reproductions, six metadata-verified USAP references, testable workflows and explicit limitations. The 45 PAAD locations are source reference centres, not ANALOG-X field sites, ground-truth labels or verified polygons.
+  A public, reproducible research footprint: global terrain discovery, selected lunar/Martian product analysis, a NASA PDS MEDA v17.0 calibrated catalogue audit (11,429 product LIDs across 1,862 sols, metadata only) plus a separate derived-pressure pilot that decoded 166,248 rows across three sols, real external USGS process-data reproductions, six metadata-verified USAP references, testable workflows and explicit limitations. The 45 PAAD locations are source reference centres, not ANALOG-X field sites, ground-truth labels or verified polygons.
  </div>
 
  <section>
   <h2>Reproducibility and source traceability</h2>
   <p class="sub">The provenance graph is rebuilt from the same registered source snapshot. Its links say which artefact a source record names; they do not assert that an artefact proves a scientific claim.</p>
   <div class="grid">
-   <div class="card"><div class="num">63</div><div class="label">Registered research-source records</div></div>
+   <div class="card"><div class="num">64</div><div class="label">Registered research-source records</div></div>
    <div class="card"><div class="num">120 / 120</div><div class="label">Declared artifact paths present in the repository</div></div>
    <div class="card"><div class="num">172</div><div class="label">Explicit source-to-artifact links</div></div>
   </div>
@@ -90,8 +91,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="two">
    <div class="softbox">
     <h3>NASA Perseverance MEDA</h3>
-    <p>PDS calibrated-environment collection version <strong>17.0</strong> was audited on 25 December 2026. Its 1.14 MB inventory contains <strong>11,429 unique product LIDs across 1,862 SOLs</strong> (SOL 1–1979), with 265 wind (WS) product IDs. These are catalogue entries only: <strong>no calibrated sensor rows have been downloaded or decoded</strong>, no ancillary geometry has been joined, and no Mars climate summary has been generated. See the <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json">inventory snapshot</a> and <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/MARS_MEDA_EVIDENCE_PIPELINE.md">PDS quality rules</a>.</p>
-    <p class="small">Future ingestion must exclude relative-humidity products before Sol 63 and wind products before Sol 36 from science analysis, and preserve missing values and product flags.</p>
+    <p>PDS calibrated-environment collection version <strong>17.0</strong> was audited on 25 December 2026. Its 1.14 MB inventory contains <strong>11,429 unique product LIDs across 1,862 SOLs</strong> (SOL 1–1979), with 265 wind (WS) product IDs. These remain catalogue entries only; the 10 GB calibrated collection is not claimed as decoded. See the <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json">inventory snapshot</a>.</p>
+    <p>A separate derived-pressure pilot decoded <strong>166,248 rows across SOL 661, 1322 and 1979</strong>, with PDS label checks, checksums, UTC and solar-longitude bounds. The per-SOL medians were 728.13, 696.31 and 685.53 Pa. Two SOL 1322 values (999,999,999 Pa) are retained but flagged; the uncertainty column is empty and its label unit is stated as kelvin. These issues prevent using the pilot as a clean atmospheric trend.</p>
+    <p class="small">The pilot is only one sensor and three sols, not a representative Mars climate sample. Other calibrated sensor families, quality-flag decoding and ancillary geometry remain open. See <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/MEDA_PRESSURE_PILOT.md">pilot methods and quality findings</a> and <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/planetary/meda_pressure_pilot.json">machine-readable report</a>.</p>
    </div>
    <div class="softbox">
     <h3>Six Antarctic USAP-DC references</h3>
@@ -137,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
    <div class="softbox">
     <h3>P0 · Scientific credibility</h3>
     <ul>
-     <li>Run a bounded calibrated MEDA per-SOL data pilot after the PDS catalogue audit; retain sensor flags, labels, units and time geometry.</li>
+     <li>Resolve MEDA pressure uncertainty and the two SOL 1322 extreme values with PDS specialists; then add calibrated temperature / wind / humidity products and join geometry with explicit time keys.</li>
      <li>Complete the predesigned 13-centre ERA5 source comparison; it is diagnostic, not a new candidate ranking.</li>
      <li>Complete the reviewer data-handling notice, then seek qualified independent terrain and ATFA reviews.</li>
      <li>Run one permitted Hamun-i-Mashkel paired field experiment with GNSS, calibrated instruments, repeat observations and an independent comparator.</li>
