@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import urllib.error
 from pathlib import Path
-from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, CMRClient, build_seasonal_candidate_set, search_site, site_bbox, update_registry
+from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, CMRClient, build_seasonal_candidate_set, search_site, site_bbox, summarize_seasonal_candidate_overlap, update_registry
 
 
 class FakeClient:
@@ -191,11 +191,33 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertEqual(result["status"], "partial_or_cloud_limited_candidate_set")
         self.assertFalse(result["seasons"][0]["scene_level_cloud_below_threshold"])
 
+    def test_seasonal_candidate_overlap_deduplicates_shared_granules(self):
+        site_results = {
+            "koh": {"seasonal_candidate_set": {"seasons": [
+                {"scene_id": "scene-a"}, {"scene_id": "scene-b"}
+            ]}},
+            "hamun": {"seasonal_candidate_set": {"seasons": [
+                {"scene_id": "scene-a"}, {"scene_id": "scene-c"}
+            ]}},
+            "hispar": {"seasonal_candidate_set": {"seasons": [
+                {"scene_id": "scene-d"}
+            ]}},
+        }
+        result = summarize_seasonal_candidate_overlap(site_results)
+        self.assertEqual(result["candidate_frame_slots"], 5)
+        self.assertEqual(result["unique_scene_ids"], 4)
+        self.assertEqual(result["duplicate_site_slots"], 1)
+        self.assertEqual(result["site_pairs_with_shared_scenes"], 1)
+        self.assertEqual(
+            result["shared_scene_ids_by_site_pair"]["hamun__koh"]["shared_scene_ids"],
+            ["scene-a"],
+        )
+
     def test_registry_adds_metadata_only_source(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"registry.json"
             path.write_text(json.dumps({"sources":[]}),encoding="utf-8")
-            update_registry(path,"2026-12-25T00:00:00Z",1)
+            update_registry(path,"2026-12-25T00:00:00Z",1,{"candidate_frame_slots":16,"unique_scene_ids":16,"duplicate_site_slots":0,"site_pairs_with_shared_scenes":0})
             registry=json.loads(path.read_text(encoding="utf-8"))
             source=registry["sources"][0]
             self.assertEqual(source["id"],"nasa_hls_v2_temporal_inventory")
