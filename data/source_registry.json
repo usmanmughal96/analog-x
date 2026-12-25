@@ -1527,10 +1527,14 @@
         "scripts/discover_hls_temporal_inventory.py",
         "tests/test_hls_temporal_inventory.py"
       ],
+      "collections": [
+        "HLSL30_2.0",
+        "HLSS30_2.0"
+      ],
       "coverage": "Four Pakistan candidate research-window reference coordinates; 2018-01-01 to 2026-12-24",
       "data_type": "Landsat 8/9 and Sentinel-2 harmonized 30 m surface-reflectance granule metadata",
       "id": "nasa_hls_v2_temporal_inventory",
-      "last_retrieved_utc": "2026-12-25T18:24:44+00:00",
+      "last_retrieved_utc": "2026-12-25T18:33:14+00:00",
       "limitations": [
         "Metadata-only discovery; no reflectance COG, Fmask/QA raster, spectral index or pixel-level time series was downloaded or computed.",
         "Search boxes are small buffers around representative coordinates, not verified field boundaries or study polygons.",
@@ -1543,6 +1547,10 @@
       "provider": "NASA LP DAAC / Earthdata CMR-STAC",
       "resolution": "30 m HLS L30/S30; metadata only, no pixel arrays processed",
       "scene_count": 6646,
+      "seasonal_candidate_duplicate_site_slots": 0,
+      "seasonal_candidate_frame_slots": 16,
+      "seasonal_candidate_unique_scene_ids": 16,
+      "site_pairs_with_shared_candidate_scenes": 0,
       "state": "metadata_only",
       "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/"
     }

@@ -5,7 +5,7 @@
   "status": "model_catalogue_ready_input_and_evaluation_gates_block_inference",
   "source_fingerprints": {
     "model_registry_git_blob_sha1": "d8c6bfde60808e97f8adc07c51b481b214df71ae",
-    "source_registry_git_blob_sha1": "7a99c8f1b99f1f0dcbf4746aa1341b4a805e9057",
+    "source_registry_git_blob_sha1": "deb5ab9ab7491fc36234019613b481fc4cdff031",
     "sentinel2_inventory_git_blob_sha1": "437fbf120cbd833c13d32fa14e42fe35c17eb543",
     "independent_label_inventory_git_blob_sha1": "dc5816a0eabb30834d591df4b5b7caee37227bab"
   },
@@ -75,10 +75,17 @@
       "sites_with_four_season_metadata_candidates": 4,
       "sites_with_four_low_scene_cloud_candidates": 3,
       "seasonal_candidate_frame_slots": 16,
-      "seasonal_candidate_unique_scene_ids": 0,
+      "seasonal_candidate_unique_scene_ids": 16,
       "seasonal_candidate_duplicate_site_slots": 0,
       "site_pairs_with_shared_candidate_scenes": 0,
-      "seasonal_candidate_overlap": {},
+      "seasonal_candidate_overlap": {
+        "candidate_frame_slots": 16,
+        "duplicate_site_slots": 0,
+        "interpretation": "Candidate frame slots count site-season assignments. Unique scene IDs deduplicate identical NASA HLS granules across sites; shared scenes are not independent observations for multiple sites.",
+        "shared_scene_ids_by_site_pair": {},
+        "site_pairs_with_shared_scenes": 0,
+        "unique_scene_ids": 16
+      },
       "interpretation": "Acquisition metadata only; not HLS chips, six-band raster inputs or a Prithvi-ready time series."
     },
     "hls_four_frame_chip_manifest": {

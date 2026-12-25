@@ -5,7 +5,7 @@
     "HLSS30_2.0"
   ],
   "evidence_state": "metadata_only",
-  "generated_at_utc": "2026-12-25T18:24:44+00:00",
+  "generated_at_utc": "2026-12-25T18:33:14+00:00",
   "interpretation": "Acquisition metadata and potential multi-date HLS coverage around four Pakistan reference coordinates only; not a processed spectral time series, pixel-level cloud-screen, material classification, JEPA result or candidate validation.",
   "next_processing_gate": "Select a seasonally and sensor-balanced date sample; retrieve COGs only with authorised Earthdata access; mask cloud, shadow, snow and invalid pixels using HLS QA/Fmask; harmonize chips to a fixed 30 m grid; preserve missingness; freeze a geographic-temporal holdout before JEPA/Prithvi inference.",
   "product_description": "Harmonized Landsat Sentinel-2 v2.0 L30/S30 surface reflectance products at 30 m.",
@@ -19,7 +19,9 @@
     "metadata_only_seasonal_candidate_frames": 16,
     "qa_pixels_decoded": 0,
     "reflectance_pixels_downloaded": 0,
+    "seasonal_candidate_duplicate_site_slots": 0,
     "seasonal_candidate_frames": 16,
+    "seasonal_candidate_unique_scene_ids": 16,
     "site_count": 4,
     "site_ids": [
       "koh",
@@ -27,11 +29,20 @@
       "hamun_i_mashkel",
       "hispar_glacier"
     ],
+    "site_pairs_with_shared_candidate_scenes": 0,
     "sites_with_four_low_scene_cloud_candidates": 3,
     "sites_with_four_season_metadata_candidates": 4,
     "spectral_indices_computed": 0,
     "total_scene_records_across_site_searches": 6646,
     "unique_scene_ids_across_sites": 5691
+  },
+  "seasonal_candidate_overlap": {
+    "candidate_frame_slots": 16,
+    "duplicate_site_slots": 0,
+    "interpretation": "Candidate frame slots count site-season assignments. Unique scene IDs deduplicate identical NASA HLS granules across sites; shared scenes are not independent observations for multiple sites.",
+    "shared_scene_ids_by_site_pair": {},
+    "site_pairs_with_shared_scenes": 0,
+    "unique_scene_ids": 16
   },
   "sites": {
     "chagai_small_playas": {
