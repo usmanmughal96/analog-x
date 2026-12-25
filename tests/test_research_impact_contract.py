@@ -1,0 +1,48 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ResearchImpactContractTests(unittest.TestCase):
+    def test_impact_ledger_separates_global_source_reach_from_downstream_adoption(self):
+        payload = json.loads((ROOT / "data/impact/research_impact_evidence.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["research_maturity"]["current_level"], "R2")
+        self.assertIn("not NASA Technology Readiness Level", payload["research_maturity"]["rubric"])
+        footprint = payload["demonstrated_global_research_footprint"]
+        self.assertEqual(footprint["global_land_tiles_processed"], 26475)
+        self.assertEqual(footprint["terrain_windows_evaluated"], 5852396)
+        self.assertEqual(footprint["paad_reference_centres"], 45)
+        self.assertEqual(footprint["paad_country_count"], 12)
+        impact = payload["downstream_worldwide_impact"]
+        self.assertEqual(impact["status"], "not_yet_verified")
+        self.assertEqual(impact["verified_external_research_groups"], 0)
+        self.assertEqual(impact["independently_reproduced_results"], 0)
+        self.assertEqual(impact["scholarly_citations_of_analog_x"], 0)
+        self.assertEqual(payload["project_validation_gates"]["pakistan_project_owned_field_observations"], 0)
+        self.assertEqual(payload["project_validation_gates"]["returned_blind_terrain_decisions"], 0)
+
+    def test_public_dashboard_does_not_claim_worldwide_adoption(self):
+        html = (ROOT / "research-impact.html").read_text(encoding="utf-8").lower()
+        self.assertIn("r2", html)
+        self.assertIn("worldwide impact is not yet verified", html)
+        self.assertIn("no auditable record", html)
+        self.assertIn("researcher onboarding", html)
+        self.assertNotIn("impact proven worldwide", html)
+        self.assertNotIn("nasa endorsed", html)
+
+    def test_readme_and_demo_publish_the_same_impact_boundaries(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        demo = (ROOT / "demo.html").read_text(encoding="utf-8")
+        self.assertIn("Research maturity and worldwide reach", readme)
+        self.assertIn("Worldwide downstream impact is not yet verified", readme)
+        self.assertIn("research-impact.html", readme)
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
+        self.assertEqual(len(slides), 7)
+        self.assertIn("RESEARCH IMPACT", slides[6])
+        self.assertIn("Worldwide downstream adoption is not yet verified", slides[6])
+
+
+if __name__ == "__main__":
+    unittest.main()
