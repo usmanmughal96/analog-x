@@ -5,9 +5,9 @@
 ## What the graph represents
 
 `data/provenance/evidence_graph.json` contains:
-- 48 source nodes from `data/source_registry.json`
-- 65 unique artifact nodes
-- 101 `declares_artifact` edges
+- 57 source nodes from `data/source_registry.json`
+- 111 unique artifact nodes
+- 153 `declares_artifact` edges
 - Git object type and SHA-1 for each artifact path
 - Descendant file counts for directory artifacts
 - Source provider, evidence state, coverage, resolution, source URL, identifier and limitations

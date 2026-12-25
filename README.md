@@ -43,7 +43,7 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 | Environmental context | **2,391 / 2,400** retained-candidate land-cover records enriched |
 | Staged screen | **62** exposed-surface leads; **57** pass a coarse NASA POWER climate proxy |
 | Earth-process evidence | **5 CC0 releases · 18 checksummed CSVs · 279,351 bytes**; source-derived USGS aeolian flux, moisture, wind, threshold, repeat-topography and geochemistry measurements |
-| Source traceability | **53 sources → 109 / 109 present artifact paths → 145 declared provenance links** |
+| Source traceability | **57 sources → 111 / 111 present artifact paths → 153 declared provenance links** |
 | Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
 | Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
 
@@ -366,7 +366,7 @@ The **14 December repository refresh** added the completed USGS ScienceBase/Terr
 | 2023 land-cover context | **2,391 / 2,400 windows (99.625%)** | 62 observed surface leads; all received NASA POWER context; 57 proxy passes, 5 exclusions; 65 surface unresolved; not geology or field truth |
 | NASA POWER global context | **256 / 256 candidate-point requests** | Top-100-per-target plus all observed surface survivors; native meteorological grid is coarse; not field measurements |
 | USGS terrestrial process references | **5 CC0 releases · 18 CSVs · 279,351 bytes** | 45 PAAD representative centres plus audited flux, threshold, moisture, wind, repeat-topography, particle-size, mineralogy and geochemistry tables; source references, not ANALOG-X field observations or benchmark labels |
-| Source registry and provenance graph | **53 sources · 109 / 109 present artifact paths · 145 declared links** | Repository source-to-artifact associations; no claim nodes or inferred scientific-support edges |
+| Source registry and provenance graph | **57 sources · 111 / 111 present artifact paths · 153 declared links** | Repository source-to-artifact associations; no claim nodes or inferred scientific-support edges |
 | NASA OSDR mission-sustainability evidence | **15 studies · 2,394 verified file references · 20 downloaded tables** | 1,012 study-sample records / 23 assays; 20 files / 11,888,783 bytes SHA-256 verified; OSD-750 27-row descriptive harvest reaggregation; OSD-767 design crosswalk; OSD-1018 behavioural table profile. No cross-study inference or terrain-score mixing |
 | GLiM lithology context | **200 / 200 points** | Generalized point-query context; not area-weighted geology or mineral identification |
 | Blinded independent review | **96 cases · 0 returned decisions / 0 labels** | 48 Moon and 48 Mars cases await external review; AUC is withheld until independent labels and the spatial-group gate exist |
