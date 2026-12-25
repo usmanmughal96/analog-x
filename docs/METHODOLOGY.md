@@ -13,10 +13,6 @@ For a proposed Moon/Mars field-rehearsal task, is a candidate Earth site charact
 7. **Planetary reference.** MOLA is processed for Nili Patera. Lunar LOLA PDS GDR 80 m elevation and count grids are processed for Shackleton Rim, with a coarse ~925 m profile aggregated for cross-body terrain comparison. The original 5 m PGDA Site04 path was blocked, but the MIT Imbrium mirror provides the 80 m PDS GDR. Diviner PRP V2.0 collection metadata and south-polar table range access are verified, but field units/semantics and site-level thermal/ice-depth statistics remain unprocessed.
 8. **Field-readiness card.** Convert gaps into validation tasks: georeferenced field stations, ground photos, rock/soil descriptions, local weather loggers, surface-temperature sensors, sample provenance and permissions.
 
-## External ground-reference evidence
-
-External field-study datasets and planetary terrain products retain their source-defined spatial and temporal support. The [External Ground-Reference Data and Multi-Scale Terrain Evidence register](EXTERNAL_GROUND_REFERENCE_DATA.md) distinguishes downloaded USGS measurements from metadata-only USAP records and distinguishes native/local terrain support from the approximately 925 m common comparison grid. External field studies and published papers are not ANALOG-X Pakistan field observations or returned independent-review decisions.
-
 ## Matched-scale terrain method
 
 ### Earth inputs
