@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:28:42+00:00",
-  "repository_commit_before_manifest_commit": "f74b729235f0e091d2caadc4ccbe22fc06f0e06c",
+  "generated_at_utc": "2026-12-25T17:31:04+00:00",
+  "repository_commit_before_manifest_commit": "4583eff27a88dddb844d0d05ee084c6d9c6eeb92",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1332,8 +1332,8 @@
     },
     {
       "path": "data/ai/foundation_model_readiness.json",
-      "size_bytes": 11744,
-      "sha256": "1cde2f24b5c2ca6001b2b29092b6648438b89b262b48dc38c8a9c7e7ba531e25",
+      "size_bytes": 11734,
+      "sha256": "1aad572176b9ec1c57d96ddbeebd38c9bb91c6e05442b9b8db578c688ddcd2b5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2779,7 +2779,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "bc00d3e29d7f07a0c5f77594e2629eb54d46fa48bdb718a609fe6e367f81af28",
+      "sha256": "9b6d968df23d6d62427244772ce0b62b401e2e372e9fc2e1f543e32e59209fcf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3252,8 +3252,8 @@
     },
     {
       "path": "scripts/crosscheck_era5_climate.py",
-      "size_bytes": 34199,
-      "sha256": "a1f1dd6b13f99ef40cbd3e6bc50f89ba290e7f305bdc3d5420f82e27272349ca",
+      "size_bytes": 34258,
+      "sha256": "cfb4ede98e8a79e90f6ea4533856f87e013b8c8950d83caf314c6d991c09dc7f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3276,8 +3276,8 @@
     },
     {
       "path": "scripts/discover_hls_temporal_inventory.py",
-      "size_bytes": 15213,
-      "sha256": "26dfb13fa01d95f6cdf0b21eab769fc2837f8b1ffdf9d154e5e04ae5bc8d97d6",
+      "size_bytes": 15875,
+      "sha256": "04f9c1713dc6bed88ce955dd56330761d86a5c7834c00ad15e8cd883a453935d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3738,8 +3738,8 @@
     },
     {
       "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
-      "size_bytes": 8696,
-      "sha256": "62cce9ca40310981328680636f33dbf2228a422e9656e2310e44bb93c156e7e6",
+      "size_bytes": 8715,
+      "sha256": "7d2ef46356b2e7363371684fba2db5fc97d4e37544593015423f6f0d8640cecc",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4554,8 +4554,8 @@
     },
     {
       "path": "tests/test_era5_climate_crosscheck.py",
-      "size_bytes": 9406,
-      "sha256": "a61c68acdb9d8996a6a74dc8dc9d17ba8f5ed487f753cc4743dbf1fdc6a24b8c",
+      "size_bytes": 9486,
+      "sha256": "2d0e8aebff22ad7c5b920bf633f7bf96b8100ea0ed8d690b0f1e3dd9cdaa5370",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4614,8 +4614,8 @@
     },
     {
       "path": "tests/test_hls_temporal_inventory.py",
-      "size_bytes": 4115,
-      "sha256": "338b88c24012159c3d35efb37554482ad29341eb0a7df11366cf700858d65428",
+      "size_bytes": 5169,
+      "sha256": "7b78ec112f4aace07e96eaeb05af47291a9d1f6c5137b375ec8c48f12ea50e99",
       "evidence_class_hint": "method_or_documentation"
     },
     {
