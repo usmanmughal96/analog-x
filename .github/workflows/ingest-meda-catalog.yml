@@ -1,0 +1,143 @@
+name: Audit NASA PDS MEDA calibrated environmental catalogue
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/ingest-meda-catalog.yml"
+      - "scripts/audit_meda_catalog.py"
+      - "tests/test_meda_catalog.py"
+      - "docs/MARS_MEDA_EVIDENCE_PIPELINE.md"
+      - "data/planetary/meda_catalog_inventory.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ingest-meda-catalog.yml"
+      - "scripts/audit_meda_catalog.py"
+      - "tests/test_meda_catalog.py"
+      - "docs/MARS_MEDA_EVIDENCE_PIPELINE.md"
+      - "data/planetary/meda_catalog_inventory.json"
+  workflow_dispatch:
+  schedule:
+    - cron: "20 21 * * 0" # weekly Sunday 02:20 Asia/Karachi
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+
+  audit-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile and test the offline PDS inventory parser
+        run: |
+          python -m py_compile scripts/audit_meda_catalog.py
+          python -m unittest tests.test_meda_catalog -v
+
+      - name: Retrieve PDS inventory on the pull-request runner (read only)
+        run: python scripts/audit_meda_catalog.py --output /tmp/meda_catalog_inventory.json
+
+      - name: Enforce metadata-only boundaries and report inventory coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/meda_catalog_inventory.json").read_text(encoding="utf-8"))
+          if report.get("status") != "metadata_only":
+              raise SystemExit("MEDA catalogue audit must remain metadata_only")
+          retrieval = report.get("retrieval", {})
+          if not retrieval.get("inventory_downloaded") or retrieval.get("unique_product_lids", 0) < 1:
+              raise SystemExit("PDS inventory retrieval yielded no calibrated product LIDs")
+          science = report.get("science_payload", {})
+          if science.get("calibrated_sensor_measurement_files_downloaded") != 0 or science.get("measurement_rows_decoded") != 0:
+              raise SystemExit("The catalogue-only PR job must not download or decode sensor measurement rows")
+          print(json.dumps({
+              "inventory_sha256": retrieval["inventory_sha256"],
+              "inventory_bytes": retrieval["inventory_bytes"],
+              "unique_product_lids": retrieval["unique_product_lids"],
+              "distinct_sol_count": retrieval["distinct_sol_count"],
+              "sol_range": retrieval["sol_range"],
+              "sensor_product_counts": retrieval["sensor_product_counts"],
+              "measurement_rows_decoded": science["measurement_rows_decoded"],
+          }, indent=2))
+          PY
+
+      - name: Preserve bounded catalogue report as a CI artifact (no repository write)
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-meda-pds-catalogue-${{ github.run_id }}
+          path: /tmp/meda_catalog_inventory.json
+          if-no-files-found: error
+          retention-days: 30
+
+  audit:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile and test the offline PDS inventory parser
+        run: |
+          python -m py_compile scripts/audit_meda_catalog.py
+          python -m unittest tests.test_meda_catalog -v
+
+      - name: Retrieve the bounded PDS4 collection inventory
+        run: python scripts/audit_meda_catalog.py
+
+      - name: Enforce metadata-only boundaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/planetary/meda_catalog_inventory.json").read_text(encoding="utf-8"))
+          if report.get("status") != "metadata_only":
+              raise SystemExit("MEDA catalogue audit must remain metadata_only")
+          retrieval = report.get("retrieval", {})
+          if not retrieval.get("inventory_downloaded") or retrieval.get("unique_product_lids", 0) < 1:
+              raise SystemExit("No usable calibrated MEDA product inventory was retrieved")
+          science = report.get("science_payload", {})
+          if science.get("calibrated_sensor_measurement_files_downloaded") != 0:
+              raise SystemExit("This workflow must not silently download full sensor payloads")
+          if science.get("measurement_rows_decoded") != 0:
+              raise SystemExit("Catalogue metadata must not be reported as measurement rows")
+          if science.get("scientific_summaries_generated") is not False:
+              raise SystemExit("No science summary is permitted from product identifiers alone")
+          print(json.dumps({
+              "inventory_sha256": retrieval["inventory_sha256"],
+              "unique_product_lids": retrieval["unique_product_lids"],
+              "sol_range": retrieval["sol_range"],
+              "sensor_product_counts": retrieval["sensor_product_counts"],
+              "state": report["status"],
+          }, indent=2))
+          PY
+
+      - name: Publish the refreshed catalogue inventory
+        run: bash scripts/commit_generated_data.sh "Refresh NASA PDS MEDA calibrated catalogue inventory" data/planetary/meda_catalog_inventory.json

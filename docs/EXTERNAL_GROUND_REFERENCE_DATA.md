@@ -42,7 +42,38 @@ Three further USAP Data Center datasets provide complementary measurements from 
 
 All three USAP records state **CC BY 4.0**. Cite and attribute the source record before any later reuse. The measured variables and sampling designs are valuable for designing cold-desert soil, moisture, salinity and geochemistry campaigns. They are not measurements of the Pakistan candidates, not planetary labels and not expert reviews of ANALOG-X.
 
-The [USAP Antarctic Earth Sciences project record](https://www.usap-dc.org/view/project/p0010286) lists a broader collection of datasets from the same research programme, including water-track and adjacent dry-soil biogeochemistry, field capacity, depth-to-refusal and drone-borne visible-to-near-infrared reflectance. These are promising follow-on references; they are not represented as integrated ANALOG-X data in this release.
+The [USAP Antarctic Earth Sciences project record](https://www.usap-dc.org/view/project/p0010286) lists a broader research programme. ANALOG-X now has **six metadata-verified USAP records** in its inventory: three core soil/water/geochemistry references and three additional reflectance, water-activity/perchlorate and field-capacity references. All six raw payloads remain un-ingested; provider metadata and file listings are not presented as processed measurements.
+
+## 2A. Three additional USAP-DC datasets for wet/dry cold-desert process research
+
+The USAP-DC catalogue also exposes three further datasets from the McMurdo Dry Valleys research programme. These are registered as **metadata-verified, raw-payload-not-ingested** references. File listings and metadata are not represented as project-processed measurements.
+
+| Dataset | Provider-reported scope | Listed payload | Evidence state |
+|---|---|---|---|
+| [Levy (2026), DOI 10.15784/602087](https://www.usap-dc.org/view/dataset/602087) | Drone-borne visible-to-near-infrared reflectance over wet/dry soil surfaces; 960–1700 nm spectral coverage with approximately 6 nm spacing | 52.8 MB ZIP, `2024_2025_airborne_spectra_G083.zip` | Metadata verified; raw archive not ingested |
+| [Levy (2026), DOI 10.15784/602079](https://www.usap-dc.org/view/dataset/602079) | Major ions by ion chromatography, perchlorate by ion-selective electrode and water activity | 17.5 kB CSV listing | Metadata verified; raw CSV not ingested |
+| [Levy (2026), DOI 10.15784/602080](https://www.usap-dc.org/view/dataset/602080) | Laboratory soil field-capacity / water-retention measurements | 1.3 kB CSV listing | Metadata verified; raw CSV not ingested |
+
+All three catalogue records state **CC BY 4.0**. The drone spectra are potentially useful for reflectance-to-field-state research, while field capacity and water chemistry can help design moisture/salinity sampling. These are not direct mineral identifications, not measurements of Pakistan sites, and not evidence of Mars brines. Source calibration, sample IDs, location footprints, instrument details, lab methods and analytical limits must be checked before integrating the payloads.
+
+## 2B. Two additional 2026 USGS aeolian process references
+
+Two public USGS datasets are now recorded as metadata-only research leads:
+
+| Dataset | Source scope | DOI / terms | Evidence state |
+|---|---|---|---|
+| [Topographic change, vegetation change, drift potential and resultant drift direction](https://doi.org/10.5066/P13RVYDL) | LiDAR-derived terrain/vegetation change and wind-station drift potential/direction at six monitoring sites; source campaign period and file-specific time ranges must be audited | DOI 10.5066/P13RVYDL · CC0 1.0 Universal | Metadata reference only; payload not ingested |
+| [Aeolian sediment mass and horizontal sediment flux](https://doi.org/10.5066/P143XXKP) | BSNE sediment-trap mass and horizontal flux at monitored uranium-mining locations and a reference site, with source records spanning 2013–2025 | DOI 10.5066/P143XXKP · CC0 1.0 Universal | Metadata reference only; payload not ingested |
+
+These releases can deepen process-method comparisons, but the industrial/mining context of the second release is not automatically transferable to natural dune fields or Mars. Before analysis, inspect native units, trap geometry and height, deployment interval, wind-station calibration, site footprints, CRS and source QA. Do not combine drift potential with measured mass flux as if they were the same variable.
+
+## 2C. NASA Perseverance MEDA archive: catalogue audit complete, sensor ingestion still open
+
+The [NASA PDS MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md) retrieved and audited the calibrated-environment collection inventory on 25 December 2026. The PDS catalogue snapshot was version **17.0**, with product dates 19 February 2021–14 September 2026 (the instrument page describes the stream as ongoing). The 1,142,900-byte CSV contains **11,429 unique product LIDs across 1,862 SOLs** (SOL 1–1979), with 1,861 ATS, 1,861 PS, 1,861 RHS, 265 WS wind, 1,862 ENG, 1,859 TIRS and 1,860 RDS product IDs. The inventory SHA-256 is `8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f`; the [machine-readable snapshot](../data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json) preserves the exact metadata.
+
+**No calibrated MEDA measurement CSVs have been downloaded or decoded:** sensor-file downloads, decoded measurement rows and scientific summaries remain zero. Product IDs/SOL coverage are catalogue metadata, not observations or valid-data counts. The PDS README requires excluding humidity products before Sol 63 and wind products before Sol 36, preserving missing values and the `9999999999` sentinel, using valid derived products where available and retaining product versions/quality flags.
+
+MEDA is a local rover-site record, not a global Mars weather network. The next step is a bounded, predeclared per-SOL measurement pilot with labels, checksums, units, sensor flags and time-level ancillary geometry.
 
 ## 3. The 925 m figure is common comparison support—not the resolution of the whole project
 
@@ -75,7 +106,7 @@ The release gate is still blocked until the owner completes the required data-ha
 
 Use this summary:
 
-> ANALOG-X already integrates and reproducibly analyses five public USGS field-data releases (18 checksummed CSVs), and now documents three further metadata-verified Antarctic field datasets for soil sensors, water chemistry and soil geochemistry. It separates external field-study measurements from project-owned Pakistan observations, which remain uncollected. Its terrain evidence is multi-scale: 30 m Earth diagnostics, a local ~1 m HiRISE Mars DTM, ~20 m CTX DTM windows, a 5 m interpolated lunar LOLA surface and a catalogued 2 m LROC NAC product, while retaining ~925 m as the matched Earth–planetary comparison support. No independent reviewer decisions, candidate accuracy, rover traversability or safety certification are claimed.
+> ANALOG-X already integrates and reproducibly analyses five public USGS field-data releases (18 checksummed CSVs), and catalogs six metadata-verified USAP Antarctic datasets spanning soil sensors, water chemistry, soil geochemistry, drone reflectance and field capacity. All six USAP raw payloads remain un-ingested. It separates external field-study measurements from project-owned Pakistan observations, which remain uncollected. Its terrain evidence is multi-scale: 30 m Earth diagnostics, a local ~1 m HiRISE Mars DTM, ~20 m CTX DTM windows, a 5 m interpolated lunar LOLA surface and a catalogued 2 m LROC NAC product, while retaining ~925 m as the matched Earth–planetary comparison support. No independent reviewer decisions, candidate accuracy, rover traversability or safety certification are claimed.
 
 Machine-readable companion: [external ground-reference inventory](../data/validation/external_ground_reference_inventory.json). Canonical source states remain in [source_registry.json](../data/source_registry.json) and the live reviewer gate remains in [independent-review release readiness](../data/validation/independent_review_release_readiness.json).
 

@@ -1,0 +1,123 @@
+# ANALOG-X research maturity and worldwide impact framework
+
+**Audit date:** 25 December 2026  
+**Purpose:** state what the project has demonstrated, what maturity it has actually reached, and what evidence would justify each stronger claim.
+
+## Executive judgement
+
+ANALOG-X is an **R2 — reproducible, evidence-integrated research prototype** under the project-defined rubric below. It is more than a static hackathon mock-up: it contains a reproducible global terrain search, selected Earth/Moon/Mars data processing, public Earth-process data reproductions, source-to-artifact provenance, testable workflows and field/reviewer protocols.
+
+It is **not yet independently validated planetary-analogue decision support**, a field-tested rover planning system, or a platform with verified worldwide downstream adoption.
+
+The project has a real international research footprint: its source and method network spans NASA/PDS, USGS, USAP-DC, Copernicus and other public Earth/planetary data services; the global terrain inventory spans worldwide land tiles; and the PAAD reference dataset contains 45 representative dune-field centres across 12 countries. Those are demonstrated data/source reach, not proof that researchers worldwide have used or benefited from ANALOG-X.
+
+## Project-defined research maturity rubric
+
+This rubric is an internal project management scale. It is **not** NASA Technology Readiness Level, an external certification, a peer-review rating or a universal scientific maturity standard.
+
+| Level | Definition | Minimum evidence |
+|---|---|---|
+| R0 — concept | Research question and proposed approach only | Written hypothesis and scope |
+| R1 — executable prototype | Software runs and can display or transform selected data | Reproducible build, source description and basic tests |
+| R2 — evidence-integrated prototype | Multiple real source families, reproducible processing, provenance and explicit limitations are available | Versioned source registry, reproducible data outputs, automated contracts and documented uncertainty boundaries |
+| R3 — independently evaluated research system | Independent experts and spatially/time-blocked tests evaluate scientific claims against predeclared criteria | Returned qualified reviews, blind holdouts, agreement analysis, cross-source robustness and a public evaluation report |
+| R4 — field-tested decision support | Site-specific predictions or experiment choices are tested against permitted physical observations and independent reference measurements | Registered protocols, calibrated instruments, field ledger, repeat observations and blinded outcome comparisons |
+| R5 — externally adopted research infrastructure | Independent groups repeatedly reuse the system and report decision or research benefits | Verifiable citations, third-party integrations, repeat field campaigns, public case studies and documented operational outcomes |
+
+**Current overall level: R2.** Reaching R3 requires independent evaluation; more source files or more lines of code do not by themselves advance the level.
+
+## Maturity by dimension
+
+| Dimension | Current assessment | Evidence that exists | What prevents a stronger assessment |
+|---|---|---|---|
+| Data engineering and coverage | R2 | 26,475/26,475 GLO-90 land tiles processed; 5,852,396 terrain windows; multi-source planetary and Earth datasets | Coverage is not independent accuracy; some environmental enrichment and product footprints remain partial |
+| Reproducibility and software contracts | R2 | Checksummed source bundles, unit/regression tests, CI, provenance graph, versioned outputs | Repository checks cannot independently establish scientific validity |
+| Earth-process evidence | R2 | Public USGS field-study CSVs retrieved, checksummed, schema-audited and descriptively reproduced | No independent Mars-transfer benchmark labels; some external spatial joins and source semantics remain unresolved |
+| Planetary data interpretation | R1–R2 | Selected MOLA/HiRISE/CTX, LOLA/Diviner/PSR products and quality audits | Mars vertical-reference issues, lunar uncertainty and source footprint mismatches require specialist review |
+| Environmental robustness | R1–R2 | NASA POWER shortlist screening; ERA5 cross-check design and workflow; MEDA collection catalogue audit | A complete ERA5 result and decoded MEDA measurements are required; no local weather-station ground truth |
+| AI / JEPA / foundation models | R1 | Research architecture, registries, evaluation design and fail-closed information-gain bridge | No JEPA checkpoint/inference, calibrated predictive uncertainty, Prithvi run or spatial/temporal holdout result |
+| Independent scientific validation | R0–R1 | 96 blind terrain cases and 41 ATFA cases prepared | Zero returned expert decisions; owner-controlled reviewer data notice remains incomplete |
+| Pakistan field validation | R1 planning only | Four candidate research windows, equipment/method schemas and paired-site protocol | Zero project-owned physical observations; no executed or independently reviewed field campaign |
+| Rover / mission operations | R0–R1 planning only | Lunar illumination and field/rover measurement specifications | No named rover envelope, route trials, traction/sinkage tests or mission-safety evidence |
+| External research adoption | R1 public availability only | Public MIT-licensed software repository and shareable methods/data references | No independently verified third-party deployments, citations, field reuse or operational decisions recorded |
+
+## What is already demonstrated globally
+
+The claims below are intentionally separated from downstream impact.
+
+### Demonstrated international research and data footprint
+
+- **Global land discovery:** a complete processing run over the enumerated 26,475 Copernicus GLO-90 land tiles and 5,852,396 terrain windows. This demonstrates global-scale terrain discovery under the stated tile inventory, not global analog accuracy.
+- **Cross-body scope:** selected Earth, lunar and Martian source products are represented in the same research workspace, with native-scale and coverage differences made explicit.
+- **International external process references:** the USGS PAAD source contains 45 representative dune-field centres across 12 countries. These are reference centres, not site polygons or labels.
+- **Mars in-situ catalogue reach:** a read-only NASA PDS MEDA v17.0 collection inventory audit identified 11,429 unique calibrated-environment product LIDs across 1,862 SOLs (SOL 1–1979). It is product-catalogue coverage, not decoded sensor science data.
+- **Public science sources:** data and documentation from NASA/PDS, USGS, USAP-DC and Copernicus are linked or integrated at explicitly stated evidence levels. Third-party source licences remain attached to their own data; the repository MIT licence does not relicense these data.
+- **Open research artefacts:** public code, tests, protocols, source registries, reproducibility records and a research demo are available for inspection.
+- **Competition recognition:** the project is recorded as a NASA Space Apps 2026 Global Nominee. This is competition recognition, not NASA scientific endorsement or proof of research adoption.
+
+### Worldwide impact not yet demonstrated
+
+As of this audit, the repository's evidence ledger contains no verified record of:
+- an external research group adopting ANALOG-X for a published or operational study;
+- a peer-reviewed paper citing ANALOG-X results;
+- an independent research team reproducing the full workflow and reporting an outcome;
+- a qualified expert returning a blind terrain or ATFA judgement;
+- a completed ANALOG-X Pakistan field campaign;
+- a rover/UGV trial whose blind outcomes show measurable decision benefit.
+
+Absence of a record in this project ledger is not proof that nobody has ever viewed or informally used the site. It means no auditable downstream impact has been documented. Do not convert website views, Git clones, source-dataset counts or competition status into scientific impact.
+
+**Correct public claim:** “ANALOG-X has established a public, internationally sourced research and data footprint. Independent worldwide adoption and downstream scientific impact are now explicit measurement goals, not claimed outcomes.”
+
+## Highest-value recommendations and current implementation state
+
+| Workstream | Priority | Current state | Next evidence gate |
+|---|---:|---|---|
+| NASA Perseverance MEDA | P0 | Read-only PDS v17.0 inventory audit completed: 11,429 product LIDs across 1,862 SOLs (SOL 1–1979); 1,861 ATS, 1,861 PS, 1,861 RHS, 265 WS, 1,862 ENG, 1,859 TIRS and 1,860 RDS product IDs. Inventory only; 0 calibrated measurement rows decoded. | Run a predeclared, size-bounded per-SOL sensor pilot; use derived products where valid, enforce humidity pre-SOL 63 and wind pre-SOL 36 exclusions, preserve labels/flags/units/missing sentinels/latest versions, then join ancillary geometry with time keys |
+| Antarctic process measurements | P0 | Six USAP records metadata-verified; all six raw payloads remain un-ingested | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
+| USGS aeolian reference expansion | P1 | Existing five-release bundle and bounded Grand Canyon datasets reproduced | Process additional 2026 lidar/drift and sediment-flux releases only after file schema, units and spatial scope audits |
+| ERA5 climate cross-check | P1 | A decision-focused 13-centre cross-check workflow exists | Complete the 13/13 source-coverage gate; keep it diagnostic and do not rerank from an unrepresentative sample |
+| HLS / JEPA temporal evidence | P1 | Four single-scene Sentinel-2 profiles and a JEPA design exist | Build paired, quality-screened, multi-date HLS/SAR chips and a geographic-temporal holdout before training/inference |
+| Alternate DEM source robustness | P1 | A separate NASADEM check and Copernicus data are present | Test a genuinely independent DEM source such as AW3D30 with matched CRS, support, void and vertical-datum checks |
+| Mars / lunar mineralogy | P2 | Product registries and reference research exist | Integrate selected CRISM/M3 products only with spectral calibration, footprint, geometry and mineral-library provenance |
+| Pakistan field campaign | P0 for validation | Paired Hamun protocol and schemas drafted; field ledger empty | Permission, local safety/security review, named field team, calibrated instruments and independent site comparator |
+| Expert review | P0 for R3 | 96 terrain and 41 ATFA packets prepared | Complete the owner notice before any identifiable reviewer invitation; then obtain qualified, evidence-backed decisions |
+| Global adoption | P1 after R3 | Open repository and onboarding pathway being established | Independent reproductions, citations, data reuse, co-authored methods and documented decision outcomes |
+
+### Implementation order
+
+1. The MEDA catalogue audit is complete. Next run a size-bounded calibrated-data pilot with sensor flags, units, PDS labels, versions and time/geometry provenance; the full 10 GB archive should not be downloaded indiscriminately. Enforce the PDS README exclusions (humidity before Sol 63; wind before Sol 36), preserve missing-value sentinels, and do not mix raw/calibrated/derived levels.
+2. Complete the already-designed ERA5 comparison; report all 13 sampled centres and any unresolved source coverage without changing the original rankings.
+3. Retrieve USAP data only through the provider's authorised download mechanism. Do not bypass CAPTCHA or access controls. Start with the small field-capacity and water-chemistry tables, then the larger drone-spectra archive.
+4. Add multi-date HLS evidence for the four Pakistan research windows and freeze a geographic-temporal holdout before any JEPA/Prithvi model run.
+5. Run one permitted paired field experiment and independent review before making analogue accuracy or rover-operational claims.
+6. Release a citable methods/data package (with correct per-source licences and DOI where an appropriate repository is available), then invite external researchers to reproduce a bounded result.
+
+## Worldwide impact measurement
+
+Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger.
+
+| Impact indicator | What counts | Evidence required |
+|---|---|---|
+| Independent research users | Distinct external researchers who report a substantive use | Public case study, institutional confirmation or attributable contribution |
+| External reproductions | A third party reproduces a named result from a pinned release | Independent script/output, version, source hashes and comparison report |
+| Citations | Scholarly or formal reports cite a release or method | DOI/paper/report citation; track separately from website traffic |
+| Dataset reuse | A third party reuses project-produced derived data | Attribution, purpose, output and licence compatibility |
+| Independent reviews | Qualified external decisions with disclosed scope | Signed/attributable review record under the approved notice |
+| Field outcomes | Completed independent or partnered field campaigns | Registered protocol, raw files, calibration, uncertainty, review and outcome |
+| Operational utility | The system changes or improves a real decision | Predeclared comparison, baseline method, blind outcome and measured benefit |
+
+Do not collapse these into one vanity score. Report numerator, denominator, date and scope. Publish negative and null outcomes as well as positive reuse.
+
+## Release language
+
+Use “global research footprint” for international data sources and global discovery scope. Use “worldwide impact” only when downstream use is verified. Use “validated” only for the exact target, task, data split, reviewer scope and acceptance criterion that passed. Keep external source measurements separate from ANALOG-X-owned Pakistan field observations.
+
+## Public links
+
+- [Live platform](https://usmanmughal96.github.io/analog-x/)
+- [Research Impact and Maturity dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html)
+- [NASA MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md)
+- [Scientific Validation Gap Register](SCIENTIFIC_VALIDATION_GAP_REGISTER.md)
+- [Independent Reviewer Guide](INDEPENDENT_REVIEWER_GUIDE.md)
+- [External researcher onboarding](EXTERNAL_RESEARCHER_ONBOARDING.md)

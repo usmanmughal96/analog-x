@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "audit_date": "2026-12-25",
+  "research_maturity": {
+    "rubric": "Project-defined R0-R5 research maturity rubric; not NASA Technology Readiness Level or external certification.",
+    "current_level": "R2",
+    "current_label": "Reproducible, evidence-integrated research prototype",
+    "next_level": "R3",
+    "next_gate": "Independent scientific evaluation with qualified returned reviews, geographic/temporal holdouts, cross-source robustness and an auditable public report."
+  },
+  "demonstrated_global_research_footprint": {
+    "global_land_tiles_processed": 26475,
+    "global_land_tile_inventory": 26475,
+    "terrain_windows_evaluated": 5852396,
+    "paad_reference_centres": 45,
+    "paad_country_count": 12,
+    "curated_earth_environments": 10,
+    "experiment_pathways": 41,
+    "experiment_tracks": 9,
+    "pakistan_candidate_research_windows": 4,
+    "source_families": [
+      "NASA / Planetary Data System",
+      "U.S. Geological Survey",
+      "U.S. Antarctic Program Data Center",
+      "Copernicus"
+    ],
+    "public_repository": "https://github.com/usmanmughal96/analog-x",
+    "public_demo": "https://usmanmughal96.github.io/analog-x/demo.html",
+    "competition_recognition": "NASA Space Apps Challenge 2026 Global Nominee",
+    "boundaries": [
+      "Global land-tile completion is data-processing coverage, not global analogue accuracy.",
+      "PAAD centre coordinates are reference locations, not mapped study polygons or project validation labels.",
+      "Competition recognition is not NASA scientific endorsement.",
+      "International source coverage is not evidence of independent third-party use."
+    ],
+    "additional_2026_usgs_aeolian_references": 2,
+    "meda_catalogue_pipeline": {
+      "status": "metadata_only_inventory_audited",
+      "pds_collection_version": "17.0",
+      "catalogue_snapshot_date": "2026-12-25",
+      "versioned_collection_window_utc": {
+        "start": "2021-02-19T09:28:53.967Z",
+        "stop": "2026-09-14T02:47:18.129Z"
+      },
+      "inventory_downloaded": true,
+      "product_lids_recorded": 11429,
+      "sols_recorded": 1862,
+      "sensor_measurement_rows_decoded": 0,
+      "mandatory_quality_rules": {
+        "humidity_products_excluded_before_sol": 63,
+        "wind_products_excluded_before_sol": 36,
+        "preserve_empty_fields_and_9999999999_sentinel": true,
+        "prefer_derived_products_where_available_and_valid": true,
+        "preserve_detector_flags_and_latest_product_versions": true
+      },
+      "interpretation": "The PDS collection inventory was successfully retrieved and parsed. Product identifiers and SOL coverage are metadata only; no calibrated sensor CSV measurements have been downloaded or decoded, and no Mars climate summary or Earth-Mars transfer result is claimed.",
+      "collection_version": "17.0",
+      "inventory_bytes": 1142900,
+      "inventory_sha256": "8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f",
+      "distinct_sols_recorded": 1862,
+      "sol_range": {
+        "minimum": 1,
+        "maximum": 1979
+      },
+      "product_lids_by_family": {
+        "air_temperature": 1861,
+        "pressure": 1861,
+        "relative_humidity": 1861,
+        "wind": 265,
+        "engineering": 1862,
+        "thermal_infrared": 1859,
+        "radiation_and_dust": 1860
+      },
+      "ancillary_geometry_joined": false,
+      "snapshot_file": "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json"
+    },
+    "antarctic_usap_dataset_references": 6,
+    "provenance_graph": {
+      "registered_sources": 63,
+      "unique_artifact_paths": 120,
+      "declared_artifact_links": 172,
+      "present_artifact_paths": 120,
+      "missing_artifact_paths": 0,
+      "claim_nodes": 0,
+      "inferred_scientific_support_or_contradiction_edges": 0,
+      "interpretation": "Source-to-artifact traceability only; it does not establish claim validation or scientific independence."
+    }
+  },
+  "downstream_worldwide_impact": {
+    "status": "not_yet_verified",
+    "interpretation": "The project ledger contains no independently verified record of external institutional adoption, scholarly citation, third-party reproduction, reviewer return, project field campaign or operational decision benefit. This does not prove no one has viewed or informally used the public project.",
+    "verified_external_research_groups": 0,
+    "independently_reproduced_results": 0,
+    "scholarly_citations_of_analog_x": 0,
+    "documented_third_party_dataset_reuses": 0,
+    "qualified_external_review_decisions": 0,
+    "completed_project_field_campaigns": 0,
+    "controlled_operational_utility_trials": 0,
+    "measurement_policy": "Zero means zero verified records in this project's evidence ledger as of the audit date, not a global census of all possible informal use.",
+    "verified_impact_records": [],
+    "impact_event_schema": "data/impact/impact_event_schema.json",
+    "recording_rule": "Add a record only after checking a stable public source, release/version, scope and evidence. Keep reported_unverified separate from independently_confirmed. Do not store personal reviewer data or confidential information.",
+    "current_project_ledger_limits": {
+      "pakistan_project_owned_field_observations": 0,
+      "blind_terrain_decisions_returned": "0/96",
+      "atfa_expert_reviews_returned": "0/41",
+      "rover_or_ugv_operator_trials": 0,
+      "independent_spatial_holdout_labels": 0
+    }
+  },
+  "project_validation_gates": {
+    "pakistan_project_owned_field_observations": 0,
+    "returned_blind_terrain_decisions": 0,
+    "returned_atfa_decisions": 0,
+    "spatial_holdout_labels": 0,
+    "rover_safety_or_trafficability_certified": false,
+    "independent_planetary_analogue_accuracy_established": false
+  },
+  "evidence_links": {
+    "maturity_and_impact": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
+    "onboarding": "docs/EXTERNAL_RESEARCHER_ONBOARDING.md",
+    "meda_pipeline": "docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
+    "scientific_gap_register": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
+    "reviewer_gate": "data/validation/independent_review_release_readiness.json",
+    "provenance_graph": "data/provenance/evidence_graph.json",
+    "provenance_method": "docs/EVIDENCE_PROVENANCE_GRAPH.md"
+  }
+}

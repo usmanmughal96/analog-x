@@ -56,7 +56,7 @@ class OSDRBiologicalAnalogsContractTests(unittest.TestCase):
         self.assertEqual(summary["total_file_references"], 2394)
         self.assertEqual(summary["inventory_validation"]["studies_with_complete_file_inventory"], 15)
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v52"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v53"', service_worker)
         self.assertIn('"./data/biology/osdr_acquisition_report.json"', service_worker)
         self.assertIn('"./data/biology/osdr_study_metadata_summary.json"', service_worker)
 

@@ -101,13 +101,14 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("AMD EPYC 14/36 fixed", slides[5])
         self.assertIn("Intel runs 16/36 for both", slides[5])
         self.assertIn("FastAPI + Neon", slides[5])
-        self.assertIn("111 / 111", slides[6])
+        self.assertIn("63 source records", slides[6])
         self.assertIn("at least five groups", slides[6])
         self.assertIn("751 / 219 / 1,711", slides[3])
-        self.assertIn("3 USAP-DC datasets", slides[3])
+        self.assertIn("6 USAP-DC datasets", slides[3])
         self.assertIn("2 m LROC NAC Shackleton DTM", slides[2])
         self.assertIn("1.0114 m/pixel", slides[2])
         self.assertIn("zero returned decisions", slides[6])
+        self.assertIn("11,429 catalogue product IDs across 1,862 sols", slides[3])
         self.assertIn("10.15784/602028", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("10.15784/601703", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("10.15784/601946", (ROOT / "README.md").read_text(encoding="utf-8"))
@@ -202,7 +203,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
 
     def test_demo_is_in_the_refreshed_offline_cache(self):
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE_VERSION="analogx-offline-v52"', service_worker)
+        self.assertIn('CACHE_VERSION="analogx-offline-v53"', service_worker)
         self.assertIn('"./data/biology/osdr_acquisition_report.json"', service_worker)
         self.assertIn('"./data/biology/osdr_study_metadata_summary.json"', service_worker)
         app_files = service_worker.split("const DATA_FILES", 1)[0]
