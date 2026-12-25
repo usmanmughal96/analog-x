@@ -1,114 +1,108 @@
 {
-  "schema_version": "1.0.0",
-  "project": "ANALOG-X",
   "evidence_states": {
-    "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
-    "metadata_only": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
-    "reference_only": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
-    "planned": "Integration or processing is designed but not yet executed/verified.",
-    "unavailable": "An attempted public retrieval/processing failed or no suitable accessible item was found.",
-    "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete.",
     "field_observed_unreviewed": "Field observation was captured but has not passed independent review.",
     "independently_reviewed": "A named independent reviewer approved the observation for the stated scope.",
-    "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
+    "metadata_only": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+    "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record.",
+    "planned": "Integration or processing is designed but not yet executed/verified.",
+    "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
+    "reference_only": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
+    "unavailable": "An attempted public retrieval/processing failed or no suitable accessible item was found.",
+    "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete."
   },
+  "project": "ANALOG-X",
+  "schema_version": "1.0.0",
   "sources": [
     {
-      "id": "apsco_2017_forest_carbon_project_scope_presentation",
-      "name": "APSCO 2017 presentation — SUPARCO forest carbon project scope",
-      "provider": "APSCO; hosted by Vietnam National Space Center symposium resources",
-      "state": "reference_only",
-      "data_type": "Early project scope, proposed field measurement baseline and selected study area description",
-      "coverage": "Dry temperate Hindu Kush–Himalayan forests in Swat, 'Manshera' (source spelling) and Rawalpindi",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
-      "url": "https://vnsc.org.vn/geoss-ap10/data/4%20Country%20Reports%2018.9/15.%20APSCO%20Presentation.pdf",
+      "coverage": "Dry temperate Hindu Kush\u2013Himalayan forests in Swat, 'Manshera' (source spelling) and Rawalpindi",
+      "data_type": "Early project scope, proposed field measurement baseline and selected study area description",
+      "id": "apsco_2017_forest_carbon_project_scope_presentation",
       "limitations": [
         "The 2017 presentation labels the project status as Feasibility Study and lists selected study areas; it predates later field implementation and 2021 project completion.",
         "It describes field-measurement baselines and a multispectral/L-band SAR/hyperspectral data approach but contains no numeric sample table or plot coordinates.",
         "Do not assume the 2017 selected areas are exact final 2021 sample-plot footprints without the project's final report or geospatial data.",
         "Not an ANALOG-X geological field observation dataset."
-      ]
+      ],
+      "name": "APSCO 2017 presentation \u2014 SUPARCO forest carbon project scope",
+      "provider": "APSCO; hosted by Vietnam National Space Center symposium resources",
+      "state": "reference_only",
+      "url": "https://vnsc.org.vn/geoss-ap10/data/4%20Country%20Reports%2018.9/15.%20APSCO%20Presentation.pdf"
     },
     {
-      "id": "apsco_suparco_forest_carbon_field_measurement_project",
-      "name": "APSCO Forest Carbon Stock Assessment Using Geospatial Technologies — SUPARCO-led project",
-      "provider": "APSCO; project led by SUPARCO",
-      "state": "reference_only",
-      "data_type": "Institutional documentation of project field measurements, field-data regression analysis and assessed thematic maps",
-      "coverage": "Forest carbon study areas in Pakistan; APSCO highlights document field measurement over Pakistan study areas",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
-      "url": "https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf",
+      "coverage": "Forest carbon study areas in Pakistan; APSCO highlights document field measurement over Pakistan study areas",
+      "data_type": "Institutional documentation of project field measurements, field-data regression analysis and assessed thematic maps",
+      "id": "apsco_suparco_forest_carbon_field_measurement_project",
       "limitations": [
         "APSCO's 2021 highlights state that the SUPARCO-led project collected field measurements over Pakistan study areas and completed its final acceptance review in November 2021.",
         "The report summary records project report, algorithms, thematic maps with accuracy assessment, and a research paper as presented deliverables.",
         "The public highlights do not include raw plot-level numeric measurements, plot IDs/coordinates, full sampling protocol, per-observation calibration or machine-readable uncertainty tables.",
         "A DBH-measurement photograph and a field-data regression slide are documentary evidence of field activity, not reusable observation rows.",
         "No APSCO/SUPARCO raw observations have been inserted into ANALOG-X's physical field-validation ledger."
-      ]
+      ],
+      "name": "APSCO Forest Carbon Stock Assessment Using Geospatial Technologies \u2014 SUPARCO-led project",
+      "provider": "APSCO; project led by SUPARCO",
+      "state": "reference_only",
+      "url": "https://www.apsco.int/upload/file/20220309/2022030916354818482.pdf"
     },
     {
-      "id": "copernicus_glo30_regional",
-      "name": "Copernicus DEM GLO-30 Public",
-      "provider": "Copernicus / Sinergise / AWS",
-      "state": "processed",
-      "data_type": "DSM",
-      "resolution": "30 m native product; current selected study areas include separate 30 m parent-area diagnostics and ~925 m common-support grids",
-      "coverage": "Ten curated Earth study/reference regions in current terrain product; GLO-30 public tile availability is not complete worldwide.",
       "artifacts": [
         "data/terrain/terrain_comparison.json"
       ],
-      "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+      "coverage": "Ten curated Earth study/reference regions in current terrain product; GLO-30 public tile availability is not complete worldwide.",
+      "data_type": "DSM",
       "doi_or_identifier": "COP-DEM_GLO-30-DGED",
+      "id": "copernicus_glo30_regional",
       "limitations": [
         "DSM includes surface objects; not bare-earth elevation.",
         "30 m diagnostic is Earth-only and not a rover-scale safety measure.",
         "The public GLO-30 tile set has unreleased tiles; do not use it as the global base layer."
-      ]
+      ],
+      "name": "Copernicus DEM GLO-30 Public",
+      "provider": "Copernicus / Sinergise / AWS",
+      "resolution": "30 m native product; current selected study areas include separate 30 m parent-area diagnostics and ~925 m common-support grids",
+      "state": "processed",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html"
     },
     {
-      "id": "copernicus_glo90_global",
-      "name": "Copernicus DEM GLO-90",
-      "provider": "Copernicus / Sinergise / AWS Open Data",
-      "state": "processed",
-      "data_type": "DSM",
-      "resolution": "90 m nominal / 30 arc seconds; local metric grid resampled to ~925 m for candidate windows",
-      "coverage": "Worldwide land-tile inventory; oceans have no DEM tiles.",
       "artifacts": [
         "data/global_discovery/global_discovery.json"
       ],
-      "url": "https://registry.opendata.aws/copernicus-dem/",
-      "tile_inventory": "https://copernicus-dem-90m.s3.amazonaws.com/tileList.txt",
+      "coverage": "Worldwide land-tile inventory; oceans have no DEM tiles.",
+      "coverage_pct_processed_tiles": 100,
+      "data_type": "DSM",
+      "id": "copernicus_glo90_global",
       "limitations": [
         "A global run is complete only when all inventory tiles are processed with no unreported failures.",
         "Global terrain shortlist is coarser than local GLO-30 studies.",
         "DSM is not bare-earth and does not measure geology or operational suitability."
       ],
-      "coverage_pct_processed_tiles": 100
+      "name": "Copernicus DEM GLO-90",
+      "provider": "Copernicus / Sinergise / AWS Open Data",
+      "resolution": "90 m nominal / 30 arc seconds; local metric grid resampled to ~925 m for candidate windows",
+      "state": "processed",
+      "tile_inventory": "https://copernicus-dem-90m.s3.amazonaws.com/tileList.txt",
+      "url": "https://registry.opendata.aws/copernicus-dem/"
     },
     {
-      "id": "era5_independent_climate_crosscheck",
-      "name": "Copernicus ERA5 independent climate-source cross-check",
-      "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
-      "state": "planned",
-      "data_type": "Daily gridded atmospheric reanalysis source-sensitivity diagnostic",
-      "resolution": "ERA5 native 0.25-degree grid (~25 km); daily aggregation; no DEM elevation downscaling",
-      "coverage": "A bounded sample of all current NASA POWER climate-proxy failures plus four systematically spaced pass controls for each target (13 candidate-window centres total)",
-      "temporal_coverage": "2001-01-01 through 2025-12-31; selected to match the current NASA POWER 25-year climatology period",
       "artifacts": [
         "scripts/crosscheck_era5_climate.py",
         "tests/test_era5_climate_crosscheck.py",
         "docs/ERA5_CLIMATE_CROSSCHECK.md",
         ".github/workflows/era5-climate-crosscheck.yml"
       ],
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "coverage": "A bounded sample of all current NASA POWER climate-proxy failures plus four systematically spaced pass controls for each target (13 candidate-window centres total)",
+      "data_type": "Daily gridded atmospheric reanalysis source-sensitivity diagnostic",
       "doi_or_identifier": "Copernicus ERA5 reanalysis; Open-Meteo Historical Weather API /v1/archive",
+      "id": "era5_independent_climate_crosscheck",
       "license": "Open-Meteo API data are CC BY 4.0 and require attribution; ERA5 is Copernicus/ECMWF reanalysis data. Preserve the source-specific terms and attribution.",
       "limitations": [
         "The source comparison is a stratified 13-point sensitivity diagnostic, not a random or representative sample of all environmental-screen candidates.",
@@ -117,35 +111,38 @@
         "Precipitation and 2-m relative humidity thresholds remain heuristic and are not calibrated planetary-analogue criteria.",
         "Agreement or disagreement does not establish screening accuracy, planetary analogy, surface moisture, brine, subsurface ice, dust flux, trafficability or mission suitability.",
         "This source cannot create project-specific field observations, independent reviewer decisions or binary analogue labels."
-      ]
+      ],
+      "name": "Copernicus ERA5 independent climate-source cross-check",
+      "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
+      "resolution": "ERA5 native 0.25-degree grid (~25 km); daily aggregation; no DEM elevation downscaling",
+      "state": "planned",
+      "temporal_coverage": "2001-01-01 through 2025-12-31; selected to match the current NASA POWER 25-year climatology period",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api"
     },
     {
+      "artifacts": [],
+      "coverage": "Pakistan glacier inventory context",
+      "data_type": "Published institutional inventory reference",
       "id": "evk2cnr_glacier_inventory",
+      "limitations": [
+        "Cited as prior work; ANALOG-X does not claim glacier discovery or remapping."
+      ],
       "name": "Pakistan Glacier Inventory prior work",
       "provider": "EvK2CNR",
       "state": "reference_only",
-      "data_type": "Published institutional inventory reference",
-      "coverage": "Pakistan glacier inventory context",
-      "artifacts": [],
-      "url": "https://www.evk2cnr.org/en/projects/glacier-and-students",
-      "limitations": [
-        "Cited as prior work; ANALOG-X does not claim glacier discovery or remapping."
-      ]
+      "url": "https://www.evk2cnr.org/en/projects/glacier-and-students"
     },
     {
-      "id": "glim_global_candidate_context",
-      "name": "Global Lithological Map (GLiM) generalized surface-lithology context",
-      "provider": "Hartmann and Moosdorf / ArcGIS Feature Service distributor",
-      "state": "processed",
-      "data_type": "Generalized surface-lithology polygon context",
-      "resolution": "Global compilation at an average mapping scale around 1:3,750,000; not a fixed pixel resolution",
-      "coverage": "Approximate centre points of retained top-100 terrain candidates per Moon/Mars target; not the full global candidate pool",
       "artifacts": [
         "data/global_discovery/global_lithology_enrichment.json",
         "data/global_discovery/global_discovery.json"
       ],
-      "url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1",
+      "candidate_points_attempted": 200,
+      "candidate_points_with_features": 200,
+      "coverage": "Approximate centre points of retained top-100 terrain candidates per Moon/Mars target; not the full global candidate pool",
+      "data_type": "Generalized surface-lithology polygon context",
       "doi_or_identifier": "Paper DOI 10.1029/2012GC004370; data DOI 10.1594/PANGAEA.788537",
+      "id": "glim_global_candidate_context",
       "license": "CC BY 3.0 for the PANGAEA GLiM dataset; confirm reuse terms for the served ArcGIS v1.1 derivative",
       "limitations": [
         "Point-in-polygon result at an approximate window centre, not an area-weighted class fraction.",
@@ -153,82 +150,80 @@
         "No feature returned remains unknown; do not infer a class.",
         "Context is restricted to retained shortlist windows and is excluded from terrain ranking."
       ],
-      "candidate_points_attempted": 200,
-      "candidate_points_with_features": 200,
-      "query_success_coverage_percent": 100
+      "name": "Global Lithological Map (GLiM) generalized surface-lithology context",
+      "provider": "Hartmann and Moosdorf / ArcGIS Feature Service distributor",
+      "query_success_coverage_percent": 100,
+      "resolution": "Global compilation at an average mapping scale around 1:3,750,000; not a fixed pixel resolution",
+      "state": "processed",
+      "url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1"
     },
     {
-      "id": "gsp_chagai_hyperspectral_field_inspection_2024",
-      "name": "Mapping alteration minerals in the Chagai Belt using ZY1-02D hyperspectral data and field sampling",
-      "provider": "Geological Survey of Pakistan / GEOLOGICA",
-      "state": "reference_only",
-      "data_type": "166-band hyperspectral alteration mapping with field inspections and mineralization confirmation",
-      "resolution": "0.4–2.5 μm spectral coverage reported; regional mapping over approximately 8,000 km²",
-      "coverage": "Western Chagai Belt, including field-inspected targets north of Saindak, Koh-i-Sultan and Durban Chah",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
-      "url": "https://geologica.gov.pk/volume8/29/04/2024/mapping-of-alteration-minerals-to-find-new-porphyry-copper-gold-targets-in-chagai-belt-balochistan-using-false-color-composite-spectr-alangle-mapper-field-sampling-and-spectral-measurement-technique/2245/",
-      "publication_date": "2024-04-29",
+      "coverage": "Western Chagai Belt, including field-inspected targets north of Saindak, Koh-i-Sultan and Durban Chah",
+      "data_type": "166-band hyperspectral alteration mapping with field inspections and mineralization confirmation",
+      "id": "gsp_chagai_hyperspectral_field_inspection_2024",
       "limitations": [
         "The article reports field inspections at three targets and Cu-Au mineralization confirmation; raw spectra, sample coordinates and laboratory assay tables were not located.",
         "This is mineral exploration evidence, not aeolian sediment, soil strength, trafficability or rover mobility data.",
         "It provides regional field-checked geological context, not ANALOG-X candidate-site ground truth."
-      ]
+      ],
+      "name": "Mapping alteration minerals in the Chagai Belt using ZY1-02D hyperspectral data and field sampling",
+      "provider": "Geological Survey of Pakistan / GEOLOGICA",
+      "publication_date": "2024-04-29",
+      "resolution": "0.4\u20132.5 \u03bcm spectral coverage reported; regional mapping over approximately 8,000 km\u00b2",
+      "state": "reference_only",
+      "url": "https://geologica.gov.pk/volume8/29/04/2024/mapping-of-alteration-minerals-to-find-new-porphyry-copper-gold-targets-in-chagai-belt-balochistan-using-false-color-composite-spectr-alangle-mapper-field-sampling-and-spectral-measurement-technique/2245/"
     },
     {
-      "id": "gsp_geodata_portal_catalogue",
-      "name": "Geological Survey of Pakistan Geodata Portal",
-      "provider": "Geological Survey of Pakistan",
-      "state": "metadata_only",
-      "data_type": "Public catalogue of geological maps, geochemical products, scaled geology and survey reports",
-      "resolution": "Product-specific; catalogue lists 128 products",
-      "coverage": "Pakistan",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
-      "url": "https://geodata.gsp.gov.pk/en/discover/product-catalogue",
+      "coverage": "Pakistan",
+      "data_type": "Public catalogue of geological maps, geochemical products, scaled geology and survey reports",
+      "id": "gsp_geodata_portal_catalogue",
       "limitations": [
         "Each product requires individual review of download availability, licence, map scale, CRS, survey date and data type.",
         "The catalogue itself is not a unified field-measurement dataset.",
         "Some portal data are restricted or require formal requests; do not infer public access from catalogue visibility."
-      ]
+      ],
+      "name": "Geological Survey of Pakistan Geodata Portal",
+      "provider": "Geological Survey of Pakistan",
+      "resolution": "Product-specific; catalogue lists 128 products",
+      "state": "metadata_only",
+      "url": "https://geodata.gsp.gov.pk/en/discover/product-catalogue"
     },
     {
-      "id": "gsp_nokkundi_anomaly18_geophysics_2023",
-      "name": "Integrated geophysical exploration of Aeromagnetic Anomaly-18, Nokkundi",
-      "provider": "Geological Survey of Pakistan / GEOLOGICA",
-      "state": "reference_only",
-      "data_type": "Field magnetic and induced-polarization / resistivity Wenner geophysical survey",
-      "resolution": "Station spacing, raw grids and survey uncertainty not verified from the public article page",
-      "coverage": "Nokkundi, Chagai District, Balochistan; investigation conducted in 2023",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
-      "url": "https://geologica.gov.pk/volume9/25/07/2024/integrated-geophysical-exploration-on-aeromagnetic-anomaly-18-for-iron-and-copper-exploration-in-the-chagai-volcano-magmatic-arc-sw-pakistan/2674/",
-      "publication_date": "2024-07-25",
+      "coverage": "Nokkundi, Chagai District, Balochistan; investigation conducted in 2023",
+      "data_type": "Field magnetic and induced-polarization / resistivity Wenner geophysical survey",
+      "id": "gsp_nokkundi_anomaly18_geophysics_2023",
       "limitations": [
         "The public article summarizes the field survey but raw magnetic/IP station data and georeferenced grids were not located.",
         "Subsurface mineral-exploration geophysics is not a surface mobility or soil-bearing-strength test.",
         "Not a validated field observation at an ANALOG-X candidate window."
-      ]
+      ],
+      "name": "Integrated geophysical exploration of Aeromagnetic Anomaly-18, Nokkundi",
+      "provider": "Geological Survey of Pakistan / GEOLOGICA",
+      "publication_date": "2024-07-25",
+      "resolution": "Station spacing, raw grids and survey uncertainty not verified from the public article page",
+      "state": "reference_only",
+      "url": "https://geologica.gov.pk/volume9/25/07/2024/integrated-geophysical-exploration-on-aeromagnetic-anomaly-18-for-iron-and-copper-exploration-in-the-chagai-volcano-magmatic-arc-sw-pakistan/2674/"
     },
     {
-      "id": "icimod_karakoram_ablation_stakes_2018_19",
-      "name": "Debris cover glacier melt in the Karakoram during 2018–2019",
-      "provider": "International Centre for Integrated Mountain Development (ICIMOD)",
-      "state": "metadata_only",
-      "data_type": "Daily field ablation-stake measurements on clean and debris-covered glacier ice",
-      "resolution": "Eight ablation stakes per glacier across clean ice and 0.5, 1, 2, 5, 10, 20 and 40 cm debris treatments; daily readings; 12 thermistors installed, only two yielded usable data",
-      "coverage": "Ghulkin (east-facing), Hinarchi (south-facing) and Hoper (north-facing), lower ablation zones around 2,700–2,800 m; field campaigns September–October 2018 and July–August 2019; not Hispar",
+      "access_requirement": "ICIMOD RDS registration and acceptance of the data-use agreement required before download",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
-      "url": "https://rds.icimod.org/metadata/0d7e1b07-81e7-426f-89c9-fe9a32aecff1",
+      "associated_publication": "https://doi.org/10.1016/j.scitotenv.2020.141119",
+      "coverage": "Ghulkin (east-facing), Hinarchi (south-facing) and Hoper (north-facing), lower ablation zones around 2,700\u20132,800 m; field campaigns September\u2013October 2018 and July\u2013August 2019; not Hispar",
+      "data_type": "Daily field ablation-stake measurements on clean and debris-covered glacier ice",
       "doi_or_identifier": "DOI 10.26066/RDS.1972940",
-      "publication_date": "2021-04-15",
+      "id": "icimod_karakoram_ablation_stakes_2018_19",
       "license": "CC BY 4.0 per ICIMOD RDS metadata",
-      "access_requirement": "ICIMOD RDS registration and acceptance of the data-use agreement required before download",
       "limitations": [
         "Metadata and dataset licence are public, but the raw data payload has not been downloaded; access requires registration and data-use agreement acceptance.",
         "The associated open paper describes daily ablation-stake measurements, eight debris treatments per glacier and a lower-ablation-zone study design.",
@@ -236,23 +231,25 @@
         "Measurements are from Ghulkin, Hinarchi and Hoper, not Hispar; use only as regional Karakoram process reference.",
         "No data are added to ANALOG-X's candidate-site field-observation ledger until the raw payload, stake coordinates, methods and uncertainty are inspected."
       ],
-      "associated_publication": "https://doi.org/10.1016/j.scitotenv.2020.141119",
-      "publication_license": "CC BY-NC-ND 4.0 for associated article; dataset metadata declares CC BY 4.0"
+      "name": "Debris cover glacier melt in the Karakoram during 2018\u20132019",
+      "provider": "International Centre for Integrated Mountain Development (ICIMOD)",
+      "publication_date": "2021-04-15",
+      "publication_license": "CC BY-NC-ND 4.0 for associated article; dataset metadata declares CC BY 4.0",
+      "resolution": "Eight ablation stakes per glacier across clean ice and 0.5, 1, 2, 5, 10, 20 and 40 cm debris treatments; daily readings; 12 thermistors installed, only two yielded usable data",
+      "state": "metadata_only",
+      "url": "https://rds.icimod.org/metadata/0d7e1b07-81e7-426f-89c9-fe9a32aecff1"
     },
     {
-      "id": "io_lulc_global",
-      "name": "10m Annual Land Use Land Cover (9-class) V2",
-      "provider": "Impact Observatory / Esri / Microsoft Planetary Computer",
-      "state": "partially_processed",
-      "data_type": "Annual global land-cover classification derived from Sentinel-2; categorical classes",
-      "resolution": "10 m native source; modal resampling to 30 m analysis grid within retained 5.55 km global terrain shortlist windows",
-      "coverage": "Global collection for 2017-2023; ANALOG-X enriches retained global terrain candidates only, not all global windows",
       "artifacts": [
         "data/global_discovery/global_landcover_enrichment.json",
         "data/global_discovery/global_discovery.json"
       ],
-      "url": "https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02",
+      "candidate_windows_processed": 2391,
       "collection": "io-lulc-annual-v02",
+      "coverage": "Global collection for 2017-2023; ANALOG-X enriches retained global terrain candidates only, not all global windows",
+      "coverage_pct_processed_candidates": 99.625,
+      "data_type": "Annual global land-cover classification derived from Sentinel-2; categorical classes",
+      "id": "io_lulc_global",
       "license": "CC-BY-4.0",
       "limitations": [
         "Annual 2023 ML land-cover predictions are environmental context, not lithology, mineralogy, soil chemistry, brine or resource classification.",
@@ -261,17 +258,13 @@
         "Land-cover data are processed for the retained global terrain shortlist only; this is not global per-pixel reprocessing of every candidate window.",
         "No physical field validation is implied."
       ],
-      "coverage_pct_processed_candidates": 99.625,
-      "candidate_windows_processed": 2391
+      "name": "10m Annual Land Use Land Cover (9-class) V2",
+      "provider": "Impact Observatory / Esri / Microsoft Planetary Computer",
+      "resolution": "10 m native source; modal resampling to 30 m analysis grid within retained 5.55 km global terrain shortlist windows",
+      "state": "partially_processed",
+      "url": "https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02"
     },
     {
-      "id": "jepa_remote_sensing_quantum_literature_2026",
-      "name": "JEPA research for cross-modal Earth observation and quantum world models",
-      "provider": "Peer-reviewed proceedings / journal and arXiv authors; Awesome JEPA discovery bibliography",
-      "state": "reference_only",
-      "data_type": "Research literature, architecture notes and ANALOG-X readiness/implementation code",
-      "resolution": "Eight selected papers: WACV 2026 X-JEPA; BMVC 2026 CR-JEPA; 2026 Pattern Recognition Letters UA-JEPA; RS-JEPA, HQ-JEPA, Quantum-JEPA, astronomical light-curve JEPA and SkyJEPA preprints",
-      "coverage": "Cross-modal SAR/optical retrieval, uncertainty-aware latent prediction, quantum fidelity regularization, quantum Born priors, astronomical time series and aerial-robot world models",
       "artifacts": [
         "docs/JEPA_SPACE_OBSERVATION_LAB.md",
         "data/ai/jepa_research_registry.json",
@@ -281,144 +274,144 @@
         "quantum/field_campaign_qubo.py",
         "jepa-lab.html"
       ],
-      "url": "https://github.com/AI-in-Transportation-Lab/awesome-jepa",
+      "coverage": "Cross-modal SAR/optical retrieval, uncertainty-aware latent prediction, quantum fidelity regularization, quantum Born priors, astronomical time series and aerial-robot world models",
+      "data_type": "Research literature, architecture notes and ANALOG-X readiness/implementation code",
       "doi_or_identifier": "Selected primary references include 10.1109/WACV61042.2026.00424; 10.5244/C.40.6; 10.1016/j.patrec.2026.08.007; arXiv:2605.31068; arXiv:2610.27921",
+      "id": "jepa_remote_sensing_quantum_literature_2026",
       "limitations": [
         "The Awesome JEPA repository is a discovery bibliography, not a peer-review venue; verify each primary paper and its publication status.",
         "Literature results and benchmark metrics are not ANALOG-X results or independent validation.",
         "The current project has four single-scene Sentinel-2 feature summaries, no paired Sentinel-1/Sentinel-2 raster chips, no temporal HLS stack and no JEPA checkpoint or predictions.",
         "HQ-JEPA and Quantum-JEPA are preprint research directions; no quantum JEPA training or QPU experiment has been conducted by ANALOG-X.",
         "The JEPA-to-QUBO bridge accepts only complete, provenance-hashed, calibrated, spatially/temporally evaluated, in-domain predictions with independent and data-rights approval."
-      ]
+      ],
+      "name": "JEPA research for cross-modal Earth observation and quantum world models",
+      "provider": "Peer-reviewed proceedings / journal and arXiv authors; Awesome JEPA discovery bibliography",
+      "resolution": "Eight selected papers: WACV 2026 X-JEPA; BMVC 2026 CR-JEPA; 2026 Pattern Recognition Letters UA-JEPA; RS-JEPA, HQ-JEPA, Quantum-JEPA, astronomical light-curve JEPA and SkyJEPA preprints",
+      "state": "reference_only",
+      "url": "https://github.com/AI-in-Transportation-Lab/awesome-jepa"
     },
     {
-      "id": "lroc_nac_shackleton_esa_lander_dtm_sr12",
-      "name": "LROC NAC DTM — Shackleton Crater Rim Potential Landing Site for ESA Lunar Lander (SR12)",
-      "provider": "Lunar Reconnaissance Orbiter Camera / LROC Data Node",
-      "state": "metadata_only",
-      "data_type": "Narrow Angle Camera stereo-derived digital terrain model (32-bit GeoTIFF)",
-      "resolution": "2.00 m/pixel product scale",
-      "coverage": "Metadata footprint 180.82–226.62°E longitude and 89.84–89.63°S latitude; Shackleton Crater Rim / ESA lunar-lander study area",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_ESALL_SR12",
+      "coverage": "Metadata footprint 180.82\u2013226.62\u00b0E longitude and 89.84\u201389.63\u00b0S latitude; Shackleton Crater Rim / ESA lunar-lander study area",
+      "data_type": "Narrow Angle Camera stereo-derived digital terrain model (32-bit GeoTIFF)",
       "doi_or_identifier": "NAC_DTM_ESALL_SR12",
-      "retrieval_status": "Product metadata and download listing verified; 23.86 MB GeoTIFF is listed. Raster has not been downloaded, co-registered to Site04, decoded or independently QA-processed by ANALOG-X.",
+      "id": "lroc_nac_shackleton_esa_lander_dtm_sr12",
       "limitations": [
         "Bounding-box coverage does not prove overlap with the exact Site04 AOI or valid pixel support.",
         "Do not merge this product with the NASA 5 m LOLA interpolated grid without coordinate, vertical-reference, overlap, nodata and registration checks.",
         "2 m posting is not sufficient by itself for landing/rover safety; vehicle-specific hazard assessment and independent validation remain required."
-      ]
+      ],
+      "name": "LROC NAC DTM \u2014 Shackleton Crater Rim Potential Landing Site for ESA Lunar Lander (SR12)",
+      "provider": "Lunar Reconnaissance Orbiter Camera / LROC Data Node",
+      "resolution": "2.00 m/pixel product scale",
+      "retrieval_status": "Product metadata and download listing verified; 23.86 MB GeoTIFF is listed. Raster has not been downloaded, co-registered to Site04, decoded or independently QA-processed by ANALOG-X.",
+      "state": "metadata_only",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_ESALL_SR12"
     },
     {
-      "id": "lroc_psr_atlas",
-      "name": "LROC Permanently Shadowed Regions Atlas",
-      "provider": "NASA LRO Camera / Arizona State University LROC Science Operations Center",
-      "state": "processed",
-      "data_type": "LROC South Pole PSR Mosaic companion shapefile, transformed and compared against NASA PGDA LOLA PSR polygons; includes linked Atlas feature metadata",
-      "resolution": "Companion shapefile derived from LOLA polar-DTM horizon analysis (60 m/pixel at 82°S–90°S; 120 m/pixel at 81°S–82°S); polygons >5 km². Atlas feature records carry individual pixel-scale, coverage and quality metadata.",
-      "coverage": "80°S–90°S companion digitization of mapped South Pole PSRs; Shackleton 29.6 km AOI polygon cross-check completed.",
       "artifacts": [
         "data/moon/lroc_psr_mosaic_site_overlap.json",
         "data/moon/lola_psr_site_overlap.json"
       ],
-      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_POLE_PSR_SOUTH",
+      "atlas_url": "https://lroc.im-ldi.com/atlases/psr",
+      "coverage": "80\u00b0S\u201390\u00b0S companion digitization of mapped South Pole PSRs; Shackleton 29.6 km AOI polygon cross-check completed.",
+      "data_type": "LROC South Pole PSR Mosaic companion shapefile, transformed and compared against NASA PGDA LOLA PSR polygons; includes linked Atlas feature metadata",
+      "id": "lroc_psr_atlas",
       "limitations": [
-        "Companion shapefile is a digitization from LROC South Pole PSR mosaic images and includes mapped PSRs larger than 5 km²; it is distinct from the full PGDA 506,349-feature vector inventory.",
-        "The source page reports horizon support from polar DTMs at 60 m/pixel for 82°S–90°S and 120 m/pixel for 81°S–82°S; this is not a 10 m or 20 m native PSR boundary product.",
+        "Companion shapefile is a digitization from LROC South Pole PSR mosaic images and includes mapped PSRs larger than 5 km\u00b2; it is distinct from the full PGDA 506,349-feature vector inventory.",
+        "The source page reports horizon support from polar DTMs at 60 m/pixel for 82\u00b0S\u201390\u00b0S and 120 m/pixel for 81\u00b0S\u201382\u00b0S; this is not a 10 m or 20 m native PSR boundary product.",
         "LROC/PGDA union IoU 0.954261 is cross-product consistency only. Both products rely on LOLA/horizon information; they are not independent sensor ground truth.",
         "The LROC Atlas record SP_896450_1282030 has centroid inside the project AOI, but a centroid is not a PSR polygon boundary; catalogue Data Quality code 1 is retained without interpretation pending its legend.",
         "Neither shapefile nor Atlas metadata detects water ice or establishes resource abundance/accessibility, future illumination or rover safety."
       ],
-      "atlas_url": "https://lroc.im-ldi.com/atlases/psr"
+      "name": "LROC Permanently Shadowed Regions Atlas",
+      "provider": "NASA LRO Camera / Arizona State University LROC Science Operations Center",
+      "resolution": "Companion shapefile derived from LOLA polar-DTM horizon analysis (60 m/pixel at 82\u00b0S\u201390\u00b0S; 120 m/pixel at 81\u00b0S\u201382\u00b0S); polygons >5 km\u00b2. Atlas feature records carry individual pixel-scale, coverage and quality metadata.",
+      "state": "processed",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_POLE_PSR_SOUTH"
     },
     {
-      "id": "nasa_cmr_modis_merra",
-      "name": "NASA Earthdata CMR MODIS and MERRA-2 catalogue discovery",
-      "provider": "NASA Earthdata",
-      "state": "metadata_only",
-      "data_type": "Collection/granule catalogue metadata",
-      "resolution": "Not applicable until science arrays are downloaded",
-      "coverage": "Selected study boxes and global catalogue entries",
       "artifacts": [
         "data/nasa/earthdata_cmr_catalog.json"
       ],
-      "url": "https://cmr.earthdata.nasa.gov/search/",
+      "coverage": "Selected study boxes and global catalogue entries",
+      "data_type": "Collection/granule catalogue metadata",
+      "id": "nasa_cmr_modis_merra",
       "limitations": [
         "Catalogue records only; underlying science arrays have not been downloaded/decoded by this integration.",
         "A global MERRA-2 granule record is not a site-clipped environmental value."
-      ]
+      ],
+      "name": "NASA Earthdata CMR MODIS and MERRA-2 catalogue discovery",
+      "provider": "NASA Earthdata",
+      "resolution": "Not applicable until science arrays are downloaded",
+      "state": "metadata_only",
+      "url": "https://cmr.earthdata.nasa.gov/search/"
     },
     {
-      "id": "nasa_diviner_prp",
-      "name": "NASA Diviner polar resource products V2.0",
-      "provider": "NASA LRO Diviner / PDS",
-      "state": "processed",
-      "data_type": "Historical model-derived thermal summaries",
-      "resolution": "6,823 Shackleton-window triangles processed",
-      "coverage": "Selected Shackleton Rim window",
       "artifacts": [
         "data/moon/shackleton_diviner_prp.json",
         "data/moon/shackleton_polar_evidence.json",
         "data/moon/shackleton_diviner_qa.json"
       ],
-      "url": "https://pds-geosciences.wustl.edu/missions/lro/",
+      "coverage": "Selected Shackleton Rim window",
+      "data_type": "Historical model-derived thermal summaries",
+      "id": "nasa_diviner_prp",
       "limitations": [
         "Diviner PRP V2.0 is a historical model-derived thermal product, not an in-situ ice measurement.",
         "The -999 sentinel is a censored model depth greater than 2.8738 m; it is not zero or a valid numeric depth.",
         "Negative non-sentinel and above-threshold depths are excluded from valid-depth statistics and separately counted by QA.",
         "A surface-stability classification does not establish ice abundance, concentration, purity, thickness, accessibility, extractability or reserves.",
         "The committed QA artifact checks record accounting, valid/censored/invalid value categories and threshold semantics; it does not propagate thermal-model parameter, terrain-registration or illumination uncertainty."
-      ]
+      ],
+      "name": "NASA Diviner polar resource products V2.0",
+      "provider": "NASA LRO Diviner / PDS",
+      "resolution": "6,823 Shackleton-window triangles processed",
+      "state": "processed",
+      "url": "https://pds-geosciences.wustl.edu/missions/lro/"
     },
     {
-      "id": "nasa_epic",
-      "name": "NASA DSCOVR EPIC",
-      "provider": "NASA GSFC",
-      "state": "browse_only",
-      "data_type": "Full-disc natural-colour image",
-      "resolution": "Global visual context",
-      "coverage": "Whole Earth disc",
       "artifacts": [
         "data/nasa/epic_latest.json"
       ],
-      "url": "https://epic.gsfc.nasa.gov/",
+      "coverage": "Whole Earth disc",
+      "data_type": "Full-disc natural-colour image",
+      "id": "nasa_epic",
       "limitations": [
         "Global context only; not site-scale metric evidence."
-      ]
+      ],
+      "name": "NASA DSCOVR EPIC",
+      "provider": "NASA GSFC",
+      "resolution": "Global visual context",
+      "state": "browse_only",
+      "url": "https://epic.gsfc.nasa.gov/"
     },
     {
-      "id": "nasa_lola",
-      "name": "NASA LRO LOLA high-resolution polar terrain and uncertainty products",
-      "provider": "NASA PDS Geosciences Node",
-      "state": "processed",
-      "data_type": "Lunar elevation and return-count grids",
-      "resolution": "80 m native product; selected Shackleton grid aggregated to ~925 m",
-      "coverage": "Selected Shackleton Rim south-polar window",
       "artifacts": [
         "data/moon/shackleton_rim_lola.json",
         "data/moon/shackleton_rim_lola_5m_hillshade.png",
         "data/moon/shackleton_lola_80m.json",
         "data/moon/lola_access_diagnostic.json"
       ],
-      "url": "https://pds-geosciences.wustl.edu/missions/lro/",
+      "coverage": "Selected Shackleton Rim south-polar window",
+      "data_type": "Lunar elevation and return-count grids",
+      "id": "nasa_lola",
       "limitations": [
         "5 m LDEM is an interpolated surface; LDEC count coverage is separately reported and is not identical to terrain validity.",
         "Elevation RMS-error and slope RMS-error rasters are source uncertainty estimates; they are not probabilities of failure or safety certification.",
         "LOLA products are not sufficient alone for boulder/crater hazard detection or rover traversability; higher-resolution NAC imaging/DTMs and vehicle-specific limits are required.",
         "Site04 is one selected Shackleton Rim region and does not represent all lunar south-pole sites."
-      ]
+      ],
+      "name": "NASA LRO LOLA high-resolution polar terrain and uncertainty products",
+      "provider": "NASA PDS Geosciences Node",
+      "resolution": "80 m native product; selected Shackleton grid aggregated to ~925 m",
+      "state": "processed",
+      "url": "https://pds-geosciences.wustl.edu/missions/lro/"
     },
     {
-      "id": "nasa_meda_calibrated_environment_inventory",
-      "name": "Mars Environmental Dynamics Analyzer (MEDA) calibrated environmental product collection",
-      "provider": "NASA Planetary Data System / Atmospheres Node",
-      "state": "metadata_only",
-      "data_type": "Perseverance rover calibrated environmental product catalogue; air temperature, pressure, humidity, wind, thermal infrared and radiation/dust product families",
-      "resolution": "Local rover sensor measurements; instrument/detector-specific cadence and spatial support must be taken from calibrated PDS labels",
-      "coverage": "Mars 2020 Perseverance rover site, PDS collection coverage beginning 2021-02-19 and continuing as stated by PDS",
       "artifacts": [
         "scripts/audit_meda_catalog.py",
         "tests/test_meda_catalog.py",
@@ -435,80 +428,80 @@
         "data/planetary/meda_pressure_pilot.json",
         "docs/MEDA_PRESSURE_PILOT.md"
       ],
-      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
+      "coverage": "Mars 2020 Perseverance rover site, PDS collection coverage beginning 2021-02-19 and continuing as stated by PDS",
+      "data_type": "Perseverance rover calibrated environmental product catalogue; air temperature, pressure, humidity, wind, thermal infrared and radiation/dust product families",
+      "description": "NASA PDS v17.0 calibrated-environment collection inventory audited 25 Dec 2026: 11,429 unique product LIDs across 1,862 sols; no sensor measurement rows downloaded or decoded.",
       "doi_or_identifier": "10.17189/1522849",
+      "id": "nasa_meda_calibrated_environment_inventory",
       "limitations": [
         "A read-only PDS collection inventory has been retrieved and summarized in data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json; the full per-SOL science payload remains un-ingested. The main-branch workflow publishes the full generated inventory report.",
         "No calibrated MEDA sensor data files have yet been downloaded or decoded by this pipeline.",
         "MEDA is a single rover-site environmental record, not global Mars meteorology.",
         "Do not discard detector flags or aggregate sensor products without documented product semantics.",
-        "This catalogue integration does not validate Earth–Mars process transfer or rover safety.",
+        "This catalogue integration does not validate Earth\u2013Mars process transfer or rover safety.",
         "A separate bounded derived-pressure pilot now decodes three preselected SOL products; this does not promote the calibrated-environment catalogue inventory from metadata_only."
       ],
-      "description": "NASA PDS v17.0 calibrated-environment collection inventory audited 25 Dec 2026: 11,429 unique product LIDs across 1,862 sols; no sensor measurement rows downloaded or decoded."
+      "name": "Mars Environmental Dynamics Analyzer (MEDA) calibrated environmental product collection",
+      "provider": "NASA Planetary Data System / Atmospheres Node",
+      "resolution": "Local rover sensor measurements; instrument/detector-specific cadence and spatial support must be taken from calibrated PDS labels",
+      "state": "metadata_only",
+      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html"
     },
     {
-      "id": "nasa_mola",
-      "name": "NASA MGS MOLA MEGDR",
-      "provider": "NASA PDS Geosciences Node",
-      "state": "processed",
-      "data_type": "MGS MOLA MEGDR median-topography and observation-count grids",
-      "resolution": "64 pixels per degree; 0.015625° cell; approximately 0.926 km at the equator",
-      "coverage": "Selected Nili Patera regional window",
       "artifacts": [
         "data/terrain/terrain_comparison.json"
       ],
-      "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+      "coverage": "Selected Nili Patera regional window",
+      "data_type": "MGS MOLA MEGDR median-topography and observation-count grids",
+      "id": "nasa_mola",
       "limitations": [
         "Selected Nili Patera window has 50.53% observed-cell coverage; the current analysis only pairs positive-count cells.",
         "The 64 ppd cell values are median shot topography, not area-mean terrain elevations; CTX comparison area-averages the DTM into these coarse bins.",
         "The PDS label declares IAU2000/GMM3 areoid; the CTX COGs report IAU_2015:49910 CRS and GEOID=mola. Exact horizontal/vertical reference equivalence still requires confirmation.",
-        "MEGDR observation epoch spans 1997–2001; selected CTX DTMs are dated 2023-04-18, so possible time-dependent surface change must be considered.",
+        "MEGDR observation epoch spans 1997\u20132001; selected CTX DTMs are dated 2023-04-18, so possible time-dependent surface change must be considered.",
         "MOLA is the control source for the selected CTX products and is not an independent validation set for those products.",
         "Not rover safety or site selection."
       ],
+      "name": "NASA MGS MOLA MEGDR",
       "pds_label_url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt90n000gb.lbl",
+      "provider": "NASA PDS Geosciences Node",
       "reference_semantics": {
-        "coordinate_system": "IAU2000 planetocentric",
         "areoid": "GMM3 Mars potential model, degree/order 50",
-        "cell_value": "Median observed topography within each 0.015625° by 0.015625° cell; interpolated values may be present where no observations exist",
-        "unit": "meter",
+        "cell_value": "Median observed topography within each 0.015625\u00b0 by 0.015625\u00b0 cell; interpolated values may be present where no observations exist",
+        "coordinate_system": "IAU2000 planetocentric",
         "observation_epoch": [
           "1997-09-15T19:10:00.000",
           "2001-06-30T11:10:40.000"
-        ]
-      }
+        ],
+        "unit": "meter"
+      },
+      "resolution": "64 pixels per degree; 0.015625\u00b0 cell; approximately 0.926 km at the equator",
+      "state": "processed",
+      "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html"
     },
     {
-      "id": "nasa_ntrs",
-      "name": "NASA Scientific and Technical Information Program — Technical Reports Server",
-      "provider": "NASA STI Program",
-      "state": "planned",
-      "data_type": "Public technical-report citation metadata and abstracts",
-      "resolution": "Not applicable; bibliographic records and abstract text",
-      "coverage": "Public NTRS citation search; record-level distribution, publication date, STI type, center, subject categories and report identifiers vary by record.",
       "artifacts": [
         "agent-worker/index.js",
         "agent-worker/orchestration.mjs",
         "agent-worker/tests/orchestration.test.mjs"
       ],
-      "url": "https://ntrs.nasa.gov/",
+      "coverage": "Public NTRS citation search; record-level distribution, publication date, STI type, center, subject categories and report identifiers vary by record.",
+      "data_type": "Public technical-report citation metadata and abstracts",
       "doi_or_identifier": "NASA NTRS public citations API; OpenAPI https://ntrs.nasa.gov/api/openapi/",
+      "id": "nasa_ntrs",
       "limitations": [
         "Mission Director integration is implemented in the documentation branch but is not yet deployed or live-query verified.",
         "Search results are citation metadata and abstracts, not project observations or scientific validation.",
         "A NASA-hosted report may be historical, preliminary, mission-specific or otherwise inapplicable; assess methods, version, assumptions and source citations.",
         "Full-text download, redistribution and third-party copyright conditions are not handled by this integration."
-      ]
+      ],
+      "name": "NASA Scientific and Technical Information Program \u2014 Technical Reports Server",
+      "provider": "NASA STI Program",
+      "resolution": "Not applicable; bibliographic records and abstract text",
+      "state": "planned",
+      "url": "https://ntrs.nasa.gov/"
     },
     {
-      "id": "nasa_osdr_biological",
-      "name": "NASA Open Science Data Repository (OSDR) biological and environmental studies",
-      "provider": "NASA Biological and Physical Sciences Division / OSDR",
-      "state": "partially_processed",
-      "data_type": "Study metadata, assay/sample metadata, complete file inventories and a selected subset of open processed tabular files",
-      "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
-      "coverage": "15 selected NASA OSDR studies; 2,394 file references across 15/15 verified inventories. A curated 20-file processed-table subset has been downloaded and SHA-256 verified from OSD-750 (lunar simulant potato crops), OSD-767 (ISS tomato transcriptomics), and OSD-1018 (rat balance-beam behaviour); metadata and descriptive table profiles are retained.",
       "artifacts": [
         "data/biology/osdr_acquisition_report.json",
         "data/biology/osdr_api_snapshots/OSD-1003.json",
@@ -533,7 +526,9 @@
         "data/biology/osdr_study_metadata_summary.json",
         "data/biology/osdr_study_registry.json"
       ],
-      "url": "https://osdr.nasa.gov/bio/repo/",
+      "coverage": "15 selected NASA OSDR studies; 2,394 file references across 15/15 verified inventories. A curated 20-file processed-table subset has been downloaded and SHA-256 verified from OSD-750 (lunar simulant potato crops), OSD-767 (ISS tomato transcriptomics), and OSD-1018 (rat balance-beam behaviour); metadata and descriptive table profiles are retained.",
+      "data_type": "Study metadata, assay/sample metadata, complete file inventories and a selected subset of open processed tabular files",
+      "id": "nasa_osdr_biological",
       "limitations": [
         "Only 20 explicitly allow-listed public, visible, non-restricted tabular files from three of the 15 studies were downloaded; other study files remain inventory-only.",
         "No restricted/hidden records or large raw FASTQ/BAM archives were downloaded.",
@@ -542,20 +537,21 @@
         "Unnormalized RNA-seq count tables are not normalized expression values or differential-expression results.",
         "OSDR biology is kept out of planetary terrain rankings, candidate labels and ATFA scores.",
         "Lunar simulants, ISS microgravity, animal models and human-derived in-vitro chips are distinct evidence classes and are not interchangeable with lunar/Martian surface conditions."
-      ]
+      ],
+      "name": "NASA Open Science Data Repository (OSDR) biological and environmental studies",
+      "provider": "NASA Biological and Physical Sciences Division / OSDR",
+      "resolution": "Study- and assay-specific; not a geospatial raster or planetary surface product",
+      "state": "partially_processed",
+      "url": "https://osdr.nasa.gov/bio/repo/"
     },
     {
-      "id": "nasa_pds_search",
-      "name": "NASA Planetary Data System Search API",
-      "provider": "NASA Planetary Data System",
-      "state": "metadata_only",
-      "data_type": "Moon and Mars observational product catalogue metadata",
-      "resolution": "Not applicable; metadata discovery only",
-      "coverage": "Six targeted searches for Mars/MOLA/HiRISE and Moon/LOLA/Diviner observational products",
       "artifacts": [
         "data/planetary/pds_search.json"
       ],
-      "url": "https://pds.mcp.nasa.gov/api/search/1/products",
+      "coverage": "Six targeted searches for Mars/MOLA/HiRISE and Moon/LOLA/Diviner observational products",
+      "data_type": "Moon and Mars observational product catalogue metadata",
+      "documentation_url": "https://nasa-pds.github.io/pds-api/guides/search.html",
+      "id": "nasa_pds_search",
       "limitations": [
         "PDS registry coverage is incomplete; zero results do not prove an archive lacks a dataset.",
         "Catalogue records are metadata, not decoded science arrays, calibration evidence or validated measurements.",
@@ -563,175 +559,174 @@
         "Product labels, units, coordinate systems, versions, calibration and licences must be inspected before processing.",
         "The production Search API returned HTTP 500 for all six target/instrument queries on 2026-11-28; query_error is retained as service failure, not interpreted as an empty archive."
       ],
-      "documentation_url": "https://nasa-pds.github.io/pds-api/guides/search.html"
+      "name": "NASA Planetary Data System Search API",
+      "provider": "NASA Planetary Data System",
+      "resolution": "Not applicable; metadata discovery only",
+      "state": "metadata_only",
+      "url": "https://pds.mcp.nasa.gov/api/search/1/products"
     },
     {
-      "id": "nasa_pgda_lola_psr_vectors",
-      "name": "NASA GSFC PGDA LOLA south-polar PSR vector product",
-      "provider": "NASA GSFC Planetary Geodesy Data Archive / LOLA",
-      "state": "processed",
-      "data_type": "LOLA-derived permanently shadowed-region polygon vectors and Shackleton AOI intersection summary",
-      "resolution": "LPSR_80S_20MPP_ADJ; full mapped polygon inventory; 20 m source grid spacing",
-      "coverage": "80°S to 90°S; full PGDA mapped PSR polygon inventory without the >1 km² catalogue filter; exact Shackleton 29.6 km study-window intersection computed in the source south-polar stereographic CRS",
       "artifacts": [
         "data/moon/lola_psr_site_overlap.json"
       ],
-      "url": "https://pgda.gsfc.nasa.gov/products/90",
+      "coverage": "80\u00b0S to 90\u00b0S; full PGDA mapped PSR polygon inventory without the >1 km\u00b2 catalogue filter; exact Shackleton 29.6 km study-window intersection computed in the source south-polar stereographic CRS",
       "data_doi": "https://doi.org/10.60903/gsfcpgda-lola-spole",
+      "data_type": "LOLA-derived permanently shadowed-region polygon vectors and Shackleton AOI intersection summary",
+      "id": "nasa_pgda_lola_psr_vectors",
       "limitations": [
         "This is a LOLA-topography-derived mapped permanent-shadow product, not a water-ice detection or resource-abundance measurement.",
-        "The published full vector inventory covers 80°S to the south pole; mapped regions north of 80°S are not represented.",
+        "The published full vector inventory covers 80\u00b0S to the south pole; mapped regions north of 80\u00b0S are not represented.",
         "The 20 m source grid spacing is not a guarantee of 20 m boundary accuracy.",
         "AOI intersection does not establish current mission-date illumination, ice accessibility, rover trafficability, landing safety or mission suitability.",
         "Raw shapefile sidecars are downloaded and SHA-256 hashed during the build; only the derived site-specific JSON summary is committed."
-      ]
+      ],
+      "name": "NASA GSFC PGDA LOLA south-polar PSR vector product",
+      "provider": "NASA GSFC Planetary Geodesy Data Archive / LOLA",
+      "resolution": "LPSR_80S_20MPP_ADJ; full mapped polygon inventory; 20 m source grid spacing",
+      "state": "processed",
+      "url": "https://pgda.gsfc.nasa.gov/products/90"
     },
     {
-      "id": "nasa_planetary_analog_explorer_contexts",
-      "name": "NASA Planetary Analog Explorer — published Earth research/training contexts",
-      "provider": "NASA Science / NASA Astrobiology",
-      "state": "reference_only",
-      "data_type": "Curated gallery of task-specific Earth research and astronaut/mission-training contexts; narrative references, not a geospatial feature layer",
-      "resolution": "No coordinates, field polygons, sampling stations or DEMs supplied by this gallery record",
-      "coverage": "13 contexts represented in ANALOG-X reference register across Moon/Mars tasks; examples include Atacama, Kīlauea, Death Valley, Pilot Valley, Lake Salda, Verde Valley, Vikursundar/Askja and Medicine Lake",
       "artifacts": [
         "data/validation/known_analog_reference_cases.json",
         "docs/FEATURE_WEIGHT_ROBUSTNESS_AND_REFERENCE_BENCHMARK.md"
       ],
-      "url": "https://science.nasa.gov/solar-system/analog-explorer/",
+      "coverage": "13 contexts represented in ANALOG-X reference register across Moon/Mars tasks; examples include Atacama, K\u012blauea, Death Valley, Pilot Valley, Lake Salda, Verde Valley, Vikursundar/Askja and Medicine Lake",
+      "data_type": "Curated gallery of task-specific Earth research and astronaut/mission-training contexts; narrative references, not a geospatial feature layer",
       "doi_or_identifier": "NASA Planetary Analog Explorer interactive gallery",
+      "id": "nasa_planetary_analog_explorer_contexts",
       "limitations": [
         "The gallery describes analog research and training contexts but does not supply exact spatial footprints or station coordinates for the cases registered here.",
         "Gallery pairings are task-specific context, not independent validation of ANALOG-X rankings.",
         "All 13 ANALOG-X reference records retain null benchmark labels and are excluded from AUC/accuracy evaluation pending independent adjudication.",
         "No physical field observations or site-specific geological assays are imported from this gallery."
-      ]
+      ],
+      "name": "NASA Planetary Analog Explorer \u2014 published Earth research/training contexts",
+      "provider": "NASA Science / NASA Astrobiology",
+      "resolution": "No coordinates, field polygons, sampling stations or DEMs supplied by this gallery record",
+      "state": "reference_only",
+      "url": "https://science.nasa.gov/solar-system/analog-explorer/"
     },
     {
-      "id": "nasa_power",
-      "name": "NASA POWER Climatology",
-      "provider": "NASA Langley Research Center",
-      "state": "processed",
-      "data_type": "Gridded climatology",
-      "resolution": "API grid / point climatology; not station observations",
-      "coverage": "Ten selected Earth reference coordinates",
       "artifacts": [
         "data/power/index.json"
       ],
-      "url": "https://power.larc.nasa.gov/",
+      "coverage": "Ten selected Earth reference coordinates",
+      "data_type": "Gridded climatology",
+      "id": "nasa_power",
       "limitations": [
         "Not local weather-station data.",
         "Air temperature is not surface temperature.",
         "Precipitation is not water/ice resource abundance."
-      ]
+      ],
+      "name": "NASA POWER Climatology",
+      "provider": "NASA Langley Research Center",
+      "resolution": "API grid / point climatology; not station observations",
+      "state": "processed",
+      "url": "https://power.larc.nasa.gov/"
     },
     {
-      "id": "nasa_power_global",
-      "name": "NASA POWER global candidate climatology",
-      "provider": "NASA Langley Research Center",
-      "state": "processed",
-      "data_type": "Gridded climatology at global shortlist coordinates",
-      "resolution": "Point climatology API / gridded product; not local station observations",
-      "coverage": "Top 100 retained global terrain candidates per planetary target, deduplicated by window ID; not all global scan windows",
       "artifacts": [
         "data/global_discovery/global_power_enrichment.json",
         "data/global_discovery/global_discovery.json"
       ],
-      "url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+      "candidate_coordinates_processed": 256,
+      "coverage": "Top 100 retained global terrain candidates per planetary target, deduplicated by window ID; not all global scan windows",
+      "coverage_pct_processed_candidates": 100,
+      "data_type": "Gridded climatology at global shortlist coordinates",
+      "id": "nasa_power_global",
       "limitations": [
         "The enrichment is limited to the retained top-100-per-target shortlist and is not a global climate raster.",
         "NASA POWER provides gridded climatology, not local field-station observations or current forecasts.",
         "T2M is 2m air temperature, not surface/rock temperature; precipitation is not evidence of water/ice resources.",
         "Wind and solar values describe terrestrial atmosphere/surface context and do not reproduce Moon/Mars environment physics."
       ],
-      "coverage_pct_processed_candidates": 100,
-      "candidate_coordinates_processed": 256
+      "name": "NASA POWER global candidate climatology",
+      "provider": "NASA Langley Research Center",
+      "resolution": "Point climatology API / gridded product; not local station observations",
+      "state": "processed",
+      "url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/"
     },
     {
-      "id": "nasa_spice_mission_illumination",
-      "name": "NASA/JPL NAIF SPICE ephemerides and lunar orientation kernels",
-      "provider": "NASA/JPL Navigation and Ancillary Information Facility",
-      "state": "planned",
-      "data_type": "Mission-epoch Sun/Moon geometry for terrain-based illumination simulation",
-      "resolution": "Time-step and terrain-cell resolution to be declared in a pinned simulation configuration",
-      "coverage": "Mission dates and selected lunar south-pole AOIs after kernel selection and QA",
       "artifacts": [
         "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
       ],
-      "url": "https://naif.jpl.nasa.gov/naif/data.html",
+      "coverage": "Mission dates and selected lunar south-pole AOIs after kernel selection and QA",
+      "data_type": "Mission-epoch Sun/Moon geometry for terrain-based illumination simulation",
+      "id": "nasa_spice_mission_illumination",
       "limitations": [
         "No mission-date illumination forecast has yet been generated by ANALOG-X.",
         "Kernel versions, frame definitions, leap seconds, time system, observer height and sampling cadence must be pinned for reproducibility.",
         "A deterministic ephemeris run still requires terrain uncertainty propagation and independent validation."
-      ]
+      ],
+      "name": "NASA/JPL NAIF SPICE ephemerides and lunar orientation kernels",
+      "provider": "NASA/JPL Navigation and Ancillary Information Facility",
+      "resolution": "Time-step and terrain-cell resolution to be declared in a pinned simulation configuration",
+      "state": "planned",
+      "url": "https://naif.jpl.nasa.gov/naif/data.html"
     },
     {
-      "id": "nasadem_independent_check",
-      "name": "NASADEM SRTM-derived elevation cross-check",
-      "provider": "NASA LP DAAC / Microsoft Planetary Computer",
-      "state": "processed",
-      "data_type": "Independent-source elevation comparison",
-      "resolution": "1 arc-second (~30 m at equator); resampled to ~925 m for matched regional descriptors",
-      "coverage": "Near-global land coverage: 60°N to 56°S; selected study sites outside this extent are not cross-checked.",
       "artifacts": [
         "data/validation/nasadem_crosscheck.json"
       ],
-      "url": "https://doi.org/10.5067/MEASURES/NASADEM/NASADEM_HGT.001",
+      "coverage": "Near-global land coverage: 60\u00b0N to 56\u00b0S; selected study sites outside this extent are not cross-checked.",
+      "data_type": "Independent-source elevation comparison",
       "doi_or_identifier": "10.5067/MEASURES/NASADEM/NASADEM_HGT.001",
+      "id": "nasadem_independent_check",
       "limitations": [
         "NASADEM is primarily SRTM-derived with auxiliary ASTER GDEM and ICESat GLAS control/void-filling inputs; it is not a ground survey.",
-        "Coverage is 60°N to 56°S, so some high-latitude study areas are outside coverage.",
+        "Coverage is 60\u00b0N to 56\u00b0S, so some high-latitude study areas are outside coverage.",
         "NASADEM and Copernicus GLO-30 have different acquisition sensors, processing and DSM/DEM semantics; compare descriptors only.",
         "This is independent raster-source checking, not in-situ field validation, geological validation or planetary analog validation."
       ],
-      "sites_crosschecked": 7
+      "name": "NASADEM SRTM-derived elevation cross-check",
+      "provider": "NASA LP DAAC / Microsoft Planetary Computer",
+      "resolution": "1 arc-second (~30 m at equator); resampled to ~925 m for matched regional descriptors",
+      "sites_crosschecked": 7,
+      "state": "processed",
+      "url": "https://doi.org/10.5067/MEASURES/NASADEM/NASADEM_HGT.001"
     },
     {
+      "artifacts": [],
+      "coverage": "Pakistan",
+      "data_type": "Institutional reference context",
       "id": "ndma_hazard_context",
+      "limitations": [
+        "Linked as context only; no redistributable geospatial layers claimed as ingested."
+      ],
       "name": "NDMA hazard and glacier-lake institutional context",
       "provider": "National Disaster Management Authority Pakistan",
       "state": "reference_only",
-      "data_type": "Institutional reference context",
-      "coverage": "Pakistan",
-      "artifacts": [],
-      "url": "https://ndma.gov.pk/",
-      "limitations": [
-        "Linked as context only; no redistributable geospatial layers claimed as ingested."
-      ]
+      "url": "https://ndma.gov.pk/"
     },
     {
-      "id": "pakistan_stratigraphy_dataset_v4_2_1",
-      "name": "Pakistan Stratigraphy Dataset v4.2.1",
-      "provider": "Pakistan Stratigraphy / Zenodo",
-      "state": "reference_only",
-      "data_type": "Machine-readable geological-unit compilation with per-field citations and revision provenance",
-      "resolution": "405 geological units; 205 geolocated units; 550 contact records",
-      "coverage": "Pakistan; 19 provinces and source-cited geological units",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
-      "url": "https://doi.org/10.5281/zenodo.21363991",
+      "coverage": "Pakistan; 19 provinces and source-cited geological units",
+      "data_type": "Machine-readable geological-unit compilation with per-field citations and revision provenance",
       "doi_or_identifier": "DOI 10.5281/zenodo.21363991",
-      "publication_date": "2026",
+      "id": "pakistan_stratigraphy_dataset_v4_2_1",
       "license": "CC BY 4.0",
       "limitations": [
         "This is a curated stratigraphic compilation, not a new field campaign or raw geochemical assay database.",
         "Only 205 of 405 units are geolocated; location precision and source-map scale must be checked per unit.",
         "Use for geological context and source discovery, not candidate-site physical ground truth."
-      ]
+      ],
+      "name": "Pakistan Stratigraphy Dataset v4.2.1",
+      "provider": "Pakistan Stratigraphy / Zenodo",
+      "publication_date": "2026",
+      "resolution": "405 geological units; 205 geolocated units; 550 contact records",
+      "state": "reference_only",
+      "url": "https://doi.org/10.5281/zenodo.21363991"
     },
     {
-      "id": "pds_geosciences_ode",
-      "name": "PDS Geosciences Node Orbital Data Explorer (ODE) REST API",
-      "provider": "NASA Planetary Data System Geosciences Node / Washington University in St. Louis",
-      "state": "metadata_only",
-      "data_type": "Planetary archive product metadata, valid instrument/product-type sets and spatially filtered catalog records",
-      "resolution": "Product-specific; metadata discovery only",
-      "coverage": "Targeted MGS MOLA MEGDR, MRO HiRISE DTM, LRO LOLA GDR and LRO Diviner PRP searches. The known HiRISE dune DTM is searched in a separate east-expanded box and its verified footprint does not intersect the original MOLA comparison AOI.",
       "artifacts": [
         "data/planetary/archive_discovery.json"
       ],
-      "url": "https://oderest.rsl.wustl.edu/live2/",
+      "coverage": "Targeted MGS MOLA MEGDR, MRO HiRISE DTM, LRO LOLA GDR and LRO Diviner PRP searches. The known HiRISE dune DTM is searched in a separate east-expanded box and its verified footprint does not intersect the original MOLA comparison AOI.",
+      "data_type": "Planetary archive product metadata, valid instrument/product-type sets and spatially filtered catalog records",
+      "id": "pds_geosciences_ode",
       "limitations": [
         "ODE catalogue results are metadata, not decoded scientific measurements.",
         "The known 1.01 m/pixel HiRISE DTM is returned in a separate adjacent Nili Patera discovery window; its embedded PDS label confirms that its bounding box does not intersect the original MOLA comparison AOI.",
@@ -739,21 +734,14 @@
         "The Diviner ODE query returned no matching products in this run; this does not negate the separately processed Diviner PRP table summary already held by ANALOG-X.",
         "Instrument/product-type combinations are read from the live ODE IIPT list rather than guessed.",
         "ODE counts may describe all matching products while the stored metadata sample is limited to 20 records per query."
-      ]
+      ],
+      "name": "PDS Geosciences Node Orbital Data Explorer (ODE) REST API",
+      "provider": "NASA Planetary Data System Geosciences Node / Washington University in St. Louis",
+      "resolution": "Product-specific; metadata discovery only",
+      "state": "metadata_only",
+      "url": "https://oderest.rsl.wustl.edu/live2/"
     },
     {
-      "id": "roman_technical_information_release_1_6_0",
-      "name": "Roman Space Telescope Technical Information — release 1.6.0",
-      "provider": "NASA Roman Space Telescope",
-      "state": "reference_only",
-      "data_type": "mission_engineering_reference",
-      "resolution": "Not spatially applicable; engineering tables, ephemeris examples and detector-response references.",
-      "coverage": "Roman Observatory, Wide Field Instrument and Coronagraph.",
-      "temporal_coverage": "Pinned source release 1.6.0 at commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06. Embedded scenario dates and instrument conditions are Roman-specific.",
-      "url": "https://github.com/RomanSpaceTelescope/roman-technical-information",
-      "doi_or_identifier": "release 1.6.0; commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06",
-      "license": "CC0-1.0 as declared by the pinned upstream LICENSE.md",
-      "retrieved_at_utc": "2026-12-11",
       "artifacts": [
         "data/mission_knowledge/roman_technical_reference.json",
         "data/mission_knowledge/roman_parser_compatibility.json",
@@ -764,6 +752,11 @@
         "tests/fixtures/roman/SlewSettle.ecsv.excerpt.txt",
         "tests/fixtures/roman/WFI_Quantum_efficiency.ecsv.excerpt.txt"
       ],
+      "coverage": "Roman Observatory, Wide Field Instrument and Coronagraph.",
+      "data_type": "mission_engineering_reference",
+      "doi_or_identifier": "release 1.6.0; commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06",
+      "id": "roman_technical_information_release_1_6_0",
+      "license": "CC0-1.0 as declared by the pinned upstream LICENSE.md",
       "limitations": [
         "Roman technical information is a separate astronomical-observatory engineering reference, not Moon/Mars surface evidence.",
         "Roman OEM Earth-orbit frames, time systems and state vectors must not be reused as lunar or Mars ephemerides.",
@@ -771,21 +764,24 @@
         "WFI quantum-efficiency values are detector-specific and do not calibrate ANALOG-X field spectrometers.",
         "The parser audit validates representative excerpts only; it is not complete upstream-data QA or instrument calibration.",
         "All source and derived records remain reference_only and do not support scientific claim edges."
-      ]
+      ],
+      "name": "Roman Space Telescope Technical Information \u2014 release 1.6.0",
+      "provider": "NASA Roman Space Telescope",
+      "resolution": "Not spatially applicable; engineering tables, ephemeris examples and detector-response references.",
+      "retrieved_at_utc": "2026-12-11",
+      "state": "reference_only",
+      "temporal_coverage": "Pinned source release 1.6.0 at commit 14a9b0c98b0da723d0f2e4c6277956183c1fdd06. Embedded scenario dates and instrument conditions are Roman-specific.",
+      "url": "https://github.com/RomanSpaceTelescope/roman-technical-information"
     },
     {
-      "id": "sciencebase_terrestrial_analog_metadata_discovery",
-      "name": "USGS ScienceBase / Terrestrial Analogs Data Portal bounded metadata discovery",
-      "provider": "U.S. Geological Survey / Astrogeology Science Center",
-      "state": "metadata_only",
-      "data_type": "Bounded catalog metadata search for research datasets, spatial extent metadata, file assets and OGC service links",
-      "resolution": "Varies by source record; not a geospatial layer itself",
-      "coverage": "20 bounded query phrases spanning NASA analog contexts and four Pakistan candidate research areas; 428 unique metadata records returned by 20/20 completed queries.",
       "artifacts": [
         "data/validation/sciencebase_terrestrial_analog_discovery.json"
       ],
-      "url": "https://tadp.astrogeology.usgs.gov/",
+      "completed_queries": 20,
+      "coverage": "20 bounded query phrases spanning NASA analog contexts and four Pakistan candidate research areas; 428 unique metadata records returned by 20/20 completed queries.",
+      "data_type": "Bounded catalog metadata search for research datasets, spatial extent metadata, file assets and OGC service links",
       "doi_or_identifier": "ScienceBase Catalog REST API; query endpoint /catalog/items",
+      "id": "sciencebase_terrestrial_analog_metadata_discovery",
       "limitations": [
         "Search is limited to the 20 named query phrases and at most two 20-record pages per term; it is not a complete TADP catalog crawl.",
         "Seven query result sets were truncated by the deliberate two-page bound; absence from the result is not evidence of absence.",
@@ -793,117 +789,114 @@
         "The discovery layer contains catalogue metadata only; the five selected CC0 source bundles are represented separately by the priority payload ingestion record.",
         "No benchmark labels, candidate matches, AUC, field observations or independent validation are inferred from metadata."
       ],
-      "query_count": 20,
-      "unique_metadata_records": 428,
-      "completed_queries": 20,
-      "truncated_queries": 7,
+      "name": "USGS ScienceBase / Terrestrial Analogs Data Portal bounded metadata discovery",
       "priority_detail_records": 30,
-      "retrieved_at_utc": "2026-12-02"
+      "provider": "U.S. Geological Survey / Astrogeology Science Center",
+      "query_count": 20,
+      "resolution": "Varies by source record; not a geospatial layer itself",
+      "retrieved_at_utc": "2026-12-02",
+      "state": "metadata_only",
+      "truncated_queries": 7,
+      "unique_metadata_records": 428,
+      "url": "https://tadp.astrogeology.usgs.gov/"
     },
     {
-      "id": "sentinel2_l2a_spectral",
-      "name": "Sentinel-2 L2A spectral context",
-      "provider": "ESA Copernicus / Microsoft Planetary Computer",
-      "state": "processed",
-      "data_type": "Surface reflectance spectral context",
-      "resolution": "20 m analysis grids where derived",
-      "coverage": "Ten selected Earth reference windows; inspect individual site result metadata",
       "artifacts": [
         "data/pakistan"
       ],
-      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+      "coverage": "Ten selected Earth reference windows; inspect individual site result metadata",
+      "data_type": "Surface reflectance spectral context",
+      "id": "sentinel2_l2a_spectral",
       "limitations": [
         "Spectral indices are screening signals, not mineral or brine classification.",
         "Cloud and seasonal effects remain."
-      ]
+      ],
+      "name": "Sentinel-2 L2A spectral context",
+      "provider": "ESA Copernicus / Microsoft Planetary Computer",
+      "resolution": "20 m analysis grids where derived",
+      "state": "processed",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
     },
     {
-      "id": "sentinel2_rgb",
-      "name": "Sentinel-2 true-colour quicklooks",
-      "provider": "ESA Copernicus / Microsoft Planetary Computer",
-      "state": "browse_only",
-      "data_type": "RGB preview image",
-      "resolution": "768 by 768 preview",
-      "coverage": "Quicklook products available for selected Pakistan windows",
       "artifacts": [
         "data/pakistan/quicklooks"
       ],
-      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+      "coverage": "Quicklook products available for selected Pakistan windows",
+      "data_type": "RGB preview image",
+      "id": "sentinel2_rgb",
       "limitations": [
         "Browse imagery, not calibrated multispectral data.",
         "Not field validation or geological classification."
-      ]
+      ],
+      "name": "Sentinel-2 true-colour quicklooks",
+      "provider": "ESA Copernicus / Microsoft Planetary Computer",
+      "resolution": "768 by 768 preview",
+      "state": "browse_only",
+      "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
     },
     {
-      "id": "space4climate_2026_11_27_smog_bulletin_ground_validation",
-      "name": "Space4Climate SMOG Bulletin — ground validation provenance",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences; Punjab EPA/EPCCD ground data acknowledged",
-      "state": "reference_only",
-      "data_type": "Satellite-plus-model estimate with documented reference-grade ground-station calibration/validation source",
-      "coverage": "Punjab districts and airports represented in bulletin; data-quality notes refer to Punjab EPA reference-grade stations",
-      "date": "2026-11-27",
-      "url": "https://space4climate.gov.pk/smog-bulletin/",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
+      "coverage": "Punjab districts and airports represented in bulletin; data-quality notes refer to Punjab EPA reference-grade stations",
+      "data_type": "Satellite-plus-model estimate with documented reference-grade ground-station calibration/validation source",
+      "date": "2026-11-27",
+      "id": "space4climate_2026_11_27_smog_bulletin_ground_validation",
       "limitations": [
         "Published ground-level PM2.5 values are model estimates, not direct station measurements.",
         "The bulletin acknowledges hourly reference-grade EPA PM2.5 data for calibration/validation but does not provide the raw hourly station series in the public bulletin.",
         "AOD and NO2 are satellite-column products, not surface concentrations."
-      ]
+      ],
+      "name": "Space4Climate SMOG Bulletin \u2014 ground validation provenance",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences; Punjab EPA/EPCCD ground data acknowledged",
+      "state": "reference_only",
+      "url": "https://space4climate.gov.pk/smog-bulletin/"
     },
     {
-      "id": "space4climate_coastal_dynamics_public_page_1999_2020",
-      "name": "Space4Climate Coastal Dynamics — published shoreline-change and monitoring summary",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences",
-      "state": "reference_only",
-      "data_type": "Published thematic-page summary of shoreline erosion/accretion rates and coastal monitoring capabilities",
-      "temporal_coverage": "1999–2020 shoreline-change overview",
-      "geographic_coverage": "Pakistan coastline; Indus Delta and Makran Coast",
-      "summary_values": {
-        "coastline_length_km": 1001,
-        "indus_delta_maximum_reported_retreat_m_per_year": 100.98,
-        "indus_delta_average_reported_retreat_m_per_year": 25.82,
-        "central_delta_creeks_average_erosion_m_per_year": 19.17,
-        "pasni_maximum_reported_retreat_m_per_year": 82.02
-      },
-      "url": "https://space4climate.gov.pk/coastal-dynamics/",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
+      "data_type": "Published thematic-page summary of shoreline erosion/accretion rates and coastal monitoring capabilities",
+      "geographic_coverage": "Pakistan coastline; Indus Delta and Makran Coast",
+      "id": "space4climate_coastal_dynamics_public_page_1999_2020",
       "limitations": [
         "Values are transcribed from SUPARCO's public thematic page; the page does not expose the underlying shoreline transect table, line geometries, start/end dates per transect, positional accuracy, algorithm, uncertainty or independent validation alongside the rates.",
         "The page describes tide-gauge integration, GNSS/InSAR subsidence monitoring and satellite-plus-in-situ ocean observations, but does not publish raw tide-gauge, GNSS or water-quality observation rows.",
         "No field observation from this page has been imported into ANALOG-X's field-validation ledger."
-      ]
-    },
-    {
-      "id": "space4climate_glacier_monitoring_capabilities",
-      "name": "Space4Climate Glacier portal monitoring scope",
+      ],
+      "name": "Space4Climate Coastal Dynamics \u2014 published shoreline-change and monitoring summary",
       "provider": "SUPARCO Space Applications Center for Climate Sciences",
       "state": "reference_only",
-      "data_type": "Published monitoring-capability description",
-      "coverage": "Pakistan glacier basins",
-      "url": "https://space4climate.gov.pk/glaciers/",
+      "summary_values": {
+        "central_delta_creeks_average_erosion_m_per_year": 19.17,
+        "coastline_length_km": 1001,
+        "indus_delta_average_reported_retreat_m_per_year": 25.82,
+        "indus_delta_maximum_reported_retreat_m_per_year": 100.98,
+        "pasni_maximum_reported_retreat_m_per_year": 82.02
+      },
+      "temporal_coverage": "1999\u20132020 shoreline-change overview",
+      "url": "https://space4climate.gov.pk/coastal-dynamics/"
+    },
+    {
       "artifacts": [
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
         "data/suparco/public_product_inventory.json"
       ],
+      "coverage": "Pakistan glacier basins",
+      "data_type": "Published monitoring-capability description",
+      "id": "space4climate_glacier_monitoring_capabilities",
       "limitations": [
         "The page describes optical/radar glacier-extent mapping, mass-balance assessment, satellite feature-tracking surface velocity, supraglacial lake/GLOF risk mapping, snow/melt and debris-cover analysis.",
         "Capability descriptions are not raw observations; no glacier-specific mass-balance series, velocity vectors, GPR traces, ice-core values or field GNSS tracks were downloaded from the thematic page."
-      ]
+      ],
+      "name": "Space4Climate Glacier portal monitoring scope",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences",
+      "state": "reference_only",
+      "url": "https://space4climate.gov.pk/glaciers/"
     },
     {
-      "id": "suparco_emis_wfs_atmospheric_points",
-      "name": "SUPARCO EMIS atmospheric_data WFS point collection",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
-      "state": "partially_processed",
-      "data_type": "Dated WGS84 atmospheric portal points with location label, pollutant and meteorological fields; measurement origin unverified",
-      "resolution": "2,363 WFS features; 17 fixed-coordinate labels (16 city labels plus national aggregate), 139 monthly periods per series; station measurement origin, units and uncertainty unverified.",
-      "coverage": "WGS84 envelope 62.3225–75.6371°E, 24.8607–35.9208°N; 17 labels include named cities and an aggregate Pakistan label",
       "artifacts": [
         "data/suparco/api_responses/emis_atmospheric_data_2363.geojson",
         "data/suparco/api_responses/emis_atmospheric_data_2363.csv",
@@ -911,7 +904,9 @@
         "data/suparco/api_ingest_report.json",
         "data/suparco/emis_quality_audit.json"
       ],
-      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities",
+      "coverage": "WGS84 envelope 62.3225\u201375.6371\u00b0E, 24.8607\u201335.9208\u00b0N; 17 labels include named cities and an aggregate Pakistan label",
+      "data_type": "Dated WGS84 atmospheric portal points with location label, pollutant and meteorological fields; measurement origin unverified",
+      "id": "suparco_emis_wfs_atmospheric_points",
       "limitations": [
         "Full WFS collection retrieved: 2,363 features, 17 location labels, 139 calendar months and zero duplicate location-month pairs.",
         "Schema lacks station ID, sensor/instrument, measurement method, calibration, QA flag and uncertainty; do not classify as certified EPA reference-station data.",
@@ -924,53 +919,51 @@
         "The reproducible EMIS quality report audits all 2,363 CSV rows and the published WFS XSD: 17 fixed-coordinate labels, 139 monthly observations per series, zero duplicate location-month records, and no declared units/station/instrument/calibration/QA/uncertainty fields.",
         "The national 'Pakistan' aggregate uses a separate day-of-month convention from the 16 named city series; timestamp strings should be interpreted by year-month for monthly comparisons.",
         "Nearest portal coordinates are approximately 352 km from Hamun-i-Mashkel, 386 km from Chagai playas, 421 km from Koh-i-Sultan and 86 km from Hispar. These are regional context distances, not site matches or station geolocations."
-      ]
+      ],
+      "name": "SUPARCO EMIS atmospheric_data WFS point collection",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "resolution": "2,363 WFS features; 17 fixed-coordinate labels (16 city labels plus national aggregate), 139 monthly periods per series; station measurement origin, units and uncertainty unverified.",
+      "state": "partially_processed",
+      "url": "https://saccs.sgs-suparco.gov.pk/emis/api/geoserver.php?service=WFS&request=GetCapabilities"
     },
     {
-      "id": "suparco_environmental_mobile_lab_capabilities",
-      "name": "SUPARCO environmental mobile laboratory and chemistry laboratory capabilities",
-      "provider": "SUPARCO",
-      "state": "reference_only",
-      "data_type": "Institutional description of ground-monitoring and laboratory instruments",
-      "coverage": "Pakistan; the public institutional page does not specify measurement locations or dates",
-      "url": "https://www.suparco.gov.pk/products-services/environment/",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
+      "coverage": "Pakistan; the public institutional page does not specify measurement locations or dates",
+      "data_type": "Institutional description of ground-monitoring and laboratory instruments",
+      "id": "suparco_environmental_mobile_lab_capabilities",
       "limitations": [
         "The page lists mobile-lab pollutants and environmental-chemistry laboratory equipment but provides no raw observations, timestamps, station IDs, coordinates, instrument-to-record mapping or calibration/uncertainty data.",
         "A capability description must not be converted to a field observation record."
-      ]
+      ],
+      "name": "SUPARCO environmental mobile laboratory and chemistry laboratory capabilities",
+      "provider": "SUPARCO",
+      "state": "reference_only",
+      "url": "https://www.suparco.gov.pk/products-services/environment/"
     },
     {
-      "id": "suparco_forestry_field_sampling_methodology",
-      "name": "SUPARCO forest carbon stock field-sampling study",
-      "provider": "SUPARCO with APSCO / member-state collaboration",
-      "state": "reference_only",
-      "data_type": "Published field-sampling methodology description and remote-sensing model summary",
-      "coverage": "Coniferous forest in the Himalayan mountain range; exact plot footprint not given in the public page",
-      "resolution": "Gaofen optical and ALOS-2 PALSAR-2 imagery acquired 2019–2020; field sampling of tree, shrub, herb and litter components",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
-      "url": "https://suparco.gov.pk/products-services/forestry/",
+      "coverage": "Coniferous forest in the Himalayan mountain range; exact plot footprint not given in the public page",
+      "data_type": "Published field-sampling methodology description and remote-sensing model summary",
+      "id": "suparco_forestry_field_sampling_methodology",
       "limitations": [
         "SUPARCO describes field collection for above-ground forest carbon estimation in tree, shrub, herb and litter samples.",
         "The publicly accessible summary does not expose plot/sample values, plot IDs, GNSS coordinates, species/biomass observations, lab records, sampling protocol or uncertainty.",
         "The stated model accuracy greater than 80% is an institutional report statement and has not been independently reproduced.",
         "No source field values were imported into ANALOG-X's field-validation ledger."
-      ]
+      ],
+      "name": "SUPARCO forest carbon stock field-sampling study",
+      "provider": "SUPARCO with APSCO / member-state collaboration",
+      "resolution": "Gaofen optical and ALOS-2 PALSAR-2 imagery acquired 2019\u20132020; field sampling of tree, shrub, herb and litter components",
+      "state": "reference_only",
+      "url": "https://suparco.gov.pk/products-services/forestry/"
     },
     {
-      "id": "suparco_geoforestry_portal_stats",
-      "name": "SUPARCO GeoForestry national statistics and district forest-cover rankings",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
-      "state": "partially_processed",
-      "data_type": "Portal-derived forest-cover summary statistics, species-class area distribution, top-10 district rankings and single map-tile samples",
-      "resolution": "National stats JSON; top 10 districts; one 256x256 raster tile and one z0 Mapbox vector tile sample",
-      "coverage": "National GeoForestry summaries, Balochistan and Sindh filtered district rankings, Chagai and Washuk administrative boundaries, and single low-zoom map-tile samples",
       "artifacts": [
         "data/suparco/api_responses/geoforestry_forest_coverage_stats.json",
         "data/suparco/api_responses/geoforestry_top_districts_2025.json",
@@ -983,7 +976,9 @@
         "data/suparco/api_responses/geoforestry_raster_biomass_2025_tile.png",
         "data/suparco/api_ingest_report.json"
       ],
-      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/",
+      "coverage": "National GeoForestry summaries, Balochistan and Sindh filtered district rankings, Chagai and Washuk administrative boundaries, and single low-zoom map-tile samples",
+      "data_type": "Portal-derived forest-cover summary statistics, species-class area distribution, top-10 district rankings and single map-tile samples",
+      "id": "suparco_geoforestry_portal_stats",
       "limitations": [
         "Public GeoForestry stats routes returned national summary values, province-filtered summary/ranking outputs, and Chagai/Washuk administrative boundaries.",
         "Summary statistics do not include the underlying plot/sample records, classification method/version, training/validation split, error matrix, QA or uncertainty.",
@@ -991,16 +986,14 @@
         "Chagai and Washuk boundaries are administrative MultiPolygons with label points, not GNSS field stations, candidate playa outlines or safe access routes.",
         "Forest-cover and biomass map layers are remote-sensing/portal products, not direct field observations at the ANALOG-X geological candidate sites.",
         "The separate SUPARCO forestry methodology reference describes field sample collection, but raw plot measurements remain unavailable."
-      ]
+      ],
+      "name": "SUPARCO GeoForestry national statistics and district forest-cover rankings",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "resolution": "National stats JSON; top 10 districts; one 256x256 raster tile and one z0 Mapbox vector tile sample",
+      "state": "partially_processed",
+      "url": "https://saccs.sgs-suparco.gov.pk/geoforestry/"
     },
     {
-      "id": "suparco_geowaterways_vector_tile_samples",
-      "name": "SUPARCO Geo-Waterways vector-tile samples — Indus embankments and Larkana exposed settlements",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
-      "state": "partially_processed",
-      "data_type": "Decoded MVT map-tile samples for flood-protection embankments and exposed-settlement polygons",
-      "resolution": "One world overview tile, two Indus-basin embankment tiles (z8/z9), two Larkana exposed-settlement tiles (z8/z9), and empty Chagai/Washuk sample tiles (z7)",
-      "coverage": "Sampled tiles around the Indus/Sukkur–Larkana corridor and Chagai/Washuk administrative area; not a complete country coverage",
       "artifacts": [
         "data/suparco/api_responses/waterways_embankments_vector_tile_world_overview.pbf",
         "data/suparco/api_responses/waterways_embankments_indus_z8.pbf",
@@ -1010,7 +1003,9 @@
         "data/suparco/api_responses/waterways_exposed_settlement_chagai_washuk_z7.pbf",
         "data/suparco/api_ingest_report.json"
       ],
-      "url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/",
+      "coverage": "Sampled tiles around the Indus/Sukkur\u2013Larkana corridor and Chagai/Washuk administrative area; not a complete country coverage",
+      "data_type": "Decoded MVT map-tile samples for flood-protection embankments and exposed-settlement polygons",
+      "id": "suparco_geowaterways_vector_tile_samples",
       "limitations": [
         "The portal's client bundle sets its vector API base to same-origin /vector-api; tile data were retrieved and decoded from public MVT endpoints.",
         "Embankment features are mapped lines with fid/id/name fields. The returned tiles do not provide survey dates, current condition, map scale, positional accuracy, completeness or inspection/maintenance records.",
@@ -1019,42 +1014,43 @@
         "Flood tiles for Guddu/Swat exceeded the bounded 5 MiB retrieval cap and were not decoded.",
         "Zero-feature Chagai/Washuk tile samples are not evidence that the districts have no exposure or hazard.",
         "No river-gauge time series, stage/flow measurements, flood-depth records, DGPS bank transects or field asset-inspection observations were imported."
-      ]
+      ],
+      "name": "SUPARCO Geo-Waterways vector-tile samples \u2014 Indus embankments and Larkana exposed settlements",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "resolution": "One world overview tile, two Indus-basin embankment tiles (z8/z9), two Larkana exposed-settlement tiles (z8/z9), and empty Chagai/Washuk sample tiles (z7)",
+      "state": "partially_processed",
+      "url": "https://saccs.sgs-suparco.gov.pk/geo-waterways/"
     },
     {
-      "id": "suparco_glacial_lake_satellite_area_84_cohort",
-      "name": "SUPARCO 84-lake May 2026 satellite area monitoring subset",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
-      "state": "reference_only",
-      "data_type": "Satellite-derived lake surface area observations for 15 identified lakes with up to three May 2026 image dates",
-      "resolution": "15 identified lakes; up to 3 dated observations per lake; district-level location only",
-      "coverage": "Selected glacial lakes in Chitral, Swat, Upper Dir, Ghizer, Astore, Kharmang, Shigar, Gilgit and Diamer",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
-      "url": "https://space4climate.gov.pk/glacial-lakes-status-20th-may-2026/",
+      "coverage": "Selected glacial lakes in Chitral, Swat, Upper Dir, Ghizer, Astore, Kharmang, Shigar, Gilgit and Diamer",
+      "data_type": "Satellite-derived lake surface area observations for 15 identified lakes with up to three May 2026 image dates",
+      "id": "suparco_glacial_lake_satellite_area_84_cohort",
       "limitations": [
         "15 rows are a selected subset of SUPARCO's separately reported 84-lake inventory; not the full inventory.",
         "Observations are satellite-delineated surface areas (6, 13 and 18 May 2026), not in-situ water level, depth, volume, discharge or dam condition.",
         "No per-lake coordinates or vector polygons were exposed in the report text; no spatial join is made.",
         "Do not merge the 84-lake reporting cohort with the later 130/131/115 PDGL bulletin cohorts without reconciling identifiers and definitions."
-      ]
+      ],
+      "name": "SUPARCO 84-lake May 2026 satellite area monitoring subset",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "resolution": "15 identified lakes; up to 3 dated observations per lake; district-level location only",
+      "state": "reference_only",
+      "url": "https://space4climate.gov.pk/glacial-lakes-status-20th-may-2026/"
     },
     {
-      "id": "suparco_space4climate",
-      "name": "SUPARCO / Space4Climate / SACCS public thematic portals",
-      "provider": "SUPARCO / Government of Pakistan",
-      "state": "reference_only",
-      "data_type": "Public satellite-derived climate summaries and documented institutional field activities",
-      "coverage": "Pakistan: Environment, Forestry, Glaciers, Waterways and Coastal Dynamics",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "data/suparco/portal_access_audit.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md",
         "suparco-evidence.html"
       ],
-      "url": "https://space4climate.gov.pk/",
+      "coverage": "Pakistan: Environment, Forestry, Glaciers, Waterways and Coastal Dynamics",
+      "data_type": "Public satellite-derived climate summaries and documented institutional field activities",
+      "id": "suparco_space4climate",
       "limitations": [
         "All five legacy pages supplied by the project owner and five current Space4Climate thematic pages returned HTTP 200 in the bounded portal crawl; see data/suparco/portal_access_audit.json.",
         "Public reports and field-activity captions are catalogued, but complete downloadable science layers for GeoForestry, Geo-Waterways and Coastal were not retrieved in this intake.",
@@ -1063,6 +1059,8 @@
         "Reuse license for public report/layer redistribution has not been verified.",
         "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json."
       ],
+      "name": "SUPARCO / Space4Climate / SACCS public thematic portals",
+      "provider": "SUPARCO / Government of Pakistan",
       "related_portals": [
         {
           "id": "emis",
@@ -1084,21 +1082,18 @@
           "id": "coastal",
           "url": "https://space4climate.gov.pk/coastal-dynamics/"
         }
-      ]
+      ],
+      "state": "reference_only",
+      "url": "https://space4climate.gov.pk/"
     },
     {
-      "id": "suparco_space4climate_public_products",
-      "name": "SUPARCO Space4Climate published monitoring reports and field-activity documentation",
-      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
-      "state": "reference_only",
-      "data_type": "Satellite-derived glacier, glacial-lake, forestry, river, coastal and atmospheric report summaries; field-activity captions",
-      "resolution": "Mixed report-level summaries; native raster/vector resolution not supplied in accessible summaries",
-      "coverage": "Pakistan case studies including Hunza Basin / Hispar, PDGL lake monitoring, forestry disturbance, Indus river migration and coastal regions",
       "artifacts": [
         "data/suparco/public_product_inventory.json",
         "docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md"
       ],
-      "url": "https://space4climate.gov.pk/latest-updates/",
+      "coverage": "Pakistan case studies including Hunza Basin / Hispar, PDGL lake monitoring, forestry disturbance, Indus river migration and coastal regions",
+      "data_type": "Satellite-derived glacier, glacial-lake, forestry, river, coastal and atmospheric report summaries; field-activity captions",
+      "id": "suparco_space4climate_public_products",
       "limitations": [
         "Published institutional reports and activity captions are catalogued; not all underlying geospatial files or field records are publicly downloadable.",
         "The glacier gallery documents ice-core, GPR, debris-cover survey and in-situ field activities, but raw core/GPR/GNSS values and instrument metadata were not exposed.",
@@ -1106,21 +1101,21 @@
         "The 84-lake satellite reporting cohort and later PDGL 130/131/115 cohorts are distinct; do not merge counts without identifier reconciliation.",
         "See docs/SUPARCO_PUBLIC_PORTAL_AUDIT.md and data/suparco/public_product_inventory.json.",
         "Geo-Waterways' public app exposes a client-side vector-tile URL template, but bounded route probes returned either HTTP 404 or HTTP 200 HTML fallback pages; no usable Waterways tile or GeoTIFF was retrieved."
-      ]
+      ],
+      "name": "SUPARCO Space4Climate published monitoring reports and field-activity documentation",
+      "provider": "SUPARCO Space Applications Center for Climate Sciences (SACCS)",
+      "resolution": "Mixed report-level summaries; native raster/vector resolution not supplied in accessible summaries",
+      "state": "reference_only",
+      "url": "https://space4climate.gov.pk/latest-updates/"
     },
     {
-      "id": "uahirise_nili_patera_dtm",
-      "name": "University of Arizona HiRISE DTM — Nili Patera moving dunes",
-      "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
-      "state": "processed",
-      "data_type": "Stereo-derived PDS3 HiRISE DTM with ~10 m local morphology descriptors and co-located MOLA 64 ppd observed-cell comparison",
-      "resolution": "Published map scale 1.01 m/pixel for the Nili Patera DTM record",
-      "coverage": "Nili Patera moving-dune field; PDS label bounds 8.650757405385–8.9115110029789°N and 67.26487883–67.38538575°E. The footprint does not intersect ANALOG-X's original MOLA comparison AOI, which ends at 67.2561430698°E.",
       "artifacts": [
         "data/planetary/archive_discovery.json",
         "data/mars/nili_patera_hirise_local.json"
       ],
-      "url": "https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890",
+      "coverage": "Nili Patera moving-dune field; PDS label bounds 8.650757405385\u20138.9115110029789\u00b0N and 67.26487883\u201367.38538575\u00b0E. The footprint does not intersect ANALOG-X's original MOLA comparison AOI, which ends at 67.2561430698\u00b0E.",
+      "data_type": "Stereo-derived PDS3 HiRISE DTM with ~10 m local morphology descriptors and co-located MOLA 64 ppd observed-cell comparison",
+      "id": "uahirise_nili_patera_dtm",
       "limitations": [
         "The 1.01 m/pixel full DTM was downloaded, hash-verified and processed; derived slope/relief summaries use ~10 m analysis support, not native 1 m hazard certification.",
         "The DTM PDS-label footprint does not intersect the original MOLA comparison AOI; matching MOLA cells were extracted over the separate DTM footprint.",
@@ -1129,191 +1124,195 @@
         "Area-averaged DTM elevation compared with MOLA binned elevation is affected by spatial support, vertical reference, image/track registration, observation geometry and temporal dune-surface change.",
         "No uncertainty propagation, independent control-point co-registration or rover mobility assessment has been performed.",
         "The 10 m resampled slope/relief descriptors do not include boulder hazards, soil strength, bearing, traction, wheel interaction or vehicle limits."
-      ]
+      ],
+      "name": "University of Arizona HiRISE DTM \u2014 Nili Patera moving dunes",
+      "provider": "University of Arizona HiRISE Operations Center / NASA-JPL-Caltech",
+      "resolution": "Published map scale 1.01 m/pixel for the Nili Patera DTM record",
+      "state": "processed",
+      "url": "https://www.uahirise.org/dtm/dtm.php?ID=ESP_017762_1890"
     },
     {
-      "id": "usap_mcmurdo_drone_reflectance_602087",
-      "name": "USAP-DC McMurdo Dry Valleys airborne visible-to-near-infrared reflectance from water tracks",
-      "provider": "U.S. Antarctic Program Data Center",
-      "state": "metadata_only",
-      "data_type": "Drone-borne visible-to-near-infrared reflectance over wet/dry soil surfaces",
-      "resolution": "Reported spectral range 960–1700 nm at approximately 6 nm spacing; flight / pixel support must be read from source metadata",
-      "coverage": "McMurdo Dry Valleys, summer 2024–2025 field campaign",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://www.usap-dc.org/view/dataset/602087",
+      "coverage": "McMurdo Dry Valleys, summer 2024\u20132025 field campaign",
+      "data_type": "Drone-borne visible-to-near-infrared reflectance over wet/dry soil surfaces",
       "doi_or_identifier": "10.15784/602087",
+      "id": "usap_mcmurdo_drone_reflectance_602087",
       "license": "CC BY 4.0",
       "limitations": [
         "Dataset metadata and file listing are recorded, but raw 52.8 MB archive has not been ingested.",
         "Reflectance spectra are not automatically mineral identifications or soil-moisture estimates.",
         "Requires source calibration, georeferencing, illumination and quality checks before modelling."
-      ]
+      ],
+      "name": "USAP-DC McMurdo Dry Valleys airborne visible-to-near-infrared reflectance from water tracks",
+      "provider": "U.S. Antarctic Program Data Center",
+      "resolution": "Reported spectral range 960\u20131700 nm at approximately 6 nm spacing; flight / pixel support must be read from source metadata",
+      "state": "metadata_only",
+      "url": "https://www.usap-dc.org/view/dataset/602087"
     },
     {
-      "id": "usap_mcmurdo_soil_field_capacity_602080",
-      "name": "USAP-DC field capacity of McMurdo Dry Valleys soils",
-      "provider": "U.S. Antarctic Program Data Center",
-      "state": "metadata_only",
-      "data_type": "Laboratory soil-water retention / field-capacity measurements",
-      "resolution": "Sample-level soil property; sample depth and method must be preserved from metadata",
-      "coverage": "McMurdo Dry Valleys soil samples",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://www.usap-dc.org/view/dataset/602080",
+      "coverage": "McMurdo Dry Valleys soil samples",
+      "data_type": "Laboratory soil-water retention / field-capacity measurements",
       "doi_or_identifier": "10.15784/602080",
+      "id": "usap_mcmurdo_soil_field_capacity_602080",
       "license": "CC BY 4.0",
       "limitations": [
         "Metadata and file listing only; raw CSV has not been downloaded or analysed.",
         "Method-specific field capacity cannot be treated as in-situ moisture or brine abundance."
-      ]
+      ],
+      "name": "USAP-DC field capacity of McMurdo Dry Valleys soils",
+      "provider": "U.S. Antarctic Program Data Center",
+      "resolution": "Sample-level soil property; sample depth and method must be preserved from metadata",
+      "state": "metadata_only",
+      "url": "https://www.usap-dc.org/view/dataset/602080"
     },
     {
-      "id": "usap_mcmurdo_surface_water_geochemistry_601703",
-      "name": "USAP-DC: Surface Water Geochemistry from the McMurdo Dry Valleys",
-      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
-      "state": "metadata_only",
-      "data_type": "Major-ion geochemistry of surface and near-surface water determined by ion chromatography",
-      "resolution": "Source sampling locations and water types; no gridded raster resolution",
-      "coverage": "McMurdo Dry Valleys, Antarctica; snow/ice melt, streams/rivers, water-track groundwater, ponds and lakes",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://www.usap-dc.org/view/dataset/601703",
+      "coverage": "McMurdo Dry Valleys, Antarctica; snow/ice melt, streams/rivers, water-track groundwater, ponds and lakes",
+      "data_type": "Major-ion geochemistry of surface and near-surface water determined by ion chromatography",
       "doi_or_identifier": "10.15784/601703",
+      "id": "usap_mcmurdo_surface_water_geochemistry_601703",
       "license": "CC BY 4.0",
-      "retrieval_status": "Metadata verified; USAP-DC lists wt_chem.csv (80.8 kB), MD5 86d44b1e6914a86410d37ca03b2def70. Download requires reCAPTCHA; raw file is not ingested.",
       "limitations": [
         "External Antarctic measurements, not ANALOG-X or Pakistan candidate-site observations.",
         "CSV values have not been downloaded or reprocessed by this repository.",
         "Do not infer mineralogy, water availability or planetary resource presence from this reference alone."
-      ]
+      ],
+      "name": "USAP-DC: Surface Water Geochemistry from the McMurdo Dry Valleys",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "resolution": "Source sampling locations and water types; no gridded raster resolution",
+      "retrieval_status": "Metadata verified; USAP-DC lists wt_chem.csv (80.8 kB), MD5 86d44b1e6914a86410d37ca03b2def70. Download requires reCAPTCHA; raw file is not ingested.",
+      "state": "metadata_only",
+      "url": "https://www.usap-dc.org/view/dataset/601703"
     },
     {
-      "id": "usap_mcmurdo_water_chemistry_perchlorate_602079",
-      "name": "USAP-DC McMurdo Dry Valleys water chemistry, perchlorate and water activity",
-      "provider": "U.S. Antarctic Program Data Center",
-      "state": "metadata_only",
-      "data_type": "Major-ion, perchlorate and water-activity field measurements",
-      "resolution": "Sample-level laboratory/field chemistry; analytical detection limits and metadata must be preserved",
-      "coverage": "Taylor and Wright Valley water-track / water-site samples",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://www.usap-dc.org/view/dataset/602079",
+      "coverage": "Taylor and Wright Valley water-track / water-site samples",
+      "data_type": "Major-ion, perchlorate and water-activity field measurements",
       "doi_or_identifier": "10.15784/602079",
+      "id": "usap_mcmurdo_water_chemistry_perchlorate_602079",
       "license": "CC BY 4.0",
       "limitations": [
         "Metadata and file listing only; raw CSV has not been downloaded or analysed.",
         "Not evidence of perchlorate or brines at Pakistan candidate sites or Mars transfer."
-      ]
+      ],
+      "name": "USAP-DC McMurdo Dry Valleys water chemistry, perchlorate and water activity",
+      "provider": "U.S. Antarctic Program Data Center",
+      "resolution": "Sample-level laboratory/field chemistry; analytical detection limits and metadata must be preserved",
+      "state": "metadata_only",
+      "url": "https://www.usap-dc.org/view/dataset/602079"
     },
     {
-      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
-      "name": "USAP-DC: McMurdo Dry Valleys water-track soil temperature, moisture and electrical conductivity",
-      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
-      "state": "metadata_only",
-      "data_type": "In-situ soil sensor observations (temperature, volumetric moisture, electrical conductivity)",
-      "resolution": "Point sensors at 0, 10, 20 and 30 cm depth; 2-minute summer and hourly winter cadence",
-      "coverage": "Taylor, Wright and Beacon Valleys, Antarctica; seasonally wetted water tracks and adjacent dry inter-track soils; observation interval 2022-12-18 to 2025-01-19",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://www.usap-dc.org/view/dataset/602028",
+      "coverage": "Taylor, Wright and Beacon Valleys, Antarctica; seasonally wetted water tracks and adjacent dry inter-track soils; observation interval 2022-12-18 to 2025-01-19",
+      "data_type": "In-situ soil sensor observations (temperature, volumetric moisture, electrical conductivity)",
       "doi_or_identifier": "10.15784/602028",
+      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
       "license": "CC BY 4.0",
-      "retrieval_status": "Metadata verified on USAP-DC; 3.3 MB ZIP g080_ground_sensor_data.zip is listed with MD5 cad4c27d74f8becc4d8bd6840fb31f7f. Download interface requires reCAPTCHA; payload has not been ingested or checksum-verified by ANALOG-X.",
       "limitations": [
         "Published Antarctic field data, not ANALOG-X observations and not Pakistan site measurements.",
         "Metadata and file listing are verified; raw ZIP payload is not committed or analysed in this repository.",
         "Use for external cold-desert process context and field-method planning only; it does not validate the Pakistan candidates or establish Martian equivalence."
-      ]
+      ],
+      "name": "USAP-DC: McMurdo Dry Valleys water-track soil temperature, moisture and electrical conductivity",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "resolution": "Point sensors at 0, 10, 20 and 30 cm depth; 2-minute summer and hourly winter cadence",
+      "retrieval_status": "Metadata verified on USAP-DC; 3.3 MB ZIP g080_ground_sensor_data.zip is listed with MD5 cad4c27d74f8becc4d8bd6840fb31f7f. Download interface requires reCAPTCHA; payload has not been ingested or checksum-verified by ANALOG-X.",
+      "state": "metadata_only",
+      "url": "https://www.usap-dc.org/view/dataset/602028"
     },
     {
-      "id": "usap_taylor_valley_soil_aluminum_601946",
-      "name": "USAP-DC: Soil aluminum concentrations from Taylor Valley, Antarctica",
-      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
-      "state": "metadata_only",
-      "data_type": "Near-surface acid-soluble soil aluminum measured photometrically using Aluminon",
-      "resolution": "Soil samples from 0–40 cm depth; sample-point support, not a raster",
-      "coverage": "Wetland and dry inter-track soils in Taylor Valley, McMurdo Dry Valleys; sampled 2022–2023",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://www.usap-dc.org/view/dataset/601946",
+      "coverage": "Wetland and dry inter-track soils in Taylor Valley, McMurdo Dry Valleys; sampled 2022\u20132023",
+      "data_type": "Near-surface acid-soluble soil aluminum measured photometrically using Aluminon",
       "doi_or_identifier": "10.15784/601946",
+      "id": "usap_taylor_valley_soil_aluminum_601946",
       "license": "CC BY 4.0",
-      "retrieval_status": "Metadata verified; USAP-DC lists al_data_submit.csv (22.7 kB), MD5 9851db5cf1bb7e9dedac034443483fc5. Download requires reCAPTCHA; raw file is not ingested.",
       "limitations": [
         "External Antarctic laboratory measurements, not ANALOG-X or Pakistan candidate-site observations.",
         "Laboratory method and depth are recorded in repository metadata; raw concentrations are not analysed here.",
         "Acid-soluble aluminum is not a direct mineral identification or planetary analogue label."
-      ]
+      ],
+      "name": "USAP-DC: Soil aluminum concentrations from Taylor Valley, Antarctica",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "resolution": "Soil samples from 0\u201340 cm depth; sample-point support, not a raster",
+      "retrieval_status": "Metadata verified; USAP-DC lists al_data_submit.csv (22.7 kB), MD5 9851db5cf1bb7e9dedac034443483fc5. Download requires reCAPTCHA; raw file is not ingested.",
+      "state": "metadata_only",
+      "url": "https://www.usap-dc.org/view/dataset/601946"
     },
     {
-      "id": "usgs_aeolian_lidar_drift_potential_2026_p13rvy",
-      "name": "USGS 2026 aeolian monitoring: LiDAR topographic/vegetation change and drift potential",
-      "provider": "U.S. Geological Survey / ScienceBase",
-      "state": "metadata_only",
-      "data_type": "Repeat LiDAR-derived topographic and vegetation change plus wind-station drift potential/direction",
-      "resolution": "Six sites; file- and site-specific resolution, units and intervals to be audited",
-      "coverage": "Six aeolian monitoring locations with source interval in 2016–2024",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://doi.org/10.5066/P13RVYDL",
+      "coverage": "Six aeolian monitoring locations with source interval in 2016\u20132024",
+      "data_type": "Repeat LiDAR-derived topographic and vegetation change plus wind-station drift potential/direction",
       "doi_or_identifier": "10.5066/P13RVYDL",
+      "id": "usgs_aeolian_lidar_drift_potential_2026_p13rvy",
       "license": "CC0 1.0 Universal",
       "limitations": [
         "Metadata-only research lead; no source payload has been ingested.",
         "Drift potential is not a direct sediment mass-flux measurement.",
         "Do not spatially join named sites without verified footprints and CRS."
-      ]
+      ],
+      "name": "USGS 2026 aeolian monitoring: LiDAR topographic/vegetation change and drift potential",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "resolution": "Six sites; file- and site-specific resolution, units and intervals to be audited",
+      "state": "metadata_only",
+      "url": "https://doi.org/10.5066/P13RVYDL"
     },
     {
-      "id": "usgs_aeolian_sediment_mass_horizontal_flux_2026_p143xxkp",
-      "name": "USGS 2026 aeolian sediment mass and horizontal flux from BSNE tower monitoring",
-      "provider": "U.S. Geological Survey / ScienceBase",
-      "state": "metadata_only",
-      "data_type": "Field sediment-trap mass and horizontal aeolian sediment flux",
-      "resolution": "Station and deployment-specific; trap height, geometry, sample interval and units require schema audit",
-      "coverage": "Monitored uranium-mining locations and a reference site, 2013–2025",
       "artifacts": [
         "data/validation/external_ground_reference_inventory.json",
         "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
       ],
-      "url": "https://doi.org/10.5066/P143XXKP",
+      "coverage": "Monitored uranium-mining locations and a reference site, 2013\u20132025",
+      "data_type": "Field sediment-trap mass and horizontal aeolian sediment flux",
       "doi_or_identifier": "10.5066/P143XXKP",
+      "id": "usgs_aeolian_sediment_mass_horizontal_flux_2026_p143xxkp",
       "license": "CC0 1.0 Universal",
       "limitations": [
         "Metadata-only research lead; no source payload has been ingested.",
         "Mining/industrial source settings have different land-use and disturbance context from natural planetary analog sites.",
-        "No Earth–Mars labels or process-transfer claims are inferred."
-      ]
+        "No Earth\u2013Mars labels or process-transfer claims are inferred."
+      ],
+      "name": "USGS 2026 aeolian sediment mass and horizontal flux from BSNE tower monitoring",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "resolution": "Station and deployment-specific; trap height, geometry, sample interval and units require schema audit",
+      "state": "metadata_only",
+      "url": "https://doi.org/10.5066/P143XXKP"
     },
     {
-      "id": "usgs_astrogeology_controlled_ctx_dtm_nili_patera",
-      "name": "USGS Astrogeology controlled CTX DTM collection — Nili Patera AOI",
-      "provider": "U.S. Geological Survey Astrogeology Science Center",
-      "state": "processed",
-      "data_type": "Controlled CTX stereo DTM COG windows, provider QA metrics, MOLA shot/control CSV and intersection-error summary",
-      "resolution": "~20.03 m DTM posting; local morphology resampled to ~80 m; CTX/MOLA comparison aggregated to MOLA 64 pixels/degree (~0.9 km)",
-      "coverage": "10 catalogue DTM footprints intersect original Nili Patera MOLA AOI; two remote COGs processed over bounded windows",
       "artifacts": [
         "data/mars/nili_patera_ctx_dtm_dashboard_summary.json",
         "docs/MARS_CTX_DTM_QUALITY_REVIEW.md"
       ],
-      "url": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/",
+      "ci_artifacts": [
+        "nili-patera-ctx-dtm-discovery workflow artifact (30-day retention)",
+        "nili-patera-ctx-dtm-processing workflow artifact with full DTM/MOLA report (30-day retention)"
+      ],
+      "coverage": "10 catalogue DTM footprints intersect original Nili Patera MOLA AOI; two remote COGs processed over bounded windows",
+      "data_type": "Controlled CTX stereo DTM COG windows, provider QA metrics, MOLA shot/control CSV and intersection-error summary",
       "doi_or_identifier": "USGS STAC collection mro_ctx_controlled_usgs_dtms",
+      "id": "usgs_astrogeology_controlled_ctx_dtm_nili_patera",
       "limitations": [
         "Two selected products have provider-published CTX-MOLA mean differences of +122.521 m and +124.617 m; medians +123.427 m and +125.253 m. Both require vertical-quality review before absolute-height use.",
         "ANALOG-X's 50 m threshold is an internal triage flag, not an official USGS acceptance rule; no product acceptance is inferred.",
@@ -1324,69 +1323,63 @@
         "No independent vertical control, calibrated uncertainty, rover mobility, route safety or analog-transferability claim is established.",
         "Full discovery and processing JSON reports are retained as bounded GitHub Actions artifacts rather than committed repository files; the committed dashboard summary is the reproducible display projection.",
         "Full DTM rasters are not committed; bounded remote COG reads are used.",
-        "MOLA MEGDR values are medians within 0.015625° cells, whereas the CTX DTM is area-averaged to MOLA grid support; these are not identical spatial summaries.",
-        "The PDS MOLA label declares IAU2000/GMM3 and a 1997–2001 observation epoch; CTX COGs report IAU_2015:49910 and GEOID=mola and are dated 2023-04-18. Reference equivalence and temporal effects remain open."
+        "MOLA MEGDR values are medians within 0.015625\u00b0 cells, whereas the CTX DTM is area-averaged to MOLA grid support; these are not identical spatial summaries.",
+        "The PDS MOLA label declares IAU2000/GMM3 and a 1997\u20132001 observation epoch; CTX COGs report IAU_2015:49910 and GEOID=mola and are dated 2023-04-18. Reference equivalence and temporal effects remain open."
       ],
-      "ci_artifacts": [
-        "nili-patera-ctx-dtm-discovery workflow artifact (30-day retention)",
-        "nili-patera-ctx-dtm-processing workflow artifact with full DTM/MOLA report (30-day retention)"
-      ],
+      "name": "USGS Astrogeology controlled CTX DTM collection \u2014 Nili Patera AOI",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
       "reference_review": {
         "ctx_cog_source_crs": "IAU_2015:49910",
         "ctx_cog_vertical_tag": "GEOID=mola",
         "mola_megdr_reference": "IAU2000 planetocentric / GMM3 areoid degree/order 50",
-        "relationship_status": "not_yet_demonstrated_equivalent",
-        "note": "The two metadata declarations are preserved separately. Their difference is a review item and is not asserted to explain the observed 122–126 m bias."
-      }
+        "note": "The two metadata declarations are preserved separately. Their difference is a review item and is not asserted to explain the observed 122\u2013126 m bias.",
+        "relationship_status": "not_yet_demonstrated_equivalent"
+      },
+      "resolution": "~20.03 m DTM posting; local morphology resampled to ~80 m; CTX/MOLA comparison aggregated to MOLA 64 pixels/degree (~0.9 km)",
+      "state": "processed",
+      "url": "https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/"
     },
     {
-      "id": "usgs_astrogeology_hirise_stac",
-      "name": "USGS Astrogeology HiRISE STAC archive",
-      "provider": "U.S. Geological Survey Astrogeology Science Center",
-      "state": "metadata_only",
-      "data_type": "Mars Reconnaissance Orbiter HiRISE RDR observation metadata and asset references",
-      "resolution": "HiRISE imagery nominally about 0.25 m/pixel; returned asset-specific ground sample distance must be inspected",
-      "coverage": "Nili Patera / Syrtis Major approximately 30 km comparison AOI",
       "artifacts": [
         "data/planetary/archive_discovery.json"
       ],
-      "url": "https://stac.astrogeology.usgs.gov/api/",
+      "coverage": "Nili Patera / Syrtis Major approximately 30 km comparison AOI",
+      "data_type": "Mars Reconnaissance Orbiter HiRISE RDR observation metadata and asset references",
+      "id": "usgs_astrogeology_hirise_stac",
       "limitations": [
         "The implemented collection query is for uncontrolled HiRISE RDR observations, not stereo-derived HiRISE DTMs.",
         "Imagery metadata and browse assets are not terrain elevation data and must not be used as a substitute for a DTM.",
-        "The separate USGS HiRISE DTM archive advertises approximately 1–2 m post spacing, but availability at Nili Patera must be established by the ODE DTM query and inspected product labels.",
+        "The separate USGS HiRISE DTM archive advertises approximately 1\u20132 m post spacing, but availability at Nili Patera must be established by the ODE DTM query and inspected product labels.",
         "No STAC asset is downloaded or processed by this discovery step."
-      ]
+      ],
+      "name": "USGS Astrogeology HiRISE STAC archive",
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "resolution": "HiRISE imagery nominally about 0.25 m/pixel; returned asset-specific ground sample distance must be inspected",
+      "state": "metadata_only",
+      "url": "https://stac.astrogeology.usgs.gov/api/"
     },
     {
-      "id": "usgs_kuchakki_hamun_field_geochemistry_1975",
-      "name": "Geochemical prospecting for soluble salts in Kuchakki Hamun, Chagai District",
-      "provider": "U.S. Geological Survey / Government of Pakistan cooperation",
-      "state": "reference_only",
-      "data_type": "Historical field soil sampling and qualitative spot-test geochemistry; several hundred samples reported",
-      "resolution": "Comparative weighted-qualitative values and isohaline-style maps; sample-level coordinate table not verified",
-      "coverage": "Kuchakki Hamun dry lake, Chagai District, Pakistan",
       "artifacts": [
         "docs/PAKISTAN_FIELD_EVIDENCE_REGISTER.md"
       ],
-      "url": "https://doi.org/10.3133/ofr75165",
+      "coverage": "Kuchakki Hamun dry lake, Chagai District, Pakistan",
+      "data_type": "Historical field soil sampling and qualitative spot-test geochemistry; several hundred samples reported",
       "doi_or_identifier": "USGS Open-File Report 75-165",
-      "publication_date": "1975",
+      "id": "usgs_kuchakki_hamun_field_geochemistry_1975",
       "limitations": [
         "The report describes several hundred soil samples and qualitative spot-test values, not modern calibrated concentration measurements.",
         "A machine-readable sample table and verified GNSS coordinates were not located.",
         "Historical map contours, if digitized, require map georeferencing and scale uncertainty.",
         "This is site-relevant historical context, not current ANALOG-X field validation or an independent benchmark label."
-      ]
+      ],
+      "name": "Geochemical prospecting for soluble salts in Kuchakki Hamun, Chagai District",
+      "provider": "U.S. Geological Survey / Government of Pakistan cooperation",
+      "publication_date": "1975",
+      "resolution": "Comparative weighted-qualitative values and isohaline-style maps; sample-level coordinate table not verified",
+      "state": "reference_only",
+      "url": "https://doi.org/10.3133/ofr75165"
     },
     {
-      "id": "usgs_paad_planetary_aeolian_analog_database",
-      "name": "PAAD: The Planetary Aeolian Analog Database",
-      "provider": "U.S. Geological Survey Astrogeology Science Center",
-      "state": "reference_only",
-      "data_type": "USGS PAAD v1 core-attributes CSV; 45 named aeolian dune-field reference sites with bedform, climate, sand-source/composition, representative coordinates, elevation and approximate areal coverage",
-      "resolution": "Representative WGS84 site-centre coordinates and approximate area metadata; verified dune-field polygons or experiment footprints are not present in the ingested core-attributes CSV",
-      "coverage": "45 ingested reference records across 12 countries; 45/45 representative centre-coordinate pairs valid",
       "artifacts": [
         "data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
         "data/validation/sciencebase_priority_data_inventory.json",
@@ -1394,15 +1387,16 @@
         "data/validation/paad_candidate_proximity_audit.json",
         "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md"
       ],
-      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
-      "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
-      "license": "CC0 1.0 Universal per USGS landing page",
-      "publication_date": "2023-08-10",
       "authors": [
         "Amber L. Gullikson",
         "Timothy N. Titus",
         "Marc A. Hunter"
       ],
+      "coverage": "45 ingested reference records across 12 countries; 45/45 representative centre-coordinate pairs valid",
+      "data_type": "USGS PAAD v1 core-attributes CSV; 45 named aeolian dune-field reference sites with bedform, climate, sand-source/composition, representative coordinates, elevation and approximate areal coverage",
+      "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
+      "id": "usgs_paad_planetary_aeolian_analog_database",
+      "license": "CC0 1.0 Universal per USGS landing page",
       "limitations": [
         "This is a task-specific aeolian/dune-field reference inventory, not a general Moon/Mars analog classifier.",
         "Coordinates are representative site centres, not complete field-study polygons, traverse boundaries or instrument footprints.",
@@ -1410,20 +1404,19 @@
         "No candidate-window labels, AUC, precision, recall, physical observations or independent validation are inferred from PAAD.",
         "Use task-specific aeolian criteria and obtain independent specialist adjudication before any PAAD record is admitted as a labelled benchmark case."
       ],
-      "retrieved_at_utc": "2026-12-02T12:57:03Z",
-      "retrieval_status": "45-record core-attributes CSV ingested and schema-audited; SHA-256 and 45 valid WGS84 representative centres recorded; 45-site proximity audit reproduced against three stored Mars candidate sets on judge-readiness branch; no labels or AUC created.",
-      "sha256": "5be67b4da584987d9ce5207f2ee3c90b5b3b5849469461847111eaab5aafcecd",
+      "name": "PAAD: The Planetary Aeolian Analog Database",
       "observed_record_count": 45,
-      "unique_country_count": 12
+      "provider": "U.S. Geological Survey Astrogeology Science Center",
+      "publication_date": "2023-08-10",
+      "resolution": "Representative WGS84 site-centre coordinates and approximate area metadata; verified dune-field polygons or experiment footprints are not present in the ingested core-attributes CSV",
+      "retrieval_status": "45-record core-attributes CSV ingested and schema-audited; SHA-256 and 45 valid WGS84 representative centres recorded; 45-site proximity audit reproduced against three stored Mars candidate sets on judge-readiness branch; no labels or AUC created.",
+      "retrieved_at_utc": "2026-12-02T12:57:03Z",
+      "sha256": "5be67b4da584987d9ce5207f2ee3c90b5b3b5849469461847111eaab5aafcecd",
+      "state": "reference_only",
+      "unique_country_count": 12,
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database"
     },
     {
-      "id": "usgs_priority_aeolian_process_reference_bundle",
-      "name": "USGS CC0 aeolian process reference bundle (five selected ScienceBase releases)",
-      "provider": "U.S. Geological Survey / ScienceBase",
-      "state": "reference_only",
-      "data_type": "18 allowlisted CSVs: PAAD, Colorado Plateau seasonal aeolian flux, Lees Ferry threshold/moisture/wind, Lees Ferry repeat topography, and Las Vegas Formation particle size/mineralogy/magnetic susceptibility/geochemistry",
-      "resolution": "Source-specific tables and field sampling designs; no cross-source unit normalization",
-      "coverage": "Five selected USGS data releases; 18 CSVs, 279,351 bytes in the successful integrated CI artifact",
       "artifacts": [
         "data/validation/sciencebase_priority_data/",
         "data/validation/sciencebase_priority_data_inventory.json",
@@ -1433,8 +1426,9 @@
         "docs/SCIENCEBASE_TERRESTRIAL_ANALOG_DISCOVERY.md",
         "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md"
       ],
-      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
-      "license": "CC0 1.0 Universal per the five USGS data-release landing pages",
+      "ci_artifact_run": "46884356672",
+      "coverage": "Five selected USGS data releases; 18 CSVs, 279,351 bytes in the successful integrated CI artifact",
+      "data_type": "18 allowlisted CSVs: PAAD, Colorado Plateau seasonal aeolian flux, Lees Ferry threshold/moisture/wind, Lees Ferry repeat topography, and Las Vegas Formation particle size/mineralogy/magnetic susceptibility/geochemistry",
       "doi_or_identifier": [
         "10.5066/P9IFVZEX",
         "10.5066/P9ZQNFMZ",
@@ -1442,32 +1436,38 @@
         "10.5066/P9UW0LR4",
         "10.5066/P96578BP"
       ],
-      "ci_artifact_run": "46884356672",
-      "retrieval_status": "18 allowlisted CSVs across five USGS CC0 releases were downloaded, SHA-256 checksummed, schema-audited and summarized in CI; committed payload and inventory now exist on main, with the expanded PAAD candidate-proximity audit on the judge-readiness branch.",
+      "id": "usgs_priority_aeolian_process_reference_bundle",
+      "license": "CC0 1.0 Universal per the five USGS data-release landing pages",
       "limitations": [
         "The 18 CSVs represent different field campaigns, locations, sampling designs and spatial/temporal supports; they are not pooled into one normalized physical model.",
         "Source-column units are not inferred or converted unless verified in source documentation.",
         "PAAD site centres and approximate extents are not complete field-study polygons or experiment footprints.",
         "No ANALOG-X candidate-site observations, benchmark labels, candidate intersections, AUC, precision/recall or rover-suitability claims are created."
-      ]
+      ],
+      "name": "USGS CC0 aeolian process reference bundle (five selected ScienceBase releases)",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "resolution": "Source-specific tables and field sampling designs; no cross-source unit normalization",
+      "retrieval_status": "18 allowlisted CSVs across five USGS CC0 releases were downloaded, SHA-256 checksummed, schema-audited and summarized in CI; committed payload and inventory now exist on main, with the expanded PAAD candidate-proximity audit on the judge-readiness branch.",
+      "state": "reference_only",
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database"
     },
     {
-      "id": "usgs_terrestrial_analog_sites_reference",
-      "name": "USGS Known Terrestrial Analog Sites for Planetary Science — four-point snapshot",
-      "provider": "U.S. Geological Survey, Astrogeology Science Center",
-      "state": "reference_only",
-      "data_type": "Public point inventory of named terrestrial analog research contexts; 4 point features (all AnalogType=Volcanic)",
-      "resolution": "Point locations only; no study polygons, traverse boundaries or instrument footprints",
-      "coverage": "Four current FeatureServer records: Pisgah Lava Flow (USA), Holuhraun Lava Flow (Iceland), Oskjuvatn (Iceland), Baugur (Iceland)",
       "artifacts": [
         "data/validation/usgs_terrestrial_analog_sites.geojson",
         "data/validation/usgs_terrestrial_analog_sites_metadata.json",
         "data/validation/known_analog_reference_cases.json"
       ],
-      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee",
+      "coordinate_qa": {
+        "features_checked": 4,
+        "flagged": 1,
+        "max_geometry_attribute_distance_km": 3.5341
+      },
+      "coverage": "Four current FeatureServer records: Pisgah Lava Flow (USA), Holuhraun Lava Flow (Iceland), Oskjuvatn (Iceland), Baugur (Iceland)",
+      "data_type": "Public point inventory of named terrestrial analog research contexts; 4 point features (all AnalogType=Volcanic)",
       "doi_or_identifier": "DOI 10.5066/P9J72921; ArcGIS FeatureServer layer 0",
-      "license": "CC0 1.0 Universal per USGS catalog record",
       "feature_count": 4,
+      "id": "usgs_terrestrial_analog_sites_reference",
+      "license": "CC0 1.0 Universal per USGS catalog record",
       "limitations": [
         "All four source AnalogBody values are blank; no Moon/Mars target assignment is inferred.",
         "Only four points are exposed by the linked live FeatureServer; this is not a comprehensive global analog inventory.",
@@ -1476,23 +1476,15 @@
         "Nearest-centre diagnostics to the retained 1,200-window shortlists are context only; they do not create positive/negative labels, AUC-eligible observations or validation claims.",
         "No ANALOG-X physical field observations or independent reviewer decisions are supplied by this source."
       ],
+      "name": "USGS Known Terrestrial Analog Sites for Planetary Science \u2014 four-point snapshot",
+      "provider": "U.S. Geological Survey, Astrogeology Science Center",
+      "resolution": "Point locations only; no study polygons, traverse boundaries or instrument footprints",
       "retrieved_at_utc": "2026-11-30T13:01:53+00:00",
       "snapshot_sha256": "06c6ecfff5cd7624a82b99f01f3037c4e2118c90fb349549e18bb7fbc0d1e554",
-      "coordinate_qa": {
-        "features_checked": 4,
-        "flagged": 1,
-        "max_geometry_attribute_distance_km": 3.5341
-      }
+      "state": "reference_only",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A5f88940b82cebb8c13d912ee"
     },
     {
-      "id": "nasa_meda_derived_pressure_pilot",
-      "name": "NASA Perseverance MEDA derived pressure products — bounded three-SOL pilot",
-      "provider": "NASA Planetary Data System / Atmospheres Node",
-      "state": "partially_processed",
-      "data_type": "Derived time-series atmospheric pressure records from the Mars Environmental Dynamics Analyzer",
-      "resolution": "Per-record SCLK/LMST/LTST time series at the rover; CSV and XML PDS4 label preserved per SOL",
-      "coverage": "SOL 661 (2022-12-29 to 2022-12-30), SOL 1322 (2024-11-07 to 2024-11-08), SOL 1979 (2026-09-13 to 2026-09-14); pressure sensor only",
-      "temporal_coverage": "Three preselected sols; not statistically representative of Mars climate",
       "artifacts": [
         "scripts/ingest_meda_pressure_pilot.py",
         "tests/test_meda_pressure_pilot.py",
@@ -1500,17 +1492,52 @@
         "data/planetary/meda_pressure_pilot.json",
         "docs/MEDA_PRESSURE_PILOT.md"
       ],
-      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
-      "doi_or_identifier": "10.17189/1522849",
-      "license": "NASA Planetary Data System source data; retain PDS citation and source-level terms",
+      "coverage": "SOL 661 (2022-12-29 to 2022-12-30), SOL 1322 (2024-11-07 to 2024-11-08), SOL 1979 (2026-09-13 to 2026-09-14); pressure sensor only",
+      "data_type": "Derived time-series atmospheric pressure records from the Mars Environmental Dynamics Analyzer",
       "description": "Bounded derived-pressure ingestion pilot across three sols; 166,248 measurement rows decoded from 3 CSVs and their PDS4 labels; integrity hashes checked; raw products retained as a 30-day Actions artifact.",
+      "doi_or_identifier": "10.17189/1522849",
+      "id": "nasa_meda_derived_pressure_pilot",
+      "license": "NASA Planetary Data System source data; retain PDS citation and source-level terms",
       "limitations": [
         "One derived sensor family and three preselected sols are a processing pilot, not a representative Mars climate sample.",
         "PRESSURE_UNCERTAINTY is empty in all three products; no calibrated fallback is used.",
         "SOL 1322 has two 999999999 Pa readings, not equal to the PDS-documented 9999999999 missing sentinel; they are flagged, retained and unresolved.",
         "The PDS label declares PRESSURE_UNCERTAINTY in kelvin; this source declaration is preserved without reinterpretation pending expert review.",
         "No quality flag columns, ancillary SPICE geometry join, cross-body transfer test or Earth candidate validation is produced."
-      ]
+      ],
+      "name": "NASA Perseverance MEDA derived pressure products \u2014 bounded three-SOL pilot",
+      "provider": "NASA Planetary Data System / Atmospheres Node",
+      "resolution": "Per-record SCLK/LMST/LTST time series at the rover; CSV and XML PDS4 label preserved per SOL",
+      "state": "partially_processed",
+      "temporal_coverage": "Three preselected sols; not statistically representative of Mars climate",
+      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html"
+    },
+    {
+      "artifacts": [
+        ".github/workflows/hls-temporal-inventory.yml",
+        "data/pakistan/hls_temporal_inventory.json",
+        "docs/HLS_TEMPORAL_INVENTORY.md",
+        "scripts/discover_hls_temporal_inventory.py",
+        "tests/test_hls_temporal_inventory.py"
+      ],
+      "coverage": "Four Pakistan candidate research-window reference coordinates; 2018-01-01 to 2026-12-24",
+      "data_type": "Landsat 8/9 and Sentinel-2 harmonized 30 m surface-reflectance granule metadata",
+      "id": "nasa_hls_v2_temporal_inventory",
+      "last_retrieved_utc": "2026-12-25T17:39:52+00:00",
+      "limitations": [
+        "Metadata-only discovery; no reflectance COG, Fmask/QA raster, spectral index or pixel-level time series was downloaded or computed.",
+        "Search boxes are small buffers around representative coordinates, not verified field boundaries or study polygons.",
+        "Scene-wide eo:cloud_cover is not a pixel-level cloud/shadow mask; use HLS QA/Fmask before analysis.",
+        "L30 and S30 are distinct sensor/product collections; preserve platform, tile, date and processing metadata.",
+        "Earthdata authentication may be required to retrieve protected COG assets; no credentials or access controls are bypassed.",
+        "HLS metadata coverage does not establish ground conditions, mineralogy, soil moisture or planetary analogue validity."
+      ],
+      "name": "NASA Harmonized Landsat Sentinel-2 v2.0 temporal scene inventory",
+      "provider": "NASA LP DAAC / Earthdata CMR-STAC",
+      "resolution": "30 m HLS L30/S30; metadata only, no pixel arrays processed",
+      "scene_count": 6646,
+      "state": "metadata_only",
+      "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/"
     }
   ]
 }
