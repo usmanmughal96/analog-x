@@ -626,6 +626,16 @@ if __name__ == "__main__":
 
 
 class PrithviFoundationModelReadinessTests(unittest.TestCase):
+    def test_git_blob_sha1_uses_current_working_tree_content(self):
+        import subprocess
+        from scripts.build_foundation_model_readiness import git_blob_sha1, ROOT
+        source_registry = ROOT / "data/source_registry.json"
+        expected = subprocess.run(
+            ["git", "hash-object", "--", source_registry.relative_to(ROOT).as_posix()],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        self.assertEqual(git_blob_sha1(source_registry), expected)
+
     def test_committed_readiness_report_rebuilds_exactly_from_repo_inputs(self):
         from scripts.build_foundation_model_readiness import (
             LABELS, MODEL_REGISTRY, SOURCE_REGISTRY, IMAGERY_INDEX,
