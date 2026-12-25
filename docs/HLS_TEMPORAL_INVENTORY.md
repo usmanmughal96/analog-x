@@ -1,0 +1,29 @@
+# NASA HLS v2.0 temporal inventory for Pakistan research windows
+
+**Current evidence state: metadata-only acquisition discovery.** No reflectance imagery or QA raster has been processed by this inventory.
+
+## Why HLS
+
+NASA Harmonized Landsat Sentinel-2 (HLS) v2.0 provides stackable 30 m L30 (Landsat 8/9) and S30 (Sentinel-2) surface-reflectance products. NASA exposes the collections through CMR and CMR-STAC for scripted spatiotemporal discovery. See the NASA HLS data access page at https://hls.gsfc.nasa.gov/data-access-and-tools/ and the NASA CMR-STAC discovery guide at https://nasa-openscapes.github.io/earthdata-cloud-cookbook/external/data_discovery_cmr-stac_api.html.
+
+## Search design
+
+The workflow queries HLSL30.v2.0 and HLSS30.v2.0 for four Pakistan research-window reference coordinates: Koh-i-Sultan / Chagai, Chagai small playas near Nok Kundi, Hamun-i-Mashkel playa, and Hispar Glacier / Karakoram.
+
+It uses a small 0.05-degree buffer around each published reference coordinate, not a surveyed site polygon. The query window is 1 January 2018 through 24 December 2026. Each record keeps the CMR item identifier, acquisition date, collection, platform, tile identifier if available, scene-level cloud-cover property, item URL and available asset keys.
+
+## Quality and interpretation boundaries
+
+- Scene-level cloud cover is only a quick metadata indicator; it is not a pixel-level cloud/shadow mask. Use the HLS QA/Fmask band before computing indices.
+- L30 and S30 use the HLS harmonization workflow but remain separate source collections and platforms. Preserve acquisition date, platform, tile and processing metadata.
+- The inventory does not download reflectance, QA/Fmask, elevation or ancillary rasters; it calculates no NDSI, NDVI, BSI, mineral index or spectral signature.
+- The four search buffers are around reference coordinates, not field boundaries. They do not prove ground condition, ownership, access or field safety.
+- HLS product access may require Earthdata Login credentials. This workflow only searches public CMR-STAC metadata and does not bypass authentication or download protected assets.
+
+## Next processing gate
+
+Select a seasonally balanced and sensor-balanced subset of acquisitions. Then retrieve cloud-optimised bands through an authorised Earthdata workflow, mask clouds/shadows/snow/invalid pixels with HLS QA/Fmask, harmonize to a fixed 30 m grid, preserve all missingness and produce chips with acquisition/processing provenance. Freeze a geographic-temporal holdout before any JEPA or Prithvi model training/inference. A random pixel split is not a valid spatial-temporal generalization test.
+
+## Reproduction
+
+Run the HLS temporal-inventory unit tests, then run the discovery script from the repository root. The generated report is data/pakistan/hls_temporal_inventory.json. The source remains registered as metadata_only until raster payloads are actually acquired and processed.
