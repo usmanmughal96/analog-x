@@ -261,17 +261,47 @@
       "unique_grid_cells": 13,
       "classification_agreements": 8,
       "classification_disagreements": 5,
-      "median_absolute_differences": {
-        "precipitation_mm_day": 0.3982,
-        "relative_humidity_2m_percent": 4.2789,
-        "air_temperature_2m_c": 2.2642
-      },
       "sample_design": "All five NASA POWER climate-proxy failures plus four systematic pass controls for each target (8 Moon, 5 Mars).",
       "daily_coverage_gate_percent": 99.5,
       "raw_response_sha256": "54f3bc1e966d9f3667916635eff97157f7b34a08b3fd32e46360cb6bbaa7f74c",
       "raw_response_artifact": "data/validation/era5_climate_crosscheck_raw.json.gz",
       "report_artifact": "data/validation/era5_climate_crosscheck.json",
-      "interpretation": "A stratified source-sensitivity diagnostic only. ERA5 and NASA POWER are model-based reanalyses, not station observations or ground truth. The sample is not representative of the full candidate population; no rankings, labels, accuracy or analog validation are produced."
+      "interpretation": "A stratified source-sensitivity diagnostic only. ERA5 and NASA POWER are model-based reanalyses, not station observations or ground truth. The sample is not representative of the full candidate population; no rankings, labels, accuracy or analog validation are produced.",
+      "median_absolute_difference": {
+        "precipitation_mm_day": 0.3982,
+        "relative_humidity_2m_pct": 4.2789,
+        "air_temperature_2m_c": 2.2642
+      },
+      "median_signed_difference": {
+        "precipitation_mm_day": 0.0161,
+        "relative_humidity_2m_pct": 4.152,
+        "air_temperature_2m_c": -2.2642
+      },
+      "grid_cells_shared_by_multiple_candidate_centres": 0,
+      "classification_crosswalk": {
+        "nasa_power_pass": {
+          "sampled": 8,
+          "era5_pass": 4,
+          "era5_fail": 4
+        },
+        "nasa_power_fail": {
+          "sampled": 5,
+          "era5_pass": 1,
+          "era5_fail": 4
+        },
+        "by_target": {
+          "moon": {
+            "sampled": 8,
+            "agreements": 4,
+            "disagreements": 4
+          },
+          "mars": {
+            "sampled": 5,
+            "agreements": 4,
+            "disagreements": 1
+          }
+        }
+      }
     }
   },
   "downstream_worldwide_impact": {
