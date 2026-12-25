@@ -115,7 +115,7 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertEqual(result["scene_count"], 1)
         scene = result["scenes"][0]
         self.assertEqual(scene["collection"], "HLSS30.v2.0")
-        self.assertEqual(scene["tile_id"], "41RMN")
+        self.assertEqual(scene["tile_id"], "T41RMN")
         self.assertEqual(scene["cloud_cover_percent_scene_level"], 3.4)
         self.assertIn("stac_fallback_reason", result)
         self.assertIn("entry_id%5B%5D=HLSL30_2.0", client.calls[0][1])
