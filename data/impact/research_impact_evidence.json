@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "audit_date": "2026-12-25",
+  "research_maturity": {
+    "rubric": "Project-defined R0-R5 research maturity rubric; not NASA Technology Readiness Level or external certification.",
+    "current_level": "R2",
+    "current_label": "Reproducible, evidence-integrated research prototype",
+    "next_level": "R3",
+    "next_gate": "Independent scientific evaluation with qualified returned reviews, geographic/temporal holdouts, cross-source robustness and an auditable public report."
+  },
+  "demonstrated_global_research_footprint": {
+    "global_land_tiles_processed": 26475,
+    "global_land_tile_inventory": 26475,
+    "terrain_windows_evaluated": 5852396,
+    "paad_reference_centres": 45,
+    "paad_country_count": 12,
+    "curated_earth_environments": 10,
+    "experiment_pathways": 41,
+    "experiment_tracks": 9,
+    "pakistan_candidate_research_windows": 4,
+    "source_families": [
+      "NASA / Planetary Data System",
+      "U.S. Geological Survey",
+      "U.S. Antarctic Program Data Center",
+      "Copernicus"
+    ],
+    "public_repository": "https://github.com/usmanmughal96/analog-x",
+    "public_demo": "https://usmanmughal96.github.io/analog-x/demo.html",
+    "competition_recognition": "NASA Space Apps Challenge 2026 Global Nominee",
+    "boundaries": [
+      "Global land-tile completion is data-processing coverage, not global analogue accuracy.",
+      "PAAD centre coordinates are reference locations, not mapped study polygons or project validation labels.",
+      "Competition recognition is not NASA scientific endorsement.",
+      "International source coverage is not evidence of independent third-party use."
+    ]
+  },
+  "downstream_worldwide_impact": {
+    "status": "not_yet_verified",
+    "interpretation": "The project ledger contains no independently verified record of external institutional adoption, scholarly citation, third-party reproduction, reviewer return, project field campaign or operational decision benefit. This does not prove no one has viewed or informally used the public project.",
+    "verified_external_research_groups": 0,
+    "independently_reproduced_results": 0,
+    "scholarly_citations_of_analog_x": 0,
+    "documented_third_party_dataset_reuses": 0,
+    "qualified_external_review_decisions": 0,
+    "completed_project_field_campaigns": 0,
+    "controlled_operational_utility_trials": 0,
+    "measurement_policy": "Zero means zero verified records in this project's evidence ledger as of the audit date, not a global census of all possible informal use."
+  },
+  "project_validation_gates": {
+    "pakistan_project_owned_field_observations": 0,
+    "returned_blind_terrain_decisions": 0,
+    "returned_atfa_decisions": 0,
+    "spatial_holdout_labels": 0,
+    "rover_safety_or_trafficability_certified": false,
+    "independent_planetary_analogue_accuracy_established": false
+  },
+  "evidence_links": {
+    "maturity_and_impact": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
+    "onboarding": "docs/EXTERNAL_RESEARCHER_ONBOARDING.md",
+    "meda_pipeline": "docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
+    "scientific_gap_register": "docs/SCIENTIFIC_VALIDATION_GAP_REGISTER.md",
+    "reviewer_gate": "data/validation/independent_review_release_readiness.json"
+  }
+}
