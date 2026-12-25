@@ -136,6 +136,8 @@ def build_readiness(
                 "seasonal_candidate_unique_scene_ids": hls_inventory.get("scope", {}).get("seasonal_candidate_unique_scene_ids", 0),
                 "seasonal_candidate_duplicate_site_slots": hls_inventory.get("scope", {}).get("seasonal_candidate_duplicate_site_slots", 0),
                 "site_pairs_with_shared_candidate_scenes": hls_inventory.get("scope", {}).get("site_pairs_with_shared_candidate_scenes", 0),
+                "seasonal_candidate_overlap": hls_inventory.get("seasonal_candidate_overlap", {}),
+
                 "interpretation": "Acquisition metadata only; not HLS chips, six-band raster inputs or a Prithvi-ready time series."
             },
             "hls_four_frame_chip_manifest": {
