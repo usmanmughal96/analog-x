@@ -32,8 +32,15 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertEqual(provenance["missing_artifact_paths"], 0)
         meda = footprint["meda_catalogue_pipeline"]
         self.assertEqual(meda["pds_collection_version"], "17.0")
-        self.assertFalse(meda["inventory_downloaded"])
+        self.assertTrue(meda["inventory_downloaded"])
+        self.assertEqual(meda["product_lids_recorded"], 11429)
+        self.assertEqual(meda["distinct_sols_recorded"], 1862)
+        self.assertEqual(meda["product_lids_by_family"]["wind"], 265)
         self.assertEqual(meda["sensor_measurement_rows_decoded"], 0)
+        snapshot = json.loads((ROOT / "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["retrieval"]["unique_product_lids"], 11429)
+        self.assertEqual(snapshot["retrieval"]["distinct_sols"], 1862)
+        self.assertEqual(snapshot["science_payload"]["measurement_rows_decoded"], 0)
         schema = json.loads((ROOT / "data/impact/impact_event_schema.json").read_text(encoding="utf-8"))
         self.assertIn("third_party_reproduction", schema["properties"]["event_type"]["enum"])
         self.assertIn("independently_confirmed", schema["properties"]["verification_state"]["enum"])
@@ -52,7 +59,9 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn('href="./research-impact.html"', index_page)
         self.assertIn("116 / 116", html)
         self.assertIn("63", html)
-        self.assertIn("not yet been retrieved", html)
+        self.assertIn("11,429 · 1,862", html)
+        self.assertIn("63 · 116/116", html)
+        self.assertIn("no calibrated sensor rows decoded", html)
         self.assertNotIn("impact proven worldwide", html)
         self.assertNotIn("nasa endorsed", html)
 
@@ -66,6 +75,7 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         self.assertIn("RESEARCH IMPACT", slides[6])
         self.assertIn("Worldwide downstream adoption is not yet verified", slides[6])
+        self.assertIn("11,429 catalogue product IDs across 1,862 sols", slides[6])
 
 
 if __name__ == "__main__":
