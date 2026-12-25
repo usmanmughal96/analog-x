@@ -31,9 +31,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: analogx-repository-data-publish
-  queue: max
-  cancel-in-progress: false
+  group: analogx-hls-metadata-publish
+  cancel-in-progress: true
 
 jobs:
   offline-tests:
