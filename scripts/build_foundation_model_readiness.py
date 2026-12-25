@@ -28,8 +28,13 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def git_blob_sha1(path: Path) -> str:
     relative = path.relative_to(ROOT).as_posix()
+    # Hash the file as it exists in the current checkout, not the previous
+    # HEAD blob. Data-publication workflows update source_registry.json before
+    # committing it; rev-parse HEAD:path would therefore publish a stale
+    # fingerprint whenever the registry and readiness report are regenerated
+    # in the same job.
     return subprocess.run(
-        ["git", "rev-parse", f"HEAD:{relative}"],
+        ["git", "hash-object", "--", relative],
         cwd=ROOT,
         check=True,
         capture_output=True,
@@ -124,6 +129,9 @@ def build_readiness(
                 "unique_scene_ids_across_sites": hls_inventory.get("scope", {}).get("unique_scene_ids_across_sites", 0),
                 "reflectance_pixels_downloaded": hls_inventory.get("scope", {}).get("reflectance_pixels_downloaded", 0),
                 "qa_pixels_decoded": hls_inventory.get("scope", {}).get("qa_pixels_decoded", 0),
+                "metadata_only_seasonal_candidate_frames": hls_inventory.get("scope", {}).get("metadata_only_seasonal_candidate_frames", 0),
+                "sites_with_four_season_metadata_candidates": hls_inventory.get("scope", {}).get("sites_with_four_season_metadata_candidates", 0),
+                "sites_with_four_low_scene_cloud_candidates": hls_inventory.get("scope", {}).get("sites_with_four_low_scene_cloud_candidates", 0),
                 "interpretation": "Acquisition metadata only; not HLS chips, six-band raster inputs or a Prithvi-ready time series."
             },
             "hls_four_frame_chip_manifest": {
