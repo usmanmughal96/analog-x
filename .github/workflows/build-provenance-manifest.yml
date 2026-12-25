@@ -12,6 +12,11 @@ on:
       - "scripts/enrich_global_power.py"
       - "scripts/enrich_global_landcover.py"
       - "scripts/refresh_source_registry.py"
+      - "scripts/build_foundation_model_readiness.py"
+      - "data/ai/foundation_model_registry.json"
+      - "data/ai/foundation_model_readiness.json"
+      - "data/pakistan/imagery/index.json"
+      - "data/validation/independent_analog_labels.json"
       - "scripts/validate_field_observations.py"
       - "scripts/validate_evidence_inventory.py"
       - "tests/**"
@@ -78,6 +83,9 @@ jobs:
 
       - name: Build quantitative validation readiness report against this manifest
         run: python scripts/build_quantitative_validation.py
+
+      - name: Rebuild Prithvi foundation-model readiness against current source inventory
+        run: python scripts/build_foundation_model_readiness.py
 
       - name: Commit manifest and report
         run: bash scripts/commit_generated_data.sh "Publish reproducibility manifest and validation readiness report" data/provenance/reproducibility_manifest.json data/validation/quantitative_validation.json data/provenance/evidence_graph.json
