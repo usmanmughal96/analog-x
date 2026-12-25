@@ -404,6 +404,8 @@ def resolve_mirror_candidates(
     candidates: list[dict[str, Any]],
     fallback_candidates: dict[str, list[dict[str, Any]]],
     pc_items: dict[str, dict[str, Any]],
+    *,
+    expected_count: int = 16,
 ) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """Resolve each requested scene to an exact mirror item or a logged same-season fallback."""
     requested_ids = {row["scene_id"] for row in candidates}
@@ -445,8 +447,8 @@ def resolve_mirror_candidates(
         used_ids.add(selected_id)
         resolved.append((chosen, selected_item))
 
-    if len(resolved) != 16 or len(used_ids) != 16:
-        raise HLSChipError("Mirror resolution must produce exactly 16 unique seasonal scene IDs")
+    if len(resolved) != expected_count or len(used_ids) != expected_count:
+        raise HLSChipError(f"Mirror resolution must produce exactly {expected_count} unique seasonal scene IDs")
     return resolved
 
 
