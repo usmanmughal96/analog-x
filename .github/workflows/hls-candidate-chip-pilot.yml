@@ -1,0 +1,106 @@
+name: Process bounded NASA HLS seasonal candidate chips
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hls-candidate-chip-pilot.yml"
+      - "scripts/process_hls_candidate_chips.py"
+      - "tests/test_hls_candidate_chips.py"
+      - "scripts/build_foundation_model_readiness.py"
+      - "tests/test_research_modules_contract.py"
+      - "data/pakistan/hls_temporal_inventory.json"
+      - "scripts/sites.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install bounded COG processing dependencies
+        run: python -m pip install --disable-pip-version-check numpy rasterio
+      - name: Compile and test band mapping, reflectance scaling and Fmask decoding
+        run: |
+          python -m py_compile scripts/process_hls_candidate_chips.py
+          python -m unittest tests.test_hls_candidate_chips -v
+      - name: Retrieve the 16 predeclared HLS v2.0 granules from Planetary Computer
+        run: |
+          python scripts/process_hls_candidate_chips.py \
+            --inventory data/pakistan/hls_temporal_inventory.json \
+            --sites scripts/sites.json \
+            --output data/pakistan/hls_candidate_chip_sample.npz \
+            --manifest data/pakistan/hls_candidate_chip_manifest.json \
+            --registry data/source_registry.json \
+            --chip-size 128
+      - name: Enforce 16 unique chips, pixel QA and clear evidence boundaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/pakistan/hls_candidate_chip_manifest.json").read_text(encoding="utf-8"))
+          assert manifest["status"] == "partially_processed"
+          assert manifest["processing"]["chip_count"] == 16
+          assert manifest["processing"]["unique_scene_ids"] == 16
+          assert manifest["processing"]["chip_shape"] == [6, 128, 128]
+          assert manifest["processing"]["processed_reflectance_pixels"] == 16 * 6 * 128 * 128
+          assert manifest["processing"]["processed_fmask_pixels"] == 16 * 128 * 128
+          assert manifest["processing"]["fmask_decoded"] is True
+          assert manifest["processing"]["jepa_or_prithvi_inference_runs"] == 0
+          assert manifest["quality_policy"]["snow_ice_policy"].startswith("Retained as a separate mask")
+          assert manifest["quality_policy"]["water_policy"].startswith("Retained as a separate mask")
+          registry = json.loads(Path("data/source_registry.json").read_text(encoding="utf-8"))
+          source = next(x for x in registry["sources"] if x["id"] == "microsoft_planetary_computer_hls_candidate_chip_pilot")
+          assert source["state"] == "partially_processed"
+          assert source["chip_count"] == 16
+          print(json.dumps({
+              "status": manifest["status"],
+              "chip_count": manifest["processing"]["chip_count"],
+              "unique_scene_ids": manifest["processing"]["unique_scene_ids"],
+              "processed_reflectance_pixels": manifest["processing"]["processed_reflectance_pixels"],
+              "processed_fmask_pixels": manifest["processing"]["processed_fmask_pixels"],
+              "npz": manifest["output"]
+          }, indent=2))
+          PY
+      - name: Rebuild evidence provenance and Prithvi readiness
+        run: |
+          python scripts/build_evidence_provenance_graph.py
+          python scripts/build_foundation_model_readiness.py
+          python -m unittest tests.test_research_modules_contract -v
+      - name: Preserve chip pilot outputs as a bounded CI artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-hls-candidate-chip-pilot-\${{ github.run_id }}
+          path: |
+            data/pakistan/hls_candidate_chip_sample.npz
+            data/pakistan/hls_candidate_chip_manifest.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit chip sample, manifest, provenance, registry and readiness
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Add bounded HLS seasonal chip pilot" \
+            data/pakistan/hls_candidate_chip_sample.npz \
+            data/pakistan/hls_candidate_chip_manifest.json \
+            data/source_registry.json \
+            data/provenance/evidence_graph.json \
+            data/ai/foundation_model_readiness.json
