@@ -17,12 +17,12 @@ API = "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/search"
 CMR_GRANULES_API = "https://cmr.earthdata.nasa.gov/search/granules.json"
 COLLECTIONS = ("HLSL30.v2.0", "HLSS30.v2.0")
 CMR_COLLECTION_IDS = ("C2021957657-LPCLOUD", "C2021957295-LPCLOUD")
-CMR_PAGE_SIZE = 2000
+CMR_PAGE_SIZE = 500
 START_DATETIME = "2018-01-01T00:00:00Z"
 END_DATETIME = "2026-12-24T23:59:59Z"
 BBOX_PADDING_DEGREES = 0.05
-PAGE_LIMIT = 500
-MAX_PAGES_PER_SITE = 20
+PAGE_LIMIT = 50
+MAX_PAGES_PER_SITE = 60
 USER_AGENT = "ANALOG-X/1.0 (NASA HLS metadata discovery; no raster downloads)"
 SITE_IDS = ("koh", "chagai_small_playas", "hamun_i_mashkel", "hispar_glacier")
 
@@ -288,9 +288,11 @@ def search_site(site_id: str, site: dict[str, Any], client: Any,
             current_body = next_body if isinstance(next_body, dict) else (body if method == "POST" else None)
         if url:
             truncated = True
-    except (RuntimeError, urllib.error.URLError) as exc:
-        # The STAC provider has experienced intermittent gateway failures.
-        # Fall back to the official CMR granule-search REST API, not an alternate data source.
+    except (RuntimeError, urllib.error.URLError, ValueError) as exc:
+        # The STAC provider has experienced gateway errors and oversized pages.
+        # Fall back only for provider/network failures or the explicit response-size guard.
+        if isinstance(exc, ValueError) and "response exceeds the 20 MB safety limit" not in str(exc):
+            raise
         fallback_result = search_site_cmr_rest(site_id, site, client, start, end, max_pages)
         fallback_result["stac_fallback_reason"] = str(exc)[:500]
         return fallback_result
