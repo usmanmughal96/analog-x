@@ -20,6 +20,14 @@ It uses a small 0.05-degree buffer around each published reference coordinate, n
 - The four search buffers are around reference coordinates, not field boundaries. They do not prove ground condition, ownership, access or field safety.
 - HLS product access may require Earthdata Login credentials. This workflow only searches public CMR-STAC metadata and does not bypass authentication or download protected assets.
 
+## Four-season acquisition candidate sets
+
+The inventory now derives a **metadata-only four-season candidate set** for each reference window. It groups scene records by season-year, MGRS tile and HLS collection; December is assigned to the following DJF season-year so the winter group spans December–February. Within each group it selects the lowest scene-level cloud-cover record for DJF, MAM, JJA and SON, then ranks groups by the number of seasons below the 20% scene-cloud threshold, four-season coverage and mean scene-level cloud cover.
+
+The resulting four scene IDs per site are **retrieval candidates only**. A candidate set can be seasonally complete while one season still has high scene-level cloud metadata. This is intentionally reported as a partial/cloud-limited candidate set rather than silently accepted. Scene-level cloud is not a pixel-level Fmask/QA result, and the selected records are not yet image chips.
+
+The 30 m bands and Fmask/QA must still be retrieved through authorised Earthdata access, co-registered on a consistent tile/grid, and inspected for cloud, shadow, snow, missing pixels, processing version and sensor differences. Only then can these be called a four-frame temporal stack or considered as model inputs. The HLS inventory does not currently run JEPA or Prithvi.
+
 ## Next processing gate
 
 Select a seasonally balanced and sensor-balanced subset of acquisitions. Then retrieve cloud-optimised bands through an authorised Earthdata workflow, mask clouds/shadows/snow/invalid pixels with HLS QA/Fmask, harmonize to a fixed 30 m grid, preserve all missingness and produce chips with acquisition/processing provenance. Freeze a geographic-temporal holdout before any JEPA or Prithvi model training/inference. A random pixel split is not a valid spatial-temporal generalization test.
