@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T11:26:53+00:00",
-  "repository_commit_before_manifest_commit": "2d78fa4c76e5d01af5d069126d3a6ea9e8aaa419",
+  "generated_at_utc": "2026-12-25T11:28:05+00:00",
+  "repository_commit_before_manifest_commit": "a0085705cb144acd3b86f5f0ee8afabb4d7defde",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 620,
+  "file_count": 622,
   "source_registry_sha256": "4a244e7d27a7f34f134b6a1e9c5f5d768074b1b6a594a540eb1be57a51d704c8",
   "source_registry_records": [
     {
@@ -1129,8 +1129,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 96504,
-      "sha256": "4ceed48d8ea0ece91be03bed58cf4ac3d3dff3dd39476bd58299e407d063f531",
+      "size_bytes": 97801,
+      "sha256": "b1347d764f699548a0a97d70c747bf95acfc19e807687cd1f7da417dd31ca581",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1141,8 +1141,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 74485,
-      "sha256": "2c5eb33bc9d73df9a02fdecc741da48758e35d36c0d19e506cdb30fc9c487868",
+      "size_bytes": 75009,
+      "sha256": "07a6e6b310b5ddb1420ff8fa605288f3152f039903d6f8bb43a7e27361f9551f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2125,8 +2125,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 219974,
-      "sha256": "a730204f5143f98ecb7c8dd34023d7d8382bcc61a72c659b46451bfec78ed33f",
+      "size_bytes": 220000,
+      "sha256": "91ba22ac7cc33bf097f790aa366911bad2d03aa72fa5b20b2906be9856b7dec1",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2498,7 +2498,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 80160,
-      "sha256": "1d5bb84a1fcf66d5b5befb2e364c713ea06514ae207a994c8f6d9a70b2856571",
+      "sha256": "1ff705456e0e49e786ca93016356bfc4405d62e2d94a27fde6dc568e77645e3e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2598,6 +2598,12 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/validation/external_ground_reference_inventory.json",
+      "size_bytes": 12309,
+      "sha256": "1bc4b9d490953d83daac2a430be41377bf0b1bb47cf0ed3a9610675cacd78fae",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/grand_canyon_aeolian_benchmark_report.json",
       "size_bytes": 198135,
       "sha256": "bf7130c16c709df7a8938dfe33fc09c68abdd87eb185c9dfe2e247a764aa8f64",
@@ -2606,7 +2612,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "1158eaf37138d3e3fa19148c0876b1e377419794121932ef4f74aea54fdc098c",
+      "sha256": "0f8d356b5a3e73f8bab27bddc23183d00f56d33cd16bda308016c657529eaaaf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3555,6 +3561,12 @@
       "path": "docs/EVIDENCE_PROVENANCE_GRAPH.md",
       "size_bytes": 4084,
       "sha256": "3b9612acb393a97a8dfe48645eef4773321a14980c4d8704dabcf7dc692588da",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "size_bytes": 11078,
+      "sha256": "191734ec0d454de9615bf6ec5ee8a9b74c247b108512fbad7f7800a7171f091c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
