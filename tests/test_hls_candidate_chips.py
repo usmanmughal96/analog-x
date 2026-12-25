@@ -2,6 +2,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 
@@ -15,6 +16,10 @@ from scripts.process_hls_candidate_chips import (
     reflectance_scale_and_offset,
     load_reusable_pilot,
     load_candidate_rows,
+    load_mirror_fallback_candidates,
+    resolve_mirror_candidates,
+    fetch_pc_items,
+    HLSChipError,
 )
 
 
@@ -112,6 +117,7 @@ class HlsCandidateChipTests(unittest.TestCase):
                 "sampling_design": {
                     "inventory_sha256": sha(inventory),
                     "sites_sha256": sha(sites),
+                    "processor_sha256": sha(Path(__file__).resolve().parents[1] / "scripts/process_hls_candidate_chips.py"),
                 },
                 "processing": {"chip_count": 16, "unique_scene_ids": 16},
                 "output": {"npz_sha256": sha(output)},
