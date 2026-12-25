@@ -622,7 +622,8 @@ def run(screen: dict[str, Any], *, samples_per_target: int = SAMPLES_PER_TARGET,
         "interpretation": (
             "Diagnostic only. NASA POWER's meteorological climatology is based on MERRA-2/GEOS sources; "
             "ERA5 is a separate ECMWF reanalysis family. They are not station observations or independent "
-            "ground truth: both assimilate observations into models. The same precipitation (<=1.0 mm/day) "
+            "ground truth: both assimilate observations into models. These source products are not ground truth. "
+            "The same precipitation (<=1.0 mm/day) "
             "and relative-humidity (<=65%) heuristics are applied to each 2001-2025 period mean solely to "
             "measure source sensitivity. The 0.25-degree ERA5 grid is about 25 km, much wider than a "
             "5.55-km candidate window. Several candidate centres can share the same grid cell. This small "
