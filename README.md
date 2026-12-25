@@ -29,7 +29,7 @@ Built for the **NASA Space Apps Challenge 2026** · **Global Nominee** · partic
 
 ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning platform. It combines a reproducible global terrain search, environmental screening, selected planetary product QA, public Earth-process datasets, and task-specific experiment planning. The result is not a single “similarity score”: it is an inspectable chain from source data to a candidate research task, its failure boundary, and the next observation needed.
 
-**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Read the judge quick start](docs/JUDGE_QUICK_START_2026-12-16.md) · [External field and multi-scale terrain evidence](docs/EXTERNAL_GROUND_REFERENCE_DATA.md).
+**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Research maturity & worldwide impact audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) · [Public impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) · [External field and multi-scale terrain evidence](docs/EXTERNAL_GROUND_REFERENCE_DATA.md).
 
 ## Executive readout
 
@@ -43,9 +43,9 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 | Environmental context | **2,391 / 2,400** retained-candidate land-cover records enriched |
 | Staged screen | **62** exposed-surface leads; **57** pass a coarse NASA POWER climate proxy |
 | Earth-process evidence | **5 CC0 releases · 18 checksummed CSVs**; 751 flux, 219 moisture and 1,711 wind records; 45 PAAD centres across 12 countries |
-| Source traceability | **57 sources → 111 / 111 present artifact paths → 153 declared provenance links** |
-| Antarctic field references | **3 USAP-DC datasets · CC BY 4.0** | Soil temperature/moisture/conductivity, water geochemistry and soil aluminium; metadata verified, raw files not ingested |
-| Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
+| Registered source coverage | **63 source records** across NASA/PDS, USGS, USAP-DC, Copernicus and other research sources; the provenance graph is rebuilt from the registry by the main-branch evidence workflow |
+| Antarctic field references | **6 USAP-DC datasets · CC BY 4.0** | Soil sensors, water chemistry, aluminium, drone reflectance and field capacity; metadata verified, raw payloads not ingested |
+| Mars in-situ environmental reference | **NASA PDS MEDA catalogue audit pipeline** | Initial metadata-only placeholder; automated collection-inventory retrieval is implemented; no calibrated MEDA measurement rows downloaded or decoded by this pipeline |\n| Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
 | Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
 
 The screen narrows a research set; it does not certify planetary analogues. The 57 climate-proxy survivors are candidate leads, not validated analogues. Land-cover exclusions are heuristic triage outcomes, not false labels or model error. The data limitations, unresolved rows, uncertainty and scale boundaries are preserved in the detailed audit below.
@@ -157,7 +157,7 @@ A different test perturbs one core feature weight at a time (0.5×, 2× or exclu
 | Workspace | What you can inspect |
 |---|---|
 | [Evidence Operations Console](https://usmanmughal96.github.io/analog-x/) | Interactive Pakistan map, climate, satellite previews, terrain, Agent Bay and evidence status |
-| [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) | Project story, scientific evidence and validation boundaries |
+| [Seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) | Project story, scientific evidence and validation boundaries |\n| [Research maturity & impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) / [Full audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) | Project-defined R2 maturity, demonstrated international data/source footprint, explicit worldwide adoption/citation/reproduction counters and the evidence needed to progress to R3–R5 |\n| [External researcher onboarding](docs/EXTERNAL_RESEARCHER_ONBOARDING.md) | Reproducible contribution route, source attribution, data handling and independent-review boundaries |\n| [NASA MEDA catalogue audit](data/planetary/meda_catalog_inventory.json) / [Pipeline method](docs/MARS_MEDA_EVIDENCE_PIPELINE.md) | PDS calibrated-environment inventory audit; metadata-only until calibrated per-SOL sensor files are downloaded and decoded |
 | [ATFA Science Module](https://usmanmughal96.github.io/analog-x/transferability.html) / [Machine-readable ten-site transferability pack](data/transferability/transferability.json) | Ten Earth site profiles, two planetary targets and nine experiment tracks; qualitative transfer / break / next-measurement guidance, not a validation score |
 | [Planetary archive discovery](data/planetary/archive_discovery.json) | Spatially bounded PDS Geosciences ODE and USGS HiRISE metadata for MOLA, LOLA, Diviner and Nili Patera |
 | [ATFA transferability science pack](data/transferability/transferability.json) | Ten Earth profiles, Moon/Mars reference contexts and nine experiment tracks; qualitative task-level transfer conditions and next measurements, not validated transfer scores |
@@ -442,6 +442,14 @@ Authoritative API reference: [NASA NTRS OpenAPI](https://ntrs.nasa.gov/api/opena
 ANALOG-X is a research and field-planning prototype, not an operational mission-safety tool. It has two distinct discovery scopes: a completed global Copernicus GLO-90 land-inventory screen (26,475 tiles; 5,852,396 windows) and a finer selected-region GLO-30 analysis across ten curated environments (7,290 windows). The curated ten-site atlas is not itself an exhaustive global GLO-30 search. ~925 m comparison terrain does not resolve rover-scale hazards; the selected MOLA window is coverage-limited; no mineral assays, independent labels, ANALOG-X physical field observations, rover trials or safety certifications are claimed.
 
 Canonical source states live in [data/source_registry.json](data/source_registry.json). See [data sources](docs/DATA_SOURCES.md), [limitations](docs/LIMITATIONS.md) and the [Independent Operational Evidence Phase](docs/INDEPENDENT_OPERATIONAL_EVIDENCE_PHASE.md).
+
+## Research maturity and worldwide reach
+
+ANALOG-X is assessed at **R2 — reproducible, evidence-integrated research prototype** under a project-defined R0–R5 rubric (not NASA TRL, external certification or peer review). Its demonstrated global research footprint includes 26,475/26,475 enumerated GLO-90 land tiles, 5,852,396 terrain windows, the 45-centre / 12-country PAAD reference inventory, cross-body source products, and public methods/workflows. The repository now registers 63 research-source records.
+
+**Worldwide downstream impact is not yet verified.** The project ledger currently records zero verified third-party reproductions, scholarly citations, institutional adoptions, returned expert decisions, Pakistan field observations or controlled operational trials. These are auditable project-ledger counts, not a claim that nobody has viewed or informally used the public platform. NASA Space Apps Global Nominee recognition is competition recognition, not NASA endorsement.
+
+The public [impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) and [full research maturity audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) separate research/source reach from actual downstream use. The [external onboarding guide](docs/EXTERNAL_RESEARCHER_ONBOARDING.md) defines how other researchers can reproduce a bounded result and contribute a reviewable correction.
 
 ## Next research phase: mission-operational evidence
 
