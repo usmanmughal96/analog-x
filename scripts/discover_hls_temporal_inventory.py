@@ -155,7 +155,13 @@ def summarize_cmr_granule(item: dict[str, Any]) -> dict[str, Any]:
         "C2021957657-LPCLOUD": "HLSL30.v2.0",
         "C2021957295-LPCLOUD": "HLSS30.v2.0",
     }.get(collection_id, str(collection_id or "unknown"))
-    cloud = _number(item.get("cloud_cover"))
+    cloud_raw = item.get("cloud_cover")
+    cloud = _number(cloud_raw)
+    if cloud is None and isinstance(cloud_raw, str) and cloud_raw.strip():
+        try:
+            cloud = _number(float(cloud_raw.strip()))
+        except ValueError:
+            cloud = None
     match = re.search(r"\.T([A-Z0-9]+)\.", granule_id)
     related = item.get("links") or item.get("related_urls") or []
     asset_keys = []
