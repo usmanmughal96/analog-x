@@ -1,0 +1,75 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, search_site, site_bbox, update_registry
+
+
+class FakeClient:
+    def __init__(self, pages=None):
+        self.pages = list(pages or [])
+        self.calls = []
+    def post_json(self, url, body):
+        self.calls.append(("POST", url, body))
+        if not self.pages:
+            raise AssertionError("Unexpected CMR-STAC request")
+        return self.pages.pop(0)
+    def get_json(self, url):
+        self.calls.append(("GET", url, None))
+        if not self.pages:
+            raise AssertionError("Unexpected CMR-STAC request")
+        return self.pages.pop(0)
+
+
+class HlsTemporalInventoryTests(unittest.TestCase):
+    def setUp(self):
+        self.site = {"name": "Example", "country": "Pakistan", "latitude": 29.1, "longitude": 62.8}
+    def test_bbox_is_bounded_around_reference_point(self):
+        self.assertEqual(site_bbox(self.site), [62.75, 29.05, 62.85, 29.15])
+    def test_invalid_site_coordinate_fails_closed(self):
+        with self.assertRaises(ValueError):
+            site_bbox({"latitude": 91, "longitude": 62.0})
+    def test_single_page_hls_search_summarizes_scenes(self):
+        feature = {"type":"Feature","id":"HLS.S30.T41RMN.20260908T062631.v2.0","collection":"HLSS30.v2.0",
+                   "properties":{"datetime":"2026-09-08T06:26:31Z","eo:cloud_cover":3.4,"platform":"Sentinel-2C","hls:tile_id":"T41RMN"},
+                   "assets":{"B04":{"href":"https://example.invalid/B04.tif"},"Fmask":{"href":"https://example.invalid/Fmask.tif"}},
+                   "links":[{"rel":"self","href":"https://example.invalid/item"}]}
+        client=FakeClient([{"type":"FeatureCollection","features":[feature],"links":[]}])
+        result=search_site("koh",self.site,client,page_limit=20,max_pages=2)
+        self.assertEqual(client.calls[0][0],"POST")
+        self.assertEqual(client.calls[0][1],API)
+        self.assertEqual(client.calls[0][2]["collections"],list(COLLECTIONS))
+        self.assertEqual(result["scene_count"],1)
+        self.assertEqual(result["scenes"][0]["tile_id"],"T41RMN")
+        self.assertEqual(result["scenes"][0]["asset_keys_only"],["B04","Fmask"])
+        self.assertTrue(result["scenes"][0]["low_scene_cloud_flag_lt_20_percent"])
+        self.assertEqual(result["scenes_by_year"],{"2026":1})
+    def test_pagination_uses_next_link_and_deduplicates_ids(self):
+        feature={"type":"Feature","id":"HLS.L30.T41RMN.20260908T062631.v2.0","collection":"HLSL30.v2.0",
+                 "properties":{"datetime":"2026-09-08T06:26:31Z","eo:cloud_cover":15.0},
+                 "assets":{"B04":{"href":"https://example.invalid/B04.tif"}},"links":[]}
+        client=FakeClient([
+            {"type":"FeatureCollection","features":[feature],"links":[{"rel":"next","href":"https://example.invalid/next","method":"GET"}]},
+            {"type":"FeatureCollection","features":[feature],"links":[]}])
+        result=search_site("koh",self.site,client,page_limit=1,max_pages=3)
+        self.assertEqual([x[0] for x in client.calls],["POST","GET"])
+        self.assertEqual(result["page_count"],2)
+        self.assertEqual(result["scene_count"],1)
+    def test_unknown_item_without_datetime_fails(self):
+        client=FakeClient([{"type":"FeatureCollection","features":[{"id":"bad","properties":{}}],"links":[]}])
+        with self.assertRaises(ValueError):
+            search_site("koh",self.site,client)
+    def test_registry_adds_metadata_only_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"registry.json"
+            path.write_text(json.dumps({"sources":[]}),encoding="utf-8")
+            update_registry(path,"2026-12-25T00:00:00Z",1)
+            registry=json.loads(path.read_text(encoding="utf-8"))
+            source=registry["sources"][0]
+            self.assertEqual(source["id"],"nasa_hls_v2_temporal_inventory")
+            self.assertEqual(source["state"],"metadata_only")
+            self.assertEqual(source["scene_count"],1)
+
+
+if __name__ == "__main__":
+    unittest.main()
