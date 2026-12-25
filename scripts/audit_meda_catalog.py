@@ -23,6 +23,19 @@ ARCHIVE_ROOT = "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data
 INVENTORY_URL = ARCHIVE_ROOT + "/collection_meda_data_calibrated_env_inventory.csv"
 COLLECTION_XML_URL = ARCHIVE_ROOT + "/collection_meda_data_calibrated_env.xml"
 DOI = "10.17189/1522849"
+# Catalogue snapshot verified from the PDS collection page on 25 Dec 2026.
+# This is a dated catalogue assertion, not a live version parser.
+PDS_COLLECTION_VERSION = "17.0"
+PDS_CATALOGUE_SNAPSHOT_DATE = "2026-12-25"
+PDS_COLLECTION_START_UTC = "2021-02-19T09:28:53.967Z"
+PDS_COLLECTION_STOP_UTC = "2026-09-14T02:47:18.129Z"
+SENSOR_QUALITY_RULES = {
+    "relative_humidity": {"exclude_sol_before": 63, "reason": "PDS README says humidity sensor data before Sol 63 are not reliable for scientific analysis."},
+    "wind": {"exclude_sol_before": 36, "reason": "PDS README says wind sensor data before Sol 36 are not reliable for scientific analysis."},
+    "missing_values": ["Preserve empty fields as missing; never coerce them to zero.", "Preserve the documented 9999999999 invalid sentinel and apply product-specific rules."],
+    "processing_levels": "Use recommended derived products where available and valid; otherwise use calibrated products. Do not conflate raw, partially processed, calibrated and derived levels.",
+    "product_versions": "Use the highest version of each PDS product and record the selected version.",
+}
 MAX_INDEX_BYTES = 5 * 1024 * 1024
 
 URN_RE = re.compile(
@@ -166,7 +179,14 @@ def build_report(raw: bytes, headers: dict[str, str]) -> dict:
             "collection_inventory_url": INVENTORY_URL,
             "collection_xml_url": COLLECTION_XML_URL,
             "coverage_start": "2021-02-19",
-            "coverage_end": "ongoing as stated by PDS catalogue",
+            "coverage_end": "ongoing as stated by PDS instrument page",
+            "collection_metadata_snapshot": {
+                "observed_on": PDS_CATALOGUE_SNAPSHOT_DATE,
+                "collection_version": PDS_COLLECTION_VERSION,
+                "versioned_collection_start_utc": PDS_COLLECTION_START_UTC,
+                "versioned_collection_stop_utc": PDS_COLLECTION_STOP_UTC,
+                "note": "The PDS collection page displayed version 17.0 and this time span on the snapshot date; the instrument page describes the mission data stream as ongoing.",
+            },
             "documented_variables": [
                 "air temperature", "surface temperature", "pressure",
                 "relative humidity", "wind", "solar and infrared radiation",
@@ -175,6 +195,7 @@ def build_report(raw: bytes, headers: dict[str, str]) -> dict:
             "product_level": "calibrated environmental products; sensor flags and individual detector records must be retained",
             "full_calibrated_collection_size_listed_by_pds": "10 GB",
         },
+        "sensor_quality_rules": SENSOR_QUALITY_RULES,
         "retrieval": {
             "inventory_downloaded": True,
             "inventory_bytes": len(raw),
@@ -197,13 +218,16 @@ def build_report(raw: bytes, headers: dict[str, str]) -> dict:
             "recommended_next_step": (
                 "Select a predeclared, size-bounded set of calibrated per-SOL sensor products; "
                 "download their PDS labels and data files; verify checksums and units; preserve "
-                "sensor quality flags; then join ancillary geometry only through documented keys."
+                "sensor quality flags; enforce the pre-Sol-36 wind and pre-Sol-63 humidity exclusions; "
+                "then join ancillary geometry only through documented keys."
             ),
             "sol_examples_are": "inventory coverage examples, not a statistically designed Mars climate sample",
             "avoid": [
                 "treating MEDA as global Mars meteorology",
                 "conflating calibrated and derived products",
                 "discarding detector-level flags",
+                "using wind products before Sol 36 or humidity products before Sol 63 for science",
+                "converting empty fields or the 9999999999 sentinel to zero",
                 "joining records on SOL alone where time-level keys are available",
                 "claiming Earth-Mars process transfer from catalogue coverage",
             ],
