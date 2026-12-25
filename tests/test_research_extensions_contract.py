@@ -52,6 +52,10 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn('window.addEventListener("afterprint",restorePdfExport)', demo)
         self.assertIn("body.pdf-export .slide{display:flex!important;visibility:visible!important}", demo)
         self.assertIn("break-after:page!important", demo)
+        self.assertIn("@page{size:13.333333in 7.5in;margin:0}", demo)
+        self.assertIn("width:13.333333in!important", demo)
+        self.assertIn("height:7.5in!important", demo)
+        self.assertIn("aspect-ratio:16/9", demo)
         self.assertIn('choose “Save as PDF”', demo)
         self.assertNotIn('onclick="window.print()"', demo)
 
