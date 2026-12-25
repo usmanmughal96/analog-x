@@ -63,7 +63,7 @@
         "Earth, Moon and Mars data products include Copernicus GLO-90/GLO-30, Sentinel-2, NASA POWER, LRO LOLA, Diviner historical thermal products, Mars MOLA and selected HiRISE/CTX archive context, with source-specific coverage and scale caveats.",
         "Versioned registry and provenance graph: 53 source records, 109 / 109 present artifact paths and 145 declared source-to-artifact associations. The graph contains zero inferred scientific claim-support edges and zero claim nodes.",
         "USGS reference data: five CC0 releases / 18 CSVs (279,351 bytes) plus 45 PAAD centres across 12 countries; source files, schema checks and process summaries are linked.",
-        "Science Library: 20 documents / 391 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
+        "Science Library: 20 documents / 392 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
         "Read-only Worker discovery tools expose NASA PDS and USGS Astrogeology ARD collection/item metadata; metadata discovery does not equal asset download, calibration or AOI intersection.",
         "NASA OSDR: 15 selected studies; 2,394/2,394 API file references reconciled; 1,012 study-sample records and 23 assays. The 20-file processed subset (11,888,783 bytes) across OSD-750/767/1018 has file-level SHA-256 and descriptive profiles. A study-specific analysis reaggregates 27 OSD-750 harvest records across six treatments; OSD-767 contributes a 36-sample design crosswalk and OSD-1018 an 80-row behaviour-table profile. No inferential p-values, differential expression or meta-analysis are claimed.",
         "The separate OSDR stream adds 15 study inventories / 2,394 verified file references, 20 SHA-256-verified processed files, and an OSD-772 published-paper summary (218 raw FASTQ files not reprocessed)."
@@ -83,7 +83,7 @@
       "rationale": "ANALOG-X combines deterministic geospatial services, bounded agent-tool orchestration, lexical RAG, reproducible data contracts, CrewOps, citizen-science workflows and local quantum/classical optimisation experiments.",
       "current_evidence": [
         "11 allow-listed Worker tool definitions with restricted read/research scope.",
-        "Science Library: 20 documents / 391 passages, with a 15-case retrieval diagnostic; BM25 source recall is 100% only at rank 10 on the current test set.",
+        "Science Library: 20 documents / 392 passages, with a 15-case retrieval diagnostic; BM25 source recall is 100% only at rank 10 on the current test set.",
         "Offline deterministic mode, CrewOps tabletop, Analog Scouts annotation pilot, and Qiskit statevector QAOA with exact/MILP baselines.",
         "CI validates app, scientific data contracts, backend APIs and Worker orchestration.",
         "12 tool definitions in Worker source; deterministic tests and CI cover app, agent, API and scientific-data contracts. Hosted LLM / GeoAI inference is not enabled."

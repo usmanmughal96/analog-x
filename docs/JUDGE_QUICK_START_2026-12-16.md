@@ -57,7 +57,7 @@ The two terrain metric families disagree and top-25 membership is weight-sensiti
 
 The evidence trail brings together Copernicus, Sentinel-2, NASA POWER, LOLA, MOLA, Diviner, NASA Earthdata CMR and USGS reference datasets. The repository evidence graph contains 53 source records, 109 present artifact paths and 145 declared source-to-artifact links. Those links express repository provenance, not inferred proof of scientific claims.
 
-The current Science Library contains **20 documents / 391 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
+The current Science Library contains **20 documents / 392 passages**. Its 15-case retrieval diagnostic has raw BM25 source recall of 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. An experimental source-diversity selector reached 17/17 at top five on the same set, but it is not deployed or held-out validated. Retrieval recall is not answer accuracy.
 
 ### NASA OSDR extension
 

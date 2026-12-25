@@ -54,7 +54,7 @@ The four Pakistan sites give the platform a tangible research pathway. They are 
 
 ### Source integration and traceability
 
-The current source registry contains **53 source records** and the Science Library publishes **20 documents / 391 passages** (17/17 expected Markdown source references are present; retrieval recall diagnostics are not answer-accuracy metrics):
+The current source registry contains **53 source records** and the Science Library publishes **20 documents / 392 passages** (17/17 expected Markdown source references are present; retrieval recall diagnostics are not answer-accuracy metrics):
 - 14 processed
 - 5 partially processed
 - 22 reference-only
