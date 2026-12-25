@@ -94,8 +94,7 @@ def first_text(element: ET.Element | None, wanted: str) -> str | None:
 
 def normalize_field_name(value: str) -> str:
     """Match PDS label field names to CSV headers without changing the source label."""
-    return re.sub(r"\\s+", "_", value.strip()).upper()
-
+    return value.strip().replace(" ", "_").upper()
 
 def parse_pds_label(payload: bytes) -> dict[str, Any]:
     try:
