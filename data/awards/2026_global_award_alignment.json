@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "ANALOG-X 2026 NASA Space Apps Global Award alignment",
-  "updated_at_utc": "2026-12-17",
+  "updated_at_utc": "2026-12-26",
   "status": "independent_self_assessment_not_nasa_judging_score_or_award_prediction",
   "official_judging_criteria": [
     {
@@ -43,7 +43,9 @@
         "10 curated Earth research environments and 41 experiment pathways across nine task tracks connect discovery to field/lab methods and next measurements.",
         "Physical field ledger: 0 project-specific observations; 96 blind terrain cases and 41 ATFA cases prepared with 0 external decisions. Reviewer release remains blocked by incomplete owner data-handling notice.",
         "Supporting mission-sustainability science: 15 NASA OSDR studies are inventoried (2,394/2,394 file references verified); 20 processed files are SHA-256 verified. A reproducible descriptive reaggregation of 27 OSD-750 potato harvest records compares six Adkins/LMS-1E × 0/15/30% vermicompost groups. The published 2026 article supplies its own ANOVA/Tukey interpretation; ANALOG-X does not generate new significance tests.",
-        "OSD-772 PH-04 published-paper summary adds compartment-aware ISS crop-microbiome and food-safety context for habitat operations; it is not treated as regolith growth validation or raw-read reanalysis."
+        "OSD-772 PH-04 published-paper summary adds compartment-aware ISS crop-microbiome and food-safety context for habitat operations; it is not treated as regolith growth validation or raw-read reanalysis.",
+        "Ranking robustness is now quantified: under ten single-feature perturbation scenarios, Moon top-25 overlap ranges 1–25 (median 20; one candidate survives every scenario) and Mars overlap ranges 3–25 (median 17.5; zero candidates survive every scenario). A separate Moon core-vs-secondary metric-family comparison has Spearman 0.0291 and top-25 overlap 1/25. This is evidence of ranking sensitivity, not validation; the full diagnostic is published in data/validation/ranking_robustness_report.json and data/validation/quantitative_validation.json.",
+        "NASA HLS v2.0 metadata discovery identifies 16 distinct seasonal acquisition candidates across four Pakistan research windows (6,646 scene records / 5,691 unique scene IDs). The inventory remains metadata-only: zero reflectance pixels downloaded, zero QA pixels decoded and zero JEPA/Prithvi inference runs."
       ],
       "highest_value_next_proof": [
         "Complete the owner-controlled reviewer data-handling notice with real custodian, private contact, retention, authorised-access and compensation terms; only then release blinded packets to qualified reviewers.",
@@ -51,7 +53,7 @@
         "Collect permitted, calibrated, GNSS-linked Earth measurements at one or more Pakistan sites under an approved protocol; retain original files, units, calibration and independent acceptance decisions.",
         "Extend product-specific uncertainty and independent spatial/temporal holdout evidence; regional ~925 m terrain cannot establish rover-scale hazards or mission safety.",
         "Independent biological review of the OSD-750 analysis and a preregistered extension to one more harmonizable OSDR crop dataset; no cross-study pooling until treatment/outcome mappings and biological replication are reconciled.",
-        "Run the guarded 13-centre ERA5 cross-source sensitivity retrieval; publish its coverage and agreement/disagreement as a diagnostic only, not independent validation."
+        "Convert the HLS seasonal inventory into a pixel-QA-screened raster pilot, then freeze a spatial-temporal holdout before any model experiment; keep the current metadata-only status until that is actually complete."
       ],
       "boundary": "The repository has reproducible discovery, screening, source QA and within-study Earth-process checks; it does not yet have independent planetary-analogue labels or project field observations."
     },
@@ -61,7 +63,7 @@
       "rationale": "The strongest evidence story is the integration of Earth, Moon and Mars products into traceable, scale-aware discovery and screening.",
       "current_evidence": [
         "Earth, Moon and Mars data products include Copernicus GLO-90/GLO-30, Sentinel-2, NASA POWER, LRO LOLA, Diviner historical thermal products, Mars MOLA and selected HiRISE/CTX archive context, with source-specific coverage and scale caveats.",
-        "Versioned registry and provenance graph: 53 source records, 109 / 109 present artifact paths and 145 declared source-to-artifact associations. The graph contains zero inferred scientific claim-support edges and zero claim nodes.",
+        "Versioned registry and provenance graph: 65 source records and 132 present artifact paths in the latest research-maturity audit; the graph preserves source-to-artifact traceability without inferring scientific claim-support edges.",
         "USGS reference data: five CC0 releases / 18 CSVs (279,351 bytes) plus 45 PAAD centres across 12 countries; source files, schema checks and process summaries are linked.",
         "Science Library: 20 documents / 392 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
         "Read-only Worker discovery tools expose NASA PDS and USGS Astrogeology ARD collection/item metadata; metadata discovery does not equal asset download, calibration or AOI intersection.",
@@ -69,8 +71,8 @@
         "The separate OSDR stream adds 15 study inventories / 2,394 verified file references, 20 SHA-256-verified processed files, and an OSD-772 published-paper summary (218 raw FASTQ files not reprocessed)."
       ],
       "highest_value_next_proof": [
-        "Complete file-level SHA-256 downloads and data-quality profiles for the 20 allow-listed visible/non-restricted processed tables from OSD-750, OSD-767 and OSD-1018; then perform study-specific, unit-aware analysis and independent biological review.",
-        "Select openly accessible processed OSDR tables for a preregistered crop or precision-health question; verify file-level checksums, licences, sample/assay mappings and units before analysis.",
+        "Keep planetary source discovery, asset retrieval, calibration, spatial support and scientific interpretation as separate evidence states; promote no metadata-only product to processed evidence.",
+        "Acquire and process an authorised, bounded HLS raster sample with pixel-level QA/Fmask, checksums and full chip provenance; the current 16-frame inventory is metadata-only.",
         "Complete live NASA PDS / USGS STAC examples with exact product identifiers, AOI intersection, CRS/antimeridian handling and product-level geometry/calibration/license review before upgrading metadata-only assets.",
         "Keep source-to-artifact provenance distinct from claim-level evidence; add claim-support relationships only when a reproducible analysis and independent review can substantiate them.",
         "Expand the checksummed OSDR processed-table subset only where a preregistered question, open access, assay compatibility and study-level experimental-unit mapping justify it; secure independent biological review before promoting any cross-study finding."
@@ -93,7 +95,7 @@
         "Score the 14 AI evaluation cases on real outputs and deterministic baselines.",
         "Keep QAOA comparisons identical to classical problem instances and report no advantage unless a controlled result establishes it."
       ],
-      "boundary": "The architecture is not AGI, not an independently multi-model council, not flight software and not a quantum-advantage demonstration."
+      "boundary": "The architecture and deterministic tools are implemented, but hosted LLM/GeoAI inference is not live; model evaluation cases are specifications rather than scored model outputs. This is not AGI, flight software or a quantum-advantage demonstration."
     },
     {
       "category": "Best Mission Concept",
@@ -237,5 +239,27 @@
   "primary_category_summary": {
     "best_use_of_science": "Primary alignment: global discovery, staged screening, product QA, process-level public Earth-data reproductions and experiment-level transferability. OSDR adds a reproducible, study-specific mission-sustainability analysis, but does not validate a planetary terrain analogue. Independent reviewer and physical field gates remain open.",
     "best_use_of_data": "Primary alignment: multi-source Earth–Moon–Mars integration, 53-source registry, 109/109 artifact presence, 145 provenance links and a separately scoped NASA OSDR catalogue with 20 checksummed processed tables and a reproducible descriptive analysis. Independent science validation and the remaining unprocessed studies remain open."
+  },
+  "readiness": {
+    "primary_award_focus": [
+      "Best Use of Science",
+      "Best Use of Data"
+    ],
+    "supporting_award_alignment": [
+      "Best Use of Technology",
+      "Best Mission Concept",
+      "Local Impact"
+    ],
+    "strategic_note": "This is a project self-assessment, not a judging score or award prediction. Keep the challenge response and independently reproducible evidence central; avoid diluting the story with unvalidated AI/quantum claims.",
+    "latest_validation_snapshot": "2026-12-26",
+    "overall_project_maturity": "R2 — reproducible, evidence-integrated research prototype (project-defined scale)",
+    "independent_review_decisions_received": 0,
+    "atfa_expert_reviews_received": 0,
+    "project_field_observations": 0,
+    "hls_reflectance_pixels_downloaded": 0,
+    "hls_qa_pixels_decoded": 0,
+    "jepa_or_prithvi_inference_runs": 0,
+    "moon_stable_top25_candidates_under_single_feature_perturbations": 1,
+    "mars_stable_top25_candidates_under_single_feature_perturbations": 0
   }
 }
