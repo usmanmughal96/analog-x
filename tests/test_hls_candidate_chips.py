@@ -1,0 +1,88 @@
+import unittest
+import numpy as np
+
+from scripts.process_hls_candidate_chips import (
+    AEROSOL_LEVELS,
+    BAND_NAMES,
+    band_asset_map,
+    decode_fmask,
+    normalise_reflectance,
+    planet_computer_collection,
+    reflectance_scale_and_offset,
+)
+
+
+class HlsCandidateChipTests(unittest.TestCase):
+    def test_collection_maps_to_planetary_computer_mirror(self):
+        self.assertEqual(planet_computer_collection("HLSL30_2.0"), "hls2-l30")
+        self.assertEqual(planet_computer_collection("HLSS30_2.0"), "hls2-s30")
+        with self.assertRaises(Exception):
+            planet_computer_collection("HLSL30.v2.0")
+
+    def test_common_band_mapping_keeps_sensor_specific_assets_explicit(self):
+        l30 = band_asset_map("HLSL30_2.0")
+        s30 = band_asset_map("HLSS30_2.0")
+        self.assertEqual(tuple(l30), BAND_NAMES)
+        self.assertEqual(tuple(s30), BAND_NAMES)
+        self.assertEqual(tuple(l30.values()), ("B02", "B03", "B04", "B05", "B06", "B07"))
+        self.assertEqual(tuple(s30.values()), ("B02", "B03", "B04", "B08", "B11", "B12"))
+
+    def test_decode_fmask_preserves_water_snow_and_aerosol(self):
+        # Bits 1, 4, 5 = cloud, snow/ice, water; bits 6-7 = 11 high aerosol.
+        qa = np.array([[2 | 16 | 32 | (3 << 6), 0]], dtype=np.uint8)
+        result = decode_fmask(qa)
+        self.assertTrue(result["cloud"][0, 0])
+        self.assertTrue(result["snow_ice"][0, 0])
+        self.assertTrue(result["water"][0, 0])
+        self.assertTrue(result["high_aerosol"][0, 0])
+        self.assertEqual(int(result["aerosol_level"][0, 0]), 3)
+        self.assertEqual(AEROSOL_LEVELS[int(result["aerosol_level"][0, 0])], "high")
+        self.assertTrue(result["qa_valid"][0, 0])
+        self.assertFalse(result["cloud"][0, 1])
+
+    def test_cloud_adjacency_and_shadow_have_independent_bits(self):
+        qa = np.array([[1 << 2, 1 << 3, (2 << 6)]], dtype=np.uint8)
+        result = decode_fmask(qa)
+        self.assertTrue(result["cloud_shadow_adjacent"][0, 0])
+        self.assertFalse(result["cloud_shadow"][0, 0])
+        self.assertTrue(result["cloud_shadow"][0, 1])
+        self.assertFalse(result["cloud_shadow_adjacent"][0, 1])
+        self.assertEqual(int(result["aerosol_level"][0, 2]), 2)
+
+    def test_fill_fmask_255_is_invalid_and_flags_are_not_interpreted(self):
+        qa = np.array([[255, 0]], dtype=np.uint8)
+        result = decode_fmask(qa)
+        self.assertFalse(result["qa_valid"][0, 0])
+        self.assertFalse(result["cloud"][0, 0])
+        self.assertFalse(result["water"][0, 0])
+        self.assertEqual(int(result["aerosol_level"][0, 0]), 255)
+
+    def test_scale_metadata_falls_back_to_hls_v2_scale_when_default(self):
+        self.assertEqual(
+            reflectance_scale_and_offset((1.0,), (0.0,)),
+            (0.0001, 0.0, "HLS v2.0 documented fallback"),
+        )
+        self.assertEqual(
+            reflectance_scale_and_offset((0.0001,), (0.0,)),
+            (0.0001, 0.0, "COG band scale/offset metadata"),
+        )
+
+    def test_reflectance_scaling_preserves_fill_as_nan_and_validity_mask(self):
+        raw = np.array([[10000, -9999], [2500, 0]], dtype=np.int16)
+        scaled, valid = normalise_reflectance(raw, 0.0001, 0.0)
+        self.assertAlmostEqual(float(scaled[0, 0]), 1.0, places=6)
+        self.assertTrue(np.isnan(scaled[0, 1]))
+        self.assertTrue(valid[1, 0])
+        self.assertFalse(valid[0, 1])
+        self.assertAlmostEqual(float(scaled[1, 0]), 0.25, places=6)
+
+    def test_reflectance_scaling_uses_cog_metadata_offset(self):
+        raw = np.array([[100, 200]], dtype=np.int16)
+        scaled, valid = normalise_reflectance(raw, 0.0001, -0.1)
+        self.assertTrue(valid.all())
+        self.assertAlmostEqual(float(scaled[0, 0]), -0.09, places=6)
+        self.assertAlmostEqual(float(scaled[0, 1]), -0.08, places=6)
+
+
+if __name__ == "__main__":
+    unittest.main()
