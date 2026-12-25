@@ -591,7 +591,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  </div>
 </section>
 </div>
-<div class="controls" role="group" aria-label="Presentation controls"><button id="prev" type="button" disabled>← PREVIOUS</button><span class="count" id="count">1 / 7</span><button id="next" type="button">NEXT →</button><button id="save-pdf" type="button" aria-label="Save all seven slides as a PDF">SAVE AS PDF</button><span class="pdf-hint" id="pdf-hint" role="status" aria-live="polite">Print dialog → choose “Save as PDF”</span></div>
+<div class="controls" role="group" aria-label="Presentation controls"><button id="prev" type="button" disabled>← PREVIOUS</button><span class="count" id="count">1 / 7</span><button id="next" type="button">NEXT →</button><button id="save-pdf" type="button" aria-label="Save all seven slides as a PDF">SAVE AS PDF</button><span class="pdf-hint" id="pdf-hint" role="status" aria-live="polite">16:9 widescreen · 13⅓ × 7.5 in · choose “Save as PDF”</span></div>
 <script>
 const slides=[...document.querySelectorAll(".slide")];let current=0;let pdfPreparing=false;
 function move(delta){slides[current].classList.remove("active");slides[current].scrollTop=0;current=Math.max(0,Math.min(slides.length-1,current+delta));slides[current].scrollTop=0;window.scrollTo(0,0);slides[current].classList.add("active");document.getElementById("count").textContent=(current+1)+" / "+slides.length;document.getElementById("prev").disabled=current===0;document.getElementById("next").disabled=current===slides.length-1;if(window.analogxTrackDemoSlide){const heading=slides[current]?.querySelector("h1,h2");window.analogxTrackDemoSlide(current+1,slides.length,heading?heading.textContent.trim():"");}}
@@ -603,7 +603,7 @@ function restorePdfExport(){
   document.body.classList.remove("pdf-export");
   pdfPreparing=false;
   if(pdfButton){pdfButton.disabled=false;pdfButton.textContent="SAVE AS PDF";}
-  if(pdfHint)pdfHint.textContent="Print dialog → choose “Save as PDF”";
+  if(pdfHint)pdfHint.textContent="16:9 widescreen · 13⅓ × 7.5 in · choose “Save as PDF”";
 }
 function waitForImage(image){
   if(image.complete)return Promise.resolve();
