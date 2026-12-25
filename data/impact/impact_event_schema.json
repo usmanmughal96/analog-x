@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/usmanmughal96/analog-x/blob/main/data/impact/impact_event_schema.json",
+  "title": "ANALOG-X independently verifiable impact event",
+  "description": "Minimal evidence record of a third-party research use or downstream outcome; excludes personal reviewer data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "event_type",
+    "event_date",
+    "verification_state",
+    "evidence_url",
+    "scope",
+    "verification_method"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^AX-IMPACT-[0-9]{4,}$"
+    },
+    "event_type": {
+      "enum": [
+        "independent_research_use",
+        "third_party_reproduction",
+        "scholarly_citation",
+        "derived_dataset_reuse",
+        "independent_expert_review",
+        "field_campaign",
+        "operational_utility_trial"
+      ]
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "verification_state": {
+      "enum": [
+        "reported_unverified",
+        "evidence_checked",
+        "independently_confirmed",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "evidence_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "organization_or_research_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_release_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "data_doi_or_version": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 10
+    },
+    "claim_supported": {
+      "type": "string",
+      "minLength": 10
+    },
+    "verification_method": {
+      "type": "string",
+      "minLength": 10
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "public_attribution_permission": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "privacy_policy": "Do not store personal email addresses, private reviewer identities, phone numbers, access credentials, sensitive field-travel details or confidential raw submissions."
+}
