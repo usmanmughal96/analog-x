@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import statistics
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -91,6 +92,11 @@ def first_text(element: ET.Element | None, wanted: str) -> str | None:
     return None
 
 
+def normalize_field_name(value: str) -> str:
+    """Match PDS label field names to CSV headers without changing the source label."""
+    return re.sub(r"\\s+", "_", value.strip()).upper()
+
+
 def parse_pds_label(payload: bytes) -> dict[str, Any]:
     try:
         root = ET.fromstring(payload)
@@ -102,7 +108,7 @@ def parse_pds_label(payload: bytes) -> dict[str, Any]:
         if local_name(element.tag) in {"Field_Delimited", "Field_Binary"}:
             name = first_text(element, "name")
             if name:
-                fields[name] = first_text(element, "unit")
+                fields[normalize_field_name(name)] = first_text(element, "unit")
 
     file_info: dict[str, Any] = {}
     for element in root.iter():
@@ -224,7 +230,9 @@ def summarize_csv(payload: bytes, field_units: dict[str, str | None]) -> dict[st
                     sentinels[name] += 1
                     continue
                 values_by_column[name].append(number)
-                if abs(number) >= UNEXPLAINED_EXTREME_THRESHOLD:
+                # SCLK is a spacecraft-clock counter and naturally exceeds 1e6.
+                # Only flag physically meaningful pressure magnitudes here.
+                if name.upper() == "PRESSURE" and abs(number) >= UNEXPLAINED_EXTREME_THRESHOLD:
                     extreme_rows.setdefault(name, []).append({
                         "csv_data_row_number": row_index - 1,
                         "value": number,
@@ -361,6 +369,10 @@ def build_report(products: list[dict[str, Any]], generated_at: str) -> dict[str,
             "p95_pa": column.get("numeric_p95"),
             "mean_including_all_finite_pa": column.get("numeric_mean_including_all_finite_values"),
             "unexplained_extreme_values": column.get("unexplained_extreme_values_abs_ge_1e6"),
+            "solar_longitude_start_deg": item["pds_label"].get("mission_observation", {}).get("start_solar_longitude"),
+            "solar_longitude_stop_deg": item["pds_label"].get("mission_observation", {}).get("stop_solar_longitude"),
+            "pressure_uncertainty_unit_as_declared": item["csv_summary"]["columns"].get("PRESSURE_UNCERTAINTY", {}).get("unit_as_declared_in_pds_label"),
+            "pressure_uncertainty_missing_rows": item["csv_summary"]["columns"].get("PRESSURE_UNCERTAINTY", {}).get("missing_values"),
         })
 
     return {
@@ -403,7 +415,7 @@ def build_report(products: list[dict[str, Any]], generated_at: str) -> dict[str,
                 "File size and label MD5 are checked when declared; SHA-256 is recorded for each CSV and label.",
                 "Blank values remain missing; the PDS-documented 9999999999 sentinel is separately counted and excluded from numeric summaries.",
                 "Other extreme finite values are flagged for source review, not silently recoded or removed.",
-                "PDS field units are preserved verbatim, including suspicious declarations; no unit is inferred or corrected.",
+                "PDS field units are preserved verbatim; label field names are normalized only to match CSV header whitespace/underscores.",
                 "SCLK, LMST and LTST are retained and summarized; they are not converted to UTC or joined to geometry.",
                 "Quality flags are not present in these derived pressure products; absence of a flag is not interpreted as a pass.",
             ],
