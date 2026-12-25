@@ -28,6 +28,21 @@ The resulting four scene IDs per site are **retrieval candidates only**. A candi
 
 The 30 m bands and Fmask/QA must still be retrieved through authorised Earthdata access, co-registered on a consistent tile/grid, and inspected for cloud, shadow, snow, missing pixels, processing version and sensor differences. Only then can these be called a four-frame temporal stack or considered as model inputs. The HLS inventory does not currently run JEPA or Prithvi.
 
+## Current four-site seasonal candidate result (25 December 2026)
+
+The committed inventory contains **16 seasonal candidate slots and 16 distinct HLS granule IDs** for season-year 2026. Each site has four selected dates from one MGRS tile and one collection. The table reports the selected scene-level cloud-cover property; it is not the pixel-level cloud fraction after applying Fmask.
+
+| Reference window | MGRS tile | Collection | DJF | MAM | JJA | SON | Under 20% |
+|---|---|---|---|---|---|---|---:|
+| Koh-i-Sultan / Chagai | T41RMN | HLSL30_2.0 | 22 Dec 2025 · 0% | 4 Mar 2026 · 0% | 8 Jun 2026 · 0% | 4 Sep 2026 · 0% | 4/4 |
+| Chagai small playas | T41RMM | HLSS30_2.0 | 2 Dec 2025 · 0% | 21 May 2026 · 0% | 2 Jun 2026 · 0% | 3 Sep 2026 · 0% | 4/4 |
+| Hamun-i-Mashkel | T41RMM | HLSL30_2.0 | 7 Dec 2025 · 0% | 28 Mar 2026 · 0% | 1 Jun 2026 · 0% | 4 Sep 2026 · 0% | 4/4 |
+| Hispar Glacier | T43SEV | HLSS30_2.0 | 12 Dec 2025 · 47% | 29 May 2026 · 19% | 25 Jun 2026 · 0% | 17 Nov 2026 · 0% | 3/4 |
+
+The 16 selected granule IDs are unique across the four sites: there are zero duplicate site slots and zero site pairs reusing selected granules. Chagai small playas and Hamun-i-Mashkel share MGRS tile T41RMM but use different collections (Sentinel-2 S30 versus Landsat L30), so their granules are different. The Hispar DJF scene is retained for completeness but flagged as cloud-limited; it should not be treated as a clean winter frame without pixel-level QA review.
+
+The selected scene IDs, dates, tile/collection keys, asset-key inventories and item URLs are recorded in `data/pakistan/hls_temporal_inventory.json`. This is an acquisition plan only: **no reflectance raster or Fmask pixel was downloaded or decoded**. Do not call these selections a four-frame chip stack or Prithvi input.
+
 ## Next processing gate
 
 Select a seasonally balanced and sensor-balanced subset of acquisitions. Then retrieve cloud-optimised bands through an authorised Earthdata workflow, mask clouds/shadows/snow/invalid pixels with HLS QA/Fmask, harmonize to a fixed 30 m grid, preserve all missingness and produce chips with acquisition/processing provenance. Freeze a geographic-temporal holdout before any JEPA or Prithvi model training/inference. A random pixel split is not a valid spatial-temporal generalization test.
