@@ -655,6 +655,20 @@ class PrithviFoundationModelReadinessTests(unittest.TestCase):
     def test_prithvi_readiness_refuses_to_promote_sentinel_profiles_to_hls_inputs(self):
         report = json.loads((ROOT / "data/ai/foundation_model_readiness.json").read_text(encoding="utf-8"))
         self.assertEqual(report["earth_observation_inventory"]["site_count"], 4)
+        chip_pilot = report["earth_observation_inventory"]["hls_candidate_chip_pilot"]
+        chip_manifest = ROOT / "data/pakistan/hls_candidate_chip_manifest.json"
+        self.assertEqual(chip_pilot["present"], chip_manifest.is_file())
+        if chip_manifest.is_file():
+            manifest = json.loads(chip_manifest.read_text(encoding="utf-8"))
+            self.assertEqual(chip_pilot["status"], "partially_processed")
+            self.assertEqual(chip_pilot["chip_count"], manifest["processing"]["chip_count"])
+            self.assertEqual(chip_pilot["unique_scene_ids"], manifest["processing"]["unique_scene_ids"])
+            self.assertEqual(chip_pilot["processed_reflectance_pixels"], manifest["processing"]["processed_reflectance_pixels"])
+            self.assertEqual(chip_pilot["processed_fmask_pixels"], manifest["processing"]["processed_fmask_pixels"])
+            self.assertEqual(chip_pilot["jepa_or_prithvi_inference_runs"], 0)
+        else:
+            self.assertEqual(chip_pilot["chip_count"], 0)
+            self.assertEqual(chip_pilot["processed_reflectance_pixels"], 0)
         self.assertFalse(report["earth_observation_inventory"]["hls_four_frame_chip_manifest"]["present"])
         hls_metadata = report["earth_observation_inventory"]["hls_temporal_metadata_inventory"]
         self.assertTrue(hls_metadata["present"])
