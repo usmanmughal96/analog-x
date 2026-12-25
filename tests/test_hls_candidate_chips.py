@@ -14,10 +14,24 @@ from scripts.process_hls_candidate_chips import (
     planet_computer_collection,
     reflectance_scale_and_offset,
     load_reusable_pilot,
+    load_candidate_rows,
 )
 
 
 class HlsCandidateChipTests(unittest.TestCase):
+    def test_inventory_provides_exact_16_unique_seasonal_scene_candidates(self):
+        root = Path(__file__).resolve().parents[1]
+        inventory = json.loads((root / "data/pakistan/hls_temporal_inventory.json").read_text(encoding="utf-8"))
+        sites = json.loads((root / "scripts/sites.json").read_text(encoding="utf-8"))
+        candidates = load_candidate_rows(inventory, sites)
+        self.assertEqual(len(candidates), 16)
+        self.assertEqual(len({row["scene_id"] for row in candidates}), 16)
+        self.assertEqual({row["season"] for row in candidates}, {"DJF", "MAM", "JJA", "SON"})
+        self.assertEqual(
+            {row["site_id"] for row in candidates},
+            {"koh", "chagai_small_playas", "hamun_i_mashkel", "hispar_glacier"},
+        )
+
     def test_collection_maps_to_planetary_computer_mirror(self):
         self.assertEqual(planet_computer_collection("HLSL30_2.0"), "hls2-l30")
         self.assertEqual(planet_computer_collection("HLSS30_2.0"), "hls2-s30")
