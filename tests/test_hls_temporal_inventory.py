@@ -118,7 +118,7 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertEqual(scene["tile_id"], "41RMN")
         self.assertEqual(scene["cloud_cover_percent_scene_level"], 3.4)
         self.assertIn("stac_fallback_reason", result)
-        self.assertIn("collection_concept_id", client.calls[0][1])
+        self.assertIn("entry_id%5B%5D=HLSL30_2.0", client.calls[0][1])
 
     def test_registry_adds_metadata_only_source(self):
         with tempfile.TemporaryDirectory() as temp:
