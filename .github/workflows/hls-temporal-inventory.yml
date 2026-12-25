@@ -31,8 +31,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: analogx-hls-metadata-publish
-  cancel-in-progress: true
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
 
 jobs:
   offline-tests:
@@ -113,6 +114,9 @@ jobs:
           assert report["scope"]["qa_pixels_decoded"] == 0
           assert report["scope"]["jepa_or_prithvi_inference_runs"] == 0
           assert report["scope"]["seasonal_candidate_frames"] == 16
+          assert report["scope"]["seasonal_candidate_unique_scene_ids"] == 16
+          assert report["scope"]["seasonal_candidate_duplicate_site_slots"] == 0
+          assert report["scope"]["site_pairs_with_shared_candidate_scenes"] == 0
           assert report["scope"]["sites_with_four_season_metadata_candidates"] == 4
           for site in report["sites"].values():
               candidates = site["seasonal_candidate_set"]
