@@ -510,6 +510,14 @@ def update_registry(registry_path: Path, generated_at: str, manifest: dict[str, 
     source["bands"] = manifest["processing"]["band_names"]
     source["processed_reflectance_pixels"] = manifest["processing"]["processed_reflectance_pixels"]
     source["processed_fmask_pixels"] = manifest["processing"]["processed_fmask_pixels"]
+    source["mirror_fallback_count"] = manifest["sampling_design"]["mirror_fallback_count"]
+    source["actual_season_years"] = manifest["sampling_design"]["actual_season_years"]
+    source["mirror_fallbacks"] = manifest["sampling_design"]["mirror_fallbacks"]
+    source["coverage"] = (
+        "Four Pakistan reference windows; 16 mirror-available HLS L30/S30 granules across DJF/MAM/JJA/SON; "
+        f"actual season-years {manifest['sampling_design']['actual_season_years']}; "
+        f"{manifest['sampling_design']['mirror_fallback_count']} logged same-site/tile/collection/season mirror substitutions"
+    )
     source["artifacts"] = sorted(set(source.get("artifacts", [])) | {
         "scripts/process_hls_candidate_chips.py",
         "tests/test_hls_candidate_chips.py",
