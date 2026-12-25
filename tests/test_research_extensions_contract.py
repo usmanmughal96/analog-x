@@ -108,7 +108,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("2 m LROC NAC Shackleton DTM", slides[2])
         self.assertIn("1.0114 m/pixel", slides[2])
         self.assertIn("zero returned decisions", slides[6])
-        self.assertIn("NASA PDS MEDA inventory", slides[3])
+        self.assertIn("11,429 catalogue product IDs across 1,862 sols", slides[3])
         self.assertIn("10.15784/602028", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("10.15784/601703", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("10.15784/601946", (ROOT / "README.md").read_text(encoding="utf-8"))
