@@ -1,12 +1,12 @@
 # NASA Perseverance MEDA evidence pipeline
 
-**Current status: catalogue inventory pipeline implemented; calibrated measurements not yet ingested.**
+**Current status: PDS collection inventory retrieved and audited; calibrated sensor measurements not yet ingested.**
 
 ## Why MEDA belongs in ANALOG-X
 
 The Mars Environmental Dynamics Analyzer (MEDA) is a certified NASA Planetary Data System dataset from the Perseverance rover. The PDS Atmospheres Node describes coverage beginning 19 February 2021 and continuing, with calibrated environmental products for air temperature, pressure, relative humidity, wind, thermal infrared, and radiation/dust observations. The PDS page also describes per-detector output and quality flags where available.
 
-The PDS collection page showed **version 17.0** on 25 December 2026, with collection product coverage from **19 February 2021 to 14 September 2026**. The MEDA instrument page describes the mission data stream as ongoing; the dates above are the observed versioned-collection snapshot, not a claim that the instrument stopped operating. The current committed ANALOG-X catalogue report still records **0 product LIDs, 0 SOLs and 0 decoded measurement rows** because the inventory download has not yet succeeded.
+The PDS collection page showed **version 17.0** on 25 December 2026, with collection product coverage from **19 February 2021 to 14 September 2026**. The MEDA instrument page describes the mission data stream as ongoing; the dates above are the observed versioned-collection snapshot, not a claim that the instrument stopped operating. The read-only PDS inventory audit completed on 25 December 2026. It retrieved a 1,142,900-byte CSV (SHA-256 `8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f`) containing **11,429 unique product LIDs across 1,862 distinct SOLs** (SOL 1–1979). The PDS version 17.0 catalogue snapshot covers 19 February 2021 through 14 September 2026; the instrument page separately describes the mission data stream as ongoing.
 
 Primary source: [NASA PDS Atmospheres Node — MEDA](https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html). Dataset citation: Rodriguez-Manfredi et al. (2021), *The Mars Environmental Dynamics Analyzer*, NASA Planetary Data System, DOI [10.17189/1522849](https://doi.org/10.17189/1522849).
 
@@ -16,14 +16,32 @@ The workflow retrieves the PDS4 calibrated-environment collection inventory CSV 
 
 - response byte count, HTTP Last-Modified and SHA-256;
 - unique product LIDs and inventory row accounting;
-- product counts by calibrated sensor family (ATS, PS, RHS, WIND, TIRS, RDS);
+- product-ID counts by calibrated sensor family, including the separate engineering stream;
 - the SOL coverage range and distinct-SOL count;
 - deterministic, widely spaced SOL examples for a later bounded data request.
 
-It runs offline parser tests and a fail-closed metadata-only contract in GitHub Actions. The report is stored at **data/planetary/meda_catalog_inventory.json**.
+It runs offline parser tests and a read-only pull-request audit, then publishes the full metadata report at **data/planetary/meda_catalog_inventory.json** on the main-branch workflow. The verified 25 December summary is preserved at [data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json](../data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json).
 
 The full calibrated collection is listed by PDS at approximately 10 GB. The inventory is much smaller, but it contains product identifiers rather than the actual measurement rows.
 
+## Verified PDS inventory snapshot — 25 December 2026
+
+| Catalogue family | Unique product LIDs |
+|---|---:|
+| Air temperature (ATS) | 1,861 |
+| Pressure (PS) | 1,861 |
+| Relative humidity (RHS) | 1,861 |
+| Wind (WS) | 265 |
+| Engineering (ENG) | 1,862 |
+| Thermal infrared (TIRS) | 1,859 |
+| Radiation and dust (RDS) | 1,860 |
+| **Total unique LIDs** | **11,429** |
+
+The inventory contains **1,862 distinct SOL identifiers** spanning SOL 1–1979. These counts describe product identifiers, not decoded measurements, number of valid samples, or full sensor availability on every SOL. In particular, the 265 wind product LIDs must not be interpreted as 265 continuous or independently valid wind sols; individual PDS labels, detector flags and release documentation define valid intervals.
+
+The PDS bundle README states that wind data before SOL 36 and humidity data before SOL 63 are not reliable for science use. It also says each sensor CSV spans one Martian sol, files may have empty columns or the 9999999999 invalid sentinel, product versions are revised, and derived data should be preferred where available and valid. ANALOG-X has recorded these rules but has not yet applied them to decoded measurement rows.
+
+The exact machine-readable snapshot preserves the PDS collection version/time window, inventory SHA-256, product-family counts, quality rules and an explicit zero for downloaded sensor files / decoded rows. See [the snapshot JSON](../data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json).
 ## What it does not do yet
 
 The current pipeline does **not** download the calibrated per-SOL measurement CSVs, parse their values, verify individual PDS labels/checksums, decode sensor quality flags, or join ancillary SPICE geometry. The source therefore remains metadata-only. Product IDs and SOL counts are not measurements.
