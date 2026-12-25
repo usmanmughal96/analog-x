@@ -41,6 +41,16 @@ class MEDACatalogTests(unittest.TestCase):
         raw = self.sample_inventory()
         report = build_report(raw, {"last_modified": "Tue, 08 Dec 2026 08:54:00 GMT"})
         self.assertEqual(report["status"], "metadata_only")
+        snapshot = report["source"]["collection_metadata_snapshot"]
+        self.assertEqual(snapshot["collection_version"], "17.0")
+        self.assertEqual(snapshot["observed_on"], "2026-12-25")
+        self.assertEqual(snapshot["versioned_collection_stop_utc"], "2026-09-14T02:47:18.129Z")
+        quality = report["sensor_quality_rules"]
+        self.assertEqual(quality["relative_humidity"]["exclude_sol_before"], 63)
+        self.assertEqual(quality["wind"]["exclude_sol_before"], 36)
+        self.assertIn("9999999999", " ".join(quality["missing_values"]))
+        self.assertTrue(any("Sol 36" in item for item in report["follow_up"]["avoid"]))
+        self.assertTrue(any("Sol 63" in item for item in report["follow_up"]["avoid"]))
         self.assertEqual(report["retrieval"]["inventory_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertTrue(report["retrieval"]["inventory_downloaded"])
         self.assertEqual(report["science_payload"]["measurement_rows_decoded"], 0)
