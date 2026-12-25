@@ -101,7 +101,7 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("AMD EPYC 14/36 fixed", slides[5])
         self.assertIn("Intel runs 16/36 for both", slides[5])
         self.assertIn("FastAPI + Neon", slides[5])
-        self.assertIn("109 / 109", slides[6])
+        self.assertIn("111 / 111", slides[6])
         self.assertIn("at least five groups", slides[6])
         self.assertIn("Best Use of Science", demo)
         self.assertIn("Best Use of Data", demo)
