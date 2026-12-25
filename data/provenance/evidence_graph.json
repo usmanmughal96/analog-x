@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "f4ce490f1e803cb49a1d335cb3dd759a6a7b5069",
+  "source_registry_git_blob_sha1": "2cf4a5bb22ec04a09ba77dd72d46e187cd4f8d97",
   "source_state_definitions": {
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
     "field_observed_unreviewed": "Field observation was captured but has not passed independent review.",
@@ -17,9 +17,9 @@
   },
   "summary": {
     "source_count": 65,
-    "artifact_count": 130,
-    "edge_count": 187,
-    "present_artifact_count": 130,
+    "artifact_count": 132,
+    "edge_count": 189,
+    "present_artifact_count": 132,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -121,8 +121,8 @@
       "source_id": "era5_independent_climate_crosscheck",
       "name": "Copernicus ERA5 independent climate-source cross-check",
       "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
-      "evidence_state": "planned",
-      "evidence_state_definition": "Integration or processing is designed but not yet executed/verified.",
+      "evidence_state": "processed",
+      "evidence_state_definition": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
       "data_type": "Daily gridded atmospheric reanalysis source-sensitivity diagnostic",
       "resolution": "ERA5 native 0.25-degree grid (~25 km); daily aggregation; no DEM elevation downscaling",
       "coverage": "A bounded sample of all current NASA POWER climate-proxy failures plus four systematically spaced pass controls for each target (13 candidate-window centres total)",
@@ -1433,7 +1433,7 @@
       "path": ".github/workflows/hls-temporal-inventory.yml",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "a16a0b1d62197f063824afbc92b1d52d083acc9d",
+      "git_object_sha1": "32b5923dc3a3a0ee9ab186f7b1f2c9111b047ab4",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1773,7 +1773,7 @@
       "path": "data/impact/research_impact_evidence.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "c03735a17f93f0b4368dac4b70f10feb61f01838",
+      "git_object_sha1": "7e84641bc531a44d15545459c01df9b5d21f918f",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2248,6 +2248,26 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:data/validation/era5_climate_crosscheck.json",
+      "type": "artifact",
+      "path": "data/validation/era5_climate_crosscheck.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "484cf84c652d5e60e3468eab9573431ca9d47262",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/validation/era5_climate_crosscheck_raw.json.gz",
+      "type": "artifact",
+      "path": "data/validation/era5_climate_crosscheck_raw.json.gz",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "9a05cc850d4cc90fa7f3d090eac4b42460927928",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/validation/external_ground_reference_inventory.json",
       "type": "artifact",
       "path": "data/validation/external_ground_reference_inventory.json",
@@ -2373,7 +2393,7 @@
       "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "1736144ca38c251a83f35766d2f4083bb6a1bf96",
+      "git_object_sha1": "e9d3a7470799e01eaf4a262c19e10cea784ee8cf",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2403,7 +2423,7 @@
       "path": "docs/HLS_TEMPORAL_INVENTORY.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "6f6d827235e051325d49a69dd6b5c5e92a332beb",
+      "git_object_sha1": "e87f6317f96a2dc5c12443859c5dabc1c67c25c7",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2483,7 +2503,7 @@
       "path": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "656f1f0a5731a40da566f87c3a9ffb7df1c85880",
+      "git_object_sha1": "6838a56332a48e4da1311440f93e9679902f6bcc",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2563,7 +2583,7 @@
       "path": "research-impact.html",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "55a4b9043b6191cb7aaca1ce4d1f39e152339903",
+      "git_object_sha1": "06203912637201c4af1e25e978a2ee8f03710d25",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2603,7 +2623,7 @@
       "path": "scripts/discover_hls_temporal_inventory.py",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "6837947d599b112f7e298676b7ce8b5e8dd88294",
+      "git_object_sha1": "281dc9d604ebf3bcf120dee9383709b06e8093b7",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2683,7 +2703,7 @@
       "path": "tests/test_hls_temporal_inventory.py",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "12aa14892e0511ea6c9cc6bef6baa4ef88950616",
+      "git_object_sha1": "4f381e873c0d57ea2fba55f651f4cf23d54682d7",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2786,6 +2806,20 @@
       "id": "declares:era5_independent_climate_crosscheck:.github/workflows/era5-climate-crosscheck.yml",
       "from": "source:era5_independent_climate_crosscheck",
       "to": "artifact:.github/workflows/era5-climate-crosscheck.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:era5_independent_climate_crosscheck:data/validation/era5_climate_crosscheck.json",
+      "from": "source:era5_independent_climate_crosscheck",
+      "to": "artifact:data/validation/era5_climate_crosscheck.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:era5_independent_climate_crosscheck:data/validation/era5_climate_crosscheck_raw.json.gz",
+      "from": "source:era5_independent_climate_crosscheck",
+      "to": "artifact:data/validation/era5_climate_crosscheck_raw.json.gz",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },

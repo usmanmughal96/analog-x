@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:59:56+00:00",
-  "repository_commit_before_manifest_commit": "def03baf842ac89b3f6ef53815684473e28e13f7",
+  "generated_at_utc": "2026-12-25T18:20:34+00:00",
+  "repository_commit_before_manifest_commit": "a58c435d43ed712c875fbb4d52472065db4a0002",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -2323,8 +2323,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 256933,
-      "sha256": "3ab12c3fbc731ee081b3cc68087fac3006efa04d2888be6c9f28171acff44848",
+      "size_bytes": 258891,
+      "sha256": "4d723f7171afb563bf87c81e0a83e4aa274a61c5bbf44219b908a69e6610f191",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2882,7 +2882,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "9ee9f682cc5dad3daf7289a9934085eba09685ad7da1b21972aa46124b300641",
+      "sha256": "0353bcf1262357da68f3c8d9d6a45d48478688344562c9c8489658f4103aae2f",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3187,8 +3187,8 @@
     },
     {
       "path": "scripts/build_foundation_model_readiness.py",
-      "size_bytes": 11227,
-      "sha256": "b0c6b89bf3c70f2d2d4e24207bd751dfca26987026d7081c322cf587bdbea864",
+      "size_bytes": 11987,
+      "sha256": "303ea324687fe2f4bd79d53e061a3492ef173fa6e9be4dcb567f90fe5a617286",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3320,7 +3320,7 @@
     {
       "path": "scripts/discover_hls_temporal_inventory.py",
       "size_bytes": 28619,
-      "sha256": "9a9ddc9fd31a58c0a081478554112fa00b6a040f7901cdd90f8d3a163683ad6b",
+      "sha256": "6dee48cb4718d13bd2e2e4145fa52feb1756b31f8db27788f897453cc61b19d8",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4369,8 +4369,8 @@
     },
     {
       "path": ".github/workflows/hls-temporal-inventory.yml",
-      "size_bytes": 3929,
-      "sha256": "98c6154475703d92a8e8c5ea355e0d067d44fab8f20edb233440357375a7daff",
+      "size_bytes": 5950,
+      "sha256": "09daec96020558c322d66889e633b69ce57f643ea7607695800deac8d7278124",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4423,8 +4423,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "size_bytes": 18837,
-      "sha256": "ccae59aedd100590e17d60d0a930a945abc6f3586c3e0974b636cf6a3974f233",
+      "size_bytes": 18991,
+      "sha256": "4950c9578ee79bb0c1a9cc42c855cdaf5d2eb43c8521acc75466d35e5cef98f5",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4657,8 +4657,8 @@
     },
     {
       "path": "tests/test_hls_temporal_inventory.py",
-      "size_bytes": 10496,
-      "sha256": "72e913cb7af5a7089268b78ba9d7fa343892d1882aae36f82959b5fde9159a53",
+      "size_bytes": 10497,
+      "sha256": "4fdc4ae0135ecb3c4235919ef779fb3047e3b36f50274a79947a782bae712a84",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4921,8 +4921,8 @@
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 44267,
-      "sha256": "1cf631b5be8f6af67dbd33959bf014efbe2b52c52346208c8c6487542dc06803",
+      "size_bytes": 44785,
+      "sha256": "5626dd35b817d443cf8531eb49d114fb679dfff65833edb5a1eea60aae3fad5a",
       "evidence_class_hint": "method_or_documentation"
     },
     {

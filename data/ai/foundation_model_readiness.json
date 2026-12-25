@@ -5,7 +5,7 @@
   "status": "model_catalogue_ready_input_and_evaluation_gates_block_inference",
   "source_fingerprints": {
     "model_registry_git_blob_sha1": "d8c6bfde60808e97f8adc07c51b481b214df71ae",
-    "source_registry_git_blob_sha1": "f4ce490f1e803cb49a1d335cb3dd759a6a7b5069",
+    "source_registry_git_blob_sha1": "2cf4a5bb22ec04a09ba77dd72d46e187cd4f8d97",
     "sentinel2_inventory_git_blob_sha1": "437fbf120cbd833c13d32fa14e42fe35c17eb543",
     "independent_label_inventory_git_blob_sha1": "dc5816a0eabb30834d591df4b5b7caee37227bab"
   },
@@ -71,6 +71,9 @@
       "unique_scene_ids_across_sites": 5691,
       "reflectance_pixels_downloaded": 0,
       "qa_pixels_decoded": 0,
+      "metadata_only_seasonal_candidate_frames": 0,
+      "sites_with_four_season_metadata_candidates": 0,
+      "sites_with_four_low_scene_cloud_candidates": 0,
       "interpretation": "Acquisition metadata only; not HLS chips, six-band raster inputs or a Prithvi-ready time series."
     },
     "hls_four_frame_chip_manifest": {
