@@ -15,6 +15,7 @@ IMAGERY_INDEX = ROOT / "data/pakistan/imagery/index.json"
 LABELS = ROOT / "data/validation/independent_analog_labels.json"
 OUTPUT = ROOT / "data/ai/foundation_model_readiness.json"
 HLS_METADATA_INVENTORY = ROOT / "data/pakistan/hls_temporal_inventory.json"
+HLS_CHIP_PILOT_MANIFEST = ROOT / "data/pakistan/hls_candidate_chip_manifest.json"
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -65,6 +66,7 @@ def build_readiness(
     if merra is None:
         raise ValueError("NASA MERRA-2 source record is missing")
     hls_inventory = load_json(HLS_METADATA_INVENTORY) if HLS_METADATA_INVENTORY.is_file() else {}
+    hls_chip_pilot = load_json(HLS_CHIP_PILOT_MANIFEST) if HLS_CHIP_PILOT_MANIFEST.is_file() else {}
     label_rows = labels.get("labels", [])
     if isinstance(label_rows, dict):
         label_count = int(label_rows.get("count", 0))
