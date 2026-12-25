@@ -7,8 +7,6 @@ on:
       - ".github/workflows/hls-candidate-chip-pilot.yml"
       - "scripts/process_hls_candidate_chips.py"
       - "tests/test_hls_candidate_chips.py"
-      - "scripts/build_foundation_model_readiness.py"
-      - "tests/test_research_modules_contract.py"
       - "data/pakistan/hls_temporal_inventory.json"
       - "scripts/sites.json"
   workflow_dispatch:
