@@ -14,6 +14,7 @@ SOURCE_REGISTRY = ROOT / "data/source_registry.json"
 IMAGERY_INDEX = ROOT / "data/pakistan/imagery/index.json"
 LABELS = ROOT / "data/validation/independent_analog_labels.json"
 OUTPUT = ROOT / "data/ai/foundation_model_readiness.json"
+HLS_METADATA_INVENTORY = ROOT / "data/pakistan/hls_temporal_inventory.json"
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -58,6 +59,7 @@ def build_readiness(
     merra = next((s for s in source_registry.get("sources", []) if s.get("id") == "nasa_cmr_modis_merra"), None)
     if merra is None:
         raise ValueError("NASA MERRA-2 source record is missing")
+    hls_inventory = load_json(HLS_METADATA_INVENTORY) if HLS_METADATA_INVENTORY.is_file() else {}
     label_rows = labels.get("labels", [])
     if isinstance(label_rows, dict):
         label_count = int(label_rows.get("count", 0))
@@ -113,6 +115,17 @@ def build_readiness(
             "provider": imagery_index.get("provider"),
             "site_count": len(scene_records),
             "sites": scene_records,
+            "hls_temporal_metadata_inventory": {
+                "path": HLS_METADATA_INVENTORY.relative_to(ROOT).as_posix(),
+                "present": bool(hls_inventory),
+                "evidence_state": hls_inventory.get("evidence_state"),
+                "site_count": hls_inventory.get("scope", {}).get("site_count", 0),
+                "scene_records_across_site_searches": hls_inventory.get("scope", {}).get("total_scene_records_across_site_searches", 0),
+                "unique_scene_ids_across_sites": hls_inventory.get("scope", {}).get("unique_scene_ids_across_sites", 0),
+                "reflectance_pixels_downloaded": hls_inventory.get("scope", {}).get("reflectance_pixels_downloaded", 0),
+                "qa_pixels_decoded": hls_inventory.get("scope", {}).get("qa_pixels_decoded", 0),
+                "interpretation": "Acquisition metadata only; not HLS chips, six-band raster inputs or a Prithvi-ready time series."
+            },
             "hls_four_frame_chip_manifest": {
                 "path": hls_manifest,
                 "present": hls_manifest in paths,
