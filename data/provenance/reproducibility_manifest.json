@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:24:13+00:00",
-  "repository_commit_before_manifest_commit": "0cbb194b30b2c5501dfbc62b55baf07186e11f4c",
+  "generated_at_utc": "2026-12-25T17:28:15+00:00",
+  "repository_commit_before_manifest_commit": "3ea6e001ba6c194ac1f870cd3e6ccb8378bd7fe8",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 638,
+  "file_count": 643,
   "source_registry_sha256": "fd910d6f8f665826b02686f9d57a1dd5e192f6eb490428ac9e0f215ea762545f",
   "source_registry_records": [
     {
@@ -2779,7 +2779,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "c9f5020d0f22b3b49c236b0b20d41baba7a2da843c60ad6c3b5451212f8cf5f8",
+      "sha256": "bc00d3e29d7f07a0c5f77594e2629eb54d46fa48bdb718a609fe6e367f81af28",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2839,7 +2839,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "11e17fe79504ac85e020d89715615dac1149a0b17a331ff8e6bbfa3e07b8e9a6",
+      "sha256": "0777f898b887271c5a63b990d07ddd805741f2a60cb6be4e97211735d6028248",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3272,6 +3272,12 @@
       "path": "scripts/diagnose_lola_mit_access.py",
       "size_bytes": 2375,
       "sha256": "101285dfd607876265941953d7517fc02a014b79bfec7da9ed4683fd743322eb",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/discover_hls_temporal_inventory.py",
+      "size_bytes": 15213,
+      "sha256": "26dfb13fa01d95f6cdf0b21eab769fc2837f8b1ffdf9d154e5e04ae5bc8d97d6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3732,8 +3738,8 @@
     },
     {
       "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
-      "size_bytes": 8310,
-      "sha256": "ac4578d36b9be3c7a8ab501b40253bdac67431c626586bb5ae332591be9562db",
+      "size_bytes": 8696,
+      "sha256": "62cce9ca40310981328680636f33dbf2228a422e9656e2310e44bb93c156e7e6",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3750,8 +3756,8 @@
     },
     {
       "path": "docs/EXTERNAL_RESEARCHER_ONBOARDING.md",
-      "size_bytes": 3503,
-      "sha256": "16fb6d409d44875cfa9a3dfc5ce12692ab30ed3095646a02036941d61512ddfd",
+      "size_bytes": 3750,
+      "sha256": "d25c0bdb4854043dfac260556ac78423a3ecdd65bcc8321b7d965e36d613df81",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3800,6 +3806,12 @@
       "path": "docs/GLOBAL_DISCOVERY_AND_VALIDATION.md",
       "size_bytes": 26028,
       "sha256": "d11d732ba3d368d24296c9247481ac9616fcd0fae1b2c51b7bd5894b47429fd4",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/HLS_TEMPORAL_INVENTORY.md",
+      "size_bytes": 2938,
+      "sha256": "788f091f5de7e03db87a28a2a996f78841180dfc8f0e645f8d98f900ab86b133",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3977,6 +3989,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/PUBLICATION_AND_REPRODUCTION_READINESS.md",
+      "size_bytes": 4659,
+      "sha256": "14871ebcb1777c406494cb00a9aacc3fbd0a49e10c3a0fd2f781fd2dcad98f67",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/PUBLIC_EVIDENCE_DESK_REVIEW_2026-12-13.md",
       "size_bytes": 33440,
       "sha256": "3225af3556002c094a1dc75af62b4ff1c8de2d061a9aa85ff259252364b55d0b",
@@ -4014,8 +4032,8 @@
     },
     {
       "path": "docs/RESEARCH_MATURITY_AND_IMPACT.md",
-      "size_bytes": 16493,
-      "sha256": "5e437003f1405058d32537ea83324867b0352e2f77c2b4a4619bb1dfb3d31fe2",
+      "size_bytes": 16640,
+      "sha256": "05936993c8f48f20833a31ff3fa0d791ee50832d9833876a2bfd7c4993c0ba20",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4307,6 +4325,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/hls-temporal-inventory.yml",
+      "size_bytes": 3311,
+      "sha256": "7a3a8a4291fe5c9b9f15aa955a998632d441a61c4fabe7c91b1b7401b90863af",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/ingest-meda-catalog.yml",
       "size_bytes": 5796,
       "sha256": "7c2bc5d7b442a8d9c1fae122686e43395d35d5c6e923f6fe3e630e0cc5d80edb",
@@ -4586,6 +4610,12 @@
       "path": "tests/test_hirise_dtm_footprint_audit.py",
       "size_bytes": 3392,
       "sha256": "7819192a7988deda10284560543cab092c97715ab5c24cc7f119d09033121ce9",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_hls_temporal_inventory.py",
+      "size_bytes": 4115,
+      "sha256": "338b88c24012159c3d35efb37554482ad29341eb0a7df11366cf700858d65428",
       "evidence_class_hint": "method_or_documentation"
     },
     {
