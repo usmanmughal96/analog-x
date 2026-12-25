@@ -2,17 +2,24 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
   "status": "metadata_only",
-  "generated_at_utc": "2026-12-25T18:25:00+05:00",
   "source": {
     "title": "Mars Environmental Dynamics Analyzer (MEDA) calibrated environmental products",
     "provider": "NASA Planetary Data System, Atmospheres Node",
-    "instrument_platform": "MEDA on NASA Perseverance / Mars 2020 rover",
+    "instrument_platform": "Mars Environmental Dynamics Analyzer (MEDA) on Perseverance",
     "doi": "10.17189/1522849",
     "catalogue_page": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
     "archive_root": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env",
     "collection_inventory_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env/collection_meda_data_calibrated_env_inventory.csv",
     "collection_xml_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env/collection_meda_data_calibrated_env.xml",
-    "full_calibrated_collection_size_listed_by_pds": "10 GB",
+    "coverage_start": "2021-02-19",
+    "coverage_end": "ongoing as stated by PDS instrument page",
+    "collection_metadata_snapshot": {
+      "observed_on": "2026-12-25",
+      "collection_version": "17.0",
+      "versioned_collection_start_utc": "2021-02-19T09:28:53.967Z",
+      "versioned_collection_stop_utc": "2026-09-14T02:47:18.129Z",
+      "note": "The instrument page describes the mission data stream as ongoing; these timestamps describe the versioned collection snapshot visible on 25 December 2026, not instrument end-of-life."
+    },
     "documented_variables": [
       "air temperature",
       "surface temperature",
@@ -22,71 +29,74 @@
       "solar and infrared radiation",
       "dust-related measurements"
     ],
-    "collection_metadata_snapshot": {
-      "observed_on": "2026-12-25",
-      "collection_version": "17.0",
-      "versioned_collection_start_utc": "2021-02-19T09:28:53.967Z",
-      "versioned_collection_stop_utc": "2026-09-14T02:47:18.129Z",
-      "note": "PDS collection page snapshot only; the instrument page describes the MEDA mission data stream as ongoing."
-    }
+    "product_level": "calibrated environmental products; sensor flags and individual detector records must be retained",
+    "full_calibrated_collection_size_listed_by_pds": "10 GB"
+  },
+  "sensor_quality_rules": {
+    "relative_humidity": {
+      "exclude_sol_before": 63,
+      "reason": "PDS bundle README states humidity measurements before Sol 63 are not reliable for science."
+    },
+    "wind": {
+      "exclude_sol_before": 36,
+      "reason": "PDS bundle README states wind measurements before Sol 36 are not reliable for science."
+    },
+    "missing_values": [
+      "Preserve empty columns as missing; do not coerce them to zero.",
+      "Preserve documented 9999999999 invalid sentinel and apply product-specific rules."
+    ],
+    "processing_levels": "Use derived products where available and valid; otherwise use calibrated products. If derived columns are empty/unreliable for an interval, do not silently fall back to calibrated values.",
+    "product_versions": "Keep highest product version; preserve previous versions only for historical comparison.",
+    "flags": "Preserve per-detector and product quality flags; use them according to the product label/SIS documentation."
   },
   "retrieval": {
-    "inventory_downloaded": false,
-    "inventory_bytes": 0,
-    "inventory_sha256": null,
-    "unique_product_lids": 0,
-    "distinct_sol_count": 0,
-    "sol_range": null,
-    "sensor_product_counts": {
-      "air_temperature": 0,
-      "pressure": 0,
-      "relative_humidity": 0,
-      "wind": 0,
-      "thermal_infrared": 0,
-      "radiation_and_dust": 0
+    "inventory_downloaded": true,
+    "inventory_bytes": 1142900,
+    "inventory_sha256": "8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f",
+    "inventory_last_modified": "Tue, 08 Dec 2026 15:54:23 GMT",
+    "inventory_content_type": "text/csv",
+    "inventory_csv_rows": 11429,
+    "rows_with_product_lid": 11429,
+    "unique_product_lids": 11429,
+    "inventory_columns": [],
+    "distinct_sol_count": 1862,
+    "sol_range": {
+      "minimum": 1,
+      "maximum": 1979
     },
-    "note": "Initial repository placeholder. The first scheduled or manually dispatched workflow must retrieve the public PDS collection inventory before counts are reported."
+    "sensor_product_counts": {
+      "air_temperature": 1861,
+      "pressure": 1861,
+      "relative_humidity": 1861,
+      "wind": 265,
+      "engineering": 1862,
+      "thermal_infrared": 1859,
+      "radiation_and_dust": 1860
+    },
+    "unclassified_product_count": 0,
+    "interpretation": "Counts describe unique product identifiers in the collection inventory. They are not counts of individual sensor measurements, rows, complete sols, valid wind observations or independent samples."
   },
   "science_payload": {
     "calibrated_sensor_measurement_files_downloaded": 0,
     "measurement_rows_decoded": 0,
     "spice_or_ancillary_geometry_joined": false,
     "scientific_summaries_generated": false,
-    "interpretation": "No calibrated MEDA measurement file has been downloaded or decoded by ANALOG-X."
-  },
-  "limitations": [
-    "MEDA is a local rover environmental instrument suite at the Perseverance site, not a global Mars weather network.",
-    "A PDS product inventory lists product identifiers; it is not the sensor measurement values.",
-    "Calibration labels, per-detector flags, units, timing and ancillary geometry must be checked before scientific analysis.",
-    "Catalogue metadata does not create Earth–Mars validation, Pakistan field observations, expert decisions or mission-safety evidence."
-  ],
-  "sensor_quality_rules": {
-    "relative_humidity": {
-      "exclude_sol_before": 63,
-      "reason": "PDS README says humidity sensor data before Sol 63 are not reliable for scientific analysis."
-    },
-    "wind": {
-      "exclude_sol_before": 36,
-      "reason": "PDS README says wind sensor data before Sol 36 are not reliable for scientific analysis."
-    },
-    "missing_values": [
-      "Preserve empty fields as missing; never coerce them to zero.",
-      "Preserve the documented 9999999999 invalid sentinel and apply product-specific rules."
-    ],
-    "processing_levels": "Use recommended derived products where available and valid; otherwise use calibrated products. Do not conflate raw, partially processed, calibrated and derived levels.",
-    "product_versions": "Use the highest version of each PDS product and record the selected version."
+    "interpretation": "Only the PDS collection inventory CSV has been downloaded and parsed. Individual calibrated sensor CSVs and their PDS XML labels have not been downloaded or decoded."
   },
   "follow_up": {
-    "recommended_next_step": "Select a predeclared, size-bounded set of calibrated per-SOL sensor products; download their PDS labels and data files; verify checksums and units; preserve sensor quality flags; enforce the pre-Sol-36 wind and pre-Sol-63 humidity exclusions; then join ancillary geometry only through documented keys.",
-    "sol_examples_are": "inventory coverage examples, not a statistically designed Mars climate sample",
+    "recommended_next_step": "Use a predeclared, size-bounded per-SOL request for selected calibrated/derived sensor products; verify labels and checksums, preserve units and sensor flags, enforce PDS quality cutoffs and latest versions, then join ancillary geometry using documented time-level keys.",
     "avoid": [
-      "treating MEDA as global Mars meteorology",
-      "conflating calibrated and derived products",
-      "discarding detector-level flags",
-      "using wind products before Sol 36 or humidity products before Sol 63 for science",
-      "converting empty fields or the 9999999999 sentinel to zero",
-      "joining records on SOL alone where time-level keys are available",
-      "claiming Earth-Mars process transfer from catalogue coverage"
+      "Treating MEDA as global Mars meteorology.",
+      "Treating product identifiers as measurements or valid observation counts.",
+      "Discarding detector-level quality flags or converting missing values to zero.",
+      "Joining records on SOL alone where more precise time-level keys exist.",
+      "Claiming Earth–Mars process transfer or rover safety from catalogue coverage."
     ]
-  }
+  },
+  "limitations": [
+    "MEDA is a local rover-site environmental record at Perseverance, not a global Mars weather network.",
+    "Inventory product IDs are not sensor measurement rows or evidence of valid measurements for each SOL.",
+    "The 265 wind product IDs are catalogue entries; the valid temporal extent and data quality must be determined from individual labels, detector flags and PDS release documentation.",
+    "No Earth–Mars process transfer, planetary analogue accuracy, or rover safety conclusion follows from catalogue ingestion."
+  ]
 }
