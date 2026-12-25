@@ -2,7 +2,7 @@
 
 **Purpose:** test whether the existing NASA POWER precipitation / humidity shortlist decisions are sensitive to a second, independently produced reanalysis source.
 
-**Current status:** the 13-centre data pull completed with 13/13 locations processed and 99.5%+ coverage; 8 source decisions agreed and 5 disagreed. This is an exploratory, stratified source-sensitivity diagnostic, not accuracy or ground-truth validation. The publication gate is being rerun after the explicit disclaimer correction.
+**Current status (25 December 2026):** the initial 13-centre pull processed 13/13 locations with 99.5%+ coverage; 8 NASA POWER/ERA5 decisions agreed and 5 disagreed. The corrected release workflow is being rerun to commit the pinned summary and raw-response checksum. This remains an exploratory stratified source-sensitivity diagnostic, not accuracy or ground-truth validation.
 
 **Repository freshness:** the approved Science Library, supplemental index, Prithvi readiness report and source-to-artifact provenance graph were regenerated from the current PR sources during CI. Their stored outputs are versioned in this branch; this update does not change any scientific result or validation status.
 
