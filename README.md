@@ -66,7 +66,7 @@ These make the platform operationally legible: a reviewer can see what a team wo
 
 **Best Use of Science** is supported by a staged, target-specific discovery and environmental screen; explicit treatment of unresolved evidence; Moon/Mars product QA; reproducible Earth-process comparisons; and 41 experiment pathways with task-specific transfer limits and next measurements.
 
-**Best Use of Data** is supported by multi-source Earth, lunar and Martian integration; versioned source metadata; checksums and reproducibility reports; 130 present artifact paths; the external USGS/USAP ground-reference inventory; and clear source, unit, resolution, coverage and QA boundaries. The evidence graph deliberately has no inferred claim-support relationships.
+**Best Use of Data** is supported by multi-source Earth, lunar and Martian integration; versioned source metadata; checksums and reproducibility reports; 132 present artifact paths; the external USGS/USAP ground-reference inventory; and clear source, unit, resolution, coverage and QA boundaries. The evidence graph deliberately has no inferred claim-support relationships.
 
 **What is internally closed:** committed input inventory, candidate-list integrity, current source-to-artifact accounting, the selected environmental-screen bookkeeping, reproducible within-study USGS analyses, selected OSDR inventories and processed-table summaries, and automated app/data contracts.
 
