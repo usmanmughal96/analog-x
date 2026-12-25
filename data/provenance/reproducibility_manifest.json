@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T13:52:57+00:00",
-  "repository_commit_before_manifest_commit": "797f670411d22e8567337f085b30717f3289484e",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-25T17:18:39+00:00",
+  "repository_commit_before_manifest_commit": "16d5d26469cb58545784c73443a42604b2bdfc66",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 633,
+  "file_count": 637,
   "source_registry_sha256": "89fc7ed7340bbb7c34d68ad0c37ae84fac626de16b1cf56d16f3ace46711b332",
   "source_registry_records": [
     {
@@ -2162,8 +2162,8 @@
     },
     {
       "path": "data/planetary/meda_catalog_inventory.json",
-      "size_bytes": 4792,
-      "sha256": "45dd8b587bfeab3c11e93f35fff472185ebf1663e718b237d728a589fb8724fc",
+      "size_bytes": 8165,
+      "sha256": "9290b937748780c2c1c4174691ef43aeb038fe00ad54b6482335e46870121948",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -2259,7 +2259,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 241574,
-      "sha256": "ce553bdf5c35d11a37a94b00397ce3d617a806f692b93265d421837c797c5b97",
+      "sha256": "e2d35ea3c3e73d64a62ee2083ee9826c579f4060b22f17012751f7cc341dccbd",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2631,7 +2631,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 80160,
-      "sha256": "1ff705456e0e49e786ca93016356bfc4405d62e2d94a27fde6dc568e77645e3e",
+      "sha256": "e159cdaa280b5b155789c81002cbb528a1d552182f683bfb048322e447706941",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -3373,6 +3373,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/ingest_meda_pressure_pilot.py",
+      "size_bytes": 20562,
+      "sha256": "99a2aa184b97e60f60f836ab86e09d207df3d95bcc313e64b334112048b72499",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/ingest_suparco_public_api.py",
       "size_bytes": 36755,
       "sha256": "abae2b4fe5a6701474075b92b8574fa5714806bb10d1c4d67258e42dd4260a0c",
@@ -3841,6 +3847,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/MEDA_PRESSURE_PILOT.md",
+      "size_bytes": 4431,
+      "sha256": "c3903a23659ea3f1e69ca580eec5dbb2aeb055aa665814a50de686480d062376",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/METHODOLOGY.md",
       "size_bytes": 16188,
       "sha256": "f9b7556b9405bc91867dcbb0bfc9b36a0e3baaf98694bf8bf3102b88f3b82a04",
@@ -4285,6 +4297,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/meda-pressure-pilot.yml",
+      "size_bytes": 4120,
+      "sha256": "e7d715835b923db7bbc3aa0e33bf27445088f2e983d7dfeae2c2a330d917ab33",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/model-shackleton-mission-illumination.yml",
       "size_bytes": 2266,
       "sha256": "d0fc9c3ef234ba15b2be96db6de74f71599f1d9f690de2390da0207ce2d49a7c",
@@ -4613,6 +4631,12 @@
       "size_bytes": 3923,
       "sha256": "9513ce4abb8893808dbda6e28c68c7dfa84d109dee2dc164c02dc2efb4c535ef",
       "evidence_class_hint": "metadata_only"
+    },
+    {
+      "path": "tests/test_meda_pressure_pilot.py",
+      "size_bytes": 4156,
+      "sha256": "a9a7266bfd5790f98ae50b7a9c9f71337a2eab15d5ba39debf0960bfe66f2ad9",
+      "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_modis_lst_context.py",
