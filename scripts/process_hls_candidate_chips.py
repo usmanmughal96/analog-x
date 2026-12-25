@@ -321,6 +321,35 @@ def load_candidate_rows(inventory: dict[str, Any], sites: dict[str, Any]) -> lis
     return rows
 
 
+def load_reusable_pilot(
+    inventory_path: Path,
+    sites_path: Path,
+    output_path: Path,
+    manifest_path: Path,
+) -> dict[str, Any] | None:
+    """Reuse an already-complete chip set only when all current inputs/hashes match."""
+    if not output_path.is_file() or not manifest_path.is_file():
+        return None
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    sampling = manifest.get("sampling_design", {})
+    processing = manifest.get("processing", {})
+    output = manifest.get("output", {})
+    if manifest.get("status") != "partially_processed":
+        return None
+    if sampling.get("inventory_sha256") != sha256_file(inventory_path):
+        return None
+    if sampling.get("sites_sha256") != sha256_file(sites_path):
+        return None
+    if processing.get("chip_count") != 16 or processing.get("unique_scene_ids") != 16:
+        return None
+    if output.get("npz_sha256") != sha256_file(output_path):
+        return None
+    return manifest
+
+
 def update_registry(registry_path: Path, generated_at: str, manifest: dict[str, Any]) -> None:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     sources = registry.get("sources")
@@ -383,6 +412,10 @@ def run(
         raise ValueError("chip_size must be 32..256 and divisible by 16")
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     sites = json.loads(sites_path.read_text(encoding="utf-8"))
+    reusable = load_reusable_pilot(inventory_path, sites_path, output_path, manifest_path)
+    if reusable is not None:
+        update_registry(registry_path, reusable["generated_at_utc"], reusable)
+        return reusable
     candidates = load_candidate_rows(inventory, sites)
     pc_items = fetch_pc_items(candidates)
 
@@ -534,6 +567,8 @@ def run(
         },
         "sampling_design": {
             "inventory_source": "data/pakistan/hls_temporal_inventory.json",
+            "inventory_sha256": sha256_file(inventory_path),
+            "sites_sha256": sha256_file(sites_path),
             "season_year": 2026,
             "site_count": 4,
             "chip_count": len(chip_rows),
