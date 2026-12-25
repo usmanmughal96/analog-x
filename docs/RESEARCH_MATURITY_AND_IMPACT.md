@@ -94,7 +94,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 ## Worldwide impact measurement
 
-Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger.
+Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger.
 
 | Impact indicator | What counts | Evidence required |
 |---|---|---|
