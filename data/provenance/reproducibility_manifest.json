@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T19:41:29+00:00",
-  "repository_commit_before_manifest_commit": "cd0152beafdc5c48344d6e259d475ff1aa330ca4",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-25T19:49:44+00:00",
+  "repository_commit_before_manifest_commit": "d1023131bebee4097860f286a015872fea8eb241",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -2324,7 +2324,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 258891,
-      "sha256": "627305ec6bfede9c5c9b3cd3cb62f8db0a6c57295f3f50a3773773b6e7d4ef30",
+      "sha256": "c7cc4a8110d8b9ea1bc6a455e81d17a823083a82114f6e2130b208ac31c8c319",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2822,7 +2822,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "56aa8a226cb4beaf0d3ca0115a140e363256cf39329ae8bb1cd4cc0f09db6722",
+      "sha256": "8ece7fb9c3ee6cf3de4c2750dc999d204cb29a4f9154f477b8f7f6c4831ec861",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3493,8 +3493,8 @@
     },
     {
       "path": "scripts/process_hls_candidate_chips.py",
-      "size_bytes": 31249,
-      "sha256": "29afcfe181115d69f40755130967e631a40709a2f13e299445a40813fe1305af",
+      "size_bytes": 39668,
+      "sha256": "7bf086b27be15ac98f1def02244cdf61916244420bd86180131f49493b997585",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3859,8 +3859,8 @@
     },
     {
       "path": "docs/HLS_TEMPORAL_INVENTORY.md",
-      "size_bytes": 6935,
-      "sha256": "e8d06cefe3ce23a7eb72c724734933e838080558a697240f5cfbccf5bcc6f23e",
+      "size_bytes": 8260,
+      "sha256": "7cbc385332384b8f52a51dad14b2dbe7a1d3399778c6792bcdbf9790ec4f4535",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4381,8 +4381,8 @@
     },
     {
       "path": ".github/workflows/hls-candidate-chip-pilot.yml",
-      "size_bytes": 4689,
-      "sha256": "807a0b4ccf130170c3f126641bc136d618c76e91618cc3b554803036e8e70804",
+      "size_bytes": 5225,
+      "sha256": "95d683b5e26d8ef7c55131c77d4e6fd19ab3f521580b031c8f9fdd99241431c1",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4675,8 +4675,8 @@
     },
     {
       "path": "tests/test_hls_candidate_chips.py",
-      "size_bytes": 6186,
-      "sha256": "d932a0b34a7f1b15b4d426f8eb7e9161f174dece1938efe5fe5f819b52cf9133",
+      "size_bytes": 9699,
+      "sha256": "93b16a279d9ced29b67e80e56c8b66f32a164cd11cda2fb96616f99f80bbd82f",
       "evidence_class_hint": "method_or_documentation"
     },
     {
