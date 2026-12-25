@@ -609,10 +609,11 @@ function waitForImage(image){
   if(image.complete)return Promise.resolve();
   return new Promise(resolve=>{
     let finished=false;
-    const finish=()=>{if(finished)return;finished=true;resolve();};
+    let timeoutId;
+    const finish=()=>{if(finished)return;finished=true;if(timeoutId)window.clearTimeout(timeoutId);resolve();};
     image.addEventListener("load",finish,{once:true});
     image.addEventListener("error",finish,{once:true});
-    window.setTimeout(finish,12000);
+    timeoutId=window.setTimeout(finish,12000);
   });
 }
 async function saveDemoAsPdf(){
@@ -647,7 +648,7 @@ async function saveDemoAsPdf(){
 pdfButton.addEventListener("click",saveDemoAsPdf);
 window.addEventListener("afterprint",restorePdfExport);
 
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){if(e.target===document.body||e.target===document.documentElement){e.preventDefault();move(1);}}if(e.key==="ArrowLeft"&&(e.target===document.body||e.target===document.documentElement))move(-1);});
+document.addEventListener("keydown",e=>{if(e.target?.closest?.("button,a,input,textarea,select,[contenteditable=true]"))return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();move(1);}if(e.key==="ArrowLeft")move(-1);});
 </script>
 </body>
 </html>
