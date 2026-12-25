@@ -63,7 +63,7 @@ FMASK_BITS = {
     "snow_ice": 1 << 4,
     "water": 1 << 5,
 }
-AEROSOL_LEVELS = {0: "climatology", 1: "low", 2: "medium", 3: "high"}
+AEROSOL_LEVELS = {0: "climatology", 1: "medium", 2: "low", 3: "high"}
 
 
 class HLSChipError(RuntimeError):
@@ -771,7 +771,7 @@ def run(
             "bit_3": "cloud shadow",
             "bit_4": "snow/ice",
             "bit_5": "water",
-            "bits_6_7": "aerosol level: 00 climatology, 01 low, 10 medium, 11 high",
+            "bits_6_7": "aerosol level: 00 climatology, 10 low, 01 medium, 11 high",
             "bit_0": "reserved / not used in HLS v2.0",
         },
         "quality_policy": {
