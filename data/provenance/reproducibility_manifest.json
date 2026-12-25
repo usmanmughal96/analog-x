@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T18:32:00+00:00",
-  "repository_commit_before_manifest_commit": "49247f2e52ffeeb5d32741d8f3748196476c9cf2",
+  "generated_at_utc": "2026-12-25T18:36:05+00:00",
+  "repository_commit_before_manifest_commit": "0426d8c8b1019a81f441f4292222f8dca68327f3",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 646,
-  "source_registry_sha256": "11a45968a1507f91bf0dedac04d9e940e15d05b46e151073c1c0177fe2a9bc24",
+  "source_registry_sha256": "eae3d196b715a93f41da3540fa89f492268f8d0fa6cdd8b6961e29d8616de6b3",
   "source_registry_records": [
     {
       "id": "apsco_2017_forest_carbon_project_scope_presentation",
@@ -1303,8 +1303,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 77635,
-      "sha256": "260809cc64f7b45ccd20d7803eb70df2f087e5df894b515113a37bcef311acb9",
+      "size_bytes": 77648,
+      "sha256": "6139862deef535a90c3086c0e62edd40697536e40d24be5ca4bb1897d45495d7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1357,8 +1357,8 @@
     },
     {
       "path": "data/ai/foundation_model_readiness.json",
-      "size_bytes": 12627,
-      "sha256": "1aaf0d9bf20a7465fcc472b2373324af867754645719cc17b7b1ec1a0e887c80",
+      "size_bytes": 13047,
+      "sha256": "f75d52cc2ad94adbb75e2a7dfa8c5a8f67fd54f9df656358f2260d40a43eebd5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2089,8 +2089,8 @@
     },
     {
       "path": "data/pakistan/hls_temporal_inventory.json",
-      "size_bytes": 9537712,
-      "sha256": "4612c55c726af44f35c9606f93f6b34e900d78552ccba37ba1917f230a85e6fa",
+      "size_bytes": 9538286,
+      "sha256": "32b22c10720545d6d8b9350e721451c6562a2b2ed5ae32d49496412c501e05b7",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2324,7 +2324,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 258891,
-      "sha256": "624372296bbbd18329bcbcd15a9cc4d546d0340d74d0512163316e09e0f5a5cd",
+      "sha256": "c551eec00838d136b633b831e862c151bb477dabd4696f253e7bc00783239caa",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2431,8 +2431,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 104736,
-      "sha256": "11a45968a1507f91bf0dedac04d9e940e15d05b46e151073c1c0177fe2a9bc24",
+      "size_bytes": 105008,
+      "sha256": "eae3d196b715a93f41da3540fa89f492268f8d0fa6cdd8b6961e29d8616de6b3",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2822,7 +2822,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "fd9197281d598555d81877666e35557d4dd7c1548f73d4f3018fb39859ab0d0e",
+      "sha256": "085a32b32c369c3aa24c975edfb1cd6375a2c081aff8bbefbffa0438da28dcd2",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3853,8 +3853,8 @@
     },
     {
       "path": "docs/HLS_TEMPORAL_INVENTORY.md",
-      "size_bytes": 6896,
-      "sha256": "48920dc9ca079bef5a252a795ba27d4afa29337e5444d99d55dcb8a211a72718",
+      "size_bytes": 6935,
+      "sha256": "e8d06cefe3ce23a7eb72c724734933e838080558a697240f5cfbccf5bcc6f23e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4369,8 +4369,8 @@
     },
     {
       "path": ".github/workflows/hls-temporal-inventory.yml",
-      "size_bytes": 6789,
-      "sha256": "ed63675525df38d312fb23ca4acbf02d162db2c7f7d104465809257e6aa24acd",
+      "size_bytes": 7486,
+      "sha256": "d3b0821339c36ab33770f184b4fbe6b2aeb07994048711e4d16422b4d2bd245e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4921,8 +4921,8 @@
     },
     {
       "path": "tests/test_research_modules_contract.py",
-      "size_bytes": 46005,
-      "sha256": "4ea884afa5f1279fc995829bec812b4ef98bb07ad3de967b3f5c99f46148e17f",
+      "size_bytes": 46310,
+      "sha256": "9b15f81bea59356da91b5dc098cae4eb7b8e87521ff3439523f4b37fbc3e5878",
       "evidence_class_hint": "method_or_documentation"
     },
     {
