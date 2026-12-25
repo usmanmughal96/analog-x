@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "source_id": "nasa_pds_meda_calibrated_environmental",
+  "evidence_state": "metadata_only",
+  "retrieved_at_utc": "2026-12-25T00:00:00Z",
+  "provider": "NASA Planetary Data System / PDS Atmospheres Node",
+  "investigation": "Mars 2020 / Perseverance",
+  "instrument": "Mars Environmental Dynamics Analyzer (MEDA)",
+  "target": "Mars",
+  "collection": {
+    "name": "Mars 2020 MEDA Environmental Calibrated Data Collection",
+    "urn": "urn:nasa:pds:mars2020_meda:data_calibrated_env",
+    "version": "17.0",
+    "doi": "10.17189/1522849",
+    "start_utc": "2021-02-19T09:28:53.967Z",
+    "stop_utc": "2026-09-14T02:47:18.129Z",
+    "scope": "Environmental calibrated data; collection version 17.0 catalogue snapshot"
+  },
+  "access": {
+    "bundle_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/",
+    "inventory_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env/collection_meda_data_calibrated_env_inventory.csv",
+    "pds_collection_url": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn%3Anasa%3Apds%3Amars2020_meda%3Adata_calibrated_env",
+    "meda_instrument_page": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
+    "bundle_readme_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/readme.txt",
+    "inventory_listed_size": "approximately 1.1 MB",
+    "access_state": "PDS index and inventory listing verified; direct retrieval of the CSV inventory failed in the current integration environment; no raw or calibrated science files downloaded or analysed."
+  },
+  "sensor_families": [
+    {
+      "sensor": "wind",
+      "abbreviation": "WIND",
+      "variables": [
+        "wind speed",
+        "wind direction"
+      ],
+      "pre_sol_exclusion": 36,
+      "exclusion_rule": "Do not use before Sol 36 for scientific analysis."
+    },
+    {
+      "sensor": "relative_humidity",
+      "abbreviation": "RHS",
+      "variables": [
+        "relative humidity"
+      ],
+      "pre_sol_exclusion": 63,
+      "exclusion_rule": "Do not use before Sol 63 for scientific analysis."
+    },
+    {
+      "sensor": "air_temperature",
+      "abbreviation": "ATS",
+      "variables": [
+        "air temperature"
+      ]
+    },
+    {
+      "sensor": "thermal_infrared",
+      "abbreviation": "TIRS",
+      "variables": [
+        "surface and atmosphere infrared temperatures",
+        "reflected solar radiation / albedo context"
+      ]
+    },
+    {
+      "sensor": "pressure",
+      "abbreviation": "PS",
+      "variables": [
+        "atmospheric pressure"
+      ]
+    },
+    {
+      "sensor": "radiation_dust",
+      "abbreviation": "RDS",
+      "variables": [
+        "UV radiation indicators",
+        "dust / sky context"
+      ]
+    },
+    {
+      "sensor": "skycam",
+      "abbreviation": "SkyCam",
+      "variables": [
+        "camera images"
+      ],
+      "product_type": "two-dimensional image arrays"
+    }
+  ],
+  "archive_structure": {
+    "environmental_csvs": "One CSV per sensor product per Martian sol, with accompanying PDS4 XML label.",
+    "processing_levels": [
+      "raw",
+      "partially_processed",
+      "calibrated",
+      "derived"
+    ],
+    "guidance": "Use derived products where the archive recommends them and valid columns exist; otherwise use calibrated products. Preserve processing level and version.",
+    "cadence_note": "The README describes a baseline strategy of up to 12 hours per sol at 1 Hz, alternating even/odd hours across sols; actual cadence and data gaps vary."
+  },
+  "mandatory_quality_rules": [
+    "Humidity data before Sol 63 are not considered reliable for scientific analysis.",
+    "Wind data before Sol 36 are not considered reliable for scientific analysis.",
+    "Do not convert empty fields or the 9999999999 sentinel to zero.",
+    "Use the highest version of each product and retain the version decision.",
+    "Check derived data for empty or unreliable intervals and inspect calibrated products where the archive README advises."
+  ],
+  "intended_analog_x_use": "Mars environmental context for process-specific Earth comparisons, especially aeolian/wind/dust and diurnal surface-environment studies. This source does not provide Earth field measurements, regolith strength, route safety or a direct Earth-analogue label.",
+  "integration_gates": [
+    "Retrieve and SHA-256 checksum the collection inventory, bundle README, PDS4 collection XML and relevant SIS documents.",
+    "Build per-sol product manifest with sensor, processing level, version, time span, size and label URI.",
+    "Declare an event/control and seasonal sampling design before inspecting analysis outcomes.",
+    "Retrieve a bounded complete set of per-sol calibrated and recommended derived CSV products.",
+    "Parse each CSV against its XML label and preserve native units, missing values, quality flags and time context.",
+    "Run sensor-specific coverage and QA tests before adding any derived summaries to scientific reports."
+  ],
+  "hard_boundaries": [
+    "Metadata discovery is not payload ingestion.",
+    "Mars atmospheric measurements are not interchangeable with Earth field measurements.",
+    "Cross-body comparisons must account for pressure, density, gravity, grain size, cohesion, atmospheric composition and instrument support.",
+    "MEDA does not measure soil bearing strength or rover trafficability."
+  ]
+}
