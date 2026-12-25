@@ -81,6 +81,8 @@ jobs:
       - name: Test README, seven-slide demo and quantum hardware safety disclosures
         run: |
           python -m unittest tests.test_research_extensions_contract -v
+          python -m unittest tests.test_research_impact_contract -v
+          python -m unittest tests.test_meda_catalog -v
           python -m unittest tests.test_osdr_biology_contract -v
           python -m unittest tests.test_osdr_metadata_acquisition -v
           python -m unittest tests.test_osdr_processed_data -v
