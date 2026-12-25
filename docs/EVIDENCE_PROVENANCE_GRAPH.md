@@ -4,6 +4,11 @@
 
 ## What the graph represents
 
+## December 2026 external-reference update
+
+The registry now includes the established five-release USGS aeolian field-reference bundle, three additional USAP-DC McMurdo/Taylor Valley field datasets with metadata verified but raw payloads not ingested, and a 2 m/pixel LROC NAC Shackleton DTM product whose metadata is verified but raster remains unprocessed. The [external ground-reference register](EXTERNAL_GROUND_REFERENCE_DATA.md) records DOI, license, file listing, sampling support and the limits of each item. These external references do not create ANALOG-X Pakistan site observations or returned reviewer decisions.
+
+
 `data/provenance/evidence_graph.json` contains:
 - 57 source nodes from `data/source_registry.json`
 - 111 unique artifact nodes
