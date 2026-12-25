@@ -36,7 +36,7 @@
     ],
     "additional_2026_usgs_aeolian_references": 2,
     "meda_catalogue_pipeline": {
-      "status": "metadata_only_inventory_audited",
+      "status": "metadata_only_inventory_audited_with_separate_partially_processed_derived_pressure_pilot",
       "pds_collection_version": "17.0",
       "catalogue_snapshot_date": "2026-12-25",
       "versioned_collection_window_utc": {
@@ -54,7 +54,7 @@
         "prefer_derived_products_where_available_and_valid": true,
         "preserve_detector_flags_and_latest_product_versions": true
       },
-      "interpretation": "The PDS collection inventory was successfully retrieved and parsed. Product identifiers and SOL coverage are metadata only; no calibrated sensor CSV measurements have been downloaded or decoded, and no Mars climate summary or Earth-Mars transfer result is claimed.",
+      "interpretation": "The calibrated-environment collection inventory remains metadata-only (11,429 product LIDs). Separately, a three-SOL derived-pressure pilot has decoded 166,248 measurement rows; neither result establishes Mars climatology or Earth–Mars transfer.",
       "collection_version": "17.0",
       "inventory_bytes": 1142900,
       "inventory_sha256": "8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f",
@@ -73,7 +73,70 @@
         "radiation_and_dust": 1860
       },
       "ancillary_geometry_joined": false,
-      "snapshot_file": "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json"
+      "snapshot_file": "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
+      "sensor_measurement_rows_decoded_scope": "calibrated-environment catalogue audit only; the derived-pressure pilot is separately reported below",
+      "derived_pressure_pilot": {
+        "status": "partially_processed",
+        "processing_level": "derived",
+        "sensor": "pressure",
+        "selected_sols": [
+          661,
+          1322,
+          1979
+        ],
+        "product_count": 3,
+        "measurement_rows_decoded": 166248,
+        "csv_and_label_bytes": 9004860,
+        "source_product_integrity": "PDS label file names/sizes and declared MD5 checked; SHA-256 recorded for all CSVs and labels",
+        "pressure_summary_by_sol": [
+          {
+            "sol": 661,
+            "rows": 68175,
+            "median_pa": 728.13,
+            "p05_pa": 706.17,
+            "p95_pa": 743.22,
+            "unexplained_extreme_values": 0,
+            "observation_start_utc": "2022-12-29T08:31:38.375Z",
+            "observation_stop_utc": "2022-12-30T09:11:07.075Z"
+          },
+          {
+            "sol": 1322,
+            "rows": 48152,
+            "median_pa": 696.31,
+            "p05_pa": 681.2,
+            "p95_pa": 708.53,
+            "unexplained_extreme_values": 2,
+            "observation_start_utc": "2024-11-07T12:38:48.740Z",
+            "observation_stop_utc": "2024-11-08T12:47:51.432Z"
+          },
+          {
+            "sol": 1979,
+            "rows": 49921,
+            "median_pa": 685.53,
+            "p05_pa": 673.07,
+            "p95_pa": 700.87,
+            "unexplained_extreme_values": 0,
+            "observation_start_utc": "2026-09-13T14:07:50.423Z",
+            "observation_stop_utc": "2026-09-14T14:47:18.129Z"
+          }
+        ],
+        "quality_findings": [
+          "PRESSURE_UNCERTAINTY is empty in all 166,248 rows; no calibrated fallback is used.",
+          "Two SOL 1322 readings equal 999999999 Pa, not the PDS-documented 9999999999 sentinel; they are retained and flagged as unexplained extremes.",
+          "The PDS label declares PRESSURE_UNCERTAINTY in kelvin; the declaration is preserved verbatim and awaits specialist clarification.",
+          "The derived pressure files contain no quality-flag columns; absence is not interpreted as a good-quality flag."
+        ],
+        "ancillary_geometry_joined": false,
+        "cross_body_transfer_analysis": false,
+        "interpretation": "Actual decoded Mars measurements and a reproducible ingestion process; not a statistically representative Mars climate sample, Earth-Mars transfer result, analogue label, independent validation or rover-operational assessment.",
+        "artifacts": [
+          "data/planetary/meda_pressure_pilot.json",
+          "scripts/ingest_meda_pressure_pilot.py",
+          "tests/test_meda_pressure_pilot.py",
+          "docs/MEDA_PRESSURE_PILOT.md",
+          ".github/workflows/meda-pressure-pilot.yml"
+        ]
+      }
     },
     "antarctic_usap_dataset_references": 6,
     "provenance_graph": {
