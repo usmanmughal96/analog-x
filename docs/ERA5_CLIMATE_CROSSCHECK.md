@@ -2,12 +2,12 @@
 
 **Purpose:** test whether the existing NASA POWER precipitation / humidity shortlist decisions are sensitive to a second, independently produced reanalysis source.
 
-**Current status (25 December 2026):** the initial 13-centre pull processed 13/13 locations with 99.5%+ coverage; 8 NASA POWER/ERA5 decisions agreed and 5 disagreed. The corrected release workflow is being rerun to commit the pinned summary and raw-response checksum. This remains an exploratory stratified source-sensitivity diagnostic, not accuracy or ground-truth validation.
+**Published status (25 December 2026):** the main-branch workflow processed **13/13** predeclared candidate centres, with zero unresolved rows, at least 99.5% daily coverage for every metric, and a verified SHA-256 for the compressed raw response. The 13 sampled decisions contain **8 agreements and 5 disagreements**; all 13 centres use distinct native ERA5 grid cells. This remains an exploratory stratified source-sensitivity diagnostic, not accuracy or ground-truth validation.
 
 **Repository freshness:** the approved Science Library, supplemental index, Prithvi readiness report and source-to-artifact provenance graph were regenerated from the current PR sources during CI. Their stored outputs are versioned in this branch; this update does not change any scientific result or validation status.
 
 **Release gate:** the workflow must process all 13 predeclared candidate centres, achieve at least 99.5% daily coverage for each metric, preserve and SHA-256 verify the compressed raw API response, and retain the no-ground-truth interpretation. An incomplete response remains a CI artifact and must not be described as a completed comparison.\n\n
-**Publication-gate repair:** the report now includes an explicit sentence stating that both reanalysis sources are not ground truth; the offline regression test asserts this wording so a complete data pull cannot fail solely because the disclaimer phrase is absent.
+**Published report:** [Machine-readable summary](../data/validation/era5_climate_crosscheck.json) · [Compressed raw API response](../data/validation/era5_climate_crosscheck_raw.json.gz). The report explicitly states that the two model-based reanalysis products are not ground truth.
 
 ## Why this comparison
 
