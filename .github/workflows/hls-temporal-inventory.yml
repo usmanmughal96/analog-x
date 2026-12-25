@@ -9,6 +9,9 @@ on:
       - "tests/test_hls_temporal_inventory.py"
       - "scripts/sites.json"
       - "docs/HLS_TEMPORAL_INVENTORY.md"
+      - "scripts/build_foundation_model_readiness.py"
+      - "tests/test_research_modules_contract.py"
+      - "data/ai/foundation_model_readiness.json"
   pull_request:
     branches: [main]
     paths:
@@ -17,6 +20,9 @@ on:
       - "tests/test_hls_temporal_inventory.py"
       - "scripts/sites.json"
       - "docs/HLS_TEMPORAL_INVENTORY.md"
+      - "scripts/build_foundation_model_readiness.py"
+      - "tests/test_research_modules_contract.py"
+      - "data/ai/foundation_model_readiness.json"
   workflow_dispatch:
   schedule:
     - cron: "30 3 * * 0"
@@ -41,8 +47,10 @@ jobs:
           python-version: "3.11"
       - name: Compile and test HLS inventory contracts
         run: |
-          python -m py_compile scripts/discover_hls_temporal_inventory.py
+          python -m py_compile scripts/discover_hls_temporal_inventory.py scripts/build_foundation_model_readiness.py
           python -m unittest tests.test_hls_temporal_inventory -v
+          python scripts/build_foundation_model_readiness.py
+          python -m unittest tests.test_research_modules_contract -v
 
   discover:
     if: github.event_name != 'pull_request'
@@ -61,10 +69,32 @@ jobs:
           python-version: "3.11"
       - name: Compile and test HLS inventory contracts
         run: |
-          python -m py_compile scripts/discover_hls_temporal_inventory.py
+          python -m py_compile scripts/discover_hls_temporal_inventory.py scripts/build_foundation_model_readiness.py
           python -m unittest tests.test_hls_temporal_inventory -v
+          python scripts/build_foundation_model_readiness.py
+          python -m unittest tests.test_research_modules_contract -v
       - name: Query NASA CMR-STAC HLS v2.0 metadata
         run: python scripts/discover_hls_temporal_inventory.py
+      - name: Rebuild foundation-model readiness against refreshed HLS and source registry
+        run: python scripts/build_foundation_model_readiness.py
+      - name: Verify HLS metadata is visible to Prithvi readiness without promoting raster inputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          hls = json.loads(Path("data/pakistan/hls_temporal_inventory.json").read_text(encoding="utf-8"))
+          ready = json.loads(Path("data/ai/foundation_model_readiness.json").read_text(encoding="utf-8"))
+          evidence = ready["earth_observation_inventory"]["hls_temporal_metadata_inventory"]
+          assert evidence["present"] is True
+          assert evidence["evidence_state"] == "metadata_only"
+          assert evidence["site_count"] == 4
+          assert evidence["scene_records_across_site_searches"] == hls["scope"]["total_scene_records_across_site_searches"]
+          assert evidence["unique_scene_ids_across_sites"] == hls["scope"]["unique_scene_ids_across_sites"]
+          assert evidence["reflectance_pixels_downloaded"] == 0
+          assert evidence["qa_pixels_decoded"] == 0
+          assert ready["earth_observation_inventory"]["hls_four_frame_chip_manifest"]["present"] is False
+          print(json.dumps(evidence, indent=2))
+          PY
       - name: Enforce metadata-only claim boundaries
         run: |
           python - <<'PY'
@@ -92,6 +122,10 @@ jobs:
           assert source["state"] == "metadata_only"
           print(json.dumps(report["scope"], indent=2))
           PY
-      - name: Commit HLS metadata inventory and provenance source record
+      - name: Commit HLS metadata inventory and synchronized Prithvi readiness
         run: |
-          bash scripts/commit_generated_data.sh             "Add NASA HLS v2 temporal metadata inventory"             data/pakistan/hls_temporal_inventory.json             data/source_registry.json
+          bash scripts/commit_generated_data.sh \
+            "Add NASA HLS v2 temporal inventory and synchronize Prithvi readiness" \
+            data/pakistan/hls_temporal_inventory.json \
+            data/source_registry.json \
+            data/ai/foundation_model_readiness.json
