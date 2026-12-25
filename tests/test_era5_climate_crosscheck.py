@@ -178,6 +178,7 @@ class Era5ClimateCrosscheckTests(unittest.TestCase):
             self.assertIn("synthetic provider diagnostic", report["scope"]["request_error"])
             self.assertEqual(report["request"]["raw_response_sha256"], hashlib.sha256(raw_path.read_bytes()).hexdigest())
             self.assertEqual(report["status"], "unavailable")
+            self.assertIn("not ground truth", report["interpretation"].lower())
 
     def test_cross_source_comparison_counts_disagreements_not_accuracy(self):
         rows = [
