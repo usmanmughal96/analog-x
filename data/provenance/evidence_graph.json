@@ -2,24 +2,24 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "6c5a8967288373e4067d3602a429608a8559e88c",
+  "source_registry_git_blob_sha1": "f4ce490f1e803cb49a1d335cb3dd759a6a7b5069",
   "source_state_definitions": {
-    "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
-    "metadata_only": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
-    "reference_only": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
-    "planned": "Integration or processing is designed but not yet executed/verified.",
-    "unavailable": "An attempted public retrieval/processing failed or no suitable accessible item was found.",
-    "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete.",
     "field_observed_unreviewed": "Field observation was captured but has not passed independent review.",
     "independently_reviewed": "A named independent reviewer approved the observation for the stated scope.",
-    "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
+    "metadata_only": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+    "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record.",
+    "planned": "Integration or processing is designed but not yet executed/verified.",
+    "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
+    "reference_only": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
+    "unavailable": "An attempted public retrieval/processing failed or no suitable accessible item was found.",
+    "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete."
   },
   "summary": {
-    "source_count": 64,
-    "artifact_count": 125,
-    "edge_count": 182,
-    "present_artifact_count": 125,
+    "source_count": 65,
+    "artifact_count": 130,
+    "edge_count": 187,
+    "present_artifact_count": 130,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1395,12 +1395,45 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:nasa_hls_v2_temporal_inventory",
+      "type": "source",
+      "source_id": "nasa_hls_v2_temporal_inventory",
+      "name": "NASA Harmonized Landsat Sentinel-2 v2.0 temporal scene inventory",
+      "provider": "NASA LP DAAC / Earthdata CMR-STAC",
+      "evidence_state": "metadata_only",
+      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+      "data_type": "Landsat 8/9 and Sentinel-2 harmonized 30 m surface-reflectance granule metadata",
+      "resolution": "30 m HLS L30/S30; metadata only, no pixel arrays processed",
+      "coverage": "Four Pakistan candidate research-window reference coordinates; 2018-01-01 to 2026-12-24",
+      "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/",
+      "doi_or_identifier": null,
+      "limitations": [
+        "Metadata-only discovery; no reflectance COG, Fmask/QA raster, spectral index or pixel-level time series was downloaded or computed.",
+        "Search boxes are small buffers around representative coordinates, not verified field boundaries or study polygons.",
+        "Scene-wide eo:cloud_cover is not a pixel-level cloud/shadow mask; use HLS QA/Fmask before analysis.",
+        "L30 and S30 are distinct sensor/product collections; preserve platform, tile, date and processing metadata.",
+        "Earthdata authentication may be required to retrieve protected COG assets; no credentials or access controls are bypassed.",
+        "HLS metadata coverage does not establish ground conditions, mineralogy, soil moisture or planetary analogue validity."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:.github/workflows/era5-climate-crosscheck.yml",
       "type": "artifact",
       "path": ".github/workflows/era5-climate-crosscheck.yml",
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "ec8bbd50ed9c32d42bf3e618c2a7f42ac8b1c15c",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:.github/workflows/hls-temporal-inventory.yml",
+      "type": "artifact",
+      "path": ".github/workflows/hls-temporal-inventory.yml",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "a16a0b1d62197f063824afbc92b1d52d083acc9d",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1900,8 +1933,18 @@
       "path": "data/pakistan",
       "availability": "present",
       "git_object_type": "tree",
-      "git_object_sha1": "3ace13a8337ec14dd1de7b07c4679bd5111a2e11",
-      "descendant_file_count": 21,
+      "git_object_sha1": "c723f4b535f32264004ec27de1377663d85b5a1d",
+      "descendant_file_count": 22,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/pakistan/hls_temporal_inventory.json",
+      "type": "artifact",
+      "path": "data/pakistan/hls_temporal_inventory.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "f9b8742cdb6d4751f2beeb3c29a738108f8429a8",
+      "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
@@ -2330,7 +2373,7 @@
       "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "d05fbb8ee2262da8b08aad0661e3270c6de90f11",
+      "git_object_sha1": "1736144ca38c251a83f35766d2f4083bb6a1bf96",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2351,6 +2394,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "79a0655820ab264c126b75b061c802392c7f5676",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:docs/HLS_TEMPORAL_INVENTORY.md",
+      "type": "artifact",
+      "path": "docs/HLS_TEMPORAL_INVENTORY.md",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "6f6d827235e051325d49a69dd6b5c5e92a332beb",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2545,6 +2598,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:scripts/discover_hls_temporal_inventory.py",
+      "type": "artifact",
+      "path": "scripts/discover_hls_temporal_inventory.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "6837947d599b112f7e298676b7ce8b5e8dd88294",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:scripts/ingest_meda_pressure_pilot.py",
       "type": "artifact",
       "path": "scripts/ingest_meda_pressure_pilot.py",
@@ -2611,6 +2674,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "94f06b456ec252719b8bcd76eba9ab43d8cb6732",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/test_hls_temporal_inventory.py",
+      "type": "artifact",
+      "path": "tests/test_hls_temporal_inventory.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "12aa14892e0511ea6c9cc6bef6baa4ef88950616",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -3917,6 +3990,41 @@
       "id": "declares:nasa_meda_derived_pressure_pilot:docs/MEDA_PRESSURE_PILOT.md",
       "from": "source:nasa_meda_derived_pressure_pilot",
       "to": "artifact:docs/MEDA_PRESSURE_PILOT.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_hls_v2_temporal_inventory:.github/workflows/hls-temporal-inventory.yml",
+      "from": "source:nasa_hls_v2_temporal_inventory",
+      "to": "artifact:.github/workflows/hls-temporal-inventory.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_hls_v2_temporal_inventory:data/pakistan/hls_temporal_inventory.json",
+      "from": "source:nasa_hls_v2_temporal_inventory",
+      "to": "artifact:data/pakistan/hls_temporal_inventory.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_hls_v2_temporal_inventory:docs/HLS_TEMPORAL_INVENTORY.md",
+      "from": "source:nasa_hls_v2_temporal_inventory",
+      "to": "artifact:docs/HLS_TEMPORAL_INVENTORY.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_hls_v2_temporal_inventory:scripts/discover_hls_temporal_inventory.py",
+      "from": "source:nasa_hls_v2_temporal_inventory",
+      "to": "artifact:scripts/discover_hls_temporal_inventory.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:nasa_hls_v2_temporal_inventory:tests/test_hls_temporal_inventory.py",
+      "from": "source:nasa_hls_v2_temporal_inventory",
+      "to": "artifact:tests/test_hls_temporal_inventory.py",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }
