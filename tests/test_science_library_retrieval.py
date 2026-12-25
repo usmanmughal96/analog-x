@@ -71,16 +71,16 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         self.assertEqual(report["evaluation_spec"]["markdown_source_presence_coverage"], 1.0)
 
         at1 = report["metrics_at_k"]["1"]
-        self.assertEqual(at1["retrieved_expected_source_references"], 7)
-        self.assertEqual(at1["micro_recall"], 0.411765)
-        self.assertEqual(at1["macro_case_recall"], 0.422222)
-        self.assertEqual(at1["cases_with_all_expected_sources_in_top_k"], 6)
+        self.assertEqual(at1["retrieved_expected_source_references"], 8)
+        self.assertEqual(at1["micro_recall"], 0.470588)
+        self.assertEqual(at1["macro_case_recall"], 0.488889)
+        self.assertEqual(at1["cases_with_all_expected_sources_in_top_k"], 7)
 
         at3 = report["metrics_at_k"]["3"]
-        self.assertEqual(at3["retrieved_expected_source_references"], 12)
-        self.assertEqual(at3["micro_recall"], 0.705882)
-        self.assertEqual(at3["macro_case_recall"], 0.711111)
-        self.assertEqual(at3["cases_with_all_expected_sources_in_top_k"], 10)
+        self.assertEqual(at3["retrieved_expected_source_references"], 13)
+        self.assertEqual(at3["micro_recall"], 0.764706)
+        self.assertEqual(at3["macro_case_recall"], 0.777778)
+        self.assertEqual(at3["cases_with_all_expected_sources_in_top_k"], 11)
 
         at5 = report["metrics_at_k"]["5"]
         self.assertEqual(at5["retrieved_expected_source_references"], 16)
@@ -98,7 +98,7 @@ class ScienceLibraryRetrievalAuditTests(unittest.TestCase):
         cases = {row["case_id"]: row for row in report["per_case"]}
         diviner_path = "docs/LUNAR_SOUTH_POLE_OPERATIONS_EVIDENCE_PLAN.md"
         self.assertEqual(cases["MOON-DIVINER-001"]["expected_source_ranks_in_top10"][diviner_path], 6)
-        self.assertEqual(cases["GLOBAL-001"]["expected_source_ranks_in_top10"]["README.md"], 4)
+        self.assertEqual(cases["GLOBAL-001"]["expected_source_ranks_in_top10"]["README.md"], 1)
         review_ranks = cases["REVIEW-001"]["expected_source_ranks_in_top10"]
         self.assertEqual(review_ranks["docs/INDEPENDENT_REVIEWER_GUIDE.md"], 1)
         self.assertEqual(review_ranks["docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md"], 2)
