@@ -1,0 +1,108 @@
+name: Ingest bounded NASA MEDA derived-pressure pilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/meda-pressure-pilot.yml"
+      - "scripts/ingest_meda_pressure_pilot.py"
+      - "tests/test_meda_pressure_pilot.py"
+      - "docs/MEDA_PRESSURE_PILOT.md"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/meda-pressure-pilot.yml"
+      - "scripts/ingest_meda_pressure_pilot.py"
+      - "tests/test_meda_pressure_pilot.py"
+      - "docs/MEDA_PRESSURE_PILOT.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  offline-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and test the bounded ingestion parser
+        run: |
+          python -m py_compile scripts/ingest_meda_pressure_pilot.py
+          python -m unittest tests.test_meda_pressure_pilot -v
+
+  ingest:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and test offline parser contracts
+        run: |
+          python -m py_compile scripts/ingest_meda_pressure_pilot.py
+          python -m unittest tests.test_meda_pressure_pilot -v
+      - name: Retrieve and decode the predeclared bounded MEDA sample
+        run: |
+          python scripts/ingest_meda_pressure_pilot.py \
+            --output data/planetary/meda_pressure_pilot.json \
+            --raw-dir /tmp/meda-pressure-pilot-raw
+      - name: Enforce sample, provenance and evidence-state boundaries
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/planetary/meda_pressure_pilot.json").read_text(encoding="utf-8"))
+          assert report["status"] == "partially_processed"
+          assert report["sampling_design"]["selected_sols"] == [661, 1322, 1979]
+          assert report["sampling_design"]["representative_of_mars_climate"] is False
+          assert report["processing"]["product_count"] == 3
+          assert report["processing"]["measurement_rows_decoded"] > 0
+          assert report["processing"]["ancillary_geometry_joined"] is False
+          assert report["processing"]["cross_body_transfer_analysis"] is False
+          for product in report["products"]:
+              assert product["processing_level"] == "derived"
+              assert product["sensor"] == "pressure"
+              assert product["csv_summary"]["row_count"] > 0
+              assert product["csv_file"]["sha256"]
+              assert product["label_file"]["sha256"]
+          print(json.dumps({
+              "status": report["status"],
+              "selected_sols": report["sampling_design"]["selected_sols"],
+              "decoded_rows": report["processing"]["measurement_rows_decoded"],
+              "downloaded_bytes": report["processing"]["downloaded_csv_and_label_bytes"],
+              "pressure_summary_by_sol": report["pressure_summary_by_sol"],
+          }, indent=2))
+          PY
+      - name: Preserve raw PDS products and labels as a bounded CI artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-meda-derived-pressure-pilot-${{ github.run_id }}
+          path: |
+            /tmp/meda-pressure-pilot-raw/*
+            data/planetary/meda_pressure_pilot.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit the audited pilot report
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Add bounded NASA MEDA derived-pressure ingestion pilot" \
+            data/planetary/meda_pressure_pilot.json
