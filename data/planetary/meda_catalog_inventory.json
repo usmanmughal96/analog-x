@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "metadata_only",
+  "generated_at_utc": "2026-12-25T18:25:00+05:00",
+  "source": {
+    "title": "Mars Environmental Dynamics Analyzer (MEDA) calibrated environmental products",
+    "provider": "NASA Planetary Data System, Atmospheres Node",
+    "instrument_platform": "MEDA on NASA Perseverance / Mars 2020 rover",
+    "doi": "10.17189/1522849",
+    "catalogue_page": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
+    "archive_root": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env",
+    "collection_inventory_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env/collection_meda_data_calibrated_env_inventory.csv",
+    "collection_xml_url": "https://atmos.nmsu.edu/PDS/data/PDS4/Mars2020/mars2020_meda/data_calibrated_env/collection_meda_data_calibrated_env.xml",
+    "full_calibrated_collection_size_listed_by_pds": "10 GB",
+    "documented_variables": [
+      "air temperature",
+      "surface temperature",
+      "pressure",
+      "relative humidity",
+      "wind",
+      "solar and infrared radiation",
+      "dust-related measurements"
+    ]
+  },
+  "retrieval": {
+    "inventory_downloaded": false,
+    "inventory_bytes": 0,
+    "inventory_sha256": null,
+    "unique_product_lids": 0,
+    "distinct_sol_count": 0,
+    "sol_range": null,
+    "sensor_product_counts": {
+      "air_temperature": 0,
+      "pressure": 0,
+      "relative_humidity": 0,
+      "wind": 0,
+      "thermal_infrared": 0,
+      "radiation_and_dust": 0
+    },
+    "note": "Initial repository placeholder. The first scheduled or manually dispatched workflow must retrieve the public PDS collection inventory before counts are reported."
+  },
+  "science_payload": {
+    "calibrated_sensor_measurement_files_downloaded": 0,
+    "measurement_rows_decoded": 0,
+    "spice_or_ancillary_geometry_joined": false,
+    "scientific_summaries_generated": false,
+    "interpretation": "No calibrated MEDA measurement file has been downloaded or decoded by ANALOG-X."
+  },
+  "limitations": [
+    "MEDA is a local rover environmental instrument suite at the Perseverance site, not a global Mars weather network.",
+    "A PDS product inventory lists product identifiers; it is not the sensor measurement values.",
+    "Calibration labels, per-detector flags, units, timing and ancillary geometry must be checked before scientific analysis.",
+    "Catalogue metadata does not create Earth–Mars validation, Pakistan field observations, expert decisions or mission-safety evidence."
+  ]
+}
