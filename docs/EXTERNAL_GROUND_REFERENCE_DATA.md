@@ -42,7 +42,7 @@ Three further USAP Data Center datasets provide complementary measurements from 
 
 All three USAP records state **CC BY 4.0**. Cite and attribute the source record before any later reuse. The measured variables and sampling designs are valuable for designing cold-desert soil, moisture, salinity and geochemistry campaigns. They are not measurements of the Pakistan candidates, not planetary labels and not expert reviews of ANALOG-X.
 
-The [USAP Antarctic Earth Sciences project record](https://www.usap-dc.org/view/project/p0010286) lists a broader collection of datasets from the same research programme, including water-track and adjacent dry-soil biogeochemistry, field capacity, depth-to-refusal and drone-borne visible-to-near-infrared reflectance. These are promising follow-on references; they are not represented as integrated ANALOG-X data in this release.
+The [USAP Antarctic Earth Sciences project record](https://www.usap-dc.org/view/project/p0010286) lists a broader research programme. ANALOG-X now has **six metadata-verified USAP records** in its inventory: three core soil/water/geochemistry references and three additional reflectance, water-activity/perchlorate and field-capacity references. All six raw payloads remain un-ingested; provider metadata and file listings are not presented as processed measurements.
 
 ## 2A. Three additional USAP-DC datasets for wet/dry cold-desert process research
 
@@ -69,7 +69,7 @@ These releases can deepen process-method comparisons, but the industrial/mining 
 
 ## 2C. NASA Perseverance MEDA archive: catalogue audit, not yet sensor ingestion
 
-The new [NASA PDS MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md) audits the calibrated-environment collection inventory. The PDS catalogue lists a 10 GB calibrated collection spanning the Perseverance rover's local environment. The first integration stage is intentionally limited to inventory metadata and sensor/SOL product coverage. The current committed report is an initial metadata-only placeholder until the scheduled or manual workflow retrieves the PDS4 inventory. **No MEDA measurement rows have yet been downloaded or decoded by this pipeline.**
+The [NASA PDS MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md) audits the calibrated-environment collection inventory. The PDS catalogue lists a 10 GB calibrated collection; version 17.0 was observed on 25 December 2026 with collection product dates 19 February 2021–14 September 2026. The instrument stream is described as ongoing. The current committed report remains an initial metadata-only placeholder: inventory retrieval has not yet succeeded, and **no MEDA product LIDs, per-SOL sensor files or measurement rows are currently recorded as ingested by ANALOG-X**. The documented humidity-before-Sol-63 and wind-before-Sol-36 exclusions are now part of the intake specification.
 
 The inventory audit is designed to select a bounded set of sols for the subsequent calibrated-product pilot, preserve sensor families and PDS product identifiers, and prevent catalogue identifiers being mistaken for observations. MEDA is a local rover-site record, not a global Mars weather network.
 
@@ -104,7 +104,7 @@ The release gate is still blocked until the owner completes the required data-ha
 
 Use this summary:
 
-> ANALOG-X already integrates and reproducibly analyses five public USGS field-data releases (18 checksummed CSVs), and now documents three further metadata-verified Antarctic field datasets for soil sensors, water chemistry and soil geochemistry. It separates external field-study measurements from project-owned Pakistan observations, which remain uncollected. Its terrain evidence is multi-scale: 30 m Earth diagnostics, a local ~1 m HiRISE Mars DTM, ~20 m CTX DTM windows, a 5 m interpolated lunar LOLA surface and a catalogued 2 m LROC NAC product, while retaining ~925 m as the matched Earth–planetary comparison support. No independent reviewer decisions, candidate accuracy, rover traversability or safety certification are claimed.
+> ANALOG-X already integrates and reproducibly analyses five public USGS field-data releases (18 checksummed CSVs), and catalogs six metadata-verified USAP Antarctic datasets spanning soil sensors, water chemistry, soil geochemistry, drone reflectance and field capacity. All six USAP raw payloads remain un-ingested. It separates external field-study measurements from project-owned Pakistan observations, which remain uncollected. Its terrain evidence is multi-scale: 30 m Earth diagnostics, a local ~1 m HiRISE Mars DTM, ~20 m CTX DTM windows, a 5 m interpolated lunar LOLA surface and a catalogued 2 m LROC NAC product, while retaining ~925 m as the matched Earth–planetary comparison support. No independent reviewer decisions, candidate accuracy, rover traversability or safety certification are claimed.
 
 Machine-readable companion: [external ground-reference inventory](../data/validation/external_ground_reference_inventory.json). Canonical source states remain in [source_registry.json](../data/source_registry.json) and the live reviewer gate remains in [independent-review release readiness](../data/validation/independent_review_release_readiness.json).
 
