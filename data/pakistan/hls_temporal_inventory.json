@@ -1,11 +1,11 @@
 {
   "api": "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/search",
   "collections": [
-    "HLSL30.v2.0",
-    "HLSS30.v2.0"
+    "HLSL30_2.0",
+    "HLSS30_2.0"
   ],
   "evidence_state": "metadata_only",
-  "generated_at_utc": "2026-12-25T18:22:01+00:00",
+  "generated_at_utc": "2026-12-25T18:24:44+00:00",
   "interpretation": "Acquisition metadata and potential multi-date HLS coverage around four Pakistan reference coordinates only; not a processed spectral time series, pixel-level cloud-screen, material classification, JEPA result or candidate validation.",
   "next_processing_gate": "Select a seasonally and sensor-balanced date sample; retrieve COGs only with authorised Earthdata access; mask cloud, shadow, snow and invalid pixels using HLS QA/Fmask; harmonize chips to a fixed 30 m grid; preserve missingness; freeze a geographic-temporal holdout before JEPA/Prithvi inference.",
   "product_description": "Harmonized Landsat Sentinel-2 v2.0 L30/S30 surface reflectance products at 30 m.",
@@ -38,8 +38,8 @@
       "bbox_padding_degrees": 0.05,
       "catalogue_api": "NASA CMR-STAC search",
       "collections": [
-        "HLSL30.v2.0",
-        "HLSS30.v2.0"
+        "HLSL30_2.0",
+        "HLSS30_2.0"
       ],
       "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
       "country": "Pakistan",
@@ -51905,7 +51905,7 @@
             "tile_id": "T41RMM"
           }
         ],
-        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage and lowest mean scene cloud cover. This is acquisition triage only.",
+        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage, the most recent complete season-year, and lowest mean scene cloud cover. This is acquisition triage only.",
         "status": "four_season_low_scene_cloud_candidate_set",
         "tile_id": "T41RMM"
       },
@@ -51917,8 +51917,8 @@
       "bbox_padding_degrees": 0.05,
       "catalogue_api": "NASA CMR-STAC search",
       "collections": [
-        "HLSL30.v2.0",
-        "HLSS30.v2.0"
+        "HLSL30_2.0",
+        "HLSS30_2.0"
       ],
       "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
       "country": "Pakistan",
@@ -154419,7 +154419,7 @@
             "tile_id": "T41RMM"
           }
         ],
-        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage and lowest mean scene cloud cover. This is acquisition triage only.",
+        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage, the most recent complete season-year, and lowest mean scene cloud cover. This is acquisition triage only.",
         "status": "four_season_low_scene_cloud_candidate_set",
         "tile_id": "T41RMM"
       },
@@ -154431,8 +154431,8 @@
       "bbox_padding_degrees": 0.05,
       "catalogue_api": "NASA CMR-STAC search",
       "collections": [
-        "HLSL30.v2.0",
-        "HLSS30.v2.0"
+        "HLSL30_2.0",
+        "HLSS30_2.0"
       ],
       "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
       "country": "Pakistan",
@@ -309683,7 +309683,7 @@
             "tile_id": "T43SEV"
           }
         ],
-        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage and lowest mean scene cloud cover. This is acquisition triage only.",
+        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage, the most recent complete season-year, and lowest mean scene cloud cover. This is acquisition triage only.",
         "status": "partial_or_cloud_limited_candidate_set",
         "tile_id": "T43SEV"
       },
@@ -309695,8 +309695,8 @@
       "bbox_padding_degrees": 0.05,
       "catalogue_api": "NASA CMR-STAC search",
       "collections": [
-        "HLSL30.v2.0",
-        "HLSS30.v2.0"
+        "HLSL30_2.0",
+        "HLSS30_2.0"
       ],
       "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
       "country": "Pakistan",
@@ -361697,7 +361697,7 @@
             "tile_id": "T41RMN"
           }
         ],
-        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage and lowest mean scene cloud cover. This is acquisition triage only.",
+        "selection_method": "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to the following DJF season-year; choose the lowest scene-level cloud-cover scene per season; prefer the group with the most seasons below the threshold, then the greatest season coverage, the most recent complete season-year, and lowest mean scene cloud cover. This is acquisition triage only.",
         "status": "four_season_low_scene_cloud_candidate_set",
         "tile_id": "T41RMN"
       },
