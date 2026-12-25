@@ -4,13 +4,13 @@
 
 ## Why HLS
 
-NASA Harmonized Landsat Sentinel-2 (HLS) v2.0 provides stackable 30 m L30 (Landsat 8/9) and S30 (Sentinel-2) surface-reflectance products. NASA exposes the collections through CMR and CMR-STAC for scripted spatiotemporal discovery. See the NASA HLS data access page at https://hls.gsfc.nasa.gov/data-access-and-tools/ and the NASA CMR-STAC discovery guide at https://nasa-openscapes.github.io/earthdata-cloud-cookbook/external/data_discovery_cmr-stac_api.html.
+NASA Harmonized Landsat Sentinel-2 (HLS) v2.0 provides stackable 30 m L30 (Landsat 8/9) and S30 (Sentinel-2) surface-reflectance products. NASA exposes the collections through CMR and CMR-STAC for scripted spatiotemporal discovery. The pipeline tries CMR-STAC first and falls back to the documented CMR granule-search REST endpoint with the collection entry IDs HLSL30_2.0 and HLSS30_2.0 if the STAC provider is unavailable. See the NASA HLS data access page at https://hls.gsfc.nasa.gov/data-access-and-tools/ and the NASA CMR-STAC discovery guide at https://nasa-openscapes.github.io/earthdata-cloud-cookbook/external/data_discovery_cmr-stac_api.html.
 
 ## Search design
 
 The workflow queries HLSL30.v2.0 and HLSS30.v2.0 for four Pakistan research-window reference coordinates: Koh-i-Sultan / Chagai, Chagai small playas near Nok Kundi, Hamun-i-Mashkel playa, and Hispar Glacier / Karakoram.
 
-It uses a small 0.05-degree buffer around each published reference coordinate, not a surveyed site polygon. The query window is 1 January 2018 through 24 December 2026. Each record keeps the CMR item identifier, acquisition date, collection, platform, tile identifier if available, scene-level cloud-cover property, item URL and available asset keys.
+It uses a small 0.05-degree buffer around each published reference coordinate, not a surveyed site polygon. The query window is 1 January 2018 through 24 December 2026. Each record keeps the CMR item/granule identifier, acquisition date, collection, platform where supplied, tile identifier if available, scene-level cloud-cover property, item URL and available asset keys. The report records whether STAC or the CMR REST fallback supplied each site's catalogue result.
 
 ## Quality and interpretation boundaries
 
