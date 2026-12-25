@@ -22,7 +22,7 @@ It uses a small 0.05-degree buffer around each published reference coordinate, n
 
 ## Four-season acquisition candidate sets
 
-The inventory now derives a **metadata-only four-season candidate set** for each reference window. It groups scene records by season-year, MGRS tile and HLS collection; December is assigned to the following DJF season-year so the winter group spans December–February. Within each group it selects the lowest scene-level cloud-cover record for DJF, MAM, JJA and SON, then ranks groups by the number of seasons below the 20% scene-cloud threshold, four-season coverage and mean scene-level cloud cover.
+The inventory now derives a **metadata-only four-season candidate set** for each reference window. It groups scene records by season-year, MGRS tile and HLS collection; December is assigned to the following DJF season-year so the winter group spans December–February. Within each group it selects the lowest scene-level cloud-cover record for DJF, MAM, JJA and SON, then ranks groups by the number of seasons below the 20% scene-cloud threshold, four-season coverage, the most recent complete season-year, and mean scene-level cloud cover.
 
 The resulting four scene IDs per site are **retrieval candidates only**. A candidate set can be seasonally complete while one season still has high scene-level cloud metadata. This is intentionally reported as a partial/cloud-limited candidate set rather than silently accepted. Scene-level cloud is not a pixel-level Fmask/QA result, and the selected records are not yet image chips.
 
