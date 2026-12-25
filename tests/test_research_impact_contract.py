@@ -28,10 +28,10 @@ class ResearchImpactContractTests(unittest.TestCase):
         provenance = footprint["provenance_graph"]
         source_registry = json.loads((ROOT / "data/source_registry.json").read_text(encoding="utf-8"))
         self.assertEqual(provenance["registered_sources"], len(source_registry["sources"]))
-        self.assertEqual(provenance["registered_sources"], 64)
-        self.assertEqual(provenance["unique_artifact_paths"], 125)
-        self.assertEqual(provenance["declared_artifact_links"], 182)
-        self.assertEqual(provenance["present_artifact_paths"], 125)
+        self.assertEqual(provenance["registered_sources"], 65)
+        self.assertEqual(provenance["unique_artifact_paths"], 130)
+        self.assertEqual(provenance["declared_artifact_links"], 187)
+        self.assertEqual(provenance["present_artifact_paths"], 130)
         self.assertEqual(provenance["missing_artifact_paths"], 0)
         meda = footprint["meda_catalogue_pipeline"]
         self.assertEqual(meda["pds_collection_version"], "17.0")
@@ -61,11 +61,12 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn('"./research-impact.html"', service_worker)
         index_page = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="./research-impact.html"', index_page)
-        self.assertIn("125/125", html)
-        self.assertIn("64", html)
+        self.assertIn("130/130", html)
+        self.assertIn("65", html)
         self.assertIn("11,429 · 1,862", html)
-        self.assertIn("64 · 125/125", html)
+        self.assertIn("65 · 130/130", html)
         self.assertIn("166,248", html)
+        self.assertIn("6,646 / 5,691", html)
         self.assertIn("calibrated collection is not claimed as decoded", html)
         self.assertNotIn("impact proven worldwide", html)
         self.assertNotIn("nasa endorsed", html)
@@ -82,6 +83,7 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn("Worldwide downstream adoption is not yet verified", slides[6])
         self.assertIn("catalogue audit records 11,429 product IDs across 1,862 sols", slides[6])
         self.assertIn("166,248 rows across SOL 661, 1322 and 1979", slides[6])
+        self.assertIn("6,646 search records / 5,691 unique scene IDs", slides[6])
         self.assertIn("NASADEM vs Copernicus GLO-30", slides[6])
 
 
