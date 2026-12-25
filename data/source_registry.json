@@ -1257,6 +1257,93 @@
         "OSDR biology is kept out of planetary terrain rankings, candidate labels and ATFA scores.",
         "Lunar simulants, ISS microgravity, animal models and human-derived in-vitro chips are distinct evidence classes and are not interchangeable with lunar/Martian surface conditions."
       ]
+    },
+    {
+      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
+      "name": "USAP-DC: McMurdo Dry Valleys water-track soil temperature, moisture and electrical conductivity",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "state": "metadata_only",
+      "data_type": "In-situ soil sensor observations (temperature, volumetric moisture, electrical conductivity)",
+      "resolution": "Point sensors at 0, 10, 20 and 30 cm depth; 2-minute summer and hourly winter cadence",
+      "coverage": "Taylor, Wright and Beacon Valleys, Antarctica; seasonally wetted water tracks and adjacent dry inter-track soils; observation interval 2022-12-18 to 2025-01-19",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "url": "https://www.usap-dc.org/view/dataset/602028",
+      "doi_or_identifier": "10.15784/602028",
+      "license": "CC BY 4.0",
+      "retrieval_status": "Metadata verified on USAP-DC; 3.3 MB ZIP g080_ground_sensor_data.zip is listed with MD5 cad4c27d74f8becc4d8bd6840fb31f7f. Download interface requires reCAPTCHA; payload has not been ingested or checksum-verified by ANALOG-X.",
+      "limitations": [
+        "Published Antarctic field data, not ANALOG-X observations and not Pakistan site measurements.",
+        "Metadata and file listing are verified; raw ZIP payload is not committed or analysed in this repository.",
+        "Use for external cold-desert process context and field-method planning only; it does not validate the Pakistan candidates or establish Martian equivalence."
+      ]
+    },
+    {
+      "id": "usap_mcmurdo_surface_water_geochemistry_601703",
+      "name": "USAP-DC: Surface Water Geochemistry from the McMurdo Dry Valleys",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "state": "metadata_only",
+      "data_type": "Major-ion geochemistry of surface and near-surface water determined by ion chromatography",
+      "resolution": "Source sampling locations and water types; no gridded raster resolution",
+      "coverage": "McMurdo Dry Valleys, Antarctica; snow/ice melt, streams/rivers, water-track groundwater, ponds and lakes",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "url": "https://www.usap-dc.org/view/dataset/601703",
+      "doi_or_identifier": "10.15784/601703",
+      "license": "CC BY 4.0",
+      "retrieval_status": "Metadata verified; USAP-DC lists wt_chem.csv (80.8 kB), MD5 86d44b1e6914a86410d37ca03b2def70. Download requires reCAPTCHA; raw file is not ingested.",
+      "limitations": [
+        "External Antarctic measurements, not ANALOG-X or Pakistan candidate-site observations.",
+        "CSV values have not been downloaded or reprocessed by this repository.",
+        "Do not infer mineralogy, water availability or planetary resource presence from this reference alone."
+      ]
+    },
+    {
+      "id": "usap_taylor_valley_soil_aluminum_601946",
+      "name": "USAP-DC: Soil aluminum concentrations from Taylor Valley, Antarctica",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "state": "metadata_only",
+      "data_type": "Near-surface acid-soluble soil aluminum measured photometrically using Aluminon",
+      "resolution": "Soil samples from 0–40 cm depth; sample-point support, not a raster",
+      "coverage": "Wetland and dry inter-track soils in Taylor Valley, McMurdo Dry Valleys; sampled 2022–2023",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "url": "https://www.usap-dc.org/view/dataset/601946",
+      "doi_or_identifier": "10.15784/601946",
+      "license": "CC BY 4.0",
+      "retrieval_status": "Metadata verified; USAP-DC lists al_data_submit.csv (22.7 kB), MD5 9851db5cf1bb7e9dedac034443483fc5. Download requires reCAPTCHA; raw file is not ingested.",
+      "limitations": [
+        "External Antarctic laboratory measurements, not ANALOG-X or Pakistan candidate-site observations.",
+        "Laboratory method and depth are recorded in repository metadata; raw concentrations are not analysed here.",
+        "Acid-soluble aluminum is not a direct mineral identification or planetary analogue label."
+      ]
+    },
+    {
+      "id": "lroc_nac_shackleton_esa_lander_dtm_sr12",
+      "name": "LROC NAC DTM — Shackleton Crater Rim Potential Landing Site for ESA Lunar Lander (SR12)",
+      "provider": "Lunar Reconnaissance Orbiter Camera / LROC Data Node",
+      "state": "metadata_only",
+      "data_type": "Narrow Angle Camera stereo-derived digital terrain model (32-bit GeoTIFF)",
+      "resolution": "2.00 m/pixel product scale",
+      "coverage": "Metadata footprint 180.82–226.62°E longitude and 89.84–89.63°S latitude; Shackleton Crater Rim / ESA lunar-lander study area",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_ESALL_SR12",
+      "doi_or_identifier": "NAC_DTM_ESALL_SR12",
+      "retrieval_status": "Product metadata and download listing verified; 23.86 MB GeoTIFF is listed. Raster has not been downloaded, co-registered to Site04, decoded or independently QA-processed by ANALOG-X.",
+      "limitations": [
+        "Bounding-box coverage does not prove overlap with the exact Site04 AOI or valid pixel support.",
+        "Do not merge this product with the NASA 5 m LOLA interpolated grid without coordinate, vertical-reference, overlap, nodata and registration checks.",
+        "2 m posting is not sufficient by itself for landing/rover safety; vehicle-specific hazard assessment and independent validation remain required."
+      ]
     }
   ]
 }
