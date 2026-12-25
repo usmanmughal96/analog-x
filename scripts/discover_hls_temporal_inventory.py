@@ -391,6 +391,53 @@ def build_seasonal_candidate_set(scenes: list[dict[str, Any]],
     }
 
 
+def summarize_seasonal_candidate_overlap(site_results: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Count selected seasonal scene slots and exact cross-site granule reuse."""
+    candidate_ids_by_site: dict[str, list[str]] = {}
+    for site_id, site_result in sorted(site_results.items()):
+        seasonal = site_result.get("seasonal_candidate_set", {})
+        ids = [
+            row["scene_id"]
+            for row in seasonal.get("seasons", [])
+            if isinstance(row, dict) and isinstance(row.get("scene_id"), str)
+        ]
+        candidate_ids_by_site[site_id] = ids
+
+    all_ids = [
+        scene_id
+        for ids in candidate_ids_by_site.values()
+        for scene_id in ids
+    ]
+    unique_ids = sorted(set(all_ids))
+    shared_by_pair: dict[str, dict[str, Any]] = {}
+    site_ids = sorted(candidate_ids_by_site)
+    for index, left in enumerate(site_ids):
+        left_ids = set(candidate_ids_by_site[left])
+        for right in site_ids[index + 1:]:
+            shared = sorted(left_ids.intersection(candidate_ids_by_site[right]))
+            if shared:
+                key = f"{left}__{right}"
+                shared_by_pair[key] = {
+                    "left_site_id": left,
+                    "right_site_id": right,
+                    "shared_scene_count": len(shared),
+                    "shared_scene_ids": shared,
+                }
+
+    return {
+        "candidate_frame_slots": len(all_ids),
+        "unique_scene_ids": len(unique_ids),
+        "duplicate_site_slots": len(all_ids) - len(unique_ids),
+        "site_pairs_with_shared_scenes": len(shared_by_pair),
+        "shared_scene_ids_by_site_pair": shared_by_pair,
+        "interpretation": (
+            "Candidate frame slots count site-season assignments. Unique scene IDs "
+            "deduplicate identical NASA HLS granules across sites; shared scenes are "
+            "not independent observations for multiple sites."
+        ),
+    }
+
+
 def search_site(site_id: str, site: dict[str, Any], client: Any,
                 start: str = START_DATETIME, end: str = END_DATETIME,
                 page_limit: int = PAGE_LIMIT, max_pages: int = MAX_PAGES_PER_SITE) -> dict[str, Any]:
@@ -454,7 +501,7 @@ def search_site(site_id: str, site: dict[str, Any], client: Any,
     }
 
 
-def update_registry(registry_path: Path, generated_at: str, total_scenes: int) -> None:
+def update_registry(registry_path: Path, generated_at: str, total_scenes: int, seasonal_summary: dict[str, Any] | None = None) -> None:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     sources = registry.get("sources")
     if not isinstance(sources, list):
@@ -478,6 +525,12 @@ def update_registry(registry_path: Path, generated_at: str, total_scenes: int) -
     source["state"] = "metadata_only"
     source["last_retrieved_utc"] = generated_at
     source["scene_count"] = total_scenes
+    source["collections"] = list(COLLECTIONS)
+    if seasonal_summary is not None:
+        source["seasonal_candidate_frame_slots"] = seasonal_summary["candidate_frame_slots"]
+        source["seasonal_candidate_unique_scene_ids"] = seasonal_summary["unique_scene_ids"]
+        source["seasonal_candidate_duplicate_site_slots"] = seasonal_summary["duplicate_site_slots"]
+        source["site_pairs_with_shared_candidate_scenes"] = seasonal_summary["site_pairs_with_shared_scenes"]
     source["artifacts"] = sorted(set(source.get("artifacts", [])) | {
         "scripts/discover_hls_temporal_inventory.py", "tests/test_hls_temporal_inventory.py",
         ".github/workflows/hls-temporal-inventory.yml", "data/pakistan/hls_temporal_inventory.json",
@@ -508,6 +561,7 @@ def run(sites_path: Path = ROOT / "scripts/sites.json", output_path: Path = DEFA
         if site_results[site_id]["pagination_truncated"]:
             raise RuntimeError(f"HLS catalogue search reached page cap for {site_id}; refusing partial publication")
     total_scenes = sum(x["scene_count"] for x in site_results.values())
+    overlap_summary = summarize_seasonal_candidate_overlap(site_results)
     report = {
         "schema_version": "1.0.0", "project": "ANALOG-X", "evidence_state": "metadata_only",
         "generated_at_utc": generated_at, "provider": "NASA LP DAAC / Earthdata Common Metadata Repository",
@@ -523,14 +577,18 @@ def run(sites_path: Path = ROOT / "scripts/sites.json", output_path: Path = DEFA
             "metadata_only_seasonal_candidate_frames": sum(x["seasonal_candidate_set"]["candidate_frame_count"] for x in site_results.values()),
             "sites_with_four_season_metadata_candidates": sum(x["seasonal_candidate_set"]["candidate_frame_count"] == 4 for x in site_results.values()),
             "sites_with_four_low_scene_cloud_candidates": sum(x["seasonal_candidate_set"]["low_scene_cloud_frame_count"] == 4 for x in site_results.values()),
-            "seasonal_candidate_frames": sum(x["seasonal_candidate_set"]["candidate_frame_count"] for x in site_results.values())},
+            "seasonal_candidate_frames": overlap_summary["candidate_frame_slots"],
+            "seasonal_candidate_unique_scene_ids": overlap_summary["unique_scene_ids"],
+            "seasonal_candidate_duplicate_site_slots": overlap_summary["duplicate_site_slots"],
+            "site_pairs_with_shared_candidate_scenes": overlap_summary["site_pairs_with_shared_scenes"]},
+        "seasonal_candidate_overlap": overlap_summary,
         "interpretation": "Acquisition metadata and potential multi-date HLS coverage around four Pakistan reference coordinates only; not a processed spectral time series, pixel-level cloud-screen, material classification, JEPA result or candidate validation.",
         "sites": site_results,
         "next_processing_gate": "Select a seasonally and sensor-balanced date sample; retrieve COGs only with authorised Earthdata access; mask cloud, shadow, snow and invalid pixels using HLS QA/Fmask; harmonize chips to a fixed 30 m grid; preserve missingness; freeze a geographic-temporal holdout before JEPA/Prithvi inference."
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    update_registry(registry_path, generated_at, total_scenes)
+    update_registry(registry_path, generated_at, total_scenes, overlap_summary)
     return report
 
 
