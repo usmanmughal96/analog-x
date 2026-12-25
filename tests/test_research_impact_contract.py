@@ -61,7 +61,7 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn('"./research-impact.html"', service_worker)
         index_page = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="./research-impact.html"', index_page)
-        self.assertIn("120/120", html)
+        self.assertIn("125/125", html)
         self.assertIn("64", html)
         self.assertIn("11,429 · 1,862", html)
         self.assertIn("64 · 125/125", html)
