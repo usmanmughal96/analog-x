@@ -101,6 +101,8 @@
         "data/validation/era5_climate_crosscheck.json",
         "data/validation/era5_climate_crosscheck_raw.json.gz"
       ],
+      "classification_agreements": 8,
+      "classification_disagreements": 5,
       "coverage": "A bounded sample of all current NASA POWER climate-proxy failures plus four systematically spaced pass controls for each target (13 candidate-window centres total)",
       "data_type": "Daily gridded atmospheric reanalysis source-sensitivity diagnostic",
       "doi_or_identifier": "Copernicus ERA5 reanalysis; Open-Meteo Historical Weather API /v1/archive",
@@ -115,16 +117,14 @@
         "This source cannot create project-specific field observations, independent reviewer decisions or binary analogue labels."
       ],
       "name": "Copernicus ERA5 independent climate-source cross-check",
+      "processed_candidate_centres": 13,
       "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
       "resolution": "ERA5 native 0.25-degree grid (~25 km); daily aggregation; no DEM elevation downscaling",
+      "sampled_candidate_centres": 13,
       "state": "processed",
       "temporal_coverage": "2001-01-01 through 2025-12-31; selected to match the current NASA POWER 25-year climatology period",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "sampled_candidate_centres": 13,
-      "processed_candidate_centres": 13,
-      "classification_agreements": 8,
-      "classification_disagreements": 5,
-      "unique_era5_grid_cells": 13
+      "unique_era5_grid_cells": 13,
+      "url": "https://open-meteo.com/en/docs/historical-weather-api"
     },
     {
       "artifacts": [],
@@ -1530,7 +1530,7 @@
       "coverage": "Four Pakistan candidate research-window reference coordinates; 2018-01-01 to 2026-12-24",
       "data_type": "Landsat 8/9 and Sentinel-2 harmonized 30 m surface-reflectance granule metadata",
       "id": "nasa_hls_v2_temporal_inventory",
-      "last_retrieved_utc": "2026-12-25T17:39:52+00:00",
+      "last_retrieved_utc": "2026-12-25T18:22:01+00:00",
       "limitations": [
         "Metadata-only discovery; no reflectance COG, Fmask/QA raster, spectral index or pixel-level time series was downloaded or computed.",
         "Search boxes are small buffers around representative coordinates, not verified field boundaries or study polygons.",
