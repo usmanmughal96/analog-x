@@ -1,8 +1,11 @@
+import io
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
+import urllib.error
 from pathlib import Path
-from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, search_site, site_bbox, update_registry
+from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, CMRClient, search_site, site_bbox, update_registry
 
 
 class FakeClient:
@@ -59,6 +62,29 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         client=FakeClient([{"type":"FeatureCollection","features":[{"id":"bad","properties":{}}],"links":[]}])
         with self.assertRaises(ValueError):
             search_site("koh",self.site,client)
+    def test_cmr_retries_transient_502_then_succeeds(self):
+        class Response:
+            status = 200
+            headers = {}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self, limit):
+                return b'{"type":"FeatureCollection","features":[],"links":[]}'
+
+        transient = urllib.error.HTTPError(
+            "https://example.invalid/stac", 502, "Bad Gateway", {}, io.BytesIO(b"temporary")
+        )
+        with patch(
+            "scripts.discover_hls_temporal_inventory.urllib.request.urlopen",
+            side_effect=[transient, Response()],
+        ) as mocked, patch("scripts.discover_hls_temporal_inventory.time.sleep") as sleep:
+            page = CMRClient(timeout=2).get_json("https://example.invalid/stac")
+        self.assertEqual(page["features"], [])
+        self.assertEqual(mocked.call_count, 2)
+        sleep.assert_called_once_with(1)
+
     def test_registry_adds_metadata_only_source(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"registry.json"
