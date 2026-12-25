@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import urllib.error
 from pathlib import Path
-from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, CMRClient, search_site, site_bbox, update_registry
+from scripts.discover_hls_temporal_inventory import API, COLLECTIONS, CMRClient, build_seasonal_candidate_set, search_site, site_bbox, update_registry
 
 
 class FakeClient:
@@ -134,6 +134,40 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertEqual(result["catalogue_api"], "NASA CMR granule-search REST fallback")
         self.assertEqual(result["scene_count"], 0)
         self.assertIn("20 MB safety limit", result["stac_fallback_reason"])
+
+    def test_seasonal_candidates_keep_year_tile_collection_constant_and_assign_december_to_djf(self):
+        scenes = [
+            {"id":"HLS.S30.T41RMN.20251212T060000.v2.0","date":"2025-12-12","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":9.0,"asset_keys_only":["B04","Fmask"]},
+            {"id":"HLS.S30.T41RMN.20260204T060000.v2.0","date":"2026-02-04","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":5.0,"asset_keys_only":["B04","Fmask"]},
+            {"id":"HLS.S30.T41RMN.20260321T060000.v2.0","date":"2026-03-21","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":12.0},
+            {"id":"HLS.S30.T41RMN.20260714T060000.v2.0","date":"2026-07-14","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":8.0},
+            {"id":"HLS.S30.T41RMN.20261012T060000.v2.0","date":"2026-10-12","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":4.0},
+            {"id":"HLS.L30.T41RMM.20260201T060000.v2.0","date":"2026-02-01","collection":"HLSL30.v2.0","cloud_cover_percent_scene_level":1.0},
+        ]
+        result = build_seasonal_candidate_set(scenes)
+        self.assertEqual(result["status"], "four_season_low_scene_cloud_candidate_set")
+        self.assertEqual(result["season_year"], 2026)
+        self.assertEqual(result["tile_id"], "T41RMN")
+        self.assertEqual(result["collection"], "HLSS30.v2.0")
+        self.assertEqual(result["candidate_frame_count"], 4)
+        self.assertEqual(result["low_scene_cloud_frame_count"], 4)
+        self.assertEqual([row["season"] for row in result["seasons"]], ["DJF", "MAM", "JJA", "SON"])
+        # December 2025 and January/February 2026 belong to DJF season-year 2026.
+        self.assertEqual(result["seasons"][0]["date"], "2026-02-04")
+        self.assertEqual(result["seasons"][0]["tile_id"], "T41RMN")
+
+    def test_high_cloud_season_is_retained_but_not_counted_as_low_cloud(self):
+        scenes = [
+            {"id":"HLS.S30.T41RMN.20260110T060000.v2.0","date":"2026-01-10","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":69.0},
+            {"id":"HLS.S30.T41RMN.20260410T060000.v2.0","date":"2026-04-10","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":12.0},
+            {"id":"HLS.S30.T41RMN.20260710T060000.v2.0","date":"2026-07-10","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":8.0},
+            {"id":"HLS.S30.T41RMN.20261010T060000.v2.0","date":"2026-10-10","collection":"HLSS30.v2.0","cloud_cover_percent_scene_level":4.0},
+        ]
+        result = build_seasonal_candidate_set(scenes)
+        self.assertEqual(result["candidate_frame_count"], 4)
+        self.assertEqual(result["low_scene_cloud_frame_count"], 3)
+        self.assertEqual(result["status"], "partial_or_cloud_limited_candidate_set")
+        self.assertFalse(result["seasons"][0]["scene_level_cloud_below_threshold"])
 
     def test_registry_adds_metadata_only_source(self):
         with tempfile.TemporaryDirectory() as temp:
