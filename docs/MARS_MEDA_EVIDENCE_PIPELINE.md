@@ -1,6 +1,6 @@
 # NASA Perseverance MEDA evidence pipeline
 
-**Current status: PDS collection inventory retrieved and audited; calibrated sensor measurements not yet ingested.**
+**Current status: calibrated-environment catalogue audited; a separate three-SOL derived-pressure pilot is partially processed (166,248 rows). Other sensor families and ancillary geometry remain un-ingested.**
 
 ## Why MEDA belongs in ANALOG-X
 
@@ -42,9 +42,17 @@ The inventory contains **1,862 distinct SOL identifiers** spanning SOL 1–1979.
 The PDS bundle README states that wind data before SOL 36 and humidity data before SOL 63 are not reliable for science use. It also says each sensor CSV spans one Martian sol, files may have empty columns or the 9999999999 invalid sentinel, product versions are revised, and derived data should be preferred where available and valid. ANALOG-X has recorded these rules but has not yet applied them to decoded measurement rows.
 
 The exact machine-readable snapshot preserves the PDS collection version/time window, inventory SHA-256, product-family counts, quality rules and an explicit zero for downloaded sensor files / decoded rows. See [the snapshot JSON](../data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json).
+## Separate derived-pressure pilot — partially processed
+
+ANALOG-X now retrieves the derived pressure CSV and matching PDS4 XML label for SOL 661, 1322 and 1979. The bounded run decoded **166,248 rows** from three products (9,004,860 CSV/XML bytes). Label-declared filenames, file sizes and MD5 checksums were checked where provided; SHA-256 hashes, file versions, UTC intervals, local-time fields, solar-longitude bounds and source field units are recorded.
+
+This is **separate** from the calibrated-environment catalogue inventory above: its 11,429 product LIDs remain metadata, not decoded calibrated measurements. See [MEDA pressure pilot methods and results](MEDA_PRESSURE_PILOT.md) and the [machine-readable report](../data/planetary/meda_pressure_pilot.json).
+
+The decoded pilot revealed a quality issue worth preserving for expert review: the `PRESSURE_UNCERTAINTY` field is empty in all 166,248 rows; its PDS label field name contains a space while the CSV header uses an underscore, and its label unit is stated as `kelvin`. Two SOL 1322 pressure values equal 999,999,999 Pa, which is not the documented 9,999,999,999 missing sentinel. The values remain in the source and are flagged; the mean on that sol is consequently not a reliable central summary. The median and percentiles are reported alongside the flagged extrema. No quality flag columns or ancillary SPICE geometry are present in these derived pressure files.
+
 ## What it does not do yet
 
-The current pipeline does **not** download the calibrated per-SOL measurement CSVs, parse their values, verify individual PDS labels/checksums, decode sensor quality flags, or join ancillary SPICE geometry. The source therefore remains metadata-only. Product IDs and SOL counts are not measurements.
+The calibrated-environment catalogue audit does **not** download or decode its per-SOL calibrated sensor files. The separate derived-pressure pilot above is partially processed, but does not decode other sensor families, join ancillary SPICE geometry, or validate Earth–Mars transfer. Product IDs and SOL counts remain metadata, not measurements.
 
 Do not describe MEDA as global Mars weather coverage. It is a local environmental instrument suite on one rover at the Perseverance exploration site.
 
@@ -59,14 +67,14 @@ The PDS bundle README sets sensor-specific restrictions that must be enforced be
 - Preserve sensor/detector flags and product version; use the highest available version for each PDS product.
 - Keep UTC, local solar time, solar longitude and ancillary geometry distinct; do not join by SOL alone where a finer time key exists.
 
-The catalogue-audit script now publishes the dated version 17.0 snapshot and these rules in its generated report, and the offline regression test asserts the Sol exclusions and missing-value policy. This does **not** mean the sensor measurements have been downloaded.
+The catalogue-audit script publishes the dated v17.0 snapshot and these rules. The separate derived-pressure pilot preserves the same missing-value policy, but its three files have no quality-flag field and do not exercise the humidity/wind exclusions. Those exclusions must be enforced when those calibrated sensor families are decoded.
 
-## Next scientific step: bounded measurement pilot
+## Next MEDA stage: expand sensor coverage and time/geometry context
 
-Before retrieving any sensor rows, freeze a sampling plan and record why those sols were selected. A defensible first pilot should:
+The pressure pilot is a parser/integrity demonstration, not climatology. Before adding sensor families, predeclare the SOL/time sampling and record why each product is selected. The next phase should:
 
-1. Select a manageable number of sols spread across the available archive and, where possible, across different solar longitudes (Ls); store the selection rule before examining values.
-2. Retrieve calibrated product labels and data for a small, fixed sensor set (at minimum wind, pressure, air temperature and relative humidity; add TIRS and RDS when their product/flag semantics are understood).
+1. Preserve the current pressure sample and choose new time blocks across solar longitude, with explicit holdout sols for any future transfer hypothesis.
+2. Add calibrated air-temperature and pressure products, then wind and humidity only after applying the PDS pre-SOL 36 / pre-SOL 63 exclusions; add TIRS and RDS only after their product/flag semantics are understood.
 3. Verify file sizes and provider checksums; preserve exact source filenames, LIDs, software versions, calibration and detector flags.
 4. Keep each detector separate until the PDS product documentation authorizes a derived aggregate. Do not silently average detectors or discard flagged readings.
 5. Join ancillary geometry using documented time/geometry keys, not SOL alone. Preserve UTC, local solar time, solar longitude and rover geometry where supplied.
@@ -86,4 +94,4 @@ A cross-body analysis must declare which quantities are comparable, which are on
 
 ## Evidence-state transition
 
-The source may advance from metadata-only to partially processed only after a bounded set of calibrated science files is actually downloaded, checksummed, decoded and preserved with coverage accounting. A claim of processed measurements requires a reproducible analyzer and tests. Neither state transition creates independent Earth–Mars validation, reviewer labels, Pakistan field observations or mission-safety evidence.
+The calibrated-environment catalogue should remain metadata-only until a bounded set of calibrated science files is actually downloaded, checksummed, decoded and preserved with coverage accounting. The separate derived-pressure source may remain partially processed at its current sensor/time scope. Neither state transition creates independent Earth–Mars validation, reviewer labels, Pakistan field observations or mission-safety evidence.
