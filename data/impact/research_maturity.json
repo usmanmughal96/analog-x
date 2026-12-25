@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "snapshot_date": "2026-12-25",
+  "assessment_type": "evidence_based_project_self_assessment",
+  "rubric": {
+    "name": "ANALOG-X research maturity ladder",
+    "formal_trl": false,
+    "levels": [
+      {
+        "level": 0,
+        "label": "Not started"
+      },
+      {
+        "level": 1,
+        "label": "Designed / catalogued"
+      },
+      {
+        "level": 2,
+        "label": "Reproducible prototype"
+      },
+      {
+        "level": 3,
+        "label": "Integrated and repeatable"
+      },
+      {
+        "level": 4,
+        "label": "Independently evaluated"
+      },
+      {
+        "level": 5,
+        "label": "Operationally demonstrated"
+      }
+    ]
+  },
+  "overall": {
+    "label": "Evidence-rich research prototype",
+    "level_envelope": "Level 2 overall, with data-engineering at Level 3 and validation/adoption dimensions at Levels 0–1",
+    "single_average_score_reported": false,
+    "reason": "Averaging unlike evidence dimensions would hide the current field, independent-review and external-adoption bottlenecks.",
+    "not_a_nasa_trl_or_certification": true
+  },
+  "dimensions": [
+    {
+      "id": "global_data_engineering",
+      "label": "Global terrain discovery and data engineering",
+      "level": 3,
+      "of": 5,
+      "evidence": [
+        "26,475/26,475 Copernicus GLO-90 land tiles processed",
+        "5,852,396 terrain windows evaluated",
+        "24 processing shards"
+      ],
+      "next_gate": "Independent source-family robustness and external replication"
+    },
+    {
+      "id": "earth_process_evidence",
+      "label": "Earth field-process reference data",
+      "level": 2,
+      "of": 5,
+      "evidence": [
+        "Five USGS CC0 releases and 18 checksummed CSVs",
+        "Bounded USGS process reproductions",
+        "Additional Grand Canyon datasets documented"
+      ],
+      "next_gate": "Verified spatial footprints, harmonised task definitions and independent aeolian review"
+    },
+    {
+      "id": "planetary_data_qa",
+      "label": "Moon/Mars product integration and QA",
+      "level": 2,
+      "of": 5,
+      "evidence": [
+        "Selected LOLA, Diviner, MOLA, HiRISE and CTX product processing",
+        "Source coverage, scale and QA limits recorded"
+      ],
+      "next_gate": "Co-located independent vertical references and specialist review"
+    },
+    {
+      "id": "transferability_validation",
+      "label": "Transferability and analogue evaluation",
+      "level": 1,
+      "of": 5,
+      "evidence": [
+        "ATFA framework with 10 Earth environments, two targets and nine task tracks",
+        "96 blind terrain cases and 41 ATFA cases prepared"
+      ],
+      "next_gate": "Qualified reviewer decisions and spatially blocked independent labels"
+    },
+    {
+      "id": "ai_model_evaluation",
+      "label": "AI / JEPA / foundation models",
+      "level": 1,
+      "of": 5,
+      "evidence": [
+        "JEPA research design and readiness audit",
+        "Fail-closed expected-information-gain to QUBO bridge",
+        "Prithvi compatibility requirements documented"
+      ],
+      "next_gate": "Real multi-date inputs, trained/inference checkpoint, calibrated uncertainty and geographic-temporal holdout"
+    },
+    {
+      "id": "project_field_validation",
+      "label": "Project-owned field validation",
+      "level": 0,
+      "of": 5,
+      "evidence": [
+        "Field protocols, schemas, equipment matrix and offline capture kit exist"
+      ],
+      "next_gate": "Permitted calibrated field campaign, GNSS observations, samples, raw files and QA"
+    },
+    {
+      "id": "independent_review",
+      "label": "Independent scientific review",
+      "level": 0,
+      "of": 5,
+      "evidence": [
+        "Review workflow and 96 + 41 review packets prepared"
+      ],
+      "next_gate": "Complete data-handling notice and receive signed expert decisions"
+    },
+    {
+      "id": "mission_operational_utility",
+      "label": "Mission-operational utility",
+      "level": 0,
+      "of": 5,
+      "evidence": [
+        "Task-specific experiment pathways and future UGV test design"
+      ],
+      "next_gate": "Pre-registered platform-specific trial and independently measured outcomes"
+    },
+    {
+      "id": "external_adoption",
+      "label": "Worldwide external adoption",
+      "level": 0,
+      "of": 5,
+      "evidence": [
+        "Public repository and research workspaces are available"
+      ],
+      "next_gate": "Verified third-party use, citation, review, field deployment or documented decision change"
+    }
+  ],
+  "worldwide_data_footprint": {
+    "global_land_tiles_processed": 26475,
+    "global_land_tile_inventory_total": 26475,
+    "terrain_windows_evaluated": 5852396,
+    "processing_shards": 24,
+    "paad_reference_centres": 45,
+    "paad_country_count": 12,
+    "curated_earth_environments": 10,
+    "pakistan_candidate_research_windows": 4,
+    "interpretation": "These describe data and research-reference coverage, not the locations of external users, field deployments or scientific impact."
+  },
+  "external_adoption_snapshot": {
+    "github_stars": 1,
+    "github_forks": 0,
+    "source": "GitHub public repository metadata",
+    "observed_on": "2026-12-25",
+    "interpretation": "Low-signal public-interest indicators only; they do not evidence scientific adoption.",
+    "verified_external_institutional_deployments": 0,
+    "registered_external_citations": 0,
+    "returned_independent_terrain_decisions": 0,
+    "returned_independent_atfa_decisions": 0,
+    "project_owned_field_observations": 0,
+    "documented_operator_trials": 0,
+    "meaning": "Zero means no qualifying event is recorded in the project register as of this snapshot, not proof that nobody anywhere has viewed or discussed the project."
+  },
+  "public_claim": "ANALOG-X is a public research prototype with a global terrain data footprint and traceable Earth–Moon–Mars evidence workflow. Its independent validation, project fieldwork, operational utility and third-party adoption remain pending.",
+  "guardrails": [
+    "Global data coverage is not global field coverage.",
+    "Source countries are not user countries.",
+    "Page views, repository clones and automated crawls are not research adoption without context.",
+    "NASA/USGS/USAP dataset use does not imply agency endorsement.",
+    "No independent analogue accuracy, AUC, rover safety or mission certification claim."
+  ]
+}
