@@ -22,6 +22,13 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertEqual(impact["scholarly_citations_of_analog_x"], 0)
         self.assertEqual(payload["project_validation_gates"]["pakistan_project_owned_field_observations"], 0)
         self.assertEqual(payload["project_validation_gates"]["returned_blind_terrain_decisions"], 0)
+        self.assertEqual(payload["demonstrated_global_research_footprint"]["antarctic_usap_dataset_references"], 6)
+        self.assertEqual(payload["demonstrated_global_research_footprint"]["additional_2026_usgs_aeolian_references"], 2)
+        self.assertEqual(payload["downstream_worldwide_impact"]["verified_impact_records"], [])
+        schema = json.loads((ROOT / "data/impact/impact_event_schema.json").read_text(encoding="utf-8"))
+        self.assertIn("third_party_reproduction", schema["properties"]["event_type"]["enum"])
+        self.assertIn("independently_confirmed", schema["properties"]["verification_state"]["enum"])
+        self.assertIn("personal email addresses", schema["privacy_policy"])
 
     def test_public_dashboard_does_not_claim_worldwide_adoption(self):
         html = (ROOT / "research-impact.html").read_text(encoding="utf-8").lower()
