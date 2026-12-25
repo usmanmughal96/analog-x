@@ -192,8 +192,8 @@ def search_site_cmr_rest(site_id: str, site: dict[str, Any], client: Any,
     expected_hits: int | None = None
     for page_num in range(1, max_pages + 1):
         params = [
-            ("collection_concept_id", CMR_COLLECTION_IDS[0]),
-            ("collection_concept_id", CMR_COLLECTION_IDS[1]),
+            ("entry_id[]", "HLSL30_2.0"),
+            ("entry_id[]", "HLSS30_2.0"),
             ("temporal", temporal),
             ("bounding_box", ",".join(str(value) for value in bbox)),
             ("page_size", str(CMR_PAGE_SIZE)),
