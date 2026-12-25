@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "8319a80306112866a2e7012658a681836ec99682",
+  "source_registry_git_blob_sha1": "95e1a95a97ad874d8a30e79201d9737cb79e7475",
   "source_state_definitions": {
     "processed": "Underlying data were retrieved/decoded and a reproducible analysis output was generated.",
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
@@ -16,11 +16,11 @@
     "partially_processed": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record."
   },
   "summary": {
-    "source_count": 53,
-    "artifact_count": 109,
-    "edge_count": 145,
+    "source_count": 57,
+    "artifact_count": 111,
+    "edge_count": 153,
     "present_artifact_count": 109,
-    "missing_artifact_count": 0,
+    "missing_artifact_count": 2,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
   },
@@ -1172,6 +1172,86 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:usap_mcmurdo_water_track_soil_sensors_602028",
+      "type": "source",
+      "source_id": "usap_mcmurdo_water_track_soil_sensors_602028",
+      "name": "USAP-DC: McMurdo Dry Valleys water-track soil temperature, moisture and electrical conductivity",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "evidence_state": "metadata_only",
+      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+      "data_type": "In-situ soil sensor observations (temperature, volumetric moisture, electrical conductivity)",
+      "resolution": "Point sensors at 0, 10, 20 and 30 cm depth; 2-minute summer and hourly winter cadence",
+      "coverage": "Taylor, Wright and Beacon Valleys, Antarctica; seasonally wetted water tracks and adjacent dry inter-track soils; observation interval 2022-12-18 to 2025-01-19",
+      "url": "https://www.usap-dc.org/view/dataset/602028",
+      "doi_or_identifier": "10.15784/602028",
+      "limitations": [
+        "Published Antarctic field data, not ANALOG-X observations and not Pakistan site measurements.",
+        "Metadata and file listing are verified; raw ZIP payload is not committed or analysed in this repository.",
+        "Use for external cold-desert process context and field-method planning only; it does not validate the Pakistan candidates or establish Martian equivalence."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "source:usap_mcmurdo_surface_water_geochemistry_601703",
+      "type": "source",
+      "source_id": "usap_mcmurdo_surface_water_geochemistry_601703",
+      "name": "USAP-DC: Surface Water Geochemistry from the McMurdo Dry Valleys",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "evidence_state": "metadata_only",
+      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+      "data_type": "Major-ion geochemistry of surface and near-surface water determined by ion chromatography",
+      "resolution": "Source sampling locations and water types; no gridded raster resolution",
+      "coverage": "McMurdo Dry Valleys, Antarctica; snow/ice melt, streams/rivers, water-track groundwater, ponds and lakes",
+      "url": "https://www.usap-dc.org/view/dataset/601703",
+      "doi_or_identifier": "10.15784/601703",
+      "limitations": [
+        "External Antarctic measurements, not ANALOG-X or Pakistan candidate-site observations.",
+        "CSV values have not been downloaded or reprocessed by this repository.",
+        "Do not infer mineralogy, water availability or planetary resource presence from this reference alone."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "source:usap_taylor_valley_soil_aluminum_601946",
+      "type": "source",
+      "source_id": "usap_taylor_valley_soil_aluminum_601946",
+      "name": "USAP-DC: Soil aluminum concentrations from Taylor Valley, Antarctica",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "evidence_state": "metadata_only",
+      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+      "data_type": "Near-surface acid-soluble soil aluminum measured photometrically using Aluminon",
+      "resolution": "Soil samples from 0–40 cm depth; sample-point support, not a raster",
+      "coverage": "Wetland and dry inter-track soils in Taylor Valley, McMurdo Dry Valleys; sampled 2022–2023",
+      "url": "https://www.usap-dc.org/view/dataset/601946",
+      "doi_or_identifier": "10.15784/601946",
+      "limitations": [
+        "External Antarctic laboratory measurements, not ANALOG-X or Pakistan candidate-site observations.",
+        "Laboratory method and depth are recorded in repository metadata; raw concentrations are not analysed here.",
+        "Acid-soluble aluminum is not a direct mineral identification or planetary analogue label."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "source:lroc_nac_shackleton_esa_lander_dtm_sr12",
+      "type": "source",
+      "source_id": "lroc_nac_shackleton_esa_lander_dtm_sr12",
+      "name": "LROC NAC DTM — Shackleton Crater Rim Potential Landing Site for ESA Lunar Lander (SR12)",
+      "provider": "Lunar Reconnaissance Orbiter Camera / LROC Data Node",
+      "evidence_state": "metadata_only",
+      "evidence_state_definition": "Catalogue/collection/granule metadata discovered; source science files were not downloaded and decoded.",
+      "data_type": "Narrow Angle Camera stereo-derived digital terrain model (32-bit GeoTIFF)",
+      "resolution": "2.00 m/pixel product scale",
+      "coverage": "Metadata footprint 180.82–226.62°E longitude and 89.84–89.63°S latitude; Shackleton Crater Rim / ESA lunar-lander study area",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_ESALL_SR12",
+      "doi_or_identifier": "NAC_DTM_ESALL_SR12",
+      "limitations": [
+        "Bounding-box coverage does not prove overlap with the exact Site04 AOI or valid pixel support.",
+        "Do not merge this product with the NASA 5 m LOLA interpolated grid without coordinate, vertical-reference, overlap, nodata and registration checks.",
+        "2 m posting is not sufficient by itself for landing/rover safety; vehicle-specific hazard assessment and independent validation remain required."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:.github/workflows/era5-climate-crosscheck.yml",
       "type": "artifact",
       "path": ".github/workflows/era5-climate-crosscheck.yml",
@@ -1922,6 +2002,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:data/validation/external_ground_reference_inventory.json",
+      "type": "artifact",
+      "path": "data/validation/external_ground_reference_inventory.json",
+      "availability": "missing_from_checkout",
+      "git_object_type": null,
+      "git_object_sha1": null,
+      "descendant_file_count": 0,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/validation/known_analog_reference_cases.json",
       "type": "artifact",
       "path": "data/validation/known_analog_reference_cases.json",
@@ -2039,6 +2129,16 @@
       "git_object_type": "blob",
       "git_object_sha1": "bed31fea3a6742e0c443fb5029f1be6e651bf5d6",
       "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "type": "artifact",
+      "path": "docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "availability": "missing_from_checkout",
+      "git_object_type": null,
+      "git_object_sha1": null,
+      "descendant_file_count": 0,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
@@ -3275,6 +3375,62 @@
       "id": "declares:nasa_osdr_biological:data/biology/osdr_study_registry.json",
       "from": "source:nasa_osdr_biological",
       "to": "artifact:data/biology/osdr_study_registry.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usap_mcmurdo_water_track_soil_sensors_602028:data/validation/external_ground_reference_inventory.json",
+      "from": "source:usap_mcmurdo_water_track_soil_sensors_602028",
+      "to": "artifact:data/validation/external_ground_reference_inventory.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usap_mcmurdo_water_track_soil_sensors_602028:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "from": "source:usap_mcmurdo_water_track_soil_sensors_602028",
+      "to": "artifact:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usap_mcmurdo_surface_water_geochemistry_601703:data/validation/external_ground_reference_inventory.json",
+      "from": "source:usap_mcmurdo_surface_water_geochemistry_601703",
+      "to": "artifact:data/validation/external_ground_reference_inventory.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usap_mcmurdo_surface_water_geochemistry_601703:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "from": "source:usap_mcmurdo_surface_water_geochemistry_601703",
+      "to": "artifact:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usap_taylor_valley_soil_aluminum_601946:data/validation/external_ground_reference_inventory.json",
+      "from": "source:usap_taylor_valley_soil_aluminum_601946",
+      "to": "artifact:data/validation/external_ground_reference_inventory.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usap_taylor_valley_soil_aluminum_601946:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "from": "source:usap_taylor_valley_soil_aluminum_601946",
+      "to": "artifact:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:lroc_nac_shackleton_esa_lander_dtm_sr12:data/validation/external_ground_reference_inventory.json",
+      "from": "source:lroc_nac_shackleton_esa_lander_dtm_sr12",
+      "to": "artifact:data/validation/external_ground_reference_inventory.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:lroc_nac_shackleton_esa_lander_dtm_sr12:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
+      "from": "source:lroc_nac_shackleton_esa_lander_dtm_sr12",
+      "to": "artifact:docs/EXTERNAL_GROUND_REFERENCE_DATA.md",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }
