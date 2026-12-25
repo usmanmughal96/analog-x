@@ -487,7 +487,7 @@ Open [http://localhost:8000](http://localhost:8000). Live basemaps, imagery over
 | docs/ | Methods, source audits, deployment and research plans |
 | .github/workflows/ | Data pipelines and GitHub Pages deployment |
 
-Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHODOLOGY.md) · [Global validation](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md) · [Independent-label protocol](docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [NASA submission brief](docs/CHALLENGE_SUBMISSION_BRIEF.md).
+Useful entry points: [Algorithm](docs/ALGORITHM.md) · [Methodology](docs/METHODOLOGY.md) · [Global validation](docs/GLOBAL_DISCOVERY_AND_VALIDATION.md) · [Independent-label protocol](docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md) · [Validation-first research plan](docs/VALIDATION_FIRST_RESEARCH_PLAN.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [NASA submission brief](docs/CHALLENGE_SUBMISSION_BRIEF.md).
 
 ## Server-side continuity
 
