@@ -6,6 +6,8 @@
 
 The Mars Environmental Dynamics Analyzer (MEDA) is a certified NASA Planetary Data System dataset from the Perseverance rover. The PDS Atmospheres Node describes coverage beginning 19 February 2021 and continuing, with calibrated environmental products for air temperature, pressure, relative humidity, wind, thermal infrared, and radiation/dust observations. The PDS page also describes per-detector output and quality flags where available.
 
+The PDS collection page showed **version 17.0** on 25 December 2026, with collection product coverage from **19 February 2021 to 14 September 2026**. The MEDA instrument page describes the mission data stream as ongoing; the dates above are the observed versioned-collection snapshot, not a claim that the instrument stopped operating. The current committed ANALOG-X catalogue report still records **0 product LIDs, 0 SOLs and 0 decoded measurement rows** because the inventory download has not yet succeeded.
+
 Primary source: [NASA PDS Atmospheres Node — MEDA](https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html). Dataset citation: Rodriguez-Manfredi et al. (2021), *The Mars Environmental Dynamics Analyzer*, NASA Planetary Data System, DOI [10.17189/1522849](https://doi.org/10.17189/1522849).
 
 ## What the current pipeline does
@@ -27,6 +29,19 @@ The full calibrated collection is listed by PDS at approximately 10 GB. The inve
 The current pipeline does **not** download the calibrated per-SOL measurement CSVs, parse their values, verify individual PDS labels/checksums, decode sensor quality flags, or join ancillary SPICE geometry. The source therefore remains metadata-only. Product IDs and SOL counts are not measurements.
 
 Do not describe MEDA as global Mars weather coverage. It is a local environmental instrument suite on one rover at the Perseverance exploration site.
+
+## Mandatory PDS sensor-quality rules
+
+The PDS bundle README sets sensor-specific restrictions that must be enforced before any science summary:
+
+- Exclude **relative-humidity products before Sol 63** from scientific analysis.
+- Exclude **wind products before Sol 36** from scientific analysis.
+- Preserve empty values as missing and retain the documented `9999999999` invalid sentinel; never coerce either to zero.
+- Use derived products where the archive recommends them and their columns are valid; otherwise use calibrated products. If a derived product has empty/unreliable columns for a time range, do not silently fall back without documenting the PDS guidance.
+- Preserve sensor/detector flags and product version; use the highest available version for each PDS product.
+- Keep UTC, local solar time, solar longitude and ancillary geometry distinct; do not join by SOL alone where a finer time key exists.
+
+The catalogue-audit script now publishes the dated version 17.0 snapshot and these rules in its generated report, and the offline regression test asserts the Sol exclusions and missing-value policy. This does **not** mean the sensor measurements have been downloaded.
 
 ## Next scientific step: bounded measurement pilot
 
