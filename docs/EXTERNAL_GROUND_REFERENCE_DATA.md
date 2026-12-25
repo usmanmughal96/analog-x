@@ -67,11 +67,13 @@ Two public USGS datasets are now recorded as metadata-only research leads:
 
 These releases can deepen process-method comparisons, but the industrial/mining context of the second release is not automatically transferable to natural dune fields or Mars. Before analysis, inspect native units, trap geometry and height, deployment interval, wind-station calibration, site footprints, CRS and source QA. Do not combine drift potential with measured mass flux as if they were the same variable.
 
-## 2C. NASA Perseverance MEDA archive: catalogue audit, not yet sensor ingestion
+## 2C. NASA Perseverance MEDA archive: catalogue audit complete, sensor ingestion still open
 
-The [NASA PDS MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md) audits the calibrated-environment collection inventory. The PDS catalogue lists a 10 GB calibrated collection; version 17.0 was observed on 25 December 2026 with collection product dates 19 February 2021–14 September 2026. The instrument stream is described as ongoing. The current committed report remains an initial metadata-only placeholder: inventory retrieval has not yet succeeded, and **no MEDA product LIDs, per-SOL sensor files or measurement rows are currently recorded as ingested by ANALOG-X**. The documented humidity-before-Sol-63 and wind-before-Sol-36 exclusions are now part of the intake specification.
+The [NASA PDS MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md) retrieved and audited the calibrated-environment collection inventory on 25 December 2026. The PDS catalogue snapshot was version **17.0**, with product dates 19 February 2021–14 September 2026 (the instrument page describes the stream as ongoing). The 1,142,900-byte CSV contains **11,429 unique product LIDs across 1,862 SOLs** (SOL 1–1979), with 1,861 ATS, 1,861 PS, 1,861 RHS, 265 WS wind, 1,862 ENG, 1,859 TIRS and 1,860 RDS product IDs. The inventory SHA-256 is `8bca4b1f984c38ff16cc7f75ef5d6be822cebbd9e90e45b2eb66a11cb3adc68f`; the [machine-readable snapshot](../data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json) preserves the exact metadata.
 
-The inventory audit is designed to select a bounded set of sols for the subsequent calibrated-product pilot, preserve sensor families and PDS product identifiers, and prevent catalogue identifiers being mistaken for observations. MEDA is a local rover-site record, not a global Mars weather network.
+**No calibrated MEDA measurement CSVs have been downloaded or decoded:** sensor-file downloads, decoded measurement rows and scientific summaries remain zero. Product IDs/SOL coverage are catalogue metadata, not observations or valid-data counts. The PDS README requires excluding humidity products before Sol 63 and wind products before Sol 36, preserving missing values and the `9999999999` sentinel, using valid derived products where available and retaining product versions/quality flags.
+
+MEDA is a local rover-site record, not a global Mars weather network. The next step is a bounded, predeclared per-SOL measurement pilot with labels, checksums, units, sensor flags and time-level ancillary geometry.
 
 ## 3. The 925 m figure is common comparison support—not the resolution of the whole project
 
