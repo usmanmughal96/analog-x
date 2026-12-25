@@ -50,7 +50,7 @@ The claims below are intentionally separated from downstream impact.
 - **Global land discovery:** a complete processing run over the enumerated 26,475 Copernicus GLO-90 land tiles and 5,852,396 terrain windows. This demonstrates global-scale terrain discovery under the stated tile inventory, not global analog accuracy.
 - **Cross-body scope:** selected Earth, lunar and Martian source products are represented in the same research workspace, with native-scale and coverage differences made explicit.
 - **International external process references:** the USGS PAAD source contains 45 representative dune-field centres across 12 countries. These are reference centres, not site polygons or labels.
-- **Public science sources:** data and documentation from NASA/PDS, USGS, USAP-DC and Copernicus are linked or integrated at explicitly stated evidence levels. Third-party source licences remain attached to their own data; the repository MIT licence does not relicense these data.
+- **Mars in-situ catalogue reach:** a read-only NASA PDS MEDA v17.0 collection inventory audit identified 11,429 unique calibrated-environment product LIDs across 1,862 SOLs (SOL 1–1979). It is product-catalogue coverage, not decoded sensor science data.\n- **Public science sources:** data and documentation from NASA/PDS, USGS, USAP-DC and Copernicus are linked or integrated at explicitly stated evidence levels. Third-party source licences remain attached to their own data; the repository MIT licence does not relicense these data.
 - **Open research artefacts:** public code, tests, protocols, source registries, reproducibility records and a research demo are available for inspection.
 - **Competition recognition:** the project is recorded as a NASA Space Apps 2026 Global Nominee. This is competition recognition, not NASA scientific endorsement or proof of research adoption.
 
@@ -72,7 +72,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 | Workstream | Priority | Current state | Next evidence gate |
 |---|---:|---|---|
-| NASA Perseverance MEDA | P0 | PDS4 calibrated collection inventory audit and scheduled workflow implemented; PDS version 17.0 snapshot (19 Feb 2021–14 Sep 2026) catalogued; current inventory payload not yet retrieved, source remains metadata-only | Retrieve the inventory, then analyse bounded per-SOL products while enforcing humidity pre-Sol 63 and wind pre-Sol 36 exclusions, product labels, flags and checksums |
+| NASA Perseverance MEDA | P0 | Read-only PDS v17.0 inventory audit completed: 11,429 product LIDs across 1,862 SOLs (SOL 1–1979); 1,861 ATS, 1,861 PS, 1,861 RHS, 265 WS, 1,862 ENG, 1,859 TIRS and 1,860 RDS product IDs. Inventory only; 0 calibrated measurement rows decoded. | Run a predeclared, size-bounded per-SOL sensor pilot; use derived products where valid, enforce humidity pre-SOL 63 and wind pre-SOL 36 exclusions, preserve labels/flags/units/missing sentinels/latest versions, then join ancillary geometry with time keys |
 | Antarctic process measurements | P0 | Six USAP records metadata-verified; all six raw payloads remain un-ingested | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
 | USGS aeolian reference expansion | P1 | Existing five-release bundle and bounded Grand Canyon datasets reproduced | Process additional 2026 lidar/drift and sediment-flux releases only after file schema, units and spatial scope audits |
 | ERA5 climate cross-check | P1 | A decision-focused 13-centre cross-check workflow exists | Complete the 13/13 source-coverage gate; keep it diagnostic and do not rerank from an unrepresentative sample |
@@ -85,7 +85,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 ### Implementation order
 
-1. Complete the MEDA inventory audit, then run a size-bounded calibrated-data pilot with sensor flags, unit checks and time/geometry provenance. Enforce the PDS README exclusions (humidity before Sol 63; wind before Sol 36), preserve missing-value sentinels, and do not mix raw/calibrated/derived levels.
+1. The MEDA catalogue audit is complete. Next run a size-bounded calibrated-data pilot with sensor flags, units, PDS labels, versions and time/geometry provenance; the full 10 GB archive should not be downloaded indiscriminately. Enforce the PDS README exclusions (humidity before Sol 63; wind before Sol 36), preserve missing-value sentinels, and do not mix raw/calibrated/derived levels.
 2. Complete the already-designed ERA5 comparison; report all 13 sampled centres and any unresolved source coverage without changing the original rankings.
 3. Retrieve USAP data only through the provider's authorised download mechanism. Do not bypass CAPTCHA or access controls. Start with the small field-capacity and water-chemistry tables, then the larger drone-spectra archive.
 4. Add multi-date HLS evidence for the four Pakistan research windows and freeze a geographic-temporal holdout before any JEPA/Prithvi model run.
