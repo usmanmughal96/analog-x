@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T11:07:31+00:00",
-  "repository_commit_before_manifest_commit": "06b93adf210ffc616b3efa7377d451e837a1757c",
+  "generated_at_utc": "2026-12-25T11:26:27+00:00",
+  "repository_commit_before_manifest_commit": "d00680f2580d9f63f270c7f713b3009bba70218b",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -38,7 +38,7 @@
     ]
   },
   "file_count": 620,
-  "source_registry_sha256": "ca3fe2325de4e94dd55bd51f57295621ab1e328a11ca5d4f3b6adc83dc82c277",
+  "source_registry_sha256": "4a244e7d27a7f34f134b6a1e9c5f5d768074b1b6a594a540eb1be57a51d704c8",
   "source_registry_records": [
     {
       "id": "copernicus_glo30_regional",
@@ -1055,6 +1055,74 @@
         "Unnormalized RNA-seq count tables are not normalized expression values or differential-expression results.",
         "OSDR biology is kept out of planetary terrain rankings, candidate labels and ATFA scores.",
         "Lunar simulants, ISS microgravity, animal models and human-derived in-vitro chips are distinct evidence classes and are not interchangeable with lunar/Martian surface conditions."
+      ]
+    },
+    {
+      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
+      "state": "metadata_only",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "name": "USAP-DC: McMurdo Dry Valleys water-track soil temperature, moisture and electrical conductivity",
+      "url": "https://www.usap-dc.org/view/dataset/602028",
+      "doi_or_identifier": "10.15784/602028",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "limitations": [
+        "Published Antarctic field data, not ANALOG-X observations and not Pakistan site measurements.",
+        "Metadata and file listing are verified; raw ZIP payload is not committed or analysed in this repository.",
+        "Use for external cold-desert process context and field-method planning only; it does not validate the Pakistan candidates or establish Martian equivalence."
+      ]
+    },
+    {
+      "id": "usap_mcmurdo_surface_water_geochemistry_601703",
+      "state": "metadata_only",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "name": "USAP-DC: Surface Water Geochemistry from the McMurdo Dry Valleys",
+      "url": "https://www.usap-dc.org/view/dataset/601703",
+      "doi_or_identifier": "10.15784/601703",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "limitations": [
+        "External Antarctic measurements, not ANALOG-X or Pakistan candidate-site observations.",
+        "CSV values have not been downloaded or reprocessed by this repository.",
+        "Do not infer mineralogy, water availability or planetary resource presence from this reference alone."
+      ]
+    },
+    {
+      "id": "usap_taylor_valley_soil_aluminum_601946",
+      "state": "metadata_only",
+      "provider": "U.S. Antarctic Program Data Center / Joseph Levy",
+      "name": "USAP-DC: Soil aluminum concentrations from Taylor Valley, Antarctica",
+      "url": "https://www.usap-dc.org/view/dataset/601946",
+      "doi_or_identifier": "10.15784/601946",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "limitations": [
+        "External Antarctic laboratory measurements, not ANALOG-X or Pakistan candidate-site observations.",
+        "Laboratory method and depth are recorded in repository metadata; raw concentrations are not analysed here.",
+        "Acid-soluble aluminum is not a direct mineral identification or planetary analogue label."
+      ]
+    },
+    {
+      "id": "lroc_nac_shackleton_esa_lander_dtm_sr12",
+      "state": "metadata_only",
+      "provider": "Lunar Reconnaissance Orbiter Camera / LROC Data Node",
+      "name": "LROC NAC DTM \u2014 Shackleton Crater Rim Potential Landing Site for ESA Lunar Lander (SR12)",
+      "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_ESALL_SR12",
+      "doi_or_identifier": "NAC_DTM_ESALL_SR12",
+      "artifacts": [
+        "data/validation/external_ground_reference_inventory.json",
+        "docs/EXTERNAL_GROUND_REFERENCE_DATA.md"
+      ],
+      "limitations": [
+        "Bounding-box coverage does not prove overlap with the exact Site04 AOI or valid pixel support.",
+        "Do not merge this product with the NASA 5 m LOLA interpolated grid without coordinate, vertical-reference, overlap, nodata and registration checks.",
+        "2 m posting is not sufficient by itself for landing/rover safety; vehicle-specific hazard assessment and independent validation remain required."
       ]
     }
   ],
@@ -2165,8 +2233,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 86043,
-      "sha256": "ca3fe2325de4e94dd55bd51f57295621ab1e328a11ca5d4f3b6adc83dc82c277",
+      "size_bytes": 91983,
+      "sha256": "4a244e7d27a7f34f134b6a1e9c5f5d768074b1b6a594a540eb1be57a51d704c8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2538,7 +2606,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "4dfa21f3f40b1a378638e42085e9dcf5daf2e378b85158d31b4f8f8f3ceaaa31",
+      "sha256": "1158eaf37138d3e3fa19148c0876b1e377419794121932ef4f74aea54fdc098c",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2598,7 +2666,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "26fb593e557258fa4ba6afe3973e953df115cb84cdc32946627b2ef8de013ed1",
+      "sha256": "4692af3a82d90f7c560c734af70240ff75c59db7ba8414309929ea53dea1e28f",
       "evidence_class_hint": "processed_or_derived"
     },
     {
