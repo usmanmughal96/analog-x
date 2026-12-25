@@ -33,13 +33,24 @@ This rubric is an internal project management scale. It is **not** NASA Technolo
 | Data engineering and coverage | R2 | 26,475/26,475 GLO-90 land tiles processed; 5,852,396 terrain windows; multi-source planetary and Earth datasets | Coverage is not independent accuracy; some environmental enrichment and product footprints remain partial |
 | Reproducibility and software contracts | R2 | Checksummed source bundles, unit/regression tests, CI, provenance graph, versioned outputs | Repository checks cannot independently establish scientific validity |
 | Earth-process evidence | R2 | Public USGS field-study CSVs retrieved, checksummed, schema-audited and descriptively reproduced | No independent Mars-transfer benchmark labels; some external spatial joins and source semantics remain unresolved |
-| Planetary data interpretation | R1–R2 | Selected MOLA/HiRISE/CTX, LOLA/Diviner/PSR products and quality audits | Mars vertical-reference issues, lunar uncertainty and source footprint mismatches require specialist review |
+| Planetary data interpretation | R2 (bounded) | Selected MOLA/HiRISE/CTX, LOLA/Diviner/PSR products plus 166,248 decoded MEDA derived-pressure rows across three sols, with PDS labels and integrity checks | The MEDA sample is one sensor and three sols; uncertainty is empty, two unexplained extreme values need review, and geometry is not joined |
 | Environmental robustness | R1–R2 | NASA POWER shortlist screening; ERA5 cross-check design and workflow; MEDA collection catalogue audit | A complete ERA5 result and decoded MEDA measurements are required; no local weather-station ground truth |
 | AI / JEPA / foundation models | R1 | Research architecture, registries, evaluation design and fail-closed information-gain bridge | No JEPA checkpoint/inference, calibrated predictive uncertainty, Prithvi run or spatial/temporal holdout result |
 | Independent scientific validation | R0–R1 | 96 blind terrain cases and 41 ATFA cases prepared | Zero returned expert decisions; owner-controlled reviewer data notice remains incomplete |
 | Pakistan field validation | R1 planning only | Four candidate research windows, equipment/method schemas and paired-site protocol | Zero project-owned physical observations; no executed or independently reviewed field campaign |
 | Rover / mission operations | R0–R1 planning only | Lunar illumination and field/rover measurement specifications | No named rover envelope, route trials, traction/sinkage tests or mission-safety evidence |
 | External research adoption | R1 public availability only | Public MIT-licensed software repository and shareable methods/data references | No independently verified third-party deployments, citations, field reuse or operational decisions recorded |
+
+
+### Bounded MEDA pressure measurements now processed
+
+The 25 December 2026 PDS inventory audit remains metadata-only for the 11,429 calibrated-environment product LIDs. A separate, predeclared **derived pressure** pilot has now decoded **166,248 rows** from three PDS products (SOL 661, 1322 and 1979; 9,004,860 CSV/XML bytes). For each product, the pipeline preserves the PDS4 label, verifies the declared file name/size and MD5 when supplied, and records SHA-256 for both files.
+
+The per-SOL median pressures are 728.13 Pa (SOL 661), 696.31 Pa (SOL 1322) and 685.53 Pa (SOL 1979). These are one-sol descriptive summaries, not a representative Mars climate sample or a temporal trend.
+
+The data-quality audit identified three unresolved items that are now explicitly retained: (1) the PRESSURE_UNCERTAINTY column is empty in all 166,248 rows; (2) SOL 1322 has two 999,999,999 Pa readings that are not the PDS-documented 9,999,999,999 sentinel; and (3) the PDS label declares the uncertainty field's unit as kelvin. No readings are silently deleted or reinterpreted, and no calibrated fallback is used for empty derived columns. No quality-flag columns are present in these derived pressure files.
+
+This advances the project from catalogue-only MEDA awareness to a **partially processed, sensor-bounded planetary data pipeline**. It does not create climatology, Earth–Mars transfer, analogue labels, rover suitability, independent validation or Pakistan field observations. See [MEDA pressure pilot methods and results](MEDA_PRESSURE_PILOT.md) and the [machine-readable report](../data/planetary/meda_pressure_pilot.json).
 
 ## What is already demonstrated globally
 
@@ -50,7 +61,7 @@ The claims below are intentionally separated from downstream impact.
 - **Global land discovery:** a complete processing run over the enumerated 26,475 Copernicus GLO-90 land tiles and 5,852,396 terrain windows. This demonstrates global-scale terrain discovery under the stated tile inventory, not global analog accuracy.
 - **Cross-body scope:** selected Earth, lunar and Martian source products are represented in the same research workspace, with native-scale and coverage differences made explicit.
 - **International external process references:** the USGS PAAD source contains 45 representative dune-field centres across 12 countries. These are reference centres, not site polygons or labels.
-- **Mars in-situ catalogue reach:** a read-only NASA PDS MEDA v17.0 collection inventory audit identified 11,429 unique calibrated-environment product LIDs across 1,862 SOLs (SOL 1–1979). It is product-catalogue coverage, not decoded sensor science data.
+- **Mars in-situ evidence:** the NASA PDS MEDA v17.0 calibrated-environment inventory contains 11,429 unique product LIDs across 1,862 SOLs (catalogue metadata only). Separately, a bounded derived-pressure pilot decoded 166,248 actual measurement rows across SOL 661, 1322 and 1979. The pilot is partial and does not constitute Mars climatology or Earth–Mars transfer.
 - **Public science sources:** data and documentation from NASA/PDS, USGS, USAP-DC and Copernicus are linked or integrated at explicitly stated evidence levels. Third-party source licences remain attached to their own data; the repository MIT licence does not relicense these data.
 - **Open research artefacts:** public code, tests, protocols, source registries, reproducibility records and a research demo are available for inspection.
 - **Competition recognition:** the project is recorded as a NASA Space Apps 2026 Global Nominee. This is competition recognition, not NASA scientific endorsement or proof of research adoption.
@@ -73,7 +84,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 | Workstream | Priority | Current state | Next evidence gate |
 |---|---:|---|---|
-| NASA Perseverance MEDA | P0 | Read-only PDS v17.0 inventory audit completed: 11,429 product LIDs across 1,862 SOLs (SOL 1–1979); 1,861 ATS, 1,861 PS, 1,861 RHS, 265 WS, 1,862 ENG, 1,859 TIRS and 1,860 RDS product IDs. Inventory only; 0 calibrated measurement rows decoded. | Run a predeclared, size-bounded per-SOL sensor pilot; use derived products where valid, enforce humidity pre-SOL 63 and wind pre-SOL 36 exclusions, preserve labels/flags/units/missing sentinels/latest versions, then join ancillary geometry with time keys |
+| NASA Perseverance MEDA | P0 | Calibrated catalogue: 11,429 product LIDs across 1,862 SOLs, metadata only. Separate derived-pressure pilot: 3 products / 166,248 decoded rows; PDS label integrity checks passed. | Resolve two unexplained SOL 1322 extremes, obtain specialist guidance on empty uncertainty / unit declaration, then add another sensor family and join ancillary geometry by explicit time keys |
 | Antarctic process measurements | P0 | Six USAP records metadata-verified; all six raw payloads remain un-ingested | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
 | USGS aeolian reference expansion | P1 | Existing five-release bundle and bounded Grand Canyon datasets reproduced | Process additional 2026 lidar/drift and sediment-flux releases only after file schema, units and spatial scope audits |
 | ERA5 climate cross-check | P1 | A decision-focused 13-centre cross-check workflow exists | Complete the 13/13 source-coverage gate; keep it diagnostic and do not rerank from an unrepresentative sample |
