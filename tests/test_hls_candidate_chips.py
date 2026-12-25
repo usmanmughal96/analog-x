@@ -25,7 +25,7 @@ class HlsCandidateChipTests(unittest.TestCase):
         self.assertEqual(tuple(l30), BAND_NAMES)
         self.assertEqual(tuple(s30), BAND_NAMES)
         self.assertEqual(tuple(l30.values()), ("B02", "B03", "B04", "B05", "B06", "B07"))
-        self.assertEqual(tuple(s30.values()), ("B02", "B03", "B04", "B08", "B11", "B12"))
+        self.assertEqual(tuple(s30.values()), ("B02", "B03", "B04", "B8A", "B11", "B12"))
 
     def test_decode_fmask_preserves_water_snow_and_aerosol(self):
         # Bits 1, 4, 5 = cloud, snow/ice, water; bits 6-7 = 11 high aerosol.
