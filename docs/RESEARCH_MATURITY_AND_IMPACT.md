@@ -72,8 +72,8 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 | Workstream | Priority | Current state | Next evidence gate |
 |---|---:|---|---|
-| NASA Perseverance MEDA | P0 | PDS4 calibrated collection catalogue audit implemented; source remains metadata-only | Download and analyse a bounded, predeclared set of calibrated per-SOL measurement products |
-| Antarctic process measurements | P0 | Three USAP records metadata-verified; additional drone spectra, field-capacity and water-chemistry records identified | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
+| NASA Perseverance MEDA | P0 | PDS4 calibrated collection inventory audit and scheduled workflow implemented; source remains metadata-only until the first inventory retrieval succeeds | Download and analyse a bounded, predeclared set of calibrated per-SOL measurement products |
+| Antarctic process measurements | P0 | Six USAP records metadata-verified; all six raw payloads remain un-ingested | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
 | USGS aeolian reference expansion | P1 | Existing five-release bundle and bounded Grand Canyon datasets reproduced | Process additional 2026 lidar/drift and sediment-flux releases only after file schema, units and spatial scope audits |
 | ERA5 climate cross-check | P1 | A decision-focused 13-centre cross-check workflow exists | Complete the 13/13 source-coverage gate; keep it diagnostic and do not rerank from an unrepresentative sample |
 | HLS / JEPA temporal evidence | P1 | Four single-scene Sentinel-2 profiles and a JEPA design exist | Build paired, quality-screened, multi-date HLS/SAR chips and a geographic-temporal holdout before training/inference |
@@ -94,7 +94,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 
 ## Worldwide impact measurement
 
-Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method.
+Use the following auditable metrics. Every positive metric needs a link, date, scope and verification method. New records must follow [impact_event_schema.json](../data/impact/impact_event_schema.json); the current event ledger is empty. Keep reported-but-unverified contributions distinct from independently confirmed events, and do not put private reviewer identities or confidential material in the public ledger.
 
 | Impact indicator | What counts | Evidence required |
 |---|---|---|
