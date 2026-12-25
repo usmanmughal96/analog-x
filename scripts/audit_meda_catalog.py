@@ -47,7 +47,8 @@ SENSOR_PATTERNS = {
     "air_temperature": re.compile(r"cal_ats", re.IGNORECASE),
     "pressure": re.compile(r"cal_ps", re.IGNORECASE),
     "relative_humidity": re.compile(r"cal_rhs", re.IGNORECASE),
-    "wind": re.compile(r"cal_(?:wind|ws(?:1|2)?)", re.IGNORECASE),\n    "engineering": re.compile(r"cal_eng", re.IGNORECASE),
+    "wind": re.compile(r"cal_(?:wind|ws(?:1|2)?)", re.IGNORECASE),
+    "engineering": re.compile(r"cal_eng", re.IGNORECASE),
     "thermal_infrared": re.compile(r"cal_tirs", re.IGNORECASE),
     "radiation_and_dust": re.compile(r"cal_rds", re.IGNORECASE),
 }
