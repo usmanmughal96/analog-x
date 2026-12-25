@@ -1,0 +1,4964 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-25T17:54:17+00:00",
+  "status": "processed_diagnostic_only",
+  "purpose": "Independent reanalysis-source sensitivity check on a stratified subset of the published NASA POWER environmental-screen decisions.",
+  "source": {
+    "provider": "Copernicus Climate Change Service / ECMWF ERA5, served through Open-Meteo Historical Weather API",
+    "dataset": "ERA5",
+    "native_resolution": "0.25 degrees (~25 km)",
+    "temporal_resolution": "Daily aggregates derived from hourly ERA5 fields",
+    "period": {
+      "start": "2001-01-01",
+      "end": "2025-12-31",
+      "expected_daily_steps": 9131
+    },
+    "variables": {
+      "precipitation_sum": "Daily total precipitation (rain + snow), mm/day after averaging the daily totals over the 25-year period.",
+      "relative_humidity_2m_mean": "Daily mean relative humidity at 2 m, percent.",
+      "temperature_2m_mean": "Daily mean air temperature at 2 m, degrees Celsius."
+    },
+    "api": "https://archive-api.open-meteo.com/v1/archive",
+    "documentation": "https://open-meteo.com/en/docs/historical-weather-api",
+    "data_license": "CC BY 4.0; attribute Open-Meteo and indicate changes. ERA5 is Copernicus/ECMWF reanalysis.",
+    "retrieved_at_utc": "2026-12-25T17:54:17+00:00"
+  },
+  "scope": {
+    "sampled_candidate_centres": 13,
+    "processed_candidate_centres": 13,
+    "unavailable_or_insufficient": 0,
+    "coverage_gate_percent": 99.5,
+    "screen_input_sha256": "3789a612076bfe0cb4e160690791586b50ff1d7b03a26447a2976b03faff8297",
+    "request_error": null
+  },
+  "request": {
+    "requested_parameters": {
+      "start_date": "2001-01-01",
+      "end_date": "2025-12-31",
+      "daily": "precipitation_sum,relative_humidity_2m_mean,temperature_2m_mean",
+      "models": "era5",
+      "timezone": "GMT",
+      "temperature_unit": "celsius",
+      "precipitation_unit": "mm",
+      "cell_selection": "nearest",
+      "elevation": "nan"
+    },
+    "request_urls": [
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-24.27391&longitude=-67.75972",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-15.37590&longitude=-74.56042",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=31.92897&longitude=78.17558",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=31.79257&longitude=78.88296",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=39.43524&longitude=73.72919",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-24.42428&longitude=-68.26092",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-32.92328&longitude=-69.86186",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=32.08510&longitude=79.90959",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=73.62918&longitude=-92.91179",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=36.17862&longitude=87.09258",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=29.52793&longitude=63.08591",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=21.08783&longitude=36.98604",
+      "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-18.67208&longitude=12.59307"
+    ],
+    "request_log": [
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_S25_00_W068_00_DEM_r30_c24",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-24.27391&longitude=-67.75972",
+        "latitude": -24.27391,
+        "longitude": -67.75972,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_S16_00_W075_00_DEM_r42_c48",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-15.37590&longitude=-74.56042",
+        "latitude": -15.3759,
+        "longitude": -74.56042,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r6_c18",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=31.92897&longitude=78.17558",
+        "latitude": 31.92897,
+        "longitude": 78.17558,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=31.79257&longitude=78.88296",
+        "latitude": 31.79257,
+        "longitude": 78.88296,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N39_00_E073_00_DEM_r66_c66",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=39.43524&longitude=73.72919",
+        "latitude": 39.43524,
+        "longitude": 73.72919,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_S25_00_W069_00_DEM_r48_c78",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-24.42428&longitude=-68.26092",
+        "latitude": -24.42428,
+        "longitude": -68.26092,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_S33_00_W070_00_DEM_r108_c12",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-32.92328&longitude=-69.86186",
+        "latitude": -32.92328,
+        "longitude": -69.86186,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N32_00_E079_00_DEM_r108_c90",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=32.08510&longitude=79.90959",
+        "latitude": 32.0851,
+        "longitude": 79.90959,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=73.62918&longitude=-92.91179",
+        "latitude": 73.62918,
+        "longitude": -92.91179,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N36_00_E087_00_DEM_r96_c6",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=36.17862&longitude=87.09258",
+        "latitude": 36.17862,
+        "longitude": 87.09258,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N29_00_E063_00_DEM_r54_c6",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=29.52793&longitude=63.08591",
+        "latitude": 29.52793,
+        "longitude": 63.08591,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_N21_00_E036_00_DEM_r108_c108",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=21.08783&longitude=36.98604",
+        "latitude": 21.08783,
+        "longitude": 36.98604,
+        "provider_reason": null
+      },
+      {
+        "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+        "status": "retrieved",
+        "http_status": 200,
+        "request_url": "https://archive-api.open-meteo.com/v1/archive?start_date=2001-01-01&end_date=2025-12-31&daily=precipitation_sum%2Crelative_humidity_2m_mean%2Ctemperature_2m_mean&models=era5&timezone=GMT&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&elevation=nan&latitude=-18.67208&longitude=12.59307",
+        "latitude": -18.67208,
+        "longitude": 12.59307,
+        "provider_reason": null
+      }
+    ],
+    "estimated_free_tier_api_call_units": 8478.79,
+    "free_tier_daily_limit_reference": "10,000 API calls/day; estimated use is calculated conservatively as locations \u00d7 requested days / 14.",
+    "attempted_location_count": 13,
+    "logged_sample_count": 13,
+    "not_attempted_location_count": 0,
+    "returned_payload_count": 13,
+    "stop_reason": null,
+    "request_strategy": "One ERA5 request per candidate centre; stop after first provider or transport error and preserve explicit not-attempted records for the remaining sample.",
+    "raw_response_artifact": "data/validation/era5_climate_crosscheck_raw.json.gz",
+    "raw_response_sha256": "54f3bc1e966d9f3667916635eff97157f7b34a08b3fd32e46360cb6bbaa7f74c"
+  },
+  "summary": {
+    "sample_count": 13,
+    "processed_count": 13,
+    "unresolved_count": 0,
+    "classification_comparison_count": 13,
+    "classification_agreements": 8,
+    "classification_disagreements": 5,
+    "classification_crosswalk": {
+      "pass": {
+        "sampled_nasa_power_count": 8,
+        "era5_pass_count": 4,
+        "era5_fail_count": 4
+      },
+      "fail": {
+        "sampled_nasa_power_count": 5,
+        "era5_pass_count": 1,
+        "era5_fail_count": 4
+      }
+    },
+    "median_absolute_difference": {
+      "precipitation_mm_day": 0.3982,
+      "relative_humidity_2m_pct": 4.2789,
+      "air_temperature_2m_c": 2.2642
+    },
+    "median_signed_difference": {
+      "precipitation_mm_day": 0.0161,
+      "relative_humidity_2m_pct": 4.152,
+      "air_temperature_2m_c": -2.2642
+    },
+    "by_target": {
+      "moon": {
+        "sample_count": 8,
+        "processed_count": 8,
+        "nasa_power_pass_count": 4,
+        "nasa_power_fail_count": 4,
+        "era5_pass_count": 2,
+        "era5_fail_count": 6,
+        "classification_agreements": 4,
+        "classification_disagreements": 4
+      },
+      "mars": {
+        "sample_count": 5,
+        "processed_count": 5,
+        "nasa_power_pass_count": 4,
+        "nasa_power_fail_count": 1,
+        "era5_pass_count": 3,
+        "era5_fail_count": 2,
+        "classification_agreements": 4,
+        "classification_disagreements": 1
+      }
+    },
+    "unique_era5_grid_cells_in_sample": 13,
+    "grid_cells_shared_by_multiple_candidate_centres": 0,
+    "interpretation": "The sample is stratified to include every NASA POWER-screened failure and a systematic subset of pass controls. It is not a representative sample of all 57 climate-pass candidates, and agreement/disagreement counts are descriptive only.",
+    "sample_design": {
+      "candidate_count": 13,
+      "nasa_power_failures_included": 5,
+      "nasa_power_passing_controls_per_target": 4,
+      "target_sample_counts": {
+        "moon": 8,
+        "mars": 5
+      },
+      "selection": "Include every candidate in the current environmental screen with climate_status=climate_filter_failed; then select 4 systematic controls from each target's climate_verified_candidates ordered by screen_rank using midpoint-spaced indices.",
+      "not_a_random_or_population_sample": true,
+      "no_candidate_reranking_or_label_creation": true
+    }
+  },
+  "candidate_results": [
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_S25_00_W068_00_DEM_r30_c24",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": -24.27391,
+        "longitude": -67.75972
+      },
+      "era5_grid_cell": {
+        "latitude": -24.25,
+        "longitude": -67.75,
+        "distance_from_candidate_centre_km": 2.835,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.54077,
+        "relative_humidity_2m_pct": 29.43325,
+        "air_temperature_2m_c": 4.42782
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.2820821917808219,
+          "median": 0.5364383561643836,
+          "p90": 0.8851446964593159,
+          "minimum": 0.1906849315068493,
+          "maximum": 1.0282191780821919
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 25.946301369863015,
+          "median": 28.73224043715847,
+          "p90": 33.97643835616438,
+          "minimum": 22.671232876712327,
+          "maximum": 36.31506849315068
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": 3.4694794520547947,
+          "median": 4.2346994535519125,
+          "p90": 5.309698630136987,
+          "minimum": 3.264657534246575,
+          "maximum": 6.533698630136986
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.736986301369863,
+          "relative_humidity_2m_pct": 33.83835616438356,
+          "air_temperature_2m_c": 4.798356164383562,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.6112328767123287,
+          "relative_humidity_2m_pct": 36.31506849315068,
+          "air_temperature_2m_c": 3.264657534246575,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.1906849315068493,
+          "relative_humidity_2m_pct": 25.517808219178082,
+          "air_temperature_2m_c": 5.384109589041096,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.3158469945355191,
+          "relative_humidity_2m_pct": 28.306010928961747,
+          "air_temperature_2m_c": 4.831967213114754,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.7038356164383561,
+          "relative_humidity_2m_pct": 30.958904109589042,
+          "air_temperature_2m_c": 3.9454794520547942,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.5364383561643836,
+          "relative_humidity_2m_pct": 29.660273972602738,
+          "air_temperature_2m_c": 5.198082191780822,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.2761643835616438,
+          "relative_humidity_2m_pct": 29.994520547945207,
+          "air_temperature_2m_c": 4.026575342465754,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.4133879781420765,
+          "relative_humidity_2m_pct": 27.224043715846996,
+          "air_temperature_2m_c": 4.2346994535519125,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.2191780821917808,
+          "relative_humidity_2m_pct": 30.052054794520547,
+          "air_temperature_2m_c": 4.072328767123288,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.290958904109589,
+          "relative_humidity_2m_pct": 28.21095890410959,
+          "air_temperature_2m_c": 3.9128767123287673,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.9147945205479452,
+          "relative_humidity_2m_pct": 34.06849315068493,
+          "air_temperature_2m_c": 3.822739726027397,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.855464480874317,
+          "relative_humidity_2m_pct": 33.23224043715847,
+          "air_temperature_2m_c": 4.476229508196721,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.9049315068493151,
+          "relative_humidity_2m_pct": 33.69315068493151,
+          "air_temperature_2m_c": 3.3389041095890413,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.3923287671232876,
+          "relative_humidity_2m_pct": 27.95068493150685,
+          "air_temperature_2m_c": 4.141369863013699,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.6690410958904109,
+          "relative_humidity_2m_pct": 29.504109589041096,
+          "air_temperature_2m_c": 4.337534246575343,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.31994535519125683,
+          "relative_humidity_2m_pct": 28.715846994535518,
+          "air_temperature_2m_c": 4.738251366120219,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.0282191780821919,
+          "relative_humidity_2m_pct": 34.827397260273976,
+          "air_temperature_2m_c": 3.5284931506849317,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.5978082191780821,
+          "relative_humidity_2m_pct": 29.65205479452055,
+          "air_temperature_2m_c": 4.21068493150685,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.6695890410958905,
+          "relative_humidity_2m_pct": 28.654794520547945,
+          "air_temperature_2m_c": 4.866575342465754,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.6103825136612022,
+          "relative_humidity_2m_pct": 28.73224043715847,
+          "air_temperature_2m_c": 5.115027322404371,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.5657534246575342,
+          "relative_humidity_2m_pct": 27.517808219178082,
+          "air_temperature_2m_c": 4.344383561643836,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.5183561643835616,
+          "relative_humidity_2m_pct": 26.589041095890412,
+          "air_temperature_2m_c": 3.43013698630137,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.3441095890410959,
+          "relative_humidity_2m_pct": 22.671232876712327,
+          "air_temperature_2m_c": 6.533698630136986,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.3295081967213115,
+          "relative_humidity_2m_pct": 23.25136612021858,
+          "air_temperature_2m_c": 6.214754098360656,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.5054794520547945,
+          "relative_humidity_2m_pct": 26.71232876712329,
+          "air_temperature_2m_c": 3.919178082191781,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 1.33,
+        "relative_humidity_2m_pct": 31.03,
+        "air_temperature_2m_c": 6.39,
+        "original_screen_decision": "fail"
+      },
+      "era5_same_threshold_decision": "pass",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": -0.7892,
+        "relative_humidity_2m_pct": -1.5968,
+        "air_temperature_2m_c": -1.9622
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_S16_00_W075_00_DEM_r42_c48",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": -15.3759,
+        "longitude": -74.56042
+      },
+      "era5_grid_cell": {
+        "latitude": -15.5,
+        "longitude": -74.5,
+        "distance_from_candidate_centre_km": 15.243,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.17038,
+        "relative_humidity_2m_pct": 69.5489,
+        "air_temperature_2m_c": 18.55774
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.07174863387978142,
+          "median": 0.16027397260273973,
+          "p90": 0.2755068493150685,
+          "minimum": 0.0463013698630137,
+          "maximum": 0.366120218579235
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 67.91397260273973,
+          "median": 69.65753424657534,
+          "p90": 70.89917808219178,
+          "minimum": 66.20547945205479,
+          "maximum": 71.82191780821918
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": 18.040606332809343,
+          "median": 18.553551912568306,
+          "p90": 19.08210434912793,
+          "minimum": 17.789863013698632,
+          "maximum": 19.354794520547944
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.16493150684931507,
+          "relative_humidity_2m_pct": 70.41369863013699,
+          "air_temperature_2m_c": 18.535890410958906,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.1117808219178082,
+          "relative_humidity_2m_pct": 69.47123287671234,
+          "air_temperature_2m_c": 18.803561643835618,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.0463013698630137,
+          "relative_humidity_2m_pct": 69.20547945205479,
+          "air_temperature_2m_c": 18.69068493150685,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.0912568306010929,
+          "relative_humidity_2m_pct": 69.31420765027322,
+          "air_temperature_2m_c": 18.52021857923497,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.11506849315068493,
+          "relative_humidity_2m_pct": 67.81917808219178,
+          "air_temperature_2m_c": 18.28164383561644,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.1115068493150685,
+          "relative_humidity_2m_pct": 69.72328767123288,
+          "air_temperature_2m_c": 18.661369863013697,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.05506849315068493,
+          "relative_humidity_2m_pct": 68.65479452054795,
+          "air_temperature_2m_c": 17.954520547945204,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.366120218579235,
+          "relative_humidity_2m_pct": 70.4672131147541,
+          "air_temperature_2m_c": 17.96448087431694,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.24356164383561646,
+          "relative_humidity_2m_pct": 69.6082191780822,
+          "air_temperature_2m_c": 18.562191780821916,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.12109589041095892,
+          "relative_humidity_2m_pct": 70.20547945205479,
+          "air_temperature_2m_c": 18.154794520547945,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.09753424657534247,
+          "relative_humidity_2m_pct": 70.38082191780822,
+          "air_temperature_2m_c": 18.394520547945206,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.21010928961748634,
+          "relative_humidity_2m_pct": 71.57377049180327,
+          "air_temperature_2m_c": 18.850819672131145,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.2720547945205479,
+          "relative_humidity_2m_pct": 71.82191780821918,
+          "air_temperature_2m_c": 18.35753424657534,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.09397260273972602,
+          "relative_humidity_2m_pct": 69.72876712328767,
+          "air_temperature_2m_c": 18.55095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.269041095890411,
+          "relative_humidity_2m_pct": 70.54246575342465,
+          "air_temperature_2m_c": 19.116986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.05874316939890711,
+          "relative_humidity_2m_pct": 69.56010928961749,
+          "air_temperature_2m_c": 19.3379781420765,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 0.236986301369863,
+          "relative_humidity_2m_pct": 71.13698630136986,
+          "air_temperature_2m_c": 18.587123287671233,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.13972602739726028,
+          "relative_humidity_2m_pct": 69.65753424657534,
+          "air_temperature_2m_c": 18.52191780821918,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.19671232876712327,
+          "relative_humidity_2m_pct": 70.03287671232877,
+          "air_temperature_2m_c": 18.56904109589041,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.30546448087431693,
+          "relative_humidity_2m_pct": 70.19672131147541,
+          "air_temperature_2m_c": 18.553551912568306,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.16027397260273973,
+          "relative_humidity_2m_pct": 68.01917808219179,
+          "air_temperature_2m_c": 18.238630136986302,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.12438356164383561,
+          "relative_humidity_2m_pct": 66.20547945205479,
+          "air_temperature_2m_c": 17.789863013698632,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.22438356164383563,
+          "relative_humidity_2m_pct": 69.03561643835616,
+          "air_temperature_2m_c": 19.354794520547944,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.16502732240437157,
+          "relative_humidity_2m_pct": 68.09836065573771,
+          "air_temperature_2m_c": 19.029781420765026,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.2778082191780822,
+          "relative_humidity_2m_pct": 67.84383561643835,
+          "air_temperature_2m_c": 18.558082191780823,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.33,
+        "relative_humidity_2m_pct": 65.27,
+        "air_temperature_2m_c": 17.18,
+        "original_screen_decision": "fail"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": -0.1596,
+        "relative_humidity_2m_pct": 4.2789,
+        "air_temperature_2m_c": 1.3777
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r6_c18",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": 31.92897,
+        "longitude": 78.17558
+      },
+      "era5_grid_cell": {
+        "latitude": 32.0,
+        "longitude": 78.25,
+        "distance_from_candidate_centre_km": 10.567,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 1.68903,
+        "relative_humidity_2m_pct": 72.18706,
+        "air_temperature_2m_c": -7.98051
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 1.2371300247024477,
+          "median": 1.7259562841530056,
+          "p90": 2.0247671232876714,
+          "minimum": 1.0317808219178082,
+          "maximum": 2.172328767123288
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 69.41213114754099,
+          "median": 72.47397260273972,
+          "p90": 73.96438356164384,
+          "minimum": 68.77260273972603,
+          "maximum": 76.27671232876712
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -9.185698630136987,
+          "median": -7.967945205479452,
+          "p90": -6.412383561643836,
+          "minimum": -10.013698630136986,
+          "maximum": -6.016939890710382
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 1.0317808219178082,
+          "relative_humidity_2m_pct": 69.6,
+          "air_temperature_2m_c": -7.698356164383562,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 1.6958904109589041,
+          "relative_humidity_2m_pct": 69.8958904109589,
+          "air_temperature_2m_c": -7.528493150684932,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 1.7353424657534247,
+          "relative_humidity_2m_pct": 71.73698630136987,
+          "air_temperature_2m_c": -8.47972602739726,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 1.212568306010929,
+          "relative_humidity_2m_pct": 72.22131147540983,
+          "air_temperature_2m_c": -8.916939890710383,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 1.8950684931506852,
+          "relative_humidity_2m_pct": 72.13150684931507,
+          "air_temperature_2m_c": -7.967945205479452,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 2.1394520547945204,
+          "relative_humidity_2m_pct": 72.47397260273972,
+          "air_temperature_2m_c": -7.423287671232877,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 1.273972602739726,
+          "relative_humidity_2m_pct": 68.77260273972603,
+          "air_temperature_2m_c": -6.521369863013699,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 1.9338797814207649,
+          "relative_humidity_2m_pct": 73.21584699453553,
+          "air_temperature_2m_c": -8.184426229508198,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 1.8197260273972604,
+          "relative_humidity_2m_pct": 72.9068493150685,
+          "air_temperature_2m_c": -9.235890410958904,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 2.033972602739726,
+          "relative_humidity_2m_pct": 76.27671232876712,
+          "air_temperature_2m_c": -10.013698630136986,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 1.9112328767123288,
+          "relative_humidity_2m_pct": 70.27945205479452,
+          "air_temperature_2m_c": -7.575616438356164,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 1.5710382513661203,
+          "relative_humidity_2m_pct": 73.15300546448087,
+          "air_temperature_2m_c": -8.371584699453551,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 1.7909589041095892,
+          "relative_humidity_2m_pct": 71.87945205479453,
+          "air_temperature_2m_c": -8.921643835616438,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 1.7038356164383561,
+          "relative_humidity_2m_pct": 72.66027397260274,
+          "air_temperature_2m_c": -8.813698630136987,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 2.010958904109589,
+          "relative_humidity_2m_pct": 71.33424657534246,
+          "air_temperature_2m_c": -8.862191780821917,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 1.1379781420765027,
+          "relative_humidity_2m_pct": 68.8688524590164,
+          "air_temperature_2m_c": -6.016939890710382,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.9304109589041096,
+          "relative_humidity_2m_pct": 73.9068493150685,
+          "air_temperature_2m_c": -7.2413698630136984,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 1.4317808219178083,
+          "relative_humidity_2m_pct": 73.5095890410959,
+          "air_temperature_2m_c": -9.410136986301369,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 2.172328767123288,
+          "relative_humidity_2m_pct": 74.65753424657534,
+          "air_temperature_2m_c": -8.728767123287671,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 1.3715846994535519,
+          "relative_humidity_2m_pct": 69.28688524590164,
+          "air_temperature_2m_c": -7.425956284153005,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 1.547123287671233,
+          "relative_humidity_2m_pct": 73.6986301369863,
+          "air_temperature_2m_c": -9.11041095890411,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 1.6073972602739728,
+          "relative_humidity_2m_pct": 73.73424657534247,
+          "air_temperature_2m_c": -6.33972602739726,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 1.6564383561643836,
+          "relative_humidity_2m_pct": 73.0,
+          "air_temperature_2m_c": -7.484931506849315,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 1.7259562841530056,
+          "relative_humidity_2m_pct": 71.48633879781421,
+          "air_temperature_2m_c": -6.075409836065574,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 1.888219178082192,
+          "relative_humidity_2m_pct": 74.0027397260274,
+          "air_temperature_2m_c": -7.172054794520548,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 1.65,
+        "relative_humidity_2m_pct": 71.11,
+        "air_temperature_2m_c": -4.33,
+        "original_screen_decision": "fail"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 0.039,
+        "relative_humidity_2m_pct": 1.0771,
+        "air_temperature_2m_c": -3.6505
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N31_00_E078_00_DEM_r24_c90",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": 31.79257,
+        "longitude": 78.88296
+      },
+      "era5_grid_cell": {
+        "latitude": 31.75,
+        "longitude": 79.0,
+        "distance_from_candidate_centre_km": 12.034,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 1.00741,
+        "relative_humidity_2m_pct": 65.49096,
+        "air_temperature_2m_c": -5.91621
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.7061748633879782,
+          "median": 1.0068493150684932,
+          "p90": 1.2747805973501012,
+          "minimum": 0.5947945205479452,
+          "maximum": 1.3884931506849316
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 62.88931506849315,
+          "median": 65.52602739726028,
+          "p90": 68.8558904109589,
+          "minimum": 60.55191256830601,
+          "maximum": 69.42465753424658
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -6.980986301369863,
+          "median": -6.145753424657534,
+          "p90": -4.24945924096115,
+          "minimum": -7.218356164383561,
+          "maximum": -3.7587431693989073
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.5947945205479452,
+          "relative_humidity_2m_pct": 62.9041095890411,
+          "air_temperature_2m_c": -5.643287671232877,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 1.0068493150684932,
+          "relative_humidity_2m_pct": 64.68219178082192,
+          "air_temperature_2m_c": -5.960821917808219,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.9210958904109589,
+          "relative_humidity_2m_pct": 65.04109589041096,
+          "air_temperature_2m_c": -6.78986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.63224043715847,
+          "relative_humidity_2m_pct": 60.58469945355191,
+          "air_temperature_2m_c": -5.397540983606557,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 1.0238356164383562,
+          "relative_humidity_2m_pct": 66.86575342465754,
+          "air_temperature_2m_c": -6.620547945205479,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 1.3884931506849316,
+          "relative_humidity_2m_pct": 69.32602739726028,
+          "air_temperature_2m_c": -6.587945205479452,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.7838356164383562,
+          "relative_humidity_2m_pct": 62.87945205479452,
+          "air_temperature_2m_c": -5.335616438356165,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 1.275136612021858,
+          "relative_humidity_2m_pct": 66.5,
+          "air_temperature_2m_c": -6.108196721311475,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.7419178082191781,
+          "relative_humidity_2m_pct": 66.81095890410958,
+          "air_temperature_2m_c": -7.017534246575343,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 1.2597260273972604,
+          "relative_humidity_2m_pct": 67.05753424657534,
+          "air_temperature_2m_c": -6.28027397260274,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 1.0512328767123287,
+          "relative_humidity_2m_pct": 64.4876712328767,
+          "air_temperature_2m_c": -5.864931506849315,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.8773224043715847,
+          "relative_humidity_2m_pct": 66.24043715846994,
+          "air_temperature_2m_c": -6.5707650273224045,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 1.2742465753424659,
+          "relative_humidity_2m_pct": 65.64109589041095,
+          "air_temperature_2m_c": -6.505479452054795,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.8868493150684931,
+          "relative_humidity_2m_pct": 65.52602739726028,
+          "air_temperature_2m_c": -6.59013698630137,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 1.223013698630137,
+          "relative_humidity_2m_pct": 65.28219178082192,
+          "air_temperature_2m_c": -6.145753424657534,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.6942622950819672,
+          "relative_humidity_2m_pct": 60.55191256830601,
+          "air_temperature_2m_c": -3.7587431693989073,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.2613698630136985,
+          "relative_humidity_2m_pct": 68.22465753424657,
+          "air_temperature_2m_c": -5.519726027397261,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.9287671232876712,
+          "relative_humidity_2m_pct": 67.87397260273973,
+          "air_temperature_2m_c": -7.003013698630137,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 1.3597260273972602,
+          "relative_humidity_2m_pct": 69.27671232876712,
+          "air_temperature_2m_c": -6.947945205479452,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.7240437158469946,
+          "relative_humidity_2m_pct": 65.66939890710383,
+          "air_temperature_2m_c": -6.421584699453552,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.9526027397260274,
+          "relative_humidity_2m_pct": 69.42465753424658,
+          "air_temperature_2m_c": -7.218356164383561,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 1.0706849315068494,
+          "relative_humidity_2m_pct": 65.15890410958905,
+          "air_temperature_2m_c": -4.305205479452055,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.9501369863013699,
+          "relative_humidity_2m_pct": 64.06575342465753,
+          "air_temperature_2m_c": -5.018082191780822,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 1.0633879781420765,
+          "relative_humidity_2m_pct": 63.17486338797814,
+          "air_temperature_2m_c": -4.212295081967214,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 1.2419178082191782,
+          "relative_humidity_2m_pct": 64.05205479452054,
+          "air_temperature_2m_c": -4.08986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 1.22,
+        "relative_humidity_2m_pct": 62.61,
+        "air_temperature_2m_c": -2.95,
+        "original_screen_decision": "fail"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": -0.2126,
+        "relative_humidity_2m_pct": 2.881,
+        "air_temperature_2m_c": -2.9662
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N39_00_E073_00_DEM_r66_c66",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": 39.43524,
+        "longitude": 73.72919
+      },
+      "era5_grid_cell": {
+        "latitude": 39.5,
+        "longitude": 73.75,
+        "distance_from_candidate_centre_km": 7.419,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 1.27392,
+        "relative_humidity_2m_pct": 71.66104,
+        "air_temperature_2m_c": -7.76892
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 1.0832328767123287,
+          "median": 1.2402739726027396,
+          "p90": 1.4694794520547945,
+          "minimum": 1.033972602739726,
+          "maximum": 1.7092896174863388
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 70.07287671232876,
+          "median": 71.85753424657534,
+          "p90": 73.26174863387979,
+          "minimum": 69.73698630136987,
+          "maximum": 74.6120218579235
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -8.509095890410958,
+          "median": -7.62986301369863,
+          "p90": -7.12158904109589,
+          "minimum": -8.997814207650272,
+          "maximum": -6.002465753424658
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 1.275890410958904,
+          "relative_humidity_2m_pct": 70.23287671232876,
+          "air_temperature_2m_c": -7.590684931506849,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 1.2057534246575343,
+          "relative_humidity_2m_pct": 70.07945205479452,
+          "air_temperature_2m_c": -7.484109589041095,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 1.0802739726027397,
+          "relative_humidity_2m_pct": 70.24931506849315,
+          "air_temperature_2m_c": -8.216986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 1.2275956284153007,
+          "relative_humidity_2m_pct": 73.36338797814207,
+          "air_temperature_2m_c": -8.0275956284153,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 1.2632876712328769,
+          "relative_humidity_2m_pct": 72.04383561643836,
+          "air_temperature_2m_c": -8.58054794520548,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 1.3375342465753424,
+          "relative_humidity_2m_pct": 72.48493150684932,
+          "air_temperature_2m_c": -7.624109589041097,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 1.4241095890410957,
+          "relative_humidity_2m_pct": 70.73150684931507,
+          "air_temperature_2m_c": -7.62986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 1.3653005464480874,
+          "relative_humidity_2m_pct": 73.80054644808743,
+          "air_temperature_2m_c": -8.336065573770492,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 1.033972602739726,
+          "relative_humidity_2m_pct": 70.8958904109589,
+          "air_temperature_2m_c": -8.730684931506849,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 1.2145205479452055,
+          "relative_humidity_2m_pct": 72.2,
+          "air_temperature_2m_c": -7.694794520547945,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 1.261095890410959,
+          "relative_humidity_2m_pct": 71.04931506849314,
+          "air_temperature_2m_c": -8.101643835616438,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 1.3049180327868852,
+          "relative_humidity_2m_pct": 73.10928961748634,
+          "air_temperature_2m_c": -8.997814207650272,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 1.0876712328767124,
+          "relative_humidity_2m_pct": 70.22739726027397,
+          "air_temperature_2m_c": -7.257534246575342,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 1.1857534246575343,
+          "relative_humidity_2m_pct": 72.11780821917809,
+          "air_temperature_2m_c": -8.23095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 1.2402739726027396,
+          "relative_humidity_2m_pct": 71.85753424657534,
+          "air_temperature_2m_c": -7.531232876712329,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 1.5852459016393443,
+          "relative_humidity_2m_pct": 71.50273224043715,
+          "air_temperature_2m_c": -6.659016393442623,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.401917808219178,
+          "relative_humidity_2m_pct": 70.02465753424657,
+          "air_temperature_2m_c": -7.601369863013699,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 1.18,
+          "relative_humidity_2m_pct": 72.78356164383561,
+          "air_temperature_2m_c": -8.401917808219178,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 1.0487671232876712,
+          "relative_humidity_2m_pct": 69.73698630136987,
+          "air_temperature_2m_c": -7.447671232876712,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 1.3079234972677596,
+          "relative_humidity_2m_pct": 72.96174863387978,
+          "air_temperature_2m_c": -8.299726775956284,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 1.1663013698630136,
+          "relative_humidity_2m_pct": 70.06849315068493,
+          "air_temperature_2m_c": -8.04986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 1.206027397260274,
+          "relative_humidity_2m_pct": 73.01369863013699,
+          "air_temperature_2m_c": -7.3660273972602734,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 1.2326027397260273,
+          "relative_humidity_2m_pct": 70.35342465753425,
+          "air_temperature_2m_c": -7.03095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 1.7092896174863388,
+          "relative_humidity_2m_pct": 74.6120218579235,
+          "air_temperature_2m_c": -7.326502732240437,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 1.4997260273972601,
+          "relative_humidity_2m_pct": 72.0,
+          "air_temperature_2m_c": -6.002465753424658,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.33,
+        "relative_humidity_2m_pct": 56.64,
+        "air_temperature_2m_c": -4.23,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 0.9439,
+        "relative_humidity_2m_pct": 15.021,
+        "air_temperature_2m_c": -3.5389
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_S25_00_W069_00_DEM_r48_c78",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": -24.42428,
+        "longitude": -68.26092
+      },
+      "era5_grid_cell": {
+        "latitude": -24.5,
+        "longitude": -68.25,
+        "distance_from_candidate_centre_km": 8.492,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.70403,
+        "relative_humidity_2m_pct": 32.06462,
+        "air_temperature_2m_c": 2.0758
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.3579989520173666,
+          "median": 0.6270491803278688,
+          "p90": 1.0776309604012275,
+          "minimum": 0.28904109589041094,
+          "maximum": 1.367945205479452
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 27.973150684931504,
+          "median": 31.786301369863015,
+          "p90": 36.90958904109589,
+          "minimum": 25.136986301369863,
+          "maximum": 39.9041095890411
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": 1.1986301369863015,
+          "median": 1.9576502732240437,
+          "p90": 3.0512026349277637,
+          "minimum": 0.972054794520548,
+          "maximum": 4.213150684931507
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 1.1186301369863014,
+          "relative_humidity_2m_pct": 38.26301369863014,
+          "air_temperature_2m_c": 2.326027397260274,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.9013698630136986,
+          "relative_humidity_2m_pct": 39.9041095890411,
+          "air_temperature_2m_c": 0.972054794520548,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.3252054794520548,
+          "relative_humidity_2m_pct": 27.904109589041095,
+          "air_temperature_2m_c": 3.1002739726027393,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.37595628415300547,
+          "relative_humidity_2m_pct": 31.459016393442624,
+          "air_temperature_2m_c": 2.3934426229508197,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.7761643835616439,
+          "relative_humidity_2m_pct": 33.50958904109589,
+          "air_temperature_2m_c": 1.7435616438356163,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.909041095890411,
+          "relative_humidity_2m_pct": 33.53150684931507,
+          "air_temperature_2m_c": 2.695068493150685,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.4323287671232877,
+          "relative_humidity_2m_pct": 33.04109589041096,
+          "air_temperature_2m_c": 1.455068493150685,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.5396174863387978,
+          "relative_humidity_2m_pct": 29.387978142076502,
+          "air_temperature_2m_c": 1.9576502732240437,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.28904109589041094,
+          "relative_humidity_2m_pct": 31.613698630136987,
+          "air_temperature_2m_c": 2.0515068493150683,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.346027397260274,
+          "relative_humidity_2m_pct": 29.378082191780823,
+          "air_temperature_2m_c": 1.641095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 1.013972602739726,
+          "relative_humidity_2m_pct": 36.04657534246575,
+          "air_temperature_2m_c": 1.6052054794520547,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 1.0617486338797815,
+          "relative_humidity_2m_pct": 35.60109289617486,
+          "air_temperature_2m_c": 2.2051912568306014,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 1.0882191780821917,
+          "relative_humidity_2m_pct": 35.92054794520548,
+          "air_temperature_2m_c": 1.102191780821918,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.5301369863013699,
+          "relative_humidity_2m_pct": 29.53150684931507,
+          "air_temperature_2m_c": 1.9273972602739726,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.9501369863013699,
+          "relative_humidity_2m_pct": 33.27945205479452,
+          "air_temperature_2m_c": 1.5616438356164384,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.4743169398907104,
+          "relative_humidity_2m_pct": 32.89071038251366,
+          "air_temperature_2m_c": 2.0120218579234974,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.367945205479452,
+          "relative_humidity_2m_pct": 37.484931506849314,
+          "air_temperature_2m_c": 1.3432876712328767,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.8775342465753425,
+          "relative_humidity_2m_pct": 31.93972602739726,
+          "air_temperature_2m_c": 2.0350684931506846,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.8794520547945206,
+          "relative_humidity_2m_pct": 31.786301369863015,
+          "air_temperature_2m_c": 2.4306849315068493,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.6270491803278688,
+          "relative_humidity_2m_pct": 29.808743169398905,
+          "air_temperature_2m_c": 2.9775956284153002,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.6186301369863014,
+          "relative_humidity_2m_pct": 30.846575342465755,
+          "air_temperature_2m_c": 1.5775342465753424,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.6731506849315069,
+          "relative_humidity_2m_pct": 29.183561643835617,
+          "air_temperature_2m_c": 1.0306849315068494,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.4095890410958904,
+          "relative_humidity_2m_pct": 25.136986301369863,
+          "air_temperature_2m_c": 4.213150684931507,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.44890710382513666,
+          "relative_humidity_2m_pct": 26.10928961748634,
+          "air_temperature_2m_c": 3.7114754098360656,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.5684931506849316,
+          "relative_humidity_2m_pct": 28.076712328767123,
+          "air_temperature_2m_c": 1.8183561643835617,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.45,
+        "relative_humidity_2m_pct": 29.03,
+        "air_temperature_2m_c": 4.34,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "pass",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 0.254,
+        "relative_humidity_2m_pct": 3.0346,
+        "air_temperature_2m_c": -2.2642
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_S33_00_W070_00_DEM_r108_c12",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": -32.92328,
+        "longitude": -69.86186
+      },
+      "era5_grid_cell": {
+        "latitude": -33.0,
+        "longitude": -69.75,
+        "distance_from_candidate_centre_km": 13.479,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 1.70304,
+        "relative_humidity_2m_pct": 57.2497,
+        "air_temperature_2m_c": -5.39322
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 1.1404383561643836,
+          "median": 1.5227397260273972,
+          "p90": 2.4093698630136995,
+          "minimum": 0.9208219178082192,
+          "maximum": 2.892328767123288
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 53.06985552810839,
+          "median": 57.704109589041096,
+          "p90": 59.888219178082196,
+          "minimum": 52.61369863013699,
+          "maximum": 64.67213114754098
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -6.182958904109588,
+          "median": -5.545901639344263,
+          "p90": -4.646794520547945,
+          "minimum": -6.212021857923497,
+          "maximum": -4.027322404371585
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 2.1268493150684935,
+          "relative_humidity_2m_pct": 57.704109589041096,
+          "air_temperature_2m_c": -5.465753424657534,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 2.204383561643836,
+          "relative_humidity_2m_pct": 56.25205479452055,
+          "air_temperature_2m_c": -5.770410958904109,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 1.518904109589041,
+          "relative_humidity_2m_pct": 55.84931506849315,
+          "air_temperature_2m_c": -4.792602739726028,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 1.3385245901639344,
+          "relative_humidity_2m_pct": 58.486338797814206,
+          "air_temperature_2m_c": -5.838524590163935,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 2.892328767123288,
+          "relative_humidity_2m_pct": 59.78630136986301,
+          "air_temperature_2m_c": -5.964383561643835,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 2.546027397260274,
+          "relative_humidity_2m_pct": 59.37260273972603,
+          "air_temperature_2m_c": -4.777260273972603,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 1.6641095890410957,
+          "relative_humidity_2m_pct": 54.106849315068494,
+          "air_temperature_2m_c": -6.201369863013698,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 2.033606557377049,
+          "relative_humidity_2m_pct": 54.275956284153004,
+          "air_temperature_2m_c": -5.545901639344263,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 1.9219178082191781,
+          "relative_humidity_2m_pct": 59.608219178082194,
+          "air_temperature_2m_c": -5.562739726027398,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 1.0578082191780822,
+          "relative_humidity_2m_pct": 56.778082191780825,
+          "air_temperature_2m_c": -5.878630136986301,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 1.3142465753424657,
+          "relative_humidity_2m_pct": 56.463013698630135,
+          "air_temperature_2m_c": -5.67068493150685,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 1.5196721311475412,
+          "relative_humidity_2m_pct": 59.41530054644809,
+          "air_temperature_2m_c": -5.53087431693989,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 1.6350684931506847,
+          "relative_humidity_2m_pct": 59.172602739726024,
+          "air_temperature_2m_c": -5.972876712328767,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 1.5227397260273972,
+          "relative_humidity_2m_pct": 57.83835616438356,
+          "air_temperature_2m_c": -6.175890410958903,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 1.898904109589041,
+          "relative_humidity_2m_pct": 56.47671232876712,
+          "air_temperature_2m_c": -5.227123287671233,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 1.7284153005464482,
+          "relative_humidity_2m_pct": 64.67213114754098,
+          "air_temperature_2m_c": -6.212021857923497,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.2643835616438357,
+          "relative_humidity_2m_pct": 59.95616438356164,
+          "air_temperature_2m_c": -6.1876712328767125,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 1.5136986301369864,
+          "relative_humidity_2m_pct": 57.92876712328767,
+          "air_temperature_2m_c": -5.453424657534247,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.9208219178082192,
+          "relative_humidity_2m_pct": 52.865753424657534,
+          "air_temperature_2m_c": -4.13945205479452,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 1.435792349726776,
+          "relative_humidity_2m_pct": 53.256830601092894,
+          "air_temperature_2m_c": -4.027322404371585,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 1.0161643835616438,
+          "relative_humidity_2m_pct": 52.61369863013699,
+          "air_temperature_2m_c": -4.638904109589041,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 1.348219178082192,
+          "relative_humidity_2m_pct": 55.515068493150686,
+          "air_temperature_2m_c": -5.645753424657534,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 2.724931506849315,
+          "relative_humidity_2m_pct": 62.010958904109586,
+          "air_temperature_2m_c": -4.756164383561644,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 2.0724043715846996,
+          "relative_humidity_2m_pct": 57.87978142076503,
+          "air_temperature_2m_c": -4.7374316939890715,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 1.3564383561643836,
+          "relative_humidity_2m_pct": 52.945205479452056,
+          "air_temperature_2m_c": -4.658630136986302,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.7,
+        "relative_humidity_2m_pct": 49.05,
+        "air_temperature_2m_c": -1.65,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 1.003,
+        "relative_humidity_2m_pct": 8.1997,
+        "air_temperature_2m_c": -3.7432
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N32_00_E079_00_DEM_r108_c90",
+      "target": "moon",
+      "requested_coordinate_wgs84": {
+        "latitude": 32.0851,
+        "longitude": 79.90959
+      },
+      "era5_grid_cell": {
+        "latitude": 32.0,
+        "longitude": 80.0,
+        "distance_from_candidate_centre_km": 12.734,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 1.09205,
+        "relative_humidity_2m_pct": 55.95203,
+        "air_temperature_2m_c": -5.67113
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.7400835391870649,
+          "median": 1.0352459016393443,
+          "p90": 1.4816438356164383,
+          "minimum": 0.5983606557377049,
+          "maximum": 1.5843835616438355
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 51.53798937046186,
+          "median": 55.797260273972604,
+          "p90": 60.29939366719066,
+          "minimum": 48.15846994535519,
+          "maximum": 62.323287671232876
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -6.525901639344262,
+          "median": -5.80082191780822,
+          "p90": -4.67276712328767,
+          "minimum": -6.854794520547945,
+          "maximum": -3.4237704918032783
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.930958904109589,
+          "relative_humidity_2m_pct": 51.50684931506849,
+          "air_temperature_2m_c": -5.031232876712329,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.9572602739726027,
+          "relative_humidity_2m_pct": 55.93150684931507,
+          "air_temperature_2m_c": -6.301369863013699,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.813972602739726,
+          "relative_humidity_2m_pct": 53.983561643835614,
+          "air_temperature_2m_c": -6.183287671232877,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.7158469945355191,
+          "relative_humidity_2m_pct": 50.54644808743169,
+          "air_temperature_2m_c": -5.256284153005464,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.7764383561643835,
+          "relative_humidity_2m_pct": 58.06849315068493,
+          "air_temperature_2m_c": -6.854794520547945,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 1.4734246575342465,
+          "relative_humidity_2m_pct": 62.323287671232876,
+          "air_temperature_2m_c": -6.241095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.9147945205479452,
+          "relative_humidity_2m_pct": 55.394520547945206,
+          "air_temperature_2m_c": -5.453424657534247,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 1.5325136612021857,
+          "relative_humidity_2m_pct": 60.53551912568306,
+          "air_temperature_2m_c": -6.527322404371585,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.678082191780822,
+          "relative_humidity_2m_pct": 57.57808219178082,
+          "air_temperature_2m_c": -6.625205479452054,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 1.1972602739726028,
+          "relative_humidity_2m_pct": 56.31780821917808,
+          "air_temperature_2m_c": -5.55972602739726,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.9983561643835616,
+          "relative_humidity_2m_pct": 54.989041095890414,
+          "air_temperature_2m_c": -5.80082191780822,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.8740437158469945,
+          "relative_humidity_2m_pct": 56.39617486338798,
+          "air_temperature_2m_c": -6.523770491803278,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 1.212054794520548,
+          "relative_humidity_2m_pct": 55.175342465753424,
+          "air_temperature_2m_c": -5.926575342465753,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.8323287671232877,
+          "relative_humidity_2m_pct": 55.797260273972604,
+          "air_temperature_2m_c": -6.463561643835616,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 1.3021917808219179,
+          "relative_humidity_2m_pct": 55.09041095890411,
+          "air_temperature_2m_c": -5.997534246575342,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 1.0352459016393443,
+          "relative_humidity_2m_pct": 48.15846994535519,
+          "air_temperature_2m_c": -3.4237704918032783,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 1.4317808219178083,
+          "relative_humidity_2m_pct": 58.49589041095891,
+          "air_temperature_2m_c": -5.3463013698630135,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 1.304931506849315,
+          "relative_humidity_2m_pct": 54.52054794520548,
+          "air_temperature_2m_c": -5.277260273972603,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 1.3243835616438355,
+          "relative_humidity_2m_pct": 59.90684931506849,
+          "air_temperature_2m_c": -6.428767123287671,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.5983606557377049,
+          "relative_humidity_2m_pct": 54.44808743169399,
+          "air_temperature_2m_c": -5.662568306010929,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 1.2032876712328766,
+          "relative_humidity_2m_pct": 59.945205479452056,
+          "air_temperature_2m_c": -6.153424657534247,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 1.4871232876712328,
+          "relative_humidity_2m_pct": 60.5972602739726,
+          "air_temperature_2m_c": -4.929863013698631,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 1.016986301369863,
+          "relative_humidity_2m_pct": 55.0958904109589,
+          "air_temperature_2m_c": -5.126849315068493,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 1.107103825136612,
+          "relative_humidity_2m_pct": 51.58469945355191,
+          "air_temperature_2m_c": -4.18879781420765,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 1.5843835616438355,
+          "relative_humidity_2m_pct": 56.45205479452055,
+          "air_temperature_2m_c": -4.501369863013698,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.31,
+        "relative_humidity_2m_pct": 51.8,
+        "air_temperature_2m_c": -3.33,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 0.782,
+        "relative_humidity_2m_pct": 4.152,
+        "air_temperature_2m_c": -2.3411
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N73_00_W093_00_DEM_r42_c0",
+      "target": "mars",
+      "requested_coordinate_wgs84": {
+        "latitude": 73.62918,
+        "longitude": -92.91179
+      },
+      "era5_grid_cell": {
+        "latitude": 73.75,
+        "longitude": -93.0,
+        "distance_from_candidate_centre_km": 13.714,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.49334,
+        "relative_humidity_2m_pct": 80.78644,
+        "air_temperature_2m_c": -15.09827
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.33923287671232877,
+          "median": 0.5115068493150685,
+          "p90": 0.6394005539336778,
+          "minimum": 0.2671232876712329,
+          "maximum": 0.7650273224043715
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 79.05808219178081,
+          "median": 80.95068493150686,
+          "p90": 82.7510846620256,
+          "minimum": 78.44109589041096,
+          "maximum": 83.03287671232877
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -16.76076712328767,
+          "median": -15.037260273972604,
+          "p90": -13.550684931506847,
+          "minimum": -18.335792349726773,
+          "maximum": -12.226575342465752
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.524931506849315,
+          "relative_humidity_2m_pct": 79.69589041095891,
+          "air_temperature_2m_c": -16.17890410958904,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.5115068493150685,
+          "relative_humidity_2m_pct": 81.87123287671233,
+          "air_temperature_2m_c": -16.188219178082193,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.5556164383561644,
+          "relative_humidity_2m_pct": 81.52876712328766,
+          "air_temperature_2m_c": -15.55095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.5969945355191257,
+          "relative_humidity_2m_pct": 80.26775956284153,
+          "air_temperature_2m_c": -18.335792349726773,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.5210958904109588,
+          "relative_humidity_2m_pct": 82.74246575342465,
+          "air_temperature_2m_c": -15.926301369863015,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.5060273972602739,
+          "relative_humidity_2m_pct": 80.95068493150686,
+          "air_temperature_2m_c": -13.636986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.2671232876712329,
+          "relative_humidity_2m_pct": 79.03287671232877,
+          "air_temperature_2m_c": -15.584931506849315,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.53224043715847,
+          "relative_humidity_2m_pct": 80.24590163934427,
+          "air_temperature_2m_c": -15.547540983606556,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.3389041095890411,
+          "relative_humidity_2m_pct": 78.44109589041096,
+          "air_temperature_2m_c": -14.668219178082191,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.4657534246575342,
+          "relative_humidity_2m_pct": 79.0958904109589,
+          "air_temperature_2m_c": -12.226575342465752,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.33972602739726027,
+          "relative_humidity_2m_pct": 79.01369863013699,
+          "air_temperature_2m_c": -14.796986301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.5226775956284153,
+          "relative_humidity_2m_pct": 79.59836065573771,
+          "air_temperature_2m_c": -14.77103825136612,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.44739726027397264,
+          "relative_humidity_2m_pct": 80.83835616438355,
+          "air_temperature_2m_c": -16.747945205479454,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.47726027397260273,
+          "relative_humidity_2m_pct": 82.86027397260274,
+          "air_temperature_2m_c": -16.787123287671232,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.3413698630136986,
+          "relative_humidity_2m_pct": 79.24383561643836,
+          "air_temperature_2m_c": -15.620273972602739,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.40519125683060114,
+          "relative_humidity_2m_pct": 81.33333333333333,
+          "air_temperature_2m_c": -14.079508196721312,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 0.5621917808219178,
+          "relative_humidity_2m_pct": 81.42739726027398,
+          "air_temperature_2m_c": -15.037260273972604,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.5191780821917809,
+          "relative_humidity_2m_pct": 81.77808219178083,
+          "air_temperature_2m_c": -16.76931506849315,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.5676712328767123,
+          "relative_humidity_2m_pct": 81.86575342465754,
+          "air_temperature_2m_c": -14.671780821917809,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.30027322404371587,
+          "relative_humidity_2m_pct": 80.09836065573771,
+          "air_temperature_2m_c": -14.770491803278688,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.42383561643835616,
+          "relative_humidity_2m_pct": 81.37534246575342,
+          "air_temperature_2m_c": -13.756712328767122,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.44246575342465755,
+          "relative_humidity_2m_pct": 79.42465753424658,
+          "air_temperature_2m_c": -15.353424657534246,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.7309589041095891,
+          "relative_humidity_2m_pct": 81.14246575342466,
+          "air_temperature_2m_c": -13.985205479452055,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.7650273224043715,
+          "relative_humidity_2m_pct": 82.7568306010929,
+          "air_temperature_2m_c": -12.972404371584698,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.6676712328767123,
+          "relative_humidity_2m_pct": 83.03287671232877,
+          "air_temperature_2m_c": -13.493150684931507,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.98,
+        "relative_humidity_2m_pct": 95.48,
+        "air_temperature_2m_c": -14.7,
+        "original_screen_decision": "fail"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": -0.4867,
+        "relative_humidity_2m_pct": -14.6936,
+        "air_temperature_2m_c": -0.3983
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N36_00_E087_00_DEM_r96_c6",
+      "target": "mars",
+      "requested_coordinate_wgs84": {
+        "latitude": 36.17862,
+        "longitude": 87.09258
+      },
+      "era5_grid_cell": {
+        "latitude": 36.25,
+        "longitude": 87.0,
+        "distance_from_candidate_centre_km": 11.488,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.88523,
+        "relative_humidity_2m_pct": 61.52875,
+        "air_temperature_2m_c": -11.05032
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.7531147540983607,
+          "median": 0.8652054794520548,
+          "p90": 1.0476204805748934,
+          "minimum": 0.7054794520547946,
+          "maximum": 1.2380821917808218
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 59.04532375177783,
+          "median": 61.345205479452055,
+          "p90": 64.92602739726027,
+          "minimum": 55.16438356164384,
+          "maximum": 66.44931506849315
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": -11.896438356164385,
+          "median": -11.19095890410959,
+          "p90": -10.044896474286997,
+          "minimum": -12.165753424657535,
+          "maximum": -9.307103825136613
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.8257534246575342,
+          "relative_humidity_2m_pct": 59.69041095890411,
+          "air_temperature_2m_c": -11.336712328767122,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.9706849315068493,
+          "relative_humidity_2m_pct": 66.35068493150685,
+          "air_temperature_2m_c": -12.034246575342467,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.7054794520547946,
+          "relative_humidity_2m_pct": 60.93698630136986,
+          "air_temperature_2m_c": -11.587397260273972,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.7573770491803279,
+          "relative_humidity_2m_pct": 61.112021857923494,
+          "air_temperature_2m_c": -11.250273224043717,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.8969863013698629,
+          "relative_humidity_2m_pct": 62.723287671232875,
+          "air_temperature_2m_c": -11.767945205479453,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.8810958904109589,
+          "relative_humidity_2m_pct": 64.2027397260274,
+          "air_temperature_2m_c": -10.805205479452056,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.7912328767123288,
+          "relative_humidity_2m_pct": 61.6,
+          "air_temperature_2m_c": -11.371232876712329,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.7502732240437159,
+          "relative_humidity_2m_pct": 60.13387978142077,
+          "air_temperature_2m_c": -11.464754098360658,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.893972602739726,
+          "relative_humidity_2m_pct": 65.40821917808219,
+          "air_temperature_2m_c": -11.92,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.8594520547945205,
+          "relative_humidity_2m_pct": 60.94794520547945,
+          "air_temperature_2m_c": -10.424657534246576,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.8334246575342465,
+          "relative_humidity_2m_pct": 58.635616438356166,
+          "air_temperature_2m_c": -10.894246575342466,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.8653005464480874,
+          "relative_humidity_2m_pct": 62.43715846994535,
+          "air_temperature_2m_c": -11.698360655737705,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.809041095890411,
+          "relative_humidity_2m_pct": 60.21369863013699,
+          "air_temperature_2m_c": -11.19095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.7334246575342466,
+          "relative_humidity_2m_pct": 62.75890410958904,
+          "air_temperature_2m_c": -11.86109589041096,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.7695890410958903,
+          "relative_humidity_2m_pct": 58.98082191780822,
+          "air_temperature_2m_c": -10.769315068493151,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 1.0972677595628415,
+          "relative_humidity_2m_pct": 59.505464480874316,
+          "air_temperature_2m_c": -9.887978142076502,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 0.9208219178082192,
+          "relative_humidity_2m_pct": 61.345205479452055,
+          "air_temperature_2m_c": -10.526849315068494,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.9660273972602741,
+          "relative_humidity_2m_pct": 61.83287671232877,
+          "air_temperature_2m_c": -10.77041095890411,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.8652054794520548,
+          "relative_humidity_2m_pct": 66.44931506849315,
+          "air_temperature_2m_c": -12.165753424657535,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.7704918032786885,
+          "relative_humidity_2m_pct": 61.98907103825137,
+          "air_temperature_2m_c": -11.250273224043717,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.8523287671232878,
+          "relative_humidity_2m_pct": 60.92602739726028,
+          "air_temperature_2m_c": -11.143013698630137,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 1.2380821917808218,
+          "relative_humidity_2m_pct": 63.172602739726024,
+          "air_temperature_2m_c": -10.28027397260274,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 1.0227397260273974,
+          "relative_humidity_2m_pct": 62.57260273972603,
+          "air_temperature_2m_c": -10.923835616438355,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 1.064207650273224,
+          "relative_humidity_2m_pct": 59.14207650273224,
+          "air_temperature_2m_c": -9.307103825136613,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.9904109589041096,
+          "relative_humidity_2m_pct": 55.16438356164384,
+          "air_temperature_2m_c": -9.63013698630137,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.15,
+        "relative_humidity_2m_pct": 43.74,
+        "air_temperature_2m_c": -6.42,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "pass",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 0.7352,
+        "relative_humidity_2m_pct": 17.7887,
+        "air_temperature_2m_c": -4.6303
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N29_00_E063_00_DEM_r54_c6",
+      "target": "mars",
+      "requested_coordinate_wgs84": {
+        "latitude": 29.52793,
+        "longitude": 63.08591
+      },
+      "era5_grid_cell": {
+        "latitude": 29.5,
+        "longitude": 63.0,
+        "distance_from_candidate_centre_km": 8.874,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.18059,
+        "relative_humidity_2m_pct": 26.89443,
+        "air_temperature_2m_c": 22.56728
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.05791780821917808,
+          "median": 0.15041095890410958,
+          "p90": 0.29343274197170444,
+          "minimum": 0.03671232876712329,
+          "maximum": 0.6189041095890411
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 24.240000000000002,
+          "median": 26.846575342465755,
+          "p90": 29.983965865708512,
+          "minimum": 21.846575342465755,
+          "maximum": 33.172602739726024
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": 21.66104109589041,
+          "median": 22.663013698630138,
+          "p90": 23.26811093644734,
+          "minimum": 21.343442622950818,
+          "maximum": 23.5586301369863
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.057260273972602735,
+          "relative_humidity_2m_pct": 24.10958904109589,
+          "air_temperature_2m_c": 22.825479452054793,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.0589041095890411,
+          "relative_humidity_2m_pct": 25.443835616438356,
+          "air_temperature_2m_c": 22.663013698630138,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.07205479452054794,
+          "relative_humidity_2m_pct": 27.224657534246575,
+          "air_temperature_2m_c": 22.188219178082193,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.24726775956284153,
+          "relative_humidity_2m_pct": 25.691256830601095,
+          "air_temperature_2m_c": 22.80928961748634,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.3150684931506849,
+          "relative_humidity_2m_pct": 33.172602739726024,
+          "air_temperature_2m_c": 21.655890410958904,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.1358904109589041,
+          "relative_humidity_2m_pct": 27.073972602739726,
+          "air_temperature_2m_c": 23.17150684931507,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.6189041095890411,
+          "relative_humidity_2m_pct": 28.991780821917807,
+          "air_temperature_2m_c": 21.805479452054794,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.2863387978142076,
+          "relative_humidity_2m_pct": 28.494535519125684,
+          "air_temperature_2m_c": 21.95464480874317,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.2550684931506849,
+          "relative_humidity_2m_pct": 30.526027397260275,
+          "air_temperature_2m_c": 22.623013698630135,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.061095890410958906,
+          "relative_humidity_2m_pct": 25.915068493150685,
+          "air_temperature_2m_c": 22.72876712328767,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.24191780821917808,
+          "relative_humidity_2m_pct": 27.610958904109587,
+          "air_temperature_2m_c": 22.512328767123286,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.12814207650273224,
+          "relative_humidity_2m_pct": 25.997267759562842,
+          "air_temperature_2m_c": 21.61830601092896,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.1463013698630137,
+          "relative_humidity_2m_pct": 26.846575342465755,
+          "air_temperature_2m_c": 22.676986301369865,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.15041095890410958,
+          "relative_humidity_2m_pct": 26.594520547945205,
+          "air_temperature_2m_c": 21.668767123287672,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.23972602739726026,
+          "relative_humidity_2m_pct": 28.334246575342465,
+          "air_temperature_2m_c": 22.484109589041097,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.08415300546448087,
+          "relative_humidity_2m_pct": 24.920765027322403,
+          "air_temperature_2m_c": 23.08415300546448,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 0.16164383561643836,
+          "relative_humidity_2m_pct": 24.704109589041096,
+          "air_temperature_2m_c": 22.64301369863014,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.03671232876712329,
+          "relative_humidity_2m_pct": 23.353424657534248,
+          "air_temperature_2m_c": 23.004657534246576,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.290958904109589,
+          "relative_humidity_2m_pct": 29.328767123287673,
+          "air_temperature_2m_c": 22.423013698630136,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.29508196721311475,
+          "relative_humidity_2m_pct": 30.420765027322403,
+          "air_temperature_2m_c": 21.343442622950818,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.03917808219178082,
+          "relative_humidity_2m_pct": 21.846575342465755,
+          "air_temperature_2m_c": 22.88931506849315,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.12273972602739726,
+          "relative_humidity_2m_pct": 27.09041095890411,
+          "air_temperature_2m_c": 23.16520547945205,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.15123287671232877,
+          "relative_humidity_2m_pct": 26.745205479452054,
+          "air_temperature_2m_c": 23.5586301369863,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.22786885245901642,
+          "relative_humidity_2m_pct": 27.483606557377048,
+          "air_temperature_2m_c": 23.33251366120219,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.09041095890410959,
+          "relative_humidity_2m_pct": 24.435616438356163,
+          "air_temperature_2m_c": 23.35561643835616,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.19,
+        "relative_humidity_2m_pct": 24.84,
+        "air_temperature_2m_c": 20.76,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "pass",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": -0.0094,
+        "relative_humidity_2m_pct": 2.0544,
+        "air_temperature_2m_c": 1.8073
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_N21_00_E036_00_DEM_r108_c108",
+      "target": "mars",
+      "requested_coordinate_wgs84": {
+        "latitude": 21.08783,
+        "longitude": 36.98604
+      },
+      "era5_grid_cell": {
+        "latitude": 21.0,
+        "longitude": 37.0,
+        "distance_from_candidate_centre_km": 9.873,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.10613,
+        "relative_humidity_2m_pct": 52.95203,
+        "air_temperature_2m_c": 27.81302
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.04657534246575343,
+          "median": 0.09562841530054644,
+          "p90": 0.16727479601766598,
+          "minimum": 0.03178082191780822,
+          "maximum": 0.23808219178082193
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 51.184699453551914,
+          "median": 52.97808219178082,
+          "p90": 54.69917808219178,
+          "minimum": 50.46174863387978,
+          "maximum": 56.46849315068493
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": 27.47917808219178,
+          "median": 27.749180327868853,
+          "p90": 28.255628714724153,
+          "minimum": 27.12164383561644,
+          "maximum": 28.674520547945207
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.1145205479452055,
+          "relative_humidity_2m_pct": 54.942465753424656,
+          "air_temperature_2m_c": 27.57780821917808,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.10821917808219178,
+          "relative_humidity_2m_pct": 53.81643835616438,
+          "air_temperature_2m_c": 27.584383561643833,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.1345205479452055,
+          "relative_humidity_2m_pct": 56.46849315068493,
+          "air_temperature_2m_c": 27.53917808219178,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.03579234972677595,
+          "relative_humidity_2m_pct": 52.297814207650276,
+          "air_temperature_2m_c": 27.54535519125683,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.05315068493150685,
+          "relative_humidity_2m_pct": 55.345205479452055,
+          "air_temperature_2m_c": 27.43917808219178,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.13835616438356163,
+          "relative_humidity_2m_pct": 52.56986301369863,
+          "air_temperature_2m_c": 27.583561643835615,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.06821917808219177,
+          "relative_humidity_2m_pct": 53.391780821917806,
+          "air_temperature_2m_c": 27.38602739726027,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.07103825136612021,
+          "relative_humidity_2m_pct": 51.224043715846996,
+          "air_temperature_2m_c": 27.691803278688525,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.05835616438356164,
+          "relative_humidity_2m_pct": 53.087671232876716,
+          "air_temperature_2m_c": 27.5413698630137,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.14136986301369864,
+          "relative_humidity_2m_pct": 53.364383561643834,
+          "air_temperature_2m_c": 28.674520547945207,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.04219178082191781,
+          "relative_humidity_2m_pct": 52.6,
+          "air_temperature_2m_c": 27.12164383561644,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.08387978142076503,
+          "relative_humidity_2m_pct": 51.85792349726776,
+          "air_temperature_2m_c": 27.749180327868853,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.08547945205479451,
+          "relative_humidity_2m_pct": 54.12876712328767,
+          "air_temperature_2m_c": 27.88054794520548,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.14164383561643837,
+          "relative_humidity_2m_pct": 53.50410958904109,
+          "air_temperature_2m_c": 27.87123287671233,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.07643835616438356,
+          "relative_humidity_2m_pct": 51.88219178082192,
+          "air_temperature_2m_c": 27.72082191780822,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.06912568306010929,
+          "relative_humidity_2m_pct": 54.01092896174863,
+          "air_temperature_2m_c": 28.13169398907104,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 0.03178082191780822,
+          "relative_humidity_2m_pct": 51.087671232876716,
+          "air_temperature_2m_c": 28.26684931506849,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.23808219178082193,
+          "relative_humidity_2m_pct": 53.78082191780822,
+          "air_temperature_2m_c": 28.284383561643832,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.1334246575342466,
+          "relative_humidity_2m_pct": 52.97808219178082,
+          "air_temperature_2m_c": 27.976712328767125,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.09562841530054644,
+          "relative_humidity_2m_pct": 50.46174863387978,
+          "air_temperature_2m_c": 27.672950819672128,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.08465753424657535,
+          "relative_humidity_2m_pct": 52.156164383561645,
+          "air_temperature_2m_c": 28.1172602739726,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.11671232876712329,
+          "relative_humidity_2m_pct": 52.09041095890411,
+          "air_temperature_2m_c": 27.773698630136984,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.19835616438356166,
+          "relative_humidity_2m_pct": 54.33424657534247,
+          "air_temperature_2m_c": 28.05369863013699,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.16174863387978142,
+          "relative_humidity_2m_pct": 51.15846994535519,
+          "air_temperature_2m_c": 28.23879781420765,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.17095890410958903,
+          "relative_humidity_2m_pct": 51.27945205479452,
+          "air_temperature_2m_c": 27.902465753424657,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.09,
+        "relative_humidity_2m_pct": 44.12,
+        "air_temperature_2m_c": 28.01,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "pass",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": 0.0161,
+        "relative_humidity_2m_pct": 8.832,
+        "air_temperature_2m_c": -0.197
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    },
+    {
+      "state": "processed",
+      "candidate_id": "Copernicus_DSM_COG_30_S19_00_E012_00_DEM_r78_c66",
+      "target": "mars",
+      "requested_coordinate_wgs84": {
+        "latitude": -18.67208,
+        "longitude": 12.59307
+      },
+      "era5_grid_cell": {
+        "latitude": -18.75,
+        "longitude": 12.5,
+        "distance_from_candidate_centre_km": 13.082,
+        "note": "Nearest native ERA5 grid cell; grid-cell centres can be displaced from the approximate DEM-window centre."
+      },
+      "source_data_coverage": {
+        "daily_time_steps_returned": 9131,
+        "expected_daily_time_steps": 9131,
+        "missing_expected_dates_count": 0,
+        "unexpected_dates_count": 0,
+        "missing_dates_preview": [],
+        "coverage_by_metric": {
+          "precipitation_mm_day": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "relative_humidity_2m_pct": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          },
+          "air_temperature_2m_c": {
+            "valid_days": 9131,
+            "expected_days": 9131,
+            "coverage_percent": 100.0
+          }
+        },
+        "coverage_gate_percent": 99.5
+      },
+      "era5_2001_2025_daily_means": {
+        "precipitation_mm_day": 0.16181,
+        "relative_humidity_2m_pct": 68.49633,
+        "air_temperature_2m_c": 18.96747
+      },
+      "annual_variability_across_25_years": {
+        "precipitation_mm_day": {
+          "year_count": 25,
+          "p10": 0.05380821917808219,
+          "median": 0.14575342465753424,
+          "p90": 0.27039344262295084,
+          "minimum": 0.046994535519125684,
+          "maximum": 0.47616438356164387
+        },
+        "relative_humidity_2m_pct": {
+          "year_count": 25,
+          "p10": 66.00495396362004,
+          "median": 68.63835616438357,
+          "p90": 70.50027397260274,
+          "minimum": 64.80054644808743,
+          "maximum": 71.6027397260274
+        },
+        "air_temperature_2m_c": {
+          "year_count": 25,
+          "p10": 18.49527554457669,
+          "median": 18.89095890410959,
+          "p90": 19.543096339546373,
+          "minimum": 18.295342465753425,
+          "maximum": 19.60327868852459
+        }
+      },
+      "annual_summaries": [
+        {
+          "year": 2001,
+          "precipitation_mm_day": 0.12904109589041096,
+          "relative_humidity_2m_pct": 71.14246575342466,
+          "air_temperature_2m_c": 18.52712328767123,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2002,
+          "precipitation_mm_day": 0.14575342465753424,
+          "relative_humidity_2m_pct": 69.0958904109589,
+          "air_temperature_2m_c": 18.789315068493153,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2003,
+          "precipitation_mm_day": 0.13013698630136986,
+          "relative_humidity_2m_pct": 68.31780821917808,
+          "air_temperature_2m_c": 18.89095890410959,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2004,
+          "precipitation_mm_day": 0.18060109289617485,
+          "relative_humidity_2m_pct": 67.6120218579235,
+          "air_temperature_2m_c": 18.859016393442623,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2005,
+          "precipitation_mm_day": 0.1706849315068493,
+          "relative_humidity_2m_pct": 69.73424657534247,
+          "air_temperature_2m_c": 18.541095890410958,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2006,
+          "precipitation_mm_day": 0.4309589041095891,
+          "relative_humidity_2m_pct": 69.23561643835616,
+          "air_temperature_2m_c": 19.03150684931507,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2007,
+          "precipitation_mm_day": 0.04986301369863014,
+          "relative_humidity_2m_pct": 67.17534246575343,
+          "air_temperature_2m_c": 18.884383561643837,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2008,
+          "precipitation_mm_day": 0.2773224043715847,
+          "relative_humidity_2m_pct": 68.89071038251366,
+          "air_temperature_2m_c": 19.369672131147542,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2009,
+          "precipitation_mm_day": 0.2095890410958904,
+          "relative_humidity_2m_pct": 68.63835616438357,
+          "air_temperature_2m_c": 19.318356164383562,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2010,
+          "precipitation_mm_day": 0.14712328767123287,
+          "relative_humidity_2m_pct": 68.03013698630137,
+          "air_temperature_2m_c": 19.172328767123286,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2011,
+          "precipitation_mm_day": 0.47616438356164387,
+          "relative_humidity_2m_pct": 71.6027397260274,
+          "air_temperature_2m_c": 18.836986301369862,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2012,
+          "precipitation_mm_day": 0.11393442622950821,
+          "relative_humidity_2m_pct": 69.36338797814207,
+          "air_temperature_2m_c": 18.474043715846996,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2013,
+          "precipitation_mm_day": 0.059726027397260274,
+          "relative_humidity_2m_pct": 68.97534246575343,
+          "air_temperature_2m_c": 18.585753424657536,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2014,
+          "precipitation_mm_day": 0.26,
+          "relative_humidity_2m_pct": 70.1917808219178,
+          "air_temperature_2m_c": 18.945753424657532,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2015,
+          "precipitation_mm_day": 0.2567123287671233,
+          "relative_humidity_2m_pct": 70.3013698630137,
+          "air_temperature_2m_c": 18.415068493150685,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2016,
+          "precipitation_mm_day": 0.046994535519125684,
+          "relative_humidity_2m_pct": 65.98633879781421,
+          "air_temperature_2m_c": 19.60327868852459,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2017,
+          "precipitation_mm_day": 0.16821917808219178,
+          "relative_humidity_2m_pct": 68.64657534246575,
+          "air_temperature_2m_c": 19.311780821917807,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2018,
+          "precipitation_mm_day": 0.16356164383561644,
+          "relative_humidity_2m_pct": 68.23013698630137,
+          "air_temperature_2m_c": 19.17041095890411,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2019,
+          "precipitation_mm_day": 0.04821917808219178,
+          "relative_humidity_2m_pct": 66.03287671232877,
+          "air_temperature_2m_c": 19.533150684931506,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2020,
+          "precipitation_mm_day": 0.0715846994535519,
+          "relative_humidity_2m_pct": 64.80054644808743,
+          "air_temperature_2m_c": 19.549726775956284,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2021,
+          "precipitation_mm_day": 0.1454794520547945,
+          "relative_humidity_2m_pct": 65.7972602739726,
+          "air_temperature_2m_c": 19.58109589041096,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2022,
+          "precipitation_mm_day": 0.08849315068493149,
+          "relative_humidity_2m_pct": 67.92602739726027,
+          "air_temperature_2m_c": 18.757808219178084,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2023,
+          "precipitation_mm_day": 0.06383561643835617,
+          "relative_humidity_2m_pct": 68.55068493150685,
+          "air_temperature_2m_c": 18.295342465753425,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        },
+        {
+          "year": 2024,
+          "precipitation_mm_day": 0.06475409836065574,
+          "relative_humidity_2m_pct": 67.51639344262296,
+          "air_temperature_2m_c": 18.97568306010929,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 366,
+            "relative_humidity_2m_pct": 366,
+            "air_temperature_2m_c": 366
+          }
+        },
+        {
+          "year": 2025,
+          "precipitation_mm_day": 0.14712328767123287,
+          "relative_humidity_2m_pct": 70.63287671232877,
+          "air_temperature_2m_c": 18.764383561643836,
+          "valid_daily_values_by_metric": {
+            "precipitation_mm_day": 365,
+            "relative_humidity_2m_pct": 365,
+            "air_temperature_2m_c": 365
+          }
+        }
+      ],
+      "nasa_power_2001_2025": {
+        "precipitation_mm_day": 0.56,
+        "relative_humidity_2m_pct": 57.39,
+        "air_temperature_2m_c": 20.76,
+        "original_screen_decision": "pass"
+      },
+      "era5_same_threshold_decision": "fail",
+      "era5_minus_nasa_power": {
+        "precipitation_mm_day": -0.3982,
+        "relative_humidity_2m_pct": 11.1063,
+        "air_temperature_2m_c": -1.7925
+      },
+      "interpretation": "Independent reanalysis-source comparison only. ERA5 and NASA POWER/MERRA-2 are both gridded model-based reanalyses; neither is ground truth, a station observation, or evidence of local field conditions."
+    }
+  ],
+  "interpretation": "Diagnostic only. NASA POWER's meteorological climatology is based on MERRA-2/GEOS sources; ERA5 is a separate ECMWF reanalysis family. They are not station observations or independent ground truth: both assimilate observations into models. These source products are not ground truth. The same precipitation (<=1.0 mm/day) and relative-humidity (<=65%) heuristics are applied to each 2001-2025 period mean solely to measure source sensitivity. The 0.25-degree ERA5 grid is about 25 km, much wider than a 5.55-km candidate window. Several candidate centres can share the same grid cell. This small stratified sample cannot establish screening accuracy, analogue validity, a population-wide disagreement rate, or a corrected candidate ranking.",
+  "limitations": [
+    "ERA5 and NASA POWER are model-based reanalyses; neither is local station ground truth.",
+    "ERA5 uses 0.25-degree (~25 km) grid cells; 5.55-km candidate windows are smaller than the climate support.",
+    "Open-Meteo cell_selection=nearest and elevation=nan are used to select the nearest grid cell and disable DEM-based statistical downscaling.",
+    "Each single-location daily API response or provider error body is preserved in a compressed, SHA-256-checksummed source artifact; the summary JSON retains derived annual statistics and grid-cell coordinates.",
+    "The sample includes every current POWER climate failure and four systematic passing controls per target; it is deliberately stratified and not representative.",
+    "The heuristic thresholds were not calibrated against planetary environments, field observations or expert labels.",
+    "This does not establish precipitation, brine, subsurface water/ice, surface moisture, dust flux or mission suitability.",
+    "Agreement is source sensitivity, not model accuracy; disagreement does not identify which reanalysis is correct."
+  ]
+}

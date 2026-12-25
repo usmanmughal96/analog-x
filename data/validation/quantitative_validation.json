@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "generated_at_utc": "2026-12-25T17:49:12+00:00",
+  "generated_at_utc": "2026-12-25T17:54:19+00:00",
   "status": "diagnostic_only",
   "ranking_release": {
     "status": "ready",
@@ -3209,7 +3209,110 @@
     "interpretation": "Independent elevation-source check on a small selected overlap set; not field validation or a global accuracy estimate."
   },
   "independent_climate_crosscheck": {
-    "state": "awaiting_validation_run"
+    "state": "processed_diagnostic_only",
+    "sampled_candidate_centres": 13,
+    "processed_candidate_centres": 13,
+    "unique_era5_grid_cells": 13,
+    "classification_agreements": 8,
+    "classification_disagreements": 5,
+    "cross_source_summary": {
+      "sample_count": 13,
+      "processed_count": 13,
+      "unresolved_count": 0,
+      "classification_comparison_count": 13,
+      "classification_agreements": 8,
+      "classification_disagreements": 5,
+      "classification_crosswalk": {
+        "pass": {
+          "sampled_nasa_power_count": 8,
+          "era5_pass_count": 4,
+          "era5_fail_count": 4
+        },
+        "fail": {
+          "sampled_nasa_power_count": 5,
+          "era5_pass_count": 1,
+          "era5_fail_count": 4
+        }
+      },
+      "median_absolute_difference": {
+        "precipitation_mm_day": 0.3982,
+        "relative_humidity_2m_pct": 4.2789,
+        "air_temperature_2m_c": 2.2642
+      },
+      "median_signed_difference": {
+        "precipitation_mm_day": 0.0161,
+        "relative_humidity_2m_pct": 4.152,
+        "air_temperature_2m_c": -2.2642
+      },
+      "by_target": {
+        "moon": {
+          "sample_count": 8,
+          "processed_count": 8,
+          "nasa_power_pass_count": 4,
+          "nasa_power_fail_count": 4,
+          "era5_pass_count": 2,
+          "era5_fail_count": 6,
+          "classification_agreements": 4,
+          "classification_disagreements": 4
+        },
+        "mars": {
+          "sample_count": 5,
+          "processed_count": 5,
+          "nasa_power_pass_count": 4,
+          "nasa_power_fail_count": 1,
+          "era5_pass_count": 3,
+          "era5_fail_count": 2,
+          "classification_agreements": 4,
+          "classification_disagreements": 1
+        }
+      },
+      "unique_era5_grid_cells_in_sample": 13,
+      "grid_cells_shared_by_multiple_candidate_centres": 0,
+      "interpretation": "The sample is stratified to include every NASA POWER-screened failure and a systematic subset of pass controls. It is not a representative sample of all 57 climate-pass candidates, and agreement/disagreement counts are descriptive only.",
+      "sample_design": {
+        "candidate_count": 13,
+        "nasa_power_failures_included": 5,
+        "nasa_power_passing_controls_per_target": 4,
+        "target_sample_counts": {
+          "moon": 8,
+          "mars": 5
+        },
+        "selection": "Include every candidate in the current environmental screen with climate_status=climate_filter_failed; then select 4 systematic controls from each target's climate_verified_candidates ordered by screen_rank using midpoint-spaced indices.",
+        "not_a_random_or_population_sample": true,
+        "no_candidate_reranking_or_label_creation": true
+      }
+    },
+    "source": {
+      "provider": "Copernicus Climate Change Service / ECMWF ERA5, served through Open-Meteo Historical Weather API",
+      "dataset": "ERA5",
+      "native_resolution": "0.25 degrees (~25 km)",
+      "temporal_resolution": "Daily aggregates derived from hourly ERA5 fields",
+      "period": {
+        "start": "2001-01-01",
+        "end": "2025-12-31",
+        "expected_daily_steps": 9131
+      },
+      "variables": {
+        "precipitation_sum": "Daily total precipitation (rain + snow), mm/day after averaging the daily totals over the 25-year period.",
+        "relative_humidity_2m_mean": "Daily mean relative humidity at 2 m, percent.",
+        "temperature_2m_mean": "Daily mean air temperature at 2 m, degrees Celsius."
+      },
+      "api": "https://archive-api.open-meteo.com/v1/archive",
+      "documentation": "https://open-meteo.com/en/docs/historical-weather-api",
+      "data_license": "CC BY 4.0; attribute Open-Meteo and indicate changes. ERA5 is Copernicus/ECMWF reanalysis.",
+      "retrieved_at_utc": "2026-12-25T17:54:17+00:00"
+    },
+    "limitations": [
+      "ERA5 and NASA POWER are model-based reanalyses; neither is local station ground truth.",
+      "ERA5 uses 0.25-degree (~25 km) grid cells; 5.55-km candidate windows are smaller than the climate support.",
+      "Open-Meteo cell_selection=nearest and elevation=nan are used to select the nearest grid cell and disable DEM-based statistical downscaling.",
+      "Each single-location daily API response or provider error body is preserved in a compressed, SHA-256-checksummed source artifact; the summary JSON retains derived annual statistics and grid-cell coordinates.",
+      "The sample includes every current POWER climate failure and four systematic passing controls per target; it is deliberately stratified and not representative.",
+      "The heuristic thresholds were not calibrated against planetary environments, field observations or expert labels.",
+      "This does not establish precipitation, brine, subsurface water/ice, surface moisture, dust flux or mission suitability.",
+      "Agreement is source sensitivity, not model accuracy; disagreement does not identify which reanalysis is correct."
+    ],
+    "interpretation": "A stratified source-sensitivity diagnostic against Copernicus ERA5; model-based reanalysis comparison, not ground truth, analogue accuracy or candidate relabeling."
   },
   "ground_truth_validation": {
     "state": "not_available",
@@ -3219,10 +3322,10 @@
   },
   "reproducibility": {
     "manifest_state": "present",
-    "manifest_sha256": "c61cdcf077e8f01b95cddc651d2fedd4ab7f0765b3fdd1609e31cc379109d715",
-    "hashed_repository_file_count": 644,
+    "manifest_sha256": "73af30ad499ce29c5ee12bb8c8f295ee7ac64e4c7fea4bbff59ac069480d5368",
+    "hashed_repository_file_count": 646,
     "source_registry_records": 65,
-    "manifest_generated_at_utc": "2026-12-25T17:49:11+00:00",
+    "manifest_generated_at_utc": "2026-12-25T17:54:19+00:00",
     "quantitative_report_excluded_from_manifest": true,
     "manifest_reference_semantics": "manifest_sha256 and hashed_repository_file_count refer to the manifest loaded when this report was generated; the report itself is excluded from the manifest to avoid a circular dependency.",
     "limitations": [
@@ -3238,8 +3341,8 @@
       "browse_only": 2,
       "metadata_only": 18,
       "partially_processed": 6,
-      "planned": 3,
-      "processed": 14,
+      "planned": 2,
+      "processed": 15,
       "reference_only": 22
     },
     "rule": "browse_only, metadata_only and reference_only records are not represented as fully processed quantitative science inputs."

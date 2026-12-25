@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:49:11+00:00",
-  "repository_commit_before_manifest_commit": "85948aa34ede83308dd895cb94866e987fcd7daf",
+  "generated_at_utc": "2026-12-25T17:54:19+00:00",
+  "repository_commit_before_manifest_commit": "9a5a9166e5ad49adaed88a700c8d7e20588185e9",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -10,7 +10,7 @@
     "numpy": "2.4.6",
     "rasterio": null,
     "scipy": null,
-    "requests": null,
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 644,
-  "source_registry_sha256": "31a934e0acf46294bef6111b7ebbde97ac26ff3656cfef6385a6229790328431",
+  "file_count": 646,
+  "source_registry_sha256": "ebae0f1c9b82a357907e0e9ba65c6ef72e3ba630a1ce7d24f58350e3e27fd218",
   "source_registry_records": [
     {
       "id": "apsco_2017_forest_carbon_project_scope_presentation",
@@ -111,7 +111,7 @@
     },
     {
       "id": "era5_independent_climate_crosscheck",
-      "state": "planned",
+      "state": "processed",
       "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
       "name": "Copernicus ERA5 independent climate-source cross-check",
       "url": "https://open-meteo.com/en/docs/historical-weather-api",
@@ -120,7 +120,9 @@
         "scripts/crosscheck_era5_climate.py",
         "tests/test_era5_climate_crosscheck.py",
         "docs/ERA5_CLIMATE_CROSSCHECK.md",
-        ".github/workflows/era5-climate-crosscheck.yml"
+        ".github/workflows/era5-climate-crosscheck.yml",
+        "data/validation/era5_climate_crosscheck.json",
+        "data/validation/era5_climate_crosscheck_raw.json.gz"
       ],
       "limitations": [
         "The source comparison is a stratified 13-point sensitivity diagnostic, not a random or representative sample of all environmental-screen candidates.",
@@ -2429,8 +2431,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 104414,
-      "sha256": "31a934e0acf46294bef6111b7ebbde97ac26ff3656cfef6385a6229790328431",
+      "size_bytes": 104736,
+      "sha256": "ebae0f1c9b82a357907e0e9ba65c6ef72e3ba630a1ce7d24f58350e3e27fd218",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2794,6 +2796,18 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/validation/era5_climate_crosscheck.json",
+      "size_bytes": 185275,
+      "sha256": "d5c669c86783814a1aa42fe4d05e0edf1dd6adbde6c504f051f57e4825678e25",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/era5_climate_crosscheck_raw.json.gz",
+      "size_bytes": 623677,
+      "sha256": "54f3bc1e966d9f3667916635eff97157f7b34a08b3fd32e46360cb6bbaa7f74c",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/external_ground_reference_inventory.json",
       "size_bytes": 18084,
       "sha256": "cc9abc8057ef62b97953a87e8f081708a52639bfe21129a057b2b9b11902dc24",
@@ -2868,7 +2882,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "2e23ca304610651993515d56dd029267ade0bfc6725e606033fbed0400c7a56b",
+      "sha256": "6dac925e2120809a86c2d180efdebc828920bae1d9cf7dd26b0dcdb5eab077df",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3767,8 +3781,8 @@
     },
     {
       "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
-      "size_bytes": 8983,
-      "sha256": "f73d8cac5ac2bf4e4435e89ac4d3b53271303096f11826a7812f438a28443a18",
+      "size_bytes": 9028,
+      "sha256": "650ab677e3b662dc198839a26bc4e0511a80574f85671b4cc18b45491f0b04b7",
       "evidence_class_hint": "method_or_documentation"
     },
     {

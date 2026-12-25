@@ -77,7 +77,7 @@
         "data/global_discovery/global_discovery.json"
       ],
       "coverage": "Worldwide land-tile inventory; oceans have no DEM tiles.",
-      "coverage_pct_processed_tiles": 100,
+      "coverage_pct_processed_tiles": 100.0,
       "data_type": "DSM",
       "id": "copernicus_glo90_global",
       "limitations": [
@@ -97,7 +97,9 @@
         "scripts/crosscheck_era5_climate.py",
         "tests/test_era5_climate_crosscheck.py",
         "docs/ERA5_CLIMATE_CROSSCHECK.md",
-        ".github/workflows/era5-climate-crosscheck.yml"
+        ".github/workflows/era5-climate-crosscheck.yml",
+        "data/validation/era5_climate_crosscheck.json",
+        "data/validation/era5_climate_crosscheck_raw.json.gz"
       ],
       "coverage": "A bounded sample of all current NASA POWER climate-proxy failures plus four systematically spaced pass controls for each target (13 candidate-window centres total)",
       "data_type": "Daily gridded atmospheric reanalysis source-sensitivity diagnostic",
@@ -115,9 +117,14 @@
       "name": "Copernicus ERA5 independent climate-source cross-check",
       "provider": "Copernicus Climate Change Service / ECMWF, served by Open-Meteo",
       "resolution": "ERA5 native 0.25-degree grid (~25 km); daily aggregation; no DEM elevation downscaling",
-      "state": "planned",
+      "state": "processed",
       "temporal_coverage": "2001-01-01 through 2025-12-31; selected to match the current NASA POWER 25-year climatology period",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api"
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "sampled_candidate_centres": 13,
+      "processed_candidate_centres": 13,
+      "classification_agreements": 8,
+      "classification_disagreements": 5,
+      "unique_era5_grid_cells": 13
     },
     {
       "artifacts": [],
@@ -152,7 +159,7 @@
       ],
       "name": "Global Lithological Map (GLiM) generalized surface-lithology context",
       "provider": "Hartmann and Moosdorf / ArcGIS Feature Service distributor",
-      "query_success_coverage_percent": 100,
+      "query_success_coverage_percent": 100.0,
       "resolution": "Global compilation at an average mapping scale around 1:3,750,000; not a fixed pixel resolution",
       "state": "processed",
       "url": "https://services3.arcgis.com/txu3Aw836B0Ze9Ef/ArcGIS/rest/services/GLiM_Lithology_Simplified/FeatureServer/1"
@@ -632,7 +639,7 @@
       ],
       "candidate_coordinates_processed": 256,
       "coverage": "Top 100 retained global terrain candidates per planetary target, deduplicated by window ID; not all global scan windows",
-      "coverage_pct_processed_candidates": 100,
+      "coverage_pct_processed_candidates": 100.0,
       "data_type": "Gridded climatology at global shortlist coordinates",
       "id": "nasa_power_global",
       "limitations": [
