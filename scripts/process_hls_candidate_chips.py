@@ -52,7 +52,7 @@ BAND_ASSETS = {
     },
     "HLSS30_2.0": {
         "blue": "B02", "green": "B03", "red": "B04",
-        "nir": "B08", "swir1": "B11", "swir2": "B12",
+        "nir": "B8A", "swir1": "B11", "swir2": "B12",
     },
 }
 BAND_NAMES = ("blue", "green", "red", "nir", "swir1", "swir2")
