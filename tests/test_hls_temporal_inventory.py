@@ -114,7 +114,7 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertEqual(result["catalogue_api"], "NASA CMR granule-search REST fallback")
         self.assertEqual(result["scene_count"], 1)
         scene = result["scenes"][0]
-        self.assertEqual(scene["collection"], "HLSS30.v2.0")
+        self.assertEqual(scene["collection"], "HLSS30_2.0")
         self.assertEqual(scene["tile_id"], "T41RMN")
         self.assertEqual(scene["cloud_cover_percent_scene_level"], 3.4)
         self.assertIn("stac_fallback_reason", result)
@@ -155,6 +155,28 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         # December 2025 and January/February 2026 belong to DJF season-year 2026.
         self.assertEqual(result["seasons"][0]["date"], "2026-02-04")
         self.assertEqual(result["seasons"][0]["tile_id"], "T41RMN")
+
+    def test_recent_complete_season_year_wins_cloud_tie_break(self):
+        scenes = []
+        for year, cloud in ((2025, 0.0), (2026, 8.0)):
+            date_by_season = {
+                "DJF": f"{year-1}-12-15",
+                "MAM": f"{year}-04-15",
+                "JJA": f"{year}-07-15",
+                "SON": f"{year}-10-15",
+            }
+            for season, date_text in date_by_season.items():
+                scenes.append({
+                    "id": f"HLS.S30.T41RMN.{year}{season}.v2.0",
+                    "date": date_text,
+                    "collection": "HLSS30_2.0",
+                    "tile_id": "T41RMN",
+                    "cloud_cover_percent_scene_level": cloud,
+                })
+        result = build_seasonal_candidate_set(scenes)
+        self.assertEqual(result["season_year"], 2026)
+        self.assertEqual(result["candidate_frame_count"], 4)
+        self.assertEqual(result["low_scene_cloud_frame_count"], 4)
 
     def test_high_cloud_season_is_retained_but_not_counted_as_low_cloud(self):
         scenes = [
