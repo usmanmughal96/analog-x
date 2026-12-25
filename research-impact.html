@@ -65,26 +65,42 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="card"><div class="num">6</div><div class="label">Antarctic USAP references metadata-verified; all six raw payloads not ingested</div></div>
   <div class="card"><div class="num">11,429 · 1,862</div><div class="label">NASA PDS calibrated MEDA product LIDs · distinct SOLs; catalogue metadata only</div></div>
   <div class="card"><div class="num">166,248 · 3</div><div class="label">Decoded derived-pressure MEDA rows · preselected SOLs; partially processed</div></div>
-  <div class="card"><div class="num">64 · 125/125</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
+  <div class="card"><div class="num">65 · 130/130</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
   <div class="card"><div class="num">7 / 10 · 0.964</div><div class="label">NASADEM vs Copernicus terrain cross-check sites · approximate rank concordance</div></div>
  </div>
 
  <div class="goodbox">
   <h3>What is demonstrated today</h3>
-  A public, reproducible research footprint: global terrain discovery, selected lunar/Martian product analysis, a NASA PDS MEDA v17.0 calibrated catalogue audit (11,429 product LIDs across 1,862 sols, metadata only) plus a separate derived-pressure pilot that decoded 166,248 rows across three sols, real external USGS process-data reproductions, six metadata-verified USAP references, testable workflows and explicit limitations. The 45 PAAD locations are source reference centres, not ANALOG-X field sites, ground-truth labels or verified polygons.
+  A public, reproducible research footprint: global terrain discovery, selected lunar/Martian product analysis, NASA HLS v2.0 acquisition metadata for four Pakistan research windows (6,646 site-search records / 5,691 unique scene IDs, metadata only), a NASA PDS MEDA v17.0 calibrated catalogue audit (11,429 product LIDs across 1,862 sols, metadata only) plus a separate derived-pressure pilot that decoded 166,248 rows across three sols, real external USGS process-data reproductions, six metadata-verified USAP references, testable workflows and explicit limitations. The 45 PAAD locations are source reference centres, not ANALOG-X field sites, ground-truth labels or verified polygons.
  </div>
 
  <section>
   <h2>Reproducibility and source traceability</h2>
   <p class="sub">The provenance graph is rebuilt from the same registered source snapshot. Its links say which artefact a source record names; they do not assert that an artefact proves a scientific claim.</p>
   <div class="grid">
-   <div class="card"><div class="num">64</div><div class="label">Registered research-source records</div></div>
-   <div class="card"><div class="num">125 / 125</div><div class="label">Declared artifact paths present in the repository</div></div>
-   <div class="card"><div class="num">182</div><div class="label">Explicit source-to-artifact links</div></div>
+   <div class="card"><div class="num">65</div><div class="label">Registered research-source records</div></div>
+   <div class="card"><div class="num">130 / 130</div><div class="label">Declared artifact paths present in the repository</div></div>
+   <div class="card"><div class="num">187</div><div class="label">Explicit source-to-artifact links</div></div>
   </div>
   <div class="softbox">
    <strong>Interpretation boundary:</strong> 0 missing artifact paths; 0 scientific claim nodes; 0 inferred supports/contradicts edges. This is repository traceability, not proof of scientific accuracy or independence.
   </div>
+ </section>
+
+ <section>
+  <h2>NASA HLS v2.0 temporal acquisition inventory</h2>
+  <p class="sub">NASA LP DAAC / Earthdata CMR-STAC metadata discovery for four Pakistan candidate research windows, 2018–2026. The report records 6,646 per-site scene hits and 5,691 unique scene identifiers after overlap-aware deduplication.</p>
+  <div class="two">
+   <div class="softbox">
+    <h3>Pakistan window coverage</h3>
+    <p>Koh-i-Sultan / Chagai: 958 records; Chagai small playas: 955; Hamun-i-Mashkel: 1,896; Hispar Glacier: 2,837. These are reference-coordinate buffers, not surveyed boundaries.</p>
+   </div>
+   <div class="softbox">
+    <h3>What is not processed</h3>
+    <p><strong>0 reflectance pixels and 0 QA pixels decoded.</strong> Scene-wide cloud cover is metadata only, not a pixel mask. No spectral indices, JEPA or Prithvi inference are claimed. Four-date stacks and geographic-temporal holdouts remain future gates.</p>
+   </div>
+  </div>
+  <p class="small"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_temporal_inventory.json">Machine-readable HLS inventory</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/HLS_TEMPORAL_INVENTORY.md">Methods and limitations</a> · <a href="https://github.com/usmanmughal96/analog-x/actions/workflows/hls-temporal-inventory.yml">Automated discovery workflow</a></p>
  </section>
 
  <section>
