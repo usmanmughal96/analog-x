@@ -75,6 +75,9 @@ jobs:
       - name: Rebuild evidence provenance graph for this exact checkout
         run: python scripts/build_evidence_provenance_graph.py
 
+      - name: Rebuild Prithvi readiness against this checkout's current source inventory
+        run: python scripts/build_foundation_model_readiness.py
+
       - name: Test CrewOps and Analog Scouts contracts
         run: python -m unittest discover -s tests -p 'test_research_modules_contract.py' -v
 
