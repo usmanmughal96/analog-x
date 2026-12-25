@@ -4,7 +4,7 @@
 
 ## Why HLS
 
-NASA Harmonized Landsat Sentinel-2 (HLS) v2.0 provides stackable 30 m L30 (Landsat 8/9) and S30 (Sentinel-2) surface-reflectance products. NASA exposes the collections through CMR and CMR-STAC for scripted spatiotemporal discovery. The pipeline tries CMR-STAC first and falls back to the documented CMR granule-search REST endpoint with the collection entry IDs HLSL30_2.0 and HLSS30_2.0 if the STAC provider is unavailable. See the NASA HLS data access page at https://hls.gsfc.nasa.gov/data-access-and-tools/ and the NASA CMR-STAC discovery guide at https://nasa-openscapes.github.io/earthdata-cloud-cookbook/external/data_discovery_cmr-stac_api.html.
+NASA Harmonized Landsat Sentinel-2 (HLS) v2.0 provides stackable 30 m L30 (Landsat 8/9) and S30 (Sentinel-2) surface-reflectance products. NASA exposes the collections through CMR and CMR-STAC for scripted spatiotemporal discovery. The pipeline tries CMR-STAC first using 50 items per page and at most 60 pages per site; if the provider is unavailable or a response exceeds the 20 MB safety cap, it falls back to the documented CMR granule-search REST endpoint with collection entry IDs HLSL30_2.0 and HLSS30_2.0, using 500 records per page and the same bounded pagination policy. See the NASA HLS data access page at https://hls.gsfc.nasa.gov/data-access-and-tools/ and the NASA CMR-STAC discovery guide at https://nasa-openscapes.github.io/earthdata-cloud-cookbook/external/data_discovery_cmr-stac_api.html.
 
 ## Search design
 
