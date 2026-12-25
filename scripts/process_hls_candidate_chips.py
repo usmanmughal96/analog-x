@@ -549,6 +549,14 @@ def run(
     registry_path: Path = DEFAULT_REGISTRY,
     chip_size: int = CHIP_SIZE,
 ) -> dict[str, Any]:
+    # CLI paths are often repository-relative; normalise once before hashing,
+    # writing manifests and comparing artifacts against the absolute repository root.
+    inventory_path = inventory_path.expanduser().resolve()
+    sites_path = sites_path.expanduser().resolve()
+    output_path = output_path.expanduser().resolve()
+    manifest_path = manifest_path.expanduser().resolve()
+    registry_path = registry_path.expanduser().resolve()
+
     if chip_size < 32 or chip_size > 256 or chip_size % 16 != 0:
         raise ValueError("chip_size must be 32..256 and divisible by 16")
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
