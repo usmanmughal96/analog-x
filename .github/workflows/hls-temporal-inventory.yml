@@ -10,6 +10,7 @@ on:
       - "scripts/sites.json"
       - "docs/HLS_TEMPORAL_INVENTORY.md"
       - "scripts/build_foundation_model_readiness.py"
+      - "scripts/build_evidence_provenance_graph.py"
       - "tests/test_research_modules_contract.py"
   pull_request:
     branches: [main]
@@ -46,8 +47,9 @@ jobs:
           python-version: "3.11"
       - name: Compile and test HLS inventory contracts
         run: |
-          python -m py_compile scripts/discover_hls_temporal_inventory.py scripts/build_foundation_model_readiness.py
+          python -m py_compile scripts/discover_hls_temporal_inventory.py scripts/build_foundation_model_readiness.py scripts/build_evidence_provenance_graph.py
           python -m unittest tests.test_hls_temporal_inventory -v
+          python scripts/build_evidence_provenance_graph.py
           python scripts/build_foundation_model_readiness.py
           python -m unittest tests.test_research_modules_contract -v
 
@@ -68,14 +70,19 @@ jobs:
           python-version: "3.11"
       - name: Compile and test HLS inventory contracts
         run: |
-          python -m py_compile scripts/discover_hls_temporal_inventory.py scripts/build_foundation_model_readiness.py
+          python -m py_compile scripts/discover_hls_temporal_inventory.py scripts/build_foundation_model_readiness.py scripts/build_evidence_provenance_graph.py
           python -m unittest tests.test_hls_temporal_inventory -v
+          python scripts/build_evidence_provenance_graph.py
           python scripts/build_foundation_model_readiness.py
           python -m unittest tests.test_research_modules_contract -v
       - name: Query NASA CMR-STAC HLS v2.0 metadata
         run: python scripts/discover_hls_temporal_inventory.py
+      - name: Rebuild provenance graph after HLS updates its source registry
+        run: python scripts/build_evidence_provenance_graph.py
       - name: Rebuild foundation-model readiness against refreshed HLS and source registry
         run: python scripts/build_foundation_model_readiness.py
+      - name: Revalidate repository evidence and readiness after data refresh
+        run: python -m unittest tests.test_research_modules_contract -v
       - name: Verify HLS metadata is visible to Prithvi readiness without promoting raster inputs
         run: |
           python - <<'PY'
@@ -127,4 +134,5 @@ jobs:
             "Add NASA HLS v2 temporal inventory and synchronize Prithvi readiness" \
             data/pakistan/hls_temporal_inventory.json \
             data/source_registry.json \
+            data/provenance/evidence_graph.json \
             data/ai/foundation_model_readiness.json
