@@ -9,6 +9,7 @@ on:
       - "tests/test_hls_candidate_chips.py"
       - "data/pakistan/hls_temporal_inventory.json"
       - "scripts/sites.json"
+      - "docs/HLS_TEMPORAL_INVENTORY.md"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
         run: |
           python -m py_compile scripts/process_hls_candidate_chips.py
           python -m unittest tests.test_hls_candidate_chips -v
-      - name: Retrieve the 16 predeclared HLS v2.0 granules from Planetary Computer
+      - name: Retrieve 16 HLS seasonal chips with logged same-season mirror fallbacks
         run: |
           python scripts/process_hls_candidate_chips.py \
             --inventory data/pakistan/hls_temporal_inventory.json \
@@ -58,6 +59,9 @@ jobs:
           assert manifest["status"] == "partially_processed"
           assert manifest["processing"]["chip_count"] == 16
           assert manifest["processing"]["unique_scene_ids"] == 16
+          assert manifest["sampling_design"]["mirror_fallback_count"] == len(manifest["sampling_design"]["mirror_fallbacks"])
+          assert manifest["sampling_design"]["mirror_fallback_count"] <= 16
+          assert "same-site/tile/collection/season" in manifest["sampling_design"]["mirror_fallback_policy"]
           assert manifest["processing"]["chip_shape"] == [6, 128, 128]
           assert manifest["processing"]["processed_reflectance_pixels"] == 16 * 6 * 128 * 128
           assert manifest["processing"]["processed_fmask_pixels"] == 16 * 128 * 128
@@ -73,6 +77,8 @@ jobs:
               "status": manifest["status"],
               "chip_count": manifest["processing"]["chip_count"],
               "unique_scene_ids": manifest["processing"]["unique_scene_ids"],
+              "mirror_fallback_count": manifest["sampling_design"]["mirror_fallback_count"],
+              "actual_season_years": manifest["sampling_design"]["actual_season_years"],
               "processed_reflectance_pixels": manifest["processing"]["processed_reflectance_pixels"],
               "processed_fmask_pixels": manifest["processing"]["processed_fmask_pixels"],
               "npz": manifest["output"]

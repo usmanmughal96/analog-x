@@ -43,6 +43,16 @@ The 16 selected granule IDs are unique across the four sites: there are zero dup
 
 The selected scene IDs, dates, tile/collection keys, asset-key inventories and item URLs are recorded in `data/pakistan/hls_temporal_inventory.json`. This is an acquisition plan only: **no reflectance raster or Fmask pixel was downloaded or decoded**. Do not call these selections a four-frame chip stack or Prithvi input.
 
+## Planetary Computer mirror availability and fallback policy
+
+The NASA CMR inventory is the authoritative discovery record, while the bounded chip pilot retrieves COG assets from the Microsoft Planetary Computer mirror of HLS v2.0. Those catalogues can have different ingestion coverage: a valid NASA CMR granule may not yet be indexed in the mirror.
+
+The processor first requests the 16 predeclared CMR scene IDs. If a requested scene is absent from the mirror, it may select an alternative only from the **same site, MGRS tile, HLS collection and season**. It prefers the same season-year, then lower scene-level cloud metadata, then the nearest acquisition date. It does not silently cross a tile, sensor collection or season.
+
+Every substitution is recorded in the chip manifest with the requested scene ID, selected scene ID, selected date, fallback reason and number of alternatives checked. The source inventory is not rewritten: it remains the original CMR metadata record. If no eligible same-season mirror item is available, the processing job fails closed rather than fabricating a chip or quietly reducing the sample size.
+
+This is an operational asset-availability fallback, not a scientific re-ranking. Scene-level cloud remains metadata only; pixel-level Fmask QA is still required for every retrieved chip.
+
 ## Next processing gate
 
 Select a seasonally balanced and sensor-balanced subset of acquisitions. Then retrieve cloud-optimised bands through an authorised Earthdata workflow, mask clouds/shadows/snow/invalid pixels with HLS QA/Fmask, harmonize to a fixed 30 m grid, preserve all missingness and produce chips with acquisition/processing provenance. Freeze a geographic-temporal holdout before any JEPA or Prithvi model training/inference. A random pixel split is not a valid spatial-temporal generalization test.

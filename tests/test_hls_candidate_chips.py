@@ -2,6 +2,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 
@@ -15,6 +16,10 @@ from scripts.process_hls_candidate_chips import (
     reflectance_scale_and_offset,
     load_reusable_pilot,
     load_candidate_rows,
+    load_mirror_fallback_candidates,
+    resolve_mirror_candidates,
+    fetch_pc_items,
+    HLSChipError,
 )
 
 
@@ -112,6 +117,7 @@ class HlsCandidateChipTests(unittest.TestCase):
                 "sampling_design": {
                     "inventory_sha256": sha(inventory),
                     "sites_sha256": sha(sites),
+                    "processor_sha256": sha(Path(__file__).resolve().parents[1] / "scripts/process_hls_candidate_chips.py"),
                 },
                 "processing": {"chip_count": 16, "unique_scene_ids": 16},
                 "output": {"npz_sha256": sha(output)},
@@ -130,6 +136,74 @@ class HlsCandidateChipTests(unittest.TestCase):
         self.assertTrue(valid.all())
         self.assertAlmostEqual(float(scaled[0, 0]), -0.09, places=6)
         self.assertAlmostEqual(float(scaled[0, 1]), -0.08, places=6)
+
+
+    def test_mirror_fallback_candidates_preserve_site_tile_collection_and_season(self):
+        root = Path(__file__).resolve().parents[1]
+        inventory = json.loads((root / "data/pakistan/hls_temporal_inventory.json").read_text(encoding="utf-8"))
+        sites = json.loads((root / "scripts/sites.json").read_text(encoding="utf-8"))
+        candidates = load_candidate_rows(inventory, sites)
+        requested = next(
+            row for row in candidates
+            if row["site_id"] == "koh" and row["season"] == "MAM"
+        )
+        alternatives = load_mirror_fallback_candidates(
+            inventory,
+            sites,
+            requested,
+            excluded_scene_ids={row["scene_id"] for row in candidates},
+            limit=5,
+        )
+        self.assertTrue(alternatives)
+        for row in alternatives:
+            self.assertEqual(row["site_id"], requested["site_id"])
+            self.assertEqual(row["tile_id"], requested["tile_id"])
+            self.assertEqual(row["collection"], requested["collection"])
+            self.assertEqual(row["season"], requested["season"])
+            self.assertNotEqual(row["scene_id"], requested["scene_id"])
+        self.assertEqual(alternatives[0]["season_year"], requested["season_year"])
+        self.assertLess(alternatives[0]["scene_level_cloud_cover_percent"], 20)
+
+    def test_resolver_logs_original_id_and_uses_first_available_same_season_fallback(self):
+        requested = [
+            {"scene_id": "REQ-A", "site_id": "site-a", "season": "MAM"},
+            {"scene_id": "REQ-B", "site_id": "site-b", "season": "SON"},
+        ]
+        alternative = {
+            "scene_id": "ALT-B",
+            "site_id": "site-b",
+            "season": "SON",
+            "date": "2026-09-12",
+            "season_year": 2026,
+        }
+        resolved = resolve_mirror_candidates(
+            requested,
+            {"REQ-B": [alternative]},
+            {
+                "REQ-A": {"id": "REQ-A"},
+                "ALT-B": {"id": "ALT-B"},
+            },
+            expected_count=2,
+        )
+        self.assertEqual([row[0]["scene_id"] for row in resolved], ["REQ-A", "ALT-B"])
+        self.assertFalse(resolved[0][0]["mirror_fallback_applied"])
+        self.assertTrue(resolved[1][0]["mirror_fallback_applied"])
+        self.assertEqual(resolved[1][0]["requested_scene_id"], "REQ-B")
+        self.assertIn("not indexed in the Planetary Computer mirror", resolved[1][0]["mirror_fallback_reason"])
+
+    def test_fetch_pc_items_can_return_partial_mirror_coverage_for_fallback(self):
+        candidates = [
+            {"scene_id": "PRESENT", "collection": "HLSL30_2.0"},
+            {"scene_id": "MISSING", "collection": "HLSL30_2.0"},
+        ]
+        response = {"features": [{"id": "PRESENT", "collection": "hls2-l30"}]}
+        with patch("scripts.process_hls_candidate_chips.fetch_json", return_value=response):
+            found = fetch_pc_items(candidates, allow_missing=True)
+        self.assertIn("PRESENT", found)
+        self.assertNotIn("MISSING", found)
+        with patch("scripts.process_hls_candidate_chips.fetch_json", return_value=response):
+            with self.assertRaises(HLSChipError):
+                fetch_pc_items(candidates, allow_missing=False)
 
 
 if __name__ == "__main__":
