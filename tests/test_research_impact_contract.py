@@ -80,7 +80,9 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertEqual(len(slides), 7)
         self.assertIn("RESEARCH IMPACT", slides[6])
         self.assertIn("Worldwide downstream adoption is not yet verified", slides[6])
-        self.assertIn("catalogue audit now records 11,429 product IDs across 1,862 sols", slides[6])
+        self.assertIn("catalogue audit records 11,429 product IDs across 1,862 sols", slides[6])
+        self.assertIn("166,248 rows across SOL 661, 1322 and 1979", slides[6])
+        self.assertIn("NASADEM vs Copernicus GLO-30", slides[6])
 
 
 if __name__ == "__main__":
