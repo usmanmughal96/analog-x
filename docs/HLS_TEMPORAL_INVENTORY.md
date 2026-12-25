@@ -52,7 +52,7 @@ The processor first requests the 16 predeclared CMR scene IDs. If a requested sc
 
 Every substitution is recorded in the chip manifest with the requested scene ID, selected scene ID, selected date, fallback reason and number of alternatives checked. The source inventory is not rewritten: it remains the original CMR metadata record. If no eligible same-season mirror item is available, the processing job fails closed rather than fabricating a chip or quietly reducing the sample size.
 
-This is an operational asset-availability fallback, not a scientific re-ranking. Scene-level cloud remains metadata only; pixel-level Fmask QA is still required for every retrieved chip.
+This is an operational asset-availability fallback, not a scientific re-ranking. Scene-level cloud remains metadata only; pixel-level Fmask QA is still required for every retrieved chip. The processor resolves all CLI input/output paths before hashing and writing; the manifest stores repository-relative artifact paths, and the workflow archives the NPZ chip sample plus manifest under a unique run ID before committing verified outputs.
 
 ## Next processing gate
 
