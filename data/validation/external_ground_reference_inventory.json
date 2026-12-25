@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T00:00:00Z",
-  "purpose": "Evidence-only supplement clarifying external field measurements already integrated, public Antarctic field datasets discovered from metadata, and the actual multi-scale terrain support already present in ANALOG-X. This does not add application features or convert external data into project-owned field observations.",
+  "generated_at_utc": "2026-12-25T18:25:00+05:00",
+  "purpose": "Evidence-only supplement clarifying external field measurements already integrated, public Antarctic field datasets discovered from metadata, and the actual multi-scale terrain support already present in ANALOG-X. This does not add application features or convert external data into project-owned field observations. Additional public USAP-DC Antarctic sensor/reflectance/soil and USGS 2026 aeolian datasets are catalogued as metadata-only research leads; they are not represented as downloaded or analysed.",
   "project_owned_validation_status": {
     "pakistan_candidate_site_observations": 0,
     "structured_field_measurement_records": 0,
@@ -60,53 +60,6 @@
   ],
   "metadata_verified_external_field_datasets": [
     {
-      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
-      "title": "Active Layer Soil Temperature, Soil Moisture, and Electrical Conductivity from Water Tracks in the McMurdo Dry Valleys",
-      "creator": "Joseph Levy",
-      "repository": "U.S. Antarctic Program Data Center",
-      "doi": "10.15784/602028",
-      "license": "CC BY 4.0",
-      "measurement_period": {
-        "start": "2022-12-18",
-        "end": "2025-01-19"
-      },
-      "measured_variables": [
-        "soil temperature",
-        "soil moisture",
-        "soil electrical conductivity"
-      ],
-      "locations": [
-        "Taylor Valley",
-        "Wright Valley",
-        "Beacon Valley"
-      ],
-      "sampling_design": {
-        "environments": [
-          "seasonally wetted water tracks",
-          "adjacent dry inter-track soils"
-        ],
-        "depths_cm": [
-          0,
-          10,
-          20,
-          30
-        ],
-        "cadence": {
-          "summer": "2 minutes",
-          "winter": "1 hour"
-        }
-      },
-      "listed_file": {
-        "name": "g080_ground_sensor_data.zip",
-        "size_bytes": 3300000,
-        "md5": "cad4c27d74f8becc4d8bd6840fb31f7f"
-      },
-      "evidence_state": "metadata_verified_raw_payload_not_ingested",
-      "access_note": "USAP-DC file listing is visible, but the download UI requires a reCAPTCHA. No access control was bypassed; raw bytes were not downloaded or analysed by ANALOG-X.",
-      "url": "https://www.usap-dc.org/view/dataset/602028",
-      "citation": "Levy, J. (2026), USAP Data Center, doi:10.15784/602028."
-    },
-    {
       "id": "usap_mcmurdo_surface_water_geochemistry_601703",
       "title": "Surface Water Geochemistry from the McMurdo Dry Valleys",
       "creator": "Joseph Levy",
@@ -160,6 +113,118 @@
       "access_note": "USAP-DC metadata and file listing verified; download requires reCAPTCHA. Raw concentrations have not been imported or analysed.",
       "url": "https://www.usap-dc.org/view/dataset/601946",
       "citation": "Levy, J. (2025), USAP Data Center, doi:10.15784/601946."
+    },
+    {
+      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
+      "title": "Active Layer Soil Temperature, Soil Moisture, and Electrical Conductivity from Water Tracks in the McMurdo Dry Valleys",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/602028",
+      "license": "CC BY 4.0",
+      "measurement_period": {
+        "start": "2022-12-18",
+        "end": "2025-01-19"
+      },
+      "measured_variables": [
+        "soil temperature",
+        "soil moisture",
+        "soil electrical conductivity"
+      ],
+      "locations": [
+        "Taylor Valley",
+        "Wright Valley",
+        "Beacon Valley"
+      ],
+      "sampling_design": {
+        "environments": [
+          "seasonally wetted water tracks",
+          "adjacent dry inter-track soils"
+        ],
+        "depths_cm": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "cadence": {
+          "summer": "2 minutes",
+          "winter": "1 hour"
+        }
+      },
+      "listed_file": {
+        "name": "g080_ground_sensor_data.zip",
+        "size_bytes": 3300000,
+        "md5": "cad4c27d74f8becc4d8bd6840fb31f7f"
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "USAP-DC file listing is visible, but the download UI requires a reCAPTCHA. No access control was bypassed; raw bytes were not downloaded or analysed by ANALOG-X.",
+      "url": "https://www.usap-dc.org/view/dataset/602028",
+      "citation": "Levy, J. (2026), USAP Data Center, doi:10.15784/602028."
+    },
+    {
+      "id": "usap_mcmurdo_water_chemistry_perchlorate_602079",
+      "title": "Water Track Chemistry and Water Activity in the McMurdo Dry Valleys",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/602079",
+      "license": "CC BY 4.0",
+      "measured_variables": [
+        "major ions by ion chromatography",
+        "perchlorate by ion-selective electrode",
+        "water activity"
+      ],
+      "listed_file": {
+        "name": "water_chemistry.csv",
+        "size_bytes": 17500
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "Dataset metadata and file listing recorded; the CSV has not been downloaded, parsed or analysed by ANALOG-X.",
+      "url": "https://www.usap-dc.org/view/dataset/602079",
+      "citation": "Levy, J. (2026), USAP Data Center, doi:10.15784/602079."
+    },
+    {
+      "id": "usap_mcmurdo_soil_field_capacity_602080",
+      "title": "Field Capacity of Soils from the McMurdo Dry Valleys",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/602080",
+      "license": "CC BY 4.0",
+      "measured_variables": [
+        "laboratory soil water-retention / field-capacity measurements"
+      ],
+      "method": "Saturated soil samples allowed to drain to field capacity under the source protocol.",
+      "listed_file": {
+        "name": "field_capacity.csv",
+        "size_bytes": 1300
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "Dataset metadata and file listing recorded; the CSV has not been downloaded, parsed or analysed by ANALOG-X.",
+      "url": "https://www.usap-dc.org/view/dataset/602080",
+      "citation": "Levy, J. (2026), USAP Data Center, doi:10.15784/602080."
+    },
+    {
+      "id": "usap_mcmurdo_drone_reflectance_602087",
+      "title": "Airborne Visible-to-Near-Infrared Reflectance from Water Tracks in the McMurdo Dry Valleys",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/602087",
+      "license": "CC BY 4.0",
+      "measurement_period": {
+        "start": "2024-12-01",
+        "end": "2025-01-31"
+      },
+      "measured_variables": [
+        "drone-borne visible-to-near-infrared surface reflectance",
+        "wet/dry soil spectral variability"
+      ],
+      "listed_file": {
+        "name": "2024_2025_airborne_spectra_G083.zip",
+        "size_bytes": 52800000
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "Dataset metadata, licence and file listing recorded; raw archive has not been downloaded or decoded by ANALOG-X.",
+      "url": "https://www.usap-dc.org/view/dataset/602087",
+      "citation": "Levy, J. (2026), USAP Data Center, doi:10.15784/602087."
     }
   ],
   "multi_scale_terrain_evidence": {
@@ -253,5 +318,44 @@
     "data/moon/shackleton_lola_80m.json",
     "data/mars/nili_patera_hirise_local.json",
     "data/mars/nili_patera_ctx_dtm_dashboard_summary.json"
+  ],
+  "additional_metadata_only_process_references": [
+    {
+      "id": "usgs_aeolian_lidar_drift_potential_2026_p13rvy",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "title": "Topographic change, vegetation change, drift potential and resultant drift direction from aeolian monitoring sites",
+      "doi": "10.5066/P13RVYDL",
+      "license": "CC0 1.0 Universal",
+      "site_count": 6,
+      "observation_period": "2016–2024 source study interval; inspect each release field and file metadata before quantitative use",
+      "state": "metadata_only",
+      "evidence_state": "metadata_verified_source_reference_not_ingested",
+      "url": "https://doi.org/10.5066/P13RVYDL",
+      "data_scope": "LiDAR-derived surface/vegetation change and wind-station drift potential/direction; six sites.",
+      "interpretation": "Potential source for repeat-topography and wind-process analysis after the released files, units, coordinate reference and study footprints have been downloaded and QA-audited.",
+      "limitations": [
+        "No payload is recorded as downloaded by ANALOG-X.",
+        "Do not merge site records by name or infer footprint intersections without verified geometry.",
+        "Wind-derived drift potential is not itself a direct sediment-flux measurement."
+      ]
+    },
+    {
+      "id": "usgs_aeolian_sediment_mass_horizontal_flux_2026_p143xxkp",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "title": "Aeolian sediment mass and horizontal aeolian sediment flux at monitored uranium mines and a reference site",
+      "doi": "10.5066/P143XXKP",
+      "license": "CC0 1.0 Universal",
+      "observation_period": "2013–2025 source study interval; exact deployment periods vary by station.",
+      "state": "metadata_only",
+      "evidence_state": "metadata_verified_source_reference_not_ingested",
+      "url": "https://doi.org/10.5066/P143XXKP",
+      "data_scope": "Field sediment-trap mass and horizontal flux measurements from BSNE towers at windward/leeward sites.",
+      "interpretation": "Potential process reference for measurement protocols and wind-driven sediment transport; environmental and land-use context differs from Mars and must be explicit.",
+      "limitations": [
+        "No payload is recorded as downloaded by ANALOG-X.",
+        "Do not pool station records until trap geometry, height, units, calibration and time support are harmonised.",
+        "Not a planetary analogue label or direct Mars-transfer validation."
+      ]
+    }
   ]
 }
