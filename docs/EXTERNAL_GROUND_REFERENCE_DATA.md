@@ -44,6 +44,35 @@ All three USAP records state **CC BY 4.0**. Cite and attribute the source record
 
 The [USAP Antarctic Earth Sciences project record](https://www.usap-dc.org/view/project/p0010286) lists a broader collection of datasets from the same research programme, including water-track and adjacent dry-soil biogeochemistry, field capacity, depth-to-refusal and drone-borne visible-to-near-infrared reflectance. These are promising follow-on references; they are not represented as integrated ANALOG-X data in this release.
 
+## 2A. Three additional USAP-DC datasets for wet/dry cold-desert process research
+
+The USAP-DC catalogue also exposes three further datasets from the McMurdo Dry Valleys research programme. These are registered as **metadata-verified, raw-payload-not-ingested** references. File listings and metadata are not represented as project-processed measurements.
+
+| Dataset | Provider-reported scope | Listed payload | Evidence state |
+|---|---|---|---|
+| [Levy (2026), DOI 10.15784/602087](https://www.usap-dc.org/view/dataset/602087) | Drone-borne visible-to-near-infrared reflectance over wet/dry soil surfaces; 960–1700 nm spectral coverage with approximately 6 nm spacing | 52.8 MB ZIP, `2024_2025_airborne_spectra_G083.zip` | Metadata verified; raw archive not ingested |
+| [Levy (2026), DOI 10.15784/602079](https://www.usap-dc.org/view/dataset/602079) | Major ions by ion chromatography, perchlorate by ion-selective electrode and water activity | 17.5 kB CSV listing | Metadata verified; raw CSV not ingested |
+| [Levy (2026), DOI 10.15784/602080](https://www.usap-dc.org/view/dataset/602080) | Laboratory soil field-capacity / water-retention measurements | 1.3 kB CSV listing | Metadata verified; raw CSV not ingested |
+
+All three catalogue records state **CC BY 4.0**. The drone spectra are potentially useful for reflectance-to-field-state research, while field capacity and water chemistry can help design moisture/salinity sampling. These are not direct mineral identifications, not measurements of Pakistan sites, and not evidence of Mars brines. Source calibration, sample IDs, location footprints, instrument details, lab methods and analytical limits must be checked before integrating the payloads.
+
+## 2B. Two additional 2026 USGS aeolian process references
+
+Two public USGS datasets are now recorded as metadata-only research leads:
+
+| Dataset | Source scope | DOI / terms | Evidence state |
+|---|---|---|---|
+| [Topographic change, vegetation change, drift potential and resultant drift direction](https://doi.org/10.5066/P13RVYDL) | LiDAR-derived terrain/vegetation change and wind-station drift potential/direction at six monitoring sites; source campaign period and file-specific time ranges must be audited | DOI 10.5066/P13RVYDL · CC0 1.0 Universal | Metadata reference only; payload not ingested |
+| [Aeolian sediment mass and horizontal sediment flux](https://doi.org/10.5066/P143XXKP) | BSNE sediment-trap mass and horizontal flux at monitored uranium-mining locations and a reference site, with source records spanning 2013–2025 | DOI 10.5066/P143XXKP · CC0 1.0 Universal | Metadata reference only; payload not ingested |
+
+These releases can deepen process-method comparisons, but the industrial/mining context of the second release is not automatically transferable to natural dune fields or Mars. Before analysis, inspect native units, trap geometry and height, deployment interval, wind-station calibration, site footprints, CRS and source QA. Do not combine drift potential with measured mass flux as if they were the same variable.
+
+## 2C. NASA Perseverance MEDA archive: catalogue audit, not yet sensor ingestion
+
+The new [NASA PDS MEDA evidence pipeline](MARS_MEDA_EVIDENCE_PIPELINE.md) audits the calibrated-environment collection inventory. The PDS catalogue lists a 10 GB calibrated collection spanning the Perseverance rover's local environment. The first integration stage is intentionally limited to inventory metadata and sensor/SOL product coverage. The current committed report is an initial metadata-only placeholder until the scheduled or manual workflow retrieves the PDS4 inventory. **No MEDA measurement rows have yet been downloaded or decoded by this pipeline.**
+
+The inventory audit is designed to select a bounded set of sols for the subsequent calibrated-product pilot, preserve sensor families and PDS product identifiers, and prevent catalogue identifiers being mistaken for observations. MEDA is a local rover-site record, not a global Mars weather network.
+
 ## 3. The 925 m figure is common comparison support—not the resolution of the whole project
 
 The current 925 m value comes from a deliberate scale-matching step: regional Earth and planetary descriptors are brought to a common support because the selected MOLA 64-pixel-per-degree Mars comparison grid is approximately 0.926 km near the equator. It is not the native scale of every input and not the maximum local detail in ANALOG-X.
