@@ -15,7 +15,7 @@ DEFAULT_OUTPUT = ROOT / "data/pakistan/hls_temporal_inventory.json"
 DEFAULT_REGISTRY = ROOT / "data/source_registry.json"
 API = "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/search"
 CMR_GRANULES_API = "https://cmr.earthdata.nasa.gov/search/granules.json"
-COLLECTIONS = ("HLSL30.v2.0", "HLSS30.v2.0")
+COLLECTIONS = ("HLSL30_2.0", "HLSS30_2.0")
 CMR_COLLECTION_IDS = ("C2021957657-LPCLOUD", "C2021957295-LPCLOUD")
 CMR_PAGE_SIZE = 500
 START_DATETIME = "2018-01-01T00:00:00Z"
@@ -152,8 +152,8 @@ def summarize_cmr_granule(item: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(f"CMR granule {granule_id} has no time_start")
     collection_id = item.get("collection_concept_id")
     collection = {
-        "C2021957657-LPCLOUD": "HLSL30.v2.0",
-        "C2021957295-LPCLOUD": "HLSS30.v2.0",
+        "C2021957657-LPCLOUD": "HLSL30_2.0",
+        "C2021957295-LPCLOUD": "HLSS30_2.0",
     }.get(collection_id, str(collection_id or "unknown"))
     cloud_raw = item.get("cloud_cover")
     cloud = _number(cloud_raw)
@@ -344,8 +344,8 @@ def build_seasonal_candidate_set(scenes: list[dict[str, Any]],
     ranked.sort(key=lambda row: (
         -row["low_cloud_season_count"],
         -row["season_count"],
-        row["mean_scene_cloud_cover_percent"] if row["mean_scene_cloud_cover_percent"] is not None else float("inf"),
         -row["season_year"],
+        row["mean_scene_cloud_cover_percent"] if row["mean_scene_cloud_cover_percent"] is not None else float("inf"),
         row["tile_id"],
         row["collection"],
     ))
@@ -372,7 +372,7 @@ def build_seasonal_candidate_set(scenes: list[dict[str, Any]],
             "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to "
             "the following DJF season-year; choose the lowest scene-level cloud-cover scene per "
             "season; prefer the group with the most seasons below the threshold, then the greatest "
-            "season coverage and lowest mean scene cloud cover. This is acquisition triage only."
+            "season coverage, the most recent complete season-year, and lowest mean scene cloud cover. This is acquisition triage only."
         ),
         "season_year": best["season_year"],
         "tile_id": best["tile_id"],
