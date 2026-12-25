@@ -10,6 +10,8 @@ class MEDACatalogTests(unittest.TestCase):
             "member_status,lid_reference\n"
             "PRESENT,urn:nasa:pds:mars2020_meda:data_calibrated_env:we__0001___________cal_ats_________________p::1.0\n"
             "PRESENT,urn:nasa:pds:mars2020_meda:data_calibrated_env:we__0001___________cal_wind________________p::1.0\n"
+            "PRESENT,urn:nasa:pds:mars2020_meda:data_calibrated_env:we__0002___________cal_ws1__________________p::1.0\n"
+            "PRESENT,urn:nasa:pds:mars2020_meda:data_calibrated_env:we__0002___________cal_eng_________________p::1.0\n"
             "PRESENT,urn:nasa:pds:mars2020_meda:data_calibrated_env:we__0001___________cal_ps__________________p::1.0\n"
             "PRESENT,urn:nasa:pds:mars2020_meda:data_calibrated_env:we__1739___________cal_rhs_________________p::1.0\n"
         ).encode("utf-8")
@@ -25,7 +27,8 @@ class MEDACatalogTests(unittest.TestCase):
         self.assertEqual(result["distinct_sol_count"], 2)
         self.assertEqual(result["sol_range"], {"minimum": 1, "maximum": 1739})
         self.assertEqual(result["sensor_product_counts"]["air_temperature"], 1)
-        self.assertEqual(result["sensor_product_counts"]["wind"], 2)\n        self.assertEqual(result["sensor_product_counts"]["engineering"], 1)
+        self.assertEqual(result["sensor_product_counts"]["wind"], 2)
+        self.assertEqual(result["sensor_product_counts"]["engineering"], 1)
         self.assertEqual(result["sensor_product_counts"]["pressure"], 1)
         self.assertEqual(result["sensor_product_counts"]["relative_humidity"], 1)
         self.assertEqual(result["unclassified_product_count"], 0)
