@@ -292,7 +292,7 @@ def build_seasonal_candidate_set(scenes: list[dict[str, Any]],
             continue
         tile = scene.get("tile_id")
         if not tile:
-            match = re.search(r"\\.T([A-Z0-9]+)\\.", item_id)
+            match = re.search(r"\.T([A-Z0-9]+)\.", item_id)
             tile = match.group(1) if match else None
         collection = scene.get("collection")
         if not tile or not isinstance(collection, str):
@@ -449,6 +449,7 @@ def search_site(site_id: str, site: dict[str, Any], client: Any,
         "scenes_by_year": dict(sorted(years.items())),
         "scenes_by_collection": dict(sorted(collections.items())),
         "scenes_by_month": dict(sorted(months.items())),
+        "seasonal_candidate_set": build_seasonal_candidate_set(scenes),
         "scenes": scenes,
     }
 
@@ -521,7 +522,8 @@ def run(sites_path: Path = ROOT / "scripts/sites.json", output_path: Path = DEFA
             "spectral_indices_computed": 0, "jepa_or_prithvi_inference_runs": 0,
             "metadata_only_seasonal_candidate_frames": sum(x["seasonal_candidate_set"]["candidate_frame_count"] for x in site_results.values()),
             "sites_with_four_season_metadata_candidates": sum(x["seasonal_candidate_set"]["candidate_frame_count"] == 4 for x in site_results.values()),
-            "sites_with_four_low_scene_cloud_candidates": sum(x["seasonal_candidate_set"]["low_scene_cloud_frame_count"] == 4 for x in site_results.values())},
+            "sites_with_four_low_scene_cloud_candidates": sum(x["seasonal_candidate_set"]["low_scene_cloud_frame_count"] == 4 for x in site_results.values()),
+            "seasonal_candidate_frames": sum(x["seasonal_candidate_set"]["candidate_frame_count"] for x in site_results.values())},
         "interpretation": "Acquisition metadata and potential multi-date HLS coverage around four Pakistan reference coordinates only; not a processed spectral time series, pixel-level cloud-screen, material classification, JEPA result or candidate validation.",
         "sites": site_results,
         "next_processing_gate": "Select a seasonally and sensor-balanced date sample; retrieve COGs only with authorised Earthdata access; mask cloud, shadow, snow and invalid pixels using HLS QA/Fmask; harmonize chips to a fixed 30 m grid; preserve missingness; freeze a geographic-temporal holdout before JEPA/Prithvi inference."
