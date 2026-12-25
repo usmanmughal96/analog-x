@@ -233,8 +233,10 @@ def read_cog_window(
             GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
         ):
             with rasterio.open(signed_href) as src:
-                if src.crs is None:
-                    raise HLSChipError("HLS COG has no CRS")
+                if src.crs is None or not src.crs.is_projected:
+                    raise HLSChipError("HLS COG must use a projected CRS")
+                if abs(abs(float(src.res[0])) - PIXEL_SIZE_M) > 0.5 or abs(abs(float(src.res[1])) - PIXEL_SIZE_M) > 0.5:
+                    raise HLSChipError("HLS COG is not on the expected 30 m grid")
                 xs, ys = transform_coordinates("EPSG:4326", src.crs, [longitude], [latitude])
                 row, col = src.index(xs[0], ys[0])
                 window = Window(col - chip_size // 2, row - chip_size // 2, chip_size, chip_size)
@@ -283,7 +285,7 @@ def read_cog_window(
         raise
     except Exception as exc:
         # Do not include signed hrefs in exception messages; they contain SAS tokens.
-        raise HLSChipError(f"Could not read the bounded HLS COG window: {type(exc).__name__}: {exc}") from exc
+        raise HLSChipError(f"Could not read the bounded HLS COG window ({type(exc).__name__}); signed URL details suppressed") from exc
 
 
 def load_candidate_rows(inventory: dict[str, Any], sites: dict[str, Any]) -> list[dict[str, Any]]:
@@ -391,6 +393,9 @@ def run(
         item = pc_items.get(scene_id) or pc_items.get(scene_id.casefold())
         if not isinstance(item, dict):
             raise HLSChipError(f"Missing Planetary Computer item for {scene_id}")
+        expected_collection = planet_computer_collection(candidate["collection"])
+        if item.get("collection") != expected_collection:
+            raise HLSChipError(f"Planetary Computer collection mismatch for {scene_id}")
         assets = item.get("assets")
         if not isinstance(assets, dict):
             raise HLSChipError(f"Planetary Computer item has no assets object: {scene_id}")
