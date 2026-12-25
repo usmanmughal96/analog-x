@@ -67,6 +67,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="card"><div class="num">166,248 · 3</div><div class="label">Decoded derived-pressure MEDA rows · preselected SOLs; partially processed</div></div>
   <div class="card"><div class="num">65 · 130/130</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
   <div class="card"><div class="num">6,646 / 5,691</div><div class="label">HLS v2.0 scene-search records / unique scene IDs across four Pakistan windows · metadata only</div></div>
+  <div class="card"><div class="num">13 / 13 · 8 / 5</div><div class="label">ERA5 centres processed · NASA POWER / ERA5 agreements / disagreements; diagnostic only</div></div>
   <div class="card"><div class="num">7 / 10 · 0.964</div><div class="label">NASADEM vs Copernicus terrain cross-check sites · approximate rank concordance</div></div>
  </div>
 
@@ -86,6 +87,22 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="softbox">
    <strong>Interpretation boundary:</strong> 0 missing artifact paths; 0 scientific claim nodes; 0 inferred supports/contradicts edges. This is repository traceability, not proof of scientific accuracy or independence.
   </div>
+ </section>
+
+ <section>
+  <h2>Independent ERA5 climate-source sensitivity</h2>
+  <p class="sub">13 predeclared candidate-window centres processed across 2001–2025; all passed at least 99.5% daily coverage. Eight NASA POWER/ERA5 heuristic decisions agreed and five disagreed.</p>
+  <div class="two">
+   <div class="softbox">
+    <h3>What was compared</h3>
+    <p>Daily precipitation, mean 2 m relative humidity and mean 2 m air temperature from ERA5 at its native 0.25° (~25 km) grid. The stratified sample contains all five NASA POWER failures plus four systematic pass controls for each target.</p>
+   </div>
+   <div class="softbox">
+    <h3>Interpretation limit</h3>
+    <p>Both products are model-based reanalyses, not ground truth. The 8/5 split is descriptive for this selected sample—not model accuracy, a population-wide disagreement rate, a new analogue label or a reason to rerank candidates.</p>
+   </div>
+  </div>
+  <p class="small"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/validation/era5_climate_crosscheck.json">Machine-readable result</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/validation/era5_climate_crosscheck_raw.json.gz">Checksummed raw response</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/ERA5_CLIMATE_CROSSCHECK.md">Methods and limitations</a></p>
  </section>
 
  <section>
