@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Discover a reproducible multi-year HLS v2.0 scene inventory for Pakistan sites.
+
+Metadata discovery only: no reflectance/QA rasters, indices, labels or JEPA.
+"""
+from __future__ import annotations
+import argparse, json, math, urllib.error, urllib.request
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUTPUT = ROOT / "data/pakistan/hls_temporal_inventory.json"
+DEFAULT_REGISTRY = ROOT / "data/source_registry.json"
+API = "https://cmr.earthdata.nasa.gov/stac/LPCLOUD/search"
+COLLECTIONS = ("HLSL30.v2.0", "HLSS30.v2.0")
+START_DATETIME = "2018-01-01T00:00:00Z"
+END_DATETIME = "2026-12-24T23:59:59Z"
+BBOX_PADDING_DEGREES = 0.05
+PAGE_LIMIT = 500
+MAX_PAGES_PER_SITE = 20
+USER_AGENT = "ANALOG-X/1.0 (NASA HLS metadata discovery; no raster downloads)"
+SITE_IDS = ("koh", "chagai_small_playas", "hamun_i_mashkel", "hispar_glacier")
+
+
+class CMRClient:
+    def __init__(self, timeout: int = 90):
+        self.timeout = timeout
+
+    def post_json(self, url: str, body: dict[str, Any]) -> dict[str, Any]:
+        request = urllib.request.Request(
+            url, data=json.dumps(body).encode("utf-8"), method="POST",
+            headers={"User-Agent": USER_AGENT, "Accept": "application/geo+json, application/json",
+                     "Content-Type": "application/json"})
+        return self._read(request)
+
+    def get_json(self, url: str) -> dict[str, Any]:
+        request = urllib.request.Request(
+            url, method="GET",
+            headers={"User-Agent": USER_AGENT, "Accept": "application/geo+json, application/json"})
+        return self._read(request)
+
+    def _read(self, request: urllib.request.Request) -> dict[str, Any]:
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                raw = response.read(20 * 1024 * 1024 + 1)
+                if len(raw) > 20 * 1024 * 1024:
+                    raise ValueError("CMR-STAC response exceeds the 20 MB safety limit")
+                if response.status < 200 or response.status >= 300:
+                    raise ValueError(f"CMR-STAC HTTP {response.status}")
+        except urllib.error.HTTPError as exc:
+            excerpt = exc.read(1000).decode("utf-8", "replace")
+            raise RuntimeError(f"CMR-STAC HTTP {exc.code}: {excerpt}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"CMR-STAC network error: {exc}") from exc
+        try:
+            return json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"CMR-STAC returned invalid JSON: {exc}") from exc
+
+
+def _number(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    return value if math.isfinite(value) else None
+
+
+def site_bbox(site: dict[str, Any], padding: float = BBOX_PADDING_DEGREES) -> list[float]:
+    lat, lon = _number(site.get("latitude")), _number(site.get("longitude"))
+    if lat is None or lon is None or not (-90 <= lat <= 90) or not (-180 <= lon <= 180):
+        raise ValueError(f"Invalid site coordinate for {site.get('name', 'unnamed site')}")
+    if padding <= 0 or padding > 0.25:
+        raise ValueError("HLS search padding must be >0 and <=0.25 degrees")
+    return [round(lon-padding, 6), round(lat-padding, 6),
+            round(lon+padding, 6), round(lat+padding, 6)]
+
+
+def page_items(page: dict[str, Any]) -> list[dict[str, Any]]:
+    features = page.get("features")
+    if not isinstance(features, list) or not all(isinstance(x, dict) for x in features):
+        raise ValueError("CMR-STAC page has no valid features array")
+    return features
+
+
+def next_page_link(page: dict[str, Any]) -> dict[str, Any] | None:
+    links = page.get("links", [])
+    if not isinstance(links, list):
+        raise ValueError("CMR-STAC links field is not an array")
+    return next((x for x in links if isinstance(x, dict) and x.get("rel") == "next"), None)
+
+
+def summarize_item(item: dict[str, Any]) -> dict[str, Any]:
+    properties = item.get("properties") or {}
+    if not isinstance(properties, dict):
+        raise ValueError("HLS item properties must be an object")
+    item_id = item.get("id")
+    if not isinstance(item_id, str) or not item_id:
+        raise ValueError("HLS item has no identifier")
+    acquired = properties.get("datetime") or properties.get("start_datetime")
+    if not isinstance(acquired, str) or not acquired:
+        raise ValueError(f"HLS item {item_id} has no acquisition datetime")
+    cloud = _number(properties.get("eo:cloud_cover"))
+    assets = item.get("assets") or {}
+    if not isinstance(assets, dict):
+        assets = {}
+    links = item.get("links") or []
+    self_link = next((x.get("href") for x in links
+                      if isinstance(x, dict) and x.get("rel") == "self" and x.get("href")), None)
+    return {
+        "id": item_id,
+        "collection": item.get("collection") or "unknown",
+        "datetime": acquired,
+        "date": acquired[:10],
+        "year": acquired[:4],
+        "month": acquired[:7],
+        "cloud_cover_percent_scene_level": cloud,
+        "platform": properties.get("platform"),
+        "tile_id": (properties.get("hls:tile_id") or properties.get("HLS:TileID")
+                    or properties.get("mgrs:tile") or properties.get("tile_id")),
+        "processing_version": properties.get("version") or properties.get("HLS:PRODUCT_URI"),
+        "asset_keys_only": sorted(assets.keys()),
+        "item_url": self_link,
+        "low_scene_cloud_flag_lt_20_percent": cloud is not None and cloud < 20,
+    }
+
+
+def _request_page(client: Any, url: str, method: str, body: dict[str, Any] | None) -> dict[str, Any]:
+    if method.upper() == "POST":
+        if body is None:
+            raise ValueError("CMR-STAC POST pagination link has no request body")
+        return client.post_json(url, body)
+    if method.upper() == "GET":
+        return client.get_json(url)
+    raise ValueError(f"Unsupported CMR-STAC pagination method: {method}")
+
+
+def search_site(site_id: str, site: dict[str, Any], client: Any,
+                start: str = START_DATETIME, end: str = END_DATETIME,
+                page_limit: int = PAGE_LIMIT, max_pages: int = MAX_PAGES_PER_SITE) -> dict[str, Any]:
+    bbox = site_bbox(site)
+    body = {"collections": list(COLLECTIONS), "bbox": bbox,
+            "datetime": f"{start}/{end}", "limit": page_limit}
+    url, method, current_body = API, "POST", body
+    raw_items: list[dict[str, Any]] = []
+    page_count, truncated = 0, False
+    while url and page_count < max_pages:
+        page = _request_page(client, url, method, current_body)
+        if not isinstance(page, dict):
+            raise ValueError("CMR-STAC returned a non-object page")
+        raw_items.extend(page_items(page))
+        page_count += 1
+        link = next_page_link(page)
+        if not link:
+            url = ""
+            break
+        href = link.get("href")
+        if not isinstance(href, str) or not href:
+            raise ValueError("CMR-STAC next link has no href")
+        url = href
+        method = str(link.get("method", "GET")).upper()
+        next_body = link.get("body")
+        current_body = next_body if isinstance(next_body, dict) else (body if method == "POST" else None)
+    if url:
+        truncated = True
+
+    by_id = {row["id"]: row for row in (summarize_item(x) for x in raw_items)}
+    scenes = sorted(by_id.values(), key=lambda x: (x["datetime"], x["collection"], x["id"]))
+    years = Counter(x["year"] for x in scenes)
+    collections = Counter(x["collection"] for x in scenes)
+    months = Counter(x["month"] for x in scenes)
+    dates = sorted({x["date"] for x in scenes})
+    return {
+        "site_id": site_id, "site_name": site.get("name"), "country": site.get("country"),
+        "reference_coordinate": {"latitude": site["latitude"], "longitude": site["longitude"]},
+        "coordinate_warning": "Search buffer around a representative reference point, not a surveyed field boundary or sample footprint.",
+        "search_bbox_wgs84": bbox, "bbox_padding_degrees": BBOX_PADDING_DEGREES,
+        "datetime_range": f"{start}/{end}", "collections": list(COLLECTIONS),
+        "page_count": page_count, "pagination_truncated": truncated,
+        "scene_count": len(scenes), "unique_acquisition_dates": len(dates),
+        "date_range_returned": [dates[0], dates[-1]] if dates else None,
+        "low_scene_cloud_count_lt_20_percent": sum(x["low_scene_cloud_flag_lt_20_percent"] for x in scenes),
+        "scenes_by_year": dict(sorted(years.items())),
+        "scenes_by_collection": dict(sorted(collections.items())),
+        "scenes_by_month": dict(sorted(months.items())),
+        "scenes": scenes,
+    }
+
+
+def update_registry(registry_path: Path, generated_at: str, total_scenes: int) -> None:
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    sources = registry.get("sources")
+    if not isinstance(sources, list):
+        raise ValueError("source registry has no sources array")
+    source_id = "nasa_hls_v2_temporal_inventory"
+    source = next((x for x in sources if x.get("id") == source_id), None)
+    if source is None:
+        source = {
+            "id": source_id,
+            "name": "NASA Harmonized Landsat Sentinel-2 v2.0 temporal scene inventory",
+            "provider": "NASA LP DAAC / Earthdata CMR-STAC",
+            "state": "metadata_only",
+            "data_type": "Landsat 8/9 and Sentinel-2 harmonized 30 m surface-reflectance granule metadata",
+            "resolution": "30 m HLS L30/S30; metadata only, no pixel arrays processed",
+            "coverage": "Four Pakistan candidate research-window reference coordinates; 2018-01-01 to 2026-12-24",
+            "artifacts": [],
+            "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/",
+            "limitations": [],
+        }
+        sources.append(source)
+    source["state"] = "metadata_only"
+    source["last_retrieved_utc"] = generated_at
+    source["scene_count"] = total_scenes
+    source["artifacts"] = sorted(set(source.get("artifacts", [])) | {
+        "scripts/discover_hls_temporal_inventory.py", "tests/test_hls_temporal_inventory.py",
+        ".github/workflows/hls-temporal-inventory.yml", "data/pakistan/hls_temporal_inventory.json",
+        "docs/HLS_TEMPORAL_INVENTORY.md"})
+    source["limitations"] = [
+        "Metadata-only discovery; no reflectance COG, Fmask/QA raster, spectral index or pixel-level time series was downloaded or computed.",
+        "Search boxes are small buffers around representative coordinates, not verified field boundaries or study polygons.",
+        "Scene-wide eo:cloud_cover is not a pixel-level cloud/shadow mask; use HLS QA/Fmask before analysis.",
+        "L30 and S30 are distinct sensor/product collections; preserve platform, tile, date and processing metadata.",
+        "Earthdata authentication may be required to retrieve protected COG assets; no credentials or access controls are bypassed.",
+        "HLS metadata coverage does not establish ground conditions, mineralogy, soil moisture or planetary analogue validity.",
+    ]
+    registry_path.write_text(json.dumps(registry, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def run(sites_path: Path = ROOT / "scripts/sites.json", output_path: Path = DEFAULT_OUTPUT,
+        registry_path: Path = DEFAULT_REGISTRY, client: Any | None = None) -> dict[str, Any]:
+    sites = json.loads(sites_path.read_text(encoding="utf-8"))
+    if not isinstance(sites, dict):
+        raise ValueError("sites.json must contain an object")
+    client = client or CMRClient()
+    generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    site_results = {}
+    for site_id in SITE_IDS:
+        if site_id not in sites:
+            raise ValueError(f"Required Pakistan HLS search site is missing: {site_id}")
+        site_results[site_id] = search_site(site_id, sites[site_id], client)
+        if site_results[site_id]["pagination_truncated"]:
+            raise RuntimeError(f"HLS catalogue search reached page cap for {site_id}; refusing partial publication")
+    total_scenes = sum(x["scene_count"] for x in site_results.values())
+    report = {
+        "schema_version": "1.0.0", "project": "ANALOG-X", "evidence_state": "metadata_only",
+        "generated_at_utc": generated_at, "provider": "NASA LP DAAC / Earthdata Common Metadata Repository",
+        "api": API, "collections": list(COLLECTIONS),
+        "product_description": "Harmonized Landsat Sentinel-2 v2.0 L30/S30 surface reflectance products at 30 m.",
+        "scope": {
+            "site_count": len(site_results), "site_ids": list(site_results.keys()),
+            "datetime_range": f"{START_DATETIME}/{END_DATETIME}",
+            "total_scene_records_across_site_searches": total_scenes,
+            "unique_scene_ids_across_sites": len({scene["id"] for site in site_results.values() for scene in site["scenes"]}),
+            "metadata_only": True, "reflectance_pixels_downloaded": 0, "qa_pixels_decoded": 0,
+            "spectral_indices_computed": 0, "jepa_or_prithvi_inference_runs": 0},
+        "interpretation": "Acquisition metadata and potential multi-date HLS coverage around four Pakistan reference coordinates only; not a processed spectral time series, pixel-level cloud-screen, material classification, JEPA result or candidate validation.",
+        "sites": site_results,
+        "next_processing_gate": "Select a seasonally and sensor-balanced date sample; retrieve COGs only with authorised Earthdata access; mask cloud, shadow, snow and invalid pixels using HLS QA/Fmask; harmonize chips to a fixed 30 m grid; preserve missingness; freeze a geographic-temporal holdout before JEPA/Prithvi inference."
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    update_registry(registry_path, generated_at, total_scenes)
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sites", type=Path, default=ROOT / "scripts/sites.json")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
+    args = parser.parse_args()
+    try:
+        report = run(args.sites, args.output, args.registry)
+    except Exception as exc:
+        raise SystemExit(f"HLS metadata inventory failed closed: {exc}") from exc
+    print(json.dumps({"evidence_state": report["evidence_state"],
+                      "site_count": report["scope"]["site_count"],
+                      "scene_records": report["scope"]["total_scene_records_across_site_searches"],
+                      "unique_scene_ids": report["scope"]["unique_scene_ids_across_sites"],
+                      "reflectance_pixels_downloaded": report["scope"]["reflectance_pixels_downloaded"],
+                      "report": str(args.output)}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
