@@ -8,10 +8,6 @@ on:
       - "scripts/discover_hls_temporal_inventory.py"
       - "tests/test_hls_temporal_inventory.py"
       - "scripts/sites.json"
-      - "docs/HLS_TEMPORAL_INVENTORY.md"
-      - "scripts/build_foundation_model_readiness.py"
-      - "scripts/build_evidence_provenance_graph.py"
-      - "tests/test_research_modules_contract.py"
   pull_request:
     branches: [main]
     paths:
@@ -19,9 +15,6 @@ on:
       - "scripts/discover_hls_temporal_inventory.py"
       - "tests/test_hls_temporal_inventory.py"
       - "scripts/sites.json"
-      - "docs/HLS_TEMPORAL_INVENTORY.md"
-      - "scripts/build_foundation_model_readiness.py"
-      - "tests/test_research_modules_contract.py"
       - "data/ai/foundation_model_readiness.json"
   workflow_dispatch:
   schedule:
