@@ -5,7 +5,7 @@
   "status": "model_catalogue_ready_input_and_evaluation_gates_block_inference",
   "source_fingerprints": {
     "model_registry_git_blob_sha1": "d8c6bfde60808e97f8adc07c51b481b214df71ae",
-    "source_registry_git_blob_sha1": "43fa7c8b3cc4ac177d6a084b6d5d9c7f2ec49649",
+    "source_registry_git_blob_sha1": "a65f2ef41bc5942269997db566fe6a51b05034d1",
     "sentinel2_inventory_git_blob_sha1": "437fbf120cbd833c13d32fa14e42fe35c17eb543",
     "independent_label_inventory_git_blob_sha1": "dc5816a0eabb30834d591df4b5b7caee37227bab"
   },
@@ -62,6 +62,20 @@
         "representation": "single-scene derived Sentinel-2 L2A index profile"
       }
     ],
+    "hls_candidate_chip_pilot": {
+      "path": "data/pakistan/hls_candidate_chip_manifest.json",
+      "present": false,
+      "status": null,
+      "chip_count": 0,
+      "unique_scene_ids": 0,
+      "chip_shape": null,
+      "band_names": [],
+      "processed_reflectance_pixels": 0,
+      "processed_fmask_pixels": 0,
+      "fmask_decoded": false,
+      "jepa_or_prithvi_inference_runs": 0,
+      "interpretation": "Separate bounded pixel-processing pilot; not a validated seasonal time series, field observation, task-specific expert label or model-performance result."
+    },
     "hls_temporal_metadata_inventory": {
       "path": "data/pakistan/hls_temporal_inventory.json",
       "present": true,
