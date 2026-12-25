@@ -245,6 +245,7 @@ def search_site_cmr_rest(site_id: str, site: dict[str, Any], client: Any,
         "scenes_by_year": dict(sorted(years.items())),
         "scenes_by_collection": dict(sorted(collections.items())),
         "scenes_by_month": dict(sorted(months.items())),
+        "seasonal_candidate_set": build_seasonal_candidate_set(scenes),
         "scenes": scenes,
     }
 
@@ -257,6 +258,137 @@ def _request_page(client: Any, url: str, method: str, body: dict[str, Any] | Non
     if method.upper() == "GET":
         return client.get_json(url)
     raise ValueError(f"Unsupported CMR-STAC pagination method: {method}")
+
+
+def _hls_season(month: int) -> str:
+    if month in (12, 1, 2):
+        return "DJF"
+    if month in (3, 4, 5):
+        return "MAM"
+    if month in (6, 7, 8):
+        return "JJA"
+    return "SON"
+
+
+def build_seasonal_candidate_set(scenes: list[dict[str, Any]],
+                                 cloud_threshold_percent: float = 20.0) -> dict[str, Any]:
+    """Select one metadata-only scene per season, holding year/tile/collection constant.
+
+    December is assigned to the following season-year so DJF spans December–February.
+    Scene-level cloud cover is only a ranking aid, never a substitute for pixel QA/Fmask.
+    """
+    groups: dict[tuple[int, str, str], dict[str, dict[str, Any]]] = {}
+    for scene in scenes:
+        date_text = scene.get("date")
+        item_id = scene.get("id")
+        cloud = _number(scene.get("cloud_cover_percent_scene_level"))
+        if not isinstance(date_text, str) or len(date_text) < 10 or not isinstance(item_id, str):
+            continue
+        try:
+            year, month = int(date_text[:4]), int(date_text[5:7])
+        except ValueError:
+            continue
+        if not 1 <= month <= 12 or cloud is None:
+            continue
+        tile = scene.get("tile_id")
+        if not tile:
+            match = re.search(r"\\.T([A-Z0-9]+)\\.", item_id)
+            tile = match.group(1) if match else None
+        collection = scene.get("collection")
+        if not tile or not isinstance(collection, str):
+            continue
+        season = _hls_season(month)
+        season_year = year + 1 if month == 12 else year
+        group_key = (season_year, str(tile), collection)
+        season_rows = groups.setdefault(group_key, {})
+        previous = season_rows.get(season)
+        candidate = {
+            "season": season,
+            "season_year": season_year,
+            "date": date_text,
+            "scene_id": item_id,
+            "collection": collection,
+            "tile_id": str(tile),
+            "platform": scene.get("platform"),
+            "scene_level_cloud_cover_percent": cloud,
+            "scene_level_cloud_below_threshold": cloud < cloud_threshold_percent,
+            "item_url": scene.get("item_url"),
+            "asset_keys_only": scene.get("asset_keys_only", []),
+        }
+        if previous is None or (
+            cloud, date_text, item_id
+        ) < (
+            previous["scene_level_cloud_cover_percent"],
+            previous["date"],
+            previous["scene_id"],
+        ):
+            season_rows[season] = candidate
+
+    ranked = []
+    for (season_year, tile, collection), season_rows in groups.items():
+        selected = [season_rows[x] for x in ("DJF", "MAM", "JJA", "SON") if x in season_rows]
+        low_cloud = sum(row["scene_level_cloud_below_threshold"] for row in selected)
+        mean_cloud = (
+            sum(row["scene_level_cloud_cover_percent"] for row in selected) / len(selected)
+            if selected else float("inf")
+        )
+        ranked.append({
+            "season_year": season_year,
+            "tile_id": tile,
+            "collection": collection,
+            "selected": selected,
+            "season_count": len(selected),
+            "low_cloud_season_count": low_cloud,
+            "mean_scene_cloud_cover_percent": round(mean_cloud, 3) if selected else None,
+        })
+    ranked.sort(key=lambda row: (
+        -row["low_cloud_season_count"],
+        -row["season_count"],
+        row["mean_scene_cloud_cover_percent"] if row["mean_scene_cloud_cover_percent"] is not None else float("inf"),
+        -row["season_year"],
+        row["tile_id"],
+        row["collection"],
+    ))
+
+    if not ranked:
+        return {
+            "status": "no_usable_seasonal_metadata",
+            "selection_method": "No scene had a usable date, tile, collection and numeric scene-level cloud value.",
+            "candidate_frame_count": 0,
+            "low_scene_cloud_frame_count": 0,
+            "cloud_threshold_percent": cloud_threshold_percent,
+            "seasons": [],
+        }
+
+    best = ranked[0]
+    seasons = best["selected"]
+    return {
+        "status": (
+            "four_season_low_scene_cloud_candidate_set"
+            if best["season_count"] == 4 and best["low_cloud_season_count"] == 4
+            else "partial_or_cloud_limited_candidate_set"
+        ),
+        "selection_method": (
+            "Group scenes by DJF/MAM/JJA/SON season-year, tile and collection; assign December to "
+            "the following DJF season-year; choose the lowest scene-level cloud-cover scene per "
+            "season; prefer the group with the most seasons below the threshold, then the greatest "
+            "season coverage and lowest mean scene cloud cover. This is acquisition triage only."
+        ),
+        "season_year": best["season_year"],
+        "tile_id": best["tile_id"],
+        "collection": best["collection"],
+        "candidate_frame_count": best["season_count"],
+        "low_scene_cloud_frame_count": best["low_cloud_season_count"],
+        "cloud_threshold_percent": cloud_threshold_percent,
+        "mean_scene_cloud_cover_percent": best["mean_scene_cloud_cover_percent"],
+        "seasons": seasons,
+        "limits": [
+            "Scene-level cloud cover is not a pixel-level cloud/shadow/snow QA mask.",
+            "No reflectance or Fmask/QA pixels are downloaded or decoded by this selection.",
+            "A selected scene is only a candidate for later authorised asset retrieval and chip QA.",
+            "The set is not a processed four-frame chip, calibrated seasonal surface record or JEPA/Prithvi input.",
+        ],
+    }
 
 
 def search_site(site_id: str, site: dict[str, Any], client: Any,
@@ -386,7 +518,10 @@ def run(sites_path: Path = ROOT / "scripts/sites.json", output_path: Path = DEFA
             "total_scene_records_across_site_searches": total_scenes,
             "unique_scene_ids_across_sites": len({scene["id"] for site in site_results.values() for scene in site["scenes"]}),
             "metadata_only": True, "reflectance_pixels_downloaded": 0, "qa_pixels_decoded": 0,
-            "spectral_indices_computed": 0, "jepa_or_prithvi_inference_runs": 0},
+            "spectral_indices_computed": 0, "jepa_or_prithvi_inference_runs": 0,
+            "metadata_only_seasonal_candidate_frames": sum(x["seasonal_candidate_set"]["candidate_frame_count"] for x in site_results.values()),
+            "sites_with_four_season_metadata_candidates": sum(x["seasonal_candidate_set"]["candidate_frame_count"] == 4 for x in site_results.values()),
+            "sites_with_four_low_scene_cloud_candidates": sum(x["seasonal_candidate_set"]["low_scene_cloud_frame_count"] == 4 for x in site_results.values())},
         "interpretation": "Acquisition metadata and potential multi-date HLS coverage around four Pakistan reference coordinates only; not a processed spectral time series, pixel-level cloud-screen, material classification, JEPA result or candidate validation.",
         "sites": site_results,
         "next_processing_gate": "Select a seasonally and sensor-balanced date sample; retrieve COGs only with authorised Earthdata access; mask cloud, shadow, snow and invalid pixels using HLS QA/Fmask; harmonize chips to a fixed 30 m grid; preserve missingness; freeze a geographic-temporal holdout before JEPA/Prithvi inference."
