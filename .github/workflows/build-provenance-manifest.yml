@@ -88,4 +88,4 @@ jobs:
         run: python scripts/build_foundation_model_readiness.py
 
       - name: Commit manifest and report
-        run: bash scripts/commit_generated_data.sh "Publish reproducibility manifest and validation readiness report" data/provenance/reproducibility_manifest.json data/validation/quantitative_validation.json data/provenance/evidence_graph.json
+        run: bash scripts/commit_generated_data.sh "Publish reproducibility, validation and foundation-model readiness reports" data/provenance/reproducibility_manifest.json data/validation/quantitative_validation.json data/provenance/evidence_graph.json data/ai/foundation_model_readiness.json
