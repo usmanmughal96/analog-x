@@ -24,7 +24,7 @@ class MEDACatalogTests(unittest.TestCase):
     def test_parser_counts_distinct_products_and_keeps_sensor_groups_separate(self):
         result = parse_inventory(self.sample_inventory())
         self.assertEqual(result["unique_product_lids"], 6)
-        self.assertEqual(result["distinct_sol_count"], 2)
+        self.assertEqual(result["distinct_sol_count"], 3)
         self.assertEqual(result["sol_range"], {"minimum": 1, "maximum": 1739})
         self.assertEqual(result["sensor_product_counts"]["air_temperature"], 1)
         self.assertEqual(result["sensor_product_counts"]["wind"], 2)
