@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:22:59+00:00",
-  "repository_commit_before_manifest_commit": "db50586228ef2d1ec3bce92ed80059ea98250b66",
+  "generated_at_utc": "2026-12-25T17:24:13+00:00",
+  "repository_commit_before_manifest_commit": "0cbb194b30b2c5501dfbc62b55baf07186e11f4c",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1266,8 +1266,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 103435,
-      "sha256": "8d1d4182970e0c27b7e2729b6e3e0993b50ac2c6b484b5cfa8f380c581515be0",
+      "size_bytes": 103683,
+      "sha256": "6e0d2eaa2c9f910b91f7aadee9174c5e9bc257e2d0a50941c6a27360a160e69a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2202,8 +2202,8 @@
     },
     {
       "path": "data/planetary/meda_pressure_pilot.json",
-      "size_bytes": 49371426,
-      "sha256": "3a706837be361809d3759a54820d706d03512be237a3abe072373c6e903409b2",
+      "size_bytes": 29654,
+      "sha256": "0ac64794d5d24767dee5e30cafb476f21e454adf6cafb72ed323a0f2d96fd12a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2779,7 +2779,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "ad5f87490d5bb5967d0c240f115da85ee8188f3887e391f78faf33ccb3d643a0",
+      "sha256": "c9f5020d0f22b3b49c236b0b20d41baba7a2da843c60ad6c3b5451212f8cf5f8",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3408,8 +3408,8 @@
     },
     {
       "path": "scripts/ingest_meda_pressure_pilot.py",
-      "size_bytes": 21511,
-      "sha256": "67747f348a00b6c9bc190042e1666bdb08cd0ef610e98568b514ac118a18fe70",
+      "size_bytes": 21506,
+      "sha256": "b4cdf2e37c3367b326937da10f3e719d3a7bc0620200ceaf58966087bb48661c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3876,8 +3876,8 @@
     },
     {
       "path": "docs/MARS_MEDA_EVIDENCE_PIPELINE.md",
-      "size_bytes": 8722,
-      "sha256": "c2c5fc884e323f57424ce3e8a9a8456c0e6f88e02c3bbffbdc81c5f4e3ef68de",
+      "size_bytes": 10449,
+      "sha256": "3759bc418565fd757c9fb4a1663eb8e1213f2c619871c10e36bf24e5b6608267",
       "evidence_class_hint": "method_or_documentation"
     },
     {
