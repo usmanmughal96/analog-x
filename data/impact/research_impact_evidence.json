@@ -33,7 +33,10 @@
       "PAAD centre coordinates are reference locations, not mapped study polygons or project validation labels.",
       "Competition recognition is not NASA scientific endorsement.",
       "International source coverage is not evidence of independent third-party use."
-    ]
+    ],
+    "antartic_usap_dataset_references": 6,
+    "additional_2026_usgs_aeolian_references": 2,
+    "meda_catalogue_pipeline": "Implemented; initial metadata-only placeholder until PDS inventory workflow succeeds."
   },
   "downstream_worldwide_impact": {
     "status": "not_yet_verified",
@@ -45,7 +48,10 @@
     "qualified_external_review_decisions": 0,
     "completed_project_field_campaigns": 0,
     "controlled_operational_utility_trials": 0,
-    "measurement_policy": "Zero means zero verified records in this project's evidence ledger as of the audit date, not a global census of all possible informal use."
+    "measurement_policy": "Zero means zero verified records in this project's evidence ledger as of the audit date, not a global census of all possible informal use.",
+    "verified_impact_records": [],
+    "impact_event_schema": "data/impact/impact_event_schema.json",
+    "recording_rule": "Add a record only after checking a stable public source, release/version, scope and evidence. Keep reported_unverified separate from independently_confirmed. Do not store personal reviewer data or confidential information."
   },
   "project_validation_gates": {
     "pakistan_project_owned_field_observations": 0,
