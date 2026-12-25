@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T00:15:46+00:00",
-  "repository_commit_before_manifest_commit": "70bd6ac77ec9105180c6b3a89119587bccd9c005",
+  "generated_at_utc": "2026-12-25T10:44:49+00:00",
+  "repository_commit_before_manifest_commit": "5cd32eba39b551945fa714f03d31059e333d2e18",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 619,
+  "file_count": 620,
   "source_registry_sha256": "ca3fe2325de4e94dd55bd51f57295621ab1e328a11ca5d4f3b6adc83dc82c277",
   "source_registry_records": [
     {
@@ -1061,8 +1061,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 96287,
-      "sha256": "73a19fe6e7dc3d46712240956585fe2805469e8ab6dc3e8f57e12f7c682050ab",
+      "size_bytes": 96504,
+      "sha256": "4ceed48d8ea0ece91be03bed58cf4ac3d3dff3dd39476bd58299e407d063f531",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 69880,
-      "sha256": "1134b4fb694f0d34de5bae15ed0fe0ae6bbd430bae95858b6d63e71bf9131d21",
+      "size_bytes": 71223,
+      "sha256": "07bd82377a7ad2c11cc2c3a16470c391e5fc8e824d0b793e20c23fce1a74b42c",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1703,14 +1703,14 @@
     },
     {
       "path": "data/nasa/epic_latest.json",
-      "size_bytes": 982,
-      "sha256": "a747d0f2cbe0546df8741e6fcfa622b29ec345feab9c998ba185f3605a873e6d",
+      "size_bytes": 1001,
+      "sha256": "b24ea5fef01d53ace600db4397efc5852f4215f7319db88cebc0b44f33f15a31",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3508031,
-      "sha256": "15176da58addd46b1581fc2e903d2ca74f168cc1b7b84fe24f797b81ee7a4969",
+      "size_bytes": 3581677,
+      "sha256": "4dbaa6b355394a2e1a615f73eafd5af0826b75684cc484a007c5e16d7ec22d4d",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1932,7 +1932,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 883260,
-      "sha256": "b15d2cad19249e2a0df35e7f94f08c394972583bd4ee088e1ffc8e079682ec95",
+      "sha256": "f8d61d1ddd0959325b884bd9c460a66edb353e5eae3fb2eb7e66c36214f2f17d",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -1956,7 +1956,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "114a56cc97bb42ac91cf24a629e8a14a38584813ed6eccbce9a37a9e0fc595ba",
+      "sha256": "4229c964fc00d3e3daca3a2f00eb11ee36130e9c7b8d4401e4970fe27b0b4e2c",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -2058,7 +2058,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 209434,
-      "sha256": "0b0ce1964d4040dfb43213b0aa7366b9c93593be08546c03f60ae75ed4f0f6ff",
+      "sha256": "28999a903d5e2c18223c3038759865b0a5fc6e887ffff53de58fe97de314eb0c",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2159,8 +2159,8 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 376356,
-      "sha256": "6028a118d519cd8d71e98f50ebfb428d8ee3e9c287ddadd2986e98f7c24195ea",
+      "size_bytes": 376784,
+      "sha256": "17b59bc9413a31257ab895224e9f38fa930b5a1c82df9a2e10b7d8898fbd3cd8",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2429,8 +2429,8 @@
     },
     {
       "path": "data/suparco/portal_access_audit.json",
-      "size_bytes": 78055,
-      "sha256": "0a62642cb66d3f287955ad4a95bb08c8525da3cb86e4d3cde0597361c5072257",
+      "size_bytes": 80160,
+      "sha256": "1d5bb84a1fcf66d5b5befb2e364c713ea06514ae207a994c8f6d9a70b2856571",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2538,7 +2538,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "7627d367381cf8db685bcfcde56608149494725cf70a67578ba88a94bede30e0",
+      "sha256": "89cbe40843c5d487aef86e9fa4d8fe83395720837f128a9e05cb68bc5801f035",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3305,8 +3305,8 @@
     },
     {
       "path": "scripts/validate_project.mjs",
-      "size_bytes": 62383,
-      "sha256": "cc0666ecdd48172a127d871bc6ec1057baeae3eb31362783885e706fa149dfaf",
+      "size_bytes": 62660,
+      "sha256": "9ce639d082488fda60a3f6d0cbeb0e5dbd52105988ec3cc55664a6aa9cffb6d0",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3853,6 +3853,12 @@
       "path": ".github/workflows/analogx-copilot-research.yml",
       "size_bytes": 8023,
       "sha256": "86935e153a5d2f9216534e2bc0091942692d9c50b16c5f638b13df54650e357b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/api-health-monitor.yml",
+      "size_bytes": 4233,
+      "sha256": "e25552a208afa808f84452dcd8c117009fa45122a83c724b5cdfa96669c27de3",
       "evidence_class_hint": "method_or_documentation"
     },
     {
