@@ -77,6 +77,15 @@ jobs:
           assert report["scope"]["reflectance_pixels_downloaded"] == 0
           assert report["scope"]["qa_pixels_decoded"] == 0
           assert report["scope"]["jepa_or_prithvi_inference_runs"] == 0
+          assert report["scope"]["seasonal_candidate_frames"] == 16
+          assert report["scope"]["sites_with_four_season_metadata_candidates"] == 4
+          for site in report["sites"].values():
+              candidates = site["seasonal_candidate_set"]
+              assert candidates["candidate_frame_count"] == 4
+              assert len(candidates["seasons"]) == 4
+              assert len({row["season"] for row in candidates["seasons"]}) == 4
+              assert len({row["tile_id"] for row in candidates["seasons"]}) == 1
+              assert len({row["collection"] for row in candidates["seasons"]}) == 1
           assert all(not row["pagination_truncated"] for row in report["sites"].values())
           registry = json.loads(Path("data/source_registry.json").read_text(encoding="utf-8"))
           source = next(x for x in registry["sources"] if x["id"] == "nasa_hls_v2_temporal_inventory")
