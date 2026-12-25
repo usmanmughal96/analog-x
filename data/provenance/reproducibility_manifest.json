@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:36:56+00:00",
-  "repository_commit_before_manifest_commit": "0afbbd7b054e21250816efa8b7824fcb4b72b3ef",
-  "working_tree_before_manifest_write": "clean",
+  "generated_at_utc": "2026-12-25T17:42:42+00:00",
+  "repository_commit_before_manifest_commit": "4556657544ebef08f0d347be9c9a830fa1ec701e",
+  "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 643,
-  "source_registry_sha256": "fd910d6f8f665826b02686f9d57a1dd5e192f6eb490428ac9e0f215ea762545f",
+  "file_count": 644,
+  "source_registry_sha256": "31a934e0acf46294bef6111b7ebbde97ac26ff3656cfef6385a6229790328431",
   "source_registry_records": [
     {
       "id": "apsco_2017_forest_carbon_project_scope_presentation",
@@ -1261,6 +1261,29 @@
         "The PDS label declares PRESSURE_UNCERTAINTY in kelvin; this source declaration is preserved without reinterpretation pending expert review.",
         "No quality flag columns, ancillary SPICE geometry join, cross-body transfer test or Earth candidate validation is produced."
       ]
+    },
+    {
+      "id": "nasa_hls_v2_temporal_inventory",
+      "state": "metadata_only",
+      "provider": "NASA LP DAAC / Earthdata CMR-STAC",
+      "name": "NASA Harmonized Landsat Sentinel-2 v2.0 temporal scene inventory",
+      "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        ".github/workflows/hls-temporal-inventory.yml",
+        "data/pakistan/hls_temporal_inventory.json",
+        "docs/HLS_TEMPORAL_INVENTORY.md",
+        "scripts/discover_hls_temporal_inventory.py",
+        "tests/test_hls_temporal_inventory.py"
+      ],
+      "limitations": [
+        "Metadata-only discovery; no reflectance COG, Fmask/QA raster, spectral index or pixel-level time series was downloaded or computed.",
+        "Search boxes are small buffers around representative coordinates, not verified field boundaries or study polygons.",
+        "Scene-wide eo:cloud_cover is not a pixel-level cloud/shadow mask; use HLS QA/Fmask before analysis.",
+        "L30 and S30 are distinct sensor/product collections; preserve platform, tile, date and processing metadata.",
+        "Earthdata authentication may be required to retrieve protected COG assets; no credentials or access controls are bypassed.",
+        "HLS metadata coverage does not establish ground conditions, mineralogy, soil moisture or planetary analogue validity."
+      ]
     }
   ],
   "records": [
@@ -2063,6 +2086,12 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/pakistan/hls_temporal_inventory.json",
+      "size_bytes": 9510013,
+      "sha256": "b25f4e592bb3df1a3a5d0baa78b4a85e0c9abf272773108605c3b3669aa95340",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/pakistan/imagery/README.md",
       "size_bytes": 753,
       "sha256": "22970b05917e426f5d7644c94f1b47bcf1c5892ed4f30c0059b598552e2288fc",
@@ -2400,8 +2429,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 102395,
-      "sha256": "fd910d6f8f665826b02686f9d57a1dd5e192f6eb490428ac9e0f215ea762545f",
+      "size_bytes": 104414,
+      "sha256": "31a934e0acf46294bef6111b7ebbde97ac26ff3656cfef6385a6229790328431",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2779,7 +2808,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "533d3530ad1df7601e5ac190a479e47a781ed17c53dcefff76b8695eec27fdf0",
+      "sha256": "9dcfc36a42b121c585c8ca5f86d264914e918707ab2c9d30c35dfd5fe9a6eabf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3276,8 +3305,8 @@
     },
     {
       "path": "scripts/discover_hls_temporal_inventory.py",
-      "size_bytes": 21935,
-      "sha256": "7a575729c6bc048b270a216b9ab2bb75e48cb3a22c7ebce91f792e5c122be88f",
+      "size_bytes": 22285,
+      "sha256": "8165fadb1423412cea845def00fd4f4663449367c1e86309b154e6b7e26ed181",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3738,8 +3767,8 @@
     },
     {
       "path": "docs/ERA5_CLIMATE_CROSSCHECK.md",
-      "size_bytes": 8715,
-      "sha256": "7d2ef46356b2e7363371684fba2db5fc97d4e37544593015423f6f0d8640cecc",
+      "size_bytes": 8983,
+      "sha256": "f73d8cac5ac2bf4e4435e89ac4d3b53271303096f11826a7812f438a28443a18",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3810,8 +3839,8 @@
     },
     {
       "path": "docs/HLS_TEMPORAL_INVENTORY.md",
-      "size_bytes": 3250,
-      "sha256": "5772998bf35a8b1356c2fc85f0789bfb1fca3f77096d24bfc39e344eff729586",
+      "size_bytes": 3406,
+      "sha256": "0b758bdd7247f5c5f501b99a60904e4836b09cefe37f918d3cd0212ae4e04525",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4614,8 +4643,8 @@
     },
     {
       "path": "tests/test_hls_temporal_inventory.py",
-      "size_bytes": 6884,
-      "sha256": "08768e6a54d8a5083d3d61311bac36a1ca3c3ce7572f0c75b6c41e8d85254ba5",
+      "size_bytes": 7613,
+      "sha256": "12cce9789ef421a3ca017abbe997ef19c6caae170e761a22f3dce323cfff420a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
