@@ -56,6 +56,10 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("width:13.333333in!important", demo)
         self.assertIn("height:7.5in!important", demo)
         self.assertIn("aspect-ratio:16/9", demo)
+        self.assertIn("16:9 widescreen · 13⅓ × 7.5 in", demo)
+        guide = (ROOT / "presentation" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("13⅓ × 7.5 inches", guide)
+        self.assertIn("960 × 540 pt", guide)
         self.assertIn('choose “Save as PDF”', demo)
         self.assertNotIn('onclick="window.print()"', demo)
 
