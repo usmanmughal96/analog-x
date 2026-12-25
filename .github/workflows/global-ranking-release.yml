@@ -5,6 +5,9 @@ on:
     paths:
       - "scripts/verify_global_ranking_release.py"
       - ".github/workflows/global-ranking-release.yml"
+      - "scripts/process_hls_candidate_chips.py"
+      - "tests/test_hls_candidate_chips.py"
+      - "data/pakistan/hls_temporal_inventory.json"
       - "scripts/audit_paad_candidate_proximity.py"
       - "tests/test_paad_candidate_proximity_audit.py"
       - "data/validation/paad_candidate_proximity_audit.json"
@@ -36,6 +39,9 @@ on:
       - "tests/test_research_phase_pack.py"
       - "tests/test_reproducibility_manifest.py"
       - "tests/test_quantitative_rank_sensitivity.py"
+      - "scripts/process_hls_candidate_chips.py"
+      - "tests/test_hls_candidate_chips.py"
+      - "data/pakistan/hls_temporal_inventory.json"
       - "scripts/fetch_usgs_analog_reference.py"
       - "tests/test_usgs_analog_reference.py"
       - "scripts/fetch_sciencebase_priority_data.py"
@@ -199,6 +205,8 @@ jobs:
           python -m unittest tests.test_validation_release
           python -m unittest tests.test_reproducibility_manifest
           python -m unittest tests.test_quantitative_rank_sensitivity
+          python -m py_compile scripts/process_hls_candidate_chips.py
+          python -m unittest tests.test_hls_candidate_chips -v
           python -m py_compile scripts/fetch_usgs_analog_reference.py
           python -m unittest tests.test_usgs_analog_reference
           python -m unittest tests.test_usgs_point_proximity
