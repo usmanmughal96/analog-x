@@ -14,6 +14,7 @@ Built for the **NASA Space Apps Challenge 2026** · **Global Nominee** · partic
 
 [![NASA Space Apps 2026 Global Nominee](https://img.shields.io/badge/NASA%20Space%20Apps-2026%20Global%20Nominee-175A9B?style=for-the-badge)](https://www.spaceappschallenge.org/2026/)
 [![GitHub Pages](https://github.com/usmanmughal96/analog-x/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/usmanmughal96/analog-x/actions/workflows/pages.yml)
+[![Production API health](https://github.com/usmanmughal96/analog-x/actions/workflows/api-health-monitor.yml/badge.svg?branch=main)](https://github.com/usmanmughal96/analog-x/actions/workflows/api-health-monitor.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-2E8B76.svg)](LICENSE)
 
 [**Launch the live console**](https://usmanmughal96.github.io/analog-x/) · [**Watch the 7-slide demo**](https://usmanmughal96.github.io/analog-x/demo.html) · [Explore the source](https://github.com/usmanmughal96/analog-x)

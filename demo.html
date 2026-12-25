@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#061321;--panel:#0a1e2d;--panel2:#0d2637;--line:#1d4358;--text:#edf6f8;--muted:#9ab2bf;--cyan:#5bd7eb;--mint:#75d8bd;--gold:#e4bd7d;--red:#e9a18d}
 *{box-sizing:border-box}body{margin:0;background:#020811;color:var(--text);font:clamp(13px,1.15vw,17px)/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.deck{min-height:100svh;display:grid;place-items:center;padding:18px}.slide{display:none;position:relative;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#386779 #091b29;width:min(1280px,100%,calc(177.7778svh - 64px));aspect-ratio:16/9;min-height:0;max-height:calc(100svh - 36px);padding:clamp(30px,4vw,64px);border:1px solid #244759;border-radius:22px;background:radial-gradient(ellipse at 78% 8%,#123447 0,#091b29 37%,#061321 78%);box-shadow:0 28px 90px #0009}.slide.active{display:flex;flex-direction:column}.slide.active>*{flex-shrink:0}.slide::-webkit-scrollbar{width:9px}.slide::-webkit-scrollbar-track{background:#091b29;border-radius:9px}.slide::-webkit-scrollbar-thumb{background:#315c6d;border:2px solid #091b29;border-radius:9px}.slide::-webkit-scrollbar-thumb:hover{background:#4b8395}
+.deck{min-height:100svh;display:grid;place-items:center;padding:18px}.slide{display:none;position:relative;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#386779 #091b29;width:min(1280px,100%,calc(177.7778svh - 64px));aspect-ratio:16/9;min-height:0;max-height:calc(100svh - 36px);padding:clamp(26px,3.4vw,52px);border:1px solid #244759;border-radius:22px;background:radial-gradient(ellipse at 78% 8%,#123447 0,#091b29 37%,#061321 78%);box-shadow:0 28px 90px #0009}.slide.active{display:flex;flex-direction:column}.slide.active>*{flex-shrink:0}.slide::-webkit-scrollbar{width:9px}.slide::-webkit-scrollbar-track{background:#091b29;border-radius:9px}.slide::-webkit-scrollbar-thumb{background:#315c6d;border:2px solid #091b29;border-radius:9px}.slide::-webkit-scrollbar-thumb:hover{background:#4b8395}
 .slide:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 45%,#71d8d008 100%)}.slide>*{position:relative}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#7ba7b7;font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:10px}.brandmark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #30768a;border-radius:9px;color:var(--cyan);font-weight:900;background:#0b2736}
@@ -183,7 +183,33 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:760px){.capabilityGrid{grid-template-columns:1fr}.capabilityCard{padding:12px}.workflowRibbon{justify-content:flex-start}}
 
 /* ANALOG-X story deck */
-.axWrap{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;width:100%;height:100%;min-height:100%;color:#edf7fb}
+.axWrap{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;width:100%;height:auto;min-height:100%;color:#edf7fb}
+.axWrap>*{flex-shrink:0;min-width:0}
+.axMastMeta{min-width:0;max-width:62%;text-align:right;line-height:1.35}
+.axH2,.axTitleHero,.axSiteBody h3,.axOsdrPanel h3,.axAiCard h3,.axClosePanel h3{ text-wrap:balance;overflow-wrap:anywhere }
+.axSiteCard,.axPlanetCard,.axOsdrPanel,.axAiCard,.axClosePanel,.axAward,.axOps{min-width:0}
+.axSiteBody p,.axSiteNext,.axPlanetText p,.axCaveat,.axOsdrPanel p,.axAiCard p,.axAiMiniList div,.axClosePanel p,.axAward span,.axOps span{overflow-wrap:anywhere}
+.axBottomRail,.axFinalLine{flex-wrap:wrap;align-items:flex-start;line-height:1.35}
+@media(min-width:701px) and (max-height:820px){
+ .slide{padding:clamp(22px,2.9vw,38px)}
+ .axWrap{gap:7px}
+ .axKicker{margin:3px 0 1px}
+ .axLead{font-size:clamp(10px,1vw,12px);line-height:1.35}
+ .axSites{gap:7px}
+ .axSiteImage{height:clamp(84px,13vh,112px)}
+ .axSiteBody{padding:7px 8px}
+ .axStatRow,.axOsdrStats,.axCloseStats{gap:6px;margin-top:6px}
+ .axFunnel,.axPlanetGrid,.axFourSteps{margin-top:6px}
+ .axPlanetCard{min-height:88px}
+ .axPlanetImage{min-height:88px}
+ .axOsdrGrid,.axAiGrid{gap:7px;margin-top:6px}
+ .axAiCard{padding:8px}
+ .axOpsRail{margin-top:5px}
+ .axTechStack{margin-top:4px;padding-top:4px}
+ .axCloseGrid,.axAwardRow{margin-top:6px}
+ .axBottomRail,.axFinalLine{padding-top:5px}
+ .axWrap .foot{padding-top:5px}
+}
 .axMast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
 .axBrand{display:flex;align-items:center;gap:9px}.axBrandMark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #54899a;border-radius:9px;background:#102c3d;color:#d6f6f3;font-size:13px;font-weight:950}
 .axBrandText{color:#f0f7f9;font-size:11px;font-weight:950;letter-spacing:.18em}
@@ -354,6 +380,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 }
 @media print{
  .axWrap{gap:4px!important;height:100%!important;min-height:0!important}
+  .axWrap>*{flex-shrink:1!important}
  .axMastMeta,.axPill{font-size:5.5pt!important}.axBrandMark{width:23px!important;height:23px!important}
  .axKicker{font-size:5.5pt!important;margin:2px 0 1px!important}.axTitleHero{font-size:31pt!important}.axH2{font-size:21pt!important}
  .axLead{font-size:6.8pt!important;line-height:1.17!important}
@@ -554,7 +581,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
    <div class="axClosePanel"><div class="axPanelEyebrow">CLOSED OR REPRODUCIBLE INTERNALLY</div><h3>Evidence code can verify its own chain.</h3><p>Global GLO-90 land-tile inventory; candidate-list integrity; retained-candidate environmental bookkeeping; selected Moon/Mars product QA; reproducible within-study USGS comparisons; NASA OSDR inventory and processed-file checksum profiles; app/API/science/data contracts.</p></div>
    <div class="axClosePanel open"><div class="axPanelEyebrow">EXTERNAL GATES STILL OPEN</div><h3>Software cannot manufacture field truth.</h3><p>The ANALOG-X project ledger contains 0 project-specific site observations. Separately, SUPARCO/APSCO documents 5 field-activity types; these institutional records are not ANALOG-X observations. Independent scientist decisions, site access, calibrated instruments, GNSS-linked physical samples and operator trials remain future work. The reviewer design requires at least five groups and at least two groups supporting each class.</p></div>
   </div>
-  <div class="axCloseStats"><div class="axCloseStat"><b>0 / 96</b><span>returned blind terrain decisions</span></div><div class="axCloseStat"><b>0 / 41</b><span>returned ATFA expert reviews</span></div><div class="axCloseStat"><b>0</b><span>0 project-specific site observations</span></div><div class="axCloseStat"><b>0</b><span>documented operator trials</span></div></div>
+  <div class="axCloseStats"><div class="axCloseStat"><b>0 / 96</b><span>returned blind terrain decisions</span></div><div class="axCloseStat"><b>0 / 41</b><span>returned ATFA expert reviews</span></div><div class="axCloseStat"><b>0</b><span>project-specific site observations</span></div><div class="axCloseStat"><b>0</b><span>documented operator trials</span></div></div>
   <div class="axAwardRow"><div class="axAward"><b>Best Use of Science</b><span>Target-specific discovery, staged environmental screening, planetary product QA, reproducible Earth-process studies and ATFA transfer/failure boundaries.</span></div><div class="axAward"><b>Best Use of Data</b><span>Earth, Moon, Mars and NASA OSDR source integration with coverage, checksums, scale, provenance and uncertainty kept visible.</span></div></div>
   <div class="axFinalLine"><div><strong>ANALOG-X · FROM SEARCH TO SCIENCE REHEARSAL</strong><div class="axMicro">PROTOTYPES · CREWOPS · ANALOG SCOUTS · QUANTUM MISSION DESIGN · JEPA · SPACE INTELLIGENCE. No independent analogue accuracy, AUC, rover safety or quantum advantage claimed.</div></div><div class="axFinalLinks"><a href="./index.html">LIVE PLATFORM ↗</a><a href="./transferability.html">ATFA ↗</a><a href="./biological-analogs.html">OSDR ↗</a><a href="./award-readiness.html">AWARD AUDIT ↗</a></div></div>
   <div class="foot"><span>NASA Space Apps judges determine finalist selection and award outcomes. Global Nominee status is not finalist selection.</span><span>07 / 07</span></div>

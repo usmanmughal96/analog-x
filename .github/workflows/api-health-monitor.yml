@@ -1,0 +1,83 @@
+name: ANALOG-X production API health monitor
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/api-health-monitor.yml"
+      - "backend/app.py"
+      - "backend/requirements.txt"
+      - "vercel.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analogx-production-api-health
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  production-api-health:
+    name: Production FastAPI and database health
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      API_BASE: https://analog-x-api.vercel.app
+      FRONTEND_ORIGIN: https://usmanmughal96.github.io
+    steps:
+      - name: Check database-backed health and public API contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          for path in /health /api/v1/catalog /api/v1/science/manifest; do
+            code="$(curl --silent --show-error --location --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 30 --output "$tmp/body.json" --dump-header "$tmp/headers" --write-out '%{http_code}' -H "Origin: $FRONTEND_ORIGIN" "$API_BASE$path")"
+            test "$code" = "200" || { echo "API $path returned HTTP $code"; cat "$tmp/body.json"; exit 1; }
+            python - "$tmp/body.json" "$path" <<'PY'
+          import json, sys
+          from pathlib import Path
+          payload = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          path = sys.argv[2]
+          assert isinstance(payload, dict), f"{path} must return a JSON object"
+          if path == "/health":
+              assert payload.get("ok") is True, f"database-backed health check failed: {payload}"
+              assert payload.get("database") == "connected", f"database is not connected: {payload}"
+          PY
+            grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp/headers"
+            echo "PASS $path (HTTP 200, valid JSON, expected CORS; /health confirms database connectivity)"
+          done
+
+      - name: Check authenticated-write CORS and field-record access boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          code="$(curl --silent --show-error --location --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 30 --output "$tmp/private.json" --write-out '%{http_code}' -H "Origin: $FRONTEND_ORIGIN" "$API_BASE/api/v1/field-records")"
+          test "$code" = "401" || { echo "Protected field-record endpoint returned HTTP $code, expected 401"; cat "$tmp/private.json"; exit 1; }
+          echo "PASS protected field-record endpoint rejects unauthenticated reads"
+
+          code="$(curl --silent --show-error --location --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 30 --output "$tmp/preflight" --dump-header "$tmp/preflight-headers" --write-out '%{http_code}' -X OPTIONS "$API_BASE/api/v1/field-records/bulk" -H "Origin: $FRONTEND_ORIGIN" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: authorization,content-type')"
+          [[ "$code" == "200" || "$code" == "204" ]] || { echo "CORS preflight returned HTTP $code"; cat "$tmp/preflight"; exit 1; }
+          grep -Fqi "access-control-allow-origin: $FRONTEND_ORIGIN" "$tmp/preflight-headers"
+          grep -Eiq '^access-control-allow-methods:.*POST' "$tmp/preflight-headers"
+          grep -Eiq '^access-control-allow-headers:.*(authorization|content-type)' "$tmp/preflight-headers"
+          echo "PASS authenticated-write CORS preflight"
+
+      - name: Write health-monitor summary
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo '## ANALOG-X production API health'
+            echo "- Result: **$JOB_STATUS**"
+            echo "- API: $API_BASE"
+            echo "- Database: checked through the production /health endpoint (SELECT 1)"
+            echo "- Run: $RUN_URL"
+            echo '- Checks: health, catalogue, science manifest, CORS, and unauthenticated field-record access.'
+          } >> "$GITHUB_STEP_SUMMARY"
