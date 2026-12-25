@@ -10,7 +10,7 @@ The deck is exactly **seven slides** and is written in English for the NASA Spac
 
 ## Navigation and viewing
 
-Use the on-screen Previous / Next controls or the left/right arrow keys. On desktop, an individual slide can scroll vertically when its content exceeds the 16:9 stage; on mobile, slides flow as full-height pages. Use **Print / PDF** to create a printable copy from the browser.
+Use the on-screen Previous / Next controls or the left/right arrow keys. On desktop, an individual slide can scroll vertically when its content exceeds the 16:9 stage; on mobile, slides flow as full-height pages. Use **Save as PDF** to prepare all seven slides (including slide imagery and fonts) and open the browser print dialog. In the Destination control, choose **Save as PDF**, then select **Save**. The export is one landscape 16:9 slide per PDF page; browser security requires the final Save action in the print dialog.
 
 ## Evidence snapshot — reviewed 16 December 2026
 

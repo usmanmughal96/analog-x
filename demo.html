@@ -32,8 +32,8 @@ p{color:var(--muted);margin:0;line-height:1.55}
 .table{width:100%;border-collapse:collapse;font-size:10px;margin-top:10px}.table th{color:#8fb0bd;text-align:left;font-size:9px;letter-spacing:.07em;text-transform:uppercase;background:#0a2232}.table th,.table td{padding:10px 9px;border-bottom:1px solid #1d3c4c}.table td{color:#d8e9ed}.table .warn{color:var(--gold)}.note{border-left:3px solid var(--gold);background:#2b2418;padding:10px 13px;color:#e7d0a4;font-size:10px;border-radius:0 8px 8px 0;margin-top:12px}
 .uiMock{border:1px solid #2b596c;background:#071a29;border-radius:14px;padding:14px;box-shadow:0 12px 30px #0005}.uiHead{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #24475a;padding-bottom:10px}.uiHead b{font-size:10px;letter-spacing:.1em}.uiGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.uiTile{padding:10px;border:1px solid #23485c;border-radius:8px;background:#0a2232}.uiTile small{color:#8faab6;display:block;font-size:8px}.uiTile b{display:block;color:#def0f3;font-size:11px;margin-top:5px}.pass{color:#8fe2c9!important}.fail{color:#f0c485!important}
 .sources{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.source{font-size:9px;padding:6px 9px;border:1px solid #28495b;border-radius:6px;color:#a6c0ca;background:#0a2030}
-.controls{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid #24495b;background:#061522ee;backdrop-filter:blur(12px);z-index:5}
-.controls button{border:1px solid #31586a;background:#0c2939;color:#dff1f4;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:850;cursor:pointer}.controls button:disabled{opacity:.35;cursor:not-allowed}.count{color:#91aeba;font-size:10px;min-width:46px;text-align:center}
+.controls{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:calc(100vw - 24px);padding:8px 10px;border-radius:12px;border:1px solid #24495b;background:#061522ee;backdrop-filter:blur(12px);z-index:5}
+.controls button{border:1px solid #31586a;background:#0c2939;color:#dff1f4;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:850;cursor:pointer}.controls button:disabled{opacity:.35;cursor:not-allowed}.count{color:#91aeba;font-size:10px;min-width:46px;text-align:center}.pdf-hint{color:#91aeba;font-size:9px;line-height:1.2;padding:0 3px}.controls button#save-pdf{border-color:#4d817c;color:#b8f0dd;background:#102d30}
 a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:800px){.deck{padding:0;grid-template-columns:minmax(0,1fr)}.slide{width:100%;min-width:0;height:auto;aspect-ratio:auto;min-height:100svh;max-height:none;overflow-x:clip;overflow-y:visible;border-radius:0;padding:24px 18px 90px}.topline{flex-wrap:wrap}.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}.imagecard img{height:170px}.topline{font-size:8px}.uiGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.grid2,.grid3,.grid4,.imagepair{grid-template-columns:1fr}.metric{font-size:29px}.slide{padding:22px 16px 92px}.foot{font-size:8px}}
@@ -105,10 +105,11 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 
 @page{size:13.333in 7.5in;margin:0}
 @media print{
- html,body{width:13.333in!important;height:auto!important;margin:0!important;padding:0!important;background:#061321!important;color:#edf6f8!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ html,body{width:13.333in!important;height:auto!important;margin:0!important;padding:0!important;background:#061321!important;color:#edf6f8!important;overflow:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  body{font-size:10pt!important}
  .deck{display:block!important;width:13.333in!important;min-height:0!important;margin:0!important;padding:0!important}
- .slide,.slide.active{display:flex!important;flex-direction:column!important;position:relative!important;box-sizing:border-box!important;width:13.333in!important;height:7.5in!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:.34in .42in .28in!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important}
+ .slide,.slide.active{display:flex!important;visibility:visible!important;flex-direction:column!important;position:relative!important;box-sizing:border-box!important;width:13.333in!important;height:7.5in!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;padding:.34in .42in .28in!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important}
+ .slide:not(:last-child){break-after:page!important;page-break-after:always!important}
  .slide:last-child{break-after:auto!important;page-break-after:auto!important}
  .slide>*{flex-shrink:0}
  .topline{font-size:7pt!important;letter-spacing:.12em!important}.brandmark{width:25px!important;height:25px!important}
@@ -131,6 +132,8 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  .note,.limitLine{font-size:6.3pt!important;line-height:1.25!important;padding:6px 8px!important;margin-top:6px!important}
  .foot{font-size:6pt!important;line-height:1.2!important;padding-top:6px!important;margin-top:auto!important;gap:8px!important}.foot a{color:#82e1ec!important}
  .controls{display:none!important}a{text-decoration:none!important}
+ body.pdf-export .slide{display:flex!important;visibility:visible!important}
+ body.pdf-export .deck{display:block!important}
 }
 
 .spaceappsBadge{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #31566b;border-radius:999px;background:#0a2030}
@@ -588,12 +591,63 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  </div>
 </section>
 </div>
-<div class="controls"><button id="prev" disabled>← PREVIOUS</button><span class="count" id="count">1 / 7</span><button id="next">NEXT →</button><button onclick="window.print()">PRINT / PDF</button></div>
+<div class="controls" role="group" aria-label="Presentation controls"><button id="prev" type="button" disabled>← PREVIOUS</button><span class="count" id="count">1 / 7</span><button id="next" type="button">NEXT →</button><button id="save-pdf" type="button" aria-label="Save all seven slides as a PDF">SAVE AS PDF</button><span class="pdf-hint" id="pdf-hint" role="status" aria-live="polite">Print dialog → choose “Save as PDF”</span></div>
 <script>
-const slides=[...document.querySelectorAll(".slide")];let current=0;
+const slides=[...document.querySelectorAll(".slide")];let current=0;let pdfPreparing=false;
 function move(delta){slides[current].classList.remove("active");slides[current].scrollTop=0;current=Math.max(0,Math.min(slides.length-1,current+delta));slides[current].scrollTop=0;window.scrollTo(0,0);slides[current].classList.add("active");document.getElementById("count").textContent=(current+1)+" / "+slides.length;document.getElementById("prev").disabled=current===0;document.getElementById("next").disabled=current===slides.length-1;if(window.analogxTrackDemoSlide){const heading=slides[current]?.querySelector("h1,h2");window.analogxTrackDemoSlide(current+1,slides.length,heading?heading.textContent.trim():"");}}
 document.getElementById("prev").addEventListener("click",()=>move(-1));document.getElementById("next").addEventListener("click",()=>move(1));
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();move(1);}if(e.key==="ArrowLeft")move(-1);});
+
+const pdfButton=document.getElementById("save-pdf");
+const pdfHint=document.getElementById("pdf-hint");
+function restorePdfExport(){
+  document.body.classList.remove("pdf-export");
+  pdfPreparing=false;
+  if(pdfButton){pdfButton.disabled=false;pdfButton.textContent="SAVE AS PDF";}
+  if(pdfHint)pdfHint.textContent="Print dialog → choose “Save as PDF”";
+}
+function waitForImage(image){
+  if(image.complete)return Promise.resolve();
+  return new Promise(resolve=>{
+    let finished=false;
+    const finish=()=>{if(finished)return;finished=true;resolve();};
+    image.addEventListener("load",finish,{once:true});
+    image.addEventListener("error",finish,{once:true});
+    window.setTimeout(finish,12000);
+  });
+}
+async function saveDemoAsPdf(){
+  if(pdfPreparing)return;
+  pdfPreparing=true;
+  pdfButton.disabled=true;
+  pdfButton.textContent="PREPARING…";
+  pdfHint.textContent="Loading slide images and fonts…";
+  try{
+    if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(resolve=>window.setTimeout(resolve,8000))]);
+    const images=[...document.querySelectorAll(".slide img")];
+    await Promise.all(images.map(async image=>{
+      await waitForImage(image);
+      if(image.complete&&image.naturalWidth>0&&typeof image.decode==="function"){
+        try{await image.decode();}catch(_error){}
+      }
+    }));
+    document.body.classList.add("pdf-export");
+    pdfButton.textContent="OPENING PRINT…";
+    pdfHint.textContent="In the print window, choose “Save as PDF” then Save.";
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    window.print();
+    // Desktop browsers return after the print dialog closes; afterprint also
+    // restores the toolbar on browsers that complete the dialog asynchronously.
+    if(!window.matchMedia("(print)").matches)restorePdfExport();
+  }catch(error){
+    restorePdfExport();
+    pdfHint.textContent="PDF export could not start. Press Ctrl+P and choose “Save as PDF”.";
+    console.error("ANALOG-X PDF export failed",error);
+  }
+}
+pdfButton.addEventListener("click",saveDemoAsPdf);
+window.addEventListener("afterprint",restorePdfExport);
+
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "){if(e.target===document.body||e.target===document.documentElement){e.preventDefault();move(1);}}if(e.key==="ArrowLeft"&&(e.target===document.body||e.target===document.documentElement))move(-1);});
 </script>
 </body>
 </html>

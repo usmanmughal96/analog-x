@@ -39,6 +39,22 @@ class ResearchExtensionsPresentationTests(unittest.TestCase):
         self.assertIn("11 field domains", demo)
         self.assertIn("NASA NTRS", (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    def test_demo_pdf_export_waits_for_assets_and_prints_all_seven_slides(self):
+        demo = (ROOT / "demo.html").read_text(encoding="utf-8")
+        slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
+        self.assertEqual(len(slides), 7)
+        self.assertIn('id="save-pdf"', demo)
+        self.assertIn('aria-label="Save all seven slides as a PDF"', demo)
+        self.assertIn("async function saveDemoAsPdf()", demo)
+        self.assertIn("document.fonts?.ready", demo)
+        self.assertIn("await waitForImage(image)", demo)
+        self.assertIn("await image.decode()", demo)
+        self.assertIn('window.addEventListener("afterprint",restorePdfExport)', demo)
+        self.assertIn("body.pdf-export .slide{display:flex!important;visibility:visible!important}", demo)
+        self.assertIn("break-after:page!important", demo)
+        self.assertIn('choose “Save as PDF”', demo)
+        self.assertNotIn('onclick="window.print()"', demo)
+
     def test_demo_dedicates_space_to_atfa_osdr_and_ai_quantum_research(self):
         demo = (ROOT / "demo.html").read_text(encoding="utf-8")
         slides = [part.split("</section>", 1)[0] for part in demo.split('<section class="slide')[1:]]
