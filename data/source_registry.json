@@ -428,7 +428,12 @@
         "data/planetary/meda_catalog_inventory_snapshot_2026-12-25.json",
         "data/impact/research_impact_evidence.json",
         "docs/RESEARCH_MATURITY_AND_IMPACT.md",
-        "research-impact.html"
+        "research-impact.html",
+        "scripts/ingest_meda_pressure_pilot.py",
+        "tests/test_meda_pressure_pilot.py",
+        ".github/workflows/meda-pressure-pilot.yml",
+        "data/planetary/meda_pressure_pilot.json",
+        "docs/MEDA_PRESSURE_PILOT.md"
       ],
       "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
       "doi_or_identifier": "10.17189/1522849",
@@ -437,7 +442,8 @@
         "No calibrated MEDA sensor data files have yet been downloaded or decoded by this pipeline.",
         "MEDA is a single rover-site environmental record, not global Mars meteorology.",
         "Do not discard detector flags or aggregate sensor products without documented product semantics.",
-        "This catalogue integration does not validate Earth–Mars process transfer or rover safety."
+        "This catalogue integration does not validate Earth–Mars process transfer or rover safety.",
+        "A separate bounded derived-pressure pilot now decodes three preselected SOL products; this does not promote the calibrated-environment catalogue inventory from metadata_only."
       ],
       "description": "NASA PDS v17.0 calibrated-environment collection inventory audited 25 Dec 2026: 11,429 unique product LIDs across 1,862 sols; no sensor measurement rows downloaded or decoded."
     },
@@ -1477,6 +1483,34 @@
         "flagged": 1,
         "max_geometry_attribute_distance_km": 3.5341
       }
+    },
+    {
+      "id": "nasa_meda_derived_pressure_pilot",
+      "name": "NASA Perseverance MEDA derived pressure products — bounded three-SOL pilot",
+      "provider": "NASA Planetary Data System / Atmospheres Node",
+      "state": "partially_processed",
+      "data_type": "Derived time-series atmospheric pressure records from the Mars Environmental Dynamics Analyzer",
+      "resolution": "Per-record SCLK/LMST/LTST time series at the rover; CSV and XML PDS4 label preserved per SOL",
+      "coverage": "SOL 661 (2022-12-29 to 2022-12-30), SOL 1322 (2024-11-07 to 2024-11-08), SOL 1979 (2026-09-13 to 2026-09-14); pressure sensor only",
+      "temporal_coverage": "Three preselected sols; not statistically representative of Mars climate",
+      "artifacts": [
+        "scripts/ingest_meda_pressure_pilot.py",
+        "tests/test_meda_pressure_pilot.py",
+        ".github/workflows/meda-pressure-pilot.yml",
+        "data/planetary/meda_pressure_pilot.json",
+        "docs/MEDA_PRESSURE_PILOT.md"
+      ],
+      "url": "https://pds-atmospheres.nmsu.edu/data_and_services/atmospheres_data/PERSEVERANCE/meda.html",
+      "doi_or_identifier": "10.17189/1522849",
+      "license": "NASA Planetary Data System source data; retain PDS citation and source-level terms",
+      "description": "Bounded derived-pressure ingestion pilot across three sols; 166,248 measurement rows decoded from 3 CSVs and their PDS4 labels; integrity hashes checked; raw products retained as a 30-day Actions artifact.",
+      "limitations": [
+        "One derived sensor family and three preselected sols are a processing pilot, not a representative Mars climate sample.",
+        "PRESSURE_UNCERTAINTY is empty in all three products; no calibrated fallback is used.",
+        "SOL 1322 has two 999999999 Pa readings, not equal to the PDS-documented 9999999999 missing sentinel; they are flagged, retained and unresolved.",
+        "The PDS label declares PRESSURE_UNCERTAINTY in kelvin; this source declaration is preserved without reinterpretation pending expert review.",
+        "No quality flag columns, ancillary SPICE geometry join, cross-body transfer test or Earth candidate validation is produced."
+      ]
     }
   ]
 }
