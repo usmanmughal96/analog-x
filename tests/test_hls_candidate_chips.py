@@ -1,4 +1,8 @@
+import hashlib
+import json
+import tempfile
 import unittest
+from pathlib import Path
 import numpy as np
 
 from scripts.process_hls_candidate_chips import (
@@ -9,6 +13,7 @@ from scripts.process_hls_candidate_chips import (
     normalise_reflectance,
     planet_computer_collection,
     reflectance_scale_and_offset,
+    load_reusable_pilot,
 )
 
 
@@ -75,6 +80,35 @@ class HlsCandidateChipTests(unittest.TestCase):
         self.assertTrue(valid[1, 0])
         self.assertFalse(valid[0, 1])
         self.assertAlmostEqual(float(scaled[1, 0]), 0.25, places=6)
+
+    def test_reusable_pilot_requires_current_input_and_archive_hashes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inventory = root / "inventory.json"
+            sites = root / "sites.json"
+            output = root / "chips.npz"
+            manifest_path = root / "manifest.json"
+            inventory.write_text('{"scene":"A"}', encoding="utf-8")
+            sites.write_text('{"site":"A"}', encoding="utf-8")
+            output.write_bytes(b"bounded-npz-test")
+            sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+            manifest = {
+                "status": "partially_processed",
+                "generated_at_utc": "2026-12-25T00:00:00+00:00",
+                "sampling_design": {
+                    "inventory_sha256": sha(inventory),
+                    "sites_sha256": sha(sites),
+                },
+                "processing": {"chip_count": 16, "unique_scene_ids": 16},
+                "output": {"npz_sha256": sha(output)},
+            }
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            self.assertEqual(
+                load_reusable_pilot(inventory, sites, output, manifest_path),
+                manifest,
+            )
+            sites.write_text('{"site":"B"}', encoding="utf-8")
+            self.assertIsNone(load_reusable_pilot(inventory, sites, output, manifest_path))
 
     def test_reflectance_scaling_uses_cog_metadata_offset(self):
         raw = np.array([[100, 200]], dtype=np.int16)
