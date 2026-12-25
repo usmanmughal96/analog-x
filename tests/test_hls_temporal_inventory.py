@@ -120,6 +120,21 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertIn("stac_fallback_reason", result)
         self.assertIn("entry_id%5B%5D=HLSL30_2.0", client.calls[0][1])
 
+    def test_oversized_stac_page_uses_rest_fallback(self):
+        class OversizedStac(FakeClient):
+            def post_json(self, url, body):
+                raise ValueError("CMR-STAC response exceeds the 20 MB safety limit")
+
+        class RestClient(OversizedStac):
+            def get_json(self, url):
+                self.calls.append(("GET", url, None))
+                return {"feed": {"hits": 0, "entry": []}}
+
+        result = search_site("koh", self.site, RestClient(), page_limit=50, max_pages=2)
+        self.assertEqual(result["catalogue_api"], "NASA CMR granule-search REST fallback")
+        self.assertEqual(result["scene_count"], 0)
+        self.assertIn("20 MB safety limit", result["stac_fallback_reason"])
+
     def test_registry_adds_metadata_only_source(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"registry.json"
