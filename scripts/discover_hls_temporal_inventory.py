@@ -4,7 +4,7 @@
 Metadata discovery only: no reflectance/QA rasters, indices, labels or JEPA.
 """
 from __future__ import annotations
-import argparse, json, math, urllib.error, urllib.request
+import argparse, json, math, time, urllib.error, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -42,18 +42,31 @@ class CMRClient:
         return self._read(request)
 
     def _read(self, request: urllib.request.Request) -> dict[str, Any]:
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                raw = response.read(20 * 1024 * 1024 + 1)
-                if len(raw) > 20 * 1024 * 1024:
-                    raise ValueError("CMR-STAC response exceeds the 20 MB safety limit")
-                if response.status < 200 or response.status >= 300:
-                    raise ValueError(f"CMR-STAC HTTP {response.status}")
-        except urllib.error.HTTPError as exc:
-            excerpt = exc.read(1000).decode("utf-8", "replace")
-            raise RuntimeError(f"CMR-STAC HTTP {exc.code}: {excerpt}") from exc
-        except urllib.error.URLError as exc:
-            raise RuntimeError(f"CMR-STAC network error: {exc}") from exc
+        retryable_statuses = {429, 500, 502, 503, 504}
+        last_error: Exception | None = None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    raw = response.read(20 * 1024 * 1024 + 1)
+                    if len(raw) > 20 * 1024 * 1024:
+                        raise ValueError("CMR-STAC response exceeds the 20 MB safety limit")
+                    if response.status < 200 or response.status >= 300:
+                        raise ValueError(f"CMR-STAC HTTP {response.status}")
+                break
+            except urllib.error.HTTPError as exc:
+                excerpt = exc.read(1000).decode("utf-8", "replace")
+                last_error = RuntimeError(f"CMR-STAC HTTP {exc.code}: {excerpt}")
+                if exc.code not in retryable_statuses or attempt == 3:
+                    raise last_error from exc
+            except urllib.error.URLError as exc:
+                last_error = RuntimeError(f"CMR-STAC network error: {exc}")
+                if attempt == 3:
+                    raise last_error from exc
+            if attempt < 3:
+                # Bounded 1s, 2s, 4s backoff; no unbounded retries or API hammering.
+                time.sleep(2 ** attempt)
+        else:
+            raise last_error or RuntimeError("CMR-STAC request failed after bounded retries")
         try:
             return json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
