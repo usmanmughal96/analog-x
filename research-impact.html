@@ -65,8 +65,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="card"><div class="num">6</div><div class="label">Antarctic USAP references metadata-verified; all six raw payloads not ingested</div></div>
   <div class="card"><div class="num">11,429 · 1,862</div><div class="label">NASA PDS calibrated MEDA product LIDs · distinct SOLs; catalogue metadata only</div></div>
   <div class="card"><div class="num">166,248 · 3</div><div class="label">Decoded derived-pressure MEDA rows · preselected SOLs; partially processed</div></div>
-  <div class="card"><div class="num">65 · 130/130</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
+  <div class="card"><div class="num">65 · 132/132</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
   <div class="card"><div class="num">6,646 / 5,691</div><div class="label">HLS v2.0 scene-search records / unique scene IDs across four Pakistan windows · metadata only</div></div>
+  <div class="card"><div class="num">16 / 16 · 3 / 4</div><div class="label">Distinct seasonal HLS candidate granules · Pakistan windows with all four scene-cloud values below 20%</div></div>
   <div class="card"><div class="num">13 / 13 · 8 / 5</div><div class="label">ERA5 centres processed · NASA POWER / ERA5 agreements / disagreements; diagnostic only</div></div>
   <div class="card"><div class="num">7 / 10 · 0.964</div><div class="label">NASADEM vs Copernicus terrain cross-check sites · approximate rank concordance</div></div>
  </div>
@@ -81,8 +82,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <p class="sub">The provenance graph is rebuilt from the same registered source snapshot. Its links say which artefact a source record names; they do not assert that an artefact proves a scientific claim.</p>
   <div class="grid">
    <div class="card"><div class="num">65</div><div class="label">Registered research-source records</div></div>
-   <div class="card"><div class="num">130 / 130</div><div class="label">Declared artifact paths present in the repository</div></div>
-   <div class="card"><div class="num">187</div><div class="label">Explicit source-to-artifact links</div></div>
+   <div class="card"><div class="num">132 / 132</div><div class="label">Declared artifact paths present in the repository</div></div>
+   <div class="card"><div class="num">189</div><div class="label">Explicit source-to-artifact links</div></div>
   </div>
   <div class="softbox">
    <strong>Interpretation boundary:</strong> 0 missing artifact paths; 0 scientific claim nodes; 0 inferred supports/contradicts edges. This is repository traceability, not proof of scientific accuracy or independence.
@@ -107,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 
  <section>
   <h2>NASA HLS v2.0 temporal acquisition inventory</h2>
-  <p class="sub">NASA LP DAAC / Earthdata CMR-STAC metadata discovery for four Pakistan candidate research windows, 2018–2026. The report records 6,646 per-site scene hits and 5,691 unique scene identifiers after overlap-aware deduplication.</p>
+  <p class="sub">NASA LP DAAC / Earthdata CMR-STAC metadata discovery for four Pakistan candidate research windows, 2018–2026. The report records 6,646 per-site scene hits and 5,691 unique scene identifiers after overlap-aware deduplication. A 2026 seasonal acquisition slate adds 16 DJF/MAM/JJA/SON candidate slots with 16 distinct granule IDs across the four sites; three sites have all four scene-level cloud values below 20%, while Hispar's winter candidate is 47%.</p>
   <div class="two">
    <div class="softbox">
     <h3>Pakistan window coverage</h3>
