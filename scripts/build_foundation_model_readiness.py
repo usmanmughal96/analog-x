@@ -132,6 +132,10 @@ def build_readiness(
                 "metadata_only_seasonal_candidate_frames": hls_inventory.get("scope", {}).get("metadata_only_seasonal_candidate_frames", 0),
                 "sites_with_four_season_metadata_candidates": hls_inventory.get("scope", {}).get("sites_with_four_season_metadata_candidates", 0),
                 "sites_with_four_low_scene_cloud_candidates": hls_inventory.get("scope", {}).get("sites_with_four_low_scene_cloud_candidates", 0),
+                "seasonal_candidate_frame_slots": hls_inventory.get("scope", {}).get("seasonal_candidate_frames", 0),
+                "seasonal_candidate_unique_scene_ids": hls_inventory.get("scope", {}).get("seasonal_candidate_unique_scene_ids", 0),
+                "seasonal_candidate_duplicate_site_slots": hls_inventory.get("scope", {}).get("seasonal_candidate_duplicate_site_slots", 0),
+                "site_pairs_with_shared_candidate_scenes": hls_inventory.get("scope", {}).get("site_pairs_with_shared_candidate_scenes", 0),
                 "interpretation": "Acquisition metadata only; not HLS chips, six-band raster inputs or a Prithvi-ready time series."
             },
             "hls_four_frame_chip_manifest": {
