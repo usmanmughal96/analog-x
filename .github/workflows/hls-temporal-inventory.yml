@@ -117,6 +117,12 @@ jobs:
           assert report["scope"]["seasonal_candidate_unique_scene_ids"] == 16
           assert report["scope"]["seasonal_candidate_duplicate_site_slots"] == 0
           assert report["scope"]["site_pairs_with_shared_candidate_scenes"] == 0
+          overlap = report["seasonal_candidate_overlap"]
+          assert overlap["candidate_frame_slots"] == 16
+          assert overlap["unique_scene_ids"] == 16
+          assert overlap["duplicate_site_slots"] == 0
+          assert overlap["site_pairs_with_shared_scenes"] == 0
+          assert len(overlap["shared_scene_ids_by_site_pair"]) == 0
           assert report["scope"]["sites_with_four_season_metadata_candidates"] == 4
           for site in report["sites"].values():
               candidates = site["seasonal_candidate_set"]
@@ -129,6 +135,11 @@ jobs:
           registry = json.loads(Path("data/source_registry.json").read_text(encoding="utf-8"))
           source = next(x for x in registry["sources"] if x["id"] == "nasa_hls_v2_temporal_inventory")
           assert source["state"] == "metadata_only"
+          assert source["collections"] == ["HLSL30_2.0", "HLSS30_2.0"]
+          assert source["seasonal_candidate_frame_slots"] == 16
+          assert source["seasonal_candidate_unique_scene_ids"] == 16
+          assert source["seasonal_candidate_duplicate_site_slots"] == 0
+          assert source["site_pairs_with_shared_candidate_scenes"] == 0
           print(json.dumps(report["scope"], indent=2))
           PY
       - name: Commit HLS metadata inventory and synchronized Prithvi readiness
