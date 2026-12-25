@@ -93,7 +93,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: analogx-hls-candidate-chip-pilot-\${{ github.run_id }}
+          name: analogx-hls-candidate-chip-pilot-${{ github.run_id }}
           path: |
             data/pakistan/hls_candidate_chip_sample.npz
             data/pakistan/hls_candidate_chip_manifest.json

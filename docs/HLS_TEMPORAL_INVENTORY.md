@@ -15,6 +15,7 @@ It uses a small 0.05-degree buffer around each published reference coordinate, n
 ## Quality and interpretation boundaries
 
 - Scene-level cloud cover is only a quick metadata indicator; it is not a pixel-level cloud/shadow mask. Use the HLS QA/Fmask band before computing indices.
+- HLS v2.0 Fmask bits: bit 0 reserved; bit 1 cloud; bit 2 cloud/shadow adjacency; bit 3 cloud shadow; bit 4 snow/ice; bit 5 water; bits 6–7 aerosol level (`00` climatology, `10` low, `01` medium, `11` high). Decode each flag independently because QA bits can overlap after resampling.
 - L30 and S30 use the HLS harmonization workflow but remain separate source collections and platforms. Preserve acquisition date, platform, tile and processing metadata.
 - The inventory does not download reflectance, QA/Fmask, elevation or ancillary rasters; it calculates no NDSI, NDVI, BSI, mineral index or spectral signature.
 - The four search buffers are around reference coordinates, not field boundaries. They do not prove ground condition, ownership, access or field safety.

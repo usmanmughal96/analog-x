@@ -72,6 +72,8 @@ class HlsCandidateChipTests(unittest.TestCase):
         self.assertTrue(result["cloud_shadow"][0, 1])
         self.assertFalse(result["cloud_shadow_adjacent"][0, 1])
         self.assertEqual(int(result["aerosol_level"][0, 2]), 2)
+        self.assertEqual(AEROSOL_LEVELS[2], "low")
+        self.assertEqual(AEROSOL_LEVELS[1], "medium")
 
     def test_fill_fmask_255_is_invalid_and_flags_are_not_interpreted(self):
         qa = np.array([[255, 0]], dtype=np.uint8)
