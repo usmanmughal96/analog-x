@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "generated_at_utc": "2026-12-25T00:00:00Z",
+  "purpose": "Evidence-only supplement clarifying external field measurements already integrated, public Antarctic field datasets discovered from metadata, and the actual multi-scale terrain support already present in ANALOG-X. This does not add application features or convert external data into project-owned field observations.",
+  "project_owned_validation_status": {
+    "pakistan_candidate_site_observations": 0,
+    "structured_field_measurement_records": 0,
+    "registered_field_instruments": 0,
+    "verified_raw_field_files": 0,
+    "returned_independent_terrain_decisions": 0,
+    "returned_independent_atfa_decisions": 0,
+    "labels_for_spatial_holdout": 0,
+    "interpretation": "The ANALOG-X Pakistan field ledger remains empty. The blind review and ATFA packets remain unreturned. Published external datasets below are reference evidence only and must not be counted as ANALOG-X field observations, expert decisions, analogue labels, AUC/accuracy evidence, or mission-safety evidence."
+  },
+  "integrated_external_field_datasets": [
+    {
+      "id": "usgs_priority_aeolian_process_reference_bundle",
+      "provider": "U.S. Geological Survey / ScienceBase",
+      "state": "downloaded_checksum_verified_and_descriptively_analysed",
+      "license": "CC0 1.0 Universal, per the five selected USGS releases",
+      "integrated_payload": {
+        "releases": 5,
+        "csv_files": 18,
+        "bytes": 279351,
+        "files_sha256_checksummed": true,
+        "schema_audited": true
+      },
+      "measured_field_evidence": {
+        "colorado_plateau_aeolian_flux_records": 751,
+        "colorado_plateau_plot_metadata_records": 81,
+        "lees_ferry_threshold_observation_records": 40,
+        "lees_ferry_moisture_transect_records": 219,
+        "lees_ferry_wind_records": 1711,
+        "lees_ferry_dsm_change_intervals": 24,
+        "lees_ferry_tls_change_intervals": 61,
+        "las_vegas_wetland_sample_records": 22,
+        "las_vegas_alluvial_sample_records": 24,
+        "lees_ferry_paired_coordinate_locations": 12,
+        "lees_ferry_sandbar_locations_day1_to_day4_with_both_moisture_and_empirical_threshold_decreasing": "8/8",
+        "lees_ferry_dunefield_locations_day0_to_day2_with_empirical_threshold_decreasing": "3/4",
+        "lees_ferry_dunefield_locations_with_both_moisture_and_empirical_threshold_decreasing": "0/4"
+      },
+      "interpretation": "These are real source-reported field-study measurements from external USGS campaigns. ANALOG-X performs bounded descriptive reproductions and preserves native source units and sampling structure. They demonstrate field-process evidence and help design sampling protocols; they do not measure the four Pakistan candidate sites, generate blind labels, establish independent candidate validation, or prove Earth–Moon/Mars transfer.",
+      "artifacts": [
+        "data/validation/sciencebase_priority_data/",
+        "data/validation/sciencebase_priority_data_inventory.json",
+        "data/validation/usgs_aeolian_process_reference_analysis.json",
+        "docs/USGS_AEOLIAN_PROCESS_REFERENCE_ANALYSIS.md"
+      ],
+      "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
+      "identifiers": [
+        "10.5066/P9IFVZEX",
+        "10.5066/P9ZQNFMZ",
+        "10.5066/P91WBUYO",
+        "10.5066/P9UW0LR4",
+        "10.5066/P96578BP"
+      ]
+    }
+  ],
+  "metadata_verified_external_field_datasets": [
+    {
+      "id": "usap_mcmurdo_water_track_soil_sensors_602028",
+      "title": "Active Layer Soil Temperature, Soil Moisture, and Electrical Conductivity from Water Tracks in the McMurdo Dry Valleys",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/602028",
+      "license": "CC BY 4.0",
+      "measurement_period": {
+        "start": "2022-12-18",
+        "end": "2025-01-19"
+      },
+      "measured_variables": [
+        "soil temperature",
+        "soil moisture",
+        "soil electrical conductivity"
+      ],
+      "locations": [
+        "Taylor Valley",
+        "Wright Valley",
+        "Beacon Valley"
+      ],
+      "sampling_design": {
+        "environments": [
+          "seasonally wetted water tracks",
+          "adjacent dry inter-track soils"
+        ],
+        "depths_cm": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "cadence": {
+          "summer": "2 minutes",
+          "winter": "1 hour"
+        }
+      },
+      "listed_file": {
+        "name": "g080_ground_sensor_data.zip",
+        "size_bytes": 3300000,
+        "md5": "cad4c27d74f8becc4d8bd6840fb31f7f"
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "USAP-DC file listing is visible, but the download UI requires a reCAPTCHA. No access control was bypassed; raw bytes were not downloaded or analysed by ANALOG-X.",
+      "url": "https://www.usap-dc.org/view/dataset/602028",
+      "citation": "Levy, J. (2026), USAP Data Center, doi:10.15784/602028."
+    },
+    {
+      "id": "usap_mcmurdo_surface_water_geochemistry_601703",
+      "title": "Surface Water Geochemistry from the McMurdo Dry Valleys",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/601703",
+      "license": "CC BY 4.0",
+      "method": "Major-ion data determined by ion chromatography.",
+      "water_types": [
+        "snow/ice melt",
+        "streams and rivers",
+        "water-track groundwater",
+        "ponds",
+        "lakes"
+      ],
+      "listed_file": {
+        "name": "wt_chem.csv",
+        "size_bytes": 80800,
+        "md5": "86d44b1e6914a86410d37ca03b2def70"
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "USAP-DC metadata and file listing verified; download requires reCAPTCHA. CSV values have not been imported or analysed in this project.",
+      "url": "https://www.usap-dc.org/view/dataset/601703",
+      "citation": "Levy, J. (2023), USAP Data Center, doi:10.15784/601703."
+    },
+    {
+      "id": "usap_taylor_valley_soil_aluminum_601946",
+      "title": "Soil aluminum concentrations from Taylor Valley, Antarctica",
+      "creator": "Joseph Levy",
+      "repository": "U.S. Antarctic Program Data Center",
+      "doi": "10.15784/601946",
+      "license": "CC BY 4.0",
+      "measurement_period": {
+        "start": "2022-12-01",
+        "end": "2023-02-05"
+      },
+      "sampling_depth_cm": [
+        0,
+        40
+      ],
+      "environments": [
+        "wetland soils",
+        "dry inter-track soils"
+      ],
+      "method": "Samples extracted in 1 M acetic acid for one hour, pH-adjusted to 4.0, then photometric aluminum determination using Aluminon.",
+      "listed_file": {
+        "name": "al_data_submit.csv",
+        "size_bytes": 22700,
+        "md5": "9851db5cf1bb7e9dedac034443483fc5"
+      },
+      "evidence_state": "metadata_verified_raw_payload_not_ingested",
+      "access_note": "USAP-DC metadata and file listing verified; download requires reCAPTCHA. Raw concentrations have not been imported or analysed.",
+      "url": "https://www.usap-dc.org/view/dataset/601946",
+      "citation": "Levy, J. (2025), USAP Data Center, doi:10.15784/601946."
+    }
+  ],
+  "multi_scale_terrain_evidence": {
+    "common_comparison_scale_m": 925,
+    "common_comparison_interpretation": "Approximately 925 m is the coarsened common support used where selected Earth and planetary terrain descriptors are compared on a matched grid. It is not the native resolution of every source and not the maximum detail available anywhere in ANALOG-X.",
+    "earth": [
+      {
+        "source": "Copernicus DEM GLO-30",
+        "native_scale_m": 30,
+        "current_use": "Ten curated Earth environments; parent-area diagnostics at native 30 m and matched summaries at approximately 925 m.",
+        "limitation": "The source is a digital surface model; the ten-region atlas is not exhaustive global GLO-30 coverage."
+      }
+    ],
+    "mars": [
+      {
+        "source": "University of Arizona / HiRISE Nili Patera moving-dune stereo DTM",
+        "native_scale_m_per_pixel": 1.0114,
+        "derived_analysis_scale_m": 10,
+        "valid_coverage_percent": 73.3429,
+        "local_mola_pairs": 53,
+        "local_mola_comparison": {
+          "bias_m": 2.6712,
+          "mae_m": 7.1991,
+          "rmse_m": 9.2615
+        },
+        "footprint_note": "This DTM is a separate local nested study; its PDS-label footprint does not intersect the original MOLA comparison AOI.",
+        "limitation": "The 53-pair comparison uses co-located MOLA, not withheld independent truth; no rover mobility or sub-metre hazard certification."
+      },
+      {
+        "source": "USGS Astrogeology controlled CTX DTM collection",
+        "native_posting_m": 20.03,
+        "current_use": "Two controlled COG windows processed within the original Nili Patera MOLA AOI; morphology was evaluated locally and coarse paired comparison retained separately.",
+        "provider_qa_mean_differences_m": [
+          122.521,
+          124.617
+        ],
+        "limitation": "Both are MOLA-controlled. Provider QA and paired MOLA comparisons are not independent vertical validation; datum equivalence remains unresolved and the products are flagged for specialist review."
+      },
+      {
+        "source": "MGS MOLA MEGDR",
+        "nominal_scale_m": 926,
+        "current_use": "Regional Mars comparison context.",
+        "limitation": "Original Nili Patera window has 50.53% observed-cell coverage; values are median shots per cell, not rover-scale terrain."
+      }
+    ],
+    "moon": [
+      {
+        "source": "NASA/GSFC LOLA Site04 LDEM",
+        "native_interpolated_grid_scale_m": 5,
+        "grid_pixels": 10240000,
+        "interpolated_terrain_coverage_percent": 100,
+        "positive_direct_lola_return_support_percent": 9.1541,
+        "supporting_native_product_scale_m": 80,
+        "limitation": "The 5 m raster is interpolated elevation. Direct-return support is a separate sparse count measure. Neither the interpolated grid nor RMS error layers certify traversability or safety."
+      },
+      {
+        "source": "LROC NAC_DTM_ESALL_SR12",
+        "product_scale_m_per_pixel": 2,
+        "evidence_state": "metadata_verified_raster_not_processed",
+        "listed_geotiff_size_bytes": 23860000,
+        "metadata_bounds": {
+          "west_longitude_east_deg": 180.82,
+          "east_longitude_east_deg": 226.62,
+          "south_latitude_deg": -89.84,
+          "north_latitude_deg": -89.63
+        },
+        "limitation": "The product is listed for the Shackleton Crater Rim / ESA lunar-lander area, but exact overlap, valid-pixel support, vertical reference and co-registration with Site04 have not been checked."
+      },
+      {
+        "source": "Hemmi et al. 2025, Planetary Science Journal, doi:10.3847/PSJ/ae10a4",
+        "published_scale_m_per_pixel": 1,
+        "published_vertical_precision_m": 1,
+        "evidence_state": "published_peer_reviewed_method_reference",
+        "limitation": "The 1 m products relate to six specified south-polar ROIs. Their performance must not be assumed for a different product or ANALOG-X Site04 without matching footprints and validation."
+      }
+    ]
+  },
+  "review_and_truth_boundaries": {
+    "independent_reviewer_decisions_received": 0,
+    "blind_terrain_packet_cases": 96,
+    "atfa_packet_cases": 41,
+    "external_dataset_is_not_reviewer_decision": true,
+    "published_paper_is_not_project_specific_reviewer_decision": true,
+    "statement": "The public field datasets and peer-reviewed papers provide external scientific context and method comparisons. They do not constitute returned ANALOG-X blind reviews, independent binary labels, candidate verdicts, or an external endorsement."
+  },
+  "primary_artifacts": [
+    "data/source_registry.json",
+    "data/validation/independent_review_release_readiness.json",
+    "data/validation/usgs_aeolian_process_reference_analysis.json",
+    "data/moon/shackleton_rim_lola.json",
+    "data/moon/shackleton_lola_80m.json",
+    "data/mars/nili_patera_hirise_local.json",
+    "data/mars/nili_patera_ctx_dtm_dashboard_summary.json"
+  ]
+}
