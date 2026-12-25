@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-25T17:20:16+00:00",
-  "repository_commit_before_manifest_commit": "80355f1852ce9917ef4b4a7fb13ca7994d6139ab",
+  "generated_at_utc": "2026-12-25T17:22:59+00:00",
+  "repository_commit_before_manifest_commit": "db50586228ef2d1ec3bce92ed80059ea98250b66",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -2293,7 +2293,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 250616,
-      "sha256": "e8497c7ed7897c5101918c4b7a1172c55cae74f9216dd6c0f04b79724ee94606",
+      "sha256": "6ba02af6b4f369aa22db15afe89455aa4a4e16fa38b6b4f43efa7d826c3c7ae0",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2665,7 +2665,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 80160,
-      "sha256": "e159cdaa280b5b155789c81002cbb528a1d552182f683bfb048322e447706941",
+      "sha256": "f93b252789d6f0948aaa4d205a2073d4d10e1d38fb5d7800b6477b6e7a167ddc",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2839,7 +2839,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "8ec43fdc3ee6c7508c4ba903c870fc6ee5a5b291e9b82e88b48f8c69ece542cb",
+      "sha256": "11e17fe79504ac85e020d89715615dac1149a0b17a331ff8e6bbfa3e07b8e9a6",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3408,8 +3408,8 @@
     },
     {
       "path": "scripts/ingest_meda_pressure_pilot.py",
-      "size_bytes": 20562,
-      "sha256": "99a2aa184b97e60f60f836ab86e09d207df3d95bcc313e64b334112048b72499",
+      "size_bytes": 21511,
+      "sha256": "67747f348a00b6c9bc190042e1666bdb08cd0ef610e98568b514ac118a18fe70",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3882,8 +3882,8 @@
     },
     {
       "path": "docs/MEDA_PRESSURE_PILOT.md",
-      "size_bytes": 4431,
-      "sha256": "c3903a23659ea3f1e69ca580eec5dbb2aeb055aa665814a50de686480d062376",
+      "size_bytes": 4830,
+      "sha256": "7adedab4f50c13cd0d4a7c59199ffaf9eb30f1b4f60b8b3f0c500d9d014c4f47",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4668,8 +4668,8 @@
     },
     {
       "path": "tests/test_meda_pressure_pilot.py",
-      "size_bytes": 4156,
-      "sha256": "a9a7266bfd5790f98ae50b7a9c9f71337a2eab15d5ba39debf0960bfe66f2ad9",
+      "size_bytes": 4535,
+      "sha256": "b0bdcd3d905d3a8b17d9c3156bb8c7abae5f0480ba71fabf6d4c8f3b397670a7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
