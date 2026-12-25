@@ -6,13 +6,13 @@
 
 ## December 2026 external-reference update
 
-The registry now includes the established five-release USGS aeolian field-reference bundle, three additional USAP-DC McMurdo/Taylor Valley field datasets with metadata verified but raw payloads not ingested, and a 2 m/pixel LROC NAC Shackleton DTM product whose metadata is verified but raster remains unprocessed. The [external ground-reference register](EXTERNAL_GROUND_REFERENCE_DATA.md) records DOI, license, file listing, sampling support and the limits of each item. These external references do not create ANALOG-X Pakistan site observations or returned reviewer decisions.
+The registry now includes the established five-release USGS aeolian field-reference bundle, **six USAP-DC McMurdo/Taylor Valley datasets** with metadata verified but raw payloads not ingested, two additional 2026 USGS aeolian metadata references, the NASA PDS MEDA calibrated-collection catalogue pipeline (metadata-only; no sensor rows decoded), and a 2 m/pixel LROC NAC Shackleton DTM product whose metadata is verified but raster remains unprocessed. The [external ground-reference register](EXTERNAL_GROUND_REFERENCE_DATA.md) records DOI, license, file listing, sampling support and the limits of each item. These external references do not create ANALOG-X Pakistan site observations or returned reviewer decisions.
 
 
 `data/provenance/evidence_graph.json` contains:
-- 57 source nodes from `data/source_registry.json`
-- 111 unique artifact nodes
-- 153 `declares_artifact` edges
+- **63 source nodes** from `data/source_registry.json`
+- **116 unique artifact nodes**
+- **168 `declares_artifact` edges**
 - Git object type and SHA-1 for each artifact path
 - Descendant file counts for directory artifacts
 - Source provider, evidence state, coverage, resolution, source URL, identifier and limitations
@@ -32,7 +32,7 @@ It means that a source-registry record explicitly lists a repository path as one
 - a claim is supported or contradicted,
 - the data have passed independent expert or field validation.
 
-The graph currently creates zero claim nodes and zero inferred `supports` or `contradicts` relationships. Those require a separately reviewed claim register with exact evidence spans and method/version provenance.
+The current graph has **116 / 116 present artifact paths**, zero missing paths, zero claim nodes and zero inferred `supports` or `contradicts` relationships. These counts reflect repository traceability, not scientific claim validation. Those require a separately reviewed claim register with exact evidence spans and method/version provenance.
 
 ## Reproducibility
 
