@@ -247,6 +247,31 @@
         ".github/workflows/hls-temporal-inventory.yml",
         "docs/HLS_TEMPORAL_INVENTORY.md"
       ]
+    },
+    "era5_climate_crosscheck": {
+      "status": "processed_diagnostic_only",
+      "provider": "Copernicus Climate Change Service / ECMWF ERA5 via Open-Meteo Historical Weather API",
+      "temporal_period": [
+        "2001-01-01",
+        "2025-12-31"
+      ],
+      "candidate_centres_sampled": 13,
+      "candidate_centres_processed": 13,
+      "unresolved_centres": 0,
+      "unique_grid_cells": 13,
+      "classification_agreements": 8,
+      "classification_disagreements": 5,
+      "median_absolute_differences": {
+        "precipitation_mm_day": 0.3982,
+        "relative_humidity_2m_percent": 4.2789,
+        "air_temperature_2m_c": 2.2642
+      },
+      "sample_design": "All five NASA POWER climate-proxy failures plus four systematic pass controls for each target (8 Moon, 5 Mars).",
+      "daily_coverage_gate_percent": 99.5,
+      "raw_response_sha256": "54f3bc1e966d9f3667916635eff97157f7b34a08b3fd32e46360cb6bbaa7f74c",
+      "raw_response_artifact": "data/validation/era5_climate_crosscheck_raw.json.gz",
+      "report_artifact": "data/validation/era5_climate_crosscheck.json",
+      "interpretation": "A stratified source-sensitivity diagnostic only. ERA5 and NASA POWER are model-based reanalyses, not station observations or ground truth. The sample is not representative of the full candidate population; no rankings, labels, accuracy or analog validation are produced."
     }
   },
   "downstream_worldwide_impact": {
