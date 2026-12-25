@@ -85,6 +85,41 @@ class HlsTemporalInventoryTests(unittest.TestCase):
         self.assertEqual(mocked.call_count, 2)
         sleep.assert_called_once_with(1)
 
+    def test_cmr_rest_fallback_normalizes_hls_granule_entries(self):
+        class StacUnavailable(FakeClient):
+            def post_json(self, url, body):
+                raise RuntimeError("CMR-STAC HTTP 502: temporary gateway error")
+
+        class RestClient(StacUnavailable):
+            def get_json(self, url):
+                self.calls.append(("GET", url, None))
+                return {
+                    "feed": {
+                        "hits": 1,
+                        "entry": [{
+                            "id": "G1234567890-LPCLOUD",
+                            "title": "HLS.S30.T41RMN.20260908T062631.v2.0",
+                            "producer_granule_id": "HLS.S30.T41RMN.20260908T062631.v2.0",
+                            "collection_concept_id": "C2021957295-LPCLOUD",
+                            "time_start": "2026-09-08T06:26:31.000Z",
+                            "cloud_cover": "3.4",
+                            "version_id": "2.0",
+                            "links": [{"rel": "GET DATA", "type": "GET DATA"}]
+                        }]
+                    }
+                }
+
+        client = RestClient()
+        result = search_site("koh", self.site, client, page_limit=20, max_pages=2)
+        self.assertEqual(result["catalogue_api"], "NASA CMR granule-search REST fallback")
+        self.assertEqual(result["scene_count"], 1)
+        scene = result["scenes"][0]
+        self.assertEqual(scene["collection"], "HLSS30.v2.0")
+        self.assertEqual(scene["tile_id"], "41RMN")
+        self.assertEqual(scene["cloud_cover_percent_scene_level"], 3.4)
+        self.assertIn("stac_fallback_reason", result)
+        self.assertIn("collection_concept_id", client.calls[0][1])
+
     def test_registry_adds_metadata_only_source(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"registry.json"
