@@ -31,17 +31,30 @@ This rubric is an internal project management scale. It is **not** NASA Technolo
 | Dimension | Current assessment | Evidence that exists | What prevents a stronger assessment |
 |---|---|---|---|
 | Data engineering and coverage | R2 | 26,475/26,475 GLO-90 land tiles processed; 5,852,396 terrain windows; multi-source planetary and Earth datasets | Coverage is not independent accuracy; some environmental enrichment and product footprints remain partial |
-| Reproducibility and software contracts | R2 | Checksummed source bundles, unit/regression tests, CI, provenance graph, versioned outputs; 64 registered sources and 125 present artifact paths | Repository checks cannot independently establish scientific validity |
+| Reproducibility and software contracts | R2 | Checksummed source bundles, unit/regression tests, CI, provenance graph, versioned outputs; 65 registered sources and 130 present artifact paths | Repository checks cannot independently establish scientific validity |
 | Earth-process evidence | R2 | Public USGS field-study CSVs retrieved, checksummed, schema-audited and descriptively reproduced | No independent Mars-transfer benchmark labels; some external spatial joins and source semantics remain unresolved |
 | Planetary data interpretation | R2 (bounded) | Selected MOLA/HiRISE/CTX, LOLA/Diviner/PSR products plus 166,248 decoded MEDA derived-pressure rows across three sols, with PDS labels and integrity checks | The MEDA sample is one sensor and three sols; uncertainty is empty, two unexplained extreme values need review, and geometry is not joined |
 | Terrain-source robustness | R2 (bounded) | NASADEM 1-arc-second vs Copernicus GLO-30 terrain descriptors cross-checked for 7 of 10 Earth sites; approximate Spearman rank concordance 0.9643 for tested median/p90 slope and p90 local-relief metrics | Three sites fall outside NASADEM coverage; Copernicus DSM and NASADEM surface/elevation semantics differ; concordance is not absolute elevation accuracy or ground truth |
-| Environmental robustness | R1–R2 | NASA POWER shortlist screening; 13-centre ERA5 diagnostic implemented; three-SOL MEDA derived-pressure sample decoded | ERA5 final report publication pending; no site weather-station ground truth or joined MEDA ancillary geometry |
+| Environmental robustness | R1–R2 | NASA POWER shortlist screening; 13-centre ERA5 diagnostic implemented; four-site NASA HLS v2.0 acquisition inventory; three-SOL MEDA derived-pressure sample decoded | ERA5 final report publication pending; HLS reflectance pixels and site weather-station ground truth are not yet processed; no joined MEDA ancillary geometry |
 | AI / JEPA / foundation models | R1 | Research architecture, registries, evaluation design and fail-closed information-gain bridge | No JEPA checkpoint/inference, calibrated predictive uncertainty, Prithvi run or spatial/temporal holdout result |
 | Independent scientific validation | R0–R1 | 96 blind terrain cases and 41 ATFA cases prepared | Zero returned expert decisions; owner-controlled reviewer data notice remains incomplete |
 | Pakistan field validation | R1 planning only | Four candidate research windows, equipment/method schemas and paired-site protocol | Zero project-owned physical observations; no executed or independently reviewed field campaign |
 | Rover / mission operations | R0–R1 planning only | Lunar illumination and field/rover measurement specifications | No named rover envelope, route trials, traction/sinkage tests or mission-safety evidence |
 | External research adoption | R1 public availability only | Public MIT-licensed software repository and shareable methods/data references | No independently verified third-party deployments, citations, field reuse or operational decisions recorded |
 
+
+### NASA HLS temporal coverage — metadata inventory complete
+
+The NASA LP DAAC / Earthdata CMR-STAC inventory now records **6,646 scene hits across four Pakistan research-window searches** and **5,691 unique HLS scene identifiers** across those searches. It covers HLSL30.v2.0 and HLSS30.v2.0 30 m products over 1 January 2018–24 December 2026. The four representative-coordinate buffers are not surveyed site boundaries.
+
+| Reference window | Scene hits | Unique acquisition dates | Date coverage | Scene-level cloud below 20% |
+|---|---:|---:|---|---:|
+| Koh-i-Sultan / Chagai | 958 | 897 | 2018-01-08–2026-12-22 | 776 |
+| Chagai small playas | 955 | 897 | 2018-01-08–2026-12-22 | 758 |
+| Hamun-i-Mashkel | 1,896 | 1,629 | 2018-01-02–2026-12-22 | 1,458 |
+| Hispar Glacier / Karakoram | 2,837 | 1,394 | 2018-01-01–2026-12-22 | 146 |
+
+Per-site scene hits overlap across reference buffers; they must not be summed as 6,646 unique scenes. The scene-level cloud-cover field is not a pixel-level cloud/shadow mask. **Zero reflectance pixels and zero QA pixels have been decoded**, no indices have been computed, and no JEPA/Prithvi inference has run. The inventory provides a date/platform/asset-discovery basis for a future balanced sampling plan only. See [HLS metadata methods and limitations](HLS_TEMPORAL_INVENTORY.md) and [the machine-readable inventory](../data/pakistan/hls_temporal_inventory.json).
 
 ### Bounded MEDA pressure measurements now processed
 
@@ -89,7 +102,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 | Antarctic process measurements | P0 | Six USAP records metadata-verified; all six raw payloads remain un-ingested | Obtain raw payloads through the provider's supported access route; verify checksums and process with attribution |
 | USGS aeolian reference expansion | P1 | Existing five-release bundle and bounded Grand Canyon datasets reproduced | Process additional 2026 lidar/drift and sediment-flux releases only after file schema, units and spatial scope audits |
 | ERA5 climate cross-check | P1 | A decision-focused 13-centre cross-check workflow exists | Complete the 13/13 source-coverage gate; keep it diagnostic and do not rerank from an unrepresentative sample |
-| HLS / JEPA temporal evidence | P1 | Four single-scene Sentinel-2 profiles and a JEPA design exist | Build paired, quality-screened, multi-date HLS/SAR chips and a geographic-temporal holdout before training/inference |
+| HLS / JEPA temporal evidence | R1–R2 metadata stage | NASA HLS v2.0 metadata inventory: 6,646 site-search records / 5,691 unique scene IDs for four Pakistan windows over 2018–2026; 30 m L30/S30 metadata only | Download seasonally balanced reflectance/QA chips through authorised Earthdata access, validate masks and grid alignment, then freeze geographic-temporal holdouts before JEPA/Prithvi inference |
 | Alternate DEM source robustness | P1 | A separate NASADEM check and Copernicus data are present | Test a genuinely independent DEM source such as AW3D30 with matched CRS, support, void and vertical-datum checks |
 | Mars / lunar mineralogy | P2 | Product registries and reference research exist | Integrate selected CRISM/M3 products only with spectral calibration, footprint, geometry and mineral-library provenance |
 | Pakistan field campaign | P0 for validation | Paired Hamun protocol and schemas drafted; field ledger empty | Permission, local safety/security review, named field team, calibrated instruments and independent site comparator |
@@ -101,7 +114,7 @@ Absence of a record in this project ledger is not proof that nobody has ever vie
 1. The MEDA catalogue audit and first derived-pressure pilot are complete. Resolve the two unexplained SOL 1322 pressure values and the empty uncertainty field / kelvin label declaration with PDS specialist guidance. Then add one calibrated sensor family at a time, apply humidity-before-SOL-63 and wind-before-SOL-36 exclusions, preserve flags/units/missing sentinels, and join ancillary geometry using exact time keys. Do not download the full 10 GB collection indiscriminately or mix raw/calibrated/derived levels.
 2. Complete the already-designed ERA5 comparison; report all 13 sampled centres and any unresolved source coverage without changing the original rankings.
 3. Retrieve USAP data only through the provider's authorised download mechanism. Do not bypass CAPTCHA or access controls. Start with the small field-capacity and water-chemistry tables, then the larger drone-spectra archive.
-4. Add multi-date HLS evidence for the four Pakistan research windows and freeze a geographic-temporal holdout before any JEPA/Prithvi model run.
+4. Convert the completed HLS metadata inventory into a seasonally balanced, QA-masked 30 m reflectance stack using authorised access, then freeze a geographic-temporal holdout before any JEPA/Prithvi model run.
 5. Run one permitted paired field experiment and independent review before making analogue accuracy or rover-operational claims.
 6. Release a citable methods/data package (with correct per-source licences and DOI where an appropriate repository is available), then invite external researchers to reproduce a bounded result.
 
