@@ -122,6 +122,20 @@ def build_readiness(
             "provider": imagery_index.get("provider"),
             "site_count": len(scene_records),
             "sites": scene_records,
+            "hls_candidate_chip_pilot": {
+                "path": HLS_CHIP_PILOT_MANIFEST.relative_to(ROOT).as_posix(),
+                "present": bool(hls_chip_pilot),
+                "status": hls_chip_pilot.get("status"),
+                "chip_count": hls_chip_pilot.get("processing", {}).get("chip_count", 0),
+                "unique_scene_ids": hls_chip_pilot.get("processing", {}).get("unique_scene_ids", 0),
+                "chip_shape": hls_chip_pilot.get("processing", {}).get("chip_shape"),
+                "band_names": hls_chip_pilot.get("processing", {}).get("band_names", []),
+                "processed_reflectance_pixels": hls_chip_pilot.get("processing", {}).get("processed_reflectance_pixels", 0),
+                "processed_fmask_pixels": hls_chip_pilot.get("processing", {}).get("processed_fmask_pixels", 0),
+                "fmask_decoded": hls_chip_pilot.get("processing", {}).get("fmask_decoded", False),
+                "jepa_or_prithvi_inference_runs": hls_chip_pilot.get("processing", {}).get("jepa_or_prithvi_inference_runs", 0),
+                "interpretation": "Separate bounded pixel-processing pilot; not a validated seasonal time series, field observation, task-specific expert label or model-performance result."
+            },
             "hls_temporal_metadata_inventory": {
                 "path": HLS_METADATA_INVENTORY.relative_to(ROOT).as_posix(),
                 "present": bool(hls_inventory),
