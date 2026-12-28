@@ -1,5 +1,12 @@
 name: Download bounded NASA Data to Discovery processed tables
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/download_osdr_d2d_tables.py"
+      - "scripts/profile_osdr_d2d_tables.py"
+      - "tests/test_osdr_d2d_processed_tables.py"
+      - ".github/workflows/download-osdr-d2d-processed-tables.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -83,11 +90,67 @@ jobs:
                   study["processing_state"] = "metadata_only_raw_fastq_not_downloaded"
           path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
           PY
-      - name: Commit processed subset, manifest and profile
+      - name: Register D2D downloads in the OSDR source record
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/source_registry.json")
+          payload = json.loads(path.read_text(encoding="utf-8"))
+          source = next((row for row in payload["sources"] if row["id"] == "nasa_osdr_biological"), None)
+          if source is None:
+              raise SystemExit("NASA OSDR source record is missing")
+          new_artifacts = [
+              ".github/workflows/download-osdr-d2d-processed-tables.yml",
+              "scripts/download_osdr_d2d_tables.py",
+              "scripts/profile_osdr_d2d_tables.py",
+              "tests/test_osdr_d2d_processed_tables.py",
+              "docs/NASA_DATA_TO_DISCOVERY_DATA_PILOT.md",
+              "data/biology/osdr_data_to_discovery_registry.json",
+              "data/biology/osdr_challenge_acquisition_report.json",
+              "data/biology/osdr_challenge_download_manifest.json",
+              "data/biology/osdr_challenge_processed_data_profile.json",
+              "data/biology/osdr_challenge_downloads/",
+          ]
+          source["artifacts"] = sorted(set(source.get("artifacts", [])) | set(new_artifacts))
+          source["state"] = "partially_processed"
+          source["coverage"] = (
+              str(source.get("coverage", "")).rstrip()
+              + " NASA Data to Discovery Space Crops pilot: four additional OSDR inventories verified "
+                "(171 file references total); 25 visible, non-restricted processed CSVs from OSD-655, "
+                "OSD-780 and OSD-745 are checksummed and descriptively profiled; OSD-412 raw 16S files "
+                "remain metadata-only."
+          )
+          source["limitations"] = sorted(set(source.get("limitations", [])) | {
+              "The Data to Discovery pilot uses a bounded allow-listed 25-file CSV subset; the remaining study files are not downloaded.",
+              "The pilot profile is structural/descriptive only. No cross-study row joins, treatment effects, causal analyses or novel biological findings are claimed.",
+              "OSD-655/OSD-780 are separate assays within the published VEG-04 study programme; nutrition and culture-count rows are not joined without verified sample identifiers.",
+              "OSD-745 VEG-01A, VEG-01B and VEG-03A payloads remain separate experimental blocks.",
+              "OSD-412 raw paired-end FASTQ files are not downloaded or analysed in this pilot."
+          })
+          path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          PY
+      - name: Stage downloaded data and source registry before provenance build
+        run: |
+          git add -- \
+            data/biology/osdr_challenge_downloads/ \
+            data/biology/osdr_challenge_download_manifest.json \
+            data/biology/osdr_challenge_processed_data_profile.json \
+            data/biology/osdr_data_to_discovery_registry.json \
+            data/source_registry.json
+      - name: Rebuild evidence provenance and model readiness
+        run: |
+          python scripts/build_evidence_provenance_graph.py
+          python scripts/build_foundation_model_readiness.py
+      - name: Commit processed subset, manifests, registry and provenance
         run: |
           bash scripts/commit_generated_data.sh \
             "Add bounded Data to Discovery processed-table pilot" \
             data/biology/osdr_challenge_downloads/ \
             data/biology/osdr_challenge_download_manifest.json \
             data/biology/osdr_challenge_processed_data_profile.json \
-            data/biology/osdr_data_to_discovery_registry.json
+            data/biology/osdr_data_to_discovery_registry.json \
+            data/source_registry.json \
+            data/provenance/evidence_graph.json \
+            data/ai/foundation_model_readiness.json
