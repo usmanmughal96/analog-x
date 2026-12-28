@@ -1,6 +1,6 @@
 # NASA HLS v2.0 temporal inventory for Pakistan research windows
 
-**Inventory evidence state: metadata-only acquisition discovery.** The inventory itself is catalogue metadata. A separate bounded pixel-processing pilot retrieved a 16-chip HLS sample and decoded Fmask QA; its publication into the main-branch provenance graph is being repaired and verified.
+**Evidence state: metadata inventory plus a committed bounded pixel pilot.** The inventory itself remains catalogue metadata. The separate 16-chip HLS pixel sample, Fmask QA and quality-screened spectral-index summary are committed on `main`; the source-to-artifact provenance graph records 67 sources and 140 present artifacts with zero missing artifact paths.
 
 ## Separate bounded pixel-processing pilot (retrieved 25 December 2026)
 
@@ -25,11 +25,25 @@ A preliminary pixel-QA inspection finds strong site/season variation. The table 
 | Hamun-i-Mashkel | 2.51% | 95.00% | 60.35% | 95.80% | 2 / 4 |
 | Hispar Glacier | 97.13% | 86.88% | 92.91% | 90.49% | 0 / 4 |
 
+
+### Quality-screened spectral-index results
+
+The reproducible companion report computes per-scene median and interquartile ranges for NDVI, BSI, NDWI and NDSI. The table below shows the **range of per-scene medians across scenes that pass the 4,096-valid-pixel gate for that index**. It is not a pooled site statistic, an annual seasonal trend, a ranking or a site classification.
+
+| Pakistan reference window | High-aerosol share across four scenes | Scenes with at least one index passing the gate | NDVI median range | BSI median range |
+|---|---:|---:|---:|---:|
+| Koh-i-Sultan / Chagai | 0.00–0.05% | 4 / 4 | 0.0545–0.0600 | 0.1515–0.1687 |
+| Chagai small playas | 0.00–37.14% | 4 / 4 | 0.0464–0.0595 | 0.1365–0.1648 |
+| Hamun-i-Mashkel | 2.51–95.80% | 2 / 4 | 0.0548–0.0663 | 0.1436–0.1590 |
+| Hispar Glacier | 86.88–97.32% | 0 / 4 | Not interpretable | Not interpretable |
+
+High-aerosol pixels are excluded from the primary index masks. A scene can still pass the gate even when its aerosol burden is non-zero; the eligible scenes are not automatically "clean" or free from atmospheric-correction uncertainty. NDWI and NDSI (including separate Fmask water and snow/ice subsets) are retained in the machine-readable report. All four indices are descriptive spectral proxies only; they do not identify minerals, soil chemistry, brines, subsurface ice or planetary equivalence. The 4,096-pixel gate is a reporting convention for this pilot, not an externally validated threshold.
+
 High-aerosol pixels are excluded from the primary NDVI, NDWI, NDSI and BSI summaries in the companion analysis. Low valid-pixel scenes remain represented but are explicitly marked insufficient for descriptive screening. Snow/ice and water remain separate masks; they are not silently treated as bare land.
 
 This is not a representative multi-year time series: it is one frame per season for one season-year, with five logged mirror substitutions. The chips are coordinate-centred rather than surveyed field polygons. NDVI, NDWI, NDSI and BSI are spectral indices only; they do not establish mineralogy, soil chemistry, brine, subsurface ice or planetary analogy. No analogue score is changed by these indices.
 
-The workflow stages the NPZ, manifest and registry in Git's index before rebuilding the evidence-provenance graph. This ordering matters because the graph builder fingerprints the index; generated files left unstaged would otherwise appear as missing artifacts. The pixel artifact and spectral summary are uploaded as a bounded CI artifact and published only after the provenance/readiness gates pass.
+The workflow stages the NPZ, manifest, spectral summary and registry in Git's index before rebuilding the evidence-provenance graph. This ordering matters because the graph builder fingerprints the index; generated files left unstaged would otherwise appear as missing artifacts. The 28 December 2026 run passed all HLS retrieval, QA, spectral-index, provenance and readiness steps; the three pixel outputs were uploaded as a bounded CI artifact and committed to `main`.
 
 ## Why HLS
 
