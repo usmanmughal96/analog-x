@@ -126,12 +126,17 @@ def build_profile()->dict[str,Any]:
  per_study={}
  for accession in sorted({x["accession"] for x in files}):
   subset=[x for x in files if x["accession"]==accession]
+  unique_by_sha={}
+  for record in subset:
+   unique_by_sha.setdefault(record["file_sha256"],record)
+  unique_records=list(unique_by_sha.values())
   per_study[accession]={
    "file_reference_count":len(subset),
-   "unique_content_count":len({x["file_sha256"] for x in subset}),
-   "physical_data_rows":sum(x["profile"]["physical_data_row_count"] for x in subset),
-   "nonblank_data_rows":sum(x["profile"]["row_count"] for x in subset),
-   "blank_placeholder_rows":sum(x["profile"]["blank_placeholder_row_count"] for x in subset),
+   "unique_content_count":len(unique_records),
+   "duplicate_file_reference_count":len(subset)-len(unique_records),
+   "physical_data_rows_unique_content_only":sum(x["profile"]["physical_data_row_count"] for x in unique_records),
+   "nonblank_data_rows_unique_content_only":sum(x["profile"]["row_count"] for x in unique_records),
+   "blank_placeholder_rows_unique_content_only":sum(x["profile"]["blank_placeholder_row_count"] for x in unique_records),
   }
  return {
   "schema_version":"1.1.0","generated_at_utc":datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
