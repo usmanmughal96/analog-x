@@ -141,14 +141,14 @@
     },
     "antarctic_usap_dataset_references": 6,
     "provenance_graph": {
-      "registered_sources": 67,
-      "unique_artifact_paths": 140,
-      "declared_artifact_links": 202,
-      "present_artifact_paths": 140,
+      "registered_sources": 68,
+      "unique_artifact_paths": 142,
+      "declared_artifact_links": 204,
+      "present_artifact_paths": 142,
       "missing_artifact_paths": 0,
       "claim_nodes": 0,
       "inferred_scientific_support_or_contradiction_edges": 0,
-      "interpretation": "Committed evidence graph snapshot after the HLS pixel and spectral-index pilot: source-to-artifact traceability only; it does not assert claim-level scientific support or independent validation."
+      "interpretation": "Source-to-artifact provenance only; no claim-level scientific support or independent validation is inferred."
     },
     "hls_temporal_inventory": {
       "status": "metadata_only",
@@ -530,6 +530,20 @@
       ],
       "jepa_prithvi_inference_runs": 0,
       "interpretation": "Per-scene descriptive summaries only. High-aerosol pixels excluded from primary indices; ranges are across eligible per-scene medians, not pooled site statistics or an annual trend. The reporting gate is an operational convention, not a validated scientific threshold. Indices do not establish mineralogy, soil chemistry, brines, subsurface ice, analogue equivalence or ground truth."
+    },
+    "independent_analogue_review_queue": {
+      "nasa_documented_contexts": 13,
+      "external_planetary_analogue_catalogue_records": 16,
+      "usgs_paad_aeolian_reference_centres": 45,
+      "task_specific_candidate_hard_negative_hypotheses": 7,
+      "reviewer_input_rows": 81,
+      "unique_review_queue_ids": 81,
+      "independent_positive_labels": 0,
+      "independent_negative_labels": 0,
+      "reviewer_decisions_received": 0,
+      "field_polygons_verified": 0,
+      "project_owned_physical_field_observations": 0,
+      "interpretation": "A review intake inventory, not a set of labels. The four source classes have different provenance/review status and may describe overlapping physical places; 81 rows are not 81 unique Earth sites."
     }
   },
   "downstream_worldwide_impact": {
