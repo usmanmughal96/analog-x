@@ -2,6 +2,16 @@
 
 **Evidence state: metadata inventory plus a committed bounded pixel pilot.** The inventory itself remains catalogue metadata. The separate 16-chip HLS pixel sample, Fmask QA and quality-screened spectral-index summary are committed on `main`; the source-to-artifact provenance graph records 67 sources and 140 present artifacts with zero missing artifact paths.
 
+## Multi-year metadata candidate slate (added 29 December 2026)
+
+A separate fixed-support acquisition design now selects **108 site-season slots** across Koh-i-Sultan, Chagai small playas and Hamun-i-Mashkel (2018–2026 × DJF/MAM/JJA/SON). Those slots map to **83 unique HLS granules**, with 25 granules shared across the Chagai and Hamun windows because one source acquisition covers both. Each site keeps one MGRS tile and one HLS collection throughout the nine-year period; all selected slot records are below 20% scene-cloud metadata.
+
+This remains a metadata-only plan. The 83 unique granules have not been retrieved or Fmask-decoded as part of this new design. It is distinct from the 16-chip 2026 pixel pilot below; do not describe the 108 slots as 108 independent scenes or as a completed multiyear pixel time series.
+
+- Machine-readable scene/slot list and shared-granule map: [hls_multiyear_sampling_plan.json](../data/pakistan/hls_multiyear_sampling_plan.json)
+- Selection logic and offline tests: [build_hls_temporal_sampling_plan.py](../scripts/build_hls_temporal_sampling_plan.py) · [test_hls_temporal_sampling_plan.py](../tests/test_hls_temporal_sampling_plan.py)
+- Process and measurement comparability: [Temporal evidence + process transferability](TEMPORAL_EVIDENCE_AND_PROCESS_TRANSFERABILITY.md)
+
 ## Separate bounded pixel-processing pilot (retrieved 25 December 2026)
 
 The metadata inventory and the pixel pilot are different evidence products. The inventory remains metadata-only; the separate pilot retrieved 16 unique HLS scenes, each as a 128 x 128 chip with six common reflectance bands and an Fmask raster. At 30 m pixels, each chip covers about 3.84 x 3.84 km around a representative coordinate.
@@ -23,7 +33,7 @@ A preliminary pixel-QA inspection finds strong site/season variation. The table 
 | Koh-i-Sultan / Chagai | 0.0% | 0.04% | 0.0% | 0.05% | 4 / 4 |
 | Chagai small playas | 0.0% | 37.14% | 17.10% | 2.23% | 4 / 4 |
 | Hamun-i-Mashkel | 2.51% | 95.00% | 60.35% | 95.80% | 2 / 4 |
-| Hispar Glacier | 97.13% | 86.88% | 92.91% | 90.49% | 0 / 4 |
+| Hispar Glacier | 97.32% | 86.88% | 92.91% | 90.49% | 0 / 4 |
 
 
 ### Quality-screened spectral-index results

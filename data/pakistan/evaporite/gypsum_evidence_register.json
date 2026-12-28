@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "workstream": "Pakistan Evaporite & Gypsum Observatory",
+  "updated_at": "2026-12-29",
+  "status": "desk_evidence_only",
+  "policy": {
+    "no_numeric_confidence_score": true,
+    "evidence_dimensions": [
+      "geological_presence",
+      "sample_mineralogy",
+      "geochemical_composition",
+      "spatial_precision",
+      "orbital_spectral_detectability",
+      "project_field_confirmation",
+      "independent_adjudication"
+    ],
+    "rule": "Evidence dimensions are separate. A map, historical assay, orbital proxy, published lab sample and project-collected sample are not interchangeable.",
+    "project_field_observations": 0,
+    "project_lab_spectra": 0,
+    "project_xrd_samples": 0,
+    "project_orbital_gypsum_maps": 0,
+    "project_validated_sentinel2_classifications": 0
+  },
+  "sources": [
+    {
+      "source_id": "gsp_mineralogy_2001",
+      "title": "Metallogeny and Mineral Deposits of Pakistan",
+      "authors": "Ali H. Kazmi and Syed Ghazanfar Abbas",
+      "year": 2001,
+      "publisher": "Orient Petroleum Incorporation; hosted by Geological Survey of Pakistan",
+      "url": "https://gsp.gov.pk/wp-content/uploads/2026/02/Matellogeny-and-Mineral-Deposits-of-Pakistan-Kazmi-and-Abbas.pdf",
+      "source_kind": "national mineral-deposit compilation",
+      "relevant_location": "Chapter 5: Gypsum; printed book page around 97",
+      "limitation": "Secondary compilation citing earlier sources including Alam and Khan (1982); old reserve and assay entries are not modern re-measurements or georeferenced sample records."
+    },
+    {
+      "source_id": "ahmad_gypsum_xrd_1996",
+      "title": "A Study of Pakistani Gypsum by X-Ray Powder Diffraction",
+      "authors": "Z. Ahmad, M. Javed, S. R. H. Baqari, A. ul Haq and A. Q. Khan",
+      "year": 1996,
+      "publisher": "Pakistan Journal of Scientific and Industrial Research, volume 39, numbers 5–8",
+      "url": "https://pjsir.org/multidisciplinary-archive/Volume%2039%201996/Issue%205-8/Article%204%20Vol%2039%20Issue%205-8%201996%20.pdf",
+      "source_kind": "published sample mineralogy",
+      "relevant_location": "Gandhala Nala area, Eastern Salt Range; Patala Formation",
+      "limitation": "The paper reports XRD, SEM and wet chemistry and has a location map, but the available text does not provide a machine-readable GNSS sample table or raw reflectance spectra."
+    },
+    {
+      "source_id": "hussain_salt_range_2021",
+      "title": "Unraveling Sources and Climate Conditions Prevailing during the Deposition of Neoproterozoic Evaporites Using Coupled Chemistry and Boron Isotope Compositions: The Example of the Salt Range, Punjab, Pakistan",
+      "authors": "Syed Asim Hussain and colleagues",
+      "year": 2021,
+      "publisher": "Minerals, 11(2), 161",
+      "doi": "10.3390/min11020161",
+      "url": "https://www.mdpi.com/2075-163X/11/2/161",
+      "source_kind": "regional geology and halite/brine geochemistry",
+      "relevant_location": "Salt Range Formation and Khewra salt mine / Khewra Gorge",
+      "limitation": "The study's analysed samples are halite and brines. Gypsum-member descriptions are stratigraphic context, not gypsum samples or gypsum spectral labels."
+    },
+    {
+      "source_id": "stratigraphy_pakistan_gsp_2009",
+      "title": "Stratigraphy of Pakistan, GSP Memoir Volume 22",
+      "authors": "I. Shah",
+      "year": 2009,
+      "publisher": "Geological Survey of Pakistan",
+      "url": "https://awazeinqilab.com/wp-content/uploads/Stratigraphy-of-Pakistan-2009-SM-Ibrahim-Shah.pdf",
+      "source_kind": "stratigraphic compilation",
+      "relevant_location": "Salt Range Formation; Bhandar Kas Gypsum Member",
+      "limitation": "Stratigraphic descriptions support formation/member interpretation, not a contemporary gypsum surface polygon or sample assay."
+    },
+    {
+      "source_id": "pakistan_stratigraphy_member_map",
+      "title": "Bandar Kas Gypsum Member and Pakistan Stratigraphy geological map",
+      "authors": "Pakistan Stratigraphy project",
+      "year": 2026,
+      "url": "https://www.stratigraphy.pk/formation/bandar-kas-gypsum-member/",
+      "source_kind": "digital stratigraphic lexicon and type-locality map",
+      "relevant_location": "Type locality: Khewra Gorge, eastern Salt Range",
+      "limitation": "The map notes type-locality point precision is approximately kilometre scale and available outcrop polygons are incomplete; not a surveyed sample point."
+    },
+    {
+      "source_id": "pbcr_punjab_1976",
+      "title": "Report of the Punjab Barani Commission",
+      "authors": "Government of the Punjab",
+      "year": 1976,
+      "publisher": "Government of the Punjab, Lahore",
+      "url": "https://agripunjab.gov.pk/system/files/PBCR.pdf",
+      "source_kind": "historical government regional geology report",
+      "relevant_location": "Salt Range gypsum/anhydrite deposits and regional compilation",
+      "limitation": "Historical reserve and occurrence figures are not current economic estimates, modern mineralogical measurements or field validation for ANALOG-X."
+    },
+    {
+      "source_id": "naseem_kora_2000",
+      "title": "Petrography and Geochemistry of Kora Gypsum Deposit, Daudkhel, District Mianwali",
+      "authors": "Shahid Naseem, Shamim Ahmed Sheikh, M. Qadeeruddins and Mussarat Akhtar",
+      "year": 2000,
+      "publisher": "Pakistan Journal of Scientific and Industrial Research, 43(2), 73–82",
+      "url": "https://v2.pjsir.org/index.php/biological-sciences/article/view/1997",
+      "source_kind": "published gypsum petrography and geochemistry",
+      "relevant_location": "Kora Gypsum Deposit, Daudkhel, western Salt Range",
+      "limitation": "Comparator locality, not an eastern Salt Range substitute and not an ANALOG-X field observation."
+    },
+    {
+      "source_id": "usgs_salt_range_samples_2026",
+      "title": "Data to determine new age constraints on the Ediacaran Salt Range Formation of Pakistan",
+      "authors": "U.S. Geological Survey",
+      "year": 2026,
+      "url": "https://catalog.data.gov/dataset/data-to-determine-new-age-constraints-on-the-ediacaran-salt-range-formation-of-pakistan",
+      "source_kind": "public geochemical / stratigraphic sample dataset",
+      "relevant_location": "Sohan Nala; Makrach Nala; Khewra Gorge",
+      "limitation": "12 samples are seven oil shales and five marls, not gypsum. Their coordinates and data are regional host-rock context only and must not become gypsum-positive labels."
+    },
+    {
+      "source_id": "dandot_sakesar_map_2013",
+      "title": "Sedimentology and Reservoir Potential of the Lower Eocene Sakesar Limestone of Dandot Area, Eastern Salt Range, District Chakwal, Pakistan",
+      "authors": "Nazir Ahmad and colleagues",
+      "year": 2013,
+      "publisher": "Science International (Lahore), 25(3), 521–529",
+      "url": "https://www.sci-int.com/pdf/16077686618-%20521-529-Nazir--Sakesar.pdf",
+      "source_kind": "regional geological map and field study",
+      "relevant_location": "Dandot area, Eastern Salt Range",
+      "limitation": "The study concerns Sakesar Limestone. Its regional map is location context, not a gypsum mineral map or gypsum sample record."
+    },
+    {
+      "source_id": "usgs_ca_sulfates_2014",
+      "title": "Spectral properties of Ca-sulfates: Gypsum, bassanite, and anhydrite",
+      "authors": "U.S. Geological Survey authors",
+      "year": 2014,
+      "url": "https://www.usgs.gov/publications/spectral-properties-ca-sulfates-gypsum-bassanite-and-anhydrite",
+      "source_kind": "laboratory spectral reference",
+      "relevant_location": "Laboratory spectral measurements",
+      "limitation": "Spectral reference support does not establish that a Pakistan satellite pixel contains gypsum."
+    },
+    {
+      "source_id": "milewski_gypsum_1750_2019",
+      "title": "Assessment of the 1.75 µm absorption feature for gypsum estimation using laboratory, air- and spaceborne hyperspectral sensors",
+      "authors": "Robert Milewski and colleagues",
+      "year": 2019,
+      "doi": "10.1016/j.jag.2018.12.012",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0303243418303532",
+      "source_kind": "hyperspectral gypsum-method paper",
+      "relevant_location": "Laboratory and air/spaceborne sensor comparisons",
+      "limitation": "Feature-performance depends on sensor and parameterisation; it does not imply Sentinel-2 has a 1.75 µm band."
+    },
+    {
+      "source_id": "emit_instrument_specs",
+      "title": "EMIT instrument specifications",
+      "authors": "NASA Jet Propulsion Laboratory",
+      "year": 2026,
+      "url": "https://earth.jpl.nasa.gov/emit/instrument/specifications/",
+      "source_kind": "sensor specification",
+      "relevant_location": "Global arid mineral dust source target regions",
+      "limitation": "EMIT spatial sampling is about 60 m; data availability, footprints and product quality must be checked for each Salt Range scene."
+    },
+    {
+      "source_id": "sentinel2_band_specs",
+      "title": "USGS EROS Archive: Sentinel-2 radiometric and spatial resolutions",
+      "authors": "U.S. Geological Survey",
+      "year": 2026,
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-sentinel-2",
+      "source_kind": "sensor specification",
+      "relevant_location": "Sentinel-2 MSI",
+      "limitation": "Sentinel-2 B11/B12 are 20 m broad bands at 1610/2190 nm; they do not directly resolve the 1750 nm gypsum feature."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "SR-GANDHALA-001",
+      "claim": "Gypsum crystals occur in the Patala Formation exposed at Gandhala Nala, Eastern Salt Range.",
+      "locality": "Gandhala Nala, Eastern Salt Range, Punjab",
+      "evidence_class": "published_sample_mineralogy",
+      "evidence_status": "published_sample_analysis",
+      "spatial_precision": "Locality / map-level; no verified GNSS sample table located",
+      "direct_gypsum_sample": true,
+      "analytical_methods": [
+        "X-ray powder diffraction",
+        "Scanning electron microscopy",
+        "Wet chemical analysis"
+      ],
+      "reported_result": "Authors report gypsum crystals with composition close to theoretical CaSO4·2H2O.",
+      "source_ids": [
+        "ahmad_gypsum_xrd_1996"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "Published analytical result, not collected by ANALOG-X.",
+        "Raw lab reflectance spectra were not located.",
+        "Exact sample point coordinates were not available in the accessible source text."
+      ],
+      "next_measurements": [
+        "Recover or digitise the figure/map and sample-location details.",
+        "If access permits, collect permitted GNSS-linked samples and fresh field/lab reflectance spectra.",
+        "Repeat XRD and document gypsum/bassanite/anhydrite phases."
+      ]
+    },
+    {
+      "claim_id": "SR-KHEWRA-001",
+      "claim": "The Bhandar/Bandar Kas Gypsum Member is a gypsum-bearing middle member of the Salt Range Formation, with type locality at Khewra Gorge.",
+      "locality": "Khewra Gorge, eastern Salt Range",
+      "evidence_class": "mapped_lithostratigraphic_unit",
+      "evidence_status": "published_stratigraphic_unit",
+      "spatial_precision": "Type locality and regional stratigraphic map; approximately kilometre-scale reference point",
+      "direct_gypsum_sample": false,
+      "analytical_methods": [
+        "Stratigraphic description",
+        "Geological mapping / published section"
+      ],
+      "reported_result": "Published sources describe massive gypsum with minor dolomite and clay; thickness is reported around 80 m or greater in stratigraphic references.",
+      "source_ids": [
+        "hussain_salt_range_2021",
+        "stratigraphy_pakistan_gsp_2009",
+        "pakistan_stratigraphy_member_map"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "Member-scale lithology does not prove every exposed pixel is gypsum.",
+        "Published type-locality coordinates are not a surveyed gypsum sample or current outcrop polygon."
+      ],
+      "next_measurements": [
+        "Digitise the best available geological map and stratigraphic contacts with scale / source precision recorded.",
+        "Inspect EMIT coverage and quality over mapped exposures.",
+        "Collect authorised georeferenced samples for reflectance and XRD."
+      ]
+    },
+    {
+      "claim_id": "SR-MOKRACH-001",
+      "claim": "A historical GSP compilation lists gypsum at Mokrach near Khewra within the Bhandar Kas Gypsum Member, interbedded with dolomite and marl.",
+      "locality": "Mokrach, near Khewra",
+      "evidence_class": "historical_deposit_record",
+      "evidence_status": "historical_deposit_listing_and_assay",
+      "spatial_precision": "Historical printed locality string 32°49′, 73°55′; degree-minute precision, not verified sample GNSS",
+      "direct_gypsum_sample": false,
+      "analytical_methods": [
+        "Historical reported CaO / SO3 chemistry attributed by the compilation to Alam and Khan (1982)"
+      ],
+      "reported_result": "The compilation reproduces CaO 32.48% and SO3 44.17%; these are secondary-reported historical assay values.",
+      "source_ids": [
+        "gsp_mineralogy_2001"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "Original Alam and Khan (1982) sample records and method were not recovered.",
+        "Secondary compilation does not provide a sample coordinate or present-day exposed surface polygon.",
+        "CaO / SO3 chemistry alone is not phase-specific XRD confirmation."
+      ],
+      "next_measurements": [
+        "Locate the original Alam and Khan 1982 report and check the assay table.",
+        "Verify coordinate datum and locality on a current geological map before any GIS point is created.",
+        "Acquire EMIT / Sentinel-2 scenes and plan a permitted sample transect."
+      ]
+    },
+    {
+      "claim_id": "SR-DANDOT-001",
+      "claim": "A historical GSP compilation lists gypsum at Dandot, described as about 3 km west of Khewra.",
+      "locality": "Dandot, approximately 3 km west of Khewra",
+      "evidence_class": "historical_deposit_record",
+      "evidence_status": "historical_deposit_listing_and_assay",
+      "spatial_precision": "Toponym plus approximate direction/distance; no exact coordinate in the cited table",
+      "direct_gypsum_sample": false,
+      "analytical_methods": [
+        "Historical reported average CaO / SO3 chemistry attributed by the compilation to Alam and Khan (1982)"
+      ],
+      "reported_result": "The compilation reproduces average CaO 33.04% and SO3 46.25%; a separate Dandot geological map paper is about Sakesar Limestone, not gypsum.",
+      "source_ids": [
+        "gsp_mineralogy_2001",
+        "dandot_sakesar_map_2013"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "No gypsum-specific outcrop polygon or exact assay sample coordinates were found in the cited material.",
+        "The Dandot Sakesar map must not be re-labelled as a gypsum map."
+      ],
+      "next_measurements": [
+        "Recover primary Dandot gypsum deposit mapping and sample records.",
+        "Use a current lithological map to outline candidate exposures, with map-scale uncertainty.",
+        "Check EMIT scene overlap and collect authorised reference samples."
+      ]
+    },
+    {
+      "claim_id": "SR-JUTANA-001",
+      "claim": "A historical GSP compilation lists gypsum associated with red marl beds at Jutana, northwest of Khewra.",
+      "locality": "Jutana, northwest of Khewra",
+      "evidence_class": "historical_deposit_record",
+      "evidence_status": "historical_deposit_listing_and_assay",
+      "spatial_precision": "Toponym and directional description only; no exact coordinates in the cited table",
+      "direct_gypsum_sample": false,
+      "analytical_methods": [
+        "Historical reported CaO / SO3 chemistry attributed by the compilation to Alam and Khan (1982)"
+      ],
+      "reported_result": "The compilation reproduces CaO 32.2–33.04% and SO3 43.1–45.1% ranges.",
+      "source_ids": [
+        "gsp_mineralogy_2001"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "Original sample-level analytical data are not present in the accessible compilation.",
+        "No current outcrop polygon or GNSS sample point."
+      ],
+      "next_measurements": [
+        "Locate the primary source and georeferenced field section.",
+        "Differentiate gypsum from marl / dolomite exposures before training labels are assigned.",
+        "Acquire sample spectra and XRD only where permissions allow."
+      ]
+    },
+    {
+      "claim_id": "SR-KORA-001",
+      "claim": "A published study reports petrographic and geochemical work on the Kora gypsum deposit near Daudkhel in the western Salt Range.",
+      "locality": "Kora / Daudkhel, western Salt Range, District Mianwali",
+      "evidence_class": "published_geochemistry",
+      "evidence_status": "published_petrographic_and_geochemical_study",
+      "spatial_precision": "Locality-level publication; sample GNSS precision not yet transcribed",
+      "direct_gypsum_sample": true,
+      "analytical_methods": [
+        "Petrography",
+        "Trace-element geochemistry",
+        "Field sedimentological observations"
+      ],
+      "reported_result": "The authors interpret the deposit in relation to Sakesar Limestone and a barred-basin model.",
+      "source_ids": [
+        "naseem_kora_2000"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "Western Salt Range comparator, not an eastern Salt Range substitute.",
+        "The depositional model is the authors' interpretation, not an ANALOG-X result."
+      ],
+      "next_measurements": [
+        "Recover the full paper and digitise sample locations / petrographic observations.",
+        "Use as a comparator for gypsum-bearing facies, not a training label for Khewra."
+      ]
+    },
+    {
+      "claim_id": "SR-USGS-CONTEXT-001",
+      "claim": "USGS has published coordinates and analytical tables for 12 Salt Range Formation samples at Sohan Nala, Makrach Nala and Khewra Gorge.",
+      "locality": "Sohan Nala (32.66176°N, 72.72819°E); Makrach Nala (32.64976°N, 72.85527°E); Khewra Gorge (32.64972°N, 73.01246°E)",
+      "evidence_class": "regional_geologic_context_only",
+      "evidence_status": "published_host_rock_dataset",
+      "spatial_precision": "Coordinates explicitly supplied in USGS public dataset metadata",
+      "direct_gypsum_sample": false,
+      "analytical_methods": [
+        "XRD mineralogy",
+        "LA-ICP-MS/MS",
+        "Organic geochemistry",
+        "Elemental analysis",
+        "SEM-EDS and other measurements"
+      ],
+      "reported_result": "The dataset describes seven thinly bedded oil shales and five marls, not gypsum samples.",
+      "source_ids": [
+        "usgs_salt_range_samples_2026"
+      ],
+      "project_owned_observation": false,
+      "orbital_spectral_status": "not assessed",
+      "limitations": [
+        "Do not use these 12 samples as gypsum-positive labels.",
+        "Proximity to a gypsum-bearing unit does not convert a shale/marl sample into gypsum evidence."
+      ],
+      "next_measurements": [
+        "Use as regional mapping / stratigraphic context only.",
+        "Find separate gypsum sample coordinates before any mineral-specific model is trained."
+      ]
+    }
+  ]
+}
