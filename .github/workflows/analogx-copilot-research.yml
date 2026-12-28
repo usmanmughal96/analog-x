@@ -36,7 +36,7 @@ jobs:
     steps:
       - name: Report activation state
         env:
-          ENABLED: ${ vars.COPILOT_AGENT_ENABLED }}
+          ENABLED: ${{ vars.COPILOT_AGENT_ENABLED }}
         run: |
           if [[ "$ENABLED" != "true" ]]; then
             echo '::notice::Copilot agent is disabled. Enable only after confirming the account included allowance and zero-dollar hard stop.'
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     outputs:
-      has_changes: ${ steps.package.outputs.has_changes }}
+      has_changes: ${{ steps.package.outputs.has_changes }}
     permissions:
       contents: read
       copilot-requests: write
@@ -73,7 +73,7 @@ jobs:
       - name: Checkout repository without persisted credentials
         uses: actions/checkout@v6
         with:
-          ref: ${ github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Node.js
@@ -94,8 +94,8 @@ jobs:
 
       - name: Run one bounded autonomous research task
         env:
-          GITHUB_TOKEN: ${ github.token }}
-          FOCUS: ${ inputs.focus }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FOCUS: ${{ inputs.focus }}
         shell: bash
         run: |
           set -euo pipefail
@@ -151,9 +151,9 @@ jobs:
       - name: Publish research run summary
         if: always()
         env:
-          RUN_URL: ${ github.server_url }}/${ github.repository }}/actions/runs/${ github.run_id }}
-          JOB_STATUS: ${ job.status }}
-          HAS_CHANGES: ${ steps.package.outputs.has_changes }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+          HAS_CHANGES: ${{ steps.package.outputs.has_changes }}
         run: |
           {
             echo "## ANALOG-X read-only research run"
@@ -177,7 +177,7 @@ jobs:
       - name: Checkout the exact research base commit
         uses: actions/checkout@v6
         with:
-          ref: ${ github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Python
@@ -205,7 +205,7 @@ jobs:
         id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${ github.token }}
+          token: ${{ github.token }}
           commit-message: "AI proposal: ANALOG-X research improvement"
           branch: agent/copilot-free-science-research
           base: main
@@ -235,9 +235,9 @@ jobs:
       - name: Publish publisher run summary
         if: always()
         env:
-          PR_URL: ${ steps.cpr.outputs.pull-request-url }}
-          PR_NUMBER: ${ steps.cpr.outputs.pull-request-number }}
-          JOB_STATUS: ${ job.status }}
+          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
             echo "## ANALOG-X isolated proposal publisher"
