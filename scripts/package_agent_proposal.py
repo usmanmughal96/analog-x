@@ -9,10 +9,8 @@ from __future__ import annotations
 
 import argparse
 import os
-import re
 import subprocess
 from pathlib import Path, PurePosixPath
-from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_FILES = 30
@@ -21,6 +19,7 @@ MAX_PATCH_BYTES = 5_000_000
 ALLOWED_PREFIXES = ("docs/", "scripts/", "tests/", "science/", "backend/", "assets/")
 PROTECTED_PATHS = {
     "scripts/package_agent_proposal.py",
+    "tests/test_agent_proposal.py",
     "scripts/validate_project.mjs",
     "scripts/validate_field_observations.py",
     "scripts/validate_evidence_inventory.py",
