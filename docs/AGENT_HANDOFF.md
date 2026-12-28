@@ -4,18 +4,20 @@ This file is the small, persistent state passed between independent agent sessio
 
 ## Current handoff record
 
-- **State:** not started / update during a real agent run
-- **Last updated (UTC):** not recorded
-- **Base commit:** not recorded
-- **Active task:** not recorded
-- **Owner / branch / workflow run:** not recorded
-- **Acceptance criteria:** not recorded
-- **Observed test results:** not recorded
-- **Open blockers:** independent reviewer invitations remain blocked pending completion and verification of the owner-controlled data-handling notice; reviewer decisions and project field observations remain zero until real returns are received and validated.
+- **State:** draft-PR-open / human-review
+- **Last updated (UTC date):** 2026-12-29 (exact update time not recorded)
+- **Base commit:** \`f541bdfec7cd45f259bdb8937d120c32ad1b023b\`
+- **Active task:** Apply selected agent-harness, durable handoff, idempotency, bounded parallelism, self-verification and least-privilege patterns to ANALOG-X.
+- **Owner / branch / PR:** Repository owner review required; branch \`agent/agent-harness-security-handoff-20261229\`; draft PR https://github.com/usmanmughal96/analog-x/pull/170
+- **Latest code/tested head at report time:** \`8ea553daa972cf5bb3499de003c3b7c3f9ce589f\`
+- **Acceptance criteria:** Research/model job has read-only repository content permission; a separate non-model publisher job alone gets PR/content write permission; patches are text-only, path-allowlisted and bounded; project validators and packager tests pass; PR CI never receives the production API bearer token; no auto-merge, auto-deploy, synthetic reviewer labels or field observations.
+- **Observed test results at report time:** Pull-request Pages workflow, server-side continuity watch and Science Library retrieval audit all passed for the tested head. Pages validation confirmed agent proposal package tests, workflow YAML parsing and the independent-review release gate. API health/catalogue/manifest/CORS checks passed. The authenticated production write/read/delete step was skipped on the pull-request event, keeping the production bearer token out of PR execution.
+- **Open blockers:** PR #170 remains draft and requires human review. Five owner-controlled fields in the reviewer data-handling notice remain incomplete; external reviewer invitations remain blocked. No external reviewer decisions, independent binary labels or ANALOG-X project field observations are recorded. Do not invent or infer any of these.
+- **Next action:** Review PR #170 and merge only after the owner is satisfied with the workflow permission boundary and tests. Separately, the project owner must complete and verify the five privacy notice fields before inviting identifiable external reviewers.
 
-## Required update format
+## Required update format for later runs
 
-For each real run, replace the current record with:
+For each new run, update this record with:
 
 1. **State:** queued, running, blocked, proposal-ready, draft-PR-open, human-review, merged, verified, or failed.
 2. **Identity:** UTC timestamp, GitHub run URL/ID, base commit SHA, branch, and draft PR URL if one exists.
@@ -30,6 +32,6 @@ For each real run, replace the current record with:
 
 - Read this handoff, the latest run report and the last eight commits.
 - Inspect open pull requests and in-progress workflow runs before selecting new work.
-- If an agent or runner failed, identify whether the failure was in the task orchestration, execution environment, repository state, source service, or model request. Do not blindly repeat a potentially billable or side-effectful step.
+- If an agent or runner failed, identify whether the failure was in task orchestration, execution environment, repository state, source service, or model request. Do not blindly repeat a potentially billable or side-effectful step.
 - Re-run deterministic, read-only checks first. Reuse an existing proposal branch only when its base SHA and ownership are clear.
 - Treat a missing handoff as missing information; reconstruct from Git history and Actions logs rather than inventing state.
