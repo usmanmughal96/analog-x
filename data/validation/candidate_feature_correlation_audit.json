@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X",
+  "status": "descriptive_shortlist_feature_dependency_audit",
+  "input_path": "data/global_discovery/global_discovery.json",
+  "method": {
+    "statistic": "Pairwise-complete Spearman rank correlation with average ranks for ties.",
+    "features": [
+      "median_slope_deg",
+      "p90_slope_deg",
+      "p95_slope_deg",
+      "p90_local_relief_m",
+      "elevation_iqr_m",
+      "detrended_roughness_rms_m",
+      "slope_under_5_deg_pct",
+      "slope_over_20_deg_pct"
+    ],
+    "sample": "The 1,200 retained Moon and 1,200 retained Mars terrain shortlist windows, not all 5,852,396 globally evaluated windows.",
+    "selection_bias": "The shortlists were selected by the existing candidate-ranking pipeline. Conditioning on selection can alter feature relationships; results must not be generalized to the full global scan.",
+    "threshold": "Absolute rho >= 0.70 is used only to flag pairs for manual redundancy review; it is not a significance threshold or a validated decision boundary.",
+    "inference": "No p-values or confidence intervals are reported because spatial dependence and shortlist selection violate a simple independent-observation interpretation.",
+    "usage": "Diagnostic only. It does not modify candidate scores, feature weights, labels or rankings. A full-population and independent spatial-holdout audit is still needed before any scoring-model change."
+  },
+  "targets": {
+    "moon": {
+      "shortlist_window_count": 1200,
+      "feature_coverage": {
+        "median_slope_deg": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "p90_slope_deg": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "p95_slope_deg": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "p90_local_relief_m": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "elevation_iqr_m": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "detrended_roughness_rms_m": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "slope_under_5_deg_pct": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 36,
+          "constant_in_shortlist": false
+        },
+        "slope_over_20_deg_pct": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 31,
+          "constant_in_shortlist": false
+        }
+      },
+      "constant_features": [],
+      "pair_count": 28,
+      "computed_pair_count": 28,
+      "matrix_spearman_rho": {
+        "median_slope_deg": {
+          "median_slope_deg": 1,
+          "p90_slope_deg": -0.015,
+          "p95_slope_deg": -0.051,
+          "p90_local_relief_m": 0.101,
+          "elevation_iqr_m": 0.109,
+          "detrended_roughness_rms_m": 0.022,
+          "slope_under_5_deg_pct": -0.1,
+          "slope_over_20_deg_pct": 0.075
+        },
+        "p90_slope_deg": {
+          "median_slope_deg": -0.015,
+          "p90_slope_deg": 1,
+          "p95_slope_deg": 0.468,
+          "p90_local_relief_m": 0.22,
+          "elevation_iqr_m": 0.107,
+          "detrended_roughness_rms_m": 0.128,
+          "slope_under_5_deg_pct": 0.052,
+          "slope_over_20_deg_pct": 0.31
+        },
+        "p95_slope_deg": {
+          "median_slope_deg": -0.051,
+          "p90_slope_deg": 0.468,
+          "p95_slope_deg": 1,
+          "p90_local_relief_m": 0.314,
+          "elevation_iqr_m": 0.028,
+          "detrended_roughness_rms_m": 0.179,
+          "slope_under_5_deg_pct": 0.017,
+          "slope_over_20_deg_pct": 0.017
+        },
+        "p90_local_relief_m": {
+          "median_slope_deg": 0.101,
+          "p90_slope_deg": 0.22,
+          "p95_slope_deg": 0.314,
+          "p90_local_relief_m": 1,
+          "elevation_iqr_m": 0.017,
+          "detrended_roughness_rms_m": 0.009,
+          "slope_under_5_deg_pct": -0.089,
+          "slope_over_20_deg_pct": 0.08
+        },
+        "elevation_iqr_m": {
+          "median_slope_deg": 0.109,
+          "p90_slope_deg": 0.107,
+          "p95_slope_deg": 0.028,
+          "p90_local_relief_m": 0.017,
+          "elevation_iqr_m": 1,
+          "detrended_roughness_rms_m": -0.478,
+          "slope_under_5_deg_pct": 0.084,
+          "slope_over_20_deg_pct": 0.234
+        },
+        "detrended_roughness_rms_m": {
+          "median_slope_deg": 0.022,
+          "p90_slope_deg": 0.128,
+          "p95_slope_deg": 0.179,
+          "p90_local_relief_m": 0.009,
+          "elevation_iqr_m": -0.478,
+          "detrended_roughness_rms_m": 1,
+          "slope_under_5_deg_pct": 0.015,
+          "slope_over_20_deg_pct": 0.075
+        },
+        "slope_under_5_deg_pct": {
+          "median_slope_deg": -0.1,
+          "p90_slope_deg": 0.052,
+          "p95_slope_deg": 0.017,
+          "p90_local_relief_m": -0.089,
+          "elevation_iqr_m": 0.084,
+          "detrended_roughness_rms_m": 0.015,
+          "slope_under_5_deg_pct": 1,
+          "slope_over_20_deg_pct": 0.113
+        },
+        "slope_over_20_deg_pct": {
+          "median_slope_deg": 0.075,
+          "p90_slope_deg": 0.31,
+          "p95_slope_deg": 0.017,
+          "p90_local_relief_m": 0.08,
+          "elevation_iqr_m": 0.234,
+          "detrended_roughness_rms_m": 0.075,
+          "slope_under_5_deg_pct": 0.113,
+          "slope_over_20_deg_pct": 1
+        }
+      },
+      "largest_absolute_pairs": [
+        {
+          "feature_a": "elevation_iqr_m",
+          "feature_b": "detrended_roughness_rms_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": -0.478,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "p95_slope_deg",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.468,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p95_slope_deg",
+          "feature_b": "p90_local_relief_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.314,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "slope_over_20_deg_pct",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.31,
+          "status": "computed"
+        },
+        {
+          "feature_a": "elevation_iqr_m",
+          "feature_b": "slope_over_20_deg_pct",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.234,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "p90_local_relief_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.22,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p95_slope_deg",
+          "feature_b": "detrended_roughness_rms_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.179,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "detrended_roughness_rms_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.128,
+          "status": "computed"
+        }
+      ],
+      "pairs_at_or_above_review_threshold": [],
+      "review_threshold_absolute_spearman_rho": 0.7,
+      "maximum_absolute_spearman_rho": 0.478
+    },
+    "mars": {
+      "shortlist_window_count": 1200,
+      "feature_coverage": {
+        "median_slope_deg": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1199,
+          "constant_in_shortlist": false
+        },
+        "p90_slope_deg": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1199,
+          "constant_in_shortlist": false
+        },
+        "p95_slope_deg": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1199,
+          "constant_in_shortlist": false
+        },
+        "p90_local_relief_m": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1199,
+          "constant_in_shortlist": false
+        },
+        "elevation_iqr_m": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "detrended_roughness_rms_m": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1200,
+          "constant_in_shortlist": false
+        },
+        "slope_under_5_deg_pct": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 4,
+          "constant_in_shortlist": false
+        },
+        "slope_over_20_deg_pct": {
+          "valid_count": 1200,
+          "missing_or_nonfinite_count": 0,
+          "unique_value_count": 1,
+          "constant_in_shortlist": true,
+          "constant_value": 0
+        }
+      },
+      "constant_features": [
+        {
+          "feature": "slope_over_20_deg_pct",
+          "value": 0
+        }
+      ],
+      "pair_count": 28,
+      "computed_pair_count": 21,
+      "matrix_spearman_rho": {
+        "median_slope_deg": {
+          "median_slope_deg": 1,
+          "p90_slope_deg": 0.048,
+          "p95_slope_deg": 0.012,
+          "p90_local_relief_m": 0.043,
+          "elevation_iqr_m": 0.047,
+          "detrended_roughness_rms_m": 0.051,
+          "slope_under_5_deg_pct": -0.042,
+          "slope_over_20_deg_pct": null
+        },
+        "p90_slope_deg": {
+          "median_slope_deg": 0.048,
+          "p90_slope_deg": 1,
+          "p95_slope_deg": 0.194,
+          "p90_local_relief_m": 0.107,
+          "elevation_iqr_m": 0.083,
+          "detrended_roughness_rms_m": 0.069,
+          "slope_under_5_deg_pct": -0.001,
+          "slope_over_20_deg_pct": null
+        },
+        "p95_slope_deg": {
+          "median_slope_deg": 0.012,
+          "p90_slope_deg": 0.194,
+          "p95_slope_deg": 1,
+          "p90_local_relief_m": 0.143,
+          "elevation_iqr_m": -0.057,
+          "detrended_roughness_rms_m": 0.182,
+          "slope_under_5_deg_pct": -0.043,
+          "slope_over_20_deg_pct": null
+        },
+        "p90_local_relief_m": {
+          "median_slope_deg": 0.043,
+          "p90_slope_deg": 0.107,
+          "p95_slope_deg": 0.143,
+          "p90_local_relief_m": 1,
+          "elevation_iqr_m": 0.01,
+          "detrended_roughness_rms_m": -0.007,
+          "slope_under_5_deg_pct": -0.058,
+          "slope_over_20_deg_pct": null
+        },
+        "elevation_iqr_m": {
+          "median_slope_deg": 0.047,
+          "p90_slope_deg": 0.083,
+          "p95_slope_deg": -0.057,
+          "p90_local_relief_m": 0.01,
+          "elevation_iqr_m": 1,
+          "detrended_roughness_rms_m": -0.54,
+          "slope_under_5_deg_pct": 0.034,
+          "slope_over_20_deg_pct": null
+        },
+        "detrended_roughness_rms_m": {
+          "median_slope_deg": 0.051,
+          "p90_slope_deg": 0.069,
+          "p95_slope_deg": 0.182,
+          "p90_local_relief_m": -0.007,
+          "elevation_iqr_m": -0.54,
+          "detrended_roughness_rms_m": 1,
+          "slope_under_5_deg_pct": -0.031,
+          "slope_over_20_deg_pct": null
+        },
+        "slope_under_5_deg_pct": {
+          "median_slope_deg": -0.042,
+          "p90_slope_deg": -0.001,
+          "p95_slope_deg": -0.043,
+          "p90_local_relief_m": -0.058,
+          "elevation_iqr_m": 0.034,
+          "detrended_roughness_rms_m": -0.031,
+          "slope_under_5_deg_pct": 1,
+          "slope_over_20_deg_pct": null
+        },
+        "slope_over_20_deg_pct": {
+          "median_slope_deg": null,
+          "p90_slope_deg": null,
+          "p95_slope_deg": null,
+          "p90_local_relief_m": null,
+          "elevation_iqr_m": null,
+          "detrended_roughness_rms_m": null,
+          "slope_under_5_deg_pct": null,
+          "slope_over_20_deg_pct": null
+        }
+      },
+      "largest_absolute_pairs": [
+        {
+          "feature_a": "elevation_iqr_m",
+          "feature_b": "detrended_roughness_rms_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": -0.54,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "p95_slope_deg",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.194,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p95_slope_deg",
+          "feature_b": "detrended_roughness_rms_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.182,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p95_slope_deg",
+          "feature_b": "p90_local_relief_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.143,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "p90_local_relief_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.107,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "elevation_iqr_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.083,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_slope_deg",
+          "feature_b": "detrended_roughness_rms_m",
+          "complete_pair_count": 1200,
+          "spearman_rho": 0.069,
+          "status": "computed"
+        },
+        {
+          "feature_a": "p90_local_relief_m",
+          "feature_b": "slope_under_5_deg_pct",
+          "complete_pair_count": 1200,
+          "spearman_rho": -0.058,
+          "status": "computed"
+        }
+      ],
+      "pairs_at_or_above_review_threshold": [],
+      "review_threshold_absolute_spearman_rho": 0.7,
+      "maximum_absolute_spearman_rho": 0.54
+    }
+  },
+  "interpretation_limits": [
+    "This audit covers only the retained 1,200-window shortlists per target; it is not a global 5.85-million-window feature-dependence estimate.",
+    "Candidate windows may be spatially dependent and the shortlist is conditioned on prior selection/ranking.",
+    "A constant feature in a target shortlist has no within-shortlist ranking information and should not be counted as independent evidence for that target.",
+    "Pairwise Spearman correlation detects monotonic association, not all nonlinear dependence or causal relationships.",
+    "No analogue labels, expert decisions, field observations, accuracy, AUC or independent validation are created.",
+    "No Mahalanobis transform or score reweighting is applied on the basis of this diagnostic."
+  ]
+}

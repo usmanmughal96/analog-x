@@ -241,6 +241,20 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
  </section>
 
  <section>
+  <h2>Terrain feature-dependence audit</h2>
+  <p>To evaluate the decorrelation strategy used by some peer projects, ANALOG-X computed pairwise-complete Spearman correlations across eight terrain descriptors in the retained 1,200-window Moon and 1,200-window Mars shortlists.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Target shortlist</th><th>Windows</th><th>Maximum |rho|</th><th>Pairs at / above 0.70 review flag</th><th>Finding</th></tr></thead>
+   <tbody>
+    <tr><td>Moon</td><td>1,200</td><td>0.478</td><td>0 / 28</td><td>No constant features</td></tr>
+    <tr><td>Mars</td><td>1,200</td><td>0.540</td><td>0 / 21 computable</td><td><code>slope_over_20_deg_pct</code> is zero in every shortlisted window</td></tr>
+   </tbody>
+  </table></div>
+  <p>For both targets, the strongest pair is elevation IQR versus detrended roughness (rho = -0.478 Moon; -0.540 Mars). These are shortlist-conditioned diagnostics, not full-global correlations or independent validation. No score weights or ranks were changed; no Mahalanobis transform is applied.</p>
+  <div class="links"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/validation/candidate_feature_correlation_audit.json">Machine-readable correlation report ↗</a><a href="https://github.com/usmanmughal96/analog-x/blob/main/scripts/audit_candidate_feature_correlations.py">Reproducible audit script ↗</a></div>
+ </section>
+
+ <section>
   <h2>Research links</h2>
   <div class="links">
    <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/RESEARCH_MATURITY_AND_IMPACT.md">Full maturity audit ↗</a>
@@ -254,6 +268,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   </div>
  </section>
 </main>
-<footer><div class="wrap">ANALOG-X · Evidence-led planetary analog research · Audit snapshot 25 December 2026. Data-source reach, independent validation and downstream impact are reported as separate things.</div></footer>
+<footer><div class="wrap">ANALOG-X · Evidence-led planetary analog research · Audit snapshot 28 December 2026. Data-source reach, independent validation and downstream impact are reported as separate things.</div></footer>
 </body>
 </html>

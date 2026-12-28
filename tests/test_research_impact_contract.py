@@ -2,6 +2,12 @@ import json
 import unittest
 from pathlib import Path
 
+from scripts.audit_candidate_feature_correlations import (
+    average_ranks,
+    build_report as build_candidate_feature_correlation_report,
+    spearman_pair,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -71,6 +77,34 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn("calibrated collection is not claimed as decoded", html)
         self.assertNotIn("impact proven worldwide", html)
         self.assertNotIn("nasa endorsed", html)
+
+
+    def test_candidate_feature_correlation_audit_rebuilds_and_discloses_shortlist_scope(self):
+        source = ROOT / "data/global_discovery/global_discovery.json"
+        report_path = ROOT / "data/validation/candidate_feature_correlation_audit.json"
+        committed = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(build_candidate_feature_correlation_report(source), committed)
+        self.assertEqual(committed["targets"]["moon"]["shortlist_window_count"], 1200)
+        self.assertEqual(committed["targets"]["mars"]["shortlist_window_count"], 1200)
+        self.assertEqual(committed["targets"]["moon"]["maximum_absolute_spearman_rho"], 0.478)
+        self.assertEqual(committed["targets"]["mars"]["maximum_absolute_spearman_rho"], 0.54)
+        self.assertEqual(committed["targets"]["moon"]["pairs_at_or_above_review_threshold"], [])
+        self.assertEqual(committed["targets"]["mars"]["pairs_at_or_above_review_threshold"], [])
+        self.assertEqual(
+            committed["targets"]["mars"]["constant_features"],
+            [{"feature": "slope_over_20_deg_pct", "value": 0.0}],
+        )
+        self.assertIn("not all 5,852,396", committed["method"]["sample"])
+        self.assertIn("does not modify candidate scores", committed["method"]["usage"])
+
+    def test_candidate_feature_correlation_helpers_handle_ties_missing_and_constants(self):
+        self.assertEqual(average_ranks([10, 10, 20, 30]), [1.5, 1.5, 3.0, 4.0])
+        result = spearman_pair([1, 2, None, 4, 5], [5, 4, 3, 2, 1])
+        self.assertEqual(result["complete_pair_count"], 4)
+        self.assertEqual(result["spearman_rho"], -1.0)
+        constant = spearman_pair([1, 1, 1, 1], [1, 2, 3, 4])
+        self.assertIsNone(constant["spearman_rho"])
+        self.assertEqual(constant["status"], "constant_feature_or_zero_rank_variance")
 
     def test_readme_and_demo_publish_the_same_impact_boundaries(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

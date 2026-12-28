@@ -47,6 +47,7 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 | Antarctic field references | **6 USAP-DC datasets · CC BY 4.0** | Soil sensors, water chemistry, aluminium, drone reflectance and field capacity; metadata verified, raw payloads not ingested |
 | Mars in-situ environmental evidence | **11,429 calibrated catalogue LIDs + 166,248 derived-pressure rows** | PDS v17.0 catalogue remains metadata-only across 1,862 SOLs; separate three-SOL pressure pilot is partially processed, with two unexplained SOL 1322 pressure extremes and empty uncertainty disclosed |
 | NASA HLS seasonal pixel pilot | **16 unique 128×128 chips · 1,572,864 reflectance-band values · 262,144 Fmask pixels** | Six 30 m bands; five same-season mirror fallbacks logged; high-aerosol pixels excluded from primary spectral indices; 10/16 chips meet the pilot's 25% descriptive coverage gate. Not a representative time series or analogue validation |
+| [Terrain feature-dependence audit](data/validation/candidate_feature_correlation_audit.json) | Pairwise-complete Spearman audit of 1,200-window Moon and Mars shortlists across eight terrain descriptors | Max absolute rho: 0.478 Moon / 0.540 Mars; no pair reaches the 0.70 review flag. Mars slope-over-20% feature is constant zero. Shortlist-only diagnostic; no ranking changes |
 | Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
 | Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
 
