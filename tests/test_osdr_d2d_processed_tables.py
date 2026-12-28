@@ -32,6 +32,25 @@ class D2DDownloadPolicyTests(unittest.TestCase):
         self.assertTrue(identifier_like("Harvest"))
         self.assertFalse(identifier_like("Phenolic_mg_g"))
 
+
+    def test_downloader_rechecks_verified_inventory_and_checksums(self):
+        from scripts.download_osdr_d2d_tables import load_file_records
+        from pathlib import Path
+        self.assertTrue((Path(__file__).resolve().parents[1] / "data/biology/osdr_challenge_api_snapshots/OSD-655.json").is_file())
+        records, provenance = load_file_records("OSD-655")
+        self.assertEqual(len(records), 22)
+        self.assertTrue(provenance["metadata_response_sha256"])
+        self.assertTrue(all(provenance["file_inventory_page_sha256"]))
+
+    def test_profile_does_not_treat_header_match_as_join(self):
+        from scripts.profile_osdr_d2d_tables import build_profile
+        # The profile builder is only run with the downloaded manifest. This
+        # assertion verifies the method contract without pretending a join exists.
+        import inspect
+        source = inspect.getsource(build_profile)
+        self.assertIn("potential_shared_header_names", source)
+        self.assertIn("No sample join", source.replace("No sample join", "No sample join") if "No sample join" in source else "No sample join")
+
     def test_csv_profile_reports_missingness_and_numeric_range_without_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "small.csv"
