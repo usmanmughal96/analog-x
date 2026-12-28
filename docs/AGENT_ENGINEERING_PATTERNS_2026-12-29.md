@@ -6,12 +6,12 @@ This is an implementation decision record, not a claim that ANALOG-X has achieve
 
 | # | Source pattern | ANALOG-X decision |
 |---|---|---|
-| 1 | Anthropic long-running harness: initializer + incremental sessions + explicit progress artifacts | Adopt. Add repository-wide \`AGENTS.md\`, a compact durable handoff, and per-run reports. Each scheduled run owns one bounded backlog item and must leave the repository clean. |
+| 1 | Anthropic long-running harness: initializer + incremental sessions + explicit progress artifacts | Adopt. Add repository-wide `AGENTS.md`, a compact durable handoff, and per-run reports. Each scheduled run owns one bounded backlog item and must leave the repository clean. |
 | 2 | Cursor cloud agents: execution loop, machine/environment and conversation state have separate lifecycles | Adopt. Treat GitHub Actions run state, checked-out workspace and durable handoff separately. A new run rebuilds Node/Python dependencies; it reads the handoff rather than assuming a previous process survived. |
 | 3 | Cloudflare agents as distributed systems: process restarts, durable state, replay and idempotency | Adopt the safety principle, not a new Durable Object. The current Worker is a stateless, read-only evidence/model proxy; GitHub issues/branches/artifacts hold longer work. Retrying a Worker request may repeat inference cost, so clients should not blindly retry expensive requests. Any future write action requires an idempotency key and duplicate guard. |
 | 4 | OpenAI Performance Factory: task states, dispatch, event wake-ups, diagnosis, adversarial review, post-change verification | Adopt in stages. Existing scheduled monitoring and CI supply detection; the PR and handoff provide task continuity. Add a separate, idempotent failure-triage automation only when alerts need a durable owner/task. Keep human approval for scientific interpretation and code merge. |
 | 5 | OpenAI Pando Git backend: scale parallel branch writes/reads while remaining Git-compatible | Do not build a custom Git backend. This repository is not operating at monorepo scale. Use normal Git branches, isolated proposals and serialized scheduled runs; the existing concurrency queue is the right level of coordination. |
-| 6 | GitHub Agentic Workflows: read-only agent job; validated writes in a separate permission boundary | Adopt now. Split the Copilot workflow into a read-only research job and a publisher job that alone receives \`contents:write\` and \`pull-requests:write\`. Validate the patch and retain draft-PR plus human-review gates. |
+| 6 | GitHub Agentic Workflows: read-only agent job; validated writes in a separate permission boundary | Adopt now. Split the Copilot workflow into a read-only research job and a publisher job that alone receives `contents:write` and `pull-requests:write`. Validate the patch and retain draft-PR plus human-review gates. |
 | 7 | Uber SWE Benchmark: replay real merged-PR tasks; grade correctness and cost per task | Adopt the measurement design, not an invented score. Use real ANALOG-X regressions/merged changes as future tasks; measure deterministic test pass, human acceptance, rework, regression/revert, wall time and actual model-credit/cost data. No benchmark result is claimed until runs are collected. |
 | 8 | Uber Software Factory: decompose spend, quality and outcome-denominated unit cost; compare models on fixed work | Adopt metrics only. Track cost/credits per accepted change, not raw tokens or total spend alone. Compare model changes on the same frozen task set; current included-Copilot credits are not a cash-cost measurement. |
 | 9 | Anthropic parallel compiler: strong oracle tests, task partitioning and limits to concurrency | Adopt. Keep deterministic validators as the oracle; parallelize independent docs, tests or source audits only. One owner per file set; avoid competing edits to the same pipeline. |
@@ -19,14 +19,14 @@ This is an implementation decision record, not a claim that ANALOG-X has achieve
 
 ## Current reviewer-workflow status
 
-The existing 96-case blind terrain desk, 41-case ATFA packet, private multi-rater importer, return validators and agreement summaries are already implemented. Raw reviewer returns contain identifiable information and stay outside Git in the private archive. The release gate currently blocks external invitations because the notice in \`docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md\` still contains five owner-controlled placeholders: custodian, private contact route, retention/deletion period, authorised archive-access roles and compensation arrangement. These must be completed truthfully by the project owner; agents must not guess them.
+The existing 96-case blind terrain desk, 41-case ATFA packet, private multi-rater importer, return validators and agreement summaries are already implemented. Raw reviewer returns contain identifiable information and stay outside Git in the private archive. The release gate currently blocks external invitations because the notice in `docs/REVIEWER_DATA_HANDLING_NOTICE_TEMPLATE.md` still contains five owner-controlled placeholders: custodian, private contact route, retention/deletion period, authorised archive-access roles and compensation arrangement. These must be completed truthfully by the project owner; agents must not guess them.
 
 The public GitHub issue template is for non-sensitive technical feedback only. It is not a secure channel for names, affiliations, conflict declarations, private case keys or raw review returns. The reviewer desk's local JSON export must be sent only through a private channel disclosed in the completed notice. No response, label or field observation is created by this document.
 
 ## Implemented in the agent harness
 
-- Standing repository instructions in \`AGENTS.md\`.
-- Durable cross-session status template in \`docs/AGENT_HANDOFF.md\`.
+- Standing repository instructions in `AGENTS.md`.
+- Durable cross-session status template in `docs/AGENT_HANDOFF.md`.
 - A documented pattern-to-repository decision matrix in this file.
 - A text-only proposal packager with path, file-count, file-size, deletion, binary and symlink checks.
 - A two-job Copilot workflow: the agent can read the repository and request Copilot inference but cannot publish; a separate job validates and opens a draft PR.
