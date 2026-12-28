@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           prompt="$(cat .github/agents/analogx-overnight.md)"
-          if [[ -n "@@DOLLAR${FOCUS:-}" ]]; then
+          if [[ -n "${FOCUS:-}" ]]; then
             prompt+=$'\n\nOWNER-REQUESTED FOCUS FOR THIS RUN:\n'
             prompt+="$FOCUS"
           fi
@@ -159,7 +159,7 @@ jobs:
             echo "## ANALOG-X read-only research run"
             echo "- Status: **$JOB_STATUS**"
             echo "- Run: $RUN_URL"
-            echo "- Proposal packaged: **@@DOLLAR${HAS_CHANGES:-false}**"
+            echo "- Proposal packaged: **${HAS_CHANGES:-false}**"
             echo "- Agent permissions: contents:read + copilot-requests:write; no PR or repository write permission."
             echo "- Scientific outputs: no fabricated field observations, expert labels, rover results or mission inputs."
           } >> "$GITHUB_STEP_SUMMARY"
@@ -242,7 +242,7 @@ jobs:
           {
             echo "## ANALOG-X isolated proposal publisher"
             echo "- Status: **$JOB_STATUS**"
-            if [[ -n "@@DOLLAR${PR_URL:-}" ]]; then
+            if [[ -n "${PR_URL:-}" ]]; then
               echo "- Draft PR: $PR_URL (#$PR_NUMBER)"
             else
               echo "- Draft PR: none (empty or rejected patch)"
