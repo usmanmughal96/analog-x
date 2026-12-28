@@ -49,7 +49,8 @@ class D2DDownloadPolicyTests(unittest.TestCase):
         import inspect
         source = inspect.getsource(build_profile)
         self.assertIn("potential_shared_header_names", source)
-        self.assertIn("No sample join", source.replace("No sample join", "No sample join") if "No sample join" in source else "No sample join")
+        self.assertIn("Matching header names are only candidate metadata keys", source)
+        self.assertIn("No sample join is performed", source)
 
     def test_csv_profile_reports_missingness_and_numeric_range_without_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
