@@ -321,6 +321,17 @@ def fetch_study(study: dict[str, Any], session: requests.Session, retrieved_at: 
     }
 
 
+
+def resolve_workspace_path(path: Path) -> Path:
+    """Resolve a CLI path under the repository root and reject path escape."""
+    candidate = path.expanduser()
+    if not candidate.is_absolute():
+        candidate = ROOT / candidate
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise ValueError(f"OSDR acquisition output must remain under repository root: {path}")
+    return resolved
+
 def build_report() -> int:
     global OUTPUT_DIR, REPORT
     parser = argparse.ArgumentParser(description=__doc__)
@@ -329,6 +340,10 @@ def build_report() -> int:
     parser.add_argument("--report", type=Path, default=REPORT)
     parser.add_argument("--sleep-seconds", type=float, default=0.15)
     args = parser.parse_args()
+
+    args.registry = resolve_workspace_path(args.registry)
+    args.output_dir = resolve_workspace_path(args.output_dir)
+    args.report = resolve_workspace_path(args.report)
 
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     studies = registry.get("studies")
