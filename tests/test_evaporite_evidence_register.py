@@ -26,7 +26,7 @@ class EvaporiteEvidenceRegisterTests(unittest.TestCase):
         claim = next(row for row in self.payload["claims"] if row["claim_id"] == "SR-USGS-CONTEXT-001")
         self.assertFalse(claim["direct_gypsum_sample"])
         self.assertEqual(claim["evidence_class"], "regional_geologic_context_only")
-        self.assertIn("not gypsum samples", " ".join(claim["limitations"]).lower())
+        self.assertIn("not gypsum samples", claim["reported_result"].lower())
 
     def test_missing_source_is_rejected(self):
         broken = copy.deepcopy(self.payload)
