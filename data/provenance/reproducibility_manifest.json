@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-28T19:14:05+00:00",
-  "repository_commit_before_manifest_commit": "2044cba367fa3aa583e5a727cb67f92e407e40dc",
+  "generated_at_utc": "2026-12-28T19:34:58+00:00",
+  "repository_commit_before_manifest_commit": "8c08dc4ecd2ba37f9d0b6333df112c78d367592d",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 659,
+  "file_count": 668,
   "source_registry_sha256": "13ea853137c242b4d6257fd694a8982446f98fbad704ce5e2b661240badf86ab",
   "source_registry_records": [
     {
@@ -1343,8 +1343,8 @@
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 106131,
-      "sha256": "922b7adb34ccc0c737facd6a5412b2a85321f5deb1095c682ff72824ab1cdefa",
+      "size_bytes": 106290,
+      "sha256": "36586bb5df98f37d548f9656145f75437255352fa67c684319fd81f930c705f4",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1555,6 +1555,12 @@
       "path": "data/biology/osdr_api_snapshots/OSD-984.json",
       "size_bytes": 505747,
       "sha256": "a985a13f4754c0363ed9050482cea27100f9966867671db3f134f656bc0e2728",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_data_to_discovery_registry.json",
+      "size_bytes": 9152,
+      "sha256": "078a2aa4861831f1040bcd5014894d2b6578e59b1ec83a87fcb0038613c0349e",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2495,8 +2501,8 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 389745,
-      "sha256": "e58de16e962b874e69d764a41a39c3f0f51ea5907d0ba0d779aa4b4633ebd5ac",
+      "size_bytes": 389904,
+      "sha256": "f8b064957ea9193bdf30bf7c0c85bebdb90791ce0b8342efac9b24e4f7ded92a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2884,6 +2890,18 @@
       "evidence_class_hint": "processed_or_derived"
     },
     {
+      "path": "data/validation/external_analogue_reference_catalogue.json",
+      "size_bytes": 52920,
+      "sha256": "d48506fda9623216459605ea2977327f20963416f97bee58700f50abac20db3a",
+      "evidence_class_hint": "metadata_only"
+    },
+    {
+      "path": "data/validation/external_analogue_reviewer_input_template.csv",
+      "size_bytes": 13370,
+      "sha256": "273defcf1516c50c4440dca940a53739c34c46e02f229934e62e89eac9e89aff",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
       "path": "data/validation/external_ground_reference_inventory.json",
       "size_bytes": 18084,
       "sha256": "cc9abc8057ef62b97953a87e8f081708a52639bfe21129a057b2b9b11902dc24",
@@ -2898,7 +2916,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "a5f45988dedee0ee6351877bfb9de549e41a2e25e53a55dbc27edd13be923035",
+      "sha256": "4097c58670fd0da4c40c64d6e5b5278352518e6f503be21e7853c2963a2d5dba",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2958,7 +2976,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "214bda5c68e278a9edc743c9455bcd88e88cced654b12071948456e4247364cd",
+      "sha256": "ec41e2b58f2c22941921bf34c295bf06ab2a96788948fa3266e807eda72b0385",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3085,6 +3103,12 @@
       "path": "data/validation/sciencebase_terrestrial_analog_discovery.json",
       "size_bytes": 1276680,
       "sha256": "b089165e9e787db98cc8fa1801c7d4ee5e12147ef7b1917c7125a7d3beeacbc3",
+      "evidence_class_hint": "processed_or_derived"
+    },
+    {
+      "path": "data/validation/task_specific_hard_negative_candidates.json",
+      "size_bytes": 8794,
+      "sha256": "04e65ce6ef71a6ac471d52ad87c59526cf7fe697251bf6c9e5be055ee577ce67",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3958,6 +3982,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/INDEPENDENT_ANALOG_REVIEW_PLAN.md",
+      "size_bytes": 5723,
+      "sha256": "5fd9b964348579c9a17911774d0d64b19542dc9e9a7754c0c046b823112b06bb",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/INDEPENDENT_LABEL_VALIDATION_PROTOCOL.md",
       "size_bytes": 8769,
       "sha256": "59c35b448ee2829206b77d1be06b97be8544ffde4a7111677a7814eb9e040f42",
@@ -4045,6 +4075,12 @@
       "path": "docs/METHODOLOGY.md",
       "size_bytes": 16188,
       "sha256": "f9b7556b9405bc91867dcbb0bfc9b36a0e3baaf98694bf8bf3102b88f3b82a04",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "docs/NASA_DATA_TO_DISCOVERY_READINESS.md",
+      "size_bytes": 4166,
+      "sha256": "3ef82b91482ce2c2fdf057ba5c60b617639210dff2209964b6e573a75e7f9c04",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4282,6 +4318,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/ISSUE_TEMPLATE/external-analogue-review.yml",
+      "size_bytes": 1671,
+      "sha256": "00398c8a66548699ab3399722c350a3e41a2426dbf67a3df90c014d5ad81631b",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/agents/analogx-overnight.md",
       "size_bytes": 5158,
       "sha256": "5c377dcedf9dcdadcc67c9583f65e065d7f42120a11c353d8eb0f735f7e33811",
@@ -4441,6 +4483,12 @@
       "path": ".github/workflows/fetch-nasa-power.yml",
       "size_bytes": 978,
       "sha256": "acd8d15bb465de7192ca3516a60f510be7965dfa263c254ed737eb563448aa91",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": ".github/workflows/fetch-osdr-challenge-study-inventory.yml",
+      "size_bytes": 2807,
+      "sha256": "0e3b80293436b4a1c8b47969a2dabd742df07e27606ee5b5bee08a0d416b0958",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4717,6 +4765,12 @@
       "path": "tests/test_era5_climate_crosscheck.py",
       "size_bytes": 9486,
       "sha256": "2d0e8aebff22ad7c5b920bf633f7bf96b8100ea0ed8d690b0f1e3dd9cdaa5370",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_external_evidence_readiness.py",
+      "size_bytes": 5063,
+      "sha256": "b53510a64a13df2a4837b1e313a578bd9d25abfd6403be92cbfe6cfe68c47f91",
       "evidence_class_hint": "method_or_documentation"
     },
     {
