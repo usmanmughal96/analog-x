@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-28T19:41:07+00:00",
-  "repository_commit_before_manifest_commit": "65183d9183368f518f3942495ce179addacc1bda",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-28T19:49:39+00:00",
+  "repository_commit_before_manifest_commit": "e68ec9c425039add4a474c56d72d590c6d36378a",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 668,
-  "source_registry_sha256": "13ea853137c242b4d6257fd694a8982446f98fbad704ce5e2b661240badf86ab",
+  "file_count": 674,
+  "source_registry_sha256": "49a2fd5c1bbd75c7ca3cfb45c14c3d0d0388066a41f9f8ee5d99660707704c43",
   "source_registry_records": [
     {
       "id": "apsco_2017_forest_carbon_project_scope_presentation",
@@ -1178,10 +1178,11 @@
       "url": "https://www.usgs.gov/data/paad-planetary-aeolian-analog-database",
       "doi_or_identifier": "DOI 10.5066/P9IFVZEX",
       "artifacts": [
+        "data/validation/paad_aeolian_reference_candidates.json",
+        "data/validation/paad_candidate_proximity_audit.json",
+        "data/validation/paad_reference_inventory.json",
         "data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
         "data/validation/sciencebase_priority_data_inventory.json",
-        "data/validation/paad_reference_inventory.json",
-        "data/validation/paad_candidate_proximity_audit.json",
         "docs/PAAD_CANDIDATE_PROXIMITY_AUDIT.md"
       ],
       "limitations": [
@@ -1189,7 +1190,8 @@
         "Coordinates are representative site centres, not complete field-study polygons, traverse boundaries or instrument footprints.",
         "Nearest-centre proximity to the stored Nili Patera Mars shortlist and its surface/climate subsets is a diagnostic only; it is not a spatial-intersection test, benchmark label or accuracy result.",
         "No candidate-window labels, AUC, precision, recall, physical observations or independent validation are inferred from PAAD.",
-        "Use task-specific aeolian criteria and obtain independent specialist adjudication before any PAAD record is admitted as a labelled benchmark case."
+        "Use task-specific aeolian criteria and obtain independent specialist adjudication before any PAAD record is admitted as a labelled benchmark case.",
+        "The 45 centre-coordinate records are made available in a reviewer queue as source-designated references, not independent positive labels; they remain point-only and no field polygons are verified."
       ]
     },
     {
@@ -1338,13 +1340,31 @@
         "No JEPA/Prithvi inference, task-specific labels, field measurements, expert decisions or analogue-accuracy claims are produced.",
         "The 25% chip-pixel screen is a conservative reporting gate for this pilot, not a validated scientific threshold."
       ]
+    },
+    {
+      "id": "planetary_analogue_catalogue_le_cussan_2026",
+      "state": "reference_only",
+      "provider": "Rachelle Le Cussan; public GitHub repository and project site",
+      "name": "Planetary Analogue Catalogue \u2014 Le Cussan v0.1",
+      "url": "https://rachellelecussan.github.io/planetary-analogue-catalogue/",
+      "doi_or_identifier": "Version 0.1; released 2026-10-11",
+      "artifacts": [
+        "data/validation/external_analogue_reference_catalogue.json"
+      ],
+      "limitations": [
+        "The source catalogue marks all 16 records Draft; none is independently verified by ANALOG-X.",
+        "The source geometry consists of representative points, not field-study polygons or validated footprints.",
+        "Coordinates are preserved only at source precision; sensitive and region-only points are withheld.",
+        "Imported source references are candidate evidence only; no positive/negative benchmark labels, AUC or accuracy are created.",
+        "Retain CC BY 4.0 attribution to Le Cussan (2026) and original per-site source references."
+      ]
     }
   ],
   "records": [
     {
       "path": "README.md",
-      "size_bytes": 106290,
-      "sha256": "36586bb5df98f37d548f9656145f75437255352fa67c684319fd81f930c705f4",
+      "size_bytes": 106645,
+      "sha256": "f59fe322ecb90f071b1a1656abe38d237a37a0daf5cc5dbfbac0a347e6dbc7a7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1356,7 +1376,7 @@
     {
       "path": "demo.html",
       "size_bytes": 77114,
-      "sha256": "d635f788e4a10eda15140a9ee1c6e473bf3c63c6d925b89a5c239db8eefab6c1",
+      "sha256": "33f4672f50a1bc912adc3f9fafad7a0330014e99b81684a7e22704fbaf77b088",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -1410,7 +1430,7 @@
     {
       "path": "data/ai/foundation_model_readiness.json",
       "size_bytes": 14398,
-      "sha256": "047978ac05d3ea0f7e6dd41308ee47270ebf103f6a7475eccc267e291944883e",
+      "sha256": "e7e754c48e3febd5c5dbd2112b62cb2fdbc1d3d4489304d9c5f78e77847d5788",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1457,8 +1477,8 @@
     },
     {
       "path": "data/awards/2026_global_award_alignment.json",
-      "size_bytes": 32116,
-      "sha256": "c62a319a1d39d8868658b0134a768a2c0d59c348f6710be4f6b3b4357ecc5297",
+      "size_bytes": 32933,
+      "sha256": "7e3856869b26c84a6ae146ab8a38daf1d7e5dd01815cd34677ecde07d2bdeeb2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1555,6 +1575,36 @@
       "path": "data/biology/osdr_api_snapshots/OSD-984.json",
       "size_bytes": 505747,
       "sha256": "525bdde04c925b56a5f28141c4521a847bdb788b8d384e60762c1cb37bc6dd33",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_acquisition_report.json",
+      "size_bytes": 2590,
+      "sha256": "5ece61139412bf17e9ec9660a625accb63a013416bfa2856390fcf823a38d8b2",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_api_snapshots/OSD-412.json",
+      "size_bytes": 1295900,
+      "sha256": "bc4f14f4c078a020694fcce14c97f5b0ac0d15a2fa8fc179afc947ecb0bb0e76",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_api_snapshots/OSD-655.json",
+      "size_bytes": 700815,
+      "sha256": "1ef11afb5f3a49adfb8694a6b9308d9a2fb0482e92398b7f330416b738a24035",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_api_snapshots/OSD-745.json",
+      "size_bytes": 1048730,
+      "sha256": "f7178b5d37c1279501e3c146ed96cc8ebf3a5981ddb60e32ae87ff89c4bf049e",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_api_snapshots/OSD-780.json",
+      "size_bytes": 3493189,
+      "sha256": "7814689681509bc35281dea7b50e83d3230731f34721111d024da932efbe209b",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -1835,8 +1885,8 @@
     },
     {
       "path": "data/impact/research_impact_evidence.json",
-      "size_bytes": 22570,
-      "sha256": "6997acc9ccb7a2df8756171a6d304d4e4ea411edb2c3072bd1b6e86b3fbc0690",
+      "size_bytes": 23244,
+      "sha256": "1671179a6167dfc5ad5c803a9945d122b0b9dce4d2644032406d6c6b7642c35a",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2399,8 +2449,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 273866,
-      "sha256": "38edc94bf21689fe71c5851def09ab0862a959f8835ece3aba5a9af8e31f175a",
+      "size_bytes": 277762,
+      "sha256": "1f30ad7d8acd2df81d415c66c916912e29973387170508e3eb945c02b68f7de6",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2501,14 +2551,14 @@
     },
     {
       "path": "data/science_library/supplemental_index.json",
-      "size_bytes": 389904,
-      "sha256": "f8b064957ea9193bdf30bf7c0c85bebdb90791ce0b8342efac9b24e4f7ded92a",
+      "size_bytes": 390260,
+      "sha256": "e87cc666d8e7925e38a08099c0db321283cb3d84822e183b8fdeea4d4ac78878",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 112409,
-      "sha256": "13ea853137c242b4d6257fd694a8982446f98fbad704ce5e2b661240badf86ab",
+      "size_bytes": 113857,
+      "sha256": "49a2fd5c1bbd75c7ca3cfb45c14c3d0d0388066a41f9f8ee5d99660707704c43",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2897,8 +2947,8 @@
     },
     {
       "path": "data/validation/external_analogue_reviewer_input_template.csv",
-      "size_bytes": 13370,
-      "sha256": "273defcf1516c50c4440dca940a53739c34c46e02f229934e62e89eac9e89aff",
+      "size_bytes": 52317,
+      "sha256": "4f3577e0a5e7a678e37f4ace63e9172581f6a175c9703ec6e8a535ab813393ae",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -2960,6 +3010,12 @@
       "size_bytes": 7076,
       "sha256": "a033b151aa8f4512a69b427ce094bbd0808292b164e0f5f030f62ca03080bf39",
       "evidence_class_hint": "metadata_only"
+    },
+    {
+      "path": "data/validation/paad_aeolian_reference_candidates.json",
+      "size_bytes": 80286,
+      "sha256": "f73d4b7f0a97aa303715e41320ae6f5b6fd9d398d6fab56f8c6affc34715e9f9",
+      "evidence_class_hint": "processed_or_derived"
     },
     {
       "path": "data/validation/paad_candidate_proximity_audit.json",
@@ -3983,8 +4039,8 @@
     },
     {
       "path": "docs/INDEPENDENT_ANALOG_REVIEW_PLAN.md",
-      "size_bytes": 5723,
-      "sha256": "5fd9b964348579c9a17911774d0d64b19542dc9e9a7754c0c046b823112b06bb",
+      "size_bytes": 7267,
+      "sha256": "103f42a1c385b70b70015d77710c0cf3e364e414acf410176f01f3e731cf4588",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4769,8 +4825,8 @@
     },
     {
       "path": "tests/test_external_evidence_readiness.py",
-      "size_bytes": 5063,
-      "sha256": "b53510a64a13df2a4837b1e313a578bd9d25abfd6403be92cbfe6cfe68c47f91",
+      "size_bytes": 6615,
+      "sha256": "cf649e97de756dbbd02bdc2ed9244b81dde383e0c8b8fc11905b2b7b5c68cebe",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -5094,13 +5150,13 @@
     {
       "path": "tests/test_research_extensions_contract.py",
       "size_bytes": 15094,
-      "sha256": "5c80698cabd173b3d6cf43b3c6ddd53f9280387350c32899b47f5605aa00c9e3",
+      "sha256": "a0b07253bb81e892f7a1e1fafdf30a3d3e028fdaf63fb9bef2ce20c05630240d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
       "path": "tests/test_research_impact_contract.py",
       "size_bytes": 7912,
-      "sha256": "4402bb477306e3751273f83f3eaba318429400220a915cf5aeea455e4c073550",
+      "sha256": "be827e6fd88164b1494e8463ec66a8a4c3a71feda7af11b4d5511b2c4cb9fc3e",
       "evidence_class_hint": "method_or_documentation"
     },
     {
