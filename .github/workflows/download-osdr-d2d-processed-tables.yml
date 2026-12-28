@@ -54,13 +54,21 @@ jobs:
           assert len(manifest["files"]) == 25
           assert set(manifest["selected_studies"]) == {"OSD-655", "OSD-780", "OSD-745"}
           assert profile["status"] == "descriptive_profiles_complete_inference_not_started"
-          assert profile["file_count"] == 25
+          assert profile["file_reference_count"] == 25
+          assert profile["unique_content_sha256_count"] == 16
+          assert profile["duplicate_file_reference_count"] == 9
+          assert profile["study_count"] == 3
           assert "OSD-412" not in profile["studies"]
           assert not any("FASTQ" in str(x).upper() for x in manifest["files"])
+          assert profile["unique_content_sha256_count"] == manifest["unique_content_sha256_count"]
+          assert profile["duplicate_file_reference_count"] == manifest["duplicate_file_reference_count"]
           print(json.dumps({
               "files": manifest["selected_file_count"],
+              "unique_content_files": manifest["unique_content_sha256_count"],
+              "duplicate_file_references": manifest["duplicate_file_reference_count"],
               "bytes": manifest["total_downloaded_bytes"],
               "studies": manifest["selected_studies"],
+              "per_study_record_profile": profile["per_study_record_profile"],
               "profile_status": profile["status"]
           }, indent=2))
           PY
