@@ -47,7 +47,8 @@ class OSDRMetadataAcquisitionTests(unittest.TestCase):
             resolve_workspace_path(Path("data/biology/osdr_challenge_acquisition_report.json")),
             Path(__file__).resolve().parents[1] / "data/biology/osdr_challenge_acquisition_report.json",
         )
-        inside = ROOT / "data/biology" / "inside.json"
+        root = Path(__file__).resolve().parents[1]
+        inside = root / "data/biology" / "inside.json"
         self.assertEqual(resolve_workspace_path(inside), inside.resolve())
         with self.assertRaises(ValueError):
             resolve_workspace_path(Path("../outside-osdr-report.json"))
