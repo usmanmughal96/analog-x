@@ -63,11 +63,32 @@ class ExternalAnalogueReviewQueueContractTests(unittest.TestCase):
     def test_reviewer_input_template_has_all_reference_and_control_candidates(self):
         with (ROOT / "data/validation/external_analogue_reviewer_input_template.csv").open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle))
-        self.assertEqual(len(rows), 23)
+        self.assertEqual(len(rows), 81)
         self.assertTrue(all(not row["review_decision"] for row in rows))
         self.assertTrue(all(not row["second_reviewer_decision"] for row in rows))
         self.assertTrue(all(not row["third_adjudication_decision"] for row in rows))
-        self.assertEqual(len({row["candidate_id"] for row in rows}), 23)
+        self.assertEqual(len({row["candidate_id"] for row in rows}), 81)
+
+
+    def test_paad_references_are_author_designated_points_not_independent_labels(self):
+        payload = json.loads((ROOT / "data/validation/paad_aeolian_reference_candidates.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["summary"]["record_count"], 45)
+        self.assertEqual(payload["summary"]["country_count"], 12)
+        self.assertEqual(payload["summary"]["independent_review_decisions"], 0)
+        self.assertEqual(payload["summary"]["benchmark_labels"], 0)
+        self.assertEqual(payload["summary"]["verified_field_polygons"], 0)
+        self.assertEqual(payload["source"]["doi"], "10.5066/P9IFVZEX")
+        self.assertIn("CC0", payload["source"]["license"])
+        for record in payload["records"]:
+            self.assertEqual(record["source_status"], "usgs_author_designated_reference_not_independent_adjudication")
+            self.assertEqual(record["spatial_footprint_status"], "published_representative_centre_only_no_field_polygon")
+            self.assertIsNone(record["benchmark_label"])
+            self.assertIsNone(record["reviewer_decision"])
+        with (ROOT / "data/validation/external_analogue_reviewer_input_template.csv").open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        paad_rows = [row for row in rows if row["proposed_control_role"] == "USGS_PAAD_author_designated_aeolian_reference_pending_independent_review"]
+        self.assertEqual(len(paad_rows), 45)
+        self.assertTrue(all(not row["review_decision"] for row in paad_rows))
 
     def test_review_plan_and_issue_template_require_independence_and_spatial_evidence(self):
         plan = (ROOT / "docs/INDEPENDENT_ANALOG_REVIEW_PLAN.md").read_text(encoding="utf-8")

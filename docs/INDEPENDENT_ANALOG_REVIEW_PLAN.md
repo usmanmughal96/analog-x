@@ -9,6 +9,7 @@ ANALOG-X now has three complementary review inputs:
 - 13 NASA-documented research/training contexts in `known_analog_reference_cases.json`. None has a verified comparison footprint or independent label.
 - 16 site records imported from the Planetary Analogue Catalogue (Le Cussan, 2026, CC BY 4.0). All 16 are marked **Draft** in the source catalogue; 7 published points were retained at their original published precision and 9 sensitive/region-only points were withheld. The geometry is point-only, not a field polygon.
 - 7 task-specific candidate hard negatives. These are proposed failure hypotheses, not negative labels. Every decision and benchmark label remains null.
+- 45 USGS PAAD v1 dune-field centres across 12 countries. The source is CC0 and author-designated for aeolian process analogy; the CSV supplies representative points and descriptive attributes, not validated site polygons or ANALOG-X benchmark labels.
 
 These catalogues may overlap in site or setting. Do not sum them and call the total a count of unique Earth analogues. They also differ in source review status and are not interchangeable with instrumented field observations.
 
@@ -49,6 +50,14 @@ The seven entries in `task_specific_hard_negative_candidates.json` are **hypothe
 
 A look-alike is not automatically a negative. A candidate is only a valid negative for a named task when independent evidence demonstrates that the specified criterion fails.
 
+## USGS PAAD aeolian reference set
+
+The 45 records in `paad_aeolian_reference_candidates.json` are an author-designated aeolian reference set from USGS PAAD v1 (DOI 10.5066/P9IFVZEX; CC0 1.0). They cover 12 countries and describe dune type, sediment source, composition, elevation, areal coverage, climate class and literature references.
+
+They are useful for a named Mars aeolian-process rehearsal benchmark—e.g. bedform morphology, provenance/composition, wind/transport context or repeat topographic change—but not a generic positive set for every Mars site. Their WGS84 coordinates are representative centres, not validated polygons or complete field-study extents. The prior nearest-centre audit found the closest PAAD centre 19.38 km from the stored Mars terrain shortlist, and 112.09 km from the environmental-screen survivors; this is a proximity diagnostic, not a spatial-intersection or model-performance test.
+
+Treat PAAD as a source-designated reference pool. Two independent aeolian specialists must still decide whether a particular centre/footprint is relevant to a specified experiment before it can enter a labelled benchmark. The imported 45 rows have `benchmark_label=null`.
+
 ## Spatially blocked evaluation gate
 
 The existing label-validation implementation uses spatial groups as the unit of independence. Keep its current release gate:
@@ -69,4 +78,4 @@ The imported Planetary Analogue Catalogue is made available under CC BY 4.0. Cit
 
 The gap is not closed by adding more catalogue rows. It closes when independent reviewers return decisions for task-specific footprints, disagreements are handled transparently, spatial groups are defensible, and project-owned field observations are captured with GNSS/time/instrument/protocol/QA provenance.
 
-**Current counts:** 13 NASA reference contexts + 16 external catalogue records; 7 candidate hard-negative hypotheses; 0 independent positive labels; 0 independent negative labels; 0 verified external field polygons; 0 ANALOG-X-owned physical field observations; 0 reviewer decisions returned.
+**Current counts:** 81 reviewer worksheet rows (13 NASA contexts + 16 external catalogue records + 7 candidate hard-negative hypotheses + 45 USGS PAAD centres); 0 independent positive labels; 0 independent negative labels; 0 reviewer decisions returned; 0 verified field polygons; 0 ANALOG-X-owned physical field observations. The 81 rows are not necessarily 81 unique physical places.
