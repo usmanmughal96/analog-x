@@ -57,7 +57,7 @@ class ResearchImpactContractTests(unittest.TestCase):
         self.assertIn("no auditable record", html)
         self.assertIn("researcher onboarding", html)
         service_worker = (ROOT / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("analogx-offline-v53", service_worker)
+        self.assertIn("analogx-offline-v54", service_worker)
         self.assertIn('"./research-impact.html"', service_worker)
         index_page = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="./research-impact.html"', index_page)
