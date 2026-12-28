@@ -21,8 +21,8 @@
         "acquired_at_utc": "2025-11-02T06:30:41.025000Z",
         "analysis_grid_m": 20,
         "valid_pixel_count": 569772,
-        "masked_pixel_percent": 0.0,
-        "snow_ice_scl_class_11_percent_of_all_pixels": 0.0,
+        "masked_pixel_percent": 0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
         "representation": "single-scene derived Sentinel-2 L2A index profile"
       },
       {
@@ -33,8 +33,8 @@
         "acquired_at_utc": "2026-08-09T06:26:31.025000Z",
         "analysis_grid_m": 20,
         "valid_pixel_count": 109692,
-        "masked_pixel_percent": 0.0,
-        "snow_ice_scl_class_11_percent_of_all_pixels": 0.0,
+        "masked_pixel_percent": 0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
         "representation": "single-scene derived Sentinel-2 L2A index profile"
       },
       {
@@ -58,7 +58,7 @@
         "analysis_grid_m": 20,
         "valid_pixel_count": 797804,
         "masked_pixel_percent": 26.28,
-        "snow_ice_scl_class_11_percent_of_all_pixels": 0.0,
+        "snow_ice_scl_class_11_percent_of_all_pixels": 0,
         "representation": "single-scene derived Sentinel-2 L2A index profile"
       }
     ],
@@ -107,6 +107,16 @@
       "present": false,
       "hls_related_repository_paths": [],
       "interpretation": "Current Pakistan profiles are single-scene Sentinel-2 L2A summaries, not HLS V2 four-date, six-band raster inputs."
+    },
+    "hls_spectral_index_pilot": {
+      "path": "data/pakistan/hls_candidate_chip_spectral_summary.json",
+      "present": false,
+      "status": null,
+      "chip_count": 0,
+      "unique_scene_ids": 0,
+      "indices": [],
+      "chips_with_at_least_one_index_eligible": 0,
+      "interpretation": "Per-scene descriptive indices with high-aerosol exclusion and minimum valid-pixel reporting gate; not a classifier, mineral map, field validation or analogue verdict."
     }
   },
   "prithvi_eo": {
