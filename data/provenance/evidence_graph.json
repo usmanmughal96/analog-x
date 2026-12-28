@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "61e969f218898849ed6e8be8dfee2ef0ca19df42",
+  "source_registry_git_blob_sha1": "f00a0ae9dae2385baaa4ec9ad6f84a916c60a591",
   "source_state_definitions": {
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
     "field_observed_unreviewed": "Field observation was captured but has not passed independent review.",
@@ -16,10 +16,10 @@
     "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete."
   },
   "summary": {
-    "source_count": 67,
-    "artifact_count": 140,
-    "edge_count": 202,
-    "present_artifact_count": 140,
+    "source_count": 68,
+    "artifact_count": 142,
+    "edge_count": 204,
+    "present_artifact_count": 142,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1318,7 +1318,8 @@
         "Coordinates are representative site centres, not complete field-study polygons, traverse boundaries or instrument footprints.",
         "Nearest-centre proximity to the stored Nili Patera Mars shortlist and its surface/climate subsets is a diagnostic only; it is not a spatial-intersection test, benchmark label or accuracy result.",
         "No candidate-window labels, AUC, precision, recall, physical observations or independent validation are inferred from PAAD.",
-        "Use task-specific aeolian criteria and obtain independent specialist adjudication before any PAAD record is admitted as a labelled benchmark case."
+        "Use task-specific aeolian criteria and obtain independent specialist adjudication before any PAAD record is admitted as a labelled benchmark case.",
+        "The 45 centre-coordinate records are made available in a reviewer queue as source-designated references, not independent positive labels; they remain point-only and no field polygons are verified."
       ],
       "source_registry_path": "data/source_registry.json"
     },
@@ -1467,6 +1468,28 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:planetary_analogue_catalogue_le_cussan_2026",
+      "type": "source",
+      "source_id": "planetary_analogue_catalogue_le_cussan_2026",
+      "name": "Planetary Analogue Catalogue — Le Cussan v0.1",
+      "provider": "Rachelle Le Cussan; public GitHub repository and project site",
+      "evidence_state": "reference_only",
+      "evidence_state_definition": "Published or institutional context is linked; not ingested as a machine-readable analysis layer.",
+      "data_type": "Site-level Earth planetary-analogue reference catalogue with summary descriptions, published point coordinates and source references",
+      "resolution": null,
+      "coverage": "16 source records; all marked Draft by the catalogue maintainer; 7 published points retained at source precision and 9 sensitive/region-only points withheld",
+      "url": "https://rachellelecussan.github.io/planetary-analogue-catalogue/",
+      "doi_or_identifier": "Version 0.1; released 2026-10-11",
+      "limitations": [
+        "The source catalogue marks all 16 records Draft; none is independently verified by ANALOG-X.",
+        "The source geometry consists of representative points, not field-study polygons or validated footprints.",
+        "Coordinates are preserved only at source precision; sensitive and region-only points are withheld.",
+        "Imported source references are candidate evidence only; no positive/negative benchmark labels, AUC or accuracy are created.",
+        "Retain CC BY 4.0 attribution to Le Cussan (2026) and original per-site source references."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:.github/workflows/era5-climate-crosscheck.yml",
       "type": "artifact",
       "path": ".github/workflows/era5-climate-crosscheck.yml",
@@ -1572,7 +1595,7 @@
       "path": "data/biology/osdr_acquisition_report.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "5e325887df70b2d1f867b4becad60cddd621942e",
+      "git_object_sha1": "be06060f841a1eec0078f6b77212fe2a14055db9",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1582,7 +1605,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-1003.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "ebf816e0b3ba5c33331e84a8c61f39da0ca014dc",
+      "git_object_sha1": "5c074545043fcc59a1efc5516a8eb0808d220138",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1592,7 +1615,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-1010.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "3b85dbc16da62d30996407ae38c016c7281bc1fd",
+      "git_object_sha1": "c09f7fce769653c63e55a443871bf437a4847ab4",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1602,7 +1625,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-1018.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "82c4da94a8d9f424989139d87fd9fc23292925ba",
+      "git_object_sha1": "b1580ca4fcf506d0457bc31cfa2c9c5a6228b05a",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1612,7 +1635,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-750.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "376b91c4e4f6428d409c5cc35dbcff7e0b2fc322",
+      "git_object_sha1": "b5cf36a907bbf89aa22631e46ace7679129d39ca",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1622,7 +1645,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-766.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "f41bd334bcb6a4890b9df22920609a2f8cf5ec77",
+      "git_object_sha1": "faf7d88aa9c2315921e986399c9adbb38d89f495",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1632,7 +1655,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-767.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "a9fc83ec7bae963fc7f34089287a3754ffaed040",
+      "git_object_sha1": "441eee10863bcce987ad105639dd66f8dfaf18ff",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1642,7 +1665,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-772.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "1f0059a504a12fb5651badf1441d879d17207f0a",
+      "git_object_sha1": "642f632ec9040922baded4ccd1eb7320127ed179",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1652,7 +1675,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-773.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "799d516a9af4b117ad74a29993f788c379e31d15",
+      "git_object_sha1": "af7c391746a9189105784705def18fa0f609f262",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1662,7 +1685,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-855.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "67ff4f145317cc47472b08b67d75963c0cacd3d4",
+      "git_object_sha1": "8334b799c09be3e9134187411c1e00e9ecb4d477",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1672,7 +1695,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-856.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "1bba7e68159eaf343791d36a8f178b78f33c9a63",
+      "git_object_sha1": "2b5aaffa33bb944be4f1c5d4fd86d23442323b27",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1682,7 +1705,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-883.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "735e236e61146c89c0cbffa802de366e1727667c",
+      "git_object_sha1": "09b077e0ee6877401d8763e3bb153ed5cd6338f3",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1692,7 +1715,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-895.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "c44f90fcce0997035497e4a981da8f1053887ad9",
+      "git_object_sha1": "54e0c803ba94a6727dca59cd84e2508a853de9ca",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1702,7 +1725,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-948.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "251162dfb02cc148307c71041f12866610bda2c7",
+      "git_object_sha1": "ca0c198d5b26dad779ddf194b7276337a6d7fa69",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1712,7 +1735,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-971.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "5ba6b91941543aaaf4979b5bb2400e264ebd50ac",
+      "git_object_sha1": "2e36a22b66a8d4e70204025498849acf2aa3256a",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1722,7 +1745,7 @@
       "path": "data/biology/osdr_api_snapshots/OSD-984.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "48eb90b5cef21b480434d38bdd4931f28c7161ed",
+      "git_object_sha1": "dbed20473427ad5db982f8ed2f065a72ca189c52",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1832,7 +1855,7 @@
       "path": "data/impact/research_impact_evidence.json",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "19910db5672755aeb7f39a5c49e5d701f4481027",
+      "git_object_sha1": "1aca8a9b987d6e743784a0d58f4be1a72042c66c",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2357,6 +2380,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:data/validation/external_analogue_reference_catalogue.json",
+      "type": "artifact",
+      "path": "data/validation/external_analogue_reference_catalogue.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "d9a70c43560c51c1eed8282bc89e87a964ca8af3",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:data/validation/external_ground_reference_inventory.json",
       "type": "artifact",
       "path": "data/validation/external_ground_reference_inventory.json",
@@ -2383,6 +2416,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "01f5bd1491faf1d25378f5bc2d103c5e7c79df99",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/validation/paad_aeolian_reference_candidates.json",
+      "type": "artifact",
+      "path": "data/validation/paad_aeolian_reference_candidates.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "a82e0c175d01227c644b9fe41bed7340c76b5892",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2672,7 +2715,7 @@
       "path": "research-impact.html",
       "availability": "present",
       "git_object_type": "blob",
-      "git_object_sha1": "4a9f0058d79d387a49bd7821cea56c74d33ed5cb",
+      "git_object_sha1": "6840075ceb697db55a1de366c991c3ecd22af876",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -4017,16 +4060,16 @@
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
     {
-      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/paad_aeolian_reference_candidates.json",
       "from": "source:usgs_paad_planetary_aeolian_analog_database",
-      "to": "artifact:data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+      "to": "artifact:data/validation/paad_aeolian_reference_candidates.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
     {
-      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/sciencebase_priority_data_inventory.json",
+      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/paad_candidate_proximity_audit.json",
       "from": "source:usgs_paad_planetary_aeolian_analog_database",
-      "to": "artifact:data/validation/sciencebase_priority_data_inventory.json",
+      "to": "artifact:data/validation/paad_candidate_proximity_audit.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
@@ -4038,9 +4081,16 @@
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
     {
-      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/paad_candidate_proximity_audit.json",
+      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
       "from": "source:usgs_paad_planetary_aeolian_analog_database",
-      "to": "artifact:data/validation/paad_candidate_proximity_audit.json",
+      "to": "artifact:data/validation/sciencebase_priority_data/usgs_paad_2023/Planetary Aeolian Analog Database_core attributes.csv",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:usgs_paad_planetary_aeolian_analog_database:data/validation/sciencebase_priority_data_inventory.json",
+      "from": "source:usgs_paad_planetary_aeolian_analog_database",
+      "to": "artifact:data/validation/sciencebase_priority_data_inventory.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     },
@@ -4279,6 +4329,13 @@
       "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:tests/test_hls_candidate_chip_indices.py",
       "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
       "to": "artifact:tests/test_hls_candidate_chip_indices.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:planetary_analogue_catalogue_le_cussan_2026:data/validation/external_analogue_reference_catalogue.json",
+      "from": "source:planetary_analogue_catalogue_le_cussan_2026",
+      "to": "artifact:data/validation/external_analogue_reference_catalogue.json",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }
