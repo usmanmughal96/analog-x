@@ -277,5 +277,149 @@
       "Perform independent validation/replication with comparable OSDR cohorts where the assays support it.",
       "Resolve participant eligibility and data-handling questions with DrivenData before final submission."
     ]
+  },
+  "additional_space_crops_studies_to_assess": [
+    {
+      "id": "OSD-883",
+      "title": "Analysis of Vegetable Seedlings Grown in Contact with Apollo 14 Lunar Surface Fines",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-883",
+      "doi": "10.26030/92bg-5451",
+      "release_date": "2025-08-15",
+      "organisms": [
+        "Brassica oleracea",
+        "Daucus carota",
+        "Lactuca sativa",
+        "Raphanus sativus"
+      ],
+      "assay_types": [
+        "Germination and growth assessment",
+        "Optical emission spectroscopy",
+        "Atomic absorption spectroscopy"
+      ],
+      "candidate_role": "Historical actual-lunar-material cross-check for short-duration seedling growth and elemental uptake.",
+      "data_access_state": "metadata_and_historical_supplementary_pdf; machine_readable_sample_level_table_not_yet_verified",
+      "limitations": [
+        "1971 Apollo 14 experiment; 14–21 day seedling phase, not modern full-cycle food production.",
+        "Only two files are exposed by the indexed study listing (ISA metadata archive and historical report PDF); any tabular extraction must be double-entered and reconciled.",
+        "Plant species and treatments are not exchangeable with modern potato experiments.",
+        "Not a current crop-yield, food-safety or lunar-gravity experiment."
+      ]
+    },
+    {
+      "id": "OSD-856",
+      "title": "Effect of varying amounts of simulated lunar soil batch #005 upon growth of lettuce explants",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-856",
+      "doi": "10.26030/mzxb-gk82",
+      "release_date": "2025-07-30",
+      "organisms": [
+        "Lactuca sativa"
+      ],
+      "assay_types": [
+        "Germination and growth assessment / tissue culture"
+      ],
+      "candidate_role": "Historical methodological contrast for soluble-material exposure and plant-tissue inhibition.",
+      "data_access_state": "public_metadata_and_two_binary_resources; table-level structure_not_yet_profiled",
+      "limitations": [
+        "Explants/tissue culture are not whole-plant or edible-yield outcomes.",
+        "The source reports purified agar mineral background and small explant biomass as major limitations.",
+        "Do not combine raw growth measurements with OSD-750 tuber or field-yield endpoints."
+      ]
+    },
+    {
+      "id": "OSD-895",
+      "title": "Biomass Production of the EDEN ISS Space Greenhouse in Antarctica During the 2018 Experiment Phase",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-895",
+      "doi": "10.26030/8556-mr78",
+      "publication_doi": "10.3389/fpls.2020.00656",
+      "release_date": "2026-09-28",
+      "organisms": [
+        "Lactuca sativa",
+        "Brassica rapa",
+        "Solanum lycopersicum",
+        "Cucumis sativus",
+        "Eruca vesicaria",
+        "Ocimum basilicum",
+        "Brassica juncea",
+        "Beta vulgaris",
+        "Raphanus sativus",
+        "Brassica oleracea",
+        "Allium schoenoprasum",
+        "Petroselinum crispum"
+      ],
+      "assay_types": [
+        "Plant material biomass"
+      ],
+      "candidate_role": "Operational productivity benchmark from a multi-crop Antarctic space-analog greenhouse.",
+      "data_access_state": "public_dataset_release_with_ISA_archive_and_paper_pdf; structured_biomass_table_extraction_not_yet_profiled",
+      "reported_context": {
+        "crop_count": 26,
+        "edible_biomass_kg": 268,
+        "cultivation_area_m2": 12.5,
+        "operation": "2018 season, approximately nine months"
+      },
+      "limitations": [
+        "Antarctic greenhouse is a terrestrial controlled-environment analogue, not an ISS or lunar surface experiment.",
+        "The dataset listing exposes metadata and a PDF rather than a machine-readable data table; verify extracted tables against the paper.",
+        "Crop cycles and species need their own denominators and harvest intervals."
+      ]
+    },
+    {
+      "id": "OSD-772",
+      "title": "PH-04 Chile Peppers in Space",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-772",
+      "doi": "10.26030/mjvk-v435",
+      "publication_doi": "10.1038/s41598-025-20440-9",
+      "release_date": "2025-09-09",
+      "organisms": [
+        "Capsicum annuum",
+        "Microbiota"
+      ],
+      "assay_types": [
+        "16S amplicon sequencing"
+      ],
+      "candidate_role": "ISS fruiting-crop microbiome and tissue/compartment comparison for a future food-system microbial-reliability module.",
+      "data_access_state": "public_OSDR_raw_amplicon_files_and_metadata; full_local_ingestion_not_started",
+      "limitations": [
+        "A community-composition dataset is not a pathogen screen or food-safety certification.",
+        "Sample compartment, harvest, plant tissue, water and hardware must not be pooled.",
+        "Published results must be used as a baseline; any proposal must test a genuinely new question."
+      ]
+    },
+    {
+      "id": "OSD-773",
+      "title": "Exposed Root On-Orbit Test System (XROOTS), aeroponic and hydroponic plant growth system technical demonstration",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-773",
+      "doi": "10.26030/y0ng-8r17",
+      "release_date": "2026-05-11",
+      "organisms": [
+        "Microbiota"
+      ],
+      "assay_types": [
+        "16S amplicon sequencing",
+        "ITS amplicon sequencing"
+      ],
+      "candidate_role": "ISS nutrient-delivery system and root-zone / nutrient-solution / hardware microbiome extension.",
+      "data_access_state": "public_OSDR_dataset; NASA_catalog_lists_five_resources; full_local_ingestion_not_started",
+      "limitations": [
+        "Microbial sequence profiles do not themselves establish plant yield, nutrient delivery efficiency or pathogen risk.",
+        "Keep root, nutrient-solution, wick, hardware and crop-specific samples separate.",
+        "Cross-check metadata, library prep and sequencing batch before harmonizing with OSD-772 or OSD-780."
+      ]
+    }
+  ],
+  "lunar_regolith_study_anchor": {
+    "id": "OSD-750",
+    "title": "Effects of Lunar Regolith Simulant on Potato Growth, Nutrition, and Gene Expression",
+    "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-750",
+    "dataset_doi": "10.26030/w56j-2d69",
+    "publication_doi": "10.1038/s41526-026-00668-z",
+    "publication_date": "2026-11-19",
+    "role": "Primary modern lunar-regolith crop dataset already present in the project; do not merely reproduce the paper.",
+    "current_project_state": "selected processed tables and descriptive analysis exist; cross-assay inference still requires a pre-registered plan and independent review",
+    "limitations": [
+      "Greenhouse experiments with simulants, not actual lunar soil, lunar gravity, radiation, vacuum or surface operations.",
+      "Experiment 2 includes 30 plants across six substrates (five LRS plus Earth control); the most severely stunted substrate had no harvestable leaf tissue for some downstream assays.",
+      "The source paper already reports major growth, transcriptomic and metabolomic findings. The D2D contribution must go beyond reproduction."
+    ]
   }
 }
