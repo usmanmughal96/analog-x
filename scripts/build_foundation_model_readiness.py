@@ -16,6 +16,7 @@ LABELS = ROOT / "data/validation/independent_analog_labels.json"
 OUTPUT = ROOT / "data/ai/foundation_model_readiness.json"
 HLS_METADATA_INVENTORY = ROOT / "data/pakistan/hls_temporal_inventory.json"
 HLS_CHIP_PILOT_MANIFEST = ROOT / "data/pakistan/hls_candidate_chip_manifest.json"
+HLS_SPECTRAL_SUMMARY = ROOT / "data/pakistan/hls_candidate_chip_spectral_summary.json"
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -67,6 +68,7 @@ def build_readiness(
         raise ValueError("NASA MERRA-2 source record is missing")
     hls_inventory = load_json(HLS_METADATA_INVENTORY) if HLS_METADATA_INVENTORY.is_file() else {}
     hls_chip_pilot = load_json(HLS_CHIP_PILOT_MANIFEST) if HLS_CHIP_PILOT_MANIFEST.is_file() else {}
+    hls_spectral_summary = load_json(HLS_SPECTRAL_SUMMARY) if HLS_SPECTRAL_SUMMARY.is_file() else {}
     label_rows = labels.get("labels", [])
     if isinstance(label_rows, dict):
         label_count = int(label_rows.get("count", 0))
@@ -135,6 +137,16 @@ def build_readiness(
                 "fmask_decoded": hls_chip_pilot.get("processing", {}).get("fmask_decoded", False),
                 "jepa_or_prithvi_inference_runs": hls_chip_pilot.get("processing", {}).get("jepa_or_prithvi_inference_runs", 0),
                 "interpretation": "Separate bounded pixel-processing pilot; not a validated seasonal time series, field observation, task-specific expert label or model-performance result."
+            },
+            "hls_spectral_index_pilot": {
+                "path": HLS_SPECTRAL_SUMMARY.relative_to(ROOT).as_posix(),
+                "present": bool(hls_spectral_summary),
+                "status": hls_spectral_summary.get("status"),
+                "chip_count": hls_spectral_summary.get("summary", {}).get("chip_count", 0),
+                "unique_scene_ids": hls_spectral_summary.get("summary", {}).get("unique_scene_ids", 0),
+                "indices": ["NDVI", "NDWI", "NDSI", "BSI"] if hls_spectral_summary else [],
+                "chips_with_at_least_one_index_eligible": hls_spectral_summary.get("summary", {}).get("chips_with_at_least_one_index_eligible", 0),
+                "interpretation": "Per-scene descriptive indices with high-aerosol exclusion and minimum valid-pixel reporting gate; not a classifier, mineral map, field validation or analogue verdict."
             },
             "hls_temporal_metadata_inventory": {
                 "path": HLS_METADATA_INVENTORY.relative_to(ROOT).as_posix(),
