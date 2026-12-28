@@ -14,18 +14,18 @@ The Space Crops track is the strongest adjacent use case because ANALOG-X alread
 
 A new dedicated registry tracks four additional accessions (OSD-655, OSD-780, OSD-412, OSD-745) while cross-linking existing VEG-05 records OSD-766 and OSD-767. The accompanying workflow retrieves metadata and paginated file inventories and checks every source response hash and declared file count before committing snapshots.
 
-**Current state is metadata pending.** No outcome, nutritional effect, crop-yield benefit, microbial safety conclusion or new statistical result is claimed from these four accessions yet.
+**Current public inventory state (29 December 2026): metadata and file inventories are verified for all four accessions (171 file references total; 4/4 studies match NASA-declared file counts). A bounded 25-reference CSV subset (72,516 bytes) from OSD-655, OSD-745 and OSD-780 has been downloaded and SHA-256 verified. These 25 references represent 16 unique byte-content files and 9 duplicate filename aliases; duplicates are not independent assays or replicates. The files have been descriptively profiled, but confirmatory biological inference, a validated cross-study model, and a publishable new biological finding remain pending. OSD-412 remains metadata/inventory-only; its raw sequencing files were not downloaded. No nutrient, yield, microbial-safety or causal result is claimed from these four accessions.
 
 ## Analysis gates before proposal finalisation
 
-1. Confirm official metadata, file inventory counts, assay types, payload/experiment, crop species, control design, tissue, harvest and treatment identifiers.
+1. Preserve the now-verified four-study metadata and 171-file inventory; for each proposed analysis, confirm assay types, payload/experiment, crop species, control design, tissue, harvest and treatment identifiers in the original ISA/sample metadata.
 2. Check public/visible access and licensing for every selected processed file. Preserve raw API payloads, timestamps, source URLs, byte counts and SHA-256.
 3. Inspect sample IDs and join keys. VEG-04 nutrition and microbial assays can only be paired where sample, payload, harvest, treatment and tissue identifiers actually match.
 4. Separate terminal harvest from repeated harvest/regrowth. Preserve flight/ground timing offsets.
 5. Keep microbial culture counts separate from microbiome community composition. Plate counts are not pathogen detection or food-safety certification.
 6. Treat VEG-05 tomato transcriptome/microbiome and VEG-03D/VEG-01A leafy-green studies as independent blocks. Use them for triangulation or external replication only where endpoint and protocol comparability is defensible.
 7. Conduct a priori power/precision planning using actual sample structure. If power is inadequate, report effect estimates and uncertainty as exploratory; do not overfit.
-8. Preserve a full reproducibility bundle. The official rules require external pre-trained models used in the solution to have freely and publicly available weights, an appropriate licence, and the ability to run without a proprietary hosted inference API. The ANALOG-X default is deterministic/local analysis, with optional openly weighted models executed locally. Coding/writing assistance must be disclosed in every phase. Do not send OSDR challenge data to hosted AI unless DrivenData expressly confirms the specific data use is permitted.
+8. Preserve a full reproducibility bundle. The challenge problem description allows disclosed AI assistance subject to OSDR, tool and journal terms; the general rules separately require external pre-trained models used as part of the submitted solution to have freely/publicly available weights, an appropriate licence and the ability to run without a proprietary hosted inference API. Keep all scientific analysis deterministic and reproducible locally by default. Disclose each tool/model, version, date, task and whether it received OSDR data or derived statistics. Resolve data-level hosted-AI permission with DrivenData and OSDR before sending challenge data to any hosted service.
 
 ## Proposal privacy and AI disclosure
 
