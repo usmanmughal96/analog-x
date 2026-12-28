@@ -1,6 +1,35 @@
 # NASA HLS v2.0 temporal inventory for Pakistan research windows
 
-**Current evidence state: metadata-only acquisition discovery.** No reflectance imagery or QA raster has been processed by this inventory.
+**Inventory evidence state: metadata-only acquisition discovery.** The inventory itself is catalogue metadata. A separate bounded pixel-processing pilot retrieved a 16-chip HLS sample and decoded Fmask QA; its publication into the main-branch provenance graph is being repaired and verified.
+
+## Separate bounded pixel-processing pilot (retrieved 25 December 2026)
+
+The metadata inventory and the pixel pilot are different evidence products. The inventory remains metadata-only; the separate pilot retrieved 16 unique HLS scenes, each as a 128 x 128 chip with six common reflectance bands and an Fmask raster. At 30 m pixels, each chip covers about 3.84 x 3.84 km around a representative coordinate.
+
+| Measure | Pilot result |
+|---|---:|
+| Unique scene chips | 16 / 16 |
+| Pakistan reference windows | 4 |
+| Reflectance bands | 6 (blue, green, red, NIR, SWIR1, SWIR2) |
+| Reflectance-band pixel values | 1,572,864 |
+| Fmask pixels decoded | 262,144 |
+| Same-site/tile/collection/season mirror substitutions | 5 (all logged) |
+| JEPA / Prithvi inference | 0 |
+
+A preliminary pixel-QA inspection finds strong site/season variation. The table reports the percentage of pixels flagged high-aerosol and the number of seasonal chips with at least 4,096 accepted pixels in one or more descriptive indices. The 4,096-pixel gate is 25% of a 128 x 128 chip; it is a conservative reporting convention for this pilot, not a validated scientific threshold.
+
+| Reference window | DJF high aerosol | MAM | JJA | SON | Chips meeting at least one 25% index-coverage gate |
+|---|---:|---:|---:|---:|---:|
+| Koh-i-Sultan / Chagai | 0.0% | 0.04% | 0.0% | 0.05% | 4 / 4 |
+| Chagai small playas | 0.0% | 37.14% | 17.10% | 2.23% | 4 / 4 |
+| Hamun-i-Mashkel | 2.51% | 95.00% | 60.35% | 95.80% | 2 / 4 |
+| Hispar Glacier | 97.13% | 86.88% | 92.91% | 90.49% | 0 / 4 |
+
+High-aerosol pixels are excluded from the primary NDVI, NDWI, NDSI and BSI summaries in the companion analysis. Low valid-pixel scenes remain represented but are explicitly marked insufficient for descriptive screening. Snow/ice and water remain separate masks; they are not silently treated as bare land.
+
+This is not a representative multi-year time series: it is one frame per season for one season-year, with five logged mirror substitutions. The chips are coordinate-centred rather than surveyed field polygons. NDVI, NDWI, NDSI and BSI are spectral indices only; they do not establish mineralogy, soil chemistry, brine, subsurface ice or planetary analogy. No analogue score is changed by these indices.
+
+The workflow stages the NPZ, manifest and registry in Git's index before rebuilding the evidence-provenance graph. This ordering matters because the graph builder fingerprints the index; generated files left unstaged would otherwise appear as missing artifacts. The pixel artifact and spectral summary are uploaded as a bounded CI artifact and published only after the provenance/readiness gates pass.
 
 ## Why HLS
 
@@ -17,7 +46,7 @@ It uses a small 0.05-degree buffer around each published reference coordinate, n
 - Scene-level cloud cover is only a quick metadata indicator; it is not a pixel-level cloud/shadow mask. Use the HLS QA/Fmask band before computing indices.
 - HLS v2.0 Fmask bits: bit 0 reserved; bit 1 cloud; bit 2 cloud/shadow adjacency; bit 3 cloud shadow; bit 4 snow/ice; bit 5 water; bits 6–7 aerosol level (`00` climatology, `10` low, `01` medium, `11` high). Decode each flag independently because QA bits can overlap after resampling.
 - L30 and S30 use the HLS harmonization workflow but remain separate source collections and platforms. Preserve acquisition date, platform, tile and processing metadata.
-- The inventory does not download reflectance, QA/Fmask, elevation or ancillary rasters; it calculates no NDSI, NDVI, BSI, mineral index or spectral signature.
+- The inventory script does not download reflectance or QA/Fmask rasters and calculates no spectral indices. The separate bounded chip pilot described above is the only pixel-processing product currently associated with this four-window HLS effort.
 - The four search buffers are around reference coordinates, not field boundaries. They do not prove ground condition, ownership, access or field safety.
 - HLS product access may require Earthdata Login credentials. This workflow only searches public CMR-STAC metadata and does not bypass authentication or download protected assets.
 
@@ -27,7 +56,7 @@ The inventory now derives a **metadata-only four-season candidate set** for each
 
 The resulting four scene IDs per site are **retrieval candidates only**. A candidate set can be seasonally complete while one season still has high scene-level cloud metadata. This is intentionally reported as a partial/cloud-limited candidate set rather than silently accepted. Scene-level cloud is not a pixel-level Fmask/QA result, and the selected records are not yet image chips.
 
-The 30 m bands and Fmask/QA must still be retrieved through authorised Earthdata access, co-registered on a consistent tile/grid, and inspected for cloud, shadow, snow, missing pixels, processing version and sensor differences. Only then can these be called a four-frame temporal stack or considered as model inputs. The HLS inventory does not currently run JEPA or Prithvi.
+The bounded pilot has retrieved 30 m bands and Fmask/QA from the Planetary Computer mirror on a consistent per-chip grid. Its QA summary remains uneven across sites, and it is not a representative long-term sequence. A four-frame Prithvi-compatible model input still requires a verified temporal/spatial contract, the pinned model preprocessing and evaluation gates; no JEPA or Prithvi inference has run.
 
 ## Current four-site seasonal candidate result (25 December 2026)
 

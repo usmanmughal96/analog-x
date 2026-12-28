@@ -84,6 +84,21 @@ jobs:
               "npz": manifest["output"]
           }, indent=2))
           PY
+      - name: Compute QA-screened HLS spectral-index summaries
+        run: |
+          python -m py_compile scripts/analyze_hls_candidate_chip_indices.py
+          python -m unittest tests.test_hls_candidate_chip_indices -v
+          python scripts/analyze_hls_candidate_chip_indices.py
+      - name: Stage generated HLS evidence before provenance snapshot
+        run: |
+          # The provenance builder fingerprints the Git index (git write-tree).
+          # Stage every generated input before rebuilding the graph; otherwise
+          # the new manifest/NPZ appear as missing artifacts in that snapshot.
+          git add -- \
+            data/pakistan/hls_candidate_chip_sample.npz \
+            data/pakistan/hls_candidate_chip_manifest.json \
+            data/pakistan/hls_candidate_chip_spectral_summary.json \
+            data/source_registry.json
       - name: Rebuild evidence provenance and Prithvi readiness
         run: |
           python scripts/build_evidence_provenance_graph.py
@@ -97,6 +112,7 @@ jobs:
           path: |
             data/pakistan/hls_candidate_chip_sample.npz
             data/pakistan/hls_candidate_chip_manifest.json
+            data/pakistan/hls_candidate_chip_spectral_summary.json
           if-no-files-found: warn
           retention-days: 14
       - name: Commit chip sample, manifest, provenance, registry and readiness
@@ -105,6 +121,7 @@ jobs:
             "Add bounded HLS seasonal chip pilot" \
             data/pakistan/hls_candidate_chip_sample.npz \
             data/pakistan/hls_candidate_chip_manifest.json \
+            data/pakistan/hls_candidate_chip_spectral_summary.json \
             data/source_registry.json \
             data/provenance/evidence_graph.json \
             data/ai/foundation_model_readiness.json
