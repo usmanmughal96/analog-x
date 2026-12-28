@@ -29,7 +29,7 @@ Built for the **NASA Space Apps Challenge 2026** · **Global Nominee** · partic
 
 ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning platform. It combines a reproducible global terrain search, environmental screening, selected planetary product QA, public Earth-process datasets, and task-specific experiment planning. The result is not a single “similarity score”: it is an inspectable chain from source data to a candidate research task, its failure boundary, and the next observation needed.
 
-**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Research maturity & worldwide impact audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) · [Public impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) · [External field and multi-scale terrain evidence](docs/EXTERNAL_GROUND_REFERENCE_DATA.md).
+**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Research maturity & worldwide impact audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) · [Public impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) · [External field and multi-scale terrain evidence](docs/EXTERNAL_GROUND_REFERENCE_DATA.md) · [Competitor benchmark and ten-category award plan](docs/COMPETITOR_BENCHMARK_AND_AWARD_PLAN_2026.md) · [Award alignment dashboard](award-readiness.html).
 
 ## Executive readout
 
@@ -43,9 +43,10 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 | Environmental context | **2,391 / 2,400** retained-candidate land-cover records enriched |
 | Staged screen | **62** exposed-surface leads; **57** pass a coarse NASA POWER climate proxy |
 | Earth-process evidence | **5 CC0 releases · 18 checksummed CSVs**; 751 flux, 219 moisture and 1,711 wind records; 45 PAAD centres across 12 countries |
-| Registered source coverage | **65 source records** across NASA/PDS, USGS, USAP-DC, Copernicus and other research sources; the provenance graph is rebuilt from the registry by the main-branch evidence workflow |
+| Registered source coverage | Versioned source registry and provenance graph across NASA/PDS, USGS, USAP-DC, Copernicus and other research sources; counts are generated from committed registry/artifact state |
 | Antarctic field references | **6 USAP-DC datasets · CC BY 4.0** | Soil sensors, water chemistry, aluminium, drone reflectance and field capacity; metadata verified, raw payloads not ingested |
 | Mars in-situ environmental evidence | **11,429 calibrated catalogue LIDs + 166,248 derived-pressure rows** | PDS v17.0 catalogue remains metadata-only across 1,862 SOLs; separate three-SOL pressure pilot is partially processed, with two unexplained SOL 1322 pressure extremes and empty uncertainty disclosed |
+| NASA HLS seasonal pixel pilot | **16 unique 128×128 chips · 1,572,864 reflectance-band values · 262,144 Fmask pixels** | Six 30 m bands; five same-season mirror fallbacks logged; high-aerosol pixels excluded from primary spectral indices; 10/16 chips meet the pilot's 25% descriptive coverage gate. Not a representative time series or analogue validation |
 | Research planning | **10 curated Earth environments · 41 experiment pathways · 9 task tracks** |
 | Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
 
