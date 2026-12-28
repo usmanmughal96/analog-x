@@ -11,7 +11,8 @@
     "phase_1_deadline_utc": "2027-02-23T23:59:00Z",
     "optional_midpoint_deadline_utc": "2027-01-11T23:59:00Z",
     "track_priority": "space_crops",
-    "note": "Public metadata inventory only; not a Phase 1 proposal or claim of submission/selection. The final proposal draft will be kept private until user submission because competition submissions must not have been previously published or distributed."
+    "note": "Public metadata inventory only; not a Phase 1 proposal or claim of submission/selection. The final proposal draft will be kept private until user submission because competition submissions must not have been previously published or distributed.",
+    "cash_prize_eligibility_note": "The rules require U.S. citizenship/permanent residency or citizenship of a country designated under FAR 52.225-5 for registration; Pakistan is currently listed as not designated by GSA. Foreign nationals may only join qualifying U.S.-entity/team arrangements under the specific employer/owner/contractor/full-time-student conditions and must sign an acknowledgement; they cannot receive prize money. Verify directly with DrivenData before attempting registration. This is a general rules note, not an individual eligibility determination."
   },
   "study_references_in_existing_registry": [
     "OSD-766",
@@ -191,7 +192,7 @@
     "OSD-412 and OSD-745 are external study blocks; they are not pooled with VEG-04 without harmonized endpoints and power justification.",
     "No nutrient, yield, microbial-safety or transcriptomic result is claimed by metadata discovery alone.",
     "The challenge proposal will use OSDR datasets only unless an external dataset meets the challenge's open-data and license rule.",
-    "No OSDR challenge data will be uploaded to third-party hosted LLMs, model APIs or inference services; use local deterministic analysis and disclose proposal-writing AI use separately."
+    "The challenge permits disclosed AI use, including hosted generative AI; ANALOG-X's default analysis pipeline remains deterministic/local, and any AI assistance must be disclosed in every phase and comply with OSDR, tool and journal terms."
   ],
   "output_contract": {
     "workflow": ".github/workflows/fetch-osdr-challenge-study-inventory.yml",
@@ -199,5 +200,11 @@
     "report": "data/biology/osdr_challenge_acquisition_report.json",
     "script": "scripts/fetch_osdr_metadata.py",
     "analysis_status": "not_started_until_file_inventory_and_sample_mapping_are_verified"
+  },
+  "ai_policy": {
+    "problem_description": "LLMs and other generative AI tools, including proprietary hosted models, are permitted when use is disclosed in every Phase 1 and Phase 2 submission and follows OSDR Terms and Conditions, tool terms and target-journal requirements.",
+    "organizer_clarification": "DrivenData organiser reply on 16 December 2026 states hosted AI tools may be used for the challenge, including with public OSDR data.",
+    "rules_interaction": "The external-data rule prohibits uploading competition data to hosted models unless expressly authorised. The problem description provides an express AI-use allowance, but a public 23 December 2026 forum thread seeks further clarification of the data-level boundary; keep the scientific pipeline deterministic/local unless a hosted analysis use is clearly documented and compliant.",
+    "project_default": "Use local deterministic scripts for statistical analysis; hosted AI may support coding and writing with complete disclosure. Do not make a hosted inference API a required part of the analysis."
   }
 }
