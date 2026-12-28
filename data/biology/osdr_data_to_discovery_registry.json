@@ -12,7 +12,7 @@
     "optional_midpoint_deadline_utc": "2027-01-11T23:59:00Z",
     "track_priority": "space_crops",
     "note": "Public metadata inventory only; not a Phase 1 proposal or claim of submission/selection. The final proposal draft will be kept private until user submission because competition submissions must not have been previously published or distributed.",
-    "cash_prize_eligibility_note": "The rules require U.S. citizenship/permanent residency or citizenship of a country designated under FAR 52.225-5 for registration; Pakistan is currently listed as not designated by GSA. Foreign nationals may only join qualifying U.S.-entity/team arrangements under the specific employer/owner/contractor/full-time-student conditions and must sign an acknowledgement; they cannot receive prize money. Verify directly with DrivenData before attempting registration. This is a general rules note, not an individual eligibility determination."
+    "cash_prize_eligibility_note": "Entry/participation and cash-prize eligibility are distinct. Eligible adults resident in the permitted Territory may enter subject to sanctions/law. Cash prizes require U.S. citizenship or permanent residency. Foreign nationals may join qualifying U.S.-entity teams only through specified employee/owner (<50% foreign ownership)/contractor/full-time student routes with the required acknowledgement, and remain personally ineligible for prize money. Non-U.S. participants may be eligible for non-monetary recognition. Confirm actual route with DrivenData; not an individual eligibility determination."
   },
   "study_references_in_existing_registry": [
     "OSD-766",
@@ -206,10 +206,10 @@
     "analysis_status": "not_started_until_file_inventory_and_sample_mapping_are_verified"
   },
   "ai_policy": {
-    "problem_description": "LLMs and other generative AI tools, including proprietary hosted models, are permitted when use is disclosed in every Phase 1 and Phase 2 submission and follows OSDR Terms and Conditions, tool terms and target-journal requirements.",
-    "organizer_clarification": "DrivenData organiser reply on 16 December 2026 states hosted AI tools may be used for the challenge, including with public OSDR data.",
-    "rules_interaction": "The external-data rule prohibits uploading competition data to hosted models unless expressly authorised. The problem description provides an express AI-use allowance, but a public 23 December 2026 forum thread seeks further clarification of the data-level boundary; keep the scientific pipeline deterministic/local unless a hosted analysis use is clearly documented and compliant.",
-    "project_default": "Use local deterministic scripts for statistical analysis; hosted AI may support coding and writing with complete disclosure. Do not make a hosted inference API a required part of the analysis."
+    "solution_model_rule": "External pre-trained models used in the solution must have freely and publicly available weights, a licence permitting use, and must run without proprietary hosted inference APIs.",
+    "project_default": "Use deterministic local analysis and optionally open-weight models run locally. Do not make a proprietary hosted inference API a dependency of the submitted scientific solution.",
+    "disclosure": "Disclose AI use in every phase, including model/tool, version, date, purpose and whether challenge data or derived statistics were supplied.",
+    "data_handling": "Do not send OSDR challenge data to hosted AI services unless DrivenData expressly confirms that specific use is permitted."
   },
   "processed_table_pilot": {
     "manifest": "data/biology/osdr_challenge_download_manifest.json",
