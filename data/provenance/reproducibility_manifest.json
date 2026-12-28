@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-28T19:57:49+00:00",
-  "repository_commit_before_manifest_commit": "d44f695a9001066e08ec50d8c03db25723d5c9b5",
+  "generated_at_utc": "2026-12-28T20:07:05+00:00",
+  "repository_commit_before_manifest_commit": "f451b9a8a578f5675c4b19f7b032ad31f773d75e",
   "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 679,
+  "file_count": 706,
   "source_registry_sha256": "49a2fd5c1bbd75c7ca3cfb45c14c3d0d0388066a41f9f8ee5d99660707704c43",
   "source_registry_records": [
     {
@@ -1608,9 +1608,171 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/biology/osdr_challenge_download_manifest.json",
+      "size_bytes": 27703,
+      "sha256": "4e4ecd58015a0fc07a5c34385f7637057010c5777a4ceebee0f3003dc9b0ff53",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/LSDS-63_InductivelyCoupledPlasmaOpticalEmissionSpectroscopy_Bunchek2024_ICPOES_TRANSFORMED.csv",
+      "size_bytes": 4462,
+      "sha256": "dd4234e094741a06315f1c0d95f32f9bdeb881c02f408227715ef22bcc337cb4",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/LSDS-63_Oxygen Radical Absorbance Capacity_Bunchek2024_ORAC_TRANSFORMED.csv",
+      "size_bytes": 1188,
+      "sha256": "f4a1054d87557b4d944f2614652d1c71769cb70301d448567ca188435f9305c9",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/LSDS-63_Phenolic_Content_Bunchek2024_TotalPhenolic_TRANSFORMED.csv",
+      "size_bytes": 1146,
+      "sha256": "0cc7f49f9de521ff16f9930ee5cf372f9abd0deae7a01efe2b87338339ece3c0",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/OSD-655_dictionary_DataDictionary_OSD-655.csv",
+      "size_bytes": 3664,
+      "sha256": "8b2b4fcdec5edb59608a9814eec170156484981933f648fdd5b90feec1b52a4a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/OSD-655_sup_VEG-04-Flight-Mass.csv",
+      "size_bytes": 1494,
+      "sha256": "cf70e7c1cd15a19f97d7a1a7a161bb0a18d225d7bc3577e9fae157c40fd9e569",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/OSD-655_sup_VEG-04-GroundControl-Mass.csv",
+      "size_bytes": 1130,
+      "sha256": "3c81ba551c0271d8e327792d0e34340b18c5d8baff9e6a4534c9d24035206d1e",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/OSD-655_sup_VEG-04-GroundControlWater.csv",
+      "size_bytes": 1902,
+      "sha256": "8edd4319ef30fa30db818a9a4ba7dd68f13e90f1cba5d52bb0749086a6ba4490",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/OSD-655_sup_Veg-04-FlightWater.csv",
+      "size_bytes": 3109,
+      "sha256": "3df8e5b1c2faf8c58a7df67fdc3bd843984287abcfd745b8cee278e79bf6711a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-655/OSD-655_sup_Veg-04A_B_Master Chem_csv format.csv",
+      "size_bytes": 4704,
+      "sha256": "fbdae23684bc6738f23f9c8fa01e659d99e5f947d150f984191eef6fca5a22bc",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Anthocyanin Content_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01A.csv",
+      "size_bytes": 1527,
+      "sha256": "5aaced8075fcc3d9a4b363328547643051d5c84ddebbb4586c7cf088431a80ab",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Anthocyanin Content_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01B.csv",
+      "size_bytes": 2136,
+      "sha256": "64f75b45ce66b97579c0c2cbe697a7e16c6cc0c371c0dcda417b17afb20bcf0a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Anthocyanin Content_Elemental-Phenolic-Anthocyanin-ORAC-VEG-03A.csv",
+      "size_bytes": 1528,
+      "sha256": "dfaf3b5100e7bcef0241e9aee1b9d117d9b292d80a1c03d2bd78a76439cc141c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_InductivelyCoupledPlasmaOpticalEmissionSpectroscopy_ICPOESpectroscopy_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01A.csv",
+      "size_bytes": 1527,
+      "sha256": "5aaced8075fcc3d9a4b363328547643051d5c84ddebbb4586c7cf088431a80ab",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_InductivelyCoupledPlasmaOpticalEmissionSpectroscopy_ICPOESpectroscopy_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01B.csv",
+      "size_bytes": 2136,
+      "sha256": "64f75b45ce66b97579c0c2cbe697a7e16c6cc0c371c0dcda417b17afb20bcf0a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_InductivelyCoupledPlasmaOpticalEmissionSpectroscopy_ICPOESpectroscopy_Elemental-Phenolic-Anthocyanin-ORAC-VEG-03A.csv",
+      "size_bytes": 1528,
+      "sha256": "dfaf3b5100e7bcef0241e9aee1b9d117d9b292d80a1c03d2bd78a76439cc141c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Oxygen Radical Absorbance Capacity_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01A.csv",
+      "size_bytes": 1527,
+      "sha256": "5aaced8075fcc3d9a4b363328547643051d5c84ddebbb4586c7cf088431a80ab",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Oxygen Radical Absorbance Capacity_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01B.csv",
+      "size_bytes": 2136,
+      "sha256": "64f75b45ce66b97579c0c2cbe697a7e16c6cc0c371c0dcda417b17afb20bcf0a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Oxygen Radical Absorbance Capacity_Elemental-Phenolic-Anthocyanin-ORAC-VEG-03A.csv",
+      "size_bytes": 1528,
+      "sha256": "dfaf3b5100e7bcef0241e9aee1b9d117d9b292d80a1c03d2bd78a76439cc141c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Phenolic_Content_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01A.csv",
+      "size_bytes": 1527,
+      "sha256": "5aaced8075fcc3d9a4b363328547643051d5c84ddebbb4586c7cf088431a80ab",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Phenolic_Content_Elemental-Phenolic-Anthocyanin-ORAC-VEG-01B.csv",
+      "size_bytes": 2136,
+      "sha256": "64f75b45ce66b97579c0c2cbe697a7e16c6cc0c371c0dcda417b17afb20bcf0a",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/LSDS-109_Phenolic_Content_Elemental-Phenolic-Anthocyanin-ORAC-VEG-03A.csv",
+      "size_bytes": 1528,
+      "sha256": "dfaf3b5100e7bcef0241e9aee1b9d117d9b292d80a1c03d2bd78a76439cc141c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-745/OSD-745_dictionary_DataDictionary_OSD-745.csv",
+      "size_bytes": 7127,
+      "sha256": "b72333b8f47a8d9754b7e1656211d437406abc9e971d632c9f33e06794746940",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-780/LSDS-128_Plate Count_Aerobic_Plate_Count_TRANSFORMED.csv",
+      "size_bytes": 11708,
+      "sha256": "229a0d93fff866257bc431fb1d069011232750d4e09cd1883a5e4e56177e2a55",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-780/LSDS-128_Plate Count_Yeast_Mold_Plate_Count_Transformed.csv",
+      "size_bytes": 9106,
+      "sha256": "0170d2fbc1daaaea629c7b7a33c3c28a001991c40550eb24cf96da1dc90c8b1b",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_downloads/OSD-780/OSD-780_dictionary_DataDictionary_OSD-780.csv",
+      "size_bytes": 1012,
+      "sha256": "4ea878d266ad1f1388ba34646c08ec6667fd995623ae2750d996b166b7735c96",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/biology/osdr_challenge_processed_data_profile.json",
+      "size_bytes": 202193,
+      "sha256": "dbc2923f6cad26565a2ff3bf698e0b8497056d19986f2a8cfaf0a15d873d3351",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/biology/osdr_data_to_discovery_registry.json",
-      "size_bytes": 10864,
-      "sha256": "5f73de775062e15b14fcbfb53a01a110a72fb76ca7bf4c8fe359744deefd3938",
+      "size_bytes": 11904,
+      "sha256": "9f8097b03472f3334a09e0147d72344d5232af3306a9a21d27db4e8a3c823a1f",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -3505,8 +3667,8 @@
     },
     {
       "path": "scripts/download_osdr_d2d_tables.py",
-      "size_bytes": 12103,
-      "sha256": "e62d20325b38bb1c806a4883cbbe2c620f31a71839559d3501a4a80902f3a2ca",
+      "size_bytes": 11354,
+      "sha256": "07380a810390ee3a425cc5ee55c062e22c70b7326bdb61e7d3840ca51297098a",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -3709,8 +3871,8 @@
     },
     {
       "path": "scripts/profile_osdr_d2d_tables.py",
-      "size_bytes": 6812,
-      "sha256": "e82789c8697ea555c3a997356fe3e4249cb3fddba7c37d15fcff79d43fc3de69",
+      "size_bytes": 8378,
+      "sha256": "59c997f609f00170accd1dc02f3063b1343bf535a6d731521efdd1d77b23d9c7",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4147,8 +4309,8 @@
     },
     {
       "path": "docs/NASA_DATA_TO_DISCOVERY_DATA_PILOT.md",
-      "size_bytes": 2688,
-      "sha256": "ce041f7c0aba1b2a5b2f8c52821dcb20f6081c5cd6cf76bc5f0f9cb15c03159d",
+      "size_bytes": 4477,
+      "sha256": "fab0fdba850edd93622e28e4c5fcdf898ac9d3935e4fe7309ffb4005309462b9",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -5047,8 +5209,8 @@
     },
     {
       "path": "tests/test_osdr_d2d_processed_tables.py",
-      "size_bytes": 3175,
-      "sha256": "df835f50c2ff9ddb6e78845f1f3334b5392e0a35d4aa7abfa906cc7303114d56",
+      "size_bytes": 5459,
+      "sha256": "20fe3d2ae0c605ecd94f6f6af0a79f153fc3250359bf765566e733b52aacd415",
       "evidence_class_hint": "method_or_documentation"
     },
     {
