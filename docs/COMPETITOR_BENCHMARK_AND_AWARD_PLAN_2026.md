@@ -54,6 +54,28 @@ A large dataset or AI feature by itself is not a scientific result.
 - No JEPA/Prithvi inference is performed; no model accuracy or quantum advantage should be claimed.
 - Public GitHub availability is not evidence of partner adoption, global use or community impact.
 
+### Official 2025 Global Winner patterns and ANALOG-X adaptations
+
+NASA's official 18 December 2025 winners release describes these examples. The strategy below translates their patterns into the analogue-science domain; it does not assume that their solutions are directly comparable to this year's judging field.
+
+| 2025 category winner | NASA-described contribution | Transferable design pattern | ANALOG-X adaptation |
+|---|---|---|---|
+| **Best Use of Science — SpaceGenes+** | An interactive biology knowledge engine that helps researchers inspect molecular changes associated with radiation and microgravity. | Make specialised evidence navigable for a real researcher, not just a public dashboard. | ATFA experiment dossiers: each requirement, measurement, source, uncertainty, mismatch and next laboratory/field protocol in one inspectable path. |
+| **Best Use of Data — Resonant Exoplanets** | Automated analysis of large telescope/satellite data, including JWST spectra, for exoplanet signals and possible biosignatures. | Automate a difficult data-to-discovery workflow and preserve the path from raw observations to candidate output. | Quality-controlled HLS chips → Fmask → spectral summaries → candidate-window context → downloadable manifest and source provenance. Do not present indices as mineral detection. |
+| **Best Use of Technology — Twisters / SkySense** | NASA Earth observations and AI used for local weather analysis, risk assessment and safer activity windows. | Technology converts data into a timely decision, rather than adding AI for its own sake. | A later mission-window planner could combine site-level environmental context, lighting and equipment constraints, but only after source coverage, dates and uncertainty are validated. |
+| **Galactic Impact — Astro Sweepers** | Automated orbital-debris compliance and risk intelligence for resident space objects. | Translate research into an operationally meaningful risk/decision product. | A site-to-experiment readiness brief that explicitly says which rehearsals are supported, which are not, and what evidence mission teams would need next. |
+| **Best Mission Concept — PureFlow** | Interactive 3D habitat design and validation against space-weather threats and core life-support functions. | A plausible mission concept is a system with constraints and testable failure modes, not a visual mock-up. | Connect one Earth candidate to one experiment, CrewOps rehearsal, equipment list, measurement protocol, and non-transferable conditions. |
+| **Most Inspirational — Photonics Odyssey** | A human-centred satellite-internet infrastructure proposal aimed at underserved remote communities. | Tell a credible human-benefit story and explain who gains access or capability. | Focus on Pakistan's remote science environments and how open tools could help students/researchers learn planetary field methods; only report actual beneficiaries after a real pilot. |
+| **Best Storytelling — HerCode Space** | NASA heliophysics concepts taught through illustrations and a classroom-ready story. | Turn complex open data into a memorable, teachable narrative. | One seven-slide case: a Pakistan site, what the satellite sees, a misleading visual similarity, the measurement that resolves it, and what cannot be reproduced on the Moon/Mars. |
+| **Global Connection — Gaia+LEO** | An optimisation framework for co-designing orbital and terrestrial data-centre networks for AI/climate workloads. | A cross-domain technical problem becomes a shared international research framework. | Publish a consented, multilingual, multi-region candidate-review protocol; invite contributions only after privacy, provenance and adjudication rules are ready. |
+| **Art & Technology — Zumorroda-X** | Mini-games used to teach global agricultural adaptation to climate challenges. | Let an interactive creative experience teach a real data insight. | A small "analogue or false friend?" learning activity using real topographic/spectral examples and their evidence limits; not a synthetic score game. |
+| **Local Impact — QUEÑARIS** | Combined ecological research, satellite data, drones and AI for forest/water resilience in Arequipa. | Tie geospatial technology to a specific local need and measurable partner outcome. | Work with a Pakistani university/school/local research group on an authorised learning or field-data pilot; document participation, learning and any actual observations. |
+
+**Main lesson:** the winners did not simply display more data or more AI. They gave a defined user something actionable, made the science or system understandable, and connected the output to a real problem. For ANALOG-X, the core product remains the evidence chain from planetary reference to Earth candidate to mission experiment. The creative, mission, community and agentic layers should all reinforce that chain.
+
+Source: [NASA, 2025 NASA Space Apps Global Winners, published 18 December 2025](https://www.nasa.gov/learning-resources/stem-engagement-at-nasa/nasa-announces-2025-international-space-apps-challenge-global-winners/).
+
+
 ## Ten-category strategy
 
 The "current alignment" column is a project-team evidence read, not a probability or judge score.
