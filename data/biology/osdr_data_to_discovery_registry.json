@@ -12,7 +12,13 @@
     "optional_midpoint_deadline_utc": "2027-01-11T23:59:00Z",
     "track_priority": "space_crops",
     "note": "Public metadata inventory only; not a Phase 1 proposal or claim of submission/selection. The final proposal draft will be kept private until user submission because competition submissions must not have been previously published or distributed.",
-    "cash_prize_eligibility_note": "Entry/participation and cash-prize eligibility are distinct. Eligible adults resident in the permitted Territory may enter subject to sanctions/law. Cash prizes require U.S. citizenship or permanent residency. Foreign nationals may join qualifying U.S.-entity teams only through specified employee/owner (<50% foreign ownership)/contractor/full-time student routes with the required acknowledgement, and remain personally ineligible for prize money. Non-U.S. participants may be eligible for non-monetary recognition. Confirm actual route with DrivenData; not an individual eligibility determination."
+    "cash_prize_eligibility_note": "Full DrivenData rules distinguish entry/participation from cash-prize eligibility: eligible adults resident in the permitted Territory may enter subject to sanctions/law; individual cash-prize eligibility is limited to U.S. citizens/permanent residents; specified foreign nationals may join qualifying U.S.-entity teams under employee, qualifying owner (<50% foreign ownership), contractor or full-time student routes with a Foreign Participant Acknowledgement, but cannot personally receive cash. The public registration form separately describes eligibility as U.S. citizen/permanent resident or citizen of a FAR 52.225-5 designated country; the GSA lookup marks Pakistan as not designated. These statements are not perfectly aligned. Obtain written DrivenData confirmation for any Pakistan-based/non-U.S. route before preparing a submission. Not an individual legal determination.",
+    "registration_ambiguity": {
+      "registration_page_wording": "U.S. citizen/permanent resident or citizen of a country designated under FAR 52.225-5.",
+      "full_rules_wording": "Entry by eligible legal residents of the permitted Territory; cash prizes restricted to U.S. citizens/permanent residents, with specified foreign-national participation routes through qualifying U.S. entities.",
+      "gsa_designated_country_lookup": "Pakistan is marked not designated.",
+      "required_action": "Obtain written DrivenData confirmation of entry, team-member and non-monetary recognition eligibility before committing to submission."
+    }
   },
   "study_references_in_existing_registry": [
     "OSD-766",
@@ -45,7 +51,7 @@
         "Treatment"
       ],
       "mission_relevance": "Nutritional-quality endpoints from the VEG-04 crop programme, paired to OSD-780 microbiology only after sample/harvest/tissue IDs are reconciled.",
-      "inventory_state": "api_file_inventory_pending",
+      "inventory_state": "verified_file_inventory",
       "license_state": "must_verify_in_official_metadata_snapshot",
       "no_results_claimed": true,
       "interpretation_limits": [
@@ -53,7 +59,11 @@
         "Flight and ground controls have a 48-hour scheduling offset; preserve that design.",
         "Do not assume nutrition assay rows pair one-to-one with OSD-780 microbial samples without sample-ID and tissue reconciliation."
       ],
-      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
+      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending",
+      "inventory_verification": {
+        "status": "verified_file_inventory",
+        "declared_file_count": 22
+      }
     },
     {
       "id": "OSD-780",
@@ -81,7 +91,7 @@
         "Treatment"
       ],
       "mission_relevance": "Food-system microbiological quality and plant/hardware surface burden in the same VEG-04 programme as OSD-655 nutrition assays.",
-      "inventory_state": "api_file_inventory_pending",
+      "inventory_state": "verified_file_inventory",
       "license_state": "must_verify_in_official_metadata_snapshot",
       "no_results_claimed": true,
       "interpretation_limits": [
@@ -89,7 +99,11 @@
         "Separate leaf/plant and hardware-surface samples; do not pool their units.",
         "Cleaning treatment and harvest timing must be modeled explicitly."
       ],
-      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
+      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending",
+      "inventory_verification": {
+        "status": "verified_file_inventory",
+        "declared_file_count": 5
+      }
     },
     {
       "id": "OSD-412",
@@ -123,7 +137,7 @@
         "Spaceflight"
       ],
       "mission_relevance": "Independent multi-species leafy-green microbial and food-safety context; test whether tissue and crop identity dominate observed microbiome differences.",
-      "inventory_state": "api_file_inventory_pending",
+      "inventory_state": "verified_file_inventory",
       "license_state": "CC0-1.0_reported_on_NASA_OSDR_study_page",
       "no_results_claimed": true,
       "interpretation_limits": [
@@ -131,7 +145,11 @@
         "Leaf, root and growth-pillow samples must remain distinct.",
         "Do not interpret community composition as contamination or risk without culture/assay context."
       ],
-      "processing_state": "metadata_only_raw_fastq_not_downloaded"
+      "processing_state": "metadata_only_raw_fastq_not_downloaded",
+      "inventory_verification": {
+        "status": "verified_file_inventory",
+        "declared_file_count": 89
+      }
     },
     {
       "id": "OSD-745",
@@ -165,7 +183,7 @@
         "OSD-269"
       ],
       "mission_relevance": "Earlier lettuce crop nutrition and microbiology context for cross-payload external replication; separate experiment block from VEG-04 and VEG-05.",
-      "inventory_state": "api_file_inventory_pending",
+      "inventory_state": "verified_file_inventory",
       "license_state": "must_verify_in_official_metadata_snapshot",
       "no_results_claimed": true,
       "interpretation_limits": [
@@ -173,7 +191,11 @@
         "Map OSD-745 against related OSD-267/268/269 to avoid double-counting overlapping assay records.",
         "Treat as external replication/context, not as a matched control for VEG-04."
       ],
-      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
+      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending",
+      "inventory_verification": {
+        "status": "verified_file_inventory",
+        "declared_file_count": 55
+      }
     }
   ],
   "existing_studies_to_link": [
@@ -194,27 +216,32 @@
     "OSD-655 and OSD-780 share the VEG-04 programme but have different assays; link only by validated sample, harvest, flight/ground and tissue identifiers.",
     "OSD-766 and OSD-767 are VEG-05 tomato streams; they are not the same crop or payload as VEG-04.",
     "OSD-412 and OSD-745 are external study blocks; they are not pooled with VEG-04 without harmonized endpoints and power justification.",
-    "No nutrient, yield, microbial-safety or transcriptomic result is claimed by metadata discovery alone.",
     "The challenge proposal will use OSDR datasets only unless an external dataset meets the challenge's open-data and license rule.",
-    "The challenge permits disclosed AI use, including hosted generative AI; ANALOG-X's default analysis pipeline remains deterministic/local, and any AI assistance must be disclosed in every phase and comply with OSDR, tool and journal terms."
+    "The challenge permits disclosed AI use, including hosted generative AI; ANALOG-X's default analysis pipeline remains deterministic/local, and any AI assistance must be disclosed in every phase and comply with OSDR, tool and journal terms.",
+    "OSDR inventory completion is not equivalent to downloading or analysing the underlying science files; keep metadata, downloaded content and analysis states separate.",
+    "Do not use source-file row counts, duplicate filename aliases or data-dictionary rows as biological sample sizes.",
+    "Any cross-study synthesis must preserve crop, payload, assay, tissue, harvest, treatment and study design; standardise endpoints only after a documented semantic mapping."
   ],
   "output_contract": {
     "workflow": ".github/workflows/fetch-osdr-challenge-study-inventory.yml",
     "output_dir": "data/biology/osdr_challenge_api_snapshots/",
     "report": "data/biology/osdr_challenge_acquisition_report.json",
     "script": "scripts/fetch_osdr_metadata.py",
-    "analysis_status": "not_started_until_file_inventory_and_sample_mapping_are_verified"
+    "analysis_status": "metadata_and_file_inventory_verified; bounded_processed_tables_descriptively_profiled; biological_inference_not_started"
   },
   "ai_policy": {
     "solution_model_rule": "External pre-trained models used in the solution must have freely and publicly available weights, a licence permitting use, and must run without proprietary hosted inference APIs.",
     "project_default": "Use deterministic local analysis and optionally open-weight models run locally. Do not make a proprietary hosted inference API a dependency of the submitted scientific solution.",
-    "disclosure": "Disclose AI use in every phase, including model/tool, version, date, purpose and whether challenge data or derived statistics were supplied.",
-    "data_handling": "Do not send OSDR challenge data to hosted AI services unless DrivenData expressly confirms that specific use is permitted."
+    "disclosure": "Disclose tool/model name and version, date, purpose, whether used for coding/writing or data inference, and whether it received raw OSDR data or derived statistics in each phase.",
+    "data_handling": "Do not send raw OSDR challenge data to hosted AI services until the specific data use is confirmed as permitted by DrivenData, OSDR and the applicable tool terms.",
+    "problem_description": "The challenge problem description permits AI assistance with disclosure in each phase and subject to OSDR, tool and target-journal terms. This does not waive data licensing/handling constraints or the separate rule that pre-trained models used within the solution must have public weights, a suitable licence and a non-proprietary local execution path."
   },
   "processed_table_pilot": {
     "manifest": "data/biology/osdr_challenge_download_manifest.json",
     "profile": "data/biology/osdr_challenge_processed_data_profile.json",
-    "selected_file_count": 25,
+    "selected_file_reference_count": 25,
+    "unique_content_sha256_count": 16,
+    "duplicate_file_reference_count": 9,
     "total_downloaded_bytes": 72516,
     "selected_accessions": [
       "OSD-655",
@@ -222,6 +249,33 @@
       "OSD-780"
     ],
     "inference_started": false,
-    "interpretation": "Small processed CSV files downloaded with SHA-256 and descriptively profiled. No joins, pooled models, treatment effects, causal analyses or novel findings are claimed."
+    "limitations": [
+      "Identical-content aliases are not independent assays or replicates.",
+      "OSD-745 has 13 file references but four unique contents; 42 nonblank rows include 13 dictionary records and 29 assay sample records.",
+      "OSD-412 FASTQ files were not downloaded in this bounded pilot.",
+      "No cross-study treatment effects, causal analysis, food-safety determination or novel biological finding is claimed."
+    ],
+    "interpretation": "A bounded, checksum-verified processed-table subset has been descriptively profiled. The current profile is not an inferential biological analysis."
+  },
+  "acquisition_state": {
+    "report": "data/biology/osdr_challenge_acquisition_report.json",
+    "status": "complete",
+    "retrieved_at_utc": "2026-12-28T20:10:26Z",
+    "study_count": 4,
+    "study_count_captured": 4,
+    "total_file_references_discovered": 171,
+    "unclassified_accession_count": 0,
+    "note": "All four captured file inventories match their NASA-declared file counts; this verifies metadata/file discovery only, not science-file download or scientific validity."
+  },
+  "current_readiness": {
+    "status": "data_inventory_verified_bounded_subset_profiled_inference_pending",
+    "last_reconciled_utc": "2026-12-29",
+    "blockers": [
+      "Confirm per-study, per-payload and per-sample join semantics before cross-assay analysis.",
+      "Audit published findings to ensure any proposed result adds information beyond the source papers.",
+      "Pre-register primary endpoints and contrasts; plan precision/power using true experimental units.",
+      "Perform independent validation/replication with comparable OSDR cohorts where the assays support it.",
+      "Resolve participant eligibility and data-handling questions with DrivenData before final submission."
+    ]
   }
 }
