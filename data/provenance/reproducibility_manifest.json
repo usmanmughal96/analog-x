@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-28T19:50:00+00:00",
-  "repository_commit_before_manifest_commit": "62a3b80941e2570ac6538f7e2ac2e5ea79ddb7ed",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-28T19:57:49+00:00",
+  "repository_commit_before_manifest_commit": "d44f695a9001066e08ec50d8c03db25723d5c9b5",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,7 +37,7 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 674,
+  "file_count": 679,
   "source_registry_sha256": "49a2fd5c1bbd75c7ca3cfb45c14c3d0d0388066a41f9f8ee5d99660707704c43",
   "source_registry_records": [
     {
@@ -3032,7 +3032,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "74ca5fe7d1f771e288936388bd0c866cd05fe9f50ab21f6d25e4351580504d6c",
+      "sha256": "7f91fe70fc1a3116c32317e4e2a429da2cbedabcc2f78bb247f36c85bf68913d",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3504,6 +3504,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "scripts/download_osdr_d2d_tables.py",
+      "size_bytes": 12103,
+      "sha256": "e62d20325b38bb1c806a4883cbbe2c620f31a71839559d3501a4a80902f3a2ca",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "scripts/download_osdr_processed_data.py",
       "size_bytes": 9599,
       "sha256": "712edfe1a98fd77fc790b10140067ad5e5be60f18daa6bc87ad2333db1387e43",
@@ -3699,6 +3705,12 @@
       "path": "scripts/process_sentinel_evidence.py",
       "size_bytes": 13655,
       "sha256": "7d5ccb03b81d928661120dde795c31ff6c608fabe2a56539ac755ca67955b001",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "scripts/profile_osdr_d2d_tables.py",
+      "size_bytes": 6812,
+      "sha256": "e82789c8697ea555c3a997356fe3e4249cb3fddba7c37d15fcff79d43fc3de69",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -4134,6 +4146,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": "docs/NASA_DATA_TO_DISCOVERY_DATA_PILOT.md",
+      "size_bytes": 2688,
+      "sha256": "ce041f7c0aba1b2a5b2f8c52821dcb20f6081c5cd6cf76bc5f0f9cb15c03159d",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": "docs/NASA_DATA_TO_DISCOVERY_READINESS.md",
       "size_bytes": 5573,
       "sha256": "f9c75aaf81de14282a90166542af29bb1615e08192181cc05afab35be99d6271",
@@ -4518,6 +4536,12 @@
       "evidence_class_hint": "method_or_documentation"
     },
     {
+      "path": ".github/workflows/download-osdr-d2d-processed-tables.yml",
+      "size_bytes": 4975,
+      "sha256": "0535233097e41541635bb5684878d39243b569e34eeb67054736f6b5832751c4",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
       "path": ".github/workflows/environmental-screen.yml",
       "size_bytes": 11371,
       "sha256": "5c872a3d4cad7451bb71eefba4bcbb9402b4b8d4909e2275cfd031f26cddda77",
@@ -4825,8 +4849,8 @@
     },
     {
       "path": "tests/test_external_evidence_readiness.py",
-      "size_bytes": 6615,
-      "sha256": "cf649e97de756dbbd02bdc2ed9244b81dde383e0c8b8fc11905b2b7b5c68cebe",
+      "size_bytes": 6754,
+      "sha256": "b2355a64ccf3fdb6304fb03d528913de88e239813348954e58a96f871efc568d",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -5019,6 +5043,12 @@
       "path": "tests/test_osdr_biology_contract.py",
       "size_bytes": 4984,
       "sha256": "84048b573a04882422277b6d0a686076c3a5f1a172c88b647845f83a4df5abac",
+      "evidence_class_hint": "method_or_documentation"
+    },
+    {
+      "path": "tests/test_osdr_d2d_processed_tables.py",
+      "size_bytes": 3175,
+      "sha256": "df835f50c2ff9ddb6e78845f1f3334b5392e0a35d4aa7abfa906cc7303114d56",
       "evidence_class_hint": "method_or_documentation"
     },
     {
