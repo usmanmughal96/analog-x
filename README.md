@@ -54,14 +54,6 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 
 The screen narrows a research set; it does not certify planetary analogues. The 57 climate-proxy survivors are candidate leads, not validated analogues. Land-cover exclusions are heuristic triage outcomes, not false labels or model error. The data limitations, unresolved rows, uncertainty and scale boundaries are preserved in the detailed audit below.
 
-### Temporal evidence: metadata candidates versus processed pixel evidence
-
-The 2018–2026 HLS catalogue contains **6,646 site-search records / 5,691 unique scene IDs** across four Pakistan windows. A fixed-support design now identifies **108 site-season slots backed by 83 unique HLS granules** for Koh-i-Sultan, Chagai small playas and Hamun-i-Mashkel (3 sites × 9 season-years × 4 seasons). **25 granules are shared by Chagai and Hamun** because the same satellite acquisition covers both windows; the plan counts each granule once and preserves two separate site-specific extraction windows.
-
-This slate is **metadata-only**: the 83 unique reflectance acquisitions have not been downloaded or Fmask-decoded by this plan. Keep it separate from the existing **16-chip 2026 pixel-QA pilot** (1,572,864 reflectance-band pixel values; 262,144 Fmask pixels; 10/16 chips meet at least one descriptive-index reporting gate). In that pilot, Koh is 4/4 index-eligible, Chagai 4/4, Hamun 2/4 and Hispar 0/4. Hispar remains a separate cryosphere QA workstream because its current chips are strongly aerosol-limited; it is not rejected as an analogue candidate.
-
-The accompanying [sampling plan](data/pakistan/hls_multiyear_sampling_plan.json) lists every site-season slot and the source-granule reuse map. The [methods and process-transferability report](docs/TEMPORAL_EVIDENCE_AND_PROCESS_TRANSFERABILITY.md) explains how USGS flux, moisture, entrainment-threshold, topographic-change and sample/mineralogy data can be compared with orbital proxies without pretending they are interchangeable measurements. Neither this plan nor spectral indices changes Moon/Mars candidate rankings or closes the field/expert-validation gates.
-
 ### Four Pakistan field-rehearsal leads
 
 | Research environment | Rehearsal task | Evidence that would strengthen the case |

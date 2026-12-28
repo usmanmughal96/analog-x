@@ -64,7 +64,7 @@ jobs:
           assert "5 CC0 releases · 18 CSVs · 279,351 bytes" in readme
           sections = re.findall(r"<section\b[^>]*>([\s\S]*?)</section>", demo, flags=re.I)
           assert len(sections) == 7
-          assert "EXTERNAL UPDATE 26 DEC 2026" in demo
+          assert "EXTERNAL UPDATE 29 DEC 2026" in demo
           assert "0/6 exact optima" in demo
           assert "Space Intelligence:" in demo and "20 docs" in demo
           assert "published on `main`" in sciencebase
