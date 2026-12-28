@@ -27,6 +27,7 @@ class AgentProposalPackageTests(unittest.TestCase):
             "docs/../data/private.json",
             "scripts/validate_project.mjs",
             "scripts/package_agent_proposal.py",
+            "tests/test_agent_proposal.py",
         ):
             with self.subTest(path=path):
                 with self.assertRaises(ProposalError):
