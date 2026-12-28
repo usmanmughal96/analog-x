@@ -93,6 +93,19 @@ class D2DDownloadPolicyTests(unittest.TestCase):
         self.assertEqual(len(aliases), 1)
         self.assertEqual(aliases[0]["canonical_content_reference"]["file_name"], "ORAC_01A.csv")
 
+
+    def test_existing_d2d_subset_profiles_actual_nonblank_rows_and_duplicate_hashes(self):
+        from scripts.profile_osdr_d2d_tables import build_profile
+        profile = build_profile()
+        self.assertEqual(profile["file_reference_count"], 25)
+        self.assertEqual(profile["unique_content_sha256_count"], 16)
+        self.assertEqual(profile["duplicate_file_reference_count"], 9)
+        self.assertEqual(profile["study_count"], 3)
+        self.assertEqual(profile["per_study_record_profile"]["OSD-745"]["file_reference_count"], 13)
+        self.assertEqual(profile["per_study_record_profile"]["OSD-745"]["unique_content_count"], 3)
+        self.assertEqual(profile["per_study_record_profile"]["OSD-745"]["nonblank_data_rows"], 29)
+        self.assertEqual(profile["per_study_record_profile"]["OSD-745"]["physical_data_rows"], 144)
+
     def test_csv_profile_reports_missingness_and_numeric_range_without_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "small.csv"
