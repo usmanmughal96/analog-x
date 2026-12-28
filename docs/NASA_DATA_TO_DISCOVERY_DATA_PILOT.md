@@ -10,13 +10,13 @@ The public OSDR inventory contains four accessions:
 - OSD-412 (VEG-03D multi-species leafy-green 16S): 89 file references, mostly raw paired-end FASTQ; not downloaded in this pilot.
 - OSD-745 (VEG-01A / VEG-01B / VEG-03A lettuce nutrition): 55 file references.
 
-The pilot acquired 25 visible, non-restricted CSV references (72,516 bytes) from OSD-655, OSD-780 and OSD-745. Every file has a source URL, exact byte count and SHA-256. SHA-256 groups byte-identical aliases: several differently named OSD-745 assay exports for a payload are the same combined nutrition table. The manifest retains all 25 source references but separately reports unique byte-content groups and aliases; identical bytes are not independent assays or replications.
+The pilot acquired 25 visible, non-restricted CSV references (72,516 bytes) from OSD-655, OSD-780 and OSD-745. Every file has a source URL, exact byte count and SHA-256. SHA-256 grouping found 16 unique content files and 9 duplicate filename references. OSD-745 retains 13 source filenames but only four unique byte contents: one dictionary and one combined nutrition table for each payload. The same combined table is referenced under four assay names; these aliases are not independent assays or replications.
 
 ## Profile corrections before inference
 
 The initial profile counted source blank placeholder rows as data rows. The revised profiler reports physical data rows (including placeholders), nonblank sample records (used for summaries), blank placeholder row counts, missingness, nonnumeric cells and normalised unnamed/duplicate headers.
 
-This distinction matters in the OSD-745 files: the VEG-01A source contains 50 physical data rows but only 5 nonblank samples; VEG-01B contains 58 physical data rows but only 12 nonblank samples; VEG-03A contains 12 nonblank samples. Do not use physical line counts as biological sample sizes. The actual profile is the current machine-readable source of truth.
+This distinction matters in the OSD-745 files: the VEG-01A source contains 50 physical data rows but only 5 nonblank samples; VEG-01B contains 58 physical data rows but only 12 nonblank samples; VEG-03A contains 12 nonblank samples. Do not use physical line counts as biological sample sizes. After content deduplication, OSD-745 has 42 nonblank rows across its four unique contents (13 dictionary rows plus 5 VEG-01A, 12 VEG-01B and 12 VEG-03A sample rows); the combined tables have 133 physical data rows. The actual profile is the current machine-readable source of truth.
 
 ## Why these studies must remain separate
 
