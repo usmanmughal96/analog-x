@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X NASA Data to Discovery supplementary study inventory",
   "generated_at_utc": "2026-12-29",
-  "status": "metadata_discovery_inventory_pending_api_snapshot",
+  "status": "four_study_metadata_verified_bounded_processed_table_subset_downloaded_and_profiled_inference_pending",
   "challenge": {
     "name": "NASA Data to Discovery: Advancing Space Crops & Astronaut Health",
     "official_page": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
@@ -52,7 +52,8 @@
         "VEG-04A is a single terminal harvest; VEG-04B uses repeated harvest/regrowth and is a different experiment block.",
         "Flight and ground controls have a 48-hour scheduling offset; preserve that design.",
         "Do not assume nutrition assay rows pair one-to-one with OSD-780 microbial samples without sample-ID and tissue reconciliation."
-      ]
+      ],
+      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
     },
     {
       "id": "OSD-780",
@@ -87,7 +88,8 @@
         "Plate counts measure culturable burden under the study method; they are not proof of pathogen presence/absence or a food safety certification.",
         "Separate leaf/plant and hardware-surface samples; do not pool their units.",
         "Cleaning treatment and harvest timing must be modeled explicitly."
-      ]
+      ],
+      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
     },
     {
       "id": "OSD-412",
@@ -128,7 +130,8 @@
         "Three crop species and two harvests are not exchangeable sample units.",
         "Leaf, root and growth-pillow samples must remain distinct.",
         "Do not interpret community composition as contamination or risk without culture/assay context."
-      ]
+      ],
+      "processing_state": "metadata_only_raw_fastq_not_downloaded"
     },
     {
       "id": "OSD-745",
@@ -169,7 +172,8 @@
         "Separate VEG-01A hardware, crop schedule, assay and harvest design; do not merge raw values directly with VEG-04.",
         "Map OSD-745 against related OSD-267/268/269 to avoid double-counting overlapping assay records.",
         "Treat as external replication/context, not as a matched control for VEG-04."
-      ]
+      ],
+      "processing_state": "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
     }
   ],
   "existing_studies_to_link": [
@@ -206,5 +210,18 @@
     "organizer_clarification": "DrivenData organiser reply on 16 December 2026 states hosted AI tools may be used for the challenge, including with public OSDR data.",
     "rules_interaction": "The external-data rule prohibits uploading competition data to hosted models unless expressly authorised. The problem description provides an express AI-use allowance, but a public 23 December 2026 forum thread seeks further clarification of the data-level boundary; keep the scientific pipeline deterministic/local unless a hosted analysis use is clearly documented and compliant.",
     "project_default": "Use local deterministic scripts for statistical analysis; hosted AI may support coding and writing with complete disclosure. Do not make a hosted inference API a required part of the analysis."
+  },
+  "processed_table_pilot": {
+    "manifest": "data/biology/osdr_challenge_download_manifest.json",
+    "profile": "data/biology/osdr_challenge_processed_data_profile.json",
+    "selected_file_count": 25,
+    "total_downloaded_bytes": 72516,
+    "selected_accessions": [
+      "OSD-655",
+      "OSD-745",
+      "OSD-780"
+    ],
+    "inference_started": false,
+    "interpretation": "Small processed CSV files downloaded with SHA-256 and descriptively profiled. No joins, pooled models, treatment effects, causal analyses or novel findings are claimed."
   }
 }
