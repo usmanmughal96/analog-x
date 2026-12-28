@@ -1553,6 +1553,135 @@
       "site_pairs_with_shared_candidate_scenes": 0,
       "state": "metadata_only",
       "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/"
+    },
+    {
+      "actual_season_years": [
+        2026
+      ],
+      "artifacts": [
+        ".github/workflows/hls-candidate-chip-pilot.yml",
+        "data/pakistan/hls_candidate_chip_manifest.json",
+        "data/pakistan/hls_candidate_chip_sample.npz",
+        "docs/HLS_TEMPORAL_INVENTORY.md",
+        "scripts/process_hls_candidate_chips.py",
+        "tests/test_hls_candidate_chips.py"
+      ],
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_count": 16,
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "coverage": "Four Pakistan reference windows; 16 mirror-available HLS L30/S30 granules across DJF/MAM/JJA/SON; actual season-years [2026]; 5 logged same-site/tile/collection/season mirror substitutions",
+      "data_type": "Small 128x128 30 m multi-band surface-reflectance and Fmask chip arrays",
+      "id": "microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "last_retrieved_utc": "2026-12-28T18:56:07+00:00",
+      "limitations": [
+        "This is a bounded 16-scene chip pilot, not a representative HLS time series or a validated Earth analogue dataset.",
+        "Each 128x128 chip is centred on a representative site coordinate, not a surveyed sample polygon or instrument footprint.",
+        "Cloud, cloud-adjacency and cloud-shadow pixels are excluded from the clear-observation reflectance arrays; snow and water are retained as separate masks.",
+        "Scene-level cloud metadata is not a pixel-level Fmask fraction; pixel QA is measured separately in the manifest.",
+        "Aerosol levels are decoded and reported but not automatically excluded; high aerosol may affect reflectance quality.",
+        "No independent field labels, field measurements, reviewer decisions, JEPA/Prithvi inference or analogue accuracy claims are produced.",
+        "Source COGs are accessed by short-lived SAS-signed HTTPS range reads; full source tiles and signed tokens are not stored in the repository.",
+        "Preserve the original NASA HLS v2.0 dataset citation; Microsoft Planetary Computer is a hosting/access route, not a new science source."
+      ],
+      "mirror_fallback_count": 5,
+      "mirror_fallbacks": [
+        {
+          "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+          "requested_scene_id": "HLS.L30.T41RMN.2026063T062011.v2.0",
+          "season": "MAM",
+          "selected_date": "2026-04-05",
+          "selected_scene_id": "HLS.L30.T41RMN.2026095T061951.v2.0",
+          "site_id": "koh"
+        },
+        {
+          "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+          "requested_scene_id": "HLS.L30.T41RMN.2026247T062011.v2.0",
+          "season": "SON",
+          "selected_date": "2026-09-12",
+          "selected_scene_id": "HLS.L30.T41RMN.2026255T062006.v2.0",
+          "site_id": "koh"
+        },
+        {
+          "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+          "requested_scene_id": "HLS.S30.T41RMM.2026246T062629.v2.0",
+          "season": "SON",
+          "selected_date": "2026-09-13",
+          "selected_scene_id": "HLS.S30.T41RMM.2026256T062629.v2.0",
+          "site_id": "chagai_small_playas"
+        },
+        {
+          "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+          "requested_scene_id": "HLS.L30.T41RMM.2026087T062034.v2.0",
+          "season": "MAM",
+          "selected_date": "2026-04-05",
+          "selected_scene_id": "HLS.L30.T41RMM.2026095T062014.v2.0",
+          "site_id": "hamun_i_mashkel"
+        },
+        {
+          "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+          "requested_scene_id": "HLS.L30.T41RMM.2026247T062035.v2.0",
+          "season": "SON",
+          "selected_date": "2026-09-05",
+          "selected_scene_id": "HLS.L30.T41RMM.2026248T061417.v2.0",
+          "site_id": "hamun_i_mashkel"
+        }
+      ],
+      "name": "Bounded NASA HLS v2.0 seasonal reflectance and Fmask chip pilot",
+      "processed_fmask_pixels": 262144,
+      "processed_reflectance_pixels": 1572864,
+      "provider": "Microsoft Planetary Computer Azure mirror of NASA LP DAAC HLS v2.0",
+      "resolution": "30 m; four 128x128 windows per site, six common spectral bands plus Fmask masks",
+      "state": "partially_processed",
+      "unique_scene_ids": 16,
+      "url": "https://planetarycomputer.microsoft.com/dataset/group/hls2"
+    },
+    {
+      "artifacts": [
+        ".github/workflows/hls-candidate-chip-pilot.yml",
+        "data/pakistan/hls_candidate_chip_manifest.json",
+        "data/pakistan/hls_candidate_chip_sample.npz",
+        "data/pakistan/hls_candidate_chip_spectral_summary.json",
+        "docs/HLS_TEMPORAL_INVENTORY.md",
+        "scripts/analyze_hls_candidate_chip_indices.py",
+        "tests/test_hls_candidate_chip_indices.py"
+      ],
+      "chip_count": 16,
+      "coverage": "Four Pakistan reference-coordinate windows; 16 HLS seasonal scene chips",
+      "data_type": "Per-chip descriptive NDVI, NDWI, NDSI and BSI summaries from QA-screened HLS reflectance arrays",
+      "id": "analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "indices": [
+        "NDVI",
+        "NDWI",
+        "NDSI",
+        "BSI"
+      ],
+      "last_retrieved_utc": "2026-12-28T18:56:07+00:00",
+      "limitations": [
+        "Only 16 bounded 128x128 chips from one season-year are represented; this is not a representative multi-year time series.",
+        "Chips are centred on representative reference coordinates, not surveyed field boundaries or instrument footprints.",
+        "Five scene substitutions are logged same-site/tile/collection/season mirror-availability fallbacks; selected acquisition dates are not necessarily identical to the original CMR request.",
+        "High-aerosol Fmask pixels are excluded from primary indices; remaining medium/low aerosol and atmospheric-correction uncertainty remain.",
+        "Indices are descriptive surface-reflectance proxies, not mineralogy, soil chemistry, moisture ground truth, snow-depth estimates or analogue classifications.",
+        "No JEPA/Prithvi inference, task-specific labels, field measurements, expert decisions or analogue-accuracy claims are produced.",
+        "The 25% chip-pixel screen is a conservative reporting gate for this pilot, not a validated scientific threshold."
+      ],
+      "name": "ANALOG-X quality-screened descriptive HLS spectral-index pilot",
+      "provider": "NASA LP DAAC HLS v2.0 via Microsoft Planetary Computer Azure COG mirror",
+      "quality_rule": "High-aerosol Fmask pixels excluded from primary indices; low sample counts are explicitly withheld from descriptive screening.",
+      "resolution": "30 m pixels; 128x128 chips; 3.84 km chip support",
+      "state": "partially_processed",
+      "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ANALOG-X Evidence Provenance Graph",
   "status": "source_registry_artifact_links_only",
-  "source_registry_git_blob_sha1": "340c1328864029d423b79c7b2be2d5d8875d042a",
+  "source_registry_git_blob_sha1": "a515d0b47463d9f73e554377e4bba0a893103380",
   "source_state_definitions": {
     "browse_only": "Visual reconnaissance preview; not a calibrated quantitative science array.",
     "field_observed_unreviewed": "Field observation was captured but has not passed independent review.",
@@ -16,10 +16,10 @@
     "withheld_pending_qa": "A field is withheld because source QA or interpretation is incomplete."
   },
   "summary": {
-    "source_count": 65,
-    "artifact_count": 132,
-    "edge_count": 189,
-    "present_artifact_count": 132,
+    "source_count": 67,
+    "artifact_count": 140,
+    "edge_count": 202,
+    "present_artifact_count": 140,
     "missing_artifact_count": 0,
     "claim_nodes_created": 0,
     "inferred_supports_or_contradicts_edges": 0
@@ -1418,12 +1418,71 @@
       "source_registry_path": "data/source_registry.json"
     },
     {
+      "id": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "type": "source",
+      "source_id": "microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "name": "Bounded NASA HLS v2.0 seasonal reflectance and Fmask chip pilot",
+      "provider": "Microsoft Planetary Computer Azure mirror of NASA LP DAAC HLS v2.0",
+      "evidence_state": "partially_processed",
+      "evidence_state_definition": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record.",
+      "data_type": "Small 128x128 30 m multi-band surface-reflectance and Fmask chip arrays",
+      "resolution": "30 m; four 128x128 windows per site, six common spectral bands plus Fmask masks",
+      "coverage": "Four Pakistan reference windows; 16 mirror-available HLS L30/S30 granules across DJF/MAM/JJA/SON; actual season-years [2026]; 5 logged same-site/tile/collection/season mirror substitutions",
+      "url": "https://planetarycomputer.microsoft.com/dataset/group/hls2",
+      "doi_or_identifier": null,
+      "limitations": [
+        "This is a bounded 16-scene chip pilot, not a representative HLS time series or a validated Earth analogue dataset.",
+        "Each 128x128 chip is centred on a representative site coordinate, not a surveyed sample polygon or instrument footprint.",
+        "Cloud, cloud-adjacency and cloud-shadow pixels are excluded from the clear-observation reflectance arrays; snow and water are retained as separate masks.",
+        "Scene-level cloud metadata is not a pixel-level Fmask fraction; pixel QA is measured separately in the manifest.",
+        "Aerosol levels are decoded and reported but not automatically excluded; high aerosol may affect reflectance quality.",
+        "No independent field labels, field measurements, reviewer decisions, JEPA/Prithvi inference or analogue accuracy claims are produced.",
+        "Source COGs are accessed by short-lived SAS-signed HTTPS range reads; full source tiles and signed tokens are not stored in the repository.",
+        "Preserve the original NASA HLS v2.0 dataset citation; Microsoft Planetary Computer is a hosting/access route, not a new science source."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
+      "id": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "type": "source",
+      "source_id": "analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "name": "ANALOG-X quality-screened descriptive HLS spectral-index pilot",
+      "provider": "NASA LP DAAC HLS v2.0 via Microsoft Planetary Computer Azure COG mirror",
+      "evidence_state": "partially_processed",
+      "evidence_state_definition": "A bounded subset of source records, candidate windows, tiles or summary products was retrieved/decoded and is represented in committed artifacts; coverage/completeness remains partial and must be read from the individual source record.",
+      "data_type": "Per-chip descriptive NDVI, NDWI, NDSI and BSI summaries from QA-screened HLS reflectance arrays",
+      "resolution": "30 m pixels; 128x128 chips; 3.84 km chip support",
+      "coverage": "Four Pakistan reference-coordinate windows; 16 HLS seasonal scene chips",
+      "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/",
+      "doi_or_identifier": null,
+      "limitations": [
+        "Only 16 bounded 128x128 chips from one season-year are represented; this is not a representative multi-year time series.",
+        "Chips are centred on representative reference coordinates, not surveyed field boundaries or instrument footprints.",
+        "Five scene substitutions are logged same-site/tile/collection/season mirror-availability fallbacks; selected acquisition dates are not necessarily identical to the original CMR request.",
+        "High-aerosol Fmask pixels are excluded from primary indices; remaining medium/low aerosol and atmospheric-correction uncertainty remain.",
+        "Indices are descriptive surface-reflectance proxies, not mineralogy, soil chemistry, moisture ground truth, snow-depth estimates or analogue classifications.",
+        "No JEPA/Prithvi inference, task-specific labels, field measurements, expert decisions or analogue-accuracy claims are produced.",
+        "The 25% chip-pixel screen is a conservative reporting gate for this pilot, not a validated scientific threshold."
+      ],
+      "source_registry_path": "data/source_registry.json"
+    },
+    {
       "id": "artifact:.github/workflows/era5-climate-crosscheck.yml",
       "type": "artifact",
       "path": ".github/workflows/era5-climate-crosscheck.yml",
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "ec8bbd50ed9c32d42bf3e618c2a7f42ac8b1c15c",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:.github/workflows/hls-candidate-chip-pilot.yml",
+      "type": "artifact",
+      "path": ".github/workflows/hls-candidate-chip-pilot.yml",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "9965690a9de54322cea42fa318b2973af390315b",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -1933,8 +1992,38 @@
       "path": "data/pakistan",
       "availability": "present",
       "git_object_type": "tree",
-      "git_object_sha1": "f0940452ef9422c6aaa7900dc451a58b3f2effee",
-      "descendant_file_count": 22,
+      "git_object_sha1": "215fa72e6a70a12b6d73747405fe9cdf70868a85",
+      "descendant_file_count": 25,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/pakistan/hls_candidate_chip_manifest.json",
+      "type": "artifact",
+      "path": "data/pakistan/hls_candidate_chip_manifest.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "450f0a9f4859fcb3aad2e6a1bff32137d0838f7e",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/pakistan/hls_candidate_chip_sample.npz",
+      "type": "artifact",
+      "path": "data/pakistan/hls_candidate_chip_sample.npz",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "5a316747995c0f1bdf06fc8c98c1d3a2eb606fcb",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:data/pakistan/hls_candidate_chip_spectral_summary.json",
+      "type": "artifact",
+      "path": "data/pakistan/hls_candidate_chip_spectral_summary.json",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "b825dd3f62e5188797d80491aef770cc2d9bee7b",
+      "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
@@ -2588,6 +2677,16 @@
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
     {
+      "id": "artifact:scripts/analyze_hls_candidate_chip_indices.py",
+      "type": "artifact",
+      "path": "scripts/analyze_hls_candidate_chip_indices.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "f04cd2c5a91042d185f3b6c6133e37d68b31bb70",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
       "id": "artifact:scripts/audit_meda_catalog.py",
       "type": "artifact",
       "path": "scripts/audit_meda_catalog.py",
@@ -2634,6 +2733,16 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "d41c848c546dc68e45b598fffe67c3b2b6a11a34",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:scripts/process_hls_candidate_chips.py",
+      "type": "artifact",
+      "path": "scripts/process_hls_candidate_chips.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "6d81766089fac7db6965cce7bc0ad3d25802e8c3",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -2694,6 +2803,26 @@
       "availability": "present",
       "git_object_type": "blob",
       "git_object_sha1": "94f06b456ec252719b8bcd76eba9ab43d8cb6732",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/test_hls_candidate_chip_indices.py",
+      "type": "artifact",
+      "path": "tests/test_hls_candidate_chip_indices.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "5de8aed7c5ab10b5399d69014944d6ea56334451",
+      "descendant_file_count": 1,
+      "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
+    },
+    {
+      "id": "artifact:tests/test_hls_candidate_chips.py",
+      "type": "artifact",
+      "path": "tests/test_hls_candidate_chips.py",
+      "availability": "present",
+      "git_object_type": "blob",
+      "git_object_sha1": "dffd79747af256c29b1d759b9bb41815c1bf6004",
       "descendant_file_count": 1,
       "checksum_semantics": "Git object SHA-1 identifies the repository blob/tree; it is not a SHA-256 checksum of raw scientific pixels."
     },
@@ -4059,6 +4188,97 @@
       "id": "declares:nasa_hls_v2_temporal_inventory:tests/test_hls_temporal_inventory.py",
       "from": "source:nasa_hls_v2_temporal_inventory",
       "to": "artifact:tests/test_hls_temporal_inventory.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:microsoft_planetary_computer_hls_candidate_chip_pilot:.github/workflows/hls-candidate-chip-pilot.yml",
+      "from": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "to": "artifact:.github/workflows/hls-candidate-chip-pilot.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:microsoft_planetary_computer_hls_candidate_chip_pilot:data/pakistan/hls_candidate_chip_manifest.json",
+      "from": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "to": "artifact:data/pakistan/hls_candidate_chip_manifest.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:microsoft_planetary_computer_hls_candidate_chip_pilot:data/pakistan/hls_candidate_chip_sample.npz",
+      "from": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "to": "artifact:data/pakistan/hls_candidate_chip_sample.npz",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:microsoft_planetary_computer_hls_candidate_chip_pilot:docs/HLS_TEMPORAL_INVENTORY.md",
+      "from": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "to": "artifact:docs/HLS_TEMPORAL_INVENTORY.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:microsoft_planetary_computer_hls_candidate_chip_pilot:scripts/process_hls_candidate_chips.py",
+      "from": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "to": "artifact:scripts/process_hls_candidate_chips.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:microsoft_planetary_computer_hls_candidate_chip_pilot:tests/test_hls_candidate_chips.py",
+      "from": "source:microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "to": "artifact:tests/test_hls_candidate_chips.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:.github/workflows/hls-candidate-chip-pilot.yml",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:.github/workflows/hls-candidate-chip-pilot.yml",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:data/pakistan/hls_candidate_chip_manifest.json",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:data/pakistan/hls_candidate_chip_manifest.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:data/pakistan/hls_candidate_chip_sample.npz",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:data/pakistan/hls_candidate_chip_sample.npz",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:data/pakistan/hls_candidate_chip_spectral_summary.json",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:data/pakistan/hls_candidate_chip_spectral_summary.json",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:docs/HLS_TEMPORAL_INVENTORY.md",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:docs/HLS_TEMPORAL_INVENTORY.md",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:scripts/analyze_hls_candidate_chip_indices.py",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:scripts/analyze_hls_candidate_chip_indices.py",
+      "relationship": "declares_artifact",
+      "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
+    },
+    {
+      "id": "declares:analogx_hls_v2_quality_screened_spectral_index_pilot:tests/test_hls_candidate_chip_indices.py",
+      "from": "source:analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "to": "artifact:tests/test_hls_candidate_chip_indices.py",
       "relationship": "declares_artifact",
       "semantics": "The source registry associates this source record with this repository path. This edge does not assert that the artifact independently validates a scientific claim."
     }

@@ -5,7 +5,7 @@
   "status": "model_catalogue_ready_input_and_evaluation_gates_block_inference",
   "source_fingerprints": {
     "model_registry_git_blob_sha1": "d8c6bfde60808e97f8adc07c51b481b214df71ae",
-    "source_registry_git_blob_sha1": "340c1328864029d423b79c7b2be2d5d8875d042a",
+    "source_registry_git_blob_sha1": "a515d0b47463d9f73e554377e4bba0a893103380",
     "sentinel2_inventory_git_blob_sha1": "437fbf120cbd833c13d32fa14e42fe35c17eb543",
     "independent_label_inventory_git_blob_sha1": "dc5816a0eabb30834d591df4b5b7caee37227bab"
   },
@@ -64,26 +64,42 @@
     ],
     "hls_candidate_chip_pilot": {
       "path": "data/pakistan/hls_candidate_chip_manifest.json",
-      "present": false,
-      "status": null,
-      "chip_count": 0,
-      "unique_scene_ids": 0,
-      "chip_shape": null,
-      "band_names": [],
-      "processed_reflectance_pixels": 0,
-      "processed_fmask_pixels": 0,
-      "fmask_decoded": false,
+      "present": true,
+      "status": "partially_processed",
+      "chip_count": 16,
+      "unique_scene_ids": 16,
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "processed_reflectance_pixels": 1572864,
+      "processed_fmask_pixels": 262144,
+      "fmask_decoded": true,
       "jepa_or_prithvi_inference_runs": 0,
       "interpretation": "Separate bounded pixel-processing pilot; not a validated seasonal time series, field observation, task-specific expert label or model-performance result."
     },
     "hls_spectral_index_pilot": {
       "path": "data/pakistan/hls_candidate_chip_spectral_summary.json",
-      "present": false,
-      "status": null,
-      "chip_count": 0,
-      "unique_scene_ids": 0,
-      "indices": [],
-      "chips_with_at_least_one_index_eligible": 0,
+      "present": true,
+      "status": "partially_processed_descriptive_spectral_index_pilot",
+      "chip_count": 16,
+      "unique_scene_ids": 16,
+      "indices": [
+        "NDVI",
+        "NDWI",
+        "NDSI",
+        "BSI"
+      ],
+      "chips_with_at_least_one_index_eligible": 10,
       "interpretation": "Per-scene descriptive indices with high-aerosol exclusion and minimum valid-pixel reporting gate; not a classifier, mineral map, field validation or analogue verdict."
     },
     "hls_temporal_metadata_inventory": {

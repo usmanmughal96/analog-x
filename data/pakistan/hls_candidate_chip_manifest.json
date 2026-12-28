@@ -1,0 +1,2726 @@
+{
+  "access_method": {
+    "asset_access": "Planetary Computer SAS-signed Azure COG HTTPS range reads",
+    "catalogue": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "full_tile_cogs_downloaded": false,
+    "full_tile_cogs_note": "Only bounded 128x128 windows were read from the COG assets.",
+    "requires_earthdata_login_secret_in_repository": false
+  },
+  "chips": [
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2025/12/22/HLS.L30.T41RMN.2025356T062040.v2.0/HLS.L30.T41RMN.2025356T062040.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2025/12/22/HLS.L30.T41RMN.2025356T062040.v2.0/HLS.L30.T41RMN.2025356T062040.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2025/12/22/HLS.L30.T41RMN.2025356T062040.v2.0/HLS.L30.T41RMN.2025356T062040.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2025/12/22/HLS.L30.T41RMN.2025356T062040.v2.0/HLS.L30.T41RMN.2025356T062040.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2025/12/22/HLS.L30.T41RMN.2025356T062040.v2.0/HLS.L30.T41RMN.2025356T062040.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2025/12/22/HLS.L30.T41RMN.2025356T062040.v2.0/HLS.L30.T41RMN.2025356T062040.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "koh__djf",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2025-12-22",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          478590.0,
+          3217170.0,
+          482430.0,
+          3221010.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          478590.0,
+          0.0,
+          -30.0,
+          3221010.0
+        ]
+      },
+      "latitude": 29.1,
+      "longitude": 62.8,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 0.701721,
+        "clear_land_pixels": 11497,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.0,
+        "high_aerosol_pixels": 0,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.298279,
+        "water_pixels": 4887
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMN.2025356T062040.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMN.2025356T062040.v2.0",
+      "scene_id": "HLS.L30.T41RMN.2025356T062040.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "DJF",
+      "season_year": 2026,
+      "site_id": "koh",
+      "site_name": "Koh-i-Sultan / Chagai",
+      "tile_id": "T41RMN"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/04/05/HLS.L30.T41RMN.2026095T061951.v2.0/HLS.L30.T41RMN.2026095T061951.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/04/05/HLS.L30.T41RMN.2026095T061951.v2.0/HLS.L30.T41RMN.2026095T061951.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/04/05/HLS.L30.T41RMN.2026095T061951.v2.0/HLS.L30.T41RMN.2026095T061951.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/04/05/HLS.L30.T41RMN.2026095T061951.v2.0/HLS.L30.T41RMN.2026095T061951.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/04/05/HLS.L30.T41RMN.2026095T061951.v2.0/HLS.L30.T41RMN.2026095T061951.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/04/05/HLS.L30.T41RMN.2026095T061951.v2.0/HLS.L30.T41RMN.2026095T061951.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "koh__mam",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2026-04-05",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          478590.0,
+          3217170.0,
+          482430.0,
+          3221010.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          478590.0,
+          0.0,
+          -30.0,
+          3221010.0
+        ]
+      },
+      "latitude": 29.1,
+      "longitude": 62.8,
+      "mirror_fallback_applied": true,
+      "mirror_fallback_options_checked": 12,
+      "mirror_fallback_reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+      "pixel_quality": {
+        "clear_land_fraction": 0.954956,
+        "clear_land_pixels": 15646,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.000366,
+        "high_aerosol_pixels": 6,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.045044,
+        "water_pixels": 738
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMN.2026095T061951.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMN.2026063T062011.v2.0",
+      "scene_id": "HLS.L30.T41RMN.2026095T061951.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "MAM",
+      "season_year": 2026,
+      "site_id": "koh",
+      "site_name": "Koh-i-Sultan / Chagai",
+      "tile_id": "T41RMN"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/06/08/HLS.L30.T41RMN.2026159T061920.v2.0/HLS.L30.T41RMN.2026159T061920.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/06/08/HLS.L30.T41RMN.2026159T061920.v2.0/HLS.L30.T41RMN.2026159T061920.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/06/08/HLS.L30.T41RMN.2026159T061920.v2.0/HLS.L30.T41RMN.2026159T061920.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/06/08/HLS.L30.T41RMN.2026159T061920.v2.0/HLS.L30.T41RMN.2026159T061920.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/06/08/HLS.L30.T41RMN.2026159T061920.v2.0/HLS.L30.T41RMN.2026159T061920.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/06/08/HLS.L30.T41RMN.2026159T061920.v2.0/HLS.L30.T41RMN.2026159T061920.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "koh__jja",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2026-06-08",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          478590.0,
+          3217170.0,
+          482430.0,
+          3221010.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          478590.0,
+          0.0,
+          -30.0,
+          3221010.0
+        ]
+      },
+      "latitude": 29.1,
+      "longitude": 62.8,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 0.989441,
+        "clear_land_pixels": 16211,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.0,
+        "high_aerosol_pixels": 0,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.010559,
+        "water_pixels": 173
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMN.2026159T061920.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMN.2026159T061920.v2.0",
+      "scene_id": "HLS.L30.T41RMN.2026159T061920.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "JJA",
+      "season_year": 2026,
+      "site_id": "koh",
+      "site_name": "Koh-i-Sultan / Chagai",
+      "tile_id": "T41RMN"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/09/12/HLS.L30.T41RMN.2026255T062006.v2.0/HLS.L30.T41RMN.2026255T062006.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/09/12/HLS.L30.T41RMN.2026255T062006.v2.0/HLS.L30.T41RMN.2026255T062006.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/09/12/HLS.L30.T41RMN.2026255T062006.v2.0/HLS.L30.T41RMN.2026255T062006.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/09/12/HLS.L30.T41RMN.2026255T062006.v2.0/HLS.L30.T41RMN.2026255T062006.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/09/12/HLS.L30.T41RMN.2026255T062006.v2.0/HLS.L30.T41RMN.2026255T062006.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MN/2026/09/12/HLS.L30.T41RMN.2026255T062006.v2.0/HLS.L30.T41RMN.2026255T062006.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "koh__son",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2026-09-12",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          478590.0,
+          3217170.0,
+          482430.0,
+          3221010.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          478590.0,
+          0.0,
+          -30.0,
+          3221010.0
+        ]
+      },
+      "latitude": 29.1,
+      "longitude": 62.8,
+      "mirror_fallback_applied": true,
+      "mirror_fallback_options_checked": 12,
+      "mirror_fallback_reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+      "pixel_quality": {
+        "clear_land_fraction": 0.962036,
+        "clear_land_pixels": 15762,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.000488,
+        "high_aerosol_pixels": 8,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.037964,
+        "water_pixels": 622
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMN.2026255T062006.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMN.2026247T062011.v2.0",
+      "scene_id": "HLS.L30.T41RMN.2026255T062006.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "SON",
+      "season_year": 2026,
+      "site_id": "koh",
+      "site_name": "Koh-i-Sultan / Chagai",
+      "tile_id": "T41RMN"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2025/12/02/HLS.S30.T41RMM.2025336T063241.v2.0/HLS.S30.T41RMM.2025336T063241.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2025/12/02/HLS.S30.T41RMM.2025336T063241.v2.0/HLS.S30.T41RMM.2025336T063241.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2025/12/02/HLS.S30.T41RMM.2025336T063241.v2.0/HLS.S30.T41RMM.2025336T063241.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2025/12/02/HLS.S30.T41RMM.2025336T063241.v2.0/HLS.S30.T41RMM.2025336T063241.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2025/12/02/HLS.S30.T41RMM.2025336T063241.v2.0/HLS.S30.T41RMM.2025336T063241.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2025/12/02/HLS.S30.T41RMM.2025336T063241.v2.0/HLS.S30.T41RMM.2025336T063241.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "chagai_small_playas__djf",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2025-12-02",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          462210.0,
+          3159960.0,
+          466050.0,
+          3163800.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          462210.0,
+          0.0,
+          -30.0,
+          3163800.0
+        ]
+      },
+      "latitude": 28.583333,
+      "longitude": 62.633333,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.0,
+        "high_aerosol_pixels": 0,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T41RMM.2025336T063241.v2.0",
+      "requested_scene_id": "HLS.S30.T41RMM.2025336T063241.v2.0",
+      "scene_id": "HLS.S30.T41RMM.2025336T063241.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "DJF",
+      "season_year": 2026,
+      "site_id": "chagai_small_playas",
+      "site_name": "Chagai small salt playas near Nok Kundi",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/05/21/HLS.S30.T41RMM.2026141T062631.v2.0/HLS.S30.T41RMM.2026141T062631.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/05/21/HLS.S30.T41RMM.2026141T062631.v2.0/HLS.S30.T41RMM.2026141T062631.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/05/21/HLS.S30.T41RMM.2026141T062631.v2.0/HLS.S30.T41RMM.2026141T062631.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/05/21/HLS.S30.T41RMM.2026141T062631.v2.0/HLS.S30.T41RMM.2026141T062631.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/05/21/HLS.S30.T41RMM.2026141T062631.v2.0/HLS.S30.T41RMM.2026141T062631.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/05/21/HLS.S30.T41RMM.2026141T062631.v2.0/HLS.S30.T41RMM.2026141T062631.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "chagai_small_playas__mam",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2026-05-21",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          462210.0,
+          3159960.0,
+          466050.0,
+          3163800.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          462210.0,
+          0.0,
+          -30.0,
+          3163800.0
+        ]
+      },
+      "latitude": 28.583333,
+      "longitude": 62.633333,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.371399,
+        "high_aerosol_pixels": 6085,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T41RMM.2026141T062631.v2.0",
+      "requested_scene_id": "HLS.S30.T41RMM.2026141T062631.v2.0",
+      "scene_id": "HLS.S30.T41RMM.2026141T062631.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "MAM",
+      "season_year": 2026,
+      "site_id": "chagai_small_playas",
+      "site_name": "Chagai small salt playas near Nok Kundi",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/06/02/HLS.S30.T41RMM.2026153T063321.v2.0/HLS.S30.T41RMM.2026153T063321.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/06/02/HLS.S30.T41RMM.2026153T063321.v2.0/HLS.S30.T41RMM.2026153T063321.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/06/02/HLS.S30.T41RMM.2026153T063321.v2.0/HLS.S30.T41RMM.2026153T063321.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/06/02/HLS.S30.T41RMM.2026153T063321.v2.0/HLS.S30.T41RMM.2026153T063321.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/06/02/HLS.S30.T41RMM.2026153T063321.v2.0/HLS.S30.T41RMM.2026153T063321.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/06/02/HLS.S30.T41RMM.2026153T063321.v2.0/HLS.S30.T41RMM.2026153T063321.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "chagai_small_playas__jja",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2026-06-02",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          462210.0,
+          3159960.0,
+          466050.0,
+          3163800.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          462210.0,
+          0.0,
+          -30.0,
+          3163800.0
+        ]
+      },
+      "latitude": 28.583333,
+      "longitude": 62.633333,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.170959,
+        "high_aerosol_pixels": 2801,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T41RMM.2026153T063321.v2.0",
+      "requested_scene_id": "HLS.S30.T41RMM.2026153T063321.v2.0",
+      "scene_id": "HLS.S30.T41RMM.2026153T063321.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "JJA",
+      "season_year": 2026,
+      "site_id": "chagai_small_playas",
+      "site_name": "Chagai small salt playas near Nok Kundi",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/09/13/HLS.S30.T41RMM.2026256T062629.v2.0/HLS.S30.T41RMM.2026256T062629.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/09/13/HLS.S30.T41RMM.2026256T062629.v2.0/HLS.S30.T41RMM.2026256T062629.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/09/13/HLS.S30.T41RMM.2026256T062629.v2.0/HLS.S30.T41RMM.2026256T062629.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/09/13/HLS.S30.T41RMM.2026256T062629.v2.0/HLS.S30.T41RMM.2026256T062629.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/09/13/HLS.S30.T41RMM.2026256T062629.v2.0/HLS.S30.T41RMM.2026256T062629.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/41/R/MM/2026/09/13/HLS.S30.T41RMM.2026256T062629.v2.0/HLS.S30.T41RMM.2026256T062629.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "chagai_small_playas__son",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2026-09-13",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          462210.0,
+          3159960.0,
+          466050.0,
+          3163800.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          462210.0,
+          0.0,
+          -30.0,
+          3163800.0
+        ]
+      },
+      "latitude": 28.583333,
+      "longitude": 62.633333,
+      "mirror_fallback_applied": true,
+      "mirror_fallback_options_checked": 12,
+      "mirror_fallback_reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.022278,
+        "high_aerosol_pixels": 365,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T41RMM.2026256T062629.v2.0",
+      "requested_scene_id": "HLS.S30.T41RMM.2026246T062629.v2.0",
+      "scene_id": "HLS.S30.T41RMM.2026256T062629.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "SON",
+      "season_year": 2026,
+      "site_id": "chagai_small_playas",
+      "site_name": "Chagai small salt playas near Nok Kundi",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2025/12/07/HLS.L30.T41RMM.2025341T061444.v2.0/HLS.L30.T41RMM.2025341T061444.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2025/12/07/HLS.L30.T41RMM.2025341T061444.v2.0/HLS.L30.T41RMM.2025341T061444.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2025/12/07/HLS.L30.T41RMM.2025341T061444.v2.0/HLS.L30.T41RMM.2025341T061444.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2025/12/07/HLS.L30.T41RMM.2025341T061444.v2.0/HLS.L30.T41RMM.2025341T061444.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2025/12/07/HLS.L30.T41RMM.2025341T061444.v2.0/HLS.L30.T41RMM.2025341T061444.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2025/12/07/HLS.L30.T41RMM.2025341T061444.v2.0/HLS.L30.T41RMM.2025341T061444.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hamun_i_mashkel__djf",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2025-12-07",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          489900.0,
+          3123000.0,
+          493740.0,
+          3126840.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          489900.0,
+          0.0,
+          -30.0,
+          3126840.0
+        ]
+      },
+      "latitude": 28.25,
+      "longitude": 62.91667,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.025085,
+        "high_aerosol_pixels": 411,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMM.2025341T061444.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMM.2025341T061444.v2.0",
+      "scene_id": "HLS.L30.T41RMM.2025341T061444.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "DJF",
+      "season_year": 2026,
+      "site_id": "hamun_i_mashkel",
+      "site_name": "Hamun-i-Mashkel playa / Kharan Basin",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/04/05/HLS.L30.T41RMM.2026095T062014.v2.0/HLS.L30.T41RMM.2026095T062014.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/04/05/HLS.L30.T41RMM.2026095T062014.v2.0/HLS.L30.T41RMM.2026095T062014.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/04/05/HLS.L30.T41RMM.2026095T062014.v2.0/HLS.L30.T41RMM.2026095T062014.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/04/05/HLS.L30.T41RMM.2026095T062014.v2.0/HLS.L30.T41RMM.2026095T062014.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/04/05/HLS.L30.T41RMM.2026095T062014.v2.0/HLS.L30.T41RMM.2026095T062014.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/04/05/HLS.L30.T41RMM.2026095T062014.v2.0/HLS.L30.T41RMM.2026095T062014.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hamun_i_mashkel__mam",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2026-04-05",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          489900.0,
+          3123000.0,
+          493740.0,
+          3126840.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          489900.0,
+          0.0,
+          -30.0,
+          3126840.0
+        ]
+      },
+      "latitude": 28.25,
+      "longitude": 62.91667,
+      "mirror_fallback_applied": true,
+      "mirror_fallback_options_checked": 12,
+      "mirror_fallback_reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.950012,
+        "high_aerosol_pixels": 15565,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMM.2026095T062014.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMM.2026087T062034.v2.0",
+      "scene_id": "HLS.L30.T41RMM.2026095T062014.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "MAM",
+      "season_year": 2026,
+      "site_id": "hamun_i_mashkel",
+      "site_name": "Hamun-i-Mashkel playa / Kharan Basin",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/06/01/HLS.L30.T41RMM.2026152T061333.v2.0/HLS.L30.T41RMM.2026152T061333.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/06/01/HLS.L30.T41RMM.2026152T061333.v2.0/HLS.L30.T41RMM.2026152T061333.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/06/01/HLS.L30.T41RMM.2026152T061333.v2.0/HLS.L30.T41RMM.2026152T061333.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/06/01/HLS.L30.T41RMM.2026152T061333.v2.0/HLS.L30.T41RMM.2026152T061333.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/06/01/HLS.L30.T41RMM.2026152T061333.v2.0/HLS.L30.T41RMM.2026152T061333.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/06/01/HLS.L30.T41RMM.2026152T061333.v2.0/HLS.L30.T41RMM.2026152T061333.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hamun_i_mashkel__jja",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2026-06-01",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          489900.0,
+          3123000.0,
+          493740.0,
+          3126840.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          489900.0,
+          0.0,
+          -30.0,
+          3126840.0
+        ]
+      },
+      "latitude": 28.25,
+      "longitude": 62.91667,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.603455,
+        "high_aerosol_pixels": 9887,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMM.2026152T061333.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMM.2026152T061333.v2.0",
+      "scene_id": "HLS.L30.T41RMM.2026152T061333.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "JJA",
+      "season_year": 2026,
+      "site_id": "hamun_i_mashkel",
+      "site_name": "Hamun-i-Mashkel playa / Kharan Basin",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/09/05/HLS.L30.T41RMM.2026248T061417.v2.0/HLS.L30.T41RMM.2026248T061417.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/09/05/HLS.L30.T41RMM.2026248T061417.v2.0/HLS.L30.T41RMM.2026248T061417.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B05",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/09/05/HLS.L30.T41RMM.2026248T061417.v2.0/HLS.L30.T41RMM.2026248T061417.v2.0.B05.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/09/05/HLS.L30.T41RMM.2026248T061417.v2.0/HLS.L30.T41RMM.2026248T061417.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B06",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/09/05/HLS.L30.T41RMM.2026248T061417.v2.0/HLS.L30.T41RMM.2026248T061417.v2.0.B06.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B07",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/L30/41/R/MM/2026/09/05/HLS.L30.T41RMM.2026248T061417.v2.0/HLS.L30.T41RMM.2026248T061417.v2.0.B07.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hamun_i_mashkel__son",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSL30_2.0",
+      "date": "2026-09-05",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          489900.0,
+          3123000.0,
+          493740.0,
+          3126840.0
+        ],
+        "crs": "EPSG:32641",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          489900.0,
+          0.0,
+          -30.0,
+          3126840.0
+        ]
+      },
+      "latitude": 28.25,
+      "longitude": 62.91667,
+      "mirror_fallback_applied": true,
+      "mirror_fallback_options_checked": 12,
+      "mirror_fallback_reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+      "pixel_quality": {
+        "clear_land_fraction": 1.0,
+        "clear_land_pixels": 16384,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.958008,
+        "high_aerosol_pixels": 15696,
+        "snow_ice_fraction": 0.0,
+        "snow_ice_pixels": 0,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.0,
+        "water_pixels": 0
+      },
+      "planetary_computer_collection": "hls2-l30",
+      "planetary_computer_item_id": "HLS.L30.T41RMM.2026248T061417.v2.0",
+      "requested_scene_id": "HLS.L30.T41RMM.2026247T062035.v2.0",
+      "scene_id": "HLS.L30.T41RMM.2026248T061417.v2.0",
+      "scene_level_cloud_cover_percent": 5.0,
+      "season": "SON",
+      "season_year": 2026,
+      "site_id": "hamun_i_mashkel",
+      "site_name": "Hamun-i-Mashkel playa / Kharan Basin",
+      "tile_id": "T41RMM"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2025/12/12/HLS.S30.T43SEV.2025346T055251.v2.0/HLS.S30.T43SEV.2025346T055251.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2025/12/12/HLS.S30.T43SEV.2025346T055251.v2.0/HLS.S30.T43SEV.2025346T055251.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2025/12/12/HLS.S30.T43SEV.2025346T055251.v2.0/HLS.S30.T43SEV.2025346T055251.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2025/12/12/HLS.S30.T43SEV.2025346T055251.v2.0/HLS.S30.T43SEV.2025346T055251.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2025/12/12/HLS.S30.T43SEV.2025346T055251.v2.0/HLS.S30.T43SEV.2025346T055251.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2025/12/12/HLS.S30.T43SEV.2025346T055251.v2.0/HLS.S30.T43SEV.2025346T055251.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hispar_glacier__djf",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2025-12-12",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          519060.0,
+          3993780.0,
+          522900.0,
+          3997620.0
+        ],
+        "crs": "EPSG:32643",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          519060.0,
+          0.0,
+          -30.0,
+          3997620.0
+        ]
+      },
+      "latitude": 36.10572,
+      "longitude": 75.23341,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 0.121277,
+        "clear_land_pixels": 1987,
+        "clear_observation_fraction": 0.238831,
+        "clear_observation_pixels": 3913,
+        "cloud_adjacent_pixels": 3740,
+        "cloud_fraction": 0.543909,
+        "cloud_pixels": 8894,
+        "cloud_shadow_pixels": 465,
+        "high_aerosol_fraction": 0.973214,
+        "high_aerosol_pixels": 15914,
+        "snow_ice_fraction": 0.115582,
+        "snow_ice_pixels": 1890,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16352,
+        "valid_reflectance_fraction": 0.998047,
+        "valid_reflectance_pixels": 16352,
+        "water_fraction": 0.018469,
+        "water_pixels": 302
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T43SEV.2025346T055251.v2.0",
+      "requested_scene_id": "HLS.S30.T43SEV.2025346T055251.v2.0",
+      "scene_id": "HLS.S30.T43SEV.2025346T055251.v2.0",
+      "scene_level_cloud_cover_percent": 47.0,
+      "season": "DJF",
+      "season_year": 2026,
+      "site_id": "hispar_glacier",
+      "site_name": "Hispar Glacier / Karakoram",
+      "tile_id": "T43SEV"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/05/29/HLS.S30.T43SEV.2026149T054631.v2.0/HLS.S30.T43SEV.2026149T054631.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/05/29/HLS.S30.T43SEV.2026149T054631.v2.0/HLS.S30.T43SEV.2026149T054631.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/05/29/HLS.S30.T43SEV.2026149T054631.v2.0/HLS.S30.T43SEV.2026149T054631.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/05/29/HLS.S30.T43SEV.2026149T054631.v2.0/HLS.S30.T43SEV.2026149T054631.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/05/29/HLS.S30.T43SEV.2026149T054631.v2.0/HLS.S30.T43SEV.2026149T054631.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/05/29/HLS.S30.T43SEV.2026149T054631.v2.0/HLS.S30.T43SEV.2026149T054631.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hispar_glacier__mam",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2026-05-29",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          519060.0,
+          3993780.0,
+          522900.0,
+          3997620.0
+        ],
+        "crs": "EPSG:32643",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          519060.0,
+          0.0,
+          -30.0,
+          3997620.0
+        ]
+      },
+      "latitude": 36.10572,
+      "longitude": 75.23341,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 0.557434,
+        "clear_land_pixels": 9133,
+        "clear_observation_fraction": 0.94104,
+        "clear_observation_pixels": 15418,
+        "cloud_adjacent_pixels": 432,
+        "cloud_fraction": 0.033936,
+        "cloud_pixels": 556,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.868774,
+        "high_aerosol_pixels": 14234,
+        "snow_ice_fraction": 0.38269,
+        "snow_ice_pixels": 6270,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.013184,
+        "water_pixels": 216
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T43SEV.2026149T054631.v2.0",
+      "requested_scene_id": "HLS.S30.T43SEV.2026149T054631.v2.0",
+      "scene_id": "HLS.S30.T43SEV.2026149T054631.v2.0",
+      "scene_level_cloud_cover_percent": 19.0,
+      "season": "MAM",
+      "season_year": 2026,
+      "site_id": "hispar_glacier",
+      "site_name": "Hispar Glacier / Karakoram",
+      "tile_id": "T43SEV"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/06/25/HLS.S30.T43SEV.2026176T053641.v2.0/HLS.S30.T43SEV.2026176T053641.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/06/25/HLS.S30.T43SEV.2026176T053641.v2.0/HLS.S30.T43SEV.2026176T053641.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/06/25/HLS.S30.T43SEV.2026176T053641.v2.0/HLS.S30.T43SEV.2026176T053641.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/06/25/HLS.S30.T43SEV.2026176T053641.v2.0/HLS.S30.T43SEV.2026176T053641.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/06/25/HLS.S30.T43SEV.2026176T053641.v2.0/HLS.S30.T43SEV.2026176T053641.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/06/25/HLS.S30.T43SEV.2026176T053641.v2.0/HLS.S30.T43SEV.2026176T053641.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hispar_glacier__jja",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2026-06-25",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          519060.0,
+          3993780.0,
+          522900.0,
+          3997620.0
+        ],
+        "crs": "EPSG:32643",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          519060.0,
+          0.0,
+          -30.0,
+          3997620.0
+        ]
+      },
+      "latitude": 36.10572,
+      "longitude": 75.23341,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 0.885498,
+        "clear_land_pixels": 14508,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.929077,
+        "high_aerosol_pixels": 15222,
+        "snow_ice_fraction": 0.09375,
+        "snow_ice_pixels": 1536,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.039307,
+        "water_pixels": 644
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T43SEV.2026176T053641.v2.0",
+      "requested_scene_id": "HLS.S30.T43SEV.2026176T053641.v2.0",
+      "scene_id": "HLS.S30.T43SEV.2026176T053641.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "JJA",
+      "season_year": 2026,
+      "site_id": "hispar_glacier",
+      "site_name": "Hispar Glacier / Karakoram",
+      "tile_id": "T43SEV"
+    },
+    {
+      "band_asset_metadata": {
+        "blue": {
+          "asset_key": "B02",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/11/17/HLS.S30.T43SEV.2026321T055241.v2.0/HLS.S30.T43SEV.2026321T055241.v2.0.B02.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "green": {
+          "asset_key": "B03",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/11/17/HLS.S30.T43SEV.2026321T055241.v2.0/HLS.S30.T43SEV.2026321T055241.v2.0.B03.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "nir": {
+          "asset_key": "B8A",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/11/17/HLS.S30.T43SEV.2026321T055241.v2.0/HLS.S30.T43SEV.2026321T055241.v2.0.B8A.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "red": {
+          "asset_key": "B04",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/11/17/HLS.S30.T43SEV.2026321T055241.v2.0/HLS.S30.T43SEV.2026321T055241.v2.0.B04.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir1": {
+          "asset_key": "B11",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/11/17/HLS.S30.T43SEV.2026321T055241.v2.0/HLS.S30.T43SEV.2026321T055241.v2.0.B11.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        },
+        "swir2": {
+          "asset_key": "B12",
+          "dtype": "int16",
+          "nodata": -9999,
+          "offset": 0.0,
+          "scale_factor": 0.0001,
+          "scale_source": "COG band scale/offset metadata",
+          "source_href": "https://hls2euwest.blob.core.windows.net/hls2/S30/43/S/EV/2026/11/17/HLS.S30.T43SEV.2026321T055241.v2.0/HLS.S30.T43SEV.2026321T055241.v2.0.B12.tif",
+          "source_resolution": [
+            30.0,
+            30.0
+          ]
+        }
+      },
+      "band_names": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2"
+      ],
+      "chip_key_prefix": "hispar_glacier__son",
+      "chip_shape": [
+        6,
+        128,
+        128
+      ],
+      "collection": "HLSS30_2.0",
+      "date": "2026-11-17",
+      "fmask_asset_key": "Fmask",
+      "fmask_shape": [
+        128,
+        128
+      ],
+      "grid": {
+        "bounds": [
+          519060.0,
+          3993780.0,
+          522900.0,
+          3997620.0
+        ],
+        "crs": "EPSG:32643",
+        "pixel_size_m": 30.0,
+        "source_resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          519060.0,
+          0.0,
+          -30.0,
+          3997620.0
+        ]
+      },
+      "latitude": 36.10572,
+      "longitude": 75.23341,
+      "mirror_fallback_applied": false,
+      "mirror_fallback_options_checked": 0,
+      "mirror_fallback_reason": null,
+      "pixel_quality": {
+        "clear_land_fraction": 0.062134,
+        "clear_land_pixels": 1018,
+        "clear_observation_fraction": 1.0,
+        "clear_observation_pixels": 16384,
+        "cloud_adjacent_pixels": 0,
+        "cloud_fraction": 0.0,
+        "cloud_pixels": 0,
+        "cloud_shadow_pixels": 0,
+        "high_aerosol_fraction": 0.904907,
+        "high_aerosol_pixels": 14826,
+        "snow_ice_fraction": 0.937561,
+        "snow_ice_pixels": 15361,
+        "total_pixels": 16384,
+        "valid_fmask_pixels": 16384,
+        "valid_reflectance_fraction": 1.0,
+        "valid_reflectance_pixels": 16384,
+        "water_fraction": 0.001709,
+        "water_pixels": 28
+      },
+      "planetary_computer_collection": "hls2-s30",
+      "planetary_computer_item_id": "HLS.S30.T43SEV.2026321T055241.v2.0",
+      "requested_scene_id": "HLS.S30.T43SEV.2026321T055241.v2.0",
+      "scene_id": "HLS.S30.T43SEV.2026321T055241.v2.0",
+      "scene_level_cloud_cover_percent": 0.0,
+      "season": "SON",
+      "season_year": 2026,
+      "site_id": "hispar_glacier",
+      "site_name": "Hispar Glacier / Karakoram",
+      "tile_id": "T43SEV"
+    }
+  ],
+  "fmask_interpretation": {
+    "bit_0": "reserved / not used in HLS v2.0",
+    "bit_1": "cloud",
+    "bit_2": "cloud/shadow adjacency",
+    "bit_3": "cloud shadow",
+    "bit_4": "snow/ice",
+    "bit_5": "water",
+    "bits_6_7": "aerosol level: 00 climatology, 10 low, 01 medium, 11 high"
+  },
+  "generated_at_utc": "2026-12-28T18:56:07+00:00",
+  "interpretation": "Bounded pixel-processing pilot: 16 128x128 chips, six common surface-reflectance bands and Fmask-derived masks. Any mirror-availability substitution is logged at scene level and preserves the same site, tile, collection and season. This is not a representative time series, ground-truth validation, material classification, analogue verdict, or a Prithvi/JEPA model run.",
+  "output": {
+    "npz_bytes": 3150621,
+    "npz_path": "data/pakistan/hls_candidate_chip_sample.npz",
+    "npz_sha256": "f90a5fb0b72c5cd37bcdd9371f11bdcf163aeb9ece0352cf0c75a467274d929e"
+  },
+  "processing": {
+    "band_names": [
+      "blue",
+      "green",
+      "red",
+      "nir",
+      "swir1",
+      "swir2"
+    ],
+    "chip_count": 16,
+    "chip_shape": [
+      6,
+      128,
+      128
+    ],
+    "clear_observation_mask_created": true,
+    "fmask_decoded": true,
+    "jepa_or_prithvi_inference_runs": 0,
+    "processed_fmask_pixels": 262144,
+    "processed_reflectance_pixels": 1572864,
+    "reflectance_scale_fallback": 0.0001,
+    "unique_scene_ids": 16,
+    "water_and_snow_retained_as_separate_masks": true
+  },
+  "project": "ANALOG-X",
+  "provider": "Microsoft Planetary Computer Azure mirror of NASA LP DAAC HLS v2.0",
+  "quality_policy": {
+    "aerosol_policy": "Aerosol levels are decoded and reported; high aerosol is flagged but not automatically excluded.",
+    "primary_reflectance_mask": [
+      "invalid band/fill pixels",
+      "cloud",
+      "cloud/shadow adjacency",
+      "cloud shadow"
+    ],
+    "scale_policy": "Use COG scale/offset metadata when meaningful; otherwise apply HLS v2.0 reflectance scale factor 0.0001 and offset 0.",
+    "snow_ice_policy": "Retained as a separate mask; excluded only from clear_land_mask so glacier surface remains inspectable.",
+    "water_policy": "Retained as a separate mask; excluded only from clear_land_mask so playa/water signal remains inspectable."
+  },
+  "sampling_design": {
+    "actual_season_years": [
+      2026
+    ],
+    "candidate_frame_slots": 16,
+    "chip_count": 16,
+    "chip_size_pixels": 128,
+    "inventory_sha256": "bb0be0ad732fcaafb052b4b2800c5b6c12f4ee7aa0a0a41845f4b221b4613e6b",
+    "inventory_source": "data/pakistan/hls_temporal_inventory.json",
+    "mirror_fallback_count": 5,
+    "mirror_fallback_policy": "If a preferred CMR granule is absent from the Planetary Computer mirror, use the lowest-cloud same-site/tile/collection/season candidate closest in date, preferring the requested season-year; log both requested and selected IDs.",
+    "mirror_fallbacks": [
+      {
+        "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+        "requested_scene_id": "HLS.L30.T41RMN.2026063T062011.v2.0",
+        "season": "MAM",
+        "selected_date": "2026-04-05",
+        "selected_scene_id": "HLS.L30.T41RMN.2026095T061951.v2.0",
+        "site_id": "koh"
+      },
+      {
+        "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+        "requested_scene_id": "HLS.L30.T41RMN.2026247T062011.v2.0",
+        "season": "SON",
+        "selected_date": "2026-09-12",
+        "selected_scene_id": "HLS.L30.T41RMN.2026255T062006.v2.0",
+        "site_id": "koh"
+      },
+      {
+        "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+        "requested_scene_id": "HLS.S30.T41RMM.2026246T062629.v2.0",
+        "season": "SON",
+        "selected_date": "2026-09-13",
+        "selected_scene_id": "HLS.S30.T41RMM.2026256T062629.v2.0",
+        "site_id": "chagai_small_playas"
+      },
+      {
+        "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+        "requested_scene_id": "HLS.L30.T41RMM.2026087T062034.v2.0",
+        "season": "MAM",
+        "selected_date": "2026-04-05",
+        "selected_scene_id": "HLS.L30.T41RMM.2026095T062014.v2.0",
+        "site_id": "hamun_i_mashkel"
+      },
+      {
+        "reason": "requested CMR granule was not indexed in the Planetary Computer mirror; nearest same-site, same-tile, same-collection, same-season alternative selected",
+        "requested_scene_id": "HLS.L30.T41RMM.2026247T062035.v2.0",
+        "season": "SON",
+        "selected_date": "2026-09-05",
+        "selected_scene_id": "HLS.L30.T41RMM.2026248T061417.v2.0",
+        "site_id": "hamun_i_mashkel"
+      }
+    ],
+    "pixel_size_m": 30.0,
+    "processor_sha256": "c11780996b379fe5c4da004f3aec9435bcf13e57401ce9cf814eef90146fe477",
+    "requested_scene_ids": [
+      "HLS.L30.T41RMN.2025356T062040.v2.0",
+      "HLS.L30.T41RMN.2026063T062011.v2.0",
+      "HLS.L30.T41RMN.2026159T061920.v2.0",
+      "HLS.L30.T41RMN.2026247T062011.v2.0",
+      "HLS.S30.T41RMM.2025336T063241.v2.0",
+      "HLS.S30.T41RMM.2026141T062631.v2.0",
+      "HLS.S30.T41RMM.2026153T063321.v2.0",
+      "HLS.S30.T41RMM.2026246T062629.v2.0",
+      "HLS.L30.T41RMM.2025341T061444.v2.0",
+      "HLS.L30.T41RMM.2026087T062034.v2.0",
+      "HLS.L30.T41RMM.2026152T061333.v2.0",
+      "HLS.L30.T41RMM.2026247T062035.v2.0",
+      "HLS.S30.T43SEV.2025346T055251.v2.0",
+      "HLS.S30.T43SEV.2026149T054631.v2.0",
+      "HLS.S30.T43SEV.2026176T053641.v2.0",
+      "HLS.S30.T43SEV.2026321T055241.v2.0"
+    ],
+    "requested_season_year": 2026,
+    "season_year": 2026,
+    "selected_scene_ids": [
+      "HLS.L30.T41RMN.2025356T062040.v2.0",
+      "HLS.L30.T41RMN.2026095T061951.v2.0",
+      "HLS.L30.T41RMN.2026159T061920.v2.0",
+      "HLS.L30.T41RMN.2026255T062006.v2.0",
+      "HLS.S30.T41RMM.2025336T063241.v2.0",
+      "HLS.S30.T41RMM.2026141T062631.v2.0",
+      "HLS.S30.T41RMM.2026153T063321.v2.0",
+      "HLS.S30.T41RMM.2026256T062629.v2.0",
+      "HLS.L30.T41RMM.2025341T061444.v2.0",
+      "HLS.L30.T41RMM.2026095T062014.v2.0",
+      "HLS.L30.T41RMM.2026152T061333.v2.0",
+      "HLS.L30.T41RMM.2026248T061417.v2.0",
+      "HLS.S30.T43SEV.2025346T055251.v2.0",
+      "HLS.S30.T43SEV.2026149T054631.v2.0",
+      "HLS.S30.T43SEV.2026176T053641.v2.0",
+      "HLS.S30.T43SEV.2026321T055241.v2.0"
+    ],
+    "site_count": 4,
+    "site_reference_coordinates_are_surveyed": false,
+    "sites_sha256": "c42bf986de64732f471b63fd65c4d4659eaa0ccf720a91f9f46b93f444e90219",
+    "spatial_support_m": 3840.0,
+    "unique_scene_ids": 16
+  },
+  "schema_version": "1.0.0",
+  "status": "partially_processed"
+}
