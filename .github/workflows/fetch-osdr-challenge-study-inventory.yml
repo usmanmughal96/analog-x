@@ -1,0 +1,64 @@
+name: Acquire NASA OSDR Data to Discovery study inventories
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/biology/osdr_data_to_discovery_registry.json"
+      - "scripts/fetch_osdr_metadata.py"
+      - ".github/workflows/fetch-osdr-challenge-study-inventory.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "53 3 1 * *"
+permissions:
+  contents: write
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+jobs:
+  acquire-challenge-studies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OSDR API client
+        run: python -m pip install --upgrade requests
+      - name: Retrieve OSDR metadata and paginated file inventories
+        run: |
+          python scripts/fetch_osdr_metadata.py \
+            --registry data/biology/osdr_data_to_discovery_registry.json \
+            --output-dir data/biology/osdr_challenge_api_snapshots \
+            --report data/biology/osdr_challenge_acquisition_report.json
+      - name: Validate all challenge-study inventories and response hashes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/biology/osdr_challenge_acquisition_report.json").read_text())
+          registry = json.loads(Path("data/biology/osdr_data_to_discovery_registry.json").read_text())
+          assert report["status"] == "complete", report
+          assert report["study_count_in_registry"] == len(registry["studies"]) == 4
+          assert report["study_count_captured"] == 4
+          for row in report["studies"]:
+              assert row["inventory_status"] == "verified_file_inventory", row
+              assert row["declared_file_count"] == row["file_records"], row
+              snapshot = json.loads(Path(row["snapshot_path"]).read_text())
+              assert snapshot["metadata"]["response_sha256"]
+              assert snapshot["files"]["pages"]
+              for page in snapshot["files"]["pages"]:
+                  assert page["http_status"] == 200 and page["response_sha256"]
+          print(json.dumps({
+              "status": report["status"],
+              "study_count": report["study_count_captured"],
+              "total_file_references": report["total_file_records_discovered"],
+              "study_ids": [x["accession"] for x in report["studies"]]
+          }, indent=2))
+          PY
+      - name: Commit OSDR challenge inventories
+        run: bash scripts/commit_generated_data.sh "Capture NASA Data to Discovery OSDR study inventories" data/biology/osdr_challenge_api_snapshots/ data/biology/osdr_challenge_acquisition_report.json
