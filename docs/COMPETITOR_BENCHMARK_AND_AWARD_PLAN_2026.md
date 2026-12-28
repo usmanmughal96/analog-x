@@ -21,6 +21,21 @@ Build on competitors' strongest methods without copying their product identity:
 | [Analog Finder](https://github.com/PuneetKumar1790/Analog-Finder) | Mahalanobis distance to reduce feature collinearity; benchmark against literature analogues; negative controls; ablation and 200 random weight perturbations; lightweight downloadable data. | Add feature-correlation diagnostics, ablation and a controlled positive/negative benchmark; publish a compact static data bundle and reproducible notebook. | Validation tables and thresholds are team-authored claims; our reproduction and label provenance must be explicit. |
 | [Earth's Moon Twins / Shoemaker](https://www.spaceappschallenge.org/2026/) | Public demonstration describes positive analogue sites, look-alike negative controls and separate lithology/terrain comparisons. | Include "looks similar but is the wrong material/process" hard negatives, not only good matches. | Confirm exact project submission materials before attributing detailed metrics; treat this as a design pattern, not verified benchmark values. |
 
+## Competitor-inspired feature-dependence check
+
+Analog Finder's public method uses Mahalanobis distance to reduce correlated terrain descriptors. Rather than importing that transform without testing our data, ANALOG-X now computes a reproducible pairwise-complete Spearman audit on its retained target-specific shortlists.
+
+| Target shortlist | Windows | Maximum absolute Spearman rho | Pairs at / above |0.70| review flag | Constant feature |
+|---|---:|---:|---:|---|
+| Moon | 1,200 | 0.478 | 0 / 28 | None |
+| Mars | 1,200 | 0.540 | 0 / 21 computable | `slope_over_20_deg_pct = 0` |
+
+The strongest pair for both targets is elevation IQR versus detrended roughness (Moon rho = -0.478; Mars rho = -0.540). The next strongest pair is P90 versus P95 slope (Moon rho = 0.468; Mars rho = 0.194). On the Mars shortlist, `slope_over_20_deg_pct` is zero in all 1,200 windows and therefore contributes no within-shortlist ranking information.
+
+**Decision:** do not apply a Mahalanobis transform or change the score on this result. No pair crosses the descriptive 0.70 review flag, and the audit is conditioned on candidate selection; it cannot establish feature dependence across all 5.85 million evaluated windows. A full-population audit, spatial-block diagnostics and independent benchmark labels are needed before any scoring-model change. No p-values, confidence intervals, analogue labels or accuracy estimates are manufactured.
+
+Reproduction: [audit script](../scripts/audit_candidate_feature_correlations.py) · [machine-readable report](../data/validation/candidate_feature_correlation_audit.json). The test suite rebuilds the report from the committed Moon/Mars shortlist input.
+
 ### What earlier global award projects teach
 
 Across NASA Space Apps winners in 2019–2025, recurring patterns are focused scientific questions, use of real space/Earth observations, cross-source integration, clear uncertainty handling and an output that a non-specialist can inspect or act upon. Strong data projects make analysis reproducible and understandable; strong science projects expose their method and inference limits. ANALOG-X should show the full chain:
