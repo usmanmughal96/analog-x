@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "ANALOG-X 2026 NASA Space Apps Global Award alignment",
-  "updated_at_utc": "2026-12-25",
+  "updated_at_utc": "2026-12-28",
   "status": "independent_self_assessment_not_nasa_judging_score_or_award_prediction",
   "official_judging_criteria": [
     {
@@ -45,7 +45,7 @@
         "Supporting mission-sustainability science: 15 NASA OSDR studies are inventoried (2,394/2,394 file references verified); 20 processed files are SHA-256 verified. A reproducible descriptive reaggregation of 27 OSD-750 potato harvest records compares six Adkins/LMS-1E × 0/15/30% vermicompost groups. The published 2026 article supplies its own ANOVA/Tukey interpretation; ANALOG-X does not generate new significance tests.",
         "OSD-772 PH-04 published-paper summary adds compartment-aware ISS crop-microbiome and food-safety context for habitat operations; it is not treated as regolith growth validation or raw-read reanalysis.",
         "Ranking robustness is now quantified: under ten single-feature perturbation scenarios, Moon top-25 overlap ranges 1–25 (median 20; one candidate survives every scenario) and Mars overlap ranges 3–25 (median 17.5; zero candidates survive every scenario). A separate Moon core-vs-secondary metric-family comparison has Spearman 0.0291 and top-25 overlap 1/25. This is evidence of ranking sensitivity, not validation; the full diagnostic is published in data/validation/ranking_robustness_report.json and data/validation/quantitative_validation.json.",
-        "NASA HLS v2.0 metadata discovery identifies 16 distinct seasonal acquisition candidates across four Pakistan research windows (6,646 scene records / 5,691 unique scene IDs). The inventory remains metadata-only: zero reflectance pixels downloaded, zero QA pixels decoded and zero JEPA/Prithvi inference runs."
+        "A bounded HLS pixel artifact has been retrieved: 16 unique 128x128 chips, six common reflectance bands at 30 m, 1,572,864 reflectance-band pixel values and 262,144 Fmask pixels; five same-site/tile/collection/season mirror substitutions are logged. High-aerosol burden makes the 16-chip sample uneven. The spectral-index analysis is being added with a minimum valid-pixel gate; this artifact is not yet a representative time series or independent validation."
       ],
       "highest_value_next_proof": [
         "Complete the owner-controlled reviewer data-handling notice with real custodian, private contact, retention, authorised-access and compensation terms; only then release blinded packets to qualified reviewers.",
@@ -53,7 +53,7 @@
         "Collect permitted, calibrated, GNSS-linked Earth measurements at one or more Pakistan sites under an approved protocol; retain original files, units, calibration and independent acceptance decisions.",
         "Extend product-specific uncertainty and independent spatial/temporal holdout evidence; regional ~925 m terrain cannot establish rover-scale hazards or mission safety.",
         "Independent biological review of the OSD-750 analysis and a preregistered extension to one more harmonizable OSDR crop dataset; no cross-study pooling until treatment/outcome mappings and biological replication are reconciled.",
-        "Convert the HLS seasonal inventory into a pixel-QA-screened raster pilot, then freeze a spatial-temporal holdout before any model experiment; keep the current metadata-only status until that is actually complete."
+        "Publish and independently inspect the quality-screened HLS index outputs, then extend the sample across multiple years and additional windows only where QA coverage supports it."
       ],
       "boundary": "The repository has reproducible discovery, screening, source QA and within-study Earth-process checks; it does not yet have independent planetary-analogue labels or project field observations."
     },
@@ -68,11 +68,12 @@
         "Science Library: 20 documents / 392 passages; all 17 expected Markdown references are indexed. Raw BM25 source recall on 15 evaluation cases is 7/17 at rank 1, 12/17 at rank 3, 16/17 at rank 5 and 17/17 at rank 10. The experimental source-diversity selector reaches 17/17 at top five on the same test set but is not deployed or held-out validated.",
         "Read-only Worker discovery tools expose NASA PDS and USGS Astrogeology ARD collection/item metadata; metadata discovery does not equal asset download, calibration or AOI intersection.",
         "NASA OSDR: 15 selected studies; 2,394/2,394 API file references reconciled; 1,012 study-sample records and 23 assays. The 20-file processed subset (11,888,783 bytes) across OSD-750/767/1018 has file-level SHA-256 and descriptive profiles. A study-specific analysis reaggregates 27 OSD-750 harvest records across six treatments; OSD-767 contributes a 36-sample design crosswalk and OSD-1018 an 80-row behaviour-table profile. No inferential p-values, differential expression or meta-analysis are claimed.",
-        "The separate OSDR stream adds 15 study inventories / 2,394 verified file references, 20 SHA-256-verified processed files, and an OSD-772 published-paper summary (218 raw FASTQ files not reprocessed)."
+        "The separate OSDR stream adds 15 study inventories / 2,394 verified file references, 20 SHA-256-verified processed files, and an OSD-772 published-paper summary (218 raw FASTQ files not reprocessed).",
+        "The downloaded HLS pilot artifact contains 16 six-band 30 m chips with Fmask-derived masks and logged mirror fallbacks; the artifact is currently being integrated into the repository provenance graph and reproducible index pipeline."
       ],
       "highest_value_next_proof": [
         "Keep planetary source discovery, asset retrieval, calibration, spatial support and scientific interpretation as separate evidence states; promote no metadata-only product to processed evidence.",
-        "Acquire and process an authorised, bounded HLS raster sample with pixel-level QA/Fmask, checksums and full chip provenance; the current 16-frame inventory is metadata-only.",
+        "Commit the bounded HLS chip artifact, per-scene manifest, SHA-256, pixel-QA summary and high-aerosol-screened NDVI/NDWI/NDSI/BSI outputs; provide clear downloadable data and reproduction instructions.",
         "Complete live NASA PDS / USGS STAC examples with exact product identifiers, AOI intersection, CRS/antimeridian handling and product-level geometry/calibration/license review before upgrading metadata-only assets.",
         "Keep source-to-artifact provenance distinct from claim-level evidence; add claim-support relationships only when a reproducible analysis and independent review can substantiate them.",
         "Expand the checksummed OSDR processed-table subset only where a preregistered question, open access, assay compatibility and study-level experimental-unit mapping justify it; secure independent biological review before promoting any cross-study finding."
@@ -84,7 +85,7 @@
       "fit": "primary_alignment_but_deployment_gated",
       "rationale": "ANALOG-X combines deterministic geospatial services, bounded agent-tool orchestration, lexical RAG, reproducible data contracts, CrewOps, citizen-science workflows and local quantum/classical optimisation experiments.",
       "current_evidence": [
-        "11 allow-listed Worker tool definitions with restricted read/research scope.",
+        "The Cloudflare Worker source defines a bounded allow-listed research/tool interface; hosted LLM inference remains deployment-gated.",
         "Science Library: 20 documents / 392 passages, with a 15-case retrieval diagnostic; BM25 source recall is 100% only at rank 10 on the current test set.",
         "Offline deterministic mode, CrewOps tabletop, Analog Scouts annotation pilot, and Qiskit statevector QAOA with exact/MILP baselines.",
         "CI validates app, scientific data contracts, backend APIs and Worker orchestration.",
@@ -261,5 +262,170 @@
     "jepa_or_prithvi_inference_runs": 0,
     "moon_stable_top25_candidates_under_single_feature_perturbations": 1,
     "mars_stable_top25_candidates_under_single_feature_perturbations": 0
+  },
+  "competitive_benchmark": {
+    "as_of": "2026-12-28",
+    "status": "public_repository_review_internal_strategy_not_independent_competitor_audit",
+    "competitors": [
+      {
+        "name": "ShadowAstra Atlas",
+        "repository": "https://github.com/ABRUBAB/ShadowAstra_Atlas",
+        "strengths": [
+          "global land-cell search",
+          "24 measurements and 18 lunar/Martian targets",
+          "published geographic holdout and never-seen-site evaluation",
+          "weight perturbation and open dataset",
+          "3D field-test views"
+        ],
+        "adopt_for_analogx": [
+          "geographic and buffered spatial holdouts",
+          "positive and hard-negative controls",
+          "rank-stability and ablation report",
+          "downloadable data and per-site evidence dossier"
+        ],
+        "caution": "Published performance values are team-reported; grid support differs from ANALOG-X."
+      },
+      {
+        "name": "ODYSSEY",
+        "repository": "https://github.com/MahmoudAdelbghany/ODYSSEY",
+        "strengths": [
+          "mission-brief-to-experiment decomposition",
+          "per-experiment site ranking",
+          "explicit missing evidence and non-transferable physics",
+          "deterministic calculation with AI narrative layer"
+        ],
+        "adopt_for_analogx": [
+          "ATFA experiment-specific requirement cards",
+          "candidate-to-measurement plan chain",
+          "evidence state and next-step clarity"
+        ],
+        "caution": "Do not adopt uncited assumed thresholds; every threshold needs a source or explicit provisional label."
+      },
+      {
+        "name": "TerraNova",
+        "repository": "https://github.com/Yakiyo/terra-nova",
+        "strengths": [
+          "global discovery across 78,247 cells",
+          "per-factor explanations",
+          "known-analogue catalogue and negative controls",
+          "global map to local terrain dossier"
+        ],
+        "adopt_for_analogx": [
+          "global-to-local explainability",
+          "candidate dossier with factors and sources",
+          "negative controls"
+        ],
+        "caution": "Its 0.5-degree cells are much coarser than local terrain windows; counts are not directly comparable."
+      },
+      {
+        "name": "Analog Finder",
+        "repository": "https://github.com/PuneetKumar1790/Analog-Finder",
+        "strengths": [
+          "Mahalanobis distance for correlated variables",
+          "known-analogue benchmark",
+          "negative controls",
+          "feature ablation and weight perturbations",
+          "small downloadable data package"
+        ],
+        "adopt_for_analogx": [
+          "correlation and collinearity diagnostics",
+          "ablation and perturbation tests",
+          "downloadable reproducible result bundle"
+        ],
+        "caution": "Its benchmark metrics are public team claims until independently reproduced."
+      },
+      {
+        "name": "Earth's Moon Twins / Shoemaker",
+        "repository": "https://www.spaceappschallenge.org/2026/",
+        "strengths": [
+          "positive analogue examples and look-alike negative controls",
+          "separate terrain and lithology comparisons"
+        ],
+        "adopt_for_analogx": [
+          "process-specific hard-negative tests"
+        ],
+        "caution": "Detailed capability attribution is based on the public demo description; verify project source materials before claiming exact metrics."
+      }
+    ],
+    "ten_category_assessment": [
+      {
+        "category": "Best Use of Science",
+        "current_alignment": "strong_thematic_fit_validation_incomplete",
+        "priority": "P0",
+        "gap": "No external reviewer decisions; no independently adjudicated geographic holdout labels; rankings remain sensitive to metric choice.",
+        "next_proof": "Predeclared spatial holdout with process-specific positives and hard negatives; feature ablation; bootstrap uncertainty; independent specialist review."
+      },
+      {
+        "category": "Best Use of Data",
+        "current_alignment": "strong_thematic_fit_pixel_pilot_publication_pending",
+        "priority": "P0",
+        "gap": "HLS pilot artifact not yet committed to main; seasonal quality is uneven; evidence is not yet available as a polished downloadable dataset.",
+        "next_proof": "Commit chips, manifest, checksums, per-scene QA, spectral summaries and reproducible download/re-run instructions."
+      },
+      {
+        "category": "Best Use of Technology",
+        "current_alignment": "broad_implementation_hosted_inference_gated",
+        "priority": "P1",
+        "gap": "Hosted Worker/LLM is not live; model experiments not evaluated; no quantum advantage established.",
+        "next_proof": "Health-checked bounded tools, reproducible run trace, deterministic/model baseline and no claim of model or quantum gain without evidence."
+      },
+      {
+        "category": "Galactic Impact",
+        "current_alignment": "credible_potential_external_impact_unproven",
+        "priority": "P2",
+        "gap": "No independently documented adoption or operational use.",
+        "next_proof": "One reviewed experiment-transferability case with an external mission-science or planetary field researcher."
+      },
+      {
+        "category": "Best Mission Concept",
+        "current_alignment": "supporting_tabletop_capability",
+        "priority": "P2",
+        "gap": "CrewOps scenarios are tabletop rehearsals, not reviewed operations plans.",
+        "next_proof": "One end-to-end candidate-to-experiment-to-crew-rehearsal-to-measurement-plan, reviewed by a mission-operations specialist."
+      },
+      {
+        "category": "Most Inspirational",
+        "current_alignment": "strong_story_potential_outcomes_unmeasured",
+        "priority": "P2",
+        "gap": "No documented student, researcher or community outcomes.",
+        "next_proof": "A real consented story with measurable learning or research benefit; no fabricated testimonials."
+      },
+      {
+        "category": "Best Storytelling Award",
+        "current_alignment": "story_arc_present_demo_needs_focus",
+        "priority": "P2",
+        "gap": "Multiple project subsystems dilute the central evidence journey.",
+        "next_proof": "Seven-slide narrative from problem through candidate, counterexample, field test, uncertainty and impact."
+      },
+      {
+        "category": "Global Connection Award",
+        "current_alignment": "open_source_only_global_participation_unproven",
+        "priority": "P2",
+        "gap": "No verified multi-country reviewer or contributor outcomes.",
+        "next_proof": "Consented multi-region annotation/review pilot with documented adjudication and language access."
+      },
+      {
+        "category": "Art & Technology Award",
+        "current_alignment": "visual_platform_present_signature_artwork_missing",
+        "priority": "P2",
+        "gap": "No defining authored visual artefact that explains evidence and analogy limits.",
+        "next_proof": "Accessible Earth/Moon/Mars data visual narrative showing spatial support, uncertainty and non-transferable conditions."
+      },
+      {
+        "category": "Local Impact Award",
+        "current_alignment": "Pakistan_research_leads_potential_local_outcomes_unproven",
+        "priority": "P2",
+        "gap": "No documented local partner, field authorisation or measured community outcome.",
+        "next_proof": "A consented university/school/community learning or annotation pilot with real outcome measures."
+      }
+    ],
+    "implementation_priorities": [
+      "P0: repair HLS provenance publication ordering and commit reproducible pixel/index outputs.",
+      "P0: create spatial holdout and process-specific positive/hard-negative validation design before any learned-model performance claim.",
+      "P0: expose per-experiment ATFA evidence, missingness, limits and next measurement.",
+      "P1: evaluate the deterministic engine against candidate model methods and retain only measured improvements.",
+      "P2: run genuine local/global participation and build a concise story from demonstrated outcomes."
+    ],
+    "submission_boundary": "NASA Space Apps 2026 submissions closed on 2026-11-15. Repository updates do not automatically amend the closed official Project Page; use supplementary material only if organisers permit it."
   }
 }
