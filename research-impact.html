@@ -68,13 +68,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="card"><div class="num">65 · 132/132</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
   <div class="card"><div class="num">6,646 / 5,691</div><div class="label">HLS v2.0 scene-search records / unique scene IDs across four Pakistan windows · metadata only</div></div>
   <div class="card"><div class="num">16 / 16 · 3 / 4</div><div class="label">Distinct seasonal HLS candidate granules · Pakistan windows with all four scene-cloud values below 20%</div></div>
+  <div class="card"><div class="num">1.57M · 262K</div><div class="label">HLS reflectance-band pixel values · Fmask pixels decoded across 16 bounded chips; 10/16 chips pass the pilot's 25% index-coverage gate</div></div>
   <div class="card"><div class="num">13 / 13 · 8 / 5</div><div class="label">ERA5 centres processed · NASA POWER / ERA5 agreements / disagreements; diagnostic only</div></div>
   <div class="card"><div class="num">7 / 10 · 0.964</div><div class="label">NASADEM vs Copernicus terrain cross-check sites · approximate rank concordance</div></div>
  </div>
 
  <div class="goodbox">
   <h3>What is demonstrated today</h3>
-  A public, reproducible research footprint: global terrain discovery, selected lunar/Martian product analysis, NASA HLS v2.0 acquisition metadata for four Pakistan research windows (6,646 site-search records / 5,691 unique scene IDs, metadata only), a NASA PDS MEDA v17.0 calibrated catalogue audit (11,429 product LIDs across 1,862 sols, metadata only) plus a separate derived-pressure pilot that decoded 166,248 rows across three sols, real external USGS process-data reproductions, six metadata-verified USAP references, testable workflows and explicit limitations. The 45 PAAD locations are source reference centres, not ANALOG-X field sites, ground-truth labels or verified polygons.
+  A public, reproducible research footprint: global terrain discovery, selected lunar/Martian product analysis, NASA HLS v2.0 metadata discovery (6,646 site-search records / 5,691 unique scene IDs) plus a separate 16-chip, six-band, Fmask-decoded pixel pilot (1,572,864 reflectance-band values / 262,144 QA pixels; 10/16 chips pass a 25% descriptive coverage gate), a NASA PDS MEDA v17.0 calibrated catalogue audit (11,429 product LIDs across 1,862 sols, metadata only) plus a separate derived-pressure pilot that decoded 166,248 rows across three sols, real external USGS process-data reproductions, six metadata-verified USAP references, testable workflows and explicit limitations. The 45 PAAD locations are source reference centres, not ANALOG-X field sites, ground-truth labels or verified polygons.
  </div>
 
  <section>
@@ -116,10 +117,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
    </div>
    <div class="softbox">
     <h3>What is not processed</h3>
-    <p><strong>0 reflectance pixels and 0 QA pixels decoded.</strong> Scene-wide cloud cover is metadata only, not a pixel mask. No spectral indices, JEPA or Prithvi inference are claimed. Four-date stacks and geographic-temporal holdouts remain future gates.</p>
+    <p><strong>Bounded pixel pilot retrieved:</strong> 16 unique 128×128 chips, six bands at 30 m, 1,572,864 reflectance-band pixel values and 262,144 Fmask pixels. Five same-site/tile/collection/season mirror fallbacks are logged. High-aerosol QA is uneven: Koh-i-Sultan 4/4 and Chagai small playas 4/4 seasonal chips meet the 25% index-coverage reporting gate; Hamun-i-Mashkel 2/4; Hispar Glacier 0/4. This reporting gate is not a validated scientific threshold. No JEPA/Prithvi inference or analogue classification is claimed; the sample is one season-year, not a representative multi-year time series.</p>
    </div>
   </div>
-  <p class="small"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_temporal_inventory.json">Machine-readable HLS inventory</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/HLS_TEMPORAL_INVENTORY.md">Methods and limitations</a> · <a href="https://github.com/usmanmughal96/analog-x/actions/workflows/hls-temporal-inventory.yml">Automated discovery workflow</a></p>
+  <p class="small"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_temporal_inventory.json">Machine-readable HLS inventory</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_candidate_chip_manifest.json">HLS chip manifest</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_candidate_chip_spectral_summary.json">Spectral-index QA summary</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/HLS_TEMPORAL_INVENTORY.md">Methods and limitations</a> · <a href="https://github.com/usmanmughal96/analog-x/actions/workflows/hls-candidate-chip-pilot.yml">Pixel pilot workflow</a></p>
  </section>
 
  <section>
