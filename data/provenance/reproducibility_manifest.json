@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-28T18:53:32+00:00",
-  "repository_commit_before_manifest_commit": "2f4752a6f07c388b5f8968e165b9fcb9e6c2dc51",
-  "working_tree_before_manifest_write": "dirty",
+  "generated_at_utc": "2026-12-28T19:05:14+00:00",
+  "repository_commit_before_manifest_commit": "3410fe602fa2ecee3adf214e456cc03171e667fa",
+  "working_tree_before_manifest_write": "clean",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": null,
-    "scipy": null,
-    "requests": null,
+    "rasterio": "1.4.4",
+    "scipy": "1.17.1",
+    "requests": "2.34.2",
     "Pillow": null
   },
   "inventory_scope": {
@@ -37,8 +37,8 @@
       "manifest.webmanifest"
     ]
   },
-  "file_count": 653,
-  "source_registry_sha256": "92c4ea14978177e43fd9db0b3e8b08199a80a9858bcaaa54734f8270c4c84948",
+  "file_count": 656,
+  "source_registry_sha256": "443428c453d5b4b089579c04cb759e4feee21020af1eacc7494b1c2968bd3ba5",
   "source_registry_records": [
     {
       "id": "apsco_2017_forest_carbon_project_scope_presentation",
@@ -1286,6 +1286,58 @@
         "Earthdata authentication may be required to retrieve protected COG assets; no credentials or access controls are bypassed.",
         "HLS metadata coverage does not establish ground conditions, mineralogy, soil moisture or planetary analogue validity."
       ]
+    },
+    {
+      "id": "microsoft_planetary_computer_hls_candidate_chip_pilot",
+      "state": "partially_processed",
+      "provider": "Microsoft Planetary Computer Azure mirror of NASA LP DAAC HLS v2.0",
+      "name": "Bounded NASA HLS v2.0 seasonal reflectance and Fmask chip pilot",
+      "url": "https://planetarycomputer.microsoft.com/dataset/group/hls2",
+      "doi_or_identifier": null,
+      "artifacts": [
+        ".github/workflows/hls-candidate-chip-pilot.yml",
+        "data/pakistan/hls_candidate_chip_manifest.json",
+        "data/pakistan/hls_candidate_chip_sample.npz",
+        "docs/HLS_TEMPORAL_INVENTORY.md",
+        "scripts/process_hls_candidate_chips.py",
+        "tests/test_hls_candidate_chips.py"
+      ],
+      "limitations": [
+        "This is a bounded 16-scene chip pilot, not a representative HLS time series or a validated Earth analogue dataset.",
+        "Each 128x128 chip is centred on a representative site coordinate, not a surveyed sample polygon or instrument footprint.",
+        "Cloud, cloud-adjacency and cloud-shadow pixels are excluded from the clear-observation reflectance arrays; snow and water are retained as separate masks.",
+        "Scene-level cloud metadata is not a pixel-level Fmask fraction; pixel QA is measured separately in the manifest.",
+        "Aerosol levels are decoded and reported but not automatically excluded; high aerosol may affect reflectance quality.",
+        "No independent field labels, field measurements, reviewer decisions, JEPA/Prithvi inference or analogue accuracy claims are produced.",
+        "Source COGs are accessed by short-lived SAS-signed HTTPS range reads; full source tiles and signed tokens are not stored in the repository.",
+        "Preserve the original NASA HLS v2.0 dataset citation; Microsoft Planetary Computer is a hosting/access route, not a new science source."
+      ]
+    },
+    {
+      "id": "analogx_hls_v2_quality_screened_spectral_index_pilot",
+      "state": "partially_processed",
+      "provider": "NASA LP DAAC HLS v2.0 via Microsoft Planetary Computer Azure COG mirror",
+      "name": "ANALOG-X quality-screened descriptive HLS spectral-index pilot",
+      "url": "https://hls.gsfc.nasa.gov/data-access-and-tools/",
+      "doi_or_identifier": null,
+      "artifacts": [
+        ".github/workflows/hls-candidate-chip-pilot.yml",
+        "data/pakistan/hls_candidate_chip_manifest.json",
+        "data/pakistan/hls_candidate_chip_sample.npz",
+        "data/pakistan/hls_candidate_chip_spectral_summary.json",
+        "docs/HLS_TEMPORAL_INVENTORY.md",
+        "scripts/analyze_hls_candidate_chip_indices.py",
+        "tests/test_hls_candidate_chip_indices.py"
+      ],
+      "limitations": [
+        "Only 16 bounded 128x128 chips from one season-year are represented; this is not a representative multi-year time series.",
+        "Chips are centred on representative reference coordinates, not surveyed field boundaries or instrument footprints.",
+        "Five scene substitutions are logged same-site/tile/collection/season mirror-availability fallbacks; selected acquisition dates are not necessarily identical to the original CMR request.",
+        "High-aerosol Fmask pixels are excluded from primary indices; remaining medium/low aerosol and atmospheric-correction uncertainty remain.",
+        "Indices are descriptive surface-reflectance proxies, not mineralogy, soil chemistry, moisture ground truth, snow-depth estimates or analogue classifications.",
+        "No JEPA/Prithvi inference, task-specific labels, field measurements, expert decisions or analogue-accuracy claims are produced.",
+        "The 25% chip-pixel screen is a conservative reporting gate for this pilot, not a validated scientific threshold."
+      ]
     }
   ],
   "records": [
@@ -1357,8 +1409,8 @@
     },
     {
       "path": "data/ai/foundation_model_readiness.json",
-      "size_bytes": 14105,
-      "sha256": "eb72be051971ba39385fdafa215589f6fa6485fc210ca044ba0a78ce5a1a0315",
+      "size_bytes": 14398,
+      "sha256": "59458b32e804fea870aebc5d073e697d71595283ef3b862290e9d62ce5040fd2",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2088,6 +2140,24 @@
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
+      "path": "data/pakistan/hls_candidate_chip_manifest.json",
+      "size_bytes": 89635,
+      "sha256": "9f269dacc1e168d27cb6953ecdac68a42479389c62993513dd0e1149ea5e776f",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/pakistan/hls_candidate_chip_sample.npz",
+      "size_bytes": 3150621,
+      "sha256": "f90a5fb0b72c5cd37bcdd9371f11bdcf163aeb9ece0352cf0c75a467274d929e",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
+      "path": "data/pakistan/hls_candidate_chip_spectral_summary.json",
+      "size_bytes": 78478,
+      "sha256": "635a01cdd692490a92b83ccc7ca1bbf7b87675cca039897a7357cb6d022c180c",
+      "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
+    },
+    {
       "path": "data/pakistan/hls_temporal_inventory.json",
       "size_bytes": 9538286,
       "sha256": "bb0be0ad732fcaafb052b4b2800c5b6c12f4ee7aa0a0a41845f4b221b4613e6b",
@@ -2323,8 +2393,8 @@
     },
     {
       "path": "data/provenance/evidence_graph.json",
-      "size_bytes": 258891,
-      "sha256": "282ee555907685383ff7ded1ee994e0ce04cc4e4b3ac887f679f5633575e4b1a",
+      "size_bytes": 273866,
+      "sha256": "8a6c3ac61052658b823014a23943c4432b7f032c25ff21ed19c89ab5c33dc2d4",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2431,8 +2501,8 @@
     },
     {
       "path": "data/source_registry.json",
-      "size_bytes": 105008,
-      "sha256": "92c4ea14978177e43fd9db0b3e8b08199a80a9858bcaaa54734f8270c4c84948",
+      "size_bytes": 112409,
+      "sha256": "443428c453d5b4b089579c04cb759e4feee21020af1eacc7494b1c2968bd3ba5",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2882,7 +2952,7 @@
     {
       "path": "data/validation/ranking_robustness_report.json",
       "size_bytes": 11159,
-      "sha256": "9b53177c68f7dddb634fadbded4ea87e50ad2c72a1edb26967ec5c44e37e80c3",
+      "sha256": "5988f291218fddbe7315cb88d27430bccbbeed42d4fe920293b6a237d7a17bbf",
       "evidence_class_hint": "processed_or_derived"
     },
     {
@@ -3751,8 +3821,8 @@
     },
     {
       "path": "docs/COMPETITOR_BENCHMARK_AND_AWARD_PLAN_2026.md",
-      "size_bytes": 13796,
-      "sha256": "a782467e9307240556b12133186973701c8fe4d2363b006552e49c318e8f5f34",
+      "size_bytes": 18915,
+      "sha256": "91b9ee6d95931129db8c44c5d180e25ab85b680ccc800b3c447a2470d58427d2",
       "evidence_class_hint": "method_or_documentation"
     },
     {
