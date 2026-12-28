@@ -29,7 +29,7 @@ Built for the **NASA Space Apps Challenge 2026** · **Global Nominee** · partic
 
 ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning platform. It combines a reproducible global terrain search, environmental screening, selected planetary product QA, public Earth-process datasets, and task-specific experiment planning. The result is not a single “similarity score”: it is an inspectable chain from source data to a candidate research task, its failure boundary, and the next observation needed.
 
-**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Research maturity & worldwide impact audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) · [Public impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) · [External field and multi-scale terrain evidence](docs/EXTERNAL_GROUND_REFERENCE_DATA.md) · [Competitor benchmark and ten-category award plan](docs/COMPETITOR_BENCHMARK_AND_AWARD_PLAN_2026.md) · [Award alignment dashboard](award-readiness.html). · [Independent analogue review plan](docs/INDEPENDENT_ANALOG_REVIEW_PLAN.md) · [Temporal evidence + process transferability](docs/TEMPORAL_EVIDENCE_AND_PROCESS_TRANSFERABILITY.md) · [NASA Data to Discovery readiness](docs/NASA_DATA_TO_DISCOVERY_READINESS.md).
+**Judge route:** [Watch the seven-slide demo](https://usmanmughal96.github.io/analog-x/demo.html) · [Open the live platform](https://usmanmughal96.github.io/analog-x/) · [Research maturity & worldwide impact audit](docs/RESEARCH_MATURITY_AND_IMPACT.md) · [Public impact dashboard](https://usmanmughal96.github.io/analog-x/research-impact.html) · [External field and multi-scale terrain evidence](docs/EXTERNAL_GROUND_REFERENCE_DATA.md) · [Competitor benchmark and ten-category award plan](docs/COMPETITOR_BENCHMARK_AND_AWARD_PLAN_2026.md) · [Award alignment dashboard](award-readiness.html). · [Independent analogue review plan](docs/INDEPENDENT_ANALOG_REVIEW_PLAN.md) · [Temporal evidence + process transferability](docs/TEMPORAL_EVIDENCE_AND_PROCESS_TRANSFERABILITY.md) · [Pakistan Evaporite & Gypsum Observatory](docs/PAKISTAN_EVAPORITE_GYPSUM_OBSERVATORY.md) · [NASA Data to Discovery readiness](docs/NASA_DATA_TO_DISCOVERY_READINESS.md).
 
 ## Executive readout
 
@@ -53,6 +53,8 @@ ANALOG-X is an evidence-first Earth–Moon–Mars research and field-planning pl
 | Mission sustainability | **15 NASA OSDR studies · 2,394 verified file references · 20 processed files** plus a bounded OSD-772 paper synthesis |
 
 The screen narrows a research set; it does not certify planetary analogues. The 57 climate-proxy survivors are candidate leads, not validated analogues. Land-cover exclusions are heuristic triage outcomes, not false labels or model error. The data limitations, unresolved rows, uncertainty and scale boundaries are preserved in the detailed audit below.
+
+**Pakistan Evaporite & Gypsum Observatory:** Salt Range gypsum claims are being tracked with source, map precision and next-test fields. EMIT / lab spectra precede Sentinel-2 transfer; no ANALOG-X gypsum samples or validated maps are claimed. [Research design](docs/PAKISTAN_EVAPORITE_GYPSUM_OBSERVATORY.md).
 
 ### Four Pakistan field-rehearsal leads
 

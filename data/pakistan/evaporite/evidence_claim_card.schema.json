@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ANALOG-X Evidence Claim Register",
+  "type": "object",
+  "required": ["schema_version", "project", "policy", "sources", "claims"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project": {"type": "string"},
+    "policy": {
+      "type": "object",
+      "required": ["no_numeric_confidence_score", "evidence_dimensions", "rule"],
+      "properties": {
+        "no_numeric_confidence_score": {"const": true},
+        "evidence_dimensions": {"type": "array", "items": {"type": "string"}},
+        "rule": {"type": "string"}
+      }
+    },
+    "sources": {"type": "array", "items": {"type": "object", "required": ["source_id", "title", "year", "url", "source_kind", "limitation"]}},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "claim", "locality", "evidence_class", "evidence_status", "spatial_precision", "direct_gypsum_sample", "analytical_methods", "source_ids", "project_owned_observation", "orbital_spectral_status", "limitations", "next_measurements"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "claim": {"type": "string"},
+          "locality": {"type": "string"},
+          "evidence_class": {"enum": ["mapped_lithostratigraphic_unit", "historical_deposit_record", "published_sample_mineralogy", "published_geochemistry", "regional_geologic_context_only", "orbital_spectral_proxy", "project_field_measurement", "independent_expert_adjudication"]},
+          "evidence_status": {"type": "string"},
+          "spatial_precision": {"type": "string"},
+          "direct_gypsum_sample": {"type": "boolean"},
+          "analytical_methods": {"type": "array", "items": {"type": "string"}},
+          "source_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "project_owned_observation": {"type": "boolean"},
+          "orbital_spectral_status": {"type": "string"},
+          "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "next_measurements": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        },
+        "not": {"required": ["confidence_score"]}
+      }
+    }
+  }
+}

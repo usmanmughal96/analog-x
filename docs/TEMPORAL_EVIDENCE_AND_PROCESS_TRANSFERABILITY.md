@@ -75,6 +75,10 @@ No regional publication is inserted into the ANALOG-X observations ledger. None 
 
 ANALOG-X does more than generate a similarity shortlist: it specifies a fixed-support, multi-year observation campaign; preserves a separately QA-screened pixel pilot; links actual USGS measurements to the questions that orbital proxies can and cannot answer; and makes the next field measurements explicit. The strongest claim is reproducibility and experiment design—not completed multi-year monitoring, external field validation or certified lunar/Martian analogue suitability.
 
+## Pakistan geology extension
+
+The separate [Pakistan Evaporite & Gypsum Observatory](PAKISTAN_EVAPORITE_GYPSUM_OBSERVATORY.md) now tracks Salt Range gypsum claims, source precision, analytical methods and next measurements. It complements the Chagai / Hamun remote-sensing and USGS process work above; it does not replace the existing Earth–Moon–Mars programme or convert published locality records into ANALOG-X field observations.
+
 ## Reproduction
 
 ~~~bash
