@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X task-specific candidate negative-control review queue",
+  "generated_at_utc": "2026-12-29",
+  "status": "candidate_controls_for_independent_adjudication",
+  "summary": {
+    "candidate_control_count": 7,
+    "independent_negative_labels": 0,
+    "pre_registered_controls": 0,
+    "labels_created": 0,
+    "note": "These are literature-derived hypotheses, not labels. Reviewers may reject, accept, or mark them mixed/unevaluable."
+  },
+  "policy": {
+    "no_synthetic_labels": true,
+    "label_field_value": null,
+    "allowed_reviewer_decisions": [
+      "positive_for_stated_task",
+      "negative_for_stated_task",
+      "mixed_or_partial",
+      "not_evaluable",
+      "insufficient_evidence"
+    ],
+    "require_two_independent_reviewers": true,
+    "disagreement_rule": "Retain both raw decisions; obtain a third independent adjudicator when decisions differ.",
+    "pre_registration": "Freeze target, task, failure criterion, footprint, sources and rubric before revealing ANALOG-X scores.",
+    "scope_rule": "A site may be positive for one task and negative for another; never assign universal site labels."
+  },
+  "candidates": [
+    {
+      "id": "hn-rio-tinto-meridiani-aeolian-process",
+      "reference_site_id": "rio-tinto-es",
+      "site_name": "Río Tinto",
+      "target_body": "Mars",
+      "task_scope": "Depositional-process analogue for arid aeolian/aqueous sulphate-bearing sedimentary surfaces",
+      "apparent_similarity": "Ferric sulphates, jarosite-group minerals, hematite and acidic water provide a superficial mineralogical match.",
+      "candidate_failure_criterion": "The catalogue describes Tinto sediments as forming in seasonally arid stream beds, whereas Meridiani deposits are interpreted in an arid aeolian/aqueous setting; ferric sulphates also do not persist in the Tinto rock record. It may fail depositional-process equivalence while remaining useful for mineralogical/hydrochemical rehearsal.",
+      "evidence_urls": [
+        "https://doi.org/10.3390/life4030511",
+        "https://doi.org/10.1017/S147355041100005X"
+      ],
+      "required_review": "A planetary sedimentologist must verify source interpretations, define the target facies and decide whether this is negative or mixed.",
+      "review_decision": null,
+      "benchmark_label": null
+    },
+    {
+      "id": "hn-boulby-surface-playa",
+      "reference_site_id": "boulby-mine-gb",
+      "site_name": "Boulby Mine",
+      "target_body": "Mars",
+      "task_scope": "Exposed-surface playa/evaporite field-rehearsal analogue",
+      "apparent_similarity": "Halite and other evaporite minerals resemble some Martian evaporite targets.",
+      "candidate_failure_criterion": "The catalogue describes an active commercial underground mine with engineered roadways, air conditioning and human contamination. It may fail exposed-surface, unengineered playa equivalence, but not subsurface evaporite/mining-method research.",
+      "evidence_urls": [
+        "https://doi.org/10.1017/S1473550416000045",
+        "https://doi.org/10.3389/fmicb.2019.00426",
+        "https://www.boulby.stfc.ac.uk/Pages/Overview-of-the-Laboratory.aspx"
+      ],
+      "required_review": "A planetary geochemist and field-operations specialist must validate the task-specific failure criterion.",
+      "review_decision": null,
+      "benchmark_label": null
+    },
+    {
+      "id": "hn-lava-beds-lunar-tube-scale",
+      "reference_site_id": "lava-beds-us",
+      "site_name": "Lava Beds National Monument",
+      "target_body": "Moon",
+      "task_scope": "Lunar lava-tube geometry, scale and shelter-volume analogue",
+      "apparent_similarity": "Terrestrial basaltic lava tubes are useful for cave mapping and subsurface reconnaissance workflow rehearsals.",
+      "candidate_failure_criterion": "The catalogue reports terrestrial tubes around 30 m across and notes that proposed lunar tubes are much larger; Earth also has an atmosphere and weathering. This may fail scale/structural transfer while remaining useful for instrument workflows.",
+      "evidence_urls": [
+        "https://doi.org/10.1029/2021JE007140",
+        "https://www.nps.gov/labe/planyourvisit/caving.htm"
+      ],
+      "required_review": "A lunar volcanologist/geophysicist must verify the scale comparison and distinguish workflow transfer from geometry equivalence.",
+      "review_decision": null,
+      "benchmark_label": null
+    },
+    {
+      "id": "hn-mcmurdo-modern-mars-atmospheric-equivalence",
+      "reference_site_id": "mcmurdo-dry-valleys-aq",
+      "site_name": "McMurdo Dry Valleys",
+      "target_body": "Mars",
+      "task_scope": "Present-day Martian atmospheric and exposed-surface hydrology equivalence",
+      "apparent_similarity": "Cold desert, permafrost and low-water-availability contexts are relevant to Mars field-science rehearsal.",
+      "candidate_failure_criterion": "The catalogue notes an oxygen-rich atmosphere, summer liquid-water streams/lakes and annual precipitation around 100 mm. It may fail strict present-day Martian atmospheric/hydrological equivalence while remaining useful for cold-desert and cryosphere methods.",
+      "evidence_urls": [
+        "https://doi.org/10.1126/science.215.4536.1045",
+        "https://doi.org/10.1016/j.icarus.2007.06.018"
+      ],
+      "required_review": "A Mars climate/geomorphology reviewer must confirm the criterion and verify a watershed/stream footprint.",
+      "review_decision": null,
+      "benchmark_label": null
+    },
+    {
+      "id": "hn-lake-vostok-clean-subglacial-biosignature",
+      "reference_site_id": "lake-vostok-aq",
+      "site_name": "Lake Vostok",
+      "target_body": "Europa",
+      "task_scope": "Independently validated subglacial-water biosignature or clean sample-return analogue",
+      "apparent_similarity": "A deep subglacial lake beneath kilometres of ice is relevant to icy-moon ocean-access concepts.",
+      "candidate_failure_criterion": "The catalogue states that clean lake water has not been sampled; biological evidence comes from accretion ice or borehole-frozen water and contamination by drilling fluid is disputed. It may fail a criterion requiring uncontaminated, independently confirmed biological samples.",
+      "evidence_urls": [
+        "https://doi.org/10.1126/science.286.5447.2141",
+        "https://doi.org/10.1038/414603a",
+        "https://doi.org/10.1371/journal.pone.0067221",
+        "https://doi.org/10.1098/rsta.2014.0292"
+      ],
+      "required_review": "An astrobiologist/cryobiologist must reassess the literature, contamination debate and sample provenance.",
+      "review_decision": null,
+      "benchmark_label": null
+    },
+    {
+      "id": "hn-hamelin-pool-archean-biosignature-transfer",
+      "reference_site_id": "shark-bay-hamelin-pool-au",
+      "site_name": "Hamelin Pool Marine Nature Reserve",
+      "target_body": "Mars",
+      "task_scope": "Archean/Martian biosignature-preservation analogue",
+      "apparent_similarity": "Living stromatolites and microbial mats offer structures for biosignature research.",
+      "candidate_failure_criterion": "The catalogue notes modern biota and an oxygenated atmosphere, and that its sources do not directly establish a Mars analogue. It may fail transfer to anoxic Archean or Martian preservation, while remaining useful for modern stromatolite morphology.",
+      "evidence_urls": [
+        "https://doi.org/10.3389/fmicb.2018.01359",
+        "https://exploreparks.dbca.wa.gov.au/site/hamelin-pool-stromatolites"
+      ],
+      "required_review": "A microbialite/paleobiology reviewer must define a preservation-specific criterion.",
+      "review_decision": null,
+      "benchmark_label": null
+    },
+    {
+      "id": "hn-mauna-kea-airless-lunar-process-transfer",
+      "reference_site_id": "mauna-kea-us",
+      "site_name": "Mauna Kea",
+      "target_body": "Moon",
+      "task_scope": "Airless lunar surface weathering, material strength and regolith-process equivalence",
+      "apparent_similarity": "Volcanic cinder slopes and fine-grained materials support excavation, mobility and instrument rehearsal.",
+      "candidate_failure_criterion": "The catalogue notes atmosphere, water and weathering unlike the airless Moon, plus cultural/environmental access restrictions. It may fail lunar environmental equivalence while remaining useful for equipment rehearsals.",
+      "evidence_urls": [
+        "https://doi.org/10.1061/(ASCE)AS.1943-5525.0000200",
+        "https://ntrs.nasa.gov/citations/20140008708"
+      ],
+      "required_review": "A lunar regolith and field-operations expert must separate tool/instrument rehearsal relevance from physical environment equivalence.",
+      "review_decision": null,
+      "benchmark_label": null
+    }
+  ]
+}

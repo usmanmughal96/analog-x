@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ANALOG-X NASA Data to Discovery supplementary study inventory",
+  "generated_at_utc": "2026-12-29",
+  "status": "metadata_discovery_inventory_pending_api_snapshot",
+  "challenge": {
+    "name": "NASA Data to Discovery: Advancing Space Crops & Astronaut Health",
+    "official_page": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+    "nasa_page": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+    "data_source": "NASA Open Science Data Repository (OSDR)",
+    "phase_1_deadline_utc": "2027-02-23T23:59:00Z",
+    "optional_midpoint_deadline_utc": "2027-01-11T23:59:00Z",
+    "track_priority": "space_crops",
+    "note": "Public metadata inventory only; not a Phase 1 proposal or claim of submission/selection. The final proposal draft will be kept private until user submission because competition submissions must not have been previously published or distributed."
+  },
+  "study_references_in_existing_registry": [
+    "OSD-766",
+    "OSD-767"
+  ],
+  "studies": [
+    {
+      "id": "OSD-655",
+      "title": "Pick-and-eat space crop production flight testing on the International Space Station (Elemental Analysis, ORAC, Phenolic Content)",
+      "release_date": "2025-12-22",
+      "doi": "10.26030/k1f5-1p32",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-655",
+      "payload_url": "https://osdr.nasa.gov/bio/repo/data/payloads/VEG-04A",
+      "payloads": [
+        "VEG-04A",
+        "VEG-04B"
+      ],
+      "organisms": [
+        "Brassica rapa (mizuna mustard)"
+      ],
+      "assays": [
+        "Elemental/spectrochemical analysis",
+        "ORAC antioxidant capacity",
+        "Phenolic content"
+      ],
+      "factors": [
+        "Light Color",
+        "Harvest",
+        "Spaceflight",
+        "Treatment"
+      ],
+      "mission_relevance": "Nutritional-quality endpoints from the VEG-04 crop programme, paired to OSD-780 microbiology only after sample/harvest/tissue IDs are reconciled.",
+      "inventory_state": "api_file_inventory_pending",
+      "license_state": "must_verify_in_official_metadata_snapshot",
+      "no_results_claimed": true,
+      "interpretation_limits": [
+        "VEG-04A is a single terminal harvest; VEG-04B uses repeated harvest/regrowth and is a different experiment block.",
+        "Flight and ground controls have a 48-hour scheduling offset; preserve that design.",
+        "Do not assume nutrition assay rows pair one-to-one with OSD-780 microbial samples without sample-ID and tissue reconciliation."
+      ]
+    },
+    {
+      "id": "OSD-780",
+      "title": "Pick-and-eat space crop production flight testing on the International Space Station (Plate Count Assay using Plant and Hardware Surface Microbes)",
+      "release_date": "2025-12-22",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-780",
+      "payload_url": "https://osdr.nasa.gov/bio/repo/data/payloads/VEG-04A",
+      "payloads": [
+        "VEG-04A",
+        "VEG-04B"
+      ],
+      "organisms": [
+        "Microbiota"
+      ],
+      "assays": [
+        "Culture-based plate count / microbiology procedure"
+      ],
+      "factors": [
+        "Light Color",
+        "Payload",
+        "Harvest",
+        "Organism Part",
+        "Spaceflight",
+        "Cleaning Treatment",
+        "Treatment"
+      ],
+      "mission_relevance": "Food-system microbiological quality and plant/hardware surface burden in the same VEG-04 programme as OSD-655 nutrition assays.",
+      "inventory_state": "api_file_inventory_pending",
+      "license_state": "must_verify_in_official_metadata_snapshot",
+      "no_results_claimed": true,
+      "interpretation_limits": [
+        "Plate counts measure culturable burden under the study method; they are not proof of pathogen presence/absence or a food safety certification.",
+        "Separate leaf/plant and hardware-surface samples; do not pool their units.",
+        "Cleaning treatment and harvest timing must be modeled explicitly."
+      ]
+    },
+    {
+      "id": "OSD-412",
+      "title": "Spatial characterization of microbial communities on multi-species leafy greens grown simultaneously in the Veggie vegetable production systems on the International Space Station VEG-03D",
+      "release_date": "2024-06-21",
+      "doi": "10.26030/0jpd-te04",
+      "license": "CC0-1.0",
+      "related_studies": [
+        "OSD-413",
+        "OSD-414"
+      ],
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-412",
+      "payloads": [
+        "VEG-03D"
+      ],
+      "organisms": [
+        "Lactuca sativa (red romaine)",
+        "Brassica rapa (mizuna)",
+        "Brassica juncea (Waldmann green mustard)",
+        "Microbiota"
+      ],
+      "assays": [
+        "16S amplicon sequencing",
+        "Culture-based microbiology",
+        "Spatial sample metadata"
+      ],
+      "factors": [
+        "Species",
+        "Organism Part",
+        "Harvest",
+        "Spaceflight"
+      ],
+      "mission_relevance": "Independent multi-species leafy-green microbial and food-safety context; test whether tissue and crop identity dominate observed microbiome differences.",
+      "inventory_state": "api_file_inventory_pending",
+      "license_state": "CC0-1.0_reported_on_NASA_OSDR_study_page",
+      "no_results_claimed": true,
+      "interpretation_limits": [
+        "Three crop species and two harvests are not exchangeable sample units.",
+        "Leaf, root and growth-pillow samples must remain distinct.",
+        "Do not interpret community composition as contamination or risk without culture/assay context."
+      ]
+    },
+    {
+      "id": "OSD-745",
+      "title": "Microbiological and Nutritional Analysis of Lettuce Crops Grown on the International Space Station (Anthocyanin Content, Phenolic Content, Elemental Analysis, ORAC)",
+      "release_date": "2025-12-22",
+      "official_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-745",
+      "payload_url": "https://osdr.nasa.gov/bio/repo/data/payloads/VEG-01A",
+      "payloads": [
+        "VEG-01A"
+      ],
+      "organisms": [
+        "Lactuca sativa (red romaine lettuce)",
+        "Microbiota"
+      ],
+      "assays": [
+        "Anthocyanin content",
+        "Phenolic content",
+        "Elemental analysis",
+        "ORAC antioxidant capacity",
+        "Microbiological analysis"
+      ],
+      "factors": [
+        "Spaceflight",
+        "Payload",
+        "Organism Part",
+        "Harvest"
+      ],
+      "related_records": [
+        "OSD-267",
+        "OSD-268",
+        "OSD-269"
+      ],
+      "mission_relevance": "Earlier lettuce crop nutrition and microbiology context for cross-payload external replication; separate experiment block from VEG-04 and VEG-05.",
+      "inventory_state": "api_file_inventory_pending",
+      "license_state": "must_verify_in_official_metadata_snapshot",
+      "no_results_claimed": true,
+      "interpretation_limits": [
+        "Separate VEG-01A hardware, crop schedule, assay and harvest design; do not merge raw values directly with VEG-04.",
+        "Map OSD-745 against related OSD-267/268/269 to avoid double-counting overlapping assay records.",
+        "Treat as external replication/context, not as a matched control for VEG-04."
+      ]
+    }
+  ],
+  "existing_studies_to_link": [
+    {
+      "id": "OSD-766",
+      "payload": "VEG-05",
+      "use": "tomato microbiome under red-rich/blue-rich lighting; separate replication stream",
+      "existing_state": "metadata_and_file_inventory_captured_science_file_analysis_pending"
+    },
+    {
+      "id": "OSD-767",
+      "payload": "VEG-05",
+      "use": "tomato transcriptome under light spectral quality; cross-modal interpretation after sample mapping",
+      "existing_state": "selected_processed_tables_downloaded_sha256_verified_descriptive_profile_complete"
+    }
+  ],
+  "interpretation_rules": [
+    "OSD-655 and OSD-780 share the VEG-04 programme but have different assays; link only by validated sample, harvest, flight/ground and tissue identifiers.",
+    "OSD-766 and OSD-767 are VEG-05 tomato streams; they are not the same crop or payload as VEG-04.",
+    "OSD-412 and OSD-745 are external study blocks; they are not pooled with VEG-04 without harmonized endpoints and power justification.",
+    "No nutrient, yield, microbial-safety or transcriptomic result is claimed by metadata discovery alone.",
+    "The challenge proposal will use OSDR datasets only unless an external dataset meets the challenge's open-data and license rule.",
+    "No OSDR challenge data will be uploaded to third-party hosted LLMs, model APIs or inference services; use local deterministic analysis and disclose proposal-writing AI use separately."
+  ],
+  "output_contract": {
+    "workflow": ".github/workflows/fetch-osdr-challenge-study-inventory.yml",
+    "output_dir": "data/biology/osdr_challenge_api_snapshots/",
+    "report": "data/biology/osdr_challenge_acquisition_report.json",
+    "script": "scripts/fetch_osdr_metadata.py",
+    "analysis_status": "not_started_until_file_inventory_and_sample_mapping_are_verified"
+  }
+}
