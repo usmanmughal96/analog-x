@@ -12,7 +12,10 @@ class DataToDiscoveryRegistryContractTests(unittest.TestCase):
     def test_registry_contains_four_new_osdr_studies_without_claiming_results(self):
         path = ROOT / "data/biology/osdr_data_to_discovery_registry.json"
         payload = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(payload["status"], "metadata_discovery_inventory_pending_api_snapshot")
+        self.assertIn(payload["status"], {
+            "metadata_discovery_inventory_pending_api_snapshot",
+            "four_study_metadata_verified_bounded_processed_table_subset_downloaded_and_profiled_inference_pending",
+        })
         self.assertEqual({x["id"] for x in payload["studies"]}, {"OSD-655", "OSD-780", "OSD-412", "OSD-745"})
         self.assertEqual(payload["study_references_in_existing_registry"], ["OSD-766", "OSD-767"])
         for study in payload["studies"]:
