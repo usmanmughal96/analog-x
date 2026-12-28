@@ -1,0 +1,100 @@
+name: Download bounded NASA Data to Discovery processed tables
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/download_osdr_d2d_tables.py"
+      - "scripts/profile_osdr_d2d_tables.py"
+      - "tests/test_osdr_d2d_processed_tables.py"
+      - ".github/workflows/download-osdr-d2d-processed-tables.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: analogx-repository-data-publish
+  queue: max
+  cancel-in-progress: false
+jobs:
+  download-and-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OSDR client
+        run: python -m pip install --upgrade requests
+      - name: Recheck four official file inventories
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/biology/osdr_challenge_acquisition_report.json").read_text())
+          assert report["status"] == "complete"
+          assert report["study_count_captured"] == 4
+          assert report["total_file_records_discovered"] == 171
+          PY
+      - name: Download only the 25 visible, non-restricted, allow-listed CSVs
+        run: python scripts/download_osdr_d2d_tables.py
+      - name: Build per-file profiles without joining/pooling
+        run: python scripts/profile_osdr_d2d_tables.py
+      - name: Validate checksums, file count, study boundaries and profile
+        run: |
+          python -m unittest tests.test_osdr_d2d_processed_tables -v
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("data/biology/osdr_challenge_download_manifest.json").read_text())
+          profile = json.loads(Path("data/biology/osdr_challenge_processed_data_profile.json").read_text())
+          assert manifest["status"] == "downloaded_and_sha256_verified"
+          assert manifest["selected_file_count"] == 25
+          assert len(manifest["files"]) == 25
+          assert set(manifest["selected_studies"]) == {"OSD-655", "OSD-780", "OSD-745"}
+          assert profile["status"] == "descriptive_profiles_complete_inference_not_started"
+          assert profile["file_count"] == 25
+          assert "OSD-412" not in profile["studies"]
+          assert not any("FASTQ" in str(x).upper() for x in manifest["files"])
+          print(json.dumps({
+              "files": manifest["selected_file_count"],
+              "bytes": manifest["total_downloaded_bytes"],
+              "studies": manifest["selected_studies"],
+              "profile_status": profile["status"]
+          }, indent=2))
+          PY
+      - name: Update study processing states
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/biology/osdr_data_to_discovery_registry.json")
+          payload = json.loads(path.read_text())
+          manifest = json.loads(Path("data/biology/osdr_challenge_download_manifest.json").read_text())
+          profile = json.loads(Path("data/biology/osdr_challenge_processed_data_profile.json").read_text())
+          payload["status"] = "four_study_metadata_verified_bounded_processed_table_subset_downloaded_and_profiled_inference_pending"
+          payload["processed_table_pilot"] = {
+              "manifest": "data/biology/osdr_challenge_download_manifest.json",
+              "profile": "data/biology/osdr_challenge_processed_data_profile.json",
+              "selected_file_count": manifest["selected_file_count"],
+              "total_downloaded_bytes": manifest["total_downloaded_bytes"],
+              "selected_accessions": manifest["selected_studies"],
+              "inference_started": False,
+              "interpretation": "Small processed CSV files downloaded with SHA-256 and descriptively profiled. No joins, pooled models, treatment effects, causal analyses or novel findings are claimed."
+          }
+          for study in payload["studies"]:
+              if study["id"] in manifest["selected_studies"]:
+                  study["processing_state"] = "selected_visible_processed_tables_downloaded_sha256_verified_and_profiled_inference_pending"
+              elif study["id"] == "OSD-412":
+                  study["processing_state"] = "metadata_only_raw_fastq_not_downloaded"
+          path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+          PY
+      - name: Commit processed subset, manifest, profile and study registry
+        run: |
+          bash scripts/commit_generated_data.sh \
+            "Add bounded Data to Discovery processed-table pilot" \
+            data/biology/osdr_challenge_downloads/ \
+            data/biology/osdr_challenge_download_manifest.json \
+            data/biology/osdr_challenge_processed_data_profile.json \
+            data/biology/osdr_data_to_discovery_registry.json
