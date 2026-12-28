@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="card"><div class="num">6</div><div class="label">Antarctic USAP references metadata-verified; all six raw payloads not ingested</div></div>
   <div class="card"><div class="num">11,429 · 1,862</div><div class="label">NASA PDS calibrated MEDA product LIDs · distinct SOLs; catalogue metadata only</div></div>
   <div class="card"><div class="num">166,248 · 3</div><div class="label">Decoded derived-pressure MEDA rows · preselected SOLs; partially processed</div></div>
-  <div class="card"><div class="num">65 · 132/132</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
+  <div class="card"><div class="num">67 · 140/140</div><div class="label">Registered source records · provenance artifact paths present (declared links rebuilt by CI)</div></div>
   <div class="card"><div class="num">6,646 / 5,691</div><div class="label">HLS v2.0 scene-search records / unique scene IDs across four Pakistan windows · metadata only</div></div>
   <div class="card"><div class="num">16 / 16 · 3 / 4</div><div class="label">Distinct seasonal HLS candidate granules · Pakistan windows with all four scene-cloud values below 20%</div></div>
   <div class="card"><div class="num">1.57M · 262K</div><div class="label">HLS reflectance-band pixel values · Fmask pixels decoded across 16 bounded chips; 10/16 chips pass the pilot's 25% index-coverage gate</div></div>
@@ -82,9 +82,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <h2>Reproducibility and source traceability</h2>
   <p class="sub">The provenance graph is rebuilt from the same registered source snapshot. Its links say which artefact a source record names; they do not assert that an artefact proves a scientific claim.</p>
   <div class="grid">
-   <div class="card"><div class="num">65</div><div class="label">Registered research-source records</div></div>
-   <div class="card"><div class="num">132 / 132</div><div class="label">Declared artifact paths present in the repository</div></div>
-   <div class="card"><div class="num">189</div><div class="label">Explicit source-to-artifact links</div></div>
+   <div class="card"><div class="num">67</div><div class="label">Registered research-source records</div></div>
+   <div class="card"><div class="num">140 / 140</div><div class="label">Declared artifact paths present in the repository</div></div>
+   <div class="card"><div class="num">202</div><div class="label">Explicit source-to-artifact links</div></div>
   </div>
   <div class="softbox">
    <strong>Interpretation boundary:</strong> 0 missing artifact paths; 0 scientific claim nodes; 0 inferred supports/contradicts edges. This is repository traceability, not proof of scientific accuracy or independence.
@@ -116,9 +116,23 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <p>Koh-i-Sultan / Chagai: 958 records; Chagai small playas: 955; Hamun-i-Mashkel: 1,896; Hispar Glacier: 2,837. These are reference-coordinate buffers, not surveyed boundaries.</p>
    </div>
    <div class="softbox">
-    <h3>What is not processed</h3>
+    <h3>Pixel pilot status & limits</h3>
     <p><strong>Bounded pixel pilot retrieved:</strong> 16 unique 128×128 chips, six bands at 30 m, 1,572,864 reflectance-band pixel values and 262,144 Fmask pixels. Five same-site/tile/collection/season mirror fallbacks are logged. High-aerosol QA is uneven: Koh-i-Sultan 4/4 and Chagai small playas 4/4 seasonal chips meet the 25% index-coverage reporting gate; Hamun-i-Mashkel 2/4; Hispar Glacier 0/4. This reporting gate is not a validated scientific threshold. No JEPA/Prithvi inference or analogue classification is claimed; the sample is one season-year, not a representative multi-year time series.</p>
    </div>
+  </div>
+  <div class="softbox">
+   <h3>Quality-screened seasonal index readout</h3>
+   <p class="small">Ranges below are the minimum and maximum of per-scene medians across only those scenes with at least 4,096 valid pixels for that index. High-aerosol pixels are excluded from primary indices. The gate is an operational reporting convention, not a validated scientific threshold.</p>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Reference window</th><th>High aerosol</th><th>Eligible scenes</th><th>NDVI range</th><th>BSI range</th></tr></thead>
+    <tbody>
+     <tr><td>Koh-i-Sultan / Chagai</td><td>0.00–0.05%</td><td>4 / 4</td><td>0.0545–0.0600</td><td>0.1515–0.1687</td></tr>
+     <tr><td>Chagai small playas</td><td>0.00–37.14%</td><td>4 / 4</td><td>0.0464–0.0595</td><td>0.1365–0.1648</td></tr>
+     <tr><td>Hamun-i-Mashkel</td><td>2.51–95.80%</td><td>2 / 4</td><td>0.0548–0.0663</td><td>0.1436–0.1590</td></tr>
+     <tr><td>Hispar Glacier</td><td>86.88–97.32%</td><td>0 / 4</td><td>Not interpretable</td><td>Not interpretable</td></tr>
+    </tbody>
+   </table></div>
+   <p class="small">NDVI, BSI, NDWI and NDSI are descriptive spectral indices, not mineral identification, soil chemistry, subsurface ice or analogue classifications. Hispar's 4/4 scenes fail the pilot coverage gate; no index is interpreted there. No candidate score is changed.</p>
   </div>
   <p class="small"><a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_temporal_inventory.json">Machine-readable HLS inventory</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_candidate_chip_manifest.json">HLS chip manifest</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/data/pakistan/hls_candidate_chip_spectral_summary.json">Spectral-index QA summary</a> · <a href="https://github.com/usmanmughal96/analog-x/blob/main/docs/HLS_TEMPORAL_INVENTORY.md">Methods and limitations</a> · <a href="https://github.com/usmanmughal96/analog-x/actions/workflows/hls-candidate-chip-pilot.yml">Pixel pilot workflow</a></p>
  </section>

@@ -141,14 +141,14 @@
     },
     "antarctic_usap_dataset_references": 6,
     "provenance_graph": {
-      "registered_sources": 65,
-      "unique_artifact_paths": 132,
-      "declared_artifact_links": 189,
-      "present_artifact_paths": 132,
+      "registered_sources": 67,
+      "unique_artifact_paths": 140,
+      "declared_artifact_links": 202,
+      "present_artifact_paths": 140,
       "missing_artifact_paths": 0,
       "claim_nodes": 0,
       "inferred_scientific_support_or_contradiction_edges": 0,
-      "interpretation": "Latest generated repository graph: 65 registered sources, 132 present artifact paths, 189 declared source-to-artifact links and zero missing paths. These links establish traceability only, not scientific claim validation or independence."
+      "interpretation": "Committed evidence graph snapshot after the HLS pixel and spectral-index pilot: source-to-artifact traceability only; it does not assert claim-level scientific support or independent validation."
     },
     "hls_temporal_inventory": {
       "status": "metadata_only",
@@ -239,7 +239,7 @@
       "qa_pixels_decoded": 0,
       "spectral_indices_computed": 0,
       "jepa_or_prithvi_inference_runs": 0,
-      "interpretation": "Multi-date acquisition metadata around four representative Pakistan coordinates. Per-site scene hits overlap across buffers; 5,691 is the unique scene-ID count across the four searches. Four metadata-only DJF/MAM/JJA/SON candidate slots are listed per site for season-year 2026; three sites have all four scene-level cloud values below 20%, while Hispar's DJF candidate is 47%. The 16 selected granule IDs are distinct across sites. Scene-level cloud metadata is not a pixel-level QA mask. No reflectance pixels, field boundaries, indices, or model inference are claimed.",
+      "interpretation": "Multi-date acquisition metadata around four representative Pakistan coordinates. Per-site scene hits overlap across buffers; 5,691 is the unique scene-ID count across the four searches. Four metadata-only DJF/MAM/JJA/SON candidate slots are listed per site for season-year 2026; three sites have all four scene-level cloud values below 20%, while Hispar's DJF candidate is 47%. The 16 selected granule IDs are distinct across sites. Scene-level cloud metadata is not a pixel-level QA mask. No reflectance pixels, field boundaries, indices, or model inference are claimed. The separate bounded HLS pixel pilot is recorded in hls_pixel_pilot; the metadata inventory's zero-pixel fields apply only to the inventory-discovery workflow.",
       "artifacts": [
         "data/pakistan/hls_temporal_inventory.json",
         "scripts/discover_hls_temporal_inventory.py",
@@ -447,6 +447,89 @@
           }
         }
       }
+    },
+    "hls_pixel_pilot": {
+      "status": "partially_processed_descriptive_spectral_index_pilot",
+      "chip_count": 16,
+      "unique_scene_ids": 16,
+      "sites": {
+        "koh": {
+          "high_aerosol_percent_range": [
+            0,
+            0.0488
+          ],
+          "chips_with_any_index_eligible": 4,
+          "eligible_ndvi_median_range": [
+            0.054528,
+            0.059951
+          ],
+          "eligible_bsi_median_range": [
+            0.151524,
+            0.168668
+          ]
+        },
+        "chagai_small_playas": {
+          "high_aerosol_percent_range": [
+            0,
+            37.1399
+          ],
+          "chips_with_any_index_eligible": 4,
+          "eligible_ndvi_median_range": [
+            0.046427,
+            0.059479
+          ],
+          "eligible_bsi_median_range": [
+            0.136461,
+            0.164815
+          ]
+        },
+        "hamun_i_mashkel": {
+          "high_aerosol_percent_range": [
+            2.5085,
+            95.8008
+          ],
+          "chips_with_any_index_eligible": 2,
+          "eligible_ndvi_median_range": [
+            0.0548,
+            0.0663
+          ],
+          "eligible_bsi_median_range": [
+            0.1436,
+            0.159
+          ]
+        },
+        "hispar_glacier": {
+          "high_aerosol_percent_range": [
+            86.8774,
+            97.3214
+          ],
+          "chips_with_any_index_eligible": 0,
+          "eligible_ndvi_median_range": null,
+          "eligible_bsi_median_range": null
+        }
+      },
+      "reflectance_band_pixel_values": 1572864,
+      "fmask_pixels_decoded": 262144,
+      "band_count": 6,
+      "chip_shape_pixels": [
+        128,
+        128
+      ],
+      "pixel_size_m": 30,
+      "mirror_fallback_count": 5,
+      "index_names": [
+        "NDVI",
+        "NDWI",
+        "NDSI",
+        "BSI"
+      ],
+      "reporting_gate_valid_pixels": 4096,
+      "reporting_gate_fraction": 0.25,
+      "season_years": [
+        2026
+      ],
+      "jepa_prithvi_inference_runs": 0,
+      "interpretation": "Per-scene descriptive summaries only. High-aerosol pixels excluded from primary indices; ranges are across eligible per-scene medians, not pooled site statistics or an annual trend. The reporting gate is an operational convention, not a validated scientific threshold. Indices do not establish mineralogy, soil chemistry, brines, subsurface ice, analogue equivalence or ground truth."
     }
   },
   "downstream_worldwide_impact": {
