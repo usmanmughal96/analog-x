@@ -10,6 +10,7 @@ from scripts.fetch_osdr_metadata import (
     count_file_records,
     extract_metadata_summary,
     fetch_study,
+    resolve_workspace_path,
 )
 
 
@@ -40,6 +41,18 @@ class FakeSession:
 
 
 class OSDRMetadataAcquisitionTests(unittest.TestCase):
+
+    def test_cli_paths_resolve_relative_to_repo_and_reject_path_escape(self):
+        self.assertEqual(
+            resolve_workspace_path(Path("data/biology/osdr_challenge_acquisition_report.json")),
+            Path(__file__).resolve().parents[1] / "data/biology/osdr_challenge_acquisition_report.json",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            inside = Path(tmp) / "inside.json"
+            self.assertEqual(resolve_workspace_path(inside), inside.resolve())
+        with self.assertRaises(ValueError):
+            resolve_workspace_path(Path("../outside-osdr-report.json"))
+
     def test_accession_parser_is_strict(self):
         self.assertEqual(accession_number("OSD-750"), "750")
         self.assertEqual(accession_number("osd-1003"), "1003")
