@@ -1,0 +1,45 @@
+name: Validate frozen HLS multi-year acquisition design
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/hls-temporal-sampling-plan.yml"
+      - "scripts/build_hls_temporal_sampling_plan.py"
+      - "tests/test_hls_temporal_sampling_plan.py"
+      - "data/pakistan/hls_temporal_inventory.json"
+      - "data/pakistan/hls_candidate_chip_manifest.json"
+      - "data/pakistan/hls_candidate_chip_spectral_summary.json"
+      - "data/pakistan/hls_multiyear_sampling_plan.json"
+      - "scripts/sites.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hls-temporal-sampling-plan.yml"
+      - "scripts/build_hls_temporal_sampling_plan.py"
+      - "tests/test_hls_temporal_sampling_plan.py"
+      - "data/pakistan/hls_temporal_inventory.json"
+      - "data/pakistan/hls_candidate_chip_manifest.json"
+      - "data/pakistan/hls_candidate_chip_spectral_summary.json"
+      - "data/pakistan/hls_multiyear_sampling_plan.json"
+      - "scripts/sites.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-reproducibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and test the sampling-plan contract
+        run: |
+          python -m py_compile scripts/build_hls_temporal_sampling_plan.py
+          python -m unittest tests.test_hls_temporal_sampling_plan -v
+      - name: Verify committed plan matches source metadata and pixel-pilot inputs
+        run: python scripts/build_hls_temporal_sampling_plan.py --check
