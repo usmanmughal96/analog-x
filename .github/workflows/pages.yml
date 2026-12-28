@@ -254,6 +254,11 @@ jobs:
           PY
           echo "Authenticated production POST/GET/DELETE/cleanup round-trip passed"
 
+      - name: Test bounded agent proposal packager
+        run: |
+          python -m unittest tests.test_agent_proposal -v
+          python -m py_compile scripts/package_agent_proposal.py
+
       - name: Validate GitHub Actions workflow YAML syntax
         run: |
           python -m pip install --upgrade pyyaml requests pyshp pyproj shapely numpy rasterio scipy spiceypy
