@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Seven-slide ANALOG-X review: Earth–Moon–Mars science, Pakistan research leads, traceable evidence, NASA OSDR and validation status.">
-<title>ANALOG-X | Science and Data · Seven-slide demo</title>
+<meta name="description" content="Seven-slide ANALOG-X mission-rehearsal pitch: find where Earth can help test future Moon and Mars mission tasks, with traceable evidence and honest limits.">
+<title>ANALOG-X | Rehearse on Earth · Seven-slide demo</title>
 <style>
 :root{--bg:#061321;--panel:#0a1e2d;--panel2:#0d2637;--line:#1d4358;--text:#edf6f8;--muted:#9ab2bf;--cyan:#5bd7eb;--mint:#75d8bd;--gold:#e4bd7d;--red:#e9a18d}
 *{box-sizing:border-box}body{margin:0;background:#020811;color:var(--text);font:clamp(13px,1.15vw,17px)/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -353,7 +353,7 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 .axCloseStat span{display:block;margin-top:4px;color:#9fb6c0;font-size:6.5px;line-height:1.25}
 .axAwardRow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
 .axAward{padding:8px 9px;border:1px solid #59735f;border-radius:8px;background:linear-gradient(110deg,#102b31,#0a1d29)}
-.axAward b{display:block;margin-bottom:3px;color:#9de4ce;font-size:9px}
+.axAward b{display:block;margin-bottom:3px;color:#9de4ce;font-size:9px;text-transform:uppercase}
 .axAward span{display:block;color:#b1c7d0;font-size:7px;line-height:1.3}
 .axFinalLine{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:7px;border-top:1px solid #29495b}
 .axFinalLine strong{color:#edf5f8;font-size:9px;letter-spacing:.05em}
@@ -409,6 +409,49 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
  .axBottomRail,.axFinalLine{padding-top:3px!important}.axFinalLine strong{font-size:6.5pt!important}.axFinalLinks a{font-size:5pt!important;padding:2px 3px!important}.axMicro{font-size:4.5pt!important}
 }
 
+
+/* Judge-first storytelling: high-contrast opening, proof at a glance, honest close. */
+.axHeroCopy{gap:9px}
+.axTitleHero{font-size:clamp(42px,4.8vw,64px);max-width:760px;line-height:.98}
+.axHeroVisual{min-height:320px}
+.axEarthImage{width:min(82%,370px)}
+.axHeroChallenge{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;width:100%;padding-top:7px;border-top:1px solid #29495b;color:#8faab7;font-size:7px;line-height:1.35}
+.axHeroChallenge b{color:#e5c58e;letter-spacing:.1em;font-size:7px;white-space:nowrap}
+.axHeroVisualTag{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:3;padding:7px 10px;border:1px solid #6caa9c;border-radius:999px;background:#08232beF;color:#b9f1df;font-size:7px;font-weight:950;letter-spacing:.12em;white-space:nowrap;box-shadow:0 8px 24px #0008}
+.axJudgeProofList{display:grid;gap:3px;margin-top:7px}
+.axJudgeProof{display:grid;grid-template-columns:68px 1fr;gap:7px;align-items:start;padding:6px 0;border-top:1px solid #29495b}
+.axJudgeProof b{color:#8fe1cd;font-size:7px;letter-spacing:.1em}
+.axJudgeProof span{color:#b6c9d1;font-size:7px;line-height:1.34}
+.axGapMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
+.axGapMetrics>div{padding:7px 5px;border:1px solid #705b3d;border-radius:7px;background:#211e18}
+.axGapMetrics b{display:block;color:#f0d3a1;font-size:15px;line-height:1}
+.axGapMetrics span{display:block;margin-top:4px;color:#cbb993;font-size:5.5px;line-height:1.25}
+.axImpactLine{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin-top:7px;padding:8px 10px;border:1px solid #35675d;border-radius:8px;background:#0b282a}
+.axImpactLine b{color:#a2e9d5;font-size:7px;letter-spacing:.12em}
+.axImpactLine span{color:#c0d8d8;font-size:7px;line-height:1.35}
+@media(max-width:700px){
+ .axTitleHero{font-size:clamp(34px,8vw,42px)}
+ .axHeroChallenge{font-size:7px}
+ .axHeroVisualTag{font-size:6px;max-width:95%;text-align:center}
+ .axJudgeProof{grid-template-columns:66px 1fr}
+ .axImpactLine{grid-template-columns:1fr;gap:4px}
+ .axGapMetrics span{font-size:6px}
+}
+@media print{
+ .axTitleHero{font-size:30pt!important}
+ .axHeroChallenge{font-size:5.5pt!important;padding-top:4px!important}
+ .axHeroChallenge b{font-size:5.5pt!important}
+ .axHeroVisualTag{font-size:5pt!important;padding:4px 7px!important}
+ .axJudgeProof{grid-template-columns:52px 1fr!important;gap:4px!important;padding:3px 0!important}
+ .axJudgeProof b,.axJudgeProof span{font-size:5.5pt!important;line-height:1.15!important}
+ .axJudgeProofList{gap:1px!important;margin-top:4px!important}
+ .axGapMetrics{gap:3px!important;margin:4px 0!important}
+ .axGapMetrics>div{padding:4px!important}
+ .axGapMetrics b{font-size:10pt!important}
+ .axGapMetrics span{font-size:4.5pt!important}
+ .axImpactLine{grid-template-columns:85px 1fr!important;padding:5px 7px!important;margin-top:4px!important}
+ .axImpactLine b,.axImpactLine span{font-size:5.5pt!important}
+}
 </style>
 <script defer src="./assets/analogx-analytics.js?v=20261128"></script>
 </head>
@@ -416,20 +459,25 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 <div class="deck">
 <section class="slide active">
  <div class="axWrap">
-  <div class="axMast"><div class="axBrand"><div class="axBrandMark">AX</div><div class="axBrandText">ANALOG-X</div></div><div class="axMastMeta"><span class="axPill gold">NASA SPACE APPS 2026 · GLOBAL NOMINEE</span><span>EVIDENCE AUDIT · EXTERNAL UPDATE 29 DEC 2026</span></div></div>
+  <div class="axMast"><div class="axBrand"><div class="axBrandMark">AX</div><div class="axBrandText">ANALOG-X</div></div><div class="axMastMeta"><span class="axPill gold">NASA SPACE APPS 2026 · GLOBAL NOMINEE</span><span>EXTERNAL UPDATE 29 DEC 2026</span></div></div>
   <div class="axHeroGrid">
    <div class="axHeroCopy">
     <div class="axKicker">EARTH → MOON → MARS · MISSION-TO-FIELD PLANNER</div>
-    <h1 class="axTitleHero">Earth is where we <em>rehearse.</em><br>Space is where it matters.</h1>
-    <p class="axLead">ANALOG-X turns Earth-observation, planetary surface data and mission research into specific experiments a team can plan, test and challenge before committing to a future Moon or Mars operation.</p>
-    <div class="axQuestion"><b>The mission question:</b> Which Earth environment can help rehearse a named task, what evidence supports that choice, where does the comparison break—and what should we measure next?</div>
-    <div class="axHeroStats"><div class="axHeroStat"><b>5.85M</b><span>Earth terrain windows evaluated</span></div><div class="axHeroStat"><b>41</b><span>experiment pathways · 9 task tracks</span></div><div class="axHeroStat"><b>15</b><span>NASA OSDR study inventories</span></div></div>
-    <div class="axTechRibbon"><span class="axTechLabel">FROM DATA TO DECISION</span><span class="axTechChip">OBSERVE</span><span class="axTechChip">SCREEN</span><span class="axTechChip">TRANSFER</span><span class="axTechChip">REHEARSE</span></div>
+    <h1 class="axTitleHero">Before the Moon or Mars,<br><em>rehearse on Earth.</em></h1>
+    <p class="axLead">ANALOG-X turns planetary terrain and Earth-observation data into mission-specific field experiments—so teams can test methods, expose mismatches and define the next measurement before a future mission.</p>
+    <div class="axQuestion"><b>THE DIFFERENCE:</b> Not just “which place looks similar?”—but “which mission task can we rehearse, what transfers, and what could break?”</div>
+    <div class="axHeroStats">
+     <div class="axHeroStat"><b>5.85M</b><span>Earth terrain windows evaluated</span></div>
+     <div class="axHeroStat"><b>2 × 1,200</b><span>separate Moon and Mars candidate shortlists</span></div>
+     <div class="axHeroStat"><b>41</b><span>experiment pathways · 9 mission task tracks</span></div>
+    </div>
+    <div class="axTechRibbon"><span class="axTechLabel">THE MISSION LOOP</span><span class="axTechChip">DISCOVER</span><span class="axTechChip">SCREEN</span><span class="axTechChip">TEST</span><span class="axTechChip">MEASURE</span></div>
+    <div class="axHeroChallenge"><b>NASA SPACE APPS CHALLENGE</b><span>Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars</span></div>
    </div>
-   <div class="axHeroVisual" aria-label="Earth, Moon and Mars evidence visual"><div class="axOrbit"></div><div class="axOrbit two"></div><div class="axOrbit three"></div><div class="axOrbitDot"></div><div class="axHeroCaption">ONE EVIDENCE CHAIN · THREE WORLDS</div><img class="axEarthImage" src="./data/nasa/epic_latest.png" alt="Earth view from NASA EPIC browse imagery"><div class="axSatellite moon"><img src="./data/moon/shackleton_rim_lola_5m_hillshade.png" alt="Shackleton Rim lunar terrain hillshade"><small>MOON · LOLA</small></div><div class="axSatellite mars"><img src="./data/terrain/nili_patera_mola_hillshade.png" alt="Nili Patera Mars terrain hillshade"><small>MARS · MOLA</small></div></div>
+   <div class="axHeroVisual" aria-label="Earth, Moon and Mars evidence visual"><div class="axOrbit"></div><div class="axOrbit two"></div><div class="axOrbit three"></div><div class="axOrbitDot"></div><div class="axHeroCaption">ONE EVIDENCE CHAIN · THREE WORLDS</div><img class="axEarthImage" src="./data/nasa/epic_latest.png" alt="Earth view from NASA EPIC browse imagery"><div class="axSatellite moon"><img src="./data/moon/shackleton_rim_lola_5m_hillshade.png" alt="Shackleton Rim lunar terrain hillshade"><small>MOON · LOLA</small></div><div class="axSatellite mars"><img src="./data/terrain/nili_patera_mola_hillshade.png" alt="Nili Patera Mars terrain hillshade"><small>MARS · MOLA</small></div><div class="axHeroVisualTag">PLAN THE TEST BEFORE THE MISSION</div></div>
   </div>
   <div class="axBottomRail"><span><b>TEAM X Æ A-Xii</b> · Pakistan-led research platform · participant project</span><span>NOT NASA ENDORSED · EVIDENCE-FIRST BY DESIGN</span></div>
-  <div class="foot"><span>01 / 07 · From global search to a testable mission rehearsal</span><span><a href="./index.html">Open the live mission console ↗</a></span></div>
+  <div class="foot"><span>01 / 07 · From planetary search to a testable mission rehearsal</span><span><a href="./index.html">Open the live mission console ↗</a></span></div>
  </div>
 </section>
 <section class="slide">
@@ -579,41 +627,46 @@ a{color:#82e1ec;text-decoration:none}a:hover{text-decoration:underline}
 <section class="slide">
  <div class="axWrap">
   <div class="axMast"><div class="axBrand"><div class="axBrandMark">06</div><div class="axBrandText">THE JUDGING CASE</div></div><div class="axMastMeta"><span class="axPill gold">GLOBAL NOMINEE · 2026</span><span>EVIDENCE SNAPSHOT · 29 DEC 2026</span></div></div>
-  <div class="axKicker">A SHORTLIST IS A STARTING POINT, NOT A VERDICT</div>
-  <h2 class="axH2">From global search to the <strong>next defensible experiment.</strong></h2>
+  <div class="axKicker">WHAT THE PLATFORM MAKES POSSIBLE — AND WHAT IT DOES NOT CLAIM</div>
+  <h2 class="axH2">A mission-rehearsal engine—<strong>built on evidence, bounded by limits.</strong></h2>
   <div class="axCloseStats">
-   <div class="axCloseStat"><b>26,475 / 26,475</b><span>GLO-90 land tiles processed</span></div>
-   <div class="axCloseStat"><b>5.85M</b><span>terrain windows evaluated</span></div>
-   <div class="axCloseStat"><b>45 · 12</b><span>PAAD reference centres · countries</span></div>
-   <div class="axCloseStat"><b>68</b><span>source records · R2 research prototype</span></div>
+   <div class="axCloseStat"><b>26,475</b><span>GLO-90 land tiles processed</span></div>
+   <div class="axCloseStat"><b>5.85M</b><span>Earth terrain windows evaluated</span></div>
+   <div class="axCloseStat"><b>41 / 9</b><span>experiment pathways / task tracks</span></div>
+   <div class="axCloseStat"><b>4</b><span>Pakistan research leads with named next measurements</span></div>
   </div>
   <div class="axCloseGrid">
    <div class="axClosePanel">
-    <div class="axPanelEyebrow">REPRODUCIBLE EVIDENCE</div>
-    <h3>What the platform can demonstrate.</h3>
-    <p>2,391 / 2,400 retained candidates have land-cover context. A staged screen identifies 62 exposed-surface leads; 57 pass a coarse NASA POWER climate proxy. Five CC0 USGS releases contribute 18 reproducible source CSVs. The provenance graph records 142 present artifact paths and 204 source-to-artifact links across 68 source records. The HLS design adds 108 site-season slots backed by 83 unique granules; 25 granules are reused across the Chagai and Hamun windows and are not counted as independent acquisitions. The Salt Range gypsum observatory is a desk-evidence research extension; no ANALOG-X gypsum samples, lab spectra or validated mineral map are claimed.</p>
+    <div class="axPanelEyebrow">WHAT IS ALREADY DEMONSTRATED</div>
+    <h3>From open planetary data to a testable field question.</h3>
+    <div class="axJudgeProofList">
+     <div class="axJudgeProof"><b>DISCOVER</b><span>2 × 1,200 separate Moon and Mars shortlists; 5.85M Earth terrain windows evaluated across a global GLO-90 search.</span></div>
+     <div class="axJudgeProof"><b>SCREEN</b><span>2,391 / 2,400 retained candidates have land-cover context; 62 surface leads, with 57 passing a coarse NASA POWER climate proxy.</span></div>
+     <div class="axJudgeProof"><b>REHEARSE</b><span>ATFA maps 41 experiment pathways to 9 task tracks; four Pakistan research leads name methods and next measurements.</span></div>
+     <div class="axJudgeProof"><b>REPRODUCE</b><span>Five CC0 USGS releases, 18 source CSVs, 15 NASA OSDR inventories and a traceable source-to-artifact graph.</span></div>
+    </div>
    </div>
    <div class="axClosePanel open">
     <div class="axPanelEyebrow">SCIENTIFIC VALIDATION STILL OPEN</div>
-    <h3>Where the evidence says “not yet”.</h3>
-    <p>Only 1 Moon and 0 Mars candidates remain in every top-25 under ten single-feature weight perturbations. Moon / Mars metric-family correlations are 0.0291 / −0.0146, with 1/25 top-25 overlap each. There are 0 returned terrain decisions and 0 ATFA reviews (zero returned decisions from the 96 terrain cases and 41 ATFA cases). Project ledger: 0 project-specific site observations. 5 field-activity types from SUPARCO/APSCO are documented separately; they are not ANALOG-X field observations. Spatial holdout metrics remain gated until there are at least five groups and at least two groups supporting each class. HLS has 108 site-season slots backed by 83 unique granules (25 shared by two windows); these remain metadata-only. The separate 16-chip 2026 pixel pilot processed reflectance and Fmask QA, with 10/16 chips index-eligible. No multi-year raster trend or JEPA / Prithvi inference has been produced. ~925 m comparison support is not rover-scale safety evidence.</p>
+    <h3>We show the gaps instead of hiding them.</h3>
+    <div class="axGapMetrics">
+     <div><b>0</b><span>project-specific field observations</span></div>
+     <div><b>0 / 96</b><span>returned blind terrain decisions</span></div>
+     <div><b>0 / 41</b><span>returned ATFA expert reviews</span></div>
+    </div>
+    <p>Only 1 Moon and 0 Mars candidates remain in every top-25 under ten single-feature weight perturbations: rankings are exploratory, not stable final answers. The project ledger has 0 project-specific site observations; 5 field-activity types are documented through SUPARCO/APSCO separately and are not ANALOG-X observations. Spatial holdout metrics remain gated until there are at least five groups and at least two groups supporting each class. HLS 108 site-season slots / 83 granules are metadata-only; the separate 16-chip pilot is not a multi-year trend. No independent analogue accuracy, field validation, rover-scale safety or quantum advantage is claimed.</p>
    </div>
   </div>
-  <div class="axCloseStats">
-   <div class="axCloseStat"><b>0 / 96</b><span>returned blind terrain decisions</span></div>
-   <div class="axCloseStat"><b>0 / 41</b><span>returned ATFA expert reviews</span></div>
-   <div class="axCloseStat"><b>0</b><span>project-specific field observations</span></div>
-   <div class="axCloseStat"><b>1 / 0</b><span>stable Moon / Mars top-25 candidates</span></div>
-  </div>
+  <div class="axImpactLine"><b>POTENTIAL IMPACT</b><span>Make early Moon/Mars mission research more testable on Earth—before committing scarce field time, instruments or mission resources.</span></div>
   <div class="axAwardRow">
-   <div class="axAward"><b>Best Use of Science</b><span>Target-specific screening, product QA, rank-sensitivity disclosure, reproducible Earth-process studies and ATFA transfer limits.</span></div>
-   <div class="axAward"><b>Best Use of Data</b><span>Earth, Moon and Mars data integrated with scale, coverage, checksums, provenance and uncertainty visible.</span></div>
+   <div class="axAward"><b>Best Use of Science</b><span>Target-specific screening, reproducible methods, rank-sensitivity disclosure and explicit transfer failure modes.</span></div>
+   <div class="axAward"><b>Best Use of Data</b><span>NASA and partner open data turned into traceable, scale-aware research decisions—not just a similarity map.</span></div>
   </div>
   <div class="axFinalLine">
-   <div><strong>ANALOG-X · FROM SEARCH TO SCIENCE REHEARSAL</strong><div class="axMicro">PROTOTYPES · CREWOPS · ANALOG SCOUTS · QAOA · JEPA · SPACE INTELLIGENCE. NASA PDS catalogue audit records 11,429 product IDs across 1,862 sols; MEDA pilot: 166,248 rows across SOL 661, 1322 and 1979; HLS: 6,646 search records / 5,691 unique scene IDs; 108 site-season slots / 83 unique granules (25 shared); separate 2026 pixel QA: 16 distinct DJF/MAM/JJA/SON granules / 10 index-eligible; NASADEM vs Copernicus GLO-30 cross-check. Four Pakistan research leads · 41 experiment pathways. Worldwide downstream adoption is not yet verified. No independent analogue accuracy, AUC, field validation, rover safety or quantum advantage claimed.</div></div>
+   <div><strong>ANALOG-X · FROM GLOBAL SEARCH TO SCIENCE REHEARSAL</strong><div class="axMicro">RESEARCH PROTOTYPES · CrewOps · Analog Scouts · QAOA · JEPA · Space Intelligence · 68 source records. zero returned decisions; no independent field validation is claimed. Worldwide downstream adoption is not yet verified. Candidate rankings remain research leads. NASA PDS catalogue audit records 11,429 product IDs across 1,862 sols; MEDA pilot: 166,248 rows across SOL 661, 1322 and 1979; HLS: 6,646 search records / 5,691 unique scene IDs; 16 distinct DJF/MAM/JJA/SON granules; NASADEM vs Copernicus GLO-30 cross-check.</div></div>
    <div class="axFinalLinks"><a href="./index.html">LIVE PLATFORM ↗</a><a href="./transferability.html">ATFA ↗</a><a href="./biological-analogs.html">OSDR ↗</a><a href="./award-readiness.html">AWARD AUDIT ↗</a><a href="./research-impact.html">RESEARCH IMPACT ↗</a></div>
   </div>
-  <div class="foot"><span>Global Nominee status is not finalist selection. NASA judges determine all finalist and award outcomes.</span><span>07 / 07</span></div>
+  <div class="foot"><span>Global Nominee is not finalist selection. NASA delayed the finalist announcement while global judging continues.</span><span>07 / 07</span></div>
  </div>
 </section>
 </div>
