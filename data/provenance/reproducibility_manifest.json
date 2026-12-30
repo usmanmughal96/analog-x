@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "project": "ANALOG-X",
-  "generated_at_utc": "2026-12-30T01:20:38+00:00",
-  "repository_commit_before_manifest_commit": "953811e6c7aff29980d451f087355d0530881d8c",
+  "generated_at_utc": "2026-12-30T13:05:04+00:00",
+  "repository_commit_before_manifest_commit": "a149dd0f7809bd6113f15438c6570333f6686ea5",
   "working_tree_before_manifest_write": "dirty",
   "generator": "scripts/build_reproducibility_manifest.py",
   "python_version": "3.11.18",
   "runtime_packages": {
     "numpy": "2.4.6",
-    "rasterio": "1.4.4",
-    "scipy": "1.17.1",
-    "requests": "2.34.2",
+    "rasterio": null,
+    "scipy": null,
+    "requests": null,
     "Pillow": null
   },
   "inventory_scope": {
@@ -1375,8 +1375,8 @@
     },
     {
       "path": "demo.html",
-      "size_bytes": 78103,
-      "sha256": "052a7557659dda56588bd37b651380c51ec500b9eb631cc67ce1dadd822b2e0f",
+      "size_bytes": 81129,
+      "sha256": "546909e1f7489c10c81f3634eca55d11e9c9dee69580b21b54be65e4635ddf91",
       "evidence_class_hint": "method_or_documentation"
     },
     {
@@ -2215,14 +2215,14 @@
     },
     {
       "path": "data/nasa/epic_latest.json",
-      "size_bytes": 995,
-      "sha256": "e73b7a8cb35f2c856ae041d65ba0a4c01f9cdad8d517222beaed39cf96e68c2a",
+      "size_bytes": 1002,
+      "sha256": "f36ebc8f0c39860bbf5fb0668be25e0dfca4e435df370f4ecff63d91060eeddd",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
       "path": "data/nasa/epic_latest.png",
-      "size_bytes": 3507417,
-      "sha256": "de2ed1736dd3dfcb0f52c226c601291718f20ab7d4351061d4eabaaa1a98cb2f",
+      "size_bytes": 3496090,
+      "sha256": "9af8eb66e9f75558b01535a2761983c62502319ed8bab90dee6d81c25161fa12",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -2486,7 +2486,7 @@
     {
       "path": "data/pakistan/public_scene_catalog.json",
       "size_bytes": 883260,
-      "sha256": "f50700fee7df32e55872837bf5e0b7c7647e89f59169ff90e2742db4dd44fb0a",
+      "sha256": "b720b615fa20b4b6c07acf64b1ad1b7a05d8afad16eac5372b5f3af71a6d7d71",
       "evidence_class_hint": "metadata_only"
     },
     {
@@ -2510,7 +2510,7 @@
     {
       "path": "data/pakistan/quicklooks/index.json",
       "size_bytes": 5107,
-      "sha256": "1f325da7488d57a118ec45e951849354ccb05905a1999d922e53eb001a3be3d3",
+      "sha256": "9afdb67c467cfd7093c83dac23da120a4c2ddc25e35b579f0f3f109d9ed8a880",
       "evidence_class_hint": "browse_only"
     },
     {
@@ -2630,7 +2630,7 @@
     {
       "path": "data/provenance/evidence_graph.json",
       "size_bytes": 277762,
-      "sha256": "15f804c3a8b97db3e7cbb87e8bef5497e9b11dd84a2db234878927dc9a93d252",
+      "sha256": "b715e1b7e505702414aca6124dc1af07e537add5ea0e02535d884377dc73a751",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -3002,7 +3002,7 @@
     {
       "path": "data/suparco/portal_access_audit.json",
       "size_bytes": 80160,
-      "sha256": "1cecd84d1115d018b64b8420e6b13e7d1f60fcbbc77c7ff72a45aeae0378d132",
+      "sha256": "e3c6f5439410b582cb14b0ca84fa69873283287caec4096df56591c66f3dd527",
       "evidence_class_hint": "data_or_analysis_asset_requires_registry_context"
     },
     {
@@ -3146,7 +3146,7 @@
     {
       "path": "data/validation/independent_analog_label_validation.json",
       "size_bytes": 3945,
-      "sha256": "43fd0d6b6b0f07a824fa302a4f3454d8d3c2fa24646632fba2bd7459f03db5c9",
+      "sha256": "2ce920bd6ed5897e76abd850c5fdc9a064b622d95c4d8cf13bc8689a014331f3",
       "evidence_class_hint": "processed_or_derived"
     },
     {
