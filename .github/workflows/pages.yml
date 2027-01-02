@@ -167,6 +167,7 @@ jobs:
           echo "Field-record authentication boundary passed (401 without bearer token)"
 
       - name: Verify authenticated production field-record write/read/delete round-trip
+        if: github.event_name != 'pull_request'
         env:
           API_BASE: https://analog-x-api.vercel.app
           FRONTEND_ORIGIN: https://usmanmughal96.github.io
@@ -253,6 +254,11 @@ jobs:
           assert all(row.get("id") != sys.argv[2] for row in payload.get("records", [])), "CI record remained after cleanup"
           PY
           echo "Authenticated production POST/GET/DELETE/cleanup round-trip passed"
+
+      - name: Test bounded agent proposal packager
+        run: |
+          python -m unittest tests.test_agent_proposal -v
+          python -m py_compile scripts/package_agent_proposal.py
 
       - name: Validate GitHub Actions workflow YAML syntax
         run: |

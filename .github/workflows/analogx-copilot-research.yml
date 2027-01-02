@@ -14,8 +14,12 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/analogx-copilot-research.yml"
-      - "docs/AGENT_RESEARCH_BACKLOG.md"
       - ".github/agents/analogx-overnight.md"
+      - "AGENTS.md"
+      - "docs/AGENT_HANDOFF.md"
+      - "docs/AGENT_RESEARCH_BACKLOG.md"
+      - "scripts/package_agent_proposal.py"
+      - "tests/test_agent_proposal.py"
 
 permissions:
   contents: read
@@ -35,7 +39,7 @@ jobs:
           ENABLED: ${{ vars.COPILOT_AGENT_ENABLED }}
         run: |
           if [[ "$ENABLED" != "true" ]]; then
-            echo '::notice::Copilot agent is disabled. Activate Copilot Free, set a zero-dollar bundled AI-credit budget with a hard stop, then set repository variable COPILOT_AGENT_ENABLED=true.'
+            echo '::notice::Copilot agent is disabled. Enable only after confirming the account included allowance and zero-dollar hard stop.'
             echo "No model request was made and no AI credits were consumed."
           else
             echo "Copilot agent opt-in detected. The bounded agent job is eligible to run."
@@ -56,19 +60,20 @@ jobs:
           echo "Copilot CLI installed; required bounded-mode and tool-policy flags are present. No model request was made."
 
   research:
-    name: One bounded science/engineering task with Copilot CLI
+    name: Read-only bounded research and proposal packaging
     if: vars.COPILOT_AGENT_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
+    outputs:
+      has_changes: ${{ steps.package.outputs.has_changes }}
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
       copilot-requests: write
     steps:
-      - name: Checkout repository
+      - name: Checkout repository without persisted credentials
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Node.js
@@ -109,38 +114,9 @@ jobs:
             --deny-tool='write(data)' \
             --deny-tool='write(.github)'
 
-      - name: Enforce autonomous change allowlist
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import subprocess, sys
-          raw = subprocess.check_output(
-              ["git", "status", "--porcelain=v1", "--untracked-files=all"],
-              text=True,
-          )
-          changed = []
-          for line in raw.splitlines():
-              if not line:
-                  continue
-              path = line[3:].split(" -> ")[-1].strip()
-              allowed = (
-                  path == "README.md"
-                  or path.startswith(("docs/", "scripts/", "tests/", "science/", "backend/", "assets/"))
-                  or (path.endswith(".html") and "/" not in path)
-              )
-              if not allowed:
-                  print(f"Blocked out-of-scope autonomous change: {path}", file=sys.stderr)
-                  sys.exit(1)
-              changed.append(path)
-          if len(changed) > 30:
-              raise SystemExit(f"Too many changed files for one bounded run: {len(changed)}")
-          print(f"Autonomous change allowlist passed: {len(changed)} file(s)")
-          for path in changed:
-              print(f" - {path}")
-          PY
-
       - name: Install deterministic validation dependencies
         run: |
+          set -euo pipefail
           python -m pip install --upgrade requests pyyaml pyshp pyproj shapely numpy rasterio scipy spiceypy pillow
           python -m pip install -r backend/requirements.txt
 
@@ -156,30 +132,96 @@ jobs:
           python scripts/validate_evidence_inventory.py
           python -m unittest tests.test_field_observation_timestamps
           python -m unittest tests.test_suparco_portal_audit
+          python -m unittest tests.test_agent_proposal
           python -m py_compile scripts/*.py science/*.py
 
-      - name: Create or update a draft pull request
+      - name: Package allowlisted text-only proposal
+        id: package
+        run: python scripts/package_agent_proposal.py --output /tmp/analogx-agent-proposal.patch
+
+      - name: Upload proposal patch for isolated publishing
+        if: steps.package.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: analogx-agent-proposal
+          path: /tmp/analogx-agent-proposal.patch
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Publish research run summary
+        if: always()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+          HAS_CHANGES: ${{ steps.package.outputs.has_changes }}
+        run: |
+          {
+            echo "## ANALOG-X read-only research run"
+            echo "- Status: **$JOB_STATUS**"
+            echo "- Run: $RUN_URL"
+            echo "- Proposal packaged: **${HAS_CHANGES:-false}**"
+            echo "- Agent permissions: contents:read + copilot-requests:write; no PR or repository write permission."
+            echo "- Scientific outputs: no fabricated field observations, expert labels, rover results or mission inputs."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Separate permission-bound draft PR publisher
+    needs: research
+    if: needs.research.result == 'success' && needs.research.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout the exact research base commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Download the short-lived proposal artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: analogx-agent-proposal
+          path: /tmp/analogx-agent-proposal
+
+      - name: Revalidate and apply patch without executing proposed code
+        run: |
+          set -euo pipefail
+          patch=/tmp/analogx-agent-proposal/analogx-agent-proposal.patch
+          python scripts/package_agent_proposal.py --validate-patch "$patch"
+          git apply --check "$patch"
+          git apply "$patch"
+          git diff --check
+          echo "Proposal paths were revalidated; this job does not run proposed scripts or tests."
+
+      - name: Open or update a human-review draft PR
         id: cpr
-        if: success()
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ github.token }}
           commit-message: "AI proposal: ANALOG-X research improvement"
           branch: agent/copilot-free-science-research
+          base: main
           delete-branch: true
           draft: true
           title: "[AI proposal] ANALOG-X scientific research improvement"
           body: |
             ## Autonomous research proposal
 
-            This draft was prepared by GitHub Copilot CLI using the account's included Copilot allowance. It is not an independent scientific review.
+            This patch was created by a bounded research job. The research job had contents:read and copilot-requests:write only; it could not open PRs or write repository contents. A separate publisher job revalidated the patch against the repository allowlist before creating this draft.
 
-            - One backlog item was selected and investigated.
-            - The change is limited to reviewable repository documentation/code/tests.
-            - Deterministic validators must pass before this PR is created.
+            - Deterministic project checks ran before packaging.
+            - The publishing job did not invoke a model or execute proposed code.
             - No field observations, expert labels, rover results, mission inputs or external validation have been fabricated.
 
-            **Human review is required before merge.** This workflow never merges or deploys its own changes.
+            **Human review is required before merge. This workflow never auto-merges or deploys.**
           add-paths: |
             README.md
             docs/**
@@ -190,23 +232,20 @@ jobs:
             assets/**
             *.html
 
-      - name: Publish run summary
+      - name: Publish publisher run summary
         if: always()
         env:
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
           PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
           JOB_STATUS: ${{ job.status }}
         run: |
           {
-            echo "## ANALOG-X Copilot research run"
+            echo "## ANALOG-X isolated proposal publisher"
             echo "- Status: **$JOB_STATUS**"
-            echo "- Run: $RUN_URL"
             if [[ -n "${PR_URL:-}" ]]; then
               echo "- Draft PR: $PR_URL (#$PR_NUMBER)"
             else
-              echo "- Draft PR: none (no allowed, validated changes were produced)"
+              echo "- Draft PR: none (empty or rejected patch)"
             fi
-            echo "- AI inference: GitHub Copilot CLI via the repository owner's Copilot seat; no external model API key."
-            echo "- Safety: no auto-merge, no auto-deploy, no fabricated scientific evidence."
+            echo "- Publisher only: contents:write + pull-requests:write; no Copilot/model token."
           } >> "$GITHUB_STEP_SUMMARY"
